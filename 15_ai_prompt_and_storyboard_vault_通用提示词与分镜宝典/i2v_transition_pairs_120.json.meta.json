@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_i2v_transition_pairs_120_json_1939",
+  "file_name": "i2v_transition_pairs_120.json",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/i2v_transition_pairs_120.json",
+  "category": "15_ai_prompt_and_storyboard_vault",
+  "subcategory": "prompt_bank_json",
+  "asset_type": "structured_json_db",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "结构化 AI 分镜/提示词数据库「First-Frame to Last-Frame Seamless I2V/FL2V Transition Pairs (120 Pairs)」，共收录 120 条可检索记录（列表键 `pairs`，单条字段 id, category_zh, transition_mechanism_key, transition_mechanism_zh, transition_mechanism_en）。",
+  "summary_en": "Structured JSON AI prompt/storyboard database (First-Frame to Last-Frame Seamless I2V/FL2V Transition Pairs (120 Pairs)) containing 120 queryable records under 'pairs'.",
+  "ai_director_notes_zh": "AI 编导 Agent 可直接按题材/引擎/镜头类型检索本库 120 条结构化记录，驱动生图/生视频/拟音批量生产，全程严禁硬编码虚构字段。",
+  "when_to_use_zh": "需要自动化批量抽取「First-Frame to Last-Frame Seamless I2V/FL2V Transition Pairs (120 Pairs)」分镜蓝图、提示词或拟音 Cue 表时直接程序读取。",
+  "avoid_when_zh": "大体积 JSON 建议按索引或条件过滤读取，避免一次性全文塞入上下文窗口。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["结构化知识库", "批量检索"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 -c \"import json; d=json.load(open('15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/i2v_transition_pairs_120.json')); print(len(d['pairs']))\""
+  },
+  "measured_tech": {
+    "file_size_bytes": 517552,
+    "top_level_keys": ["schema_version", "title", "policy", "total_pairs", "mechanism_breakdown", "pairs"],
+    "schema_version": "v10.0",
+    "title": "First-Frame to Last-Frame Seamless I2V/FL2V Transition Pairs (120 Pairs)",
+    "total_pairs": 120,
+    "record_list_key": "pairs",
+    "record_count": 120,
+    "record_sample_keys": [
+      "id",
+      "category_zh",
+      "transition_mechanism_key",
+      "transition_mechanism_zh",
+      "transition_mechanism_en",
+      "title_zh",
+      "title_en",
+      "aspect_ratios",
+      "recommended_duration_s",
+      "h3_frames_17k_plus_5"
+    ],
+    "mechanism_breakdown": {
+      "axial_push_through": 11,
+      "match_shape_morph": 11,
+      "natural_wipe_occlusion": 11,
+      "locked_camera_time_morph": 11,
+      "texture_to_reality": 11,
+      "water_refraction_match": 11,
+      "macro_to_cosmos_scale": 11,
+      "lighting_sweep_transform": 11,
+      "vertical_crane_reveal": 11,
+      "orbital_perspective_shift": 11,
+      "rack_focus_portal": 10
+    }
+  }
+}

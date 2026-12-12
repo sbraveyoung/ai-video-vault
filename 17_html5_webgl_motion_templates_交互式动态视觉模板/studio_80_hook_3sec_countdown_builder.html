@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 80 · 黄金三秒倒计时钩子生成器 · 3s Hook Countdown Builder</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080b12;color:#eef3fa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#121724;border-bottom:1px solid #26334a;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#f43f5e}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{background:#1b2336;color:#eef3fa;border:1px solid #334260;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#f43f5e}
+button.primary{background:#e11d48;border-color:#fb7185;color:#fff;font-weight:700}
+main{display:grid;grid-template-columns:300px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #26334a;background:#0e1320;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:9px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas{border:1px solid #2c3a56;border-radius:8px;max-height:76vh;max-width:100%}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 80 · 黄金 3 秒片头钩子 & 霓虹/黑金倒计时环生成器</h1>
+  <div class="bar">
+    <button id="pNeon">赛博霓虹青</button>
+    <button id="pGold">黑金高奢</button>
+    <button id="pAlert">悬疑赤红警报</button>
+    <button id="btnTrigger">↺ 重播倒计时</button>
+    <button id="btnAlpha">透明底: 关</button>
+    <button id="btnRec" class="primary">一键录制完整 WebM</button>
+    <button id="btnPng">导出 PNG</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>画幅规格
+      <select id="aspect">
+        <option value="9:16">9:16 竖屏 (540×960)</option>
+        <option value="16:9">16:9 横屏 (960×540)</option>
+        <option value="1:1">1:1 方形 (720×720)</option>
+      </select>
+    </label>
+    <label>顶部钩子标题<input id="hookText" value="3秒后揭晓关键转折"></label>
+    <label>底部行动引导<input id="subText" value="HOLD · WATCH THE FRAME"></label>
+    <div class="row">
+      <label>倒计时秒数<select id="secs"><option value="3" selected>3 秒</option><option value="5">5 秒</option></select></label>
+      <label>主色 Accent<input id="cMain" type="color" value="#38bdf8"></label>
+    </div>
+    <div class="row">
+      <label>副色 Glow<input id="cSub" type="color" value="#f43f5e"></label>
+      <label>环半径 %<input id="radPct" type="range" min="18" max="38" value="28"></label>
+    </div>
+    <label>圆环线宽 (<span id="vThick">14</span>px)<input id="thick" type="range" min="4" max="30" value="14"></label>
+    <label>发光强度 (<span id="vGlow">24</span>)<input id="glow" type="range" min="0" max="50" value="24"></label>
+    <label>嘀嗒提示音 (WebAudio)
+      <select id="beep"><option value="0">静音</option><option value="1">开启合成音效</option></select>
+    </label>
+    <div id="stat" style="font-size:11px;color:#fb7185;margin-top:8px">60fps Loop Ready</div>
+  </aside>
+  <section class="stage">
+    <canvas id="cv" width="540" height="960"></canvas>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let alphaBg = false, startTs = performance.now(), lastSecInt = -1, audioCtx = null;
+
+function playTick(finalHit) {
+  if ($("beep").value !== "1") return;
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = finalHit ? "sawtooth" : "sine";
+  o.frequency.setValueAtTime(finalHit ? 180 : 880, now);
+  o.frequency.exponentialRampToValueAtTime(finalHit ? 52 : 440, now + (finalHit ? 0.28 : 0.08));
+  g.gain.setValueAtTime(0.32, now); g.gain.exponentialRampToValueAtTime(0.001, now + (finalHit ? 0.3 : 0.09));
+  o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.32);
+}
+
+function resizeCanvas() {
+  const cv = $("cv"), a = $("aspect").value;
+  const [w, h] = a === "16:9" ? [960, 540] : a === "1:1" ? [720, 720] : [540, 960];
+  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+}
+
+function draw(now) {
+  resizeCanvas();
+  $("vThick").textContent = $("thick").value;
+  $("vGlow").textContent = $("glow").value;
+  const cv = $("cv"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+  const totalSec = Number($("secs").value);
+  const cycle = totalSec + 0.65;
+  const elapsed = ((now - startTs) / 1000) % cycle;
+  const rem = Math.max(0, totalSec - elapsed);
+  const digit = rem > 0 ? Math.ceil(rem) : 0;
+  const frac = rem > 0 ? (rem - Math.floor(rem)) : 0;
+
+  if (digit !== lastSecInt) { lastSecInt = digit; playTick(digit === 0); }
+
+  ctx.clearRect(0, 0, W, H);
+  if (!alphaBg) {
+    const bg = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, Math.max(W, H) * 0.72);
+    bg.addColorStop(0, "#141d31"); bg.addColorStop(1, "#05070d");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  }
+
+  const cx = W / 2, cy = H / 2;
+  const R = Math.min(W, H) * (Number($("radPct").value) / 100);
+  const c1 = $("cMain").value, c2 = $("cSub").value;
+  const thick = Number($("thick").value), glow = Number($("glow").value);
+
+  // Outer rotating reticle ticks
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(elapsed * 0.5);
+  for (let i = 0; i < 48; i++) {
+    const a = (i / 48) * Math.PI * 2;
+    const major = i % 4 === 0;
+    ctx.strokeStyle = major ? c1 : "rgba(148,163,184,0.35)";
+    ctx.lineWidth = major ? 2.5 : 1;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * (R + 18), Math.sin(a) * (R + 18));
+    ctx.lineTo(Math.cos(a) * (R + (major ? 34 : 25)), Math.sin(a) * (R + (major ? 34 : 25)));
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Pulse wave per second
+  const pulse = 1 - frac;
+  if (rem > 0) {
+    ctx.save();
+    ctx.strokeStyle = c2;
+    ctx.globalAlpha = Math.max(0, (1 - pulse) * 0.65);
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, R + pulse * 75, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  // Base track + active progress arc
+  ctx.strokeStyle = "rgba(255,255,255,0.12)";
+  ctx.lineWidth = thick;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.save();
+  ctx.shadowColor = c1; ctx.shadowBlur = glow;
+  const grd = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+  grd.addColorStop(0, c1); grd.addColorStop(1, c2);
+  ctx.strokeStyle = grd;
+  ctx.lineWidth = thick; ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (rem / totalSec));
+  ctx.stroke();
+  ctx.restore();
+
+  // Center countdown number
+  const popScale = rem > 0 ? 1 + 0.24 * Math.exp(-pulse * 6) : 1.15;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(popScale, popScale);
+  ctx.shadowColor = c2; ctx.shadowBlur = glow;
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `900 ${Math.round(R * 0.92)}px -apple-system, sans-serif`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(digit > 0 ? String(digit) : "GO!", 0, 4);
+  ctx.restore();
+
+  // Hook title & sub label
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `800 ${Math.round(Math.min(W, H) * 0.068)}px "PingFang SC", sans-serif`;
+  ctx.textAlign = "center";
+  ctx.fillText($("hookText").value, cx, cy - R - 74);
+  ctx.fillStyle = c1;
+  ctx.font = `600 ${Math.round(Math.min(W, H) * 0.032)}px monospace`;
+  ctx.fillText($("subText").value, cx, cy + R + 78);
+
+  requestAnimationFrame(draw);
+}
+
+$("pNeon").onclick = () => { $("cMain").value = "#38bdf8"; $("cSub").value = "#f43f5e"; $("hookText").value = "3秒后揭晓核心真相"; };
+$("pGold").onclick = () => { $("cMain").value = "#fbbf24"; $("cSub").value = "#f59e0b"; $("hookText").value = "高奢年度首发倒计时"; };
+$("pAlert").onclick = () => { $("cMain").value = "#ef4444"; $("cSub").value = "#fb923c"; $("hookText").value = "注意画面中的关键线索"; };
+$("btnTrigger").onclick = () => { startTs = performance.now(); lastSecInt = -1; };
+$("btnAlpha").onclick = () => { alphaBg = !alphaBg; $("btnAlpha").textContent = "透明底: " + (alphaBg ? "开" : "关"); };
+$("btnPng").onclick = () => { const a = document.createElement("a"); a.href = $("cv").toDataURL("image/png"); a.download = "hook_countdown_frame.png"; a.click(); };
+$("btnRec").onclick = () => {
+  if (!window.MediaRecorder) return;
+  startTs = performance.now(); lastSecInt = -1;
+  const durMs = (Number($("secs").value) + 0.65) * 1000;
+  const chunks = [], rec = new MediaRecorder($("cv").captureStream(60), { mimeType: "video/webm" });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = `hook_${$("secs").value}s_countdown.webm`; a.click();
+    $("stat").textContent = "完整倒计时 WebM 已导出";
+  };
+  rec.start(); $("stat").textContent = "正在自动录制完整倒计时...";
+  setTimeout(() => { if (rec.state === "recording") rec.stop(); }, durMs);
+};
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

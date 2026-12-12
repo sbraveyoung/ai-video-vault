@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_cube_lut_inspector_and_blender_py_d1f7",
+  "file_name": "cube_lut_inspector_and_blender.py",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/cube_lut_inspector_and_blender.py",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Python 剪辑自动化 CLI 工具 `cube_lut_inspector_and_blender.py`：Inspect Adobe/Iridas .cube 3D LUT files and blend two .cube LUTs into a custom hybrid .cube；支持参数 files --lut-a --lut-b -o/--output --weight --strength。",
+  "summary_en": "Python editing automation CLI (cube_lut_inspector_and_blender.py): Inspect Adobe/Iridas .cube 3D LUT files and blend two .cube LUTs into a custom hybrid .cube; CLI flags: files --lut-a --lut-b -o/--output --weight --strength.",
+  "ai_director_notes_zh": "核心函数：blend_luts, parse_args, main；全部解析 CLI 参数：files, --lut-a, --lut-b, -o/--output, --weight, --strength, --size, --title, --dry-run。AI Agent 可直接命令行调度实现零手工批量后期。",
+  "when_to_use_zh": "需要命令行批量自动化执行 `cube_lut_inspector_and_blender` 对应后期工序（Ken Burns、安全区封面、响度标准化、自动闪避、剪映草稿等）时调用。",
+  "avoid_when_zh": "调用前务必先运行 `--help` 确认必填输入输出路径，避免覆盖原始母带文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/cube_lut_inspector_and_blender.py' --help  # Key flags: files --lut-a --lut-b -o/--output --weight --strength"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8921,
+    "line_count": 192,
+    "docstring_summary": "Inspect Adobe/Iridas .cube 3D LUT files and blend two .cube LUTs into a custom hybrid .cube",
+    "cli_flags": ["files", "--lut-a", "--lut-b", "-o/--output", "--weight", "--strength", "--size", "--title", "--dry-run"],
+    "top_functions": ["blend_luts", "parse_args", "main"]
+  }
+}

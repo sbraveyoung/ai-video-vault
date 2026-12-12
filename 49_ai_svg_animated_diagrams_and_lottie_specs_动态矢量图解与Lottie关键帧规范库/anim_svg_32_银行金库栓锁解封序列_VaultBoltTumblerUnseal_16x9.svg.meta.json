@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_32_vaultbolttumblerunseal_16x9",
+  "file_name": "anim_svg_32_银行金库栓锁解封序列_VaultBoltTumblerUnseal_16x9.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_32_银行金库栓锁解封序列_VaultBoltTumblerUnseal_16x9.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「机械银行金库栓锁解封序列」（16:9 横屏，viewBox `0 0 1920 1080`），含 20 个原生 SMIL 动画节点与 40 个矢量图元。横屏五柱弹子锁剖面与金库主门栓机械联动图解：五组弹簧与蓝红弹子依次顶升对齐剪切线，旋转凸轮驱动右侧厚重精钢门栓回缩并点亮解锁挂锁环。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Mechanical Bank Vault Bolt Tumbler Unseal Sequence' (16:9 widescreen, viewBox '0 0 1920 1080', 20 SMIL animation elements, 40 vector primitives). Widescreen 5-pin tumbler cross-section lifting driver/key pins to the shear line, turning the cam to retract the heavy steel vault bolt and light the unlock gauge.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1920 1080`，20 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 16:9 主轨。",
+  "when_to_use_zh": "用于密码学与信息安全科普、解密揭秘类视频开场、金融资产安全讲解、核心机密/干货解锁转场。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "animated_security_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "精密解密", "重工机械", "悬念揭晓", "安全防护"],
+  "scene_tags": ["密码安全", "干货揭秘", "金融安防", "机械拆解", "16:9 横屏包装"],
+  "genre_fit": ["硬核科普", "商业解密", "悬疑短剧", "财经分析"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_16x9.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1920:1080[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_32.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8364,
+    "viewBox": "0 0 1920 1080",
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "animation_element_count": 20,
+    "smil_tag_breakdown": {
+      "animate": 7,
+      "animateTransform": 13,
+      "animateMotion": 0
+    },
+    "vector_element_count": 40,
+    "total_xml_nodes": 101,
+    "dominant_hex_colors": ["#A8A29E", "#D6A85C", "#1C1917", "#0C0A09", "#292524", "#FBBF24"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

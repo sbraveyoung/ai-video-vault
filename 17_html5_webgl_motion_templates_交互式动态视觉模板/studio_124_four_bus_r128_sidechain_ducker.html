@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 124 · 四轨 R128 侧链自动闪避混音台 (48kHz Stereo WAV Bounce) · Four-Bus R128 Sidechain Ducker</title>
+<style>
+:root{--bg:#070a10;--p:#111723;--ln:#232f46;--t:#e6eef8;--m:#8899b8;--a:#34d399;--c:#38bdf8;--w:#f59e0b;--r:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:var(--bg);color:var(--t);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--p);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(52,211,153,.15);color:var(--a);border:1px solid rgba(52,211,153,.4)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#1a2336;color:var(--t);border:1px solid #2d3c5a;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--a);background:#23314c}
+button.primary{background:linear-gradient(135deg,#059669,#0284c7);border:none;color:#fff}
+button.warn{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.45);color:var(--w)}
+main{flex:1;display:grid;grid-template-columns:330px 1fr;min-height:0}
+aside{background:var(--p);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:#0c111c;border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:7px}
+.card h3{font-size:11px;color:var(--a);letter-spacing:.7px;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:102px 1fr 46px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--m)}.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range]{width:100%;accent-color:var(--a)}
+select{background:#151d2e;color:var(--t);border:1px solid #2a3752;border-radius:6px;padding:4px 6px;font-size:12px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:5px}.presets button{font-size:11px;padding:5px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.buses{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bus{background:var(--p);border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:6px}
+.bus .hd{display:flex;justify-content:space-between;font-size:12px;font-weight:700}.bus .sub{font-size:10.5px;color:var(--m)}
+.bar{height:8px;background:#080c14;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#34d399,#38bdf8,#f59e0b)}
+.gr i{background:linear-gradient(90deg,#fb7185,#f59e0b)}
+.scope-wrap{flex:1;background:#05080f;border:1px solid var(--ln);border-radius:11px;overflow:hidden;position:relative}
+#scope{width:100%;height:100%;display:block}
+.foot{display:flex;justify-content:space-between;font-size:12px;color:var(--m);font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 124 · 四轨 R128 侧链自动闪避混音台 (48kHz WAV Bounce)</span>
+    <span class="tag">纯合成器测试母带 · 实时增益衰减曲线 · 零人声合规</span>
+  </div>
+  <div class="btns">
+    <button id="btnPlay" class="primary">▶ 实时试听四轨闪避</button>
+    <button id="btnBounce" class="warn">⬇ 离线导出 48kHz Stereo WAV</button>
+    <button id="btnJson">⬇ 导出混音参数 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>四大四轨混音场景 <span>MIX PRESETS</span></h3>
+      <div class="presets">
+        <button data-p="explainer">科普口播强闪避</button>
+        <button data-p="drama">悬疑短剧轻呼吸</button>
+        <button data-p="doc">纪录片温和垫乐</button>
+        <button data-p="podcast">播客极致通透槽</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>侧链闪避压限器 <span>SIDECHAIN DUCKER</span></h3>
+      <div class="row"><label>触发阈值 Thresh</label><input id="thresh" type="range" min="-36" max="-6" step="1" value="-22"><span id="vThr">-22dB</span></div>
+      <div class="row"><label>闪避深度 Depth</label><input id="depth" type="range" min="0" max="18" step="0.5" value="9.5"><span id="vDep">-9.5dB</span></div>
+      <div class="row"><label>启动时间 Attack</label><input id="atk" type="range" min="10" max="150" step="5" value="35"><span id="vAtk">35ms</span></div>
+      <div class="row"><label>释放时间 Release</label><input id="rel" type="range" min="120" max="900" step="20" value="380"><span id="vRel">380ms</span></div>
+      <div class="row"><label>人声槽 2.2kHz</label><select id="pocket">
+        <option value="1" selected>开启 (-3.4dB 预挖防遮蔽)</option>
+        <option value="0">旁通 (Bypass)</option>
+      </select><span>EQ</span></div>
+    </div>
+    <div class="card">
+      <h3>测试节拍与导出规范 <span>BOUNCE SPEC</span></h3>
+      <div class="row"><label>模拟语流周期</label><select id="cadence">
+        <option value="2.4">快节奏短句 (2.4s)</option>
+        <option value="3.6" selected>标准解说节拍 (3.6s)</option>
+        <option value="4.8">舒缓旁白留白 (4.8s)</option>
+      </select><span>ENV</span></div>
+      <div class="row"><label>导出时长</label><select id="dur">
+        <option value="8">8.0 秒测试片段</option>
+        <option value="12" selected>12.0 秒标准段落</option>
+        <option value="16">16.0 秒完整段落</option>
+      </select><span>SEC</span></div>
+      <div class="row"><label>目标响度归一化</label><input id="lufs" type="range" min="-20" max="-12" step="1" value="-14"><span id="vLufs">-14 LUFS</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="buses">
+      <div class="bus"><div class="hd"><span>BUS 1 · SIM TONE</span><span id="vB1" style="color:var(--c)">-6 dB</span></div><div class="sub">合成语流包络测试音</div><input id="b1" type="range" min="-36" max="0" step="1" value="-6"><div class="bar"><i id="m1"></i></div></div>
+      <div class="bus"><div class="hd"><span>BUS 2 · BGM</span><span id="vB2" style="color:var(--c)">-18 dB</span></div><div class="sub">和弦铺底(自动闪避)</div><input id="b2" type="range" min="-36" max="-6" step="1" value="-18"><div class="bar gr"><i id="m2"></i></div></div>
+      <div class="bus"><div class="hd"><span>BUS 3 · AMBIENCE</span><span id="vB3" style="color:var(--c)">-26 dB</span></div><div class="sub">粉红空气室噪</div><input id="b3" type="range" min="-40" max="-12" step="1" value="-26"><div class="bar"><i id="m3"></i></div></div>
+      <div class="bus"><div class="hd"><span>BUS 4 · SFX PULSE</span><span id="vB4" style="color:var(--c)">-12 dB</span></div><div class="sub">切镜低频重锤脉冲</div><input id="b4" type="range" min="-36" max="-4" step="1" value="-12"><div class="bar"><i id="m4"></i></div></div>
+    </div>
+    <div class="scope-wrap"><canvas id="scope" width="1100" height="440"></canvas></div>
+    <div class="foot">
+      <span id="stGr" style="color:var(--r)">DUCKING GR: 0.0 dB</span>
+      <span id="stRms" style="color:var(--a)">TARGET: -14.0 LUFS / -1.5 dBTP</span>
+      <span id="stState">48kHz · 16-bit Stereo PCM</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const PRESETS={
+  explainer:{thresh:-22,depth:10,atk:30,rel:340,b1:-6,b2:-18,b3:-26,b4:-11,cadence:'3.6',pocket:'1'},
+  drama:{thresh:-20,depth:6.5,atk:55,rel:520,b1:-6,b2:-16,b3:-24,b4:-10,cadence:'4.8',pocket:'1'},
+  doc:{thresh:-24,depth:5.5,atk:70,rel:620,b1:-7,b2:-19,b3:-26,b4:-14,cadence:'4.8',pocket:'1'},
+  podcast:{thresh:-26,depth:13,atk:20,rel:280,b1:-5,b2:-20,b3:-30,b4:-14,cadence:'2.4',pocket:'1'}
+};
+const db2g=db=>Math.pow(10,db/20);
+let actx=null,srcNode=null,playing=false,startTime=0,playBuf=null,grTrace=[],voiceTrace=[];
+function synthFourBus(durSec){
+  const sr=48000,len=Math.floor(sr*durSec),L=new Float32Array(len),R=new Float32Array(len);
+  const g1=db2g(+$('b1').value),g2=db2g(+$('b2').value),g3=db2g(+$('b3').value),g4=db2g(+$('b4').value);
+  const thr=db2g(+$('thresh').value),depthDb=+$('depth').value,atkC=Math.exp(-1/(sr*(+$('atk').value/1000))),relC=Math.exp(-1/(sr*(+$('rel').value/1000)));
+  const period=+$('cadence').value,pocket=$('pocket').value==='1',notes=[220,261.63,329.63,392];
+  let env=0,pink=0,lp=0,seed=1234567;
+  const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return (seed/2147483648)-1;};
+  grTrace=[];voiceTrace=[];
+  for(let i=0;i<len;i++){
+    const t=i/sr,ph=t%period,gate=ph<period*0.56?Math.sin((ph/(period*0.56))*Math.PI):0;
+    const vSig=gate*(0.55+0.45*Math.sin(2*Math.PI*3.2*t))*(0.65*Math.sin(2*Math.PI*210*t)+0.35*Math.sin(2*Math.PI*420*t))*g1;
+    const va=Math.abs(vSig);env=va>env?atkC*env+(1-atkC)*va:relC*env+(1-relC)*va;
+    const grDb=(env>thr?Math.min(1,(env-thr)/(thr*1.4+1e-4)):0)*depthDb,dg=db2g(-grDb);
+    let pL=0,pR=0;
+    for(let k=0;k<4;k++){const w=Math.sin(2*Math.PI*notes[k]*(1+(k-1.5)*0.002)*t+k)*0.22;pL+=w*(k%2?0.85:1.1);pR+=w*(k%2?1.1:0.85);}
+    if(pocket){lp=lp*0.86+pL*0.14;pL=pL*0.68+lp*0.32;pR=pR*0.68+lp*0.32;}
+    pL*=g2*dg;pR*=g2*dg;pink=pink*0.97+rnd()*0.03;
+    const amb=pink*g3*(0.5+0.5*dg),sfx=ph<0.28?Math.sin(2*Math.PI*(95-ph*180)*ph)*Math.exp(-ph*14)*g4:0;
+    L[i]=vSig+pL+amb+sfx;R[i]=vSig+pR-amb*0.7+sfx;
+    if(i%600===0){grTrace.push(grDb);voiceTrace.push(Math.min(1,env*3.5));}
+  }
+  let sq=0;for(let i=0;i<len;i++)sq+=(L[i]*L[i]+R[i]*R[i])*0.5;
+  const gain=db2g(+$('lufs').value-20*Math.log10(Math.sqrt(sq/len)+1e-9)),ceil=db2g(-1.5);
+  for(let i=0;i<len;i++){L[i]=Math.tanh((L[i]*gain)/ceil)*ceil;R[i]=Math.tanh((R[i]*gain)/ceil)*ceil;}
+  return {sr,L,R,durSec};
+}
+function encodeWav(sr,L,R){
+  const n=L.length,buf=new ArrayBuffer(44+n*4),v=new DataView(buf);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,'RIFF');v.setUint32(4,36+n*4,true);ws(8,'WAVE');ws(12,'fmt ');
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);
+  ws(36,'data');v.setUint32(40,n*4,true);
+  let off=44;
+  for(let i=0;i<n;i++){
+    v.setInt16(off,Math.max(-1,Math.min(1,L[i]))*32767,true);off+=2;
+    v.setInt16(off,Math.max(-1,Math.min(1,R[i]))*32767,true);off+=2;
+  }
+  return new Blob([buf],{type:'audio/wav'});
+}
+function refreshUi(){
+  $('vThr').textContent=$('thresh').value+'dB';$('vDep').textContent='-'+$('depth').value+'dB';
+  $('vAtk').textContent=$('atk').value+'ms';$('vRel').textContent=$('rel').value+'ms';
+  $('vLufs').textContent=$('lufs').value+' LUFS';
+  ['1','2','3','4'].forEach(k=>$('vB'+k).textContent=$('b'+k).value+' dB');
+  $('stRms').textContent=`TARGET MASTER: ${$('lufs').value}.0 LUFS / -1.5 dBTP`;
+  playBuf=synthFourBus(+$('dur').value);
+  drawScope(0);
+}
+function drawScope(prog){
+  const cv=$('scope'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  ctx.fillStyle='#05080f';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#152036';ctx.lineWidth=1;
+  for(let y=0;y<H;y+=H/5){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  const N=grTrace.length||1;
+  // Voice Key Envelope fill
+  ctx.beginPath();ctx.moveTo(0,H*0.55);
+  for(let i=0;i<N;i++){const x=(i/(N-1))*W,y=H*0.55-voiceTrace[i]*H*0.42;ctx.lineTo(x,y);}
+  ctx.lineTo(W,H*0.55);ctx.closePath();
+  ctx.fillStyle='rgba(56,189,248,.18)';ctx.fill();
+  ctx.strokeStyle='#38bdf8';ctx.lineWidth=2;ctx.stroke();
+  // Gain Reduction curve downward from midline
+  ctx.beginPath();
+  for(let i=0;i<N;i++){const x=(i/(N-1))*W,y=H*0.58+(grTrace[i]/18)*H*0.36;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  ctx.strokeStyle='#fb7185';ctx.lineWidth=2.4;ctx.stroke();
+  // Playhead
+  const px=prog*W;
+  ctx.strokeStyle='#f59e0b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,H);ctx.stroke();
+  const idx=Math.min(N-1,Math.floor(prog*N));
+  const curGr=grTrace[idx]||0,curV=voiceTrace[idx]||0;
+  $('stGr').textContent=`DUCKING GR: -${curGr.toFixed(1)} dB`;
+  $('m1').style.width=Math.min(100,curV*100)+'%';
+  $('m2').style.width=Math.min(100,(curGr/18)*100)+'%';
+  $('m3').style.width=Math.max(12,45-curGr*1.6)+'%';
+  $('m4').style.width=(prog*4)%1<0.08?'82%':'16%';
+  ctx.fillStyle='#38bdf8';ctx.font='12px monospace';ctx.fillText('UPPER: BUS 1 KEY ENVELOPE (SIM TONE)',14,22);
+  ctx.fillStyle='#fb7185';ctx.fillText('LOWER: BUS 2 BGM SIDECHAIN GAIN REDUCTION (0 to -18 dB)',14,H-14);
+}
+function stopAudio(){if(srcNode){try{srcNode.stop();}catch(e){}srcNode=null;}playing=false;$('btnPlay').textContent='▶ 实时试听四轨闪避';}
+$('btnPlay').onclick=()=>{
+  if(playing){stopAudio();return;}
+  actx=actx||new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
+  if(actx.state==='suspended')actx.resume();
+  playBuf=synthFourBus(+$('dur').value);
+  const ab=actx.createBuffer(2,playBuf.L.length,playBuf.sr);
+  ab.copyToChannel(playBuf.L,0);ab.copyToChannel(playBuf.R,1);
+  srcNode=actx.createBufferSource();srcNode.buffer=ab;srcNode.loop=true;
+  srcNode.connect(actx.destination);srcNode.start();
+  startTime=actx.currentTime;playing=true;$('btnPlay').textContent='⏸ 停止试听';
+};
+$('btnBounce').onclick=()=>{
+  const res=synthFourBus(+$('dur').value);
+  const blob=encodeWav(res.sr,res.L,res.R);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`studio_124_fourbus_r128_${$('lufs').value}lufs_48k.wav`;a.click();
+};
+$('btnJson').onclick=()=>{
+  const cfg={studio:'studio_124',threshold_db:+$('thresh').value,duck_depth_db:+$('depth').value,attack_ms:+$('atk').value,release_ms:+$('rel').value,voice_pocket_eq:$('pocket').value==='1',target_lufs:+$('lufs').value,bus_gains_db:{sim_tone:+$('b1').value,bgm:+$('b2').value,ambience:+$('b3').value,sfx:+$('b4').value}};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}));
+  a.download='studio_124_sidechain_mix.json';a.click();
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];
+  Object.keys(p).forEach(k=>{if($(k))$(k).value=p[k];});
+  if(playing)stopAudio();refreshUi();
+});
+['thresh','depth','atk','rel','pocket','cadence','dur','lufs','b1','b2','b3','b4'].forEach(id=>$(id).addEventListener('input',refreshUi));
+function loop(){
+  if(playing&&actx&&playBuf){
+    const prog=((actx.currentTime-startTime)%playBuf.durSec)/playBuf.durSec;
+    drawScope(prog);
+  }
+  requestAnimationFrame(loop);
+}
+refreshUi();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

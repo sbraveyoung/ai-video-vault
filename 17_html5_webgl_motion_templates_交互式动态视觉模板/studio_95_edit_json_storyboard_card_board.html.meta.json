@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_95",
+  "file_name": "studio_95_edit_json_storyboard_card_board.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_95_edit_json_storyboard_card_board.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 HTML5 DOM + Canvas2D 交互式视觉工作室《Studio 95 · .edit.json 视觉分镜卡与时间线检视台 · Storyboard Card Board》：面向 26_ 自动剪辑引擎的 .edit.json 视觉分镜卡与多轨甘特时间线检视台，支持拖拽解析本地配方、查看镜头/转场峰值/音轨电平并导出高清分镜表 PNG 与可打印 HTML。",
+  "summary_en": "Zero-CDN offline HTML5 DOM + Canvas2D interactive studio (Studio 95 · .edit.json 视觉分镜卡与时间线检视台 · Storyboard Card Board): Interactive .edit.json visual storyboard card board and multi-track Gantt timeline visualizer for 26_ auto-edit recipes, exporting rendered PNG storyboard sheets and printable HTML.",
+  "ai_director_notes_zh": "内置 2 个调参控件与 7 个操作按钮（如：示例: 都市悬疑 9:16, 示例: 财经科普 16:9, 示例: 东方山水 9:16, 导出可打印 HTML, 导出分镜表 PNG, 下载 .edit.json），支持 Storyboard Sheet PNG, Printable HTML Sheet, Formatted .edit.json。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 95 · .edit.json 视觉分镜卡与时间线检视台 · Storyboard Card Board」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["工程提效", "导演分镜", "零CDN离线"],
+  "scene_tags": ["分镜可视化", "时间线审查", "AI剪辑工作台"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_95_edit_json_storyboard_card_board.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13892,
+    "line_count": 182,
+    "html_title": "Studio 95 · .edit.json 视觉分镜卡与时间线检视台 · Storyboard Card Board",
+    "render_engine": "HTML5 DOM + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 2,
+    "button_count": 7,
+    "sample_buttons": ["示例: 都市悬疑 9:16", "示例: 财经科普 16:9", "示例: 东方山水 9:16", "导出可打印 HTML", "导出分镜表 PNG", "下载 .edit.json", "解析并刷新分镜板"],
+    "export_capabilities": ["Storyboard Sheet PNG", "Printable HTML Sheet", "Formatted .edit.json"]
+  }
+}

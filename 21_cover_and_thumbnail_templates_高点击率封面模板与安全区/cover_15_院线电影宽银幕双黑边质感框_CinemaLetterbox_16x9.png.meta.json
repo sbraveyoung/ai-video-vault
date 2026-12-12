@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat21_cover_15_cinemaletterbox_16x9_png_88ed",
+  "file_name": "cover_15_院线电影宽银幕双黑边质感框_CinemaLetterbox_16x9.png",
+  "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_15_院线电影宽银幕双黑边质感框_CinemaLetterbox_16x9.png",
+  "category": "21_cover_and_thumbnail_templates",
+  "subcategory": "cover_frame_rgba",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1920x1080（16:9）RGBA 高点击率无字空白封面装饰框「院线电影宽银幕双黑边质感框」，中心留白视窗 [0, 136, 1920, 812]，可直接叠底图与标题。",
+  "summary_en": "1920x1080 (16:9) RGBA text-free cover/thumbnail frame (Cinema Letterbox), central clear viewport bbox [0, 136, 1920, 812].",
+  "ai_director_notes_zh": "透明占比 75.4%，实测无遮挡安全视窗 transparent_viewport_bbox=[0, 136, 1920, 812] (x=0, y=136, w=1920, h=812)，不透明装饰区 opaque_bbox=[0, 0, 1920, 1080]。 主色 #080808, #D8B878；AI 封面合成器可直接将主体画面铺在底层并将大字标题排版于 `transparent_viewport_bbox` 内。",
+  "when_to_use_zh": "用于批量生成「院线电影宽银幕双黑边质感框」风格短视频封面、专栏头图与剧集海报，无需手工抠边。",
+  "avoid_when_zh": "标题字号过大超出 `transparent_viewport_bbox` 会压到边框纹饰；若画幅与底图不一致请先裁切底图匹配分辨率。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "thumbnail_packaging_frame",
+  "mood_tags": ["封面包装", "电影感", "复古胶片", "叙事张力", "高点击率", "强节奏"],
+  "scene_tags": ["院线片头", "回忆闪回", "情绪空镜", "短视频封面", "信息标注", "节奏转场"],
+  "genre_fit": ["影视混剪", "微电影", "文艺Vlog", "抖音短视频", "微信视频号", "知识口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i bg_keyframe.png -i '21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_15_院线电影宽银幕双黑边质感框_CinemaLetterbox_16x9.png' -filter_complex \"[0:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080[bg];[bg][1:v]overlay=0:0\" cover_composed.png"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8621,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGBA",
+    "has_alpha": true,
+    "dominant_hex_colors": ["#080808", "#D8B878"],
+    "mean_luma": 0.038,
+    "transparent_ratio": 0.7537,
+    "opaque_bbox": [0, 0, 1920, 1080],
+    "transparent_viewport_bbox": [0, 136, 1920, 812]
+  }
+}

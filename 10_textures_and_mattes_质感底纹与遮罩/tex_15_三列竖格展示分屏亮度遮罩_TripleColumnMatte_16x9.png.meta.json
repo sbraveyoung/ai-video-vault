@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_15_triplecolumnmatte_16x9_png_4ce6",
+  "file_name": "tex_15_三列竖格展示分屏亮度遮罩_TripleColumnMatte_16x9.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_15_三列竖格展示分屏亮度遮罩_TripleColumnMatte_16x9.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "luma_matte",
+  "asset_type": "image_matte",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1920x1080（16:9）高清 PNG「三列竖格展示分屏亮度遮罩」，推荐合成模式 luma_matte，实测平均亮度 0.86，主色调 #F8F8F8, #080808, #787878。",
+  "summary_en": "1920x1080 (16:9) PNG texture/matte (Triple Column Matte); recommended compositing mode: luma_matte, measured mean luma 0.86.",
+  "ai_director_notes_zh": "分辨率 1920x1080（16:9），无透明通道（RGB），需通过 luma_matte 通道混合接入时间线；无缝或静帧循环均可直接 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "用作亮度遮罩（白显黑隐）实现「三列竖格展示分屏亮度遮罩」分屏、异形视窗或笔刷揭幕合成。",
+  "avoid_when_zh": "不可用普通 overlay 直接覆盖在主画面上（无 Alpha 通道会遮挡全屏），必须配合 alphamerge 或 NLE 亮度键/轨道遮罩。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_direct_visual_overlay", "avoid_occluding_subject_or_text"],
+  "narrative_role": "luma_wipe_matte",
+  "mood_tags": ["图形遮罩"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "luma_matte",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i clip_top.mp4 -loop 1 -i '10_textures_and_mattes_质感底纹与遮罩/tex_15_三列竖格展示分屏亮度遮罩_TripleColumnMatte_16x9.png' -i clip_bg.mp4 -filter_complex \"[1:v]scale=1920:1080,format=gray[m];[0:v]scale=1920:1080,format=rgba[t];[t][m]alphamerge[fg];[2:v]scale=1920:1080[bg];[bg][fg]overlay=shortest=1\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 10224,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#F8F8F8", "#080808", "#787878", "#484848"],
+    "mean_luma": 0.8597
+  }
+}

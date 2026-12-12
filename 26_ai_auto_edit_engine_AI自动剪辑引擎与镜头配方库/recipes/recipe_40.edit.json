@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_40_podcast_multicam_editorial_suite",
+  "title_zh": "横屏一主两副多视角播客与时尚杂志画框（16:9）",
+  "title_en": "Widescreen Hero+2Side Multi-Angle Studio & Editorial Suite (16:9)",
+  "genre": "podcast_editorial_16x9",
+  "description_zh": "19_清水混凝土播客墙、香槟金弧棚与暖金书房三套演播厅，搭载29_一主两副多视角框实装三路画面、22_32段频谱与环形甜甜圈图、24_章节03与订阅铃铛贴片、30_黑金双推荐片尾及31_霓虹散景转场。",
+  "description_en": "Concrete podcast, champagne cyc & warm-gold studios (19_), Hero+2Side 3-slot rig (29_) with live multi-feeds, 32-band equalizer & donut chart (22_), Part03 & bell badges (24_), dual gold endcard (30_), luxury bed (28_), and neon bokeh AV transition (31_).",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_99_香槟鎏金高奢柔和光泽调_ChampagneLuxuryGlow.cube",
+    "intensity": 0.5
+  },
+  "shots": [
+    {
+      "id": "pod",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_03_清水混凝土播客墙暖光扫掠_ConcretePodcastSweep_16x9_6s.mp4",
+      "duration": 4.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_19_横屏霓虹散景流光漫溢套件_NeonBokehFlood_16x9_60fps.mp4",
+        "micro_xfade": 0.12,
+        "use_audio": true
+      }
+    },
+    {
+      "id": "multi",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_05_香槟金无影弧棚柔光漂移_ChampagneCycDrift_16x9_6s.mp4",
+      "duration": 4.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "book",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_10_高端书房暖金散景演播背景_WarmGoldBokehStudio_16x9_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "end",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_20_横屏黑金双推荐窗高奢片尾_DualEndcardGold_16x9_4.5s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_13_章节片头卡片PART03_ChapterPart03_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 0.3,
+      "end": 3.8,
+      "opacity": 0.95
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_30_32段青紫均衡器频谱柱_EqualizerSpectrum_16x9_5s.mp4",
+      "mode": "screen_blend",
+      "start": 0.5,
+      "end": 4.0,
+      "opacity": 0.78
+    },
+    {
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_05_香槟金无影弧棚柔光漂移_ChampagneCycDrift_16x9_6s.mp4",
+      "mode": "direct_track",
+      "start": 4.2,
+      "end": 8.4,
+      "x": 64,
+      "y": 84,
+      "width": 1168,
+      "height": 912,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_11_高原镜面盐湖晚霞光晕_16x9_6s.mp4",
+      "mode": "direct_track",
+      "start": 4.2,
+      "end": 8.4,
+      "x": 1272,
+      "y": 84,
+      "width": 584,
+      "height": 436,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_128_高级杂志黑白水墨山河钻石光_16x9_6s.mp4",
+      "mode": "direct_track",
+      "start": 4.2,
+      "end": 8.4,
+      "x": 1272,
+      "y": 560,
+      "width": 584,
+      "height": 436,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_24_横屏一主两副多视角演播框_HorizHeroPlus2Side_16x9_4s.mp4",
+      "mode": "screen_blend",
+      "start": 4.2,
+      "end": 8.4,
+      "opacity": 0.95,
+      "loop": true
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_28_霓虹四色环形甜甜圈图_AnimatedDonutChart_16x9_5s.mp4",
+      "mode": "screen_blend",
+      "start": 8.5,
+      "end": 11.7,
+      "opacity": 0.88
+    },
+    {
+      "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_27_铃铛波动订阅提醒无字微标_BellSparkleBadge_16x9_3s.mp4",
+      "mode": "screen_blend",
+      "start": 11.8,
+      "end": 14.6,
+      "opacity": 0.9
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_10_高奢商业广告人声槽混音_LuxuryCommercialVoiceBed_60s.wav",
+      "trim_start": 12.0,
+      "gain_db": -4.0
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_06_综艺叮咚提示_BrightDing.wav",
+        "at": 12.0,
+        "align_peak": true,
+        "gain_db": -9.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  }
+}

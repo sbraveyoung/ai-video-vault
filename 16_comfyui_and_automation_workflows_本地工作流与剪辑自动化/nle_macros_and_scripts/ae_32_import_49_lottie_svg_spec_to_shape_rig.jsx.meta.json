@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_32_import_49_lottie_svg_spec_to_shape_rig",
+  "file_name": "ae_32_import_49_lottie_svg_spec_to_shape_rig.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_32_import_49_lottie_svg_spec_to_shape_rig.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_32_import_49_lottie_svg_spec_to_shape_rig.jsx`（严格 ES3/ES5）：解析 49_ Lottie 矢量动画规范 JSON（w/h/fr/ip/op/layers/markers），自动新建精确分辨率与帧率主合成，重建受主控空对象滑块（全局修剪进度/描边粗细/旋转倍速）联动的 AE 原生矢量形状图层骨架并复刻全部时间标记。",
+  "summary_en": "Adobe After Effects ExtendScript (strict ES3/ES5) parsing category 49_ Lottie animation specs (w/h/fr/ip/op/layers/markers) to generate an exact-spec AE vector shape rig precomp with master slider expressions (Global_Progress_Pct, Stroke_Width_Px, Rotation_Speed_Mult) and synced comp markers.",
+  "ai_director_notes_zh": "无需安装第三方 Lottie 导入插件即可秒建与 49_ 规范严丝合缝的合成结构、图层入出点及 Trim Path 全局滑块，便于动效师快速替换为品牌矢量路径或再通过 Bodymovin 往返导出。",
+  "when_to_use_zh": "需要在 AE 中二次定制 49_ 进度环、仪表盘、齿轮、轨道图解的描边粗细、配色与入场时序并保留矢量无损缩放时运行。",
+  "avoid_when_zh": "该脚本用于生成矢量控制骨架与同心修剪基础几何，复杂贝塞尔自定义路径需在生成后的 SpecGeometry 组内替换。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["矢量精密", "参数驱动", "无损动效", "工程闭环"],
+  "scene_tags": [
+    "Lottie图解",
+    "矢量环进度条",
+    "技术科普动效",
+    "AE脚本",
+    "After Effects",
+    "ExtendScript",
+    "49_Lottie规范",
+    "矢量形状骨架",
+    "TrimPath修剪",
+    "表达式滑块",
+    "category 49 Lottie spec",
+    "native vector shape rig",
+    "Trim Paths slider"
+  ],
+  "genre_fit": ["产品UI演示", "硬核科普", "交互动效", "数据可视化"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_32_import_49_lottie_svg_spec_to_shape_rig.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6159,
+    "line_count": 140,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+    "functions": ["parseJsonSafe", "readTextFile", "addSliderControl", "buildLottieShapeRig"]
+  }
+}

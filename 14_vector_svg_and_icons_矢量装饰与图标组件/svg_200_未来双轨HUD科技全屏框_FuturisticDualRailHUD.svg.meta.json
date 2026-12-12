@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat14_svg_200_hud_futuristicdualrailhud_svg_5d63",
+  "file_name": "svg_200_未来双轨HUD科技全屏框_FuturisticDualRailHUD.svg",
+  "relative_path": "14_vector_svg_and_icons_矢量装饰与图标组件/svg_200_未来双轨HUD科技全屏框_FuturisticDualRailHUD.svg",
+  "category": "14_vector_svg_and_icons",
+  "subcategory": "vector_svg_ornament",
+  "asset_type": "vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "透明底矢量 SVG 组件「未来双轨HUD科技全屏框」，viewBox `0 0 512 512`，含 4 个矢量图元，主色 #F59E0B, #38BDF8, #A855F7，可任意无损放大。",
+  "summary_en": "Transparent vector SVG graphic (Futuristic Dual Rail HUD), viewBox '0 0 512 512', 4 vector primitives, dominant colors #F59E0B, #38BDF8, #A855F7.",
+  "ai_director_notes_zh": "原生分辨率 512x512（viewBox `0 0 512 512`），支持直接内联 HTML5/Remotion/Canvas 或经 rsvg-convert 栅格化为任意分辨率透明 PNG 叠入 FFmpeg/NLE 轨道。",
+  "when_to_use_zh": "用于片头角饰、字幕框点缀、信息图标标注、章节装饰与封面排版中的「未来双轨HUD科技全屏框」视觉元素。",
+  "avoid_when_zh": "FFmpeg 原生不支持直接解码 SVG 为带滤镜视频流，送入 FFmpeg 前需先用 rsvg-convert/cairosvg 栅格化为 RGBA PNG。",
+  "avoid_tags": ["avoid_non_square_stretch", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "graphic_ornament",
+  "mood_tags": ["矢量无损", "透明底包装", "科技感", "未来感", "高能"],
+  "scene_tags": ["都市夜景", "科技演播", "数据可视化"],
+  "genre_fit": ["科幻短剧", "数码评测", "商业科普"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "rsvg-convert -w 512 -h 512 '14_vector_svg_and_icons_矢量装饰与图标组件/svg_200_未来双轨HUD科技全屏框_FuturisticDualRailHUD.svg' -o /tmp/icon.png && ffmpeg -i input.mp4 -i /tmp/icon.png -filter_complex \"[0:v][1:v]overlay=(W-w)/2:(H-h)/2:enable='between(t,0.5,4.5)'\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 554,
+    "viewBox": "0 0 512 512",
+    "width": 512,
+    "height": 512,
+    "element_count": 4,
+    "total_xml_nodes": 5,
+    "dominant_hex_colors": ["#F59E0B", "#38BDF8", "#A855F7"]
+  }
+}

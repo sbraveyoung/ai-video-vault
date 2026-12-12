@@ -1,0 +1,1176 @@
+{
+  "schema_version": "1.0",
+  "grid_id": "beatgrid_15_epic132threeacttrailer",
+  "title_zh": "史诗大片132BPM三幕高潮预告（132 BPM · 60s · 16:9）",
+  "title_en": "Epic132ThreeActTrailer Beat-Sync Cut Grid (132 BPM, 60s, 16:9)",
+  "platform_profile": "wechat_bilibili_16x9",
+  "aspect_ratio": "16:9",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "bpm": 132,
+  "time_signature": "4/4",
+  "sec_per_beat": 0.454545,
+  "sec_per_bar": 1.818182,
+  "target_duration_sec": 60,
+  "actual_grid_duration_sec": 60.0,
+  "pacing_curve": "trailer_three_act",
+  "contains_people": false,
+  "contains_vocals": false,
+  "audio_backbone": {
+    "drum_loop": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_15_高能电音双踩推进_EDMDriveKickHat_132bpm_8bar.wav",
+      "bpm": 132,
+      "duration_sec": 14.545,
+      "sync_peak_sec": 0.93,
+      "loop": true,
+      "recommended_gain_db": -14.0
+    },
+    "voice_pocket_submix_60s": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_16_史诗大片预告人声槽混音_EpicTrailerVoiceBed_60s.wav",
+      "bpm": 132,
+      "measured_lufs": -20.0,
+      "recommended_gain_db": -2.0
+    }
+  },
+  "hero_presynced_av_transition": {
+    "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+    "visual_cut_peak_sec": 0.783,
+    "sync_peak_sec": 0.792,
+    "av_sync_offset_ms": 9.0,
+    "mode": "screen_blend"
+  },
+  "cuts": [
+    {
+      "cut_index": 0,
+      "bar": 1,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 0.0,
+      "time_sec": 0.0,
+      "frame_30fps": 0,
+      "frame_60fps": 0,
+      "shot_duration_sec": 3.6364,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "act1_establish",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": null,
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 1,
+      "bar": 3,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 8.0,
+      "time_sec": 3.6364,
+      "frame_30fps": 109,
+      "frame_60fps": 218,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_rise",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_13_火焰灰烬燃烧推进转场_FireBurnEdge_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.667,
+        "overlay_start_sec": 2.9694,
+        "overlay_start_frame_30fps": 89,
+        "overlay_start_frame_60fps": 178,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_112_金属撕裂预告低音_TrailerBraamMetal.wav",
+        "sync_peak_sec": 0.425,
+        "trigger_start_sec": 3.2114,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 2,
+      "bar": 4,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 12.0,
+      "time_sec": 5.4546,
+      "frame_30fps": 164,
+      "frame_60fps": 327,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_build",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 4.8216,
+        "overlay_start_frame_30fps": 145,
+        "overlay_start_frame_60fps": 289,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_115_史诗弦乐齐奏渐强_EpicStringSwell.wav",
+        "sync_peak_sec": 1.815,
+        "trigger_start_sec": 3.6396,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 3,
+      "bar": 5,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 16.0,
+      "time_sec": 7.2728,
+      "frame_30fps": 218,
+      "frame_60fps": 436,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_drop",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 6.4898,
+        "overlay_start_frame_30fps": 195,
+        "overlay_start_frame_60fps": 389,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 4,
+      "bar": 5,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 18.0,
+      "time_sec": 8.1819,
+      "frame_30fps": 245,
+      "frame_60fps": 491,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_surge",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_13_火焰灰烬燃烧推进转场_FireBurnEdge_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.667,
+        "overlay_start_sec": 7.5149,
+        "overlay_start_frame_30fps": 225,
+        "overlay_start_frame_60fps": 451,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_111_深沉史诗预告铜管_TrailerBraamDeep.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 7.9169,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 5,
+      "bar": 6,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 20.0,
+      "time_sec": 9.091,
+      "frame_30fps": 273,
+      "frame_60fps": 545,
+      "shot_duration_sec": 0.4545,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 8.458,
+        "overlay_start_frame_30fps": 254,
+        "overlay_start_frame_60fps": 507,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_112_金属撕裂预告低音_TrailerBraamMetal.wav",
+        "sync_peak_sec": 0.425,
+        "trigger_start_sec": 8.666,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 6,
+      "bar": 6,
+      "beat_in_bar": 2.0,
+      "cumulative_beat": 21.0,
+      "time_sec": 9.5455,
+      "frame_30fps": 286,
+      "frame_60fps": 573,
+      "shot_duration_sec": 0.4545,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 9.3455,
+        "overlay_start_frame_30fps": 280,
+        "overlay_start_frame_60fps": 561,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_115_史诗弦乐齐奏渐强_EpicStringSwell.wav",
+        "sync_peak_sec": 1.815,
+        "trigger_start_sec": 7.7305,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 7,
+      "bar": 6,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 22.0,
+      "time_sec": 10.0,
+      "frame_30fps": 300,
+      "frame_60fps": 600,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax_slam",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 9.217,
+        "overlay_start_frame_30fps": 277,
+        "overlay_start_frame_60fps": 553,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 8,
+      "bar": 7,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 24.0,
+      "time_sec": 10.9091,
+      "frame_30fps": 327,
+      "frame_60fps": 655,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "stinger_hold",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 10.2761,
+        "overlay_start_frame_30fps": 308,
+        "overlay_start_frame_60fps": 617,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_111_深沉史诗预告铜管_TrailerBraamDeep.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 10.6441,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 9,
+      "bar": 8,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 28.0,
+      "time_sec": 12.7273,
+      "frame_30fps": 382,
+      "frame_60fps": 764,
+      "shot_duration_sec": 3.6364,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "act1_establish",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 12.5273,
+        "overlay_start_frame_30fps": 376,
+        "overlay_start_frame_60fps": 752,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_112_金属撕裂预告低音_TrailerBraamMetal.wav",
+        "sync_peak_sec": 0.425,
+        "trigger_start_sec": 12.3023,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 10,
+      "bar": 10,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 36.0,
+      "time_sec": 16.3637,
+      "frame_30fps": 491,
+      "frame_60fps": 982,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_rise",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_13_火焰灰烬燃烧推进转场_FireBurnEdge_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.667,
+        "overlay_start_sec": 15.6967,
+        "overlay_start_frame_30fps": 471,
+        "overlay_start_frame_60fps": 942,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_115_史诗弦乐齐奏渐强_EpicStringSwell.wav",
+        "sync_peak_sec": 1.815,
+        "trigger_start_sec": 14.5487,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 11,
+      "bar": 11,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 40.0,
+      "time_sec": 18.1819,
+      "frame_30fps": 545,
+      "frame_60fps": 1091,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_build",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 17.5489,
+        "overlay_start_frame_30fps": 526,
+        "overlay_start_frame_60fps": 1053,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_119_巨兽践踏次低音重击_TitanStompHit.wav",
+        "sync_peak_sec": 0.225,
+        "trigger_start_sec": 17.9569,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 12,
+      "bar": 12,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 44.0,
+      "time_sec": 20.0001,
+      "frame_30fps": 600,
+      "frame_60fps": 1200,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_drop",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 19.2171,
+        "overlay_start_frame_30fps": 577,
+        "overlay_start_frame_60fps": 1153,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 13,
+      "bar": 12,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 46.0,
+      "time_sec": 20.9092,
+      "frame_30fps": 627,
+      "frame_60fps": 1255,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_surge",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_13_火焰灰烬燃烧推进转场_FireBurnEdge_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.667,
+        "overlay_start_sec": 20.2422,
+        "overlay_start_frame_30fps": 607,
+        "overlay_start_frame_60fps": 1215,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_112_金属撕裂预告低音_TrailerBraamMetal.wav",
+        "sync_peak_sec": 0.425,
+        "trigger_start_sec": 20.4842,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 14,
+      "bar": 13,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 48.0,
+      "time_sec": 21.8183,
+      "frame_30fps": 655,
+      "frame_60fps": 1309,
+      "shot_duration_sec": 0.4545,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 21.1853,
+        "overlay_start_frame_30fps": 636,
+        "overlay_start_frame_60fps": 1271,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_115_史诗弦乐齐奏渐强_EpicStringSwell.wav",
+        "sync_peak_sec": 1.815,
+        "trigger_start_sec": 20.0033,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 15,
+      "bar": 13,
+      "beat_in_bar": 2.0,
+      "cumulative_beat": 49.0,
+      "time_sec": 22.2728,
+      "frame_30fps": 668,
+      "frame_60fps": 1336,
+      "shot_duration_sec": 0.4545,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 22.0728,
+        "overlay_start_frame_30fps": 662,
+        "overlay_start_frame_60fps": 1324,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_119_巨兽践踏次低音重击_TitanStompHit.wav",
+        "sync_peak_sec": 0.225,
+        "trigger_start_sec": 22.0478,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 16,
+      "bar": 13,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 50.0,
+      "time_sec": 22.7273,
+      "frame_30fps": 682,
+      "frame_60fps": 1364,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax_slam",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 21.9443,
+        "overlay_start_frame_30fps": 658,
+        "overlay_start_frame_60fps": 1317,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 17,
+      "bar": 14,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 52.0,
+      "time_sec": 23.6364,
+      "frame_30fps": 709,
+      "frame_60fps": 1418,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "stinger_hold",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 23.0034,
+        "overlay_start_frame_30fps": 690,
+        "overlay_start_frame_60fps": 1380,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_112_金属撕裂预告低音_TrailerBraamMetal.wav",
+        "sync_peak_sec": 0.425,
+        "trigger_start_sec": 23.2114,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 18,
+      "bar": 15,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 56.0,
+      "time_sec": 25.4546,
+      "frame_30fps": 764,
+      "frame_60fps": 1527,
+      "shot_duration_sec": 3.6364,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "act1_establish",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 25.2546,
+        "overlay_start_frame_30fps": 758,
+        "overlay_start_frame_60fps": 1515,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_115_史诗弦乐齐奏渐强_EpicStringSwell.wav",
+        "sync_peak_sec": 1.815,
+        "trigger_start_sec": 23.6396,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 19,
+      "bar": 17,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 64.0,
+      "time_sec": 29.091,
+      "frame_30fps": 873,
+      "frame_60fps": 1745,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_rise",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_13_火焰灰烬燃烧推进转场_FireBurnEdge_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.667,
+        "overlay_start_sec": 28.424,
+        "overlay_start_frame_30fps": 853,
+        "overlay_start_frame_60fps": 1705,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_119_巨兽践踏次低音重击_TitanStompHit.wav",
+        "sync_peak_sec": 0.225,
+        "trigger_start_sec": 28.866,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 20,
+      "bar": 18,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 68.0,
+      "time_sec": 30.9092,
+      "frame_30fps": 927,
+      "frame_60fps": 1855,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_build",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 30.2762,
+        "overlay_start_frame_30fps": 908,
+        "overlay_start_frame_60fps": 1817,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_111_深沉史诗预告铜管_TrailerBraamDeep.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 30.6442,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 21,
+      "bar": 19,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 72.0,
+      "time_sec": 32.7274,
+      "frame_30fps": 982,
+      "frame_60fps": 1964,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_drop",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 31.9444,
+        "overlay_start_frame_30fps": 958,
+        "overlay_start_frame_60fps": 1917,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 22,
+      "bar": 19,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 74.0,
+      "time_sec": 33.6365,
+      "frame_30fps": 1009,
+      "frame_60fps": 2018,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_surge",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_13_火焰灰烬燃烧推进转场_FireBurnEdge_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.667,
+        "overlay_start_sec": 32.9695,
+        "overlay_start_frame_30fps": 989,
+        "overlay_start_frame_60fps": 1978,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_115_史诗弦乐齐奏渐强_EpicStringSwell.wav",
+        "sync_peak_sec": 1.815,
+        "trigger_start_sec": 31.8215,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 23,
+      "bar": 20,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 76.0,
+      "time_sec": 34.5456,
+      "frame_30fps": 1036,
+      "frame_60fps": 2073,
+      "shot_duration_sec": 0.4545,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 33.9126,
+        "overlay_start_frame_30fps": 1017,
+        "overlay_start_frame_60fps": 2035,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_119_巨兽践踏次低音重击_TitanStompHit.wav",
+        "sync_peak_sec": 0.225,
+        "trigger_start_sec": 34.3206,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 24,
+      "bar": 20,
+      "beat_in_bar": 2.0,
+      "cumulative_beat": 77.0,
+      "time_sec": 35.0001,
+      "frame_30fps": 1050,
+      "frame_60fps": 2100,
+      "shot_duration_sec": 0.4545,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 34.8001,
+        "overlay_start_frame_30fps": 1044,
+        "overlay_start_frame_60fps": 2088,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_111_深沉史诗预告铜管_TrailerBraamDeep.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 34.7351,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 25,
+      "bar": 20,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 78.0,
+      "time_sec": 35.4546,
+      "frame_30fps": 1064,
+      "frame_60fps": 2127,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax_slam",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 34.6716,
+        "overlay_start_frame_30fps": 1040,
+        "overlay_start_frame_60fps": 2080,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 26,
+      "bar": 21,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 80.0,
+      "time_sec": 36.3637,
+      "frame_30fps": 1091,
+      "frame_60fps": 2182,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "stinger_hold",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 35.7307,
+        "overlay_start_frame_30fps": 1072,
+        "overlay_start_frame_60fps": 2144,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_115_史诗弦乐齐奏渐强_EpicStringSwell.wav",
+        "sync_peak_sec": 1.815,
+        "trigger_start_sec": 34.5487,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 27,
+      "bar": 22,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 84.0,
+      "time_sec": 38.1819,
+      "frame_30fps": 1145,
+      "frame_60fps": 2291,
+      "shot_duration_sec": 3.6364,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "act1_establish",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 37.9819,
+        "overlay_start_frame_30fps": 1139,
+        "overlay_start_frame_60fps": 2279,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_119_巨兽践踏次低音重击_TitanStompHit.wav",
+        "sync_peak_sec": 0.225,
+        "trigger_start_sec": 37.9569,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 28,
+      "bar": 24,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 92.0,
+      "time_sec": 41.8183,
+      "frame_30fps": 1255,
+      "frame_60fps": 2509,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_rise",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_13_火焰灰烬燃烧推进转场_FireBurnEdge_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.667,
+        "overlay_start_sec": 41.1513,
+        "overlay_start_frame_30fps": 1235,
+        "overlay_start_frame_60fps": 2469,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_111_深沉史诗预告铜管_TrailerBraamDeep.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 41.5533,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 29,
+      "bar": 25,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 96.0,
+      "time_sec": 43.6365,
+      "frame_30fps": 1309,
+      "frame_60fps": 2618,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_build",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 43.0035,
+        "overlay_start_frame_30fps": 1290,
+        "overlay_start_frame_60fps": 2580,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_112_金属撕裂预告低音_TrailerBraamMetal.wav",
+        "sync_peak_sec": 0.425,
+        "trigger_start_sec": 43.2115,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 30,
+      "bar": 26,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 100.0,
+      "time_sec": 45.4547,
+      "frame_30fps": 1364,
+      "frame_60fps": 2727,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_drop",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 44.6717,
+        "overlay_start_frame_30fps": 1340,
+        "overlay_start_frame_60fps": 2680,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 31,
+      "bar": 26,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 102.0,
+      "time_sec": 46.3638,
+      "frame_30fps": 1391,
+      "frame_60fps": 2782,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_surge",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_13_火焰灰烬燃烧推进转场_FireBurnEdge_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.667,
+        "overlay_start_sec": 45.6968,
+        "overlay_start_frame_30fps": 1371,
+        "overlay_start_frame_60fps": 2742,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_119_巨兽践踏次低音重击_TitanStompHit.wav",
+        "sync_peak_sec": 0.225,
+        "trigger_start_sec": 46.1388,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 32,
+      "bar": 27,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 104.0,
+      "time_sec": 47.2729,
+      "frame_30fps": 1418,
+      "frame_60fps": 2836,
+      "shot_duration_sec": 0.4545,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 46.6399,
+        "overlay_start_frame_30fps": 1399,
+        "overlay_start_frame_60fps": 2798,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_111_深沉史诗预告铜管_TrailerBraamDeep.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 47.0079,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 33,
+      "bar": 27,
+      "beat_in_bar": 2.0,
+      "cumulative_beat": 105.0,
+      "time_sec": 47.7274,
+      "frame_30fps": 1432,
+      "frame_60fps": 2864,
+      "shot_duration_sec": 0.4545,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 47.5274,
+        "overlay_start_frame_30fps": 1426,
+        "overlay_start_frame_60fps": 2852,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_112_金属撕裂预告低音_TrailerBraamMetal.wav",
+        "sync_peak_sec": 0.425,
+        "trigger_start_sec": 47.3024,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 34,
+      "bar": 27,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 106.0,
+      "time_sec": 48.1819,
+      "frame_30fps": 1445,
+      "frame_60fps": 2891,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax_slam",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 47.3989,
+        "overlay_start_frame_30fps": 1422,
+        "overlay_start_frame_60fps": 2844,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 35,
+      "bar": 28,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 108.0,
+      "time_sec": 49.091,
+      "frame_30fps": 1473,
+      "frame_60fps": 2945,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "stinger_hold",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 48.458,
+        "overlay_start_frame_30fps": 1454,
+        "overlay_start_frame_60fps": 2907,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_119_巨兽践踏次低音重击_TitanStompHit.wav",
+        "sync_peak_sec": 0.225,
+        "trigger_start_sec": 48.866,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 36,
+      "bar": 29,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 112.0,
+      "time_sec": 50.9092,
+      "frame_30fps": 1527,
+      "frame_60fps": 3055,
+      "shot_duration_sec": 3.6364,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "act1_establish",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 50.7092,
+        "overlay_start_frame_30fps": 1521,
+        "overlay_start_frame_60fps": 3043,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_111_深沉史诗预告铜管_TrailerBraamDeep.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 50.6442,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 37,
+      "bar": 31,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 120.0,
+      "time_sec": 54.5456,
+      "frame_30fps": 1636,
+      "frame_60fps": 3273,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_rise",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_13_火焰灰烬燃烧推进转场_FireBurnEdge_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.667,
+        "overlay_start_sec": 53.8786,
+        "overlay_start_frame_30fps": 1616,
+        "overlay_start_frame_60fps": 3233,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_112_金属撕裂预告低音_TrailerBraamMetal.wav",
+        "sync_peak_sec": 0.425,
+        "trigger_start_sec": 54.1206,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 38,
+      "bar": 32,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 124.0,
+      "time_sec": 56.3638,
+      "frame_30fps": 1691,
+      "frame_60fps": 3382,
+      "shot_duration_sec": 1.8182,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_build",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_22_万花筒三角折光_KaleidoPrism_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 55.7308,
+        "overlay_start_frame_30fps": 1672,
+        "overlay_start_frame_60fps": 3344,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_115_史诗弦乐齐奏渐强_EpicStringSwell.wav",
+        "sync_peak_sec": 1.815,
+        "trigger_start_sec": 54.5488,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 39,
+      "bar": 33,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 128.0,
+      "time_sec": 58.182,
+      "frame_30fps": 1745,
+      "frame_60fps": 3491,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_drop",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 57.399,
+        "overlay_start_frame_30fps": 1722,
+        "overlay_start_frame_60fps": 3444,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 40,
+      "bar": 33,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 130.0,
+      "time_sec": 59.0911,
+      "frame_30fps": 1773,
+      "frame_60fps": 3545,
+      "shot_duration_sec": 0.9091,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_surge",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_13_火焰灰烬燃烧推进转场_FireBurnEdge_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.667,
+        "overlay_start_sec": 58.4241,
+        "overlay_start_frame_30fps": 1753,
+        "overlay_start_frame_60fps": 3505,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_111_深沉史诗预告铜管_TrailerBraamDeep.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 58.8261,
+        "gain_db": -10.0
+      }
+    }
+  ]
+}

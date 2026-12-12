@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_16_geometrichourglasssand_16x9",
+  "file_name": "anim_svg_16_几何沙漏金沙循环_GeometricHourglassSand_16x9.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_16_几何沙漏金沙循环_GeometricHourglassSand_16x9.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「几何沙漏金沙流逝循环」（16:9 横屏，viewBox `0 0 1920 1080`），含 12 个原生 SMIL 动画节点与 25 个矢量图元。横屏多面体水晶棱镜沙漏置于六角发光虚线框内，左右对称双倒计时圆环与指针同步走时，周期结束流畅翻转重启。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Geometric Hourglass Golden Sand Stream Cycle' (16:9 widescreen, viewBox '0 0 1920 1080', 12 SMIL animation elements, 25 vector primitives). Widescreen faceted crystal hourglass inside hexagonal glowing frame flanked by twin synced countdown progress rings and seamless 180-degree flip.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1920 1080`，12 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 16:9 主轨。",
+  "when_to_use_zh": "用于时间流逝、倒计时压迫感、历史跨度转场、效率管理与哲理思考类视频的视觉隐喻叠层。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "animated_time_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "时间流逝", "仪式感", "沉静鎏金", "几何美学"],
+  "scene_tags": ["时间倒计时", "历史转场", "效率科普", "哲理叙事", "16:9 横屏包装"],
+  "genre_fit": ["文化纪录片", "效率成长", "悬疑倒计时", "知识中视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_16x9.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1920:1080[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_16.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5160,
+    "viewBox": "0 0 1920 1080",
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "animation_element_count": 12,
+    "smil_tag_breakdown": {
+      "animate": 8,
+      "animateTransform": 4,
+      "animateMotion": 0
+    },
+    "vector_element_count": 25,
+    "total_xml_nodes": 68,
+    "dominant_hex_colors": ["#E0A21B", "#1E293B", "#C7D2FE", "#334155", "#0F172A", "#FFF3C4"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

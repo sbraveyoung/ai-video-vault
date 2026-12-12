@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_71",
+  "file_name": "shader_71_glass_brick_architectural_refraction.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_71_glass_brick_architectural_refraction.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「建筑玻璃砖网格光学折射畸变」（shader_71_glass_brick_architectural_refraction.glsl）：现代主义建筑玻璃砖幕墙实时折射：每块圆角枕形玻璃砖计算内部压花波纹法线、RGB 斯涅耳折射、菲涅耳倒角高光与哑光灰缝。 暴露 7 个 Uniform（sampler2D u_tex, vec2 u_resolution, float u_time, float u_brick_cols, float u_refract_str, float u_flute_freq, float u_grout_width）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Glass Brick Architectural Distortion Refraction' (shader_71_glass_brick_architectural_refraction.glsl): Architectural glass-block wall shader evaluating beveled pillow-brick 3D normals, pressed internal flutes, Snell RGB refraction, and mortar joints. Exposes 7 uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_brick_cols, float u_refract_str, float u_flute_freq, float u_grout_width.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「建筑玻璃砖网格光学折射畸变」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["现代建筑", "朦胧空间", "GPU着色器", "质感遮罩"],
+  "scene_tags": ["时尚转场", "空间大片", "片头包装", "玻璃砖", "建筑折射", "压花玻璃", "空间遮挡", "glass-brick", "refraction", "architectural-glass", "fluted-block"],
+  "genre_fit": ["设计短片", "时尚TVC", "音乐MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_71_glass_brick_architectural_refraction.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_brick_cols, float u_refract_str, float u_flute_freq, float u_grout_width"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5158,
+    "line_count": 108,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_71: Glass Brick Architectural Distortion Refraction (建筑玻璃砖网格光学折射畸变) | Algorithm: Mid-century modernist architectural glass-block wall optical",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2 u_resolution",
+      "float u_time",
+      "float u_brick_cols",
+      "float u_refract_str",
+      "float u_flute_freq",
+      "float u_grout_width"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

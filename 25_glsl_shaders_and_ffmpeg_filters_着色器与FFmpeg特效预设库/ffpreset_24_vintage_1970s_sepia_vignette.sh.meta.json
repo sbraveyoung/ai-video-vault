@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_24",
+  "file_name": "ffpreset_24_vintage_1970s_sepia_vignette.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_24_vintage_1970s_sepia_vignette.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「1970年代怀旧暖褐暗角胶片」（ffpreset_24_vintage_1970s_sepia_vignette.sh）：通过 colorchannelmixer 暖褐矩阵与原画柔和混融，抬升乳白暗部、叠加怀旧胶片颗粒与暗角，还原七十年代胶片感。 用法：`./ffpreset_24_vintage_1970s_sepia_vignette.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Vintage 1970s Warm Sepia Vignette' (ffpreset_24_vintage_1970s_sepia_vignette.sh): 1970s warm sepia film emulation mixing a classic sepia matrix with lifted shadow toes, subtle softness, grain, and vignette. Usage: ./ffpreset_24_vintage_1970s_sepia_vignette.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, format, split, colorchannelmixer, blend, curves, eq, gblur, noise, vignette），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, SEPIA_BLEND, GRAIN, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「1970年代怀旧暖褐暗角胶片」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["怀旧复古", "暖褐回忆", "命令行滤镜", "胶片岁月"],
+  "scene_tags": ["历史回忆", "老电影闪回", "家庭影像风", "复古暖褐", "1970s胶片", "怀旧暗角", "褪色", "vintage-1970s", "sepia", "vignette", "retro-film"],
+  "genre_fit": ["纪录片", "怀旧短剧", "文艺Vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_24_vintage_1970s_sepia_vignette.sh' input.mp4 output.mp4  # ./ffpreset_24_vintage_1970s_sepia_vignette.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1867,
+    "line_count": 42,
+    "description": "Vintage 1970s Warm Sepia Vignette (1970年代怀旧暖褐暗角胶片)",
+    "cli_usage": "./ffpreset_24_vintage_1970s_sepia_vignette.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "SEPIA_BLEND", "GRAIN", "CRF"],
+    "ffmpeg_filters": ["scale", "format", "split", "colorchannelmixer", "blend", "curves", "eq", "gblur", "noise", "vignette"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

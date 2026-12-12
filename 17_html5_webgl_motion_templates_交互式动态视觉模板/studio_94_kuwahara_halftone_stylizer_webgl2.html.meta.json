@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_94",
+  "file_name": "studio_94_kuwahara_halftone_stylizer_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_94_kuwahara_halftone_stylizer_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 交互式视觉工作室《Studio 94 · WebGL2 油画/网点/蓝晒风格化滤镜实验室 · Kuwahara & Halftone Lab》：WebGL2 实时风格化后期滤镜实验室，提供 Kuwahara 油画、CMYK 印刷网点、普鲁士蓝晒、Sobel 霓虹工程蓝图与热成像伪彩 5 大 GPU 内核，支持拖拽本地图片与分屏对比导出。",
+  "summary_en": "Zero-CDN offline WebGL2 interactive studio (Studio 94 · WebGL2 油画/网点/蓝晒风格化滤镜实验室 · Kuwahara & Halftone Lab): Real-time WebGL2 stylized post-FX shader lab (Kuwahara oil-paint, CMYK halftone, cyanotype, Sobel neon blueprint, thermal ironbow) with local image drag-and-drop, split comparison and PNG/WebM export.",
+  "ai_director_notes_zh": "内置 8 个调参控件与 6 个操作按钮（如：印象油画, 复古印刷, 霓虹蓝图, 恢复示例景图, 导出 PNG, 录制 WebM），支持 Stylized PNG Snapshot, Animated WebM (MediaRecorder)。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 94 · WebGL2 油画/网点/蓝晒风格化滤镜实验室 · Kuwahara & Halftone Lab」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["艺术风格化", "视觉实验", "零CDN离线"],
+  "scene_tags": ["油画滤镜", "蓝图特效", "后期风格化"],
+  "genre_fit": ["创意短片", "视觉科普", "音乐MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_94_kuwahara_halftone_stylizer_webgl2.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13101,
+    "line_count": 197,
+    "html_title": "Studio 94 · WebGL2 油画/网点/蓝晒风格化滤镜实验室 · Kuwahara & Halftone Lab",
+    "render_engine": "WebGL2",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 6,
+    "sample_buttons": ["印象油画", "复古印刷", "霓虹蓝图", "恢复示例景图", "导出 PNG", "录制 WebM"],
+    "export_capabilities": ["Stylized PNG Snapshot", "Animated WebM (MediaRecorder)"]
+  }
+}

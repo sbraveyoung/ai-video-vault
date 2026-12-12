@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 古风金墨卷轴字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Songti SC,66,&H007BC7E9,&H002B3BC9,&H000C1116,&H77080D12,-1,0,0,0,100,100,6,0,1,4,4,2,80,80,370,1
+Style: Sub,Songti SC,46,&H002B3BC9,&H007BC7E9,&H000C1116,&H77080D12,0,0,0,0,100,100,5,0,1,2,4,2,80,80,370,1
+Style: Accent,Songti SC,70,&H002B3BC9,&H007BC7E9,&H000C1116,&H77080D12,-1,0,0,0,100,100,7,0,1,4,4,2,80,80,370,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:02.90,Main,,0,0,0,,{\fad(240,220)\fsp14\t(0,360,\fsp6)\blur1.2}密诏启封 · 玉玺朱砂落印
+Dialogue: 0,0:00:03.15,0:00:06.10,Sub,,0,0,0,,{\fad(220,200)\fsp12\t(0,320,\fsp5)}烟雨竹影深处，半卷残书藏玄机
+Dialogue: 0,0:00:06.35,0:00:09.20,Accent,,0,0,0,,{\fad(200,220)\fsp12\t(0,300,\fsp6)}一盏青瓷余温未散 · 局势已然易主
+Dialogue: 0,0:00:09.45,0:00:12.20,Main,,0,0,0,,{\fad(220,240)\fsp14\t(0,340,\fsp6)}朝堂风起云涌，落子无悔定乾坤
+Dialogue: 0,0:00:12.45,0:00:14.60,Sub,,0,0,0,,{\fad(220,260)}[卷终题跋 · 且看下回分解]

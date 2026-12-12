@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat14_svg_189_minimalolivewreath_svg_bd2b",
+  "file_name": "svg_189_极简橄榄枝金环徽标_MinimalOliveWreath.svg",
+  "relative_path": "14_vector_svg_and_icons_矢量装饰与图标组件/svg_189_极简橄榄枝金环徽标_MinimalOliveWreath.svg",
+  "category": "14_vector_svg_and_icons",
+  "subcategory": "vector_svg_ornament",
+  "asset_type": "vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "透明底矢量 SVG 组件「极简橄榄枝金环徽标」，viewBox `0 0 512 512`，含 29 个矢量图元，主色 #FEF08A, #F59E0B, #B45309，可任意无损放大。",
+  "summary_en": "Transparent vector SVG graphic (Minimal Olive Wreath), viewBox '0 0 512 512', 29 vector primitives, dominant colors #FEF08A, #F59E0B, #B45309.",
+  "ai_director_notes_zh": "原生分辨率 512x512（viewBox `0 0 512 512`），支持直接内联 HTML5/Remotion/Canvas 或经 rsvg-convert 栅格化为任意分辨率透明 PNG 叠入 FFmpeg/NLE 轨道。",
+  "when_to_use_zh": "用于片头角饰、字幕框点缀、信息图标标注、章节装饰与封面排版中的「极简橄榄枝金环徽标」视觉元素。",
+  "avoid_when_zh": "FFmpeg 原生不支持直接解码 SVG 为带滤镜视频流，送入 FFmpeg 前需先用 rsvg-convert/cairosvg 栅格化为 RGBA PNG。",
+  "avoid_tags": ["avoid_non_square_stretch", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "graphic_ornament",
+  "mood_tags": ["矢量无损", "透明底包装"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "rsvg-convert -w 512 -h 512 '14_vector_svg_and_icons_矢量装饰与图标组件/svg_189_极简橄榄枝金环徽标_MinimalOliveWreath.svg' -o /tmp/icon.png && ffmpeg -i input.mp4 -i /tmp/icon.png -filter_complex \"[0:v][1:v]overlay=(W-w)/2:(H-h)/2:enable='between(t,0.5,4.5)'\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3991,
+    "viewBox": "0 0 512 512",
+    "width": 512,
+    "height": 512,
+    "element_count": 29,
+    "total_xml_nodes": 35,
+    "dominant_hex_colors": ["#FEF08A", "#F59E0B", "#B45309"]
+  }
+}

@@ -1,0 +1,47 @@
+{
+	Tools = ordered() {
+		SmoothKenBurnsZoom = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "KenBurnsXF",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "KenBurnsXF",
+					Source = "Center",
+					Name = "Focal Point",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "KenBurnsXF",
+					Source = "MotionBlur",
+					Name = "Enable Motion Blur",
+					Default = 1,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "KenBurnsXF",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				KenBurnsXF = Transform {
+					Inputs = {
+						MotionBlur = Input { Value = 1 },
+						Quality = Input { Value = 4 },
+						ShutterAngle = Input { Value = 180 },
+						Edges = Input { Value = 1 },
+						Size = Input {
+							Expression = "1.0 + 0.14 * (0.5 - 0.5 * cos(pi * min(max(time / 180.0, 0.0), 1.0)))",
+						},
+						Center = Input {
+							Value = { 0.5, 0.5 },
+						},
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "SmoothKenBurnsZoom",
+}

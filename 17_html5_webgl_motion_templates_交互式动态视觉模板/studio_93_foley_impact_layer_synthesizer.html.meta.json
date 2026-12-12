@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_93",
+  "file_name": "studio_93_foley_impact_layer_synthesizer.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_93_foley_impact_layer_synthesizer.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebAudio + Canvas2D 交互式视觉工作室《Studio 93 · 多层拟音冲击波合成器 (48kHz Stereo WAV) · Foley Impact Synthesizer》：四层物理建模拟音冲击波合成器（次低频重击/金属共振/玻璃脆裂/呼啸尾音），附双通道波形与包络示波器、自动峰值时间 sync_peak_sec 测算及 48kHz Stereo WAV 导出。",
+  "summary_en": "Zero-CDN offline WebAudio + Canvas2D interactive studio (Studio 93 · 多层拟音冲击波合成器 (48kHz Stereo WAV) · Foley Impact Synthesizer): Four-layer procedural WebAudio foley and cinematic impact synthesizer (Sub-Boom, Metallic Ring, Glass Crack, Whoosh Tail) with live dual scope, sync_peak_sec readout and 48kHz stereo WAV export.",
+  "ai_director_notes_zh": "内置 16 个调参控件与 7 个操作按钮（如：预告片重锤, 刃器交鸣, 晶壁碎裂, 转场呼啸, 试听冲击波, 导出 JSON），支持 48kHz Stereo WAV Export, Foley Patch JSON, Real-Time Audition。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 93 · 多层拟音冲击波合成器 (48kHz Stereo WAV) · Foley Impact Synthesizer」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["冲击张力", "音效设计", "零CDN离线"],
+  "scene_tags": ["转场重击", "拟音合成", "卡点SFX"],
+  "genre_fit": ["AI短剧", "预告片", "科幻短片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_93_foley_impact_layer_synthesizer.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13910,
+    "line_count": 197,
+    "html_title": "Studio 93 · 多层拟音冲击波合成器 (48kHz Stereo WAV) · Foley Impact Synthesizer",
+    "render_engine": "WebAudio + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 16,
+    "button_count": 7,
+    "sample_buttons": ["预告片重锤", "刃器交鸣", "晶壁碎裂", "转场呼啸", "试听冲击波", "导出 JSON", "导出 48kHz WAV"],
+    "export_capabilities": ["48kHz Stereo WAV Export", "Foley Patch JSON", "Real-Time Audition"]
+  }
+}

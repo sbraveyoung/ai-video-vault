@@ -1,0 +1,218 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_97_gothic_cathedral_candle_mystery_16x9",
+  "title_zh": "哥特教堂烛影悬疑（16:9）",
+  "title_en": "Gothic Cathedral Candlelight Mystery (16:9)",
+  "genre": "gothic_mystery_16x9",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「哥特教堂烛影悬疑（16:9）」（16:9，约 14.73s），联动 18 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Gothic Cathedral Candlelight Mystery (16:9)' (16:9, ~14.73s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_129_微距悬疑烛光暗暖调_MacroMysteryCandlelight.cube",
+    "intensity": 0.6
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_12_candlelit_gothic_cathedral_16x9_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_06_深红丝绒剧院幕布_CrimsonVelvetCurtains_16x9.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_16_victorian_apothecary_room_16x9_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_20_上下弹性电影宽银幕开合遮罩_ElasticCinemaBandOpen_16x9_4s.mp4",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+      "duration": 3.0,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_36_横屏暖烛余烬柔光微风转场套件_CandleEmberSoftBloom_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_199_壁炉暗红余烬星火特写_16x9_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_15_横屏猩红定格冲击悬念边框_CrimsonCliffhanger_16x9_4s.mp4",
+      "duration": 3.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_16_熔岩余烬灼光框底板_MoltenEmberFrame_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 0.3,
+      "end": 3.4,
+      "opacity": 0.75
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_06_剪报荧光笔划亮摘录框_NewspaperHighlighterSweep_16x9.webm",
+      "mode": "auto",
+      "start": 7.4,
+      "end": 11.4,
+      "opacity": 0.95
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_12_琥珀灯火大光圈虚化边_AmberBokehEdge_16x9.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.73,
+      "opacity": 0.7,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_12_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.73,
+      "opacity": 0.3,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_09_true_crime_investigation_100bpm_Fsharpm_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_09_true_crime_investigation_100bpm_Fsharpm_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_14_mahogany_study_library_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_09_true_crime_investigation_100bpm_Fsharpm_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 14.73
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_09_true_crime_investigation_100bpm_Fsharpm_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 14.73
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_30_烛火气流轻扑熄灭_CandleFlameAirPuffExtinguish.wav",
+        "at": 3.4,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_66_落地摆钟深沉单响报时_GrandfatherClockDeepChime.wav",
+        "at": 7.0,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_12_反转寂静真空急刹_PlotTwistVacuumCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_17_古董木箱吱呀开启_AntiqueChestCreakOpen.wav",
+        "at": 11.0,
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_15_幽秘玻璃琴悬疑和弦_HauntingGlassHarmonicaMysteryChord.wav",
+        "at": 13.43,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_17_影评黑底金框章节卡_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.61,
+        "style": "Main",
+        "text": "烛海教堂 · 午夜钟声"
+      },
+      {
+        "start": 3.96,
+        "end": 7.17,
+        "style": "Main",
+        "text": "维多利亚药房 · 毒瓶失踪"
+      },
+      {
+        "start": 7.52,
+        "end": 10.72,
+        "style": "Main",
+        "text": "壁炉余烬 · 灰中残信"
+      },
+      {
+        "start": 11.07,
+        "end": 14.28,
+        "style": "Main",
+        "text": "猩红定格 · 凶手是谁"
+      }
+    ]
+  }
+}

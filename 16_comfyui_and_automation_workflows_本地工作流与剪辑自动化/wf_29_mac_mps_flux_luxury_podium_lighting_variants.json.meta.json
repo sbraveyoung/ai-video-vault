@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_wf_29_mac_mps_flux_luxury_podium_lighting_variants",
+  "file_name": "wf_29_mac_mps_flux_luxury_podium_lighting_variants.json",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_29_mac_mps_flux_luxury_podium_lighting_variants.json",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "comfyui_workflow_json",
+  "asset_type": "comfyui_workflow",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Apple Silicon (Mac MPS) Flux.1-Dev 高奢商业产品展台三套同机位灯光变体工作流（22 节点 / 37 连线）：以 19_ 展台深度图为几何约束，一次并发渲染香槟暖金/黑曜聚光/卡拉拉玉石三套像素对齐布光底板。",
+  "summary_en": "Apple Silicon MPS Flux.1-Dev GGUF luxury commercial product podium lighting variation workflow (22 nodes, 37 links) using shared Depth ControlNet geometry from category 19_ plates to output three pixel-locked lighting setups (Champagne Gold, Obsidian Rim, Carrara Diffused).",
+  "ai_director_notes_zh": "三路 KSampler 共享同一深度图与固定种子 29100011，产出的三套布光底板展台轮廓分毫不差，后期在剪辑软件中直接叠化即可实现酷炫的产品展台瞬切变光效果。",
+  "when_to_use_zh": "为电商/高奢品牌单品一次性产出多套不同色温与材质氛围的空置展台底板以供 A/B 投放测试时使用。",
+  "avoid_when_zh": "三路并行渲染会依次占用较多 MPS 计算时间；若仅需单套方案可临时静音另外两路 SaveImage 分支。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["高奢商业", "棚拍布光", "像素对齐", "自动化流水线"],
+  "scene_tags": [
+    "产品展台",
+    "无影弧形棚",
+    "大理石台面",
+    "电商TVC",
+    "Flux",
+    "高奢商业布光",
+    "19_台面",
+    "Depth ControlNet",
+    "Mac MPS",
+    "luxury product podium",
+    "studio lighting variants",
+    "category 19",
+    "MPS"
+  ],
+  "genre_fit": ["商业广告", "电商带货", "品牌TVC", "美妆珠宝"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_29_mac_mps_flux_luxury_podium_lighting_variants.json' in local Mac MPS ComfyUI (http://127.0.0.1:8188)"
+  },
+  "measured_tech": {
+    "file_size_bytes": 13970,
+    "format": "comfyui_ui_workflow_json",
+    "backend": "apple_silicon_mps",
+    "node_count": 22,
+    "link_count": 37,
+    "node_types": [
+      "UnetLoaderGGUF",
+      "DualCLIPLoader",
+      "VAELoader",
+      "ControlNetLoader",
+      "LoadImage",
+      "DepthAnythingV2Preprocessor",
+      "CLIPTextEncodeFlux",
+      "ControlNetApplySD3",
+      "EmptySD3LatentImage",
+      "KSampler",
+      "VAEDecodeTiled",
+      "SaveImage"
+    ],
+    "referenced_models": [
+      "Flux/flux1-dev-Q6_K.gguf",
+      "clip_l.safetensors",
+      "t5xxl_fp16.safetensors",
+      "ae.safetensors",
+      "Flux/flux-depth-controlnet-v3.safetensors",
+      "depth_anything_v2_vitl.pth"
+    ]
+  }
+}

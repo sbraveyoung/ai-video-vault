@@ -1,0 +1,201 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "pub_profile_04_wechat_channels_16x9",
+  "platform": "wechat_channels",
+  "platform_zh": "微信视频号",
+  "title_zh": "微信视频号 16:9 中视频高码率交付档",
+  "title_en": "WeChat Channels 16:9 Mid-Video High-Bitrate Delivery",
+  "use_case_zh": "5–30 分钟知识/纪录/财经横屏中视频",
+  "use_case_en": "5-30 min horizontal explainer, documentary and finance videos",
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9"
+  },
+  "fps": 30,
+  "fps_mode": "cfr",
+  "container": "mp4",
+  "faststart": true,
+  "codec": "h264",
+  "encoder": "libx264",
+  "codec_profile": "high",
+  "codec_level": "4.1",
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_trc": "bt709",
+  "color_range": "tv",
+  "rate_control": {
+    "mode": "crf_capped_vbv",
+    "crf": 18,
+    "preset": "slow"
+  },
+  "target_video_bitrate_kbps": 8000,
+  "maxrate_kbps": 12000,
+  "bufsize_kbps": 24000,
+  "gop": {
+    "keyint_frames": 60,
+    "min_keyint_frames": 30,
+    "keyint_sec": 2.0,
+    "closed_gop": true,
+    "bframes": 2
+  },
+  "audio_codec": "aac",
+  "audio_profile": "LC",
+  "audio_sr_hz": 48000,
+  "audio_channels": 2,
+  "audio_bitrate_kbps": 192,
+  "target_lufs": -16.0,
+  "lufs_tolerance_lu": 1.0,
+  "true_peak_dbtp": -1.5,
+  "lra_max_lu": 11,
+  "min_duration_sec": 3,
+  "max_duration_sec": 3600,
+  "max_file_size_mb": 4096,
+  "active_image_bbox_px": null,
+  "ui_safe_bbox_px": [
+    100,
+    176,
+    1600,
+    716
+  ],
+  "ui_danger_zones_px": [
+    {
+      "label": "bottom_player_bar",
+      "bbox": [
+        0,
+        920,
+        1920,
+        160
+      ]
+    }
+  ],
+  "safezone_guide_assets": [
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_05_微信视频号16比9横屏安全区_WeChatChannels_16x9.png",
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_06_微信视频号4比3横屏封面裁切参考_WeChat4x3Crop_16x9.png"
+  ],
+  "cover_spec": {
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "format": "jpg",
+    "max_kb": 2048,
+    "title_safe_bbox_px": [
+      100,
+      176,
+      1600,
+      716
+    ],
+    "secondary_crops": [
+      {
+        "label": "feed_card_4x3",
+        "bbox": [
+          240,
+          0,
+          1440,
+          1080
+        ]
+      }
+    ],
+    "frame_template_assets": [
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_32_悬疑红警胶片边框_SuspenseRedAlert_16x9.png",
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_36_科技霓虹青赛博角标边框_TechNeonCyanCyber_16x9.png",
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_44_纪录片哑光板岩暗角边框_DocumentaryMatteSlate_16x9.png"
+    ],
+    "min_title_px": 48
+  },
+  "subtitle_policy": {
+    "preferred": "soft_srt_plus_optional_hard",
+    "font_px": 48,
+    "max_chars_per_line_zh": 22,
+    "max_lines": 2,
+    "baseline_y_px": 960,
+    "outline_px": 3,
+    "notes_zh": "横屏长视频优先上传 SRT 软字幕（可检索、可关闭、可翻译），仅片头钩子硬烧。"
+  },
+  "title_spec": {
+    "max_chars_zh": 1000,
+    "max_chars_en": 1000,
+    "max_hashtags": 3,
+    "recommended_chars_zh": 30
+  },
+  "chapter_spec": {
+    "supported": "description_timeline",
+    "format": "MM:SS 标题",
+    "first_timestamp": "00:00",
+    "min_chapters": 2,
+    "min_chapter_sec": 15,
+    "notes_zh": "视频号以描述区时间轴文本呈现分段导航，不依赖原生章节能力。"
+  },
+  "qc_thresholds": {
+    "bitrate_ceiling_kbps": 16200,
+    "bitrate_floor_kbps": 2000,
+    "fps_tolerance": 0.02,
+    "max_keyint_sec": 2.15,
+    "require_faststart": true,
+    "require_bt709_tv": true,
+    "reject_full_range_yuvj": true
+  },
+  "compliance": {
+    "contains_people_allowed": false,
+    "contains_vocals_in_library_assets": false,
+    "zero_copyright_audio_required": true,
+    "no_fake_brand_or_efficacy_claims": true,
+    "ai_generated_label_required": true
+  },
+  "ffmpeg_args": [
+    "-c:v",
+    "libx264",
+    "-profile:v",
+    "high",
+    "-level:v",
+    "4.1",
+    "-preset",
+    "slow",
+    "-crf",
+    "18",
+    "-maxrate",
+    "12000k",
+    "-bufsize",
+    "24000k",
+    "-g",
+    "60",
+    "-keyint_min",
+    "30",
+    "-bf",
+    "2",
+    "-flags",
+    "+cgop",
+    "-pix_fmt",
+    "yuv420p",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-colorspace",
+    "bt709",
+    "-color_range",
+    "tv",
+    "-r",
+    "30",
+    "-fps_mode",
+    "cfr",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    "-movflags",
+    "+faststart"
+  ],
+  "ffmpeg_vf_reference": "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+  "ffmpeg_af_single_pass_reference": "loudnorm=I=-16.0:TP=-1.5:LRA=11,aresample=48000",
+  "ffmpeg_cmd_example": "/opt/homebrew/bin/ffmpeg -y -i master.mp4 -vf \"scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709\" -af \"loudnorm=I=-16.0:TP=-1.5:LRA=11,aresample=48000\" -c:v libx264 -profile:v high -level:v 4.1 -preset slow -crf 18 -maxrate 12000k -bufsize 24000k -g 60 -keyint_min 30 -bf 2 -flags +cgop -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -r 30 -fps_mode cfr -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart out_wechat_channels_16x9.mp4",
+  "notes_zh": "竖屏信息流中横屏视频会被上下留黑缩小显示，字幕字号需 ≥48px；封面 4:3 卡片裁掉左右各 240px。",
+  "notes_en": "Horizontal videos are letterboxed in the vertical feed: subtitles >= 48 px; 4:3 card crops 240 px each side.",
+  "disclaimer_zh": "平台规则动态调整：本档为本库内部交付基线（2026-12 复核），上传前以平台官方创作者后台实时说明为准；本文件不代表任何平台官方背书。",
+  "disclaimer_en": "House delivery baseline (reviewed 2026-12). Platform rules change; always confirm in the official creator console. Not endorsed by any platform."
+}

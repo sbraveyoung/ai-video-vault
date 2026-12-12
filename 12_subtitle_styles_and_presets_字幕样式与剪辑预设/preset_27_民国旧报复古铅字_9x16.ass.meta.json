@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_27_ass",
+  "file_name": "preset_27_民国旧报复古铅字_9x16.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_27_民国旧报复古铅字_9x16.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「民国旧报复古铅字」，画布 1080x1920，含 3 套样式（Main/Sub/Accent，主字体 Songti SC 58px）与 5 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'republic_vintage_press' (preset_27_民国旧报复古铅字_9x16), PlayRes 1080x1920, 3 styles (Songti SC 58px), 5 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：民国旧报复古铅字字幕（9:16 竖屏）。支持直接传给 ai_timeline_renderer.py subtitles.path 或供 libass / srt_to_ass_kinetic_upgrader.py 复用样式与动效标签。",
+  "when_to_use_zh": "适配民国旧闻、历史档案解读与复古竖屏短剧，泛黄报纸米白宋体配朱砂印红强调，避开抖音底部互动安全区。",
+  "avoid_when_zh": "画布锁定为 9:16（1080x1920），烧录前确认目标画幅匹配且本机可用 Songti SC 字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["民国复古", "铅字油墨", "朱砂报眉", "历史人文"],
+  "scene_tags": ["字幕动效", "9:16", "republic_vintage_press"],
+  "genre_fit": ["历史人文", "民国悬疑", "书单文化", "复古短剧"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"subtitles='12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_27_民国旧报复古铅字_9x16.ass'\" -c:v libx264 -pix_fmt yuv420p -c:a copy sub_burned.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1537,
+    "comment_title": "Universal Kinetic Subtitle Preset: 民国旧报复古铅字字幕（9:16 竖屏）",
+    "slug": "republic_vintage_press",
+    "play_res_x": 1080,
+    "play_res_y": 1920,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "Songti SC",
+        "fontsize": "58",
+        "primary_colour": "&H00C9E5F2",
+        "outline_colour": "&H0012171E",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "Songti SC",
+        "fontsize": "38",
+        "primary_colour": "&H00A7C6DC",
+        "outline_colour": "&H0012171E",
+        "alignment": "2"
+      },
+      {
+        "name": "Accent",
+        "font": "Songti SC",
+        "fontsize": "64",
+        "primary_colour": "&H002B3BC9",
+        "outline_colour": "&H00DCEAF4",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 5
+  }
+}

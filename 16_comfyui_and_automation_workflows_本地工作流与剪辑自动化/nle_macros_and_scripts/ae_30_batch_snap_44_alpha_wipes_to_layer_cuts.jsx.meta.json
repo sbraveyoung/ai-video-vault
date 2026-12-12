@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_30_batch_snap_44_alpha_wipes_to_layer_cuts",
+  "file_name": "ae_30_batch_snap_44_alpha_wipes_to_layer_cuts.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_30_batch_snap_44_alpha_wipes_to_layer_cuts.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_30_batch_snap_44_alpha_wipes_to_layer_cuts.jsx`（严格 ES3/ES5）：自动扫描当前合成所选连续镜头图层的硬切边界（去重排序并帧对齐），读取 44_ 真透明全遮挡转场 .meta.json 中的 visual_cut_peak_sec / opaque_peak_sec，批量在所有切点上方精准骑跨铺设转场层并打点标记。",
+  "summary_en": "Adobe After Effects ExtendScript (strict ES3/ES5) scanning selected layers' edit cuts, parsing a category 44_ true-alpha opaque wipe's .meta.json peak timestamp, and batch-placing frame-snapped wipe instances so the 100% opaque frame lands squarely on every underlying cut.",
+  "ai_director_notes_zh": "内置 0.20s 去重窗口防止叠层微差产生重复转场，自动将每个转场置顶并按合成帧率取整对齐，同步写下 44_ALPHA_OPAQUE_PEAK 合成标记便于后期接音效挥动高潮。",
+  "when_to_use_zh": "文旅混剪、产品展示、快闪集锦中选中 5–20 个串接空镜图层需要一键批量铺满 44_ 实体遮挡转场时运行。",
+  "avoid_when_zh": "若所选图层彼此完全重叠同起同止而无内部硬切点，脚本会提示未检测到有效切点并安全退出。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["高效批铺", "帧级精准", "无缝换景", "蒙太奇利器"],
+  "scene_tags": [
+    "硬切跨接",
+    "全遮挡转场",
+    "批量剪辑",
+    "AE脚本",
+    "After Effects",
+    "ExtendScript",
+    "44_真透明转场",
+    "批量切点对齐",
+    "全遮挡主峰",
+    "快剪蒙太奇",
+    "category 44 alpha wipes",
+    "batch cut snapping",
+    "opaque peak sync"
+  ],
+  "genre_fit": ["文旅混剪", "综艺片花", "品牌集锦", "短视频快闪"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_30_batch_snap_44_alpha_wipes_to_layer_cuts.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5139,
+    "line_count": 135,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库",
+    "functions": ["parseJsonSafe", "readSidecarJson", "dedupeAndSortTimes", "snapAlphaWipesToCuts"]
+  }
+}

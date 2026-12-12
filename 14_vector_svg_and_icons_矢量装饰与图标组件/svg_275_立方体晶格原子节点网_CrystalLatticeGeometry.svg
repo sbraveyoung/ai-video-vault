@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Isometric Body-Centered Cubic Crystal Lattice Geometry</title>
+  <defs>
+    <linearGradient id="lat275" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <radialGradient id="atom275" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </radialGradient>
+    <radialGradient id="core275" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </radialGradient>
+  </defs>
+  <!-- Rear Isometric Unit-Cell Lattice Edges (Dashed) -->
+  <g stroke="#64748B" stroke-width="3.5" stroke-dasharray="10 8">
+    <line x1="256" y1="68" x2="256" y2="256"/>
+    <line x1="256" y1="256" x2="94" y2="350"/>
+    <line x1="256" y1="256" x2="418" y2="350"/>
+  </g>
+  <!-- Internal Body-Center Diagonal Covalent Bonds -->
+  <g stroke="#F59E0B" stroke-width="3" opacity="0.8">
+    <line x1="256" y1="256" x2="94" y2="162"/>
+    <line x1="256" y1="256" x2="418" y2="162"/>
+    <line x1="256" y1="256" x2="256" y2="444"/>
+  </g>
+  <!-- Front Isometric Cubic Lattice Outer Frame -->
+  <polygon points="256,68 418,162 418,350 256,444 94,350 94,162" stroke="url(#lat275)" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M94 162 L256 256 L418 162 M256 256 V444" stroke="url(#lat275)" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Mid-Plane Hexagonal Coordination Ring -->
+  <polygon points="175,115 337,115 418,256 337,397 175,397 94,256" stroke="#818CF8" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.65"/>
+  <!-- Corner & Body-Centered Lattice Atomic Nodes -->
+  <g stroke="#E0F2FE" stroke-width="2.5">
+    <circle cx="256" cy="68" r="18" fill="url(#atom275)"/>
+    <circle cx="418" cy="162" r="18" fill="url(#atom275)"/>
+    <circle cx="418" cy="350" r="18" fill="url(#atom275)"/>
+    <circle cx="256" cy="444" r="18" fill="url(#atom275)"/>
+    <circle cx="94" cy="350" r="18" fill="url(#atom275)"/>
+    <circle cx="94" cy="162" r="18" fill="url(#atom275)"/>
+    <circle cx="256" cy="256" r="26" fill="url(#core275)" stroke="#FEF3C7" stroke-width="3.5"/>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Compound-Interest Exponential Step-Growth Bars (16x9): principal vs compounded interest vs simple-interest line</title>
+  <defs>
+    <linearGradient id="prin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748B"/><stop offset="1" stop-color="#334155"/></linearGradient>
+    <linearGradient id="intr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#FDE047"/></linearGradient>
+    <linearGradient id="glowLine" x1="0" x2="1"><stop offset="0" stop-color="#86EFAC"/><stop offset="1" stop-color="#FACC15"/></linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FACC15" stop-opacity="0.35"/><stop offset="1" stop-color="#FACC15" stop-opacity="0"/></linearGradient>
+    <clipPath id="reveal"><rect x="200" y="100" width="0" height="900"><animate attributeName="width" values="0;0;1500;1500;0" keyTimes="0;0.04;0.8;0.94;1" dur="10s" repeatCount="indefinite"/></rect></clipPath>
+    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <rect x="120" y="80" width="1680" height="940" rx="36" fill="#0A0F1A" fill-opacity="0.62" stroke="#1E293B" stroke-width="3"/>
+  <g stroke="#1E293B" stroke-width="2"><path d="M220 860H1700M220 700H1700M220 540H1700M220 380H1700M220 220H1700"/></g>
+  <path d="M220 160V940H1700" fill="none" stroke="#94A3B8" stroke-width="4"/>
+
+  <g fill="url(#prin)">
+    <rect x="260" y="870" width="70" height="70" rx="5"/><rect x="380" y="870" width="70" height="70" rx="5"/>
+    <rect x="500" y="870" width="70" height="70" rx="5"/><rect x="620" y="870" width="70" height="70" rx="5"/>
+    <rect x="740" y="870" width="70" height="70" rx="5"/><rect x="860" y="870" width="70" height="70" rx="5"/>
+    <rect x="980" y="870" width="70" height="70" rx="5"/><rect x="1100" y="870" width="70" height="70" rx="5"/>
+    <rect x="1220" y="870" width="70" height="70" rx="5"/><rect x="1340" y="870" width="70" height="70" rx="5"/>
+    <rect x="1460" y="870" width="70" height="70" rx="5"/><rect x="1580" y="870" width="70" height="70" rx="5"/>
+  </g>
+
+  <g fill="url(#intr)">
+    <g transform="translate(260 866) scale(1 -1)"><rect width="70" rx="5" height="0"><animate attributeName="height" values="0;0;15;15;0" keyTimes="0;0.04;0.1;0.94;1" dur="10s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(380 866) scale(1 -1)"><rect width="70" rx="5" height="0"><animate attributeName="height" values="0;0;34;34;0" keyTimes="0;0.1;0.16;0.94;1" dur="10s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(500 866) scale(1 -1)"><rect width="70" rx="5" height="0"><animate attributeName="height" values="0;0;57;57;0" keyTimes="0;0.16;0.22;0.94;1" dur="10s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(620 866) scale(1 -1)"><rect width="70" rx="5" height="0"><animate attributeName="height" values="0;0;85;85;0" keyTimes="0;0.22;0.28;0.94;1" dur="10s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(740 866) scale(1 -1)"><rect width="70" rx="5" height="0"><animate attributeName="height" values="0;0;119;119;0" keyTimes="0;0.28;0.34;0.94;1" dur="10s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(860 866) scale(1 -1)"><rect width="70" rx="5" height="0"><animate attributeName="height" values="0;0;161;161;0" keyTimes="0;0.34;0.4;0.94;1" dur="10s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(980 866) scale(1 -1)"><rect width="70" rx="5" height="0"><animate attributeName="height" values="0;0;212;212;0" keyTimes="0;0.4;0.46;0.94;1" dur="10s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(1100 866) scale(1 -1)"><rect width="70" rx="5" height="0"><animate attributeName="height" values="0;0;274;274;0" keyTimes="0;0.46;0.52;0.94;1" dur="10s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(1220 866) scale(1 -1)"><rect width="70" rx="5" height="0"><animate attributeName="height" values="0;0;349;349;0" keyTimes="0;0.52;0.58;0.94;1" dur="10s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(1340 866) scale(1 -1)"><rect width="70" rx="5" height="0"><animate attributeName="height" values="0;0;441;441;0" keyTimes="0;0.58;0.64;0.94;1" dur="10s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(1460 866) scale(1 -1)"><rect width="70" rx="5" height="0"><animate attributeName="height" values="0;0;554;554;0" keyTimes="0;0.64;0.7;0.94;1" dur="10s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(1580 866) scale(1 -1)"><rect width="70" rx="5" height="0"><animate attributeName="height" values="0;0;691;691;0" keyTimes="0;0.7;0.76;0.94;1" dur="10s" repeatCount="indefinite"/></rect></g>
+  </g>
+
+  <g clip-path="url(#reveal)">
+    <path d="M295 855 L415 836 L535 813 L655 785 L775 751 L895 709 L1015 658 L1135 596 L1255 521 L1375 429 L1495 316 L1615 179 L1615 940 L295 940 Z" fill="url(#area)"/>
+    <path d="M295 855 L1615 685" fill="none" stroke="#94A3B8" stroke-width="4" stroke-dasharray="14 12"/>
+    <path id="cmp" d="M295 855 L415 836 L535 813 L655 785 L775 751 L895 709 L1015 658 L1135 596 L1255 521 L1375 429 L1495 316 L1615 179" fill="none" stroke="url(#glowLine)" stroke-width="7" stroke-linejoin="round" filter="url(#gl)"/>
+    <g fill="#FEF9C3">
+      <circle cx="295" cy="855" r="9"/><circle cx="535" cy="813" r="9"/><circle cx="775" cy="751" r="9"/>
+      <circle cx="1015" cy="658" r="9"/><circle cx="1255" cy="521" r="9"/><circle cx="1495" cy="316" r="9"/>
+    </g>
+  </g>
+
+  <circle cx="1615" cy="179" r="18" fill="none" stroke="#FACC15" stroke-width="5" opacity="0">
+    <animate attributeName="r" values="14;14;48;14" keyTimes="0;0.78;0.9;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.78;0.82;0.94;1" dur="10s" repeatCount="indefinite"/>
+  </circle>
+
+  <path d="M1615 685 V200" stroke="#FACC15" stroke-width="3" stroke-dasharray="6 8" opacity="0">
+    <animate attributeName="opacity" values="0;0;0.9;0.9;0" keyTimes="0;0.8;0.84;0.94;1" dur="10s" repeatCount="indefinite"/>
+  </path>
+
+  <g transform="translate(280 150)">
+    <rect width="300" height="110" rx="18" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+    <rect x="24" y="28" width="40" height="18" rx="4" fill="url(#prin)"/><rect x="84" y="30" width="180" height="14" rx="7" fill="#334155"/>
+    <rect x="24" y="64" width="40" height="18" rx="4" fill="url(#intr)"/><rect x="84" y="66" width="180" height="14" rx="7" fill="#334155"/>
+    <rect x="84" y="66" width="0" height="14" rx="7" fill="#4ADE80"><animate attributeName="width" values="0;180;180;0" keyTimes="0;0.76;0.94;1" dur="10s" repeatCount="indefinite"/></rect>
+  </g>
+</svg>

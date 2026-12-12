@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_106",
+  "file_name": "studio_106_alpha_opaque_wipe_transition_lab.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_106_alpha_opaque_wipe_transition_lab.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 交互式转场工作室《Studio 106 · 全遮挡透明转场编舞台 (覆盖率监测 + Alpha WebM) · Opaque Wipe Transition Lab》：内置双开宫门、虹膜闸门、绸缎帷幕、六边蜂窝与水墨干笔 5 种遮挡转场，实时采样每帧不透明覆盖率并计算 visual_cut_peak_sec 安全切点，支持透明 VP9 WebM、Luma Matte 与 RGBA PNG 导出。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 106 · 全遮挡透明转场编舞台 (覆盖率监测 + Alpha WebM) · Opaque Wipe Transition Lab): Opaque-wipe transition choreographer featuring Palace Doors, Vault Blades, Silk Curtain, Hex Grid, and Ink Brush engines with live pixel coverage metering, visual_cut_peak_sec detection, and transparent WebM/PNG export.",
+  "ai_director_notes_zh": "内置 11 个调参控件与 11 个操作按钮（如：双开宫门 Palace、虹膜闸门 Vault、● 录制透明 WebM、⬇ 导出切点元数据 JSON），内置全程覆盖率曲线扫描器，自动标定 >=99% 全遮挡切镜窗口，确保转场叠加时硬切完全不可见。",
+  "when_to_use_zh": "需要制作带精确全遮挡安全切点（visual_cut_peak_sec）的透明通道 VP9 WebM 转场或黑白 Luma Matte 遮罩转场时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["全遮挡转场", "精准切点", "零CDN离线"],
+  "scene_tags": ["双开宫门转场", "VP9透明遮罩", "覆盖率曲线监测"],
+  "genre_fit": ["AI短剧", "国风视觉", "商业快剪"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_106_alpha_opaque_wipe_transition_lab.html' locally in Chrome/Safari to export transparent VP9 WebM/RGBA PNG transitions and visual_cut_peak_sec cue JSON."
+  },
+  "measured_tech": {
+    "file_size_bytes": 20210,
+    "line_count": 419,
+    "html_title": "Studio 106 · 全遮挡透明转场编舞台 (覆盖率监测 + Alpha WebM) · Opaque Wipe Transition Lab",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 11,
+    "button_count": 11,
+    "sample_buttons": ["▶ 播放转场", "◎ 跳转满屏遮挡帧", "⬇ 导出当前帧 RGBA PNG", "● 录制透明 WebM", "⬇ 导出切点元数据 JSON", "双开宫门 Palace"],
+    "export_capabilities": ["Transparent VP9 Alpha WebM", "Peak Frame RGBA PNG", "Transition Cut Peak Cue JSON"]
+  }
+}

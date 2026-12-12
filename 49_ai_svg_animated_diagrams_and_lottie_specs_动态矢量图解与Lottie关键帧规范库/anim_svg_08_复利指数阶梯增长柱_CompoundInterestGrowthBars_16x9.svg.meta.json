@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_08_compoundinterestgrowthbars_16x9",
+  "file_name": "anim_svg_08_复利指数阶梯增长柱_CompoundInterestGrowthBars_16x9.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_08_复利指数阶梯增长柱_CompoundInterestGrowthBars_16x9.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「复利指数阶梯增长柱状图」（16:9 横屏，viewBox `0 0 1920 1080`），含 17 个原生 SMIL 动画节点与 45 个矢量图元。十二期本金底座与复利增益堆叠柱状图，同屏对照单利虚线与复利面积曲线，清晰呈现时间复利剪刀差，适合横屏财经深度分析。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Compound-Interest Exponential Step-Growth Bars' (16:9 widescreen, viewBox '0 0 1920 1080', 17 SMIL animation elements, 45 vector primitives). 12-period stacked principal-vs-compound-interest chart contrasting linear simple interest with exponential curve and area fill for 16:9 finance videos.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1920 1080`，17 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 16:9 主轨。",
+  "when_to_use_zh": "用于复利效应、投资回报对比、指数级用户增长、商业营收复盘与财经知识科普视频。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "animated_data_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "增长势能", "理性专业", "金绿财商", "清晰直观"],
+  "scene_tags": ["财经解说", "商业增长", "数据汇报", "投资科普", "16:9 横屏包装"],
+  "genre_fit": ["商业财经", "知识中视频", "财商短视频", "企业汇报"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_16x9.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1920:1080[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_08.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6947,
+    "viewBox": "0 0 1920 1080",
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "animation_element_count": 17,
+    "smil_tag_breakdown": {
+      "animate": 17,
+      "animateTransform": 0,
+      "animateMotion": 0
+    },
+    "vector_element_count": 45,
+    "total_xml_nodes": 101,
+    "dominant_hex_colors": ["#FACC15", "#334155", "#1E293B", "#94A3B8", "#64748B", "#22C55E"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320" fill="none">
+  <title>Broadcast Timecode Precision Geometric Bracket Frame</title>
+  <defs>
+    <linearGradient id="tc287" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <!-- Heavy Left & Right Technical Timecode Brackets -->
+  <path d="M116 48 H44 V272 H116" stroke="url(#tc287)" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M684 48 H756 V272 H684" stroke="url(#tc287)" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Inner Precision Accent Brackets -->
+  <path d="M132 76 H76 V244 H132" stroke="#F59E0B" stroke-width="4"/>
+  <path d="M668 76 H724 V244 H668" stroke="#F59E0B" stroke-width="4"/>
+  <!-- Upper & Lower Timecode Rail Guides -->
+  <line x1="156" y1="62" x2="644" y2="62" stroke="#475569" stroke-width="3" stroke-dasharray="16 10"/>
+  <line x1="156" y1="258" x2="644" y2="258" stroke="#475569" stroke-width="3" stroke-dasharray="16 10"/>
+  <!-- Four-Segment HH:MM:SS:FF Pure Geometric Slot Placeholders & Colon Dots -->
+  <g stroke="#38BDF8" stroke-width="3.5" fill="#0EA5E9" fill-opacity="0.1">
+    <rect x="132" y="106" width="106" height="108" rx="10"/>
+    <rect x="276" y="106" width="106" height="108" rx="10"/>
+    <rect x="420" y="106" width="106" height="108" rx="10"/>
+    <rect x="564" y="106" width="106" height="108" rx="10" stroke="#F59E0B" fill="#F59E0B" fill-opacity="0.12"/>
+  </g>
+  <!-- Pure Geometric Colon Separators -->
+  <g fill="#F59E0B">
+    <circle cx="257" cy="140" r="7"/><circle cx="257" cy="180" r="7"/>
+    <circle cx="401" cy="140" r="7"/><circle cx="401" cy="180" r="7"/>
+    <circle cx="545" cy="140" r="7"/><circle cx="545" cy="180" r="7"/>
+  </g>
+  <!-- Top Center Red REC Status Tally -->
+  <circle cx="400" cy="62" r="10" fill="#EF4444" stroke="#FEE2E2" stroke-width="3"/>
+</svg>

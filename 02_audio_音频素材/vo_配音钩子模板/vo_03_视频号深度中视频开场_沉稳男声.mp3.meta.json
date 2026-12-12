@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "02_vo_03",
+  "file_name": "vo_03_视频号深度中视频开场_沉稳男声.mp3",
+  "relative_path": "02_audio_音频素材/vo_配音钩子模板/vo_03_视频号深度中视频开场_沉稳男声.mp3",
+  "category": "02_audio_音频素材",
+  "subcategory": "vo_配音钩子模板",
+  "asset_type": "audio_vo_template",
+  "license_tier": "Legacy-V1-Sample",
+  "summary_zh": "V1 中文人声配音钩子参考模板「视频号深度中视频开场·沉稳男声」（5.952s，含清晰中文口播人声），实测 RMS -27.15 dBFS / 峰值 -3.51 dBFS（主能量峰 0.565s）。",
+  "summary_en": "V1 Chinese voiceover hook template (vo, 5.952s, contains spoken vocals); measured RMS -27.15 dBFS, peak -3.51 dBFS.",
+  "ai_director_notes_zh": "人声主轨（推荐增益 -6.0 dB）：前置 80Hz 高通滤除闷响并做 3:1 轻度压缩，同步触发 BGM 轨侧链压缩降低 5-8 dB；仅用于需要中文样片旁白的演示或占位剪辑。",
+  "when_to_use_zh": "V1 样片快速组装、黄金 3 秒开场节奏测试、中视频口播配音响度基准参考。",
+  "avoid_when_zh": "含固定中文人声（contains_vocals=true），严禁误混入『纯音乐/无对白空镜』成片或其他剧本文案的正片中！",
+  "avoid_tags": ["contains_vocals_legacy"],
+  "narrative_role": "voiceover_hook",
+  "mood_tags": ["音画同步", "四轨标准", "即插即用"],
+  "scene_tags": ["vo", "后期混音", "情绪渲染"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "v1_vo_demo"],
+  "contains_people": false,
+  "contains_vocals": true,
+  "compositing": {
+    "mode": "audio_bus",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -6.0,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i video.mp4 -i '02_audio_音频素材/vo_配音钩子模板/vo_03_视频号深度中视频开场_沉稳男声.mp3' -filter_complex \"[1:a]highpass=f=80,volume=-6.0dB,acompressor=threshold=-18dB:ratio=3[vo];[0:a][vo]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map 0:v -map '[aout]' -c:v copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 35712,
+    "duration_sec": 5.952,
+    "sample_rate": 24000,
+    "channels": 1,
+    "audio_codec": "mp3",
+    "rms_db": -27.15,
+    "peak_db": -3.51,
+    "sync_peak_sec": 0.565,
+    "bpm": null,
+    "bar_duration_sec": null,
+    "section_cues_sec": null
+  }
+}

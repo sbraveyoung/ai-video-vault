@@ -1,0 +1,19 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 悬疑惊悚红黑冲击标题（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,STHeiti,82,&H003832E8,&H00ECEEF2,&H0008080A,&HAA000000,-1,0,0,0,100,100,6,0,1,7,5,5,64,64,120,1
+Style: Sub,STHeiti,70,&H00ECEEF2,&H003832E8,&H0008080A,&HAA000000,0,0,0,0,100,100,5,0,1,6,5,2,64,64,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:02.40,Main,,0,0,0,,{\fad(60,100)\fscx122\fscy122\t(0,110,\fscx100\fscy100)}[高能悬疑冲击主标题占位]
+Dialogue: 0,0:00:02.60,0:00:05.80,Sub,,0,0,0,,{\an2\marginv390\fad(80,80)\c&H00F2F0EE&}[暗黑推理压迫感字幕占位文本]
+Dialogue: 0,0:00:06.00,0:00:08.80,Main,,0,0,0,,{\fad(60,180)\fscx120\fscy120\t(0,100,\fscx100\fscy100)}[终极反转警示大字占位]

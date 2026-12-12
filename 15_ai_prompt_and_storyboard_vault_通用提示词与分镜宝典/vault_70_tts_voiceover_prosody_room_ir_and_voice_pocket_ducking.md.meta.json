@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_vault_70",
+  "file_name": "vault_70_tts_voiceover_prosody_room_ir_and_voice_pocket_ducking.md",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_70_tts_voiceover_prosody_room_ir_and_voice_pocket_ducking.md",
+  "category": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典",
+  "subcategory": "prompt_vault_md",
+  "asset_type": "prompt_vault_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "title_zh": "Vault 70 — AI 配音口播韵律气口、房间脉冲卷积与人声槽闪避全链路（`48_` + `36_` + `28_`）",
+  "title_en": "End-to-End TTS Voiceover Prosody, Room-IR Placement & Voice-Pocket Ducking",
+  "summary_zh": "AI 视频工业化实战大师手册《Vault 70 — AI 配音口播韵律气口、房间脉冲卷积与人声槽闪避全链路（`48_` + `36_` + `28_`）》，含 9 个章节、77 行、6 条量化对照表项、1 组实测工程命令与 5 处磁盘实盘核验路径，严格零人物/零人声合规。",
+  "summary_en": "Bilingual production-grade AI video masterclass handbook (End-to-End TTS Voiceover Prosody, Room-IR Placement & Voice-Pocket Ducking): 9 headings, 77 lines, 6 quantitative reference rows, 1 verified CLI/code pipelines, and 5 disk-verified asset references (zero-people/zero-vocals).",
+  "ai_director_notes_zh": "核心章节：Vault 70 — AI 配音口播韵律气口、房间脉冲卷积与人声槽闪避全链路（`48_` + `36_` + `28_`） / End-to-End TTS Voiceover Prosody, Room-IR Placement & Voice-Pocket Ducking / 一、为什么 90% 的 AI 配音听起来“像机器念稿”：三大声学与节奏病灶 / 二、题材口播语速（`48_`）× 房间脉冲响应（`36_`）× 人声槽配乐（`28_`）黄金配置表 / 三、人声干声处理与房间脉冲卷积（`afir`）四步工业链 / 四、实测 CLI 管线：卷积驻场 → 侧链人声槽闪避 → R128 母带验收 / Step 1: 用本库工具将干声卷积进木质书房 IR + 同步铺入书房 30s 空间底噪（先 --dry-run 校验）。内含实盘路径对照矩阵、定量声画参数标定与可直接执行的 FFmpeg/Python/ComfyUI 合成管线，严格零人物/零人声合规。",
+  "when_to_use_zh": "执行「Vault 70 — AI 配音口播韵律气口、房间脉冲卷积与人声槽闪避全链路（`48_` + `36_` + `28_`）」对应的声音设计、调色连续性、透明合成、多平台发布、回归测试或 Agent 编排任务时作为权威大师级工程手册查阅。",
+  "avoid_when_zh": "本文件为工程操作与导演工艺规范手册，非直接可播放媒体轨；运行内置 CLI 命令前请确认工作目录为素材库根目录。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["口播韵律", "空间卷积", "人声槽闪避"],
+  "scene_tags": ["TTS气口", "房间IR", "R128母带", "大师手册", "实盘核验", "零人物合规", "masterclass_handbook", "ffmpeg_workflow"],
+  "genre_fit": ["voiceover_mixing", "convolution_ir", "sidechain_ducking"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Masterclass playbook (15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_70_tts_voiceover_prosody_room_ir_and_voice_pocket_ducking.md); inspect outline via: grep '^#' '15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_70_tts_voiceover_prosody_room_ir_and_voice_pocket_ducking.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8060,
+    "line_count": 77,
+    "char_count": 5552,
+    "heading_count": 9,
+    "title": "Vault 70 — AI 配音口播韵律气口、房间脉冲卷积与人声槽闪避全链路（`48_` + `36_` + `28_`）",
+    "top_headings": [
+      "Vault 70 — AI 配音口播韵律气口、房间脉冲卷积与人声槽闪避全链路（`48_` + `36_` + `28_`）",
+      "End-to-End TTS Voiceover Prosody, Room-IR Placement & Voice-Pocket Ducking",
+      "一、为什么 90% 的 AI 配音听起来“像机器念稿”：三大声学与节奏病灶",
+      "二、题材口播语速（`48_`）× 房间脉冲响应（`36_`）× 人声槽配乐（`28_`）黄金配置表",
+      "三、人声干声处理与房间脉冲卷积（`afir`）四步工业链",
+      "四、实测 CLI 管线：卷积驻场 → 侧链人声槽闪避 → R128 母带验收",
+      "Step 1: 用本库工具将干声卷积进木质书房 IR + 同步铺入书房 30s 空间底噪（先 --dry-run 校验）"
+    ],
+    "table_rows": 6,
+    "code_blocks": 1,
+    "verified_disk_ref_count": 5
+  }
+}

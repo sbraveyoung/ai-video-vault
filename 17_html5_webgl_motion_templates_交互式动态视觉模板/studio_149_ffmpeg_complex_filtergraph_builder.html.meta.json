@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_149",
+  "file_name": "studio_149_ffmpeg_complex_filtergraph_builder.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_149_ffmpeg_complex_filtergraph_builder.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线可视化拖拽节点 FFmpeg 复杂滤镜图编译器《Studio 149 · 可视化拖拽节点 FFmpeg 复杂滤镜管线编译器 (macOS .sh / JSON) · FFmpeg Complex Filtergraph Builder》：在交互式节点画布上拖拽与端口连线编排 lut3d、gblur、format=gbrp screen 混合、alphamerge 遮罩、libvpx-vp9 透明叠层、afir 卷积混响与 loudnorm EBU R128 节点，自动编译严格遵循 BT.709 TV Range +faststart + 48kHz 母带规范的 macOS 可执行 .sh 脚本与节点图 JSON。",
+  "summary_en": "Zero-CDN offline visual drag-node FFmpeg complex-filtergraph composer (Studio 149 · FFmpeg Complex Filtergraph Builder): Interactive port-to-port Bezier node graph editor for lut3d, gblur, format=gbrp screen blend, alphamerge, libvpx-vp9 alpha overlay, afir convolution, and EBU R128 loudnorm, compiling ready-to-run macOS BT.709 TV .sh scripts and graph JSON.",
+  "ai_director_notes_zh": "内置 15 个模板与节点操作按钮（含短剧调色+光效+响度、LumaMatte 遮罩、VP9 真透明叠层、afir 卷积+R128 四大工业级母带模板），将手写易错的复杂 -filter_complex 链条转化为零失误可视化节点工程。",
+  "when_to_use_zh": "需要组合多路视频/透明 WebM/Luma 遮罩/LUT 与卷积混响音频生成复杂 FFmpeg -filter_complex 命令行，并确保严格符合本库 BT.709 TV 与 gbrp screen 合成纪律时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出可执行 .sh 脚本 / JSON，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["可视化节点图", "FFmpeg复杂滤镜", "BT709母带编译"],
+  "scene_tags": ["25类目滤镜链", "拖拽连线编辑器", "macOS可执行脚本"],
+  "genre_fit": ["AI自动剪辑管线", "影视后期批处理", "音画母带合成"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_149_ffmpeg_complex_filtergraph_builder.html' locally to wire FFmpeg filter_complex nodes and export ready-to-run macOS .sh scripts."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13717,
+    "line_count": 154,
+    "html_title": "Studio 149 · 可视化拖拽节点 FFmpeg 复杂滤镜管线编译器 (macOS .sh / JSON) · FFmpeg Complex Filtergraph Builder",
+    "render_engine": "HTML5 Canvas2D Node Graph + Shell Compiler",
+    "zero_cdn_offline": true,
+    "control_input_count": 1,
+    "button_count": 15,
+    "sample_buttons": ["📋 复制命令", "⬇ 导出 macOS .sh", "⬇ 导出节点 JSON", "短剧调色+光效+响度", "LumaMatte 遮罩", "VP9 真透明叠层"],
+    "export_capabilities": ["Executable macOS /opt/homebrew/bin/ffmpeg BT.709 + R128 .sh Script", "Visual Filtergraph Node Blueprint JSON"]
+  }
+}

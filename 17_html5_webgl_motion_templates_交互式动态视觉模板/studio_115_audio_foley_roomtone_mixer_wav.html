@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 115 · 四轨环境底噪与空间混响无缝混音台 (48kHz WAV Loop) · Audio Foley & Roomtone Mixer</title>
+<style>
+:root{--bg:#090c11;--panel:#121722;--line:#242e42;--txt:#e6edf7;--muted:#8a98b3;--acc:#34d399;--cyan:#38bdf8;--warn:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(52,211,153,.15);color:var(--acc);border:1px solid rgba(52,211,153,.38)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#1b2334;color:var(--txt);border:1px solid #2e3b55;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#243046}
+button.primary{background:linear-gradient(135deg,#059669,#0284c7);border:none;color:#fff}
+button.warn{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.45);color:var(--warn)}
+main{flex:1;display:grid;grid-template-columns:360px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0d121c;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:112px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range]{width:100%;accent-color:var(--acc)}
+select{background:#161e2e;color:var(--txt);border:1px solid #2b374e;border-radius:6px;padding:5px 7px;font-size:12px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.channels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ch{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:7px}
+.ch .hd{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}
+.ch .sub{font-size:10.5px;color:var(--muted)}
+.meter{height:8px;background:#0a0e16;border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#34d399,#38bdf8,#f59e0b)}
+.scope-box{flex:1;background:#06090e;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;display:flex}
+#scope{width:100%;height:100%;display:block}
+.foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 115 · 四轨环境底噪与空间混响无缝混音台</span>
+    <span class="tag">程序化 Foley · 人声槽 EQ · 48kHz 无缝循环 WAV</span>
+  </div>
+  <div class="btns">
+    <button id="btnPlay" class="primary">▶ 实时试听循环</button>
+    <button id="btnRender">↻ 离线渲染波形</button>
+    <button id="btnWav" class="warn">⬇ 导出 48kHz 无缝 WAV</button>
+    <button id="btnJson">⬇ 导出混音配方 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>经典声场预设 <span>ROOMTONE PRESETS</span></h3>
+      <div class="presets">
+        <button data-p="rainStudy">雨夜书房炉火</button>
+        <button data-p="office">极简空调底噪</button>
+        <button data-p="clockLab">深夜钟摆暗房</button>
+        <button data-p="storm">山间风声细雨</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>通道 4 切换与质感 <span>TEXTURE</span></h3>
+      <div class="row"><label>CH4 发生器</label><select id="ch4Mode">
+        <option value="wind">Wind 穿堂风声</option>
+        <option value="clock">Clock 机械钟摆 60BPM</option>
+      </select><span>MODE</span></div>
+      <div class="row"><label>雨滴/噼啪密度</label><input id="density" type="range" min="0.2" max="1.8" step="0.1" value="1.0"><span id="vDens">1.0×</span></div>
+      <div class="row"><label>高频柔和滤波</label><input id="tone" type="range" min="1200" max="11000" step="200" value="6200"><span id="vTone">6.2k</span></div>
+    </div>
+    <div class="card">
+      <h3>母带空间与循环规格 <span>MASTER &amp; LOOP</span></h3>
+      <div class="row"><label>无缝循环时长</label><select id="dur">
+        <option value="6">6.0 秒短循环</option>
+        <option value="10" selected>10.0 秒标准循环</option>
+        <option value="15">15.0 秒长循环</option>
+      </select><span>SEC</span></div>
+      <div class="row"><label>空间混响湿度</label><input id="revMix" type="range" min="0" max="75" step="1" value="28"><span id="vRev">28%</span></div>
+      <div class="row"><label>立体声展宽</label><input id="width" type="range" min="0" max="140" step="2" value="100"><span id="vWid">100%</span></div>
+      <div class="row"><label>人声槽 1–3.5k</label><select id="voicePocket">
+        <option value="1" selected>开启 (-3.4dB 防遮蔽口播)</option>
+        <option value="0">关闭 (全频段直出)</option>
+      </select><span>EQ</span></div>
+      <div class="row"><label>母带目标电平</label><input id="masterDb" type="range" min="-28" max="-8" step="1" value="-20"><span id="vDb">-20dB</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="channels">
+      <div class="ch">
+        <div class="hd"><span>CH1 · RAIN 雨声</span><span id="vC1" style="color:var(--cyan)">68%</span></div>
+        <div class="sub">粉噪雨幕 + 微雨滴瞬态</div>
+        <input id="c1" type="range" min="0" max="100" value="68">
+        <div class="row" style="grid-template-columns:46px 1fr 34px"><label>声像</label><input id="p1" type="range" min="-100" max="100" value="-18"><span id="vp1">-18</span></div>
+        <div class="meter"><i id="m1"></i></div>
+      </div>
+      <div class="ch">
+        <div class="hd"><span>CH2 · HVAC 室噪</span><span id="vC2" style="color:var(--cyan)">42%</span></div>
+        <div class="sub">棕噪暖通 + 房间空气底床</div>
+        <input id="c2" type="range" min="0" max="100" value="42">
+        <div class="row" style="grid-template-columns:46px 1fr 34px"><label>声像</label><input id="p2" type="range" min="-100" max="100" value="0"><span id="vp2">0</span></div>
+        <div class="meter"><i id="m2"></i></div>
+      </div>
+      <div class="ch">
+        <div class="hd"><span>CH3 · FIRE 炉火</span><span id="vC3" style="color:var(--cyan)">52%</span></div>
+        <div class="sub">低频温热涌动 + 木炭爆裂</div>
+        <input id="c3" type="range" min="0" max="100" value="52">
+        <div class="row" style="grid-template-columns:46px 1fr 34px"><label>声像</label><input id="p3" type="range" min="-100" max="100" value="24"><span id="vp3">+24</span></div>
+        <div class="meter"><i id="m3"></i></div>
+      </div>
+      <div class="ch">
+        <div class="hd"><span id="ch4Lbl">CH4 · WIND 风声</span><span id="vC4" style="color:var(--cyan)">26%</span></div>
+        <div class="sub">动态共振风啸 / 机械钟摆</div>
+        <input id="c4" type="range" min="0" max="100" value="26">
+        <div class="row" style="grid-template-columns:46px 1fr 34px"><label>声像</label><input id="p4" type="range" min="-100" max="100" value="-30"><span id="vp4">-30</span></div>
+        <div class="meter"><i id="m4"></i></div>
+      </div>
+    </div>
+    <div class="scope-box"><canvas id="scope" width="1100" height="430"></canvas></div>
+    <div class="foot">
+      <span id="measInfo" style="font-family:monospace;color:var(--acc)">48kHz Stereo · 1.5s 等功率头尾无缝交叠</span>
+      <span id="statusTxt">就绪 · 零外部音频文件纯 DSP 程序化合成</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const PRESETS={
+  rainStudy:{c1:72,c2:32,c3:58,c4:18,ch4Mode:'clock',density:1.1,tone:5800,revMix:32,width:108,masterDb:-20},
+  office:{c1:0,c2:82,c3:0,c4:12,ch4Mode:'clock',density:0.8,tone:3400,revMix:14,width:68,masterDb:-24},
+  clockLab:{c1:18,c2:46,c3:0,c4:76,ch4Mode:'clock',density:1.0,tone:7400,revMix:44,width:115,masterDb:-20},
+  storm:{c1:86,c2:25,c3:0,c4:78,ch4Mode:'wind',density:1.4,tone:6600,revMix:38,width:128,masterDb:-18}
+};
+let renderedBuf=null,audCtx=null,loopSrc=null,playing=false,playStart=0,rafId=0;
+
+function mkPrng(seed){
+  let s=seed>>>0;
+  return ()=>{s=(s*1664525+1013904223)>>>0;return (s/4294967296)*2-1;};
+}
+function getCfg(){
+  return {
+    c1:+$('c1').value/100,c2:+$('c2').value/100,c3:+$('c3').value/100,c4:+$('c4').value/100,
+    p1:+$('p1').value/100,p2:+$('p2').value/100,p3:+$('p3').value/100,p4:+$('p4').value/100,
+    ch4Mode:$('ch4Mode').value,density:+$('density').value,tone:+$('tone').value,
+    dur:+$('dur').value,revMix:+$('revMix').value/100,width:+$('width').value/100,
+    voicePocket:$('voicePocket').value==='1',masterDb:+$('masterDb').value
+  };
+}
+
+function synthSeamlessLoop(cfg){
+  const sr=48000,fadeSec=1.5,fadeN=Math.floor(sr*fadeSec);
+  const outN=Math.floor(sr*cfg.dur),rawN=outN+fadeN;
+  const rawL=new Float32Array(rawN),rawR=new Float32Array(rawN);
+  const r1=mkPrng(11501),r2=mkPrng(11502),r3=mkPrng(11503),r4=mkPrng(11504);
+
+  // Filter states
+  let b0=0,b1=0,b2=0,br=0,fLp=0,wLp1=0,wLp2=0,wBp=0,tLpL=0,tLpR=0;
+  let dropEnv=0,dropPh=0,dropF=2400,crkEnv=0,crkPh=0,crkF=3800;
+  const panG=(p)=>[Math.cos((p+1)*Math.PI*0.25),Math.sin((p+1)*Math.PI*0.25)];
+  const g1=panG(cfg.p1),g2=panG(cfg.p2),g3=panG(cfg.p3),g4=panG(cfg.p4);
+
+  // Tone LP alpha
+  const rc=1/(2*Math.PI*cfg.tone),alphaT=(1/sr)/(rc+1/sr);
+  // Subtle early reflection tap delays (samples)
+  const tapA=Math.floor(sr*0.029),tapB=Math.floor(sr*0.047),tapC=Math.floor(sr*0.073);
+
+  for(let i=0;i<rawN;i++){
+    const t=i/sr;
+    // CH1: Rain (pink bed + micro resonant droplets)
+    let s1=0;
+    if(cfg.c1>0.001){
+      const w=r1();
+      b0=0.997*b0+w*0.029;b1=0.985*b1+w*0.032;b2=0.950*b2+w*0.048;
+      if(Math.abs(r1())>1-0.00045*cfg.density){dropEnv=0.45+0.35*Math.abs(r1());dropF=1600+Math.abs(r1())*3200;}
+      dropPh+=2*Math.PI*dropF/sr;
+      const drop=Math.sin(dropPh)*dropEnv;dropEnv*=0.992;
+      s1=((b0+b1+b2+w*0.06)*0.75+drop*0.35)*cfg.c1;
+    }
+    // CH2: HVAC Roomtone (brown noise + damped 60/120Hz duct hum)
+    let s2=0;
+    if(cfg.c2>0.001){
+      br=(br+r2()*0.025)*0.996;
+      const hum=Math.sin(2*Math.PI*60*t)*0.055+Math.sin(2*Math.PI*120*t)*0.024;
+      s2=(br*1.8+hum)*cfg.c2;
+    }
+    // CH3: Fireplace (warm rumble + high-Q crackle bursts)
+    let s3=0;
+    if(cfg.c3>0.001){
+      fLp=fLp+(r3()-fLp)*0.014;
+      if(Math.abs(r3())>1-0.00028*cfg.density){crkEnv=0.65+0.35*Math.abs(r3());crkF=2600+Math.abs(r3())*4200;}
+      crkPh+=2*Math.PI*crkF/sr;
+      const crk=(r3()*0.6+Math.sin(crkPh)*0.4)*crkEnv;crkEnv*=0.985;
+      s3=(fLp*2.8+crk*0.55)*cfg.c3;
+    }
+    // CH4: Wind OR 60BPM Mechanical Clock
+    let s4=0;
+    if(cfg.c4>0.001){
+      if(cfg.ch4Mode==='wind'){
+        const mod=0.5+0.5*Math.sin(2*Math.PI*(t/cfg.dur)*2.0);
+        const cut=0.015+mod*0.055;
+        wLp1+=cut*(r4()-wLp1);wLp2+=cut*0.5*(wLp1-wLp2);
+        wBp=wLp1-wLp2;
+        s4=(wBp*(2.2+mod*2.4))*cfg.c4;
+      }else{
+        const beatFrac=(t%1.0);
+        const isTick=Math.floor(t)%2===0;
+        if(beatFrac<0.018){
+          const env=Math.exp(-beatFrac*240);
+          const f=isTick?2450:1920;
+          s4=(Math.sin(2*Math.PI*f*beatFrac)*0.7+r4()*0.35)*env*0.95*cfg.c4;
+        }
+      }
+    }
+
+    let L=s1*g1[0]+s2*g2[0]+s3*g3[0]+s4*g4[0];
+    let R=s1*g1[1]+s2*g2[1]+s3*g3[1]+s4*g4[1];
+    // Stereo M/S width
+    const mid=0.5*(L+R),side=0.5*(L-R)*cfg.width;
+    L=mid+side;R=mid-side;
+    // Tone LP
+    tLpL+=alphaT*(L-tLpL);tLpR+=alphaT*(R-tLpR);
+    rawL[i]=tLpL;rawR[i]=tLpR;
+  }
+
+  // Subtle algorithmic spatial reverb taps + equal-power seamless crossfade fold
+  const outL=new Float32Array(outN),outR=new Float32Array(outN);
+  const rv=cfg.revMix*0.42;
+  const tap=(arr,idx)=>idx>=0?arr[idx]:0;
+  for(let i=0;i<outN;i++){
+    let l=rawL[i]+rv*(tap(rawR,i-tapA)*0.55+tap(rawL,i-tapB)*0.35-tap(rawR,i-tapC)*0.25);
+    let r=rawR[i]+rv*(tap(rawL,i-tapA)*0.55+tap(rawR,i-tapB)*0.35-tap(rawL,i-tapC)*0.25);
+    if(i<fadeN){
+      const k=i/fadeN;
+      const wIn=Math.sin(k*Math.PI*0.5),wOut=Math.cos(k*Math.PI*0.5);
+      const tl=rawL[outN+i]+rv*(tap(rawR,outN+i-tapA)*0.55);
+      const tr=rawR[outN+i]+rv*(tap(rawL,outN+i-tapA)*0.55);
+      l=l*wIn+tl*wOut;r=r*wIn+tr*wOut;
+    }
+    outL[i]=l;outR[i]=r;
+  }
+
+  // Optional 1-3.5kHz voice pocket biquad dip (-3.4dB @ 2100Hz, Q=0.85)
+  if(cfg.voicePocket){
+    const A=Math.pow(10,-3.4/40),w0=2*Math.PI*2100/sr,al=Math.sin(w0)/(2*0.85),cw=Math.cos(w0);
+    const b0q=1+al*A,b1q=-2*cw,b2q=1-al*A,a0q=1+al/A,a1q=-2*cw,a2q=1-al/A;
+    const filt=arr=>{
+      let x1=0,x2=0,y1=0,y2=0;
+      for(let i=0;i<arr.length;i++){
+        const x0=arr[i];
+        const y0=(b0q*x0+b1q*x1+b2q*x2-a1q*y1-a2q*y2)/a0q;
+        x2=x1;x1=x0;y2=y1;y1=y0;arr[i]=y0;
+      }
+    };
+    filt(outL);filt(outR);
+  }
+
+  // RMS normalize to masterDb target with soft peak ceiling
+  let sq=0;for(let i=0;i<outN;i++)sq+=0.5*(outL[i]*outL[i]+outR[i]*outR[i]);
+  const curRms=Math.sqrt(sq/outN)+1e-6;
+  const targetLin=Math.pow(10,cfg.masterDb/20);
+  const gain=Math.min(8,targetLin/curRms);
+  let peak=0;
+  for(let i=0;i<outN;i++){
+    outL[i]=Math.tanh(outL[i]*gain);outR[i]=Math.tanh(outR[i]*gain);
+    peak=Math.max(peak,Math.abs(outL[i]),Math.abs(outR[i]));
+  }
+  const tmpCtx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,outN,sr);
+  const buf=tmpCtx.createBuffer(2,outN,sr);
+  buf.getChannelData(0).set(outL);buf.getChannelData(1).set(outR);
+  renderedBuf=buf;
+  const peakDb=20*Math.log10(Math.max(1e-5,peak));
+  $('measInfo').textContent=`48kHz Stereo · ${cfg.dur}s 无缝循环 · RMS ${cfg.masterDb} dB · Peak ${peakDb.toFixed(1)} dBFS`;
+  drawScope(buf,-1);
+  return buf;
+}
+
+function drawScope(buf,posSec){
+  const cv=$('scope'),g=cv.getContext('2d'),W=cv.width,H=cv.height;
+  g.fillStyle='#06090e';g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(56,189,248,0.08)';
+  for(let x=0;x<W;x+=64){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}
+  if(!buf)return;
+  const l=buf.getChannelData(0),r=buf.getChannelData(1),N=l.length;
+  const waveW=W*0.68;
+  // Left & Right waveforms
+  const drawW=(arr,cy,col)=>{
+    g.strokeStyle=col;g.lineWidth=1.3;g.beginPath();
+    for(let x=12;x<waveW-12;x++){
+      const i0=Math.floor(((x-12)/(waveW-24))*N);
+      let mx=0;for(let k=0;k<220&&i0+k<N;k+=16)mx=Math.max(mx,Math.abs(arr[i0+k]));
+      const h=Math.min(H*0.20,mx*H*0.42);
+      g.moveTo(x,cy-h);g.lineTo(x,cy+h);
+    }
+    g.stroke();
+  };
+  drawW(l,H*0.30,'#34d399');drawW(r,H*0.72,'#38bdf8');
+  if(posSec>=0){
+    const px=12+((posSec%buf.duration)/buf.duration)*(waveW-24);
+    g.strokeStyle='#f59e0b';g.lineWidth=2;g.beginPath();g.moveTo(px,10);g.lineTo(px,H-10);g.stroke();
+  }
+
+  // Right side: Stereo Lissajous Phase Scope
+  const cx=waveW+(W-waveW)*0.5,cy=H*0.5,rad=Math.min(W-waveW,H)*0.37;
+  g.strokeStyle='rgba(148,163,184,0.22)';g.lineWidth=1;
+  g.beginPath();g.arc(cx,cy,rad,0,Math.PI*2);g.stroke();
+  g.beginPath();g.moveTo(cx-rad,cy);g.lineTo(cx+rad,cy);g.moveTo(cx,cy-rad);g.lineTo(cx,cy+rad);g.stroke();
+  const baseIdx=posSec>=0?Math.floor(((posSec%buf.duration)/buf.duration)*N):Math.floor(N*0.4);
+  g.strokeStyle='rgba(52,211,153,0.75)';g.lineWidth=1.4;g.beginPath();
+  for(let k=0;k<480;k++){
+    const idx=(baseIdx+k*4)%N;
+    const x=cx+(l[idx]-r[idx])*rad*1.8,y=cy-(l[idx]+r[idx])*rad*1.8;
+    k===0?g.moveTo(x,y):g.lineTo(x,y);
+  }
+  g.stroke();
+  g.fillStyle='#94a3b8';g.font='11px monospace';
+  g.fillText('STEREO WAVEFORM (SEAMLESS LOOP)',16,22);
+  g.fillText('LISSAJOUS PHASE',waveW+16,22);
+}
+
+function encodeWav16(buf){
+  const nCh=2,sr=buf.sampleRate,len=buf.length,ds=len*nCh*2;
+  const ab=new ArrayBuffer(44+ds),dv=new DataView(ab);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,'RIFF');dv.setUint32(4,36+ds,true);ws(8,'WAVE');ws(12,'fmt ');
+  dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,nCh,true);
+  dv.setUint32(24,sr,true);dv.setUint32(28,sr*nCh*2,true);dv.setUint16(32,nCh*2,true);dv.setUint16(34,16,true);
+  ws(36,'data');dv.setUint32(40,ds,true);
+  const l=buf.getChannelData(0),r=buf.getChannelData(1);let off=44;
+  for(let i=0;i<len;i++){
+    const sl=Math.max(-1,Math.min(1,l[i])),srV=Math.max(-1,Math.min(1,r[i]));
+    dv.setInt16(off,sl<0?sl*32768:sl*32767,true);off+=2;
+    dv.setInt16(off,srV<0?srV*32768:srV*32767,true);off+=2;
+  }
+  return new Blob([ab],{type:'audio/wav'});
+}
+function dl(b,n){const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+
+function syncUI(){
+  ['1','2','3','4'].forEach(k=>{
+    $('vC'+k).textContent=$('c'+k).value+'%';
+    const pv=+$('p'+k).value;$('vp'+k).textContent=(pv>0?'+':'')+pv;
+    $('m'+k).style.width=$('c'+k).value+'%';
+  });
+  $('ch4Lbl').textContent=$('ch4Mode').value==='wind'?'CH4 · WIND 风声':'CH4 · CLOCK 钟摆';
+  $('vDens').textContent=(+$('density').value).toFixed(1)+'×';
+  $('vTone').textContent=((+$('tone').value)/1000).toFixed(1)+'k';
+  $('vRev').textContent=$('revMix').value+'%';
+  $('vWid').textContent=$('width').value+'%';
+  $('vDb').textContent=$('masterDb').value+'dB';
+}
+function stopPlay(){
+  if(loopSrc){try{loopSrc.stop();}catch(e){}loopSrc=null;}
+  playing=false;cancelAnimationFrame(rafId);$('btnPlay').textContent='▶ 实时试听循环';
+  drawScope(renderedBuf,-1);
+}
+async function togglePlay(){
+  if(playing){stopPlay();return;}
+  if(!renderedBuf)synthSeamlessLoop(getCfg());
+  if(!audCtx)audCtx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:48000});
+  if(audCtx.state==='suspended')await audCtx.resume();
+  loopSrc=audCtx.createBufferSource();loopSrc.buffer=renderedBuf;loopSrc.loop=true;
+  loopSrc.connect(audCtx.destination);loopSrc.start();
+  playing=true;playStart=audCtx.currentTime;$('btnPlay').textContent='⏹ 停止试听';
+  const tick=()=>{if(!playing)return;drawScope(renderedBuf,audCtx.currentTime-playStart);rafId=requestAnimationFrame(tick);};
+  rafId=requestAnimationFrame(tick);
+}
+
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];
+  Object.keys(p).forEach(k=>{if($(k))$(k).value=p[k];});
+  syncUI();const was=playing;stopPlay();synthSeamlessLoop(getCfg());if(was)togglePlay();
+});
+$('btnPlay').onclick=togglePlay;
+$('btnRender').onclick=()=>{const was=playing;stopPlay();synthSeamlessLoop(getCfg());if(was)togglePlay();};
+$('btnWav').onclick=()=>{
+  const c=getCfg(),buf=synthSeamlessLoop(c);
+  dl(encodeWav16(buf),`roomtone_foley_loop_${c.dur}s_48k.wav`);
+  $('statusTxt').textContent='已导出 48kHz Stereo 无缝循环 WAV';
+};
+$('btnJson').onclick=()=>dl(new Blob([JSON.stringify({studio:'studio_115_audio_foley_roomtone_mixer_wav',params:getCfg()},null,2)],{type:'application/json'}),'roomtone_mix_recipe.json');
+document.querySelectorAll('select,input').forEach(el=>el.addEventListener('input',syncUI));
+document.querySelectorAll('select,input').forEach(el=>el.addEventListener('change',()=>{const was=playing;stopPlay();synthSeamlessLoop(getCfg());if(was)togglePlay();}));
+syncUI();synthSeamlessLoop(getCfg());
+</script>
+</body>
+</html>

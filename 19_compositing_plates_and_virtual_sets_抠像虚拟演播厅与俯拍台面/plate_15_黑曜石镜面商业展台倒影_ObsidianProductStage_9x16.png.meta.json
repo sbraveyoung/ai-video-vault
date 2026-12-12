@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat19_plate_15_obsidianproductstage_9x16_png_b7d4",
+  "file_name": "plate_15_黑曜石镜面商业展台倒影_ObsidianProductStage_9x16.png",
+  "relative_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_15_黑曜石镜面商业展台倒影_ObsidianProductStage_9x16.png",
+  "category": "19_compositing_plates_and_virtual_sets",
+  "subcategory": "compositing_plate_still",
+  "asset_type": "image_plate",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）实拍级合成底板/俯拍台面「黑曜石镜面商业展台倒影」，平均亮度 0.10，主色 #181818, #383828, #584838。",
+  "summary_en": "1080x1920 (9:16) compositing plate / tabletop surface (Obsidian Product Stage), mean luma 0.10.",
+  "ai_director_notes_zh": "纯静物台面/影棚透视底板（无人像），可直接放入抠像产品图、手部展示素材或 3D 模型渲染层，叠加接触投影即可逼真融合。",
+  "when_to_use_zh": "用于开箱测评、电商主图/展示视频、手作教程与桌面好物推荐的「黑曜石镜面商业展台倒影」底层场景。",
+  "avoid_when_zh": "叠放产品时切勿省略底部接触阴影（Contact Shadow），否则会产生悬浮贴纸感。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_missing_contact_shadow"],
+  "narrative_role": "tabletop_compositing_plate",
+  "mood_tags": ["悬疑", "压迫感", "冷峻", "高奢", "精致", "商业质感"],
+  "scene_tags": ["俯拍台面", "暗夜场景", "推理现场", "情绪转折", "产品展示", "品牌片头"],
+  "genre_fit": ["悬疑探案", "反转短剧", "影评解说", "电商带货", "美妆种草", "品牌TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -loop 1 -t 6 -i '19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_15_黑曜石镜面商业展台倒影_ObsidianProductStage_9x16.png' -i product_rgba.png -filter_complex \"[0:v]scale=1080:1920[bg];[bg][1:v]overlay=(W-w)/2:(H-h)/2\" -r 30 -c:v libx264 -pix_fmt yuv420p tabletop_plate_out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2104631,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#181818", "#383828", "#584838", "#786848"],
+    "mean_luma": 0.0999
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_27_json",
+  "file_name": "preset_27_民国旧报复古铅字_9x16.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_27_民国旧报复古铅字_9x16.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「民国旧报复古铅字字幕（9:16 竖屏）」（slug: republic_vintage_press），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'republic_vintage_press' (Republic-Era Vintage Newspaper Letterpress Subtitle (9:16)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_27_民国旧报复古铅字_9x16.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "适配民国旧闻、历史档案解读与复古竖屏短剧，泛黄报纸米白宋体配朱砂印红强调，避开抖音底部互动安全区。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["民国复古", "铅字油墨", "朱砂报眉", "历史人文"],
+  "scene_tags": ["样式规范", "9:16", "republic_vintage_press"],
+  "genre_fit": ["历史人文", "民国悬疑", "书单文化", "复古短剧"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_27_民国旧报复古铅字_9x16.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1604,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "民国旧报复古铅字字幕（9:16 竖屏）",
+    "preset_id": "preset_27",
+    "slug": "republic_vintage_press",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "typography": {
+      "font_primary": "Songti SC",
+      "font_fallbacks": ["STSong", "Songti TC", "Hiragino Sans GB"],
+      "font_size_px": 58,
+      "sub_font_size_px": 38,
+      "bold": true,
+      "letter_spacing_px": 4
+    },
+    "colors": {
+      "primary_hex": "#F2E5C9",
+      "secondary_hex": "#C93B2B",
+      "outline_hex": "#1E1712",
+      "shadow_hex": "#1E171277"
+    },
+    "recommended_genres": ["历史人文", "民国悬疑", "书单文化", "复古短剧"]
+  }
+}

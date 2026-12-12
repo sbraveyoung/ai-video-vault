@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_22_architecture_chronicle_essay_16x9",
+  "title_zh": "建筑空间慢呼吸散文与历史编年三幕韵律参数包",
+  "title_en": "Spatial Architecture Slow-Breathing & Historical Chronicle Prosody Profile (16:9)",
+  "genre_zh": "16:9 建筑空间光影漫游慢呼吸与历史编年三幕史诗",
+  "genre_en": "16:9 Spatial Architecture Slow-Breathing Essay & 3-Act Historical Chronicle",
+  "aspect_ratio": "16:9",
+  "target_duration_sec": 120.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [148, 215],
+  "cpm_zh_target": 162,
+  "wpm_en_range": [90, 130],
+  "wpm_en_target": 98,
+  "cps_zh_target": 2.7,
+  "ssml_rate": "-35%",
+  "ssml_pitch_st": -1.2,
+  "ssml_pitch_str": "-1.2st",
+  "pause_budget_ms": {
+    "comma": 360,
+    "period": 1400,
+    "era_stamp": 300,
+    "light_shift": 3200,
+    "turning_point": 1400,
+    "breath_in": 420
+  },
+  "wpm_cps_curve": [
+    {"section": "entry_compression", "start_sec": 0.0, "end_sec": 22.0, "cpm_zh": 158, "cps_zh": 2.63, "wpm_en": 96},
+    {"section": "light_plane_study", "start_sec": 22.0, "end_sec": 56.0, "cpm_zh": 165, "cps_zh": 2.75, "wpm_en": 100},
+    {"section": "atrium_release", "start_sec": 56.0, "end_sec": 88.0, "cpm_zh": 152, "cps_zh": 2.53, "wpm_en": 92},
+    {"section": "material_memory", "start_sec": 88.0, "end_sec": 108.0, "cpm_zh": 164, "cps_zh": 2.73, "wpm_en": 98},
+    {"section": "quiet_departure", "start_sec": 108.0, "end_sec": 120.0, "cpm_zh": 148, "cps_zh": 2.47, "wpm_en": 88}
+  ],
+  "voice_ducking_db": -7.5,
+  "sidechain_dynamics": {
+    "attack_ms": 60,
+    "release_ms": 550,
+    "bgm_bed_lufs": -21.5,
+    "light_shift_bgm_db": -17.5
+  },
+  "audio_bed_ducking_cues": [
+    {"start_sec": 0.0, "end_sec": 3.0, "bed_source": "36_roomtone_only", "stem_state": "marble_rotunda_ambience", "duck_db": -4.0, "note": "3 seconds of pure architectural roomtone before first word"},
+    {"start_sec": 3.0, "end_sec": 56.0, "bed_source": "28_voice_pocket_and_40_stems", "stem_state": "dialogue_voice_pocket", "duck_db": -8.0, "note": "Gentle 60ms/550ms sidechain to avoid pumping on slow cadence"},
+    {"start_sec": 68.0, "end_sec": 74.0, "bed_source": "40_stems_open_swell", "stem_state": "atrium_strings_bloom", "duck_db": -3.5, "note": "6-second pure picture silence in open atrium"},
+    {"start_sec": 113.0, "end_sec": 120.0, "bed_source": "45_sonic_logo", "stem_state": "singing_bowl_fade", "duck_db": -5.0, "note": "7-second pure environmental tail with singing bowl chime"}
+  ],
+  "target_voice_lufs": -16.5,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.16,
+    "predelay_ms": 18,
+    "highpass_hz": 80
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 18,
+    "max_chars_en_per_line": 42,
+    "min_cue_sec": 1.6,
+    "max_cue_sec": 5.5,
+    "clear_during_twist_silence": true
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_09_治愈自然纪录人声槽混音_HealingNatureDocVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_09_治愈自然纪录成套配乐包_HealingNatureDocKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_11_cinematic_travel_horizon.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_13_museum_marble_rotunda_3.10s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_21_museum_marble_rotunda_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_40_慢电影诗意留白衬线_16x9.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_45_极简水疗水滴与颂钵清音_MinimalistSpaWaterDropSingingBowlChime.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_38_spatial_architecture_slow_breathing_essay.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_44_historical_chronicle_three_act_narration.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_13_museum_marble_rotunda_3.10s.wav' -filter_complex \"[0]highpass=f=80,lowpass=f=14500[d];[d][1]afir=dry=10:wet=2[wet];[d][wet]amix=2:weights='1 0.16',loudnorm=I=-16.5:TP=-1.5:LRA=6\" vo_arch_essay.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_delayed_entry",
+      "start_sec": 3.0,
+      "end_sec": 11.2,
+      "section": "entry_compression",
+      "cpm_zh": 158,
+      "wpm_en": 96,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[LIGHT_SHIFT_3200MS]"],
+      "text_zh": "走进这座建筑之前，视线先被一道两米宽的矮墙收住。",
+      "text_en": "Before entering, a low wall narrows the gaze.",
+      "ssml_zh": "<speak><prosody rate=\"-35%\" pitch=\"-1st\">走进这座建筑之前，<break time=\"360ms\"/>视线先被一道两米宽的矮墙收住。</prosody><break time=\"3200ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-32%\" pitch=\"-1st\">Before entering,<break time=\"340ms\"/> a low wall narrows the gaze.</prosody><break time=\"3200ms\"/></speak>"
+    },
+    {
+      "cue_id": "c02_corridor_breath",
+      "start_sec": 15.0,
+      "end_sec": 21.8,
+      "section": "entry_compression",
+      "cpm_zh": 160,
+      "wpm_en": 96,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[BREATH_CYCLE_4S]"],
+      "text_zh": "走廊很暗，脚步声却忽然变得清晰。",
+      "text_en": "The corridor dims, yet every footstep clarifies.",
+      "ssml_zh": "<speak><prosody rate=\"-35%\" pitch=\"-1st\">走廊很暗，<break time=\"380ms\"/>脚步声却忽然变得清晰。</prosody><break time=\"1400ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-32%\" pitch=\"-1st\">The corridor dims,<break time=\"360ms\"/> yet every footstep clarifies.</prosody><break time=\"1400ms\"/></speak>"
+    },
+    {
+      "cue_id": "c03_north_skylight",
+      "start_sec": 25.0,
+      "end_sec": 35.8,
+      "section": "light_plane_study",
+      "cpm_zh": 165,
+      "wpm_en": 100,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[DETACH_FROM_CUT]"],
+      "text_zh": "上午十点，北侧天窗把一道斜光刚好切在素混凝土墙面上。",
+      "text_en": "At ten a.m., the north skylight cuts cleanly across raw concrete.",
+      "ssml_zh": "<speak><prosody rate=\"-34%\" pitch=\"-1st\">上午十点，<break time=\"320ms\"/>北侧天窗把一道斜光刚好切在素混凝土墙面上。</prosody><break time=\"1600ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-30%\" pitch=\"-1st\">At ten a.m.,<break time=\"300ms\"/> the north skylight cuts cleanly across raw concrete.</prosody><break time=\"1600ms\"/></speak>"
+    },
+    {
+      "cue_id": "c04_atrium_release",
+      "start_sec": 56.0,
+      "end_sec": 66.5,
+      "section": "atrium_release",
+      "cpm_zh": 152,
+      "wpm_en": 92,
+      "score_state": "atrium_strings_bloom",
+      "tags": ["[SPACE_OPEN]"],
+      "text_zh": "转过拐角，屋顶突然抬高十二米。",
+      "text_en": "Past the bend, the ceiling lifts twelve meters at once.",
+      "ssml_zh": "<speak><prosody rate=\"-38%\" pitch=\"-1st\">转过拐角，<break time=\"400ms\"/>屋顶突然抬高十二米。</prosody><break time=\"3200ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-34%\" pitch=\"-1st\">Past the bend,<break time=\"360ms\"/> the ceiling lifts twelve meters at once.</prosody><break time=\"3200ms\"/></speak>"
+    },
+    {
+      "cue_id": "c05_vessel_for_light",
+      "start_sec": 74.5,
+      "end_sec": 86.2,
+      "section": "atrium_release",
+      "cpm_zh": 155,
+      "wpm_en": 94,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[LIGHT_SHIFT_3200MS]"],
+      "text_zh": "建筑并不真正围合空间，它只是给风与光线，划出一处暂留的容器。",
+      "text_en": "Architecture does not trap space; it holds a vessel for wind and light.",
+      "ssml_zh": "<speak><prosody rate=\"-36%\" pitch=\"-1.2st\">建筑并不真正围合空间，<break time=\"420ms\"/>它只是给风与光线，划出一处暂留的容器。</prosody><break time=\"2400ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-34%\" pitch=\"-1.2st\">Architecture does not trap space;<break time=\"380ms\"/> it holds a vessel for wind and light.</prosody><break time=\"2400ms\"/></speak>"
+    },
+    {
+      "cue_id": "c06_quiet_departure",
+      "start_sec": 104.0,
+      "end_sec": 113.0,
+      "section": "quiet_departure",
+      "cpm_zh": 148,
+      "wpm_en": 88,
+      "score_state": "singing_bowl_fade",
+      "tags": ["[LONG_VIEW_CLOSE]"],
+      "text_zh": "好的空间从不要求你仰望，它只让你慢下来。",
+      "text_en": "Good architecture never demands awe; it simply asks you to slow down.",
+      "ssml_zh": "<speak><prosody rate=\"-40%\" pitch=\"-1.2st\">好的空间从不要求你仰望，<break time=\"450ms\"/>它只让你慢下来。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-38%\" pitch=\"-1.2st\">Good architecture never demands awe;<break time=\"420ms\"/> it simply asks you to slow down.</prosody></speak>"
+    }
+  ]
+}

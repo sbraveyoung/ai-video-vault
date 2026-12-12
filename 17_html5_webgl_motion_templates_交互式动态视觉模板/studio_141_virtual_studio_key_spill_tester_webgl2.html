@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 141 · WebGL2 虚拟演播厅色键溢色抑制与环境光回裹合成器 (PNG / Matte / FFmpeg) · Virtual Studio Key Spill Tester WebGL2</title>
+<style>
+:root{--bg:#06080f;--pn:#101422;--cd:#0b0f1b;--ln:#222a42;--tx:#eef2fb;--mt:#8a96b8;--ac:#10b981;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:48px;padding:0 12px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.45)}
+.btns{display:flex;gap:6px}
+button,label.btn{background:#182036;color:var(--tx);border:1px solid #2d3a5e;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center}
+button:hover,label.btn:hover{border-color:var(--ac);background:#222e4c}
+button.pri{background:linear-gradient(135deg,#059669,#0284c7);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:330px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:9px;display:flex;flex-direction:column;gap:7px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.card h3{font-size:11px;color:var(--ac);display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pre button{font-size:11px;padding:5px}
+.row{display:grid;grid-template-columns:92px 1fr 44px;align-items:center;gap:5px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input{width:100%;accent-color:var(--ac)}
+select{background:#141b2e;color:var(--tx);border:1px solid #2b385a;border-radius:5px;padding:4px 5px;font-size:12px}
+.stage{display:flex;flex-direction:column;padding:9px;gap:7px;min-width:0;min-height:0}
+.vp{flex:1;background:#000;border:1px solid var(--ln);border-radius:9px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#gl{max-width:100%;max-height:100%;border-radius:5px}
+.bar{display:flex;justify-content:space-between;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 141 · WebGL2 虚拟演播厅色键溢色抑制与环境光回裹合成器</span><span class="tag">Chroma Key · Despill · Light-Wrap</span></div>
+  <div class="btns">
+    <label class="btn">📂 前景<input id="fgIn" type="file" accept="image/*" hidden></label>
+    <label class="btn">📂 背景<input id="bgIn" type="file" accept="image/*" hidden></label>
+    <button id="btnPng" class="pri">⬇ 合成 PNG</button>
+    <button id="btnMatte">⬇ Alpha 遮罩</button>
+    <button id="btnCmd" class="ok">⬇ FFmpeg 脚本</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>抠像预设 <span>PRESETS</span></h3><div class="pre">
+      <button data-p="cleanGreen">标准绿幕精抠</button><button data-p="heavySpill">强绿溢色压制</button>
+      <button data-p="blueCinema">电影蓝幕合成</button><button data-p="warmWrap">暖光棚强回裹</button>
+    </div></div>
+    <div class="card"><h3>视口与测试板 <span>PLATES</span></h3>
+      <div class="row"><label>视口</label><select id="vm"><option value="0">最终合成</option><option value="1">Alpha 遮罩</option><option value="2">溢色分屏</option><option value="3">环境光回裹</option></select><span>VIEW</span></div>
+      <div class="row"><label>幕布</label><select id="kt"><option value="green">绿幕 (Green)</option><option value="blue">蓝幕 (Blue)</option></select><span>KEY</span></div>
+      <div class="row"><label>背景棚</label><select id="bs"><option value="0">暖金演播厅</option><option value="1">赛博蓝影棚</option><option value="2">琥珀日落景</option></select><span>SET</span></div>
+    </div>
+    <div class="card"><h3>溢色与光回裹 <span>DESPILL</span></h3>
+      <div class="row"><label>容差 Sim</label><input id="sim" type="range" min="0.08" max="0.62" step="0.01" value="0.32"><span id="vSim">0.32</span></div>
+      <div class="row"><label>羽化 Sm</label><input id="sm" type="range" min="0.02" max="0.35" step="0.01" value="0.11"><span id="vSm">0.11</span></div>
+      <div class="row"><label>黑场裁切</label><input id="cb" type="range" min="0" max="0.45" step="0.01" value="0.06"><span id="vCb">0.06</span></div>
+      <div class="row"><label>白场裁切</label><input id="cw" type="range" min="0.55" max="1" step="0.01" value="0.92"><span id="vCw">0.92</span></div>
+      <div class="row"><label>溢色抑制</label><input id="dsp" type="range" min="0" max="1.25" step="0.02" value="0.88"><span id="vDsp">0.88</span></div>
+      <div class="row"><label>暖冷补偿</label><input id="bal" type="range" min="-0.3" max="0.3" step="0.02" value="0.04"><span id="vBal">+0.04</span></div>
+      <div class="row"><label>光回裹</label><input id="wrp" type="range" min="0" max="1" step="0.02" value="0.42"><span id="vWrp">0.42</span></div>
+      <div class="row"><label>扩散半径</label><input id="rad" type="range" min="2" max="24" step="1" value="10"><span id="vRad">10px</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="gl" width="1280" height="720"></canvas></div>
+    <div class="bar"><span style="color:var(--ac)">LUMINANCE DESPILL + 8-TAP LIGHT-WRAP</span><span id="st" style="color:var(--ok)">STUDIO PROP PLATE · ZERO HUMANS</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('gl'),gl=cv.getContext('webgl2',{preserveDrawingBuffer:true});
+const PRE={
+  cleanGreen:{kt:'green',bs:'0',sim:.32,sm:.11,cb:.06,cw:.92,dsp:.86,bal:.04,wrp:.38,rad:10},
+  heavySpill:{kt:'green',bs:'1',sim:.38,sm:.13,cb:.1,cw:.88,dsp:1.15,bal:-.06,wrp:.52,rad:14},
+  blueCinema:{kt:'blue',bs:'1',sim:.34,sm:.12,cb:.08,cw:.9,dsp:.92,bal:.08,wrp:.44,rad:12},
+  warmWrap:{kt:'green',bs:'2',sim:.3,sm:.14,cb:.05,cw:.94,dsp:.95,bal:.12,wrp:.78,rad:18}
+};
+const VS=`#version 300 es
+in vec2 aPos;out vec2 vUv;void main(){vUv=vec2(aPos.x*.5+.5,.5-aPos.y*.5);gl_Position=vec4(aPos,0.,1.);}`;
+const FS=`#version 300 es
+precision highp float;in vec2 vUv;out vec4 fragColor;uniform sampler2D uFg,uBg;
+uniform vec2 uRes;uniform vec3 uKey;uniform float uSim,uSm,uCb,uCw,uDsp,uBal,uWrap,uRad;uniform int uView,uB;
+vec2 cc(vec3 c){return vec2(-.1687*c.r-.3313*c.g+.5*c.b,.5*c.r-.4187*c.g-.0813*c.b);}
+float al(vec2 u){float d=distance(cc(texture(uFg,u).rgb),cc(uKey));return clamp((smoothstep(uSim,uSim+max(.005,uSm),d)-uCb)/max(.01,uCw-uCb),0.,1.);}
+vec3 ds(vec3 c){
+  float l0=dot(c,vec3(.2126,.7152,.0722));
+  if(uB==0){float s=max(0.,c.g-mix(max(c.r,c.b),(c.r+c.b)*.5,.55));c.g-=s*uDsp;c.r+=s*uDsp*(.16+uBal);c.b+=s*uDsp*(.14-uBal);}
+  else{float s=max(0.,c.b-mix(max(c.r,c.g),(c.r+c.g)*.5,.55));c.b-=s*uDsp;c.r+=s*uDsp*(.18+uBal);c.g+=s*uDsp*(.14-uBal);}
+  return clamp(c*mix(1.,l0/max(.001,dot(c,vec3(.2126,.7152,.0722))),.45),0.,1.);
+}
+void main(){
+  vec3 f0=texture(uFg,vUv).rgb,bg=texture(uBg,vUv).rgb,fg=ds(f0);float a=al(vUv),ba=a*.2;vec3 bb=bg*.2;vec2 px=uRad/uRes;
+  for(int i=0;i<8;i++){float g=float(i)*.7854;vec2 o=vec2(cos(g),sin(g))*px;ba+=al(vUv+o)*.1;bb+=texture(uBg,vUv+o).rgb*.1;}
+  vec3 wc=bb*clamp((1.-ba)*a*2.2,0.,1.)*uWrap,cp=mix(bg,clamp(fg+wc*(1.-fg*.35),0.,1.),a);
+  if(uView==1){fragColor=vec4(vec3(a),1.);return;}
+  if(uView==2){vec3 r=vUv.x<.5?mix(bg,f0,a):cp;if(abs(vUv.x-.5)<.0018)r=vec3(.06,.72,.5);fragColor=vec4(r,1.);return;}
+  fragColor=vec4(uView==3?wc*2.2:cp,1.);
+}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const aL=gl.getAttribLocation(pr,'aPos');gl.enableVertexAttribArray(aL);gl.vertexAttribPointer(aL,2,gl.FLOAT,false,0,0);
+const U={};['uFg','uBg','uRes','uKey','uSim','uSm','uCb','uCw','uDsp','uBal','uWrap','uRad','uView','uB'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+const mkT=u=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;};
+const tFg=mkT(0),tBg=mkT(1);gl.uniform1i(U.uFg,0);gl.uniform1i(U.uBg,1);
+function mkFg(b){
+  const oc=document.createElement('canvas');oc.width=1280;oc.height=720;const c=oc.getContext('2d'),sp=b?'rgba(45,120,255,.48)':'rgba(40,220,95,.48)';
+  c.fillStyle=b?'#0d47d9':'#10b542';c.fillRect(0,0,1280,720);
+  c.fillStyle='#2b303c';c.fillRect(450,515,380,205);c.strokeStyle=sp;c.lineWidth=14;c.strokeRect(457,522,366,198);
+  const rg=c.createRadialGradient(590,310,25,640,340,175);rg.addColorStop(0,'#fff6e5');rg.addColorStop(.45,'#c99a5b');rg.addColorStop(.85,'#423428');rg.addColorStop(1,b?'#1f4899':'#236b3c');
+  c.fillStyle=rg;c.beginPath();c.arc(640,340,170,0,Math.PI*2);c.fill();
+  c.strokeStyle='#e2e8f0';c.lineWidth=18;c.beginPath();c.ellipse(640,340,250,72,-.22,0,Math.PI*2);c.stroke();
+  c.strokeStyle=sp;c.lineWidth=6;c.beginPath();c.ellipse(640,340,259,80,-.22,0,Math.PI*2);c.stroke();
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tFg);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,oc);
+}
+function mkBg(i){
+  const oc=document.createElement('canvas');oc.width=1280;oc.height=720;const c=oc.getContext('2d'),p=[['#1c140e','#6b3f1d','#f59e0b'],['#061326','#0e3a5c','#38bdf8'],['#1f1024','#7c2d12','#fb923c']][i];
+  const g=c.createLinearGradient(0,0,1280,720);g.addColorStop(0,p[0]);g.addColorStop(.55,p[1]);g.addColorStop(1,p[2]);c.fillStyle=g;c.fillRect(0,0,1280,720);
+  for(let k=0;k<18;k++){const x=(k*173+90)%1240,y=(k*97+70)%600,r=45+(k*29)%85,rg=c.createRadialGradient(x,y,4,x,y,r);rg.addColorStop(0,'rgba(255,244,214,.34)');rg.addColorStop(1,'rgba(255,244,214,0)');c.fillStyle=rg;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();}
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tBg);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,oc);
+}
+let cF=0,cB=0;
+function render(){
+  const b=$('kt').value==='blue'?1:0;
+  $('vSim').textContent=(+$('sim').value).toFixed(2);$('vSm').textContent=(+$('sm').value).toFixed(2);$('vCb').textContent=(+$('cb').value).toFixed(2);$('vCw').textContent=(+$('cw').value).toFixed(2);
+  $('vDsp').textContent=(+$('dsp').value).toFixed(2);$('vBal').textContent=(+$('bal').value>=0?'+':'')+(+$('bal').value).toFixed(2);$('vWrp').textContent=(+$('wrp').value).toFixed(2);$('vRad').textContent=$('rad').value+'px';
+  gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform3fv(U.uKey,b?[.05,.28,.85]:[.06,.71,.26]);
+  gl.uniform1f(U.uSim,+$('sim').value);gl.uniform1f(U.uSm,+$('sm').value);gl.uniform1f(U.uCb,+$('cb').value);gl.uniform1f(U.uCw,+$('cw').value);
+  gl.uniform1f(U.uDsp,+$('dsp').value);gl.uniform1f(U.uBal,+$('bal').value);gl.uniform1f(U.uWrap,+$('wrp').value);gl.uniform1f(U.uRad,+$('rad').value);
+  gl.uniform1i(U.uView,+$('vm').value);gl.uniform1i(U.uB,b);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+}
+const ld=(f,u,t,cb)=>{const im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);cb(f.name);render();};im.src=URL.createObjectURL(f);};
+$('fgIn').onchange=e=>{if(e.target.files[0]){cF=1;ld(e.target.files[0],0,tFg,n=>$('st').textContent='FG: '+n);}};
+$('bgIn').onchange=e=>{if(e.target.files[0]){cB=1;ld(e.target.files[0],1,tBg,n=>$('st').textContent='BG: '+n);}};
+$('kt').onchange=()=>{if(!cF)mkFg($('kt').value==='blue');render();};$('bs').onchange=()=>{if(!cB)mkBg(+$('bs').value);render();};
+const snap=(v,nm)=>{const p=$('vm').value;$('vm').value=v;render();cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;a.click();$('vm').value=p;render();});};
+$('btnPng').onclick=()=>snap('0','studio_141_comp.png');$('btnMatte').onclick=()=>snap('1','studio_141_matte.png');
+$('btnCmd').onclick=()=>{const b=$('kt').value==='blue',s=`#!/usr/bin/env bash\n/opt/homebrew/bin/ffmpeg -y -i bg.mp4 -i fg.mp4 -filter_complex "[1:v]colorkey=${b?'0x0D47D9':'0x10B542'}:${$('sim').value}:${$('sm').value},despill=type=${b?'blue':'green'}[fg];[0:v][fg]overlay=shortest=1,format=yuv420p" -c:v libx264 -profile:v high -crf 18 -colorspace bt709 -color_trc bt709 -color_primaries bt709 -color_range tv -movflags +faststart keyed.mp4\n`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain'}));a.download='studio_141_key.sh';a.click();};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);if(!cF)mkFg($('kt').value==='blue');if(!cB)mkBg(+$('bs').value);render();});
+['vm','sim','sm','cb','cw','dsp','bal','wrp','rad'].forEach(id=>$(id).addEventListener('input',render));
+mkFg(false);mkBg(0);render();
+</script>
+</body>
+</html>

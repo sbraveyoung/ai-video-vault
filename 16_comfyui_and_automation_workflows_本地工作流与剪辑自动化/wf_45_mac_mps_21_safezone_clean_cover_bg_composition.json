@@ -1,0 +1,206 @@
+{
+  "last_node_id": 14,
+  "last_link_id": 17,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [40, 100],
+      "size": [340, 200],
+      "title": "加载 18_ 高张力环境风暴底图 (Storm Coast 9:16)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["18_matched_scene_pairs_同机位昼夜气象对照场景/pair_03b_同机位海岸雷暴雨夜惊涛_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1, 2, 3, 4], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [40, 350],
+      "size": [340, 200],
+      "title": "加载 21_ 平台安全区封面边框 (CrimeRedTape 9:16)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_04_悬疑罪案警示封条竖版框_CrimeRedTape_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [5], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [6], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [40, 590],
+      "size": [340, 180],
+      "title": "加载 39_ 椭圆暗角焦点带 (辅助安全区留白压暗)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/depthmatte_05_电影级椭圆柔光暗角遮罩_EllipticalSpotlightVignette_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [7], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ImageBlur",
+      "pos": [440, 60],
+      "size": [250, 82],
+      "title": "标题负空间局部微柔化 (提升文字对比度)",
+      "properties": {"Node name for S&R": "ImageBlur"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 1}],
+      "widgets_values": [12, 5.5],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "ImageColorBalance",
+      "pos": [740, 60],
+      "size": [270, 110],
+      "title": "压暗标题承载区明度至 0.48 (保高点击率可读性)",
+      "properties": {"Node name for S&R": "ImageColorBalance"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 8}],
+      "widgets_values": [0.76, 0.80, 0.88, 0.48],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "ImageScaleToMatch",
+      "pos": [440, 590],
+      "size": [260, 82],
+      "title": "负空间暗角遮罩对齐 1080x1920",
+      "properties": {"Node name for S&R": "ImageScaleToMatch"},
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 7},
+        {"name": "reference", "type": "IMAGE", "link": 2}
+      ],
+      "widgets_values": ["bicubic"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "ImageToMask",
+      "pos": [740, 590],
+      "size": [230, 82],
+      "title": "亮度蒙版界定中央安全标题区",
+      "properties": {"Node name for S&R": "ImageToMask"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 10}],
+      "widgets_values": ["red"],
+      "outputs": [{"name": "MASK", "type": "MASK", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "ImageCompositeMasked",
+      "pos": [1060, 140],
+      "size": [290, 140],
+      "title": "保留周边雷暴张力 + 柔暗化标题安全负空间",
+      "properties": {"Node name for S&R": "ImageCompositeMasked"},
+      "inputs": [
+        {"name": "destination", "type": "IMAGE", "link": 3},
+        {"name": "source", "type": "IMAGE", "link": 9},
+        {"name": "mask", "type": "MASK", "link": 11}
+      ],
+      "widgets_values": [0, 0, false],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [12, 13], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "ImageScaleToMatch",
+      "pos": [440, 350],
+      "size": [260, 82],
+      "title": "21_ 封面装饰框对齐输出画幅",
+      "properties": {"Node name for S&R": "ImageScaleToMatch"},
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 5},
+        {"name": "reference", "type": "IMAGE", "link": 4}
+      ],
+      "widgets_values": ["lanczos"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "InvertMask",
+      "pos": [740, 440],
+      "size": [220, 58],
+      "title": "反转 21_ 框 Alpha 为不透明贴合蒙版",
+      "properties": {"Node name for S&R": "InvertMask"},
+      "inputs": [{"name": "mask", "type": "MASK", "link": 6}],
+      "widgets_values": [],
+      "outputs": [{"name": "MASK", "type": "MASK", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "ImageCompositeMasked",
+      "pos": [1410, 220],
+      "size": [290, 140],
+      "title": "叠合 21_ 高点击率封条框与无字安全区底图",
+      "properties": {"Node name for S&R": "ImageCompositeMasked"},
+      "inputs": [
+        {"name": "destination", "type": "IMAGE", "link": 12},
+        {"name": "source", "type": "IMAGE", "link": 14},
+        {"name": "mask", "type": "MASK", "link": 15}
+      ],
+      "widgets_values": [0, 0, false],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [16], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "SaveImage",
+      "pos": [1760, 80],
+      "size": [300, 220],
+      "title": "导出无框纯净负空间底板 (供 AB 测试排版)",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 13}],
+      "widgets_values": ["mac_mps_21_clean_cover_negative_space"]
+    },
+    {
+      "id": 13,
+      "type": "SaveImage",
+      "pos": [1760, 330],
+      "size": [300, 220],
+      "title": "导出带 21_ 视觉框预合成封面母版",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 16}],
+      "widgets_values": ["mac_mps_21_framed_safezone_cover"]
+    },
+    {
+      "id": 14,
+      "type": "Note",
+      "pos": [1060, 410],
+      "size": [290, 130],
+      "title": "安全区排版衔接说明",
+      "properties": {"text": ""},
+      "widgets_values": ["Outputs both clean negative-space background and framed 21_ composite ready for 16_/tools/auto_cover_safezone_composer.py typography burn-in."]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 4, 0, "IMAGE"],
+    [2, 1, 0, 6, 1, "IMAGE"],
+    [3, 1, 0, 8, 0, "IMAGE"],
+    [4, 1, 0, 9, 1, "IMAGE"],
+    [5, 2, 0, 9, 0, "IMAGE"],
+    [6, 2, 1, 10, 0, "MASK"],
+    [7, 3, 0, 6, 0, "IMAGE"],
+    [8, 4, 0, 5, 0, "IMAGE"],
+    [9, 5, 0, 8, 1, "IMAGE"],
+    [10, 6, 0, 7, 0, "IMAGE"],
+    [11, 7, 0, 8, 2, "MASK"],
+    [12, 8, 0, 11, 0, "IMAGE"],
+    [13, 8, 0, 12, 0, "IMAGE"],
+    [14, 9, 0, 11, 1, "IMAGE"],
+    [15, 10, 0, 11, 2, "MASK"],
+    [16, 11, 0, 13, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_45 Mac MPS 21_ 平台安全区负空间高点击率封面底图合成工作流 (无人物/双版本导出)",
+      "bounding": [20, 20, 2060, 760],
+      "color": "#6e2b3b"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Zero-checkpoint Apple Silicon MPS cover-composition workflow pairing category 18_ environmental plates with category 21_ safe-zone cover frames: softens and darkens the central UI-safe text region while exporting both clean negative-space and framed variants."
+  },
+  "version": 0.4
+}

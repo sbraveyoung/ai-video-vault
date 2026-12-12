@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_81_jiangnan_tea_dock_healing_9x16",
+  "title_zh": "江南茶埠烟雨治愈（9:16）",
+  "title_en": "Jiangnan Misty Tea Dock Healing (9:16)",
+  "genre": "healing_poetic_9x16",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「江南茶埠烟雨治愈（9:16）」（9:16，约 14.13s），联动 17 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Jiangnan Misty Tea Dock Healing (9:16)' (9:16, ~14.13s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_112_禅意竹林翡翠薄雾调_ZenBambooJadeMist.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_03_misty_jiangnan_arch_bridge_9x16_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_07_水墨豪放斜扫笔触_SumiInkBrushCurtain_9x16.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_189_雨窗青瓷热茶袅袅特写_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_21_正弦液态波浪分屏遮罩_SinusoidalLiquidDivider_9x16_4s.mp4",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_13_zen_bamboo_tea_room_9x16.png",
+      "duration": 3.0,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_07_lantern_riverside_tea_dock_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_35_暖烛余烬柔光微风转场套件_CandleEmberSoftBloom_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_12_柔和光晕治愈收尾底卡_HealingGlowOutro_9x16_4.5s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+      "mode": "auto",
+      "start": 0.4,
+      "end": 4.4,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_03_极简浅色毛玻璃引用卡_FrostedLightMinimalQuote_9x16.png",
+      "mode": "auto",
+      "start": 6.4,
+      "end": 9.6,
+      "opacity": 0.9
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_13_柔焦竹叶微风摆动前景_SwayingBambooLeavesAlpha_9x16_4s.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.13,
+      "opacity": 0.75,
+      "loop": true
+    },
+    {
+      "path": "10_textures_and_mattes_质感底纹与遮罩/tex_49_原色香槟亚麻粗布织纹_RawChampagneLinen_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.13,
+      "opacity": 0.2,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 14.13
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 14.13
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_21_热茶注入青瓷杯_HotTeaPourCeladonCup.wav",
+        "at": 3.4,
+        "align_peak": false,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_22_青花瓷茶杯轻落杯碟_PorcelainTeacupOnSaucer.wav",
+        "at": 6.8,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_59_雨滴急敲玻璃窗簇响_RaindropWindowGlassTapCluster.wav",
+        "at": 9.6,
+        "align_peak": false,
+        "gain_db": -10.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_22_青瓷编钟与竹风和鸣_CeladonChimeBellBambooWindResolve.wav",
+        "at": 12.83,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_23_治愈系柔光弹入_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.46,
+        "style": "Main",
+        "text": "烟雨石桥 · 江南初醒"
+      },
+      {
+        "start": 3.81,
+        "end": 6.87,
+        "style": "Main",
+        "text": "雨窗青瓷 · 一盏温茶"
+      },
+      {
+        "start": 7.22,
+        "end": 10.27,
+        "style": "Main",
+        "text": "竹影茶室 · 慢下来"
+      },
+      {
+        "start": 10.62,
+        "end": 13.68,
+        "style": "Main",
+        "text": "灯火茶埠 · 明日再会"
+      }
+    ]
+  }
+}

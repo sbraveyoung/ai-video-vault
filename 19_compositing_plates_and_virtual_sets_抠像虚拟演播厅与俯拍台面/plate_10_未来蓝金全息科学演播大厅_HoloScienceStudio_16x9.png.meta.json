@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat19_plate_10_holosciencestudio_16x9_png_0d4e",
+  "file_name": "plate_10_未来蓝金全息科学演播大厅_HoloScienceStudio_16x9.png",
+  "relative_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_10_未来蓝金全息科学演播大厅_HoloScienceStudio_16x9.png",
+  "category": "19_compositing_plates_and_virtual_sets",
+  "subcategory": "compositing_plate_still",
+  "asset_type": "image_plate",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1920x1080（16:9）实拍级合成底板/俯拍台面「未来蓝金全息科学演播大厅」，平均亮度 0.11，主色 #081828, #182848, #184878。",
+  "summary_en": "1920x1080 (16:9) compositing plate / tabletop surface (Holo Science Studio), mean luma 0.11.",
+  "ai_director_notes_zh": "纯静物台面/影棚透视底板（无人像），可直接放入抠像产品图、手部展示素材或 3D 模型渲染层，叠加接触投影即可逼真融合。",
+  "when_to_use_zh": "用于开箱测评、电商主图/展示视频、手作教程与桌面好物推荐的「未来蓝金全息科学演播大厅」底层场景。",
+  "avoid_when_zh": "叠放产品时切勿省略底部接触阴影（Contact Shadow），否则会产生悬浮贴纸感。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_missing_contact_shadow"],
+  "narrative_role": "tabletop_compositing_plate",
+  "mood_tags": ["科技感", "未来感", "高能", "专业", "清晰", "信息密度高"],
+  "scene_tags": ["俯拍台面", "都市夜景", "科技演播", "数据可视化", "知识科普", "财经分析"],
+  "genre_fit": ["科幻短剧", "数码评测", "商业科普", "财经解说", "知识中视频", "行业报告"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -loop 1 -t 6 -i '19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_10_未来蓝金全息科学演播大厅_HoloScienceStudio_16x9.png' -i product_rgba.png -filter_complex \"[0:v]scale=1920:1080[bg];[bg][1:v]overlay=(W-w)/2:(H-h)/2\" -r 30 -c:v libx264 -pix_fmt yuv420p tabletop_plate_out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2293508,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#081828", "#182848", "#184878", "#384858"],
+    "mean_luma": 0.1113
+  }
+}

@@ -1,0 +1,94 @@
+{
+	Tools = ordered() {
+		InkWashVignetteDissolve = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "ShotAPipe", Source = "Input", Name = "Outgoing Shot A" },
+				MainInput2 = InstanceInput { SourceOp = "ShotBPipe", Source = "Input", Name = "Incoming Shot B" },
+				Input1 = InstanceInput { SourceOp = "InkSpreadField", Source = "Brightness", Name = "Ink Dissolve Progress (-1 to 1)", Default = 0.0 },
+				Input2 = InstanceInput { SourceOp = "InkSpreadField", Source = "Scale", Name = "Sumi Ink Organic Granularity", Default = 4.5 },
+				Input3 = InstanceInput { SourceOp = "InkSpreadField", Source = "Detail", Name = "Brush Bleed Detail", Default = 5.2 },
+				Input4 = InstanceInput { SourceOp = "InkEdgeSoftener", Source = "XBlurSize", Name = "Water Bleed Feather", Default = 7.5 },
+				Input5 = InstanceInput { SourceOp = "InkDarkEdgeTint", Source = "Blend", Name = "Sumi Ink Rim Stain", Default = 0.42 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "InkDarkEdgeTint", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				ShotAPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 60, 80 } },
+				},
+				ShotBPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 60, 220 } },
+				},
+				RadialInkBias = EllipseMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 0.92 },
+						Height = Input { Value = 0.92 },
+						SoftEdge = Input { Value = 0.35 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 160, 380 } },
+				},
+				InkSpreadField = FastNoise {
+					Inputs = {
+						EffectMask = Input { SourceOp = "RadialInkBias", Source = "Mask" },
+						Detail = Input { Value = 5.2 },
+						Contrast = Input { Value = 3.2 },
+						Brightness = Input {
+							Value = 0.0,
+							Expression = "-1.15 + 2.30 * min(1.0, max(0.0, time / 36.0))",
+						},
+						Scale = Input { Value = 4.5 },
+						Seethe = Input { Expression = "time * 0.015" },
+						Color1Red = Input { Value = 0.0 },
+						Color1Green = Input { Value = 0.0 },
+						Color1Blue = Input { Value = 0.0 },
+						Color1Alpha = Input { Value = 1.0 },
+						Color2Red = Input { Value = 1.0 },
+						Color2Green = Input { Value = 1.0 },
+						Color2Blue = Input { Value = 1.0 },
+						Color2Alpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 380, 380 } },
+				},
+				InkEdgeSoftener = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "InkSpreadField", Source = "Output" },
+						XBlurSize = Input { Value = 7.5 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 600, 380 } },
+				},
+				InkLumaDissolve = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "ShotAPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "ShotBPipe", Source = "Output" },
+						EffectMask = Input { SourceOp = "InkEdgeSoftener", Source = "Output" },
+						Channel = Input { Value = 4 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 820, 140 } },
+				},
+				SumiVignetteFill = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "RadialInkBias", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.04 },
+						TopLeftGreen = Input { Value = 0.05 },
+						TopLeftBlue = Input { Value = 0.06 },
+						TopLeftAlpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 820, 380 } },
+				},
+				InkDarkEdgeTint = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "InkLumaDissolve", Source = "Output" },
+						Foreground = Input { SourceOp = "SumiVignetteFill", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Multiply" } },
+						Blend = Input { Value = 0.42 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1080, 140 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "InkWashVignetteDissolve",
+}

@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_71_tech_keynote_launch_16x9",
+  "title_zh": "前沿科技发布会主题宣传片配方（16:9）",
+  "title_en": "Next-Gen Tech Keynote Launch Film Showcase (16:9)",
+  "genre": "tech_keynote_16x9",
+  "description_zh": "Wave 2-7 全链路长片展示配方「科技发布会主题宣传」（16:9，约 22.50s），联动年代/日常实景、微距线索、黄金三秒片头、帧级音画转场、动态分屏遮罩、HUD/栏目包装、四轨分轨配乐、匹配空间底噪与道具拟音。",
+  "description_en": "Wave 2-7 long-form showcase recipe 'Next-Gen Tech Keynote Launch Film Showcase (16:9)' (16:9, ~22.50s) combining drama sets, macro clue inserts, 3s hook openers, AV transitions, animated luma mattes, broadcast lower-thirds, 4-stem score/voice-pocket mixes, matched roomtones, and prop foley.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_111_科幻实验室纯净青蓝调_SciFiLabCleanCyan.cube",
+    "intensity": 0.56
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_18_全息立方体矩阵聚能脉冲_HoloCubePulse_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_11_横屏变形镜头蓝光横扫套件_AnamorphicFlareSweep_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_03_frosted_acrylic_cyan_tech_16x9.png",
+      "duration": 3.6,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_14_六边形蜂巢晶格渐现遮罩_HexagonalHoneycombGrid_16x9_4s.mp4",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_180_现代科研化学实验室空镜_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_16_横屏赛博故障频谱撕裂套件_CyberSpectrumTear_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_214_未来实验室白昼转赛博警戒暗夜延时_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "smoothleft",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "08_broll_videos_动态自然空镜视频/broll_223_赛博霓虹电竞虚拟舞台缓推空镜_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_11_横屏变形镜头蓝光横扫套件_AnamorphicFlareSweep_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_22_optical_prism_rainbow_beam_16x9.png",
+      "duration": 3.2,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_7",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_21_横屏赛博霓虹双推荐窗片尾_DualEndcardCyber_16x9_4s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_12_神经网络突触信号传播图_NeuralSynapseGraph_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 2.9,
+      "end": 7.6,
+      "opacity": 0.62,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_18_科技渐变动态折角标_TechGradientCornerTag_16x9.webm",
+      "mode": "auto",
+      "start": 3.5,
+      "end": 7.5,
+      "opacity": 0.94
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_10_环形AI扫描进度瞄准镜_CircularAiScanReticle_16x9.webm",
+      "mode": "auto",
+      "start": 7.8,
+      "end": 12.2,
+      "opacity": 0.92,
+      "loop": true
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_207_摩天楼黄昏转赛博霓虹雨夜延时_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 12.6,
+      "end": 16.6,
+      "opacity": 1.0,
+      "x": 708,
+      "y": 76,
+      "width": 504,
+      "height": 928,
+      "scale_mode": "cover",
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_19_横屏嵌入竖版手机机身框_HorizPhoneBezelOverlay_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 12.6,
+      "end": 16.6,
+      "opacity": 0.96,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_08_激光描边轨迹揭示底板_LaserPerimeterTrace_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 16.6,
+      "end": 20.0,
+      "opacity": 0.78
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_06_横屏极速径向穿梭光线_RadialHyperStreaks_16x9.mp4",
+      "mode": "auto",
+      "start": 16.5,
+      "end": 19.6,
+      "opacity": 0.36,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_10_tech_keynote_innovation_116bpm_D_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 4.0,
+          "end": 8.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_10_tech_keynote_innovation_116bpm_D_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav",
+      "gain_db": -11.0,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_10_tech_keynote_innovation_116bpm_D_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 22.5
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_10_tech_keynote_innovation_116bpm_D_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 22.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_71_全息界面玻璃开机铃音_HolographicUIGlassPowerUp.wav",
+        "at": 0.5,
+        "align_peak": false,
+        "gain_db": -8.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_19_科幻跃迁充能截断_SciFiWarpChargeCutoff_120bpm_4s.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_73_数字遥测数据流蜂鸣簇_DigitalTelemetryBeepCluster.wav",
+        "at": 9.2,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_29_电脉冲震荡低频轰击_CyberEMPSubDrop_3s.wav",
+        "at": "cut:4",
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_80_科幻能量护盾降频关闭_SciFiEnergyShieldPowerDown.wav",
+        "at": 17.5,
+        "align_peak": false,
+        "gain_db": -8.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_26_中英双语双行科普_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 2.8,
+        "style": "Main",
+        "text": "下一代多模态架构 · 全球发布会"
+      },
+      {
+        "start": 0.4,
+        "end": 2.8,
+        "style": "Sub",
+        "text": "Next-Gen Multimodal Architecture Keynote"
+      },
+      {
+        "start": 3.6,
+        "end": 7.4,
+        "style": "Main",
+        "text": "亚克力光学底座与神经突触算力引擎"
+      },
+      {
+        "start": 8.2,
+        "end": 12.0,
+        "style": "Main",
+        "text": "全天候智能实验室 · 实时精准扫描"
+      },
+      {
+        "start": 12.8,
+        "end": 16.4,
+        "style": "Main",
+        "text": "跨端无界联动 · 竖屏实机零延迟预览"
+      },
+      {
+        "start": 17.0,
+        "end": 21.8,
+        "style": "Main",
+        "text": "以光学棱镜重构未来视觉边界"
+      }
+    ]
+  }
+}

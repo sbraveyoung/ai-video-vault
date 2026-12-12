@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_19_warmcandlelightflicker_setting_07d5",
+  "file_name": "fusion_19_温暖烛火微光闪烁_WarmCandlelightFlicker.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_19_温暖烛火微光闪烁_WarmCandlelightFlicker.setting",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 节点宏 `WarmCandlelightFlicker`（「温暖烛火微光闪烁」），开放 3 个可调参数：Warm Glow Gain, Candle Glow Radius, Flicker Intensity。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'WarmCandlelightFlicker' (Warm Candlelight Flicker) exposing parameters: Warm Glow Gain, Candle Glow Radius, Flicker Intensity.",
+  "ai_director_notes_zh": "内部节点拓扑包含：CandleGain, CandleGlow, WarmShift。拖拽至 Fusion 节点图或放入 Edit/Effects 模板目录即可在剪辑页直接调参。",
+  "when_to_use_zh": "在达芬奇（DaVinci Resolve）后期调色或包装流程中快速套用「温暖烛火微光闪烁」效果时加载。",
+  "avoid_when_zh": "本文件为 DaVinci Resolve Fusion 专用 Lua 表格宏，不适用于 Premiere/FFmpeg 直接解析。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效", "温暖", "治愈", "自然通透"],
+  "scene_tags": ["自然风光", "情绪空镜", "日常叙事"],
+  "genre_fit": ["旅拍Vlog", "治愈短片", "生活方式"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_19_温暖烛火微光闪烁_WarmCandlelightFlicker.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply macro 'WarmCandlelightFlicker'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1692,
+    "line_count": 49,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "WarmCandlelightFlicker",
+    "exposed_parameters": ["Warm Glow Gain", "Candle Glow Radius", "Flicker Intensity"],
+    "internal_nodes": ["CandleGain", "CandleGlow", "WarmShift"]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "model_49_obj",
+  "file_name": "model_49_未来极简悬浮展台弧门_SciFiArchPodium.obj",
+  "relative_path": "05_3d_models_3D模型/model_49_未来极简悬浮展台弧门_SciFiArchPodium.obj",
+  "category": "05_3d_models_3D模型",
+  "subcategory": "wavefront_obj_mesh",
+  "asset_type": "model_3d_obj",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "Wavefront OBJ 网格文件「未来极简悬浮展台弧门」（隶属主包 model_49_未来极简悬浮展台弧门_SciFiArchPodium.glb），实测 2,668 顶点、5,008 面片，关联材质库 model_49_未来极简悬浮展台弧门_SciFiArchPodium.mtl，包围盒 2.48×2.30×2.48。",
+  "summary_en": "Wavefront OBJ geometry companion for 'Sci Fi Arch Podium' (2668 verts, 5008 faces, mtllib=model_49_未来极简悬浮展台弧门_SciFiArchPodium.mtl; primary GLB: 05_3d_models_3D模型/model_49_未来极简悬浮展台弧门_SciFiArchPodium.glb).",
+  "ai_director_notes_zh": "面向传统 DCC 软件（Maya/3ds Max/C4D/AE Element 3D）的通用 OBJ 网格，导入时须保持同目录 model_49_未来极简悬浮展台弧门_SciFiArchPodium.mtl 完整；Web/现代 PBR 流程优先使用主包 05_3d_models_3D模型/model_49_未来极简悬浮展台弧门_SciFiArchPodium.glb。",
+  "when_to_use_zh": "适合需要编辑拓扑或导入旧版三维插件渲染「未来极简悬浮展台弧门」模型的场景。",
+  "avoid_when_zh": "勿脱离同目录 .mtl 文件单独移动，否则材质漫反射颜色将丢失；切勿直接作为 FFmpeg 视频输入。",
+  "avoid_tags": [],
+  "narrative_role": "3d_prop_mesh_companion",
+  "mood_tags": ["通用百搭", "节奏流畅", "影视质感", "专业制作"],
+  "scene_tags": ["通用短视频", "转场衔接", "画面氛围增强"],
+  "genre_fit": ["wechat_mid_16x9", "short_drama_9x16", "universal_overlay_1x1"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "3d_scene_import",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 4 -i \"05_3d_models_3D模型/model_49_未来极简悬浮展台弧门_SciFiArchPodium_preview.png\" -vf \"scale=1080:1080,zoompan=z='min(zoom+0.0012,1.15)':d=120:s=1080x1080:fps=30,format=yuv420p\" -c:v libx264 out_3d_showcase.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 368495,
+    "primary_bundle_glb": "05_3d_models_3D模型/model_49_未来极简悬浮展台弧门_SciFiArchPodium.glb",
+    "obj_vertex_count": 2668,
+    "obj_normal_count": 2668,
+    "obj_uv_count": 0,
+    "obj_face_count": 5008,
+    "mtllib_ref": "model_49_未来极简悬浮展台弧门_SciFiArchPodium.mtl",
+    "vertex_count": 2668,
+    "triangle_count": 5008,
+    "mesh_count": 1,
+    "material_count": 1,
+    "bbox_min": [-1.24, -0.85, -1.24],
+    "bbox_max": [1.24, 1.448, 1.24],
+    "companion_files": {
+      "glb": "05_3d_models_3D模型/model_49_未来极简悬浮展台弧门_SciFiArchPodium.glb",
+      "obj": "05_3d_models_3D模型/model_49_未来极简悬浮展台弧门_SciFiArchPodium.obj",
+      "mtl": "05_3d_models_3D模型/model_49_未来极简悬浮展台弧门_SciFiArchPodium.mtl",
+      "preview_png": "05_3d_models_3D模型/model_49_未来极简悬浮展台弧门_SciFiArchPodium_preview.png"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Optical Camera Aperture 8-Blade Iris Focus Breathe (16x9)</title>
+  <defs>
+    <radialGradient id="lensRimW" cx="42%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#3F3F46"/>
+      <stop offset="65%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </radialGradient>
+    <radialGradient id="glassW" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#3B82F6" stop-opacity="0.35"/>
+      <stop offset="78%" stop-color="#A855F7" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.96"/>
+    </radialGradient>
+    <linearGradient id="bladeW" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#52525B"/>
+      <stop offset="50%" stop-color="#27272A"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <linearGradient id="glassCut" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#67E8F9" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.7"/>
+    </linearGradient>
+    <clipPath id="irisClipW">
+      <circle cx="0" cy="0" r="245"/>
+    </clipPath>
+    <filter id="glowOptW" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Widescreen Dual-Panel Optical Engineering Enclosure -->
+  <rect x="75" y="75" width="1770" height="930" rx="38" fill="#09090B" fill-opacity="0.94" stroke="#3F3F46" stroke-width="4"/>
+
+  <!-- Left Half: Front-View 8-Blade Pivoting Iris Diaphragm -->
+  <g transform="translate(500 540)">
+    <circle r="385" fill="url(#lensRimW)" stroke="#52525B" stroke-width="6"/>
+    <circle r="365" fill="none" stroke="#71717A" stroke-width="12" stroke-dasharray="6 14">
+      <animateTransform attributeName="transform" type="rotate" values="0;40;40;-16;-16;0" keyTimes="0;0.38;0.55;0.82;0.92;1" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="334" fill="none" stroke="#EF4444" stroke-width="5"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0;-64;-64;0;0" keyTimes="0;0.38;0.55;0.88;1" calcMode="spline" keySplines="0.45 0 0.35 1;0 0 1 1;0.45 0 0.35 1;0 0 1 1" dur="8s" repeatCount="indefinite"/>
+      <circle r="308" fill="#09090B" stroke="#3F3F46" stroke-width="4"/>
+      <circle r="290" fill="none" stroke="#FACC15" stroke-width="9" stroke-dasharray="3 24"/>
+    </g>
+    <polygon points="0,-328 -11,-308 11,-308" fill="#F59E0B" filter="url(#glowOptW)"/>
+    <circle r="250" fill="#020617" stroke="#52525B" stroke-width="7"/>
+    <circle r="244" fill="url(#glassW)"/>
+
+    <g clip-path="url(#irisClipW)">
+      <g transform="rotate(0)"><g transform="translate(245 0)"><path d="M0 0 C-82 -105 -215 -150 -318 -105 L-244 86 C-142 50 -50 40 0 0 Z" fill="url(#bladeW)" stroke="#71717A" stroke-width="2.2"><animateTransform attributeName="transform" type="rotate" values="36;-14;-14;36;36" keyTimes="0;0.38;0.55;0.88;1" calcMode="spline" keySplines="0.45 0 0.35 1;0 0 1 1;0.45 0 0.35 1;0 0 1 1" dur="8s" repeatCount="indefinite"/></path></g></g>
+      <g transform="rotate(45)"><g transform="translate(245 0)"><path d="M0 0 C-82 -105 -215 -150 -318 -105 L-244 86 C-142 50 -50 40 0 0 Z" fill="url(#bladeW)" stroke="#71717A" stroke-width="2.2"><animateTransform attributeName="transform" type="rotate" values="36;-14;-14;36;36" keyTimes="0;0.38;0.55;0.88;1" calcMode="spline" keySplines="0.45 0 0.35 1;0 0 1 1;0.45 0 0.35 1;0 0 1 1" dur="8s" repeatCount="indefinite"/></path></g></g>
+      <g transform="rotate(90)"><g transform="translate(245 0)"><path d="M0 0 C-82 -105 -215 -150 -318 -105 L-244 86 C-142 50 -50 40 0 0 Z" fill="url(#bladeW)" stroke="#71717A" stroke-width="2.2"><animateTransform attributeName="transform" type="rotate" values="36;-14;-14;36;36" keyTimes="0;0.38;0.55;0.88;1" calcMode="spline" keySplines="0.45 0 0.35 1;0 0 1 1;0.45 0 0.35 1;0 0 1 1" dur="8s" repeatCount="indefinite"/></path></g></g>
+      <g transform="rotate(135)"><g transform="translate(245 0)"><path d="M0 0 C-82 -105 -215 -150 -318 -105 L-244 86 C-142 50 -50 40 0 0 Z" fill="url(#bladeW)" stroke="#71717A" stroke-width="2.2"><animateTransform attributeName="transform" type="rotate" values="36;-14;-14;36;36" keyTimes="0;0.38;0.55;0.88;1" calcMode="spline" keySplines="0.45 0 0.35 1;0 0 1 1;0.45 0 0.35 1;0 0 1 1" dur="8s" repeatCount="indefinite"/></path></g></g>
+      <g transform="rotate(180)"><g transform="translate(245 0)"><path d="M0 0 C-82 -105 -215 -150 -318 -105 L-244 86 C-142 50 -50 40 0 0 Z" fill="url(#bladeW)" stroke="#71717A" stroke-width="2.2"><animateTransform attributeName="transform" type="rotate" values="36;-14;-14;36;36" keyTimes="0;0.38;0.55;0.88;1" calcMode="spline" keySplines="0.45 0 0.35 1;0 0 1 1;0.45 0 0.35 1;0 0 1 1" dur="8s" repeatCount="indefinite"/></path></g></g>
+      <g transform="rotate(225)"><g transform="translate(245 0)"><path d="M0 0 C-82 -105 -215 -150 -318 -105 L-244 86 C-142 50 -50 40 0 0 Z" fill="url(#bladeW)" stroke="#71717A" stroke-width="2.2"><animateTransform attributeName="transform" type="rotate" values="36;-14;-14;36;36" keyTimes="0;0.38;0.55;0.88;1" calcMode="spline" keySplines="0.45 0 0.35 1;0 0 1 1;0.45 0 0.35 1;0 0 1 1" dur="8s" repeatCount="indefinite"/></path></g></g>
+      <g transform="rotate(270)"><g transform="translate(245 0)"><path d="M0 0 C-82 -105 -215 -150 -318 -105 L-244 86 C-142 50 -50 40 0 0 Z" fill="url(#bladeW)" stroke="#71717A" stroke-width="2.2"><animateTransform attributeName="transform" type="rotate" values="36;-14;-14;36;36" keyTimes="0;0.38;0.55;0.88;1" calcMode="spline" keySplines="0.45 0 0.35 1;0 0 1 1;0.45 0 0.35 1;0 0 1 1" dur="8s" repeatCount="indefinite"/></path></g></g>
+      <g transform="rotate(315)"><g transform="translate(245 0)"><path d="M0 0 C-82 -105 -215 -150 -318 -105 L-244 86 C-142 50 -50 40 0 0 Z" fill="url(#bladeW)" stroke="#71717A" stroke-width="2.2"><animateTransform attributeName="transform" type="rotate" values="36;-14;-14;36;36" keyTimes="0;0.38;0.55;0.88;1" calcMode="spline" keySplines="0.45 0 0.35 1;0 0 1 1;0.45 0 0.35 1;0 0 1 1" dur="8s" repeatCount="indefinite"/></path></g></g>
+    </g>
+  </g>
+
+  <!-- Right Half: Synchronized Longitudinal Optical Cross-Section & Ray-Trace Cone -->
+  <g transform="translate(960 155)">
+    <rect x="0" y="0" width="830" height="545" rx="28" fill="#020617" stroke="#27272A" stroke-width="3"/>
+    <!-- Optical Centerline -->
+    <line x1="36" y1="272" x2="794" y2="272" stroke="#334155" stroke-width="2" stroke-dasharray="10 8"/>
+    <!-- Upper & Lower Converging Light Rays Pinching as Iris Closes -->
+    <polygon points="48,112 225,142 425,180 742,272 425,364 225,402 48,432" fill="#38BDF8" fill-opacity="0.18">
+      <animate attributeName="points" values="48,112 225,142 425,172 742,272 425,372 225,402 48,432;48,225 225,235 425,248 742,272 425,296 225,309 48,319;48,225 225,235 425,248 742,272 425,296 225,309 48,319;48,112 225,142 425,172 742,272 425,372 225,402 48,432;48,112 225,142 425,172 742,272 425,372 225,402 48,432" keyTimes="0;0.38;0.55;0.88;1" dur="8s" repeatCount="indefinite"/>
+    </polygon>
+    <path d="M48 112 L225 142 L425 172 L742 272 M48 432 L225 402 L425 372 L742 272" fill="none" stroke="#67E8F9" stroke-width="4" filter="url(#glowOptW)">
+      <animate attributeName="d" values="M48 112 L225 142 L425 172 L742 272 M48 432 L225 402 L425 372 L742 272;M48 225 L225 235 L425 248 L742 272 M48 319 L225 309 L425 296 L742 272;M48 225 L225 235 L425 248 L742 272 M48 319 L225 309 L425 296 L742 272;M48 112 L225 142 L425 172 L742 272 M48 432 L225 402 L425 372 L742 272;M48 112 L225 142 L425 172 L742 272 M48 432 L225 402 L425 372 L742 272" keyTimes="0;0.38;0.55;0.88;1" dur="8s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Front Convex Glass Group -->
+    <path d="M180 95 Q255 272 180 449 Q135 272 180 95 Z" fill="url(#glassCut)" stroke="#7DD3FC" stroke-width="3"/>
+    <!-- Floating Internal Focus Lens Group Breathing Horizontally -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;34 0;34 0;0 0;0 0" keyTimes="0;0.38;0.55;0.88;1" dur="8s" repeatCount="indefinite"/>
+      <path d="M290 120 Q345 272 290 424 Q265 272 290 120 Z" fill="url(#glassCut)" stroke="#A5B4FC" stroke-width="3"/>
+    </g>
+    <!-- Iris Aperture Stop Plane Closing Vertically in Sync -->
+    <rect x="415" y="70" width="20" height="102" rx="4" fill="#FACC15">
+      <animate attributeName="height" values="102;178;178;102;102" keyTimes="0;0.38;0.55;0.88;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="415" y="372" width="20" height="102" rx="4" fill="#FACC15">
+      <animate attributeName="y" values="372;296;296;372;372" keyTimes="0;0.38;0.55;0.88;1" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="height" values="102;178;178;102;102" keyTimes="0;0.38;0.55;0.88;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Rear Corrector Element -->
+    <path d="M565 135 Q535 272 565 409 Q605 272 565 135 Z" fill="url(#glassCut)" stroke="#7DD3FC" stroke-width="3"/>
+    <!-- Full-Frame Sensor Focal Plane -->
+    <rect x="738" y="135" width="18" height="274" rx="4" fill="#F43F5E" filter="url(#glowOptW)"/>
+    <circle cx="742" cy="272" r="14" fill="#FFFFFF" filter="url(#glowOptW)"/>
+  </g>
+
+  <!-- Bottom-Right Depth-of-Field & Bokeh Breathing Gauge -->
+  <g transform="translate(960 740)">
+    <rect x="0" y="0" width="830" height="190" rx="26" fill="#020617" stroke="#27272A" stroke-width="3"/>
+    <line x1="65" y1="68" x2="765" y2="68" stroke="#52525B" stroke-width="6" stroke-linecap="round"/>
+    <rect x="370" y="52" width="90" height="32" rx="8" fill="#38BDF8" fill-opacity="0.3" stroke="#38BDF8" stroke-width="3" filter="url(#glowOptW)">
+      <animate attributeName="x" values="370;175;175;370;370" keyTimes="0;0.38;0.55;0.88;1" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="width" values="90;480;480;90;90" keyTimes="0;0.38;0.55;0.88;1" dur="8s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="240" cy="138" r="32" fill="#38BDF8" fill-opacity="0.35" stroke="#7DD3FC" stroke-width="2.5">
+      <animate attributeName="r" values="34;10;10;34;34" keyTimes="0;0.38;0.55;0.88;1" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="415" cy="138" r="34" fill="#A855F7" fill-opacity="0.35" stroke="#E879F9" stroke-width="2.5">
+      <animate attributeName="r" values="36;12;12;36;36" keyTimes="0;0.38;0.55;0.88;1" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="590" cy="138" r="32" fill="#F59E0B" fill-opacity="0.35" stroke="#FDE68A" stroke-width="2.5">
+      <animate attributeName="r" values="34;10;10;34;34" keyTimes="0;0.38;0.55;0.88;1" dur="8s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

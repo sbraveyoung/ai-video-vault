@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_31_vaultbolttumblerunseal_9x16",
+  "file_name": "anim_svg_31_银行金库栓锁解封序列_VaultBoltTumblerUnseal_9x16.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_31_银行金库栓锁解封序列_VaultBoltTumblerUnseal_9x16.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「机械银行金库栓锁解封序列」（9:16 竖屏，viewBox `0 0 1080 1920`），含 16 个原生 SMIL 动画节点与 42 个矢量图元。精钢圆形金库门完整上演三段密码盘正反转校验、三叉手轮旋转、八根外圈钢栓同步回缩及库门侧开显露金库内景全流程，配底部四灯状态板。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Mechanical Bank Vault Bolt Tumbler Unseal Sequence' (9:16 vertical, viewBox '0 0 1080 1920', 16 SMIL animation elements, 42 vector primitives). Steel circular bank vault door animating 3-step dial decoding, handle rotation, 8 radial bolts retracting, and swinging open to reveal vault interior with status lights.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1080 1920`，16 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 9:16 主轨。",
+  "when_to_use_zh": "用于密码学与信息安全科普、解密揭秘类视频开场、金融资产安全讲解、核心机密/干货解锁转场。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "animated_security_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "精密解密", "重工机械", "悬念揭晓", "安全防护"],
+  "scene_tags": ["密码安全", "干货揭秘", "金融安防", "机械拆解", "9:16 竖屏包装"],
+  "genre_fit": ["硬核科普", "商业解密", "悬疑短剧", "财经分析"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_9x16.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1080:1920[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_31.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7957,
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "animation_element_count": 16,
+    "smil_tag_breakdown": {
+      "animate": 5,
+      "animateTransform": 11,
+      "animateMotion": 0
+    },
+    "vector_element_count": 42,
+    "total_xml_nodes": 100,
+    "dominant_hex_colors": ["#1F2937", "#374151", "#111827", "#9CA3AF", "#6B7280", "#FBBF24"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

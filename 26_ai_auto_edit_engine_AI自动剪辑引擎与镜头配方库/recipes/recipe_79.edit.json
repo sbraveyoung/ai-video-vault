@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_79_cyber_neon_rail_pursuit_9x16",
+  "title_zh": "赛博霓虹轻轨追缉（9:16）",
+  "title_en": "Cyber Neon Light-Rail Pursuit (9:16)",
+  "genre": "cyberpunk_action_9x16",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「赛博霓虹轻轨追缉（9:16）」（9:16，约 13.98s），联动 19 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Cyber Neon Light-Rail Pursuit (9:16)' (9:16, ~13.98s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_14_赛博紫青高饱和夜景_CyberVioletCyan.cube",
+    "intensity": 0.6
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_05_赛博霓虹矩阵光速隧道_CyberMatrixTunnel_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_33_霓虹矩阵撕裂超低坠落套件_CyberMatrixSubDrop_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_123_赛博霓虹粉青斜雨轻轨_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_15_赛博霓虹碳纤维六角蜂巢_CyberCarbonHexWipe_9x16.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_207_摩天楼黄昏转赛博霓虹雨夜延时_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_13_六边形蜂巢晶格渐现遮罩_HexagonalHoneycombGrid_9x16_4s.mp4",
+        "duration": 0.9
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_16_竖屏赛博暗紫虚拟舱呼吸_CyberPodBreath_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "slideup",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_07_赛博故障能量开场面板_CyberGlitchOpener_9x16_3.5s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_25_极简青光3秒数字倒计时_DigitalCountdown3s_9x16_4s.webm",
+      "mode": "auto",
+      "start": 0.2,
+      "end": 3.0,
+      "opacity": 0.9
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_05_径向动感极速隧道流光_RadialSpeedTunnel_9x16.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 3.0,
+      "opacity": 0.5
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_17_赛博光学深度激光扫描网_OpticalDepthLaserGrid_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 3.0,
+      "end": 7.0,
+      "opacity": 0.55
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.4,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_09_赛博全息信息面板展开_CyberHologramUnfold_9x16.webm",
+      "mode": "auto",
+      "start": 7.6,
+      "end": 11.6,
+      "opacity": 0.92
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_26_subway_platform_night_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 13.98
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 13.98
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_68_地铁车门气动嘶鸣提示_SubwayPneumaticDoorHissChime.wav",
+        "at": 3.2,
+        "align_peak": false,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_73_数字遥测数据流蜂鸣簇_DigitalTelemetryBeepCluster.wav",
+        "at": 6.5,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_15_霓虹电弧过载急停_NeonArcOverloadCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_80_科幻能量护盾降频关闭_SciFiEnergyShieldPowerDown.wav",
+        "at": 10.6,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_03_赛博霓虹合成器收束_CyberNeonSynthResolve.wav",
+        "at": 12.68,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_24_赛博扫描故障花字_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.42,
+        "style": "Main",
+        "text": "3 · 2 · 1 · 追缉启动"
+      },
+      {
+        "start": 3.77,
+        "end": 6.79,
+        "style": "Main",
+        "text": "霓虹斜雨 · 轻轨疾驰"
+      },
+      {
+        "start": 7.14,
+        "end": 10.16,
+        "style": "Main",
+        "text": "目标锁定 · 全城封锁"
+      },
+      {
+        "start": 10.51,
+        "end": 13.53,
+        "style": "Main",
+        "text": "下一站 · 虚拟舱"
+      }
+    ]
+  }
+}

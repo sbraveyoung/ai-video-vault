@@ -1,0 +1,199 @@
+{
+  "last_node_id": 15,
+  "last_link_id": 19,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 60],
+      "size": [370, 58],
+      "title": "Mac MPS 推荐：Flux.1-Dev GGUF Q6_K",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Flux/flux1-dev-Q6_K.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "SeamlessTile",
+      "pos": [450, 60],
+      "size": [270, 106],
+      "title": "环形卷积无缝四方连续补丁 (Circular Padding X+Y)",
+      "properties": {"Node name for S&R": "SeamlessTile"},
+      "inputs": [{"name": "model", "type": "MODEL", "link": 1}],
+      "widgets_values": ["enable", "copy", "enable"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "DualCLIPLoader",
+      "pos": [40, 160],
+      "size": [370, 106],
+      "properties": {"Node name for S&R": "DualCLIPLoader"},
+      "widgets_values": ["clip_l.safetensors", "t5xxl_fp16.safetensors", "flux"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [3, 4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [40, 300],
+      "size": [370, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["ae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncodeFlux",
+      "pos": [450, 200],
+      "size": [440, 145],
+      "title": "正向无缝织物/石材 PBR 反照率提示词（平光零阴影）",
+      "properties": {"Node name for S&R": "CLIPTextEncodeFlux"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": [
+        "Orthographic top-down PBR albedo texture, honed travertine limestone & woven raw linen hybrid swatch, flat diffuse light",
+        "Flat evenly lit orthographic top-down seamless tileable surface scan of carved matte weathered limestone tiles with subtle mineral pores and fine natural veins, strictly zero directional shadows, zero lens vignette, zero specular glare, ready for 3D PBR Albedo extraction, 1024x1024 repeating tile.",
+        3.2
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [6], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [450, 370],
+      "size": [440, 82],
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 4}],
+      "widgets_values": ["perspective distortion, vignette, hard directional shadow, glossy hotspot, seams, borders, text, watermark"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "EmptySD3LatentImage",
+      "pos": [450, 480],
+      "size": [280, 106],
+      "title": "1:1 PBR 方形贴图 (1024x1024)",
+      "properties": {"Node name for S&R": "EmptySD3LatentImage"},
+      "widgets_values": [1024, 1024, 1],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "KSampler",
+      "pos": [940, 60],
+      "size": [320, 262],
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 2},
+        {"name": "positive", "type": "CONDITIONING", "link": 6},
+        {"name": "negative", "type": "CONDITIONING", "link": 7},
+        {"name": "latent_image", "type": "LATENT", "link": 8}
+      ],
+      "widgets_values": [31559012, "randomize", 26, 1.0, "euler", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "VAEDecode",
+      "pos": [1300, 60],
+      "size": [210, 46],
+      "title": "解码 Albedo 反照率原图",
+      "properties": {"Node name for S&R": "VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 9},
+        {"name": "vae", "type": "VAE", "link": 5}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [10, 11, 12], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "SaveImage",
+      "pos": [1560, 40],
+      "size": [310, 220],
+      "title": "导出通道 1: Albedo (BaseColor) 无缝贴图",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 10}],
+      "widgets_values": ["pbr_pack_albedo_seamless"]
+    },
+    {
+      "id": 11,
+      "type": "BAE-NormalMapPreprocessor",
+      "pos": [1560, 295],
+      "size": [280, 78],
+      "title": "推导切线空间 Normal 法线贴图",
+      "properties": {"Node name for S&R": "BAE-NormalMapPreprocessor"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 11}],
+      "widgets_values": [1024],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "SaveImage",
+      "pos": [1900, 295],
+      "size": [310, 220],
+      "title": "导出通道 2: Normal 法线贴图",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 13}],
+      "widgets_values": ["pbr_pack_normal_seamless"]
+    },
+    {
+      "id": 13,
+      "type": "ImageDesaturate+",
+      "pos": [1560, 540],
+      "size": [250, 78],
+      "title": "灰度去饱和提取 Roughness 粗糙度基底",
+      "properties": {"Node name for S&R": "ImageDesaturate+"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 12}],
+      "widgets_values": [1.0, "luminance (BT.709)"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "ImageInvert",
+      "pos": [1850, 540],
+      "size": [200, 46],
+      "title": "反相映射粗糙度 (暗槽更粗糙)",
+      "properties": {"Node name for S&R": "ImageInvert"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 14}],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 15,
+      "type": "SaveImage",
+      "pos": [2090, 540],
+      "size": [310, 220],
+      "title": "导出通道 3: Roughness 粗糙度贴图",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 15}],
+      "widgets_values": ["pbr_pack_roughness_seamless"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"],
+    [2, 2, 0, 8, 0, "MODEL"],
+    [3, 3, 0, 5, 0, "CLIP"],
+    [4, 3, 0, 6, 0, "CLIP"],
+    [5, 4, 0, 9, 1, "VAE"],
+    [6, 5, 0, 8, 1, "CONDITIONING"],
+    [7, 6, 0, 8, 2, "CONDITIONING"],
+    [8, 7, 0, 8, 3, "LATENT"],
+    [9, 8, 0, 9, 0, "LATENT"],
+    [10, 9, 0, 10, 0, "IMAGE"],
+    [11, 9, 0, 11, 0, "IMAGE"],
+    [12, 9, 0, 13, 0, "IMAGE"],
+    [13, 11, 0, 12, 0, "IMAGE"],
+    [14, 13, 0, 14, 0, "IMAGE"],
+    [15, 14, 0, 15, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_31 Mac Apple Silicon (MPS) Flux 无缝四方连续织物与石材 PBR 三通道贴图包工作流 (Albedo/Normal/Roughness)",
+      "bounding": [20, 15, 2400, 760],
+      "color": "#3d5a45"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Flux.1-Dev GGUF Q6_K with circular SeamlessTile convolution generating 1024x1024 tileable Albedo, tangent-space Normal, and inverted BT.709 Roughness PBR material maps for Blender/Three.js on Apple Silicon MPS."
+  },
+  "version": 0.4
+}

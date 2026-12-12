@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat43_script_pack_16_medical_night_shift_mystery",
+  "file_name": "script_pack_16_medical_night_shift_mystery.json",
+  "relative_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_pack_16_medical_night_shift_mystery.json",
+  "category": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库",
+  "subcategory": "shot_cue_pack_json_9x16",
+  "asset_type": "shot_cue_json_pack",
+  "license_tier": "MIT-Code-And-Docs",
+  "title_zh": "医院夜班悬疑短剧标准分镜可执行指令包",
+  "title_en": "Medical & Hospital Night-Shift Mysteries Machine-Executable Shot-Cue Pack",
+  "summary_zh": "「医院夜班悬疑短剧」机器可执行分镜指令包（9:16，聚合 4 部独立剧本：408 病房监护仪信号、深夜急诊长廊停电、无标签检测试剂瓶、病房白纱之外的破晓，共 41 镜 / 累计 220.0s），内含实盘校验素材路径、40_ 四轨配乐状态机、44_/45_/46_ 转场声标与 50_ 发布规范及 26_ 引擎就绪模板。",
+  "summary_en": "Machine-executable shot-cue JSON pack for 'Medical & Hospital Night-Shift Mysteries' (9:16, bundling 4 bespoke scripts: Ward 408 Monitor Signal, Corridor Light Outage, The Unlabelled Lab Vial, Dawn Beyond the Curtains; 41 total shots, 220.0s combined), with disk-verified asset paths, 40_ 4-stem state timelines, 44_/45_/46_ overlays/logos, 50_ publish profiles, and 26_ .edit.json compiler-ready recipes.",
+  "synopsis_zh": "聚合 4 部 医院夜班悬疑短剧 剧本（408 病房监护仪信号、深夜急诊长廊停电、无标签检测试剂瓶、病房白纱之外的破晓）的机器可执行分镜队列与 26_ 渲染模板。",
+  "synopsis_en": "Bundled machine-executable shot queues and 26_ .edit.json templates for 4 Medical & Hospital Night-Shift Mysteries scripts (Ward 408 Monitor Signal, Corridor Light Outage, The Unlabelled Lab Vial, Dawn Beyond the Curtains).",
+  "ai_director_notes_zh": "本 JSON 包将 医院夜班悬疑短剧 题材全部 4 份手工导演分镜编译为结构化时间码队列与 timeline_edit_ready（符合 26_ timeline_edit_schema.json v1.0），并绑定 50_ 平台发布规范与 40_ 四轨自动避让状态，可直接抽取任意单集交由 ai_timeline_renderer.py 渲染成片。",
+  "when_to_use_zh": "AI 自动剪辑引擎批量生产「医院夜班悬疑短剧」成片、校验多集时间轴、40_ 四轨配乐状态及 50_ 平台质检规范时直接读取本指令包。",
+  "avoid_when_zh": "严禁在未保留 [VO_SLOT] 时间窗的前提下强行压缩镜头时长；所有内嵌素材路径均已相对仓库根目录校验，勿随意改写相对路径前缀。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_direct_media_track"],
+  "narrative_role": "executable_shot_cue_pack",
+  "mood_tags": ["冷峻悬疑", "夜班张力", "临床推理", "反转催泪", "静谧压迫"],
+  "scene_tags": [
+    "深夜医院走廊",
+    "特需空病房",
+    "临床病理实验室",
+    "红光影像暗房",
+    "可执行分镜包",
+    "自动剪辑配方",
+    "四轨分轨联动",
+    "medical_night_shift_mystery",
+    "shot_cue_pack",
+    "timeline_edit_ready",
+    "4stem_music_states"
+  ],
+  "genre_fit": ["医院悬疑短剧", "夜班推理剧场", "临床物证解谜", "温柔反转短剧"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "manifest_recipe_json",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": 0.0,
+    "ffmpeg_snippet": "# Extract episode 0 to /tmp/ep.edit.json & dry-run render via 26_ engine:\n/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B -c \"import json; p=json.load(open('43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_pack_16_medical_night_shift_mystery.json')); open('/tmp/cat43_ep.edit.json','w').write(json.dumps(p['episodes'][0]['timeline_edit_ready'],ensure_ascii=False,indent=2))\" && /Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B '26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py' /tmp/cat43_ep.edit.json --out /tmp/cat43_ep.mp4 --dry-run"
+  },
+  "measured_tech": {
+    "file_size_bytes": 148362,
+    "pack_id": "script_pack_16_medical_night_shift_mystery",
+    "genre_zh": "医院夜班悬疑短剧",
+    "genre_en": "Medical & Hospital Night-Shift Mysteries",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "episode_count": 4,
+    "total_shot_count": 41,
+    "total_duration_sec": 220.0,
+    "episode_ids": ["script_61", "script_62", "script_63", "script_64"],
+    "source_markdown_paths": [
+      "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_61_medical_mystery_ward_408_monitor_signal.md",
+      "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_62_medical_mystery_corridor_light_outage.md",
+      "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_63_medical_mystery_unlabelled_lab_vial.md",
+      "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_64_medical_mystery_dawn_beyond_curtains.md"
+    ],
+    "target_publish_profile_paths": [
+      "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_profile_01_douyin_9x16_1080p30.json",
+      "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_profile_03_wechat_channels_9x16.json"
+    ],
+    "timeline_edit_schema_version": "1.0",
+    "all_paths_verified_on_disk": true
+  }
+}

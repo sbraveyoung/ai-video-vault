@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_30_md",
+  "file_name": "pub_guide_30_multistem_archive_and_nle_handoff_packaging_sop.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_30_multistem_archive_and_nle_handoff_packaging_sop.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "多分轨母带归档与跨 NLE 工程移交打包 SOP：Texted/Textless 双母带、零帧对齐 48k24b 五条 WAV 分轨（含 M&E）、剪映/XML 工程与 SHA-256 校验封箱。",
+  "summary_en": "Multi-stem archive & cross-NLE handoff packaging SOP: texted/textless 10-bit masters, zero-drift 48k24b stems (including M&E), NLE project bundles, and SHA-256 checksums.",
+  "ai_director_notes_zh": "核心章节：1. 标准移交归档包目录规范 / Canonical Handoff Bundle Tree / 2. 分轨音频零帧对齐与相位和校验 / Stem Null-Test & Sync Verification / 3. 无字母带（Textless Master）与色域保护 / Textless Master Rules / 4. 一键打包、分轨校验与 SHA-256 封箱脚本 / Packaging & Checksum Script / ① 校验所有 WAV 分轨采样率=48000、位深=s24、时长一致（误差 <= 20ms）。含具体参数表、可直接执行的 FFmpeg/Python CLI 命令、验收清单与排坑指引，可与同目录 pub_profile_*.json 及 4 个自动化 CLI 配套调用。",
+  "when_to_use_zh": "项目结项冷备份、出海二配或移交外部剪映/PR/DaVinci 团队精修打包交付物时查阅。",
+  "avoid_when_zh": "本文件为发布与质检规范手册，不含媒体素材；各平台后台规则会动态调整，上传前请以官方实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["母带归档", "分轨移交", "跨NLE协作"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_30_multistem_archive_and_nle_handoff_packaging_sop.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7867,
+    "line_count": 104,
+    "char_count": 5327,
+    "heading_count": 11,
+    "title": "Pub Guide 30 — 多分轨母带归档与跨 NLE 工程移交打包 SOP",
+    "top_headings": [
+      "Pub Guide 30 — 多分轨母带归档与跨 NLE 工程移交打包 SOP",
+      "Multi-Stem Archive & Cross-NLE Handoff Packaging SOP",
+      "1. 标准移交归档包目录规范 / Canonical Handoff Bundle Tree",
+      "2. 分轨音频零帧对齐与相位和校验 / Stem Null-Test & Sync Verification",
+      "3. 无字母带（Textless Master）与色域保护 / Textless Master Rules",
+      "4. 一键打包、分轨校验与 SHA-256 封箱脚本 / Packaging & Checksum Script",
+      "① 校验所有 WAV 分轨采样率=48000、位深=s24、时长一致（误差 <= 20ms）",
+      "② 生成整包不可变 SHA-256 校验清单（供网盘/硬盘移交复核）"
+    ],
+    "table_rows": 5,
+    "code_blocks": 2,
+    "language": "zh-Hans+en"
+  }
+}

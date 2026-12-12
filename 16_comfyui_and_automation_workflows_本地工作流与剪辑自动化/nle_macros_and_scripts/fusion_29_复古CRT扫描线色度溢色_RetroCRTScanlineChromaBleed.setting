@@ -1,0 +1,106 @@
+{
+	Tools = ordered() {
+		RetroCRTScanlineChromaBleed = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "CRTPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "ChromaLagBlur", Source = "XBlurSize", Name = "Chroma Horizontal Bleed", Default = 6.5 },
+				Input2 = InstanceInput { SourceOp = "RedPhosphorShift", Source = "Center", Name = "Red Phosphor Convergence" },
+				Input3 = InstanceInput { SourceOp = "ScanlineGen", Source = "NumberIn1", Name = "Scanline Frequency", Default = 270.0 },
+				Input4 = InstanceInput { SourceOp = "ScanlineMix", Source = "Blend", Name = "Scanline Opacity", Default = 0.28 },
+				Input5 = InstanceInput { SourceOp = "CRTBarrelWarp", Source = "Distortion", Name = "CRT Barrel Curvature", Default = -0.06 },
+				Input6 = InstanceInput { SourceOp = "CRTMasterBlend", Source = "Blend", Name = "Master CRT Intensity", Default = 0.88 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "CRTMasterBlend", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				CRTPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 100, 82 } },
+				},
+				RedPhosphorShift = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "CRTPipe", Source = "Output" },
+						Center = Input { Value = { 0.5032, 0.5 } },
+						Edges = Input { Value = 3 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 155 } },
+				},
+				BluePhosphorShift = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "CRTPipe", Source = "Output" },
+						Center = Input { Value = { 0.4968, 0.5 } },
+						Edges = Input { Value = 3 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 235 } },
+				},
+				ChromaLagBlur = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "RedPhosphorShift", Source = "Output" },
+						LockXY = Input { Value = 0 },
+						XBlurSize = Input { Value = 6.5 },
+						YBlurSize = Input { Value = 0.5 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 430, 155 } },
+				},
+				CombineRG = ChannelBooleans {
+					Inputs = {
+						Background = Input { SourceOp = "CRTPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "ChromaLagBlur", Source = "Output" },
+						ToRed = Input { Value = 0 },
+						ToGreen = Input { Value = 6 },
+						ToBlue = Input { Value = 7 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 600, 155 } },
+				},
+				CombineRGB = ChannelBooleans {
+					Inputs = {
+						Background = Input { SourceOp = "CombineRG", Source = "Output" },
+						Foreground = Input { SourceOp = "BluePhosphorShift", Source = "Output" },
+						ToRed = Input { Value = 5 },
+						ToGreen = Input { Value = 6 },
+						ToBlue = Input { Value = 2 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 760, 155 } },
+				},
+				ScanlineGen = Custom {
+					Inputs = {
+						Image1 = Input { SourceOp = "CombineRGB", Source = "Output" },
+						NumberIn1 = Input { Value = 270.0 },
+						RedExpression = Input { Value = "0.5 + 0.5*sin(y*n1*6.28318)" },
+						GreenExpression = Input { Value = "0.5 + 0.5*sin(y*n1*6.28318)" },
+						BlueExpression = Input { Value = "0.5 + 0.5*sin(y*n1*6.28318)" },
+						AlphaExpression = Input { Value = "1" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 760, 275 } },
+				},
+				ScanlineMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "CombineRGB", Source = "Output" },
+						Foreground = Input { SourceOp = "ScanlineGen", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Multiply" } },
+						Blend = Input { Value = 0.28 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 930, 155 } },
+				},
+				CRTBarrelWarp = LensDistortion {
+					Inputs = {
+						Input = Input { SourceOp = "ScanlineMix", Source = "Output" },
+						Mode = Input { Value = 1 },
+						Distortion = Input { Value = -0.06 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1090, 155 } },
+				},
+				CRTMasterBlend = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "CRTPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "CRTBarrelWarp", Source = "Output" },
+						Blend = Input { Value = 0.88 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1260, 82 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "RetroCRTScanlineChromaBleed",
+}

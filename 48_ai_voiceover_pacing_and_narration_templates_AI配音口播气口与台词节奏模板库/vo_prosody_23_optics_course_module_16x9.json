@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_23_optics_course_module_16x9",
+  "title_zh": "光学物理类比推导与多章节课程衔接韵律参数包",
+  "title_en": "Optics Physics Analogy & Multi-Chapter Course Module Prosody Profile (16:9)",
+  "genre_zh": "16:9 物理光学类比推导科普与多章节课程模块衔接",
+  "genre_en": "16:9 Science Optics Analogy & Multi-Chapter Course Module Transition",
+  "aspect_ratio": "16:9",
+  "target_duration_sec": 90.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [225, 252],
+  "cpm_zh_target": 238,
+  "wpm_en_range": [136, 152],
+  "wpm_en_target": 144,
+  "cps_zh_target": 3.97,
+  "ssml_rate": "-5%",
+  "ssml_pitch_st": 0.0,
+  "ssml_pitch_str": "+0.0st",
+  "pause_budget_ms": {
+    "comma": 200,
+    "period": 480,
+    "term_guard": 140,
+    "intuition_break": 450,
+    "experiment_hold": 800,
+    "chapter_bumper": 1800,
+    "note_gap": 650
+  },
+  "wpm_cps_curve": [
+    {"section": "intuition_paradox", "start_sec": 0.0, "end_sec": 12.0, "cpm_zh": 245, "cps_zh": 4.08, "wpm_en": 148},
+    {"section": "everyday_analogy", "start_sec": 12.0, "end_sec": 36.0, "cpm_zh": 240, "cps_zh": 4.0, "wpm_en": 144},
+    {"section": "experiment_demo", "start_sec": 36.0, "end_sec": 62.0, "cpm_zh": 228, "cps_zh": 3.8, "wpm_en": 138},
+    {"section": "law_naming", "start_sec": 62.0, "end_sec": 78.0, "cpm_zh": 232, "cps_zh": 3.87, "wpm_en": 140},
+    {"section": "daily_closure", "start_sec": 78.0, "end_sec": 90.0, "cpm_zh": 225, "cps_zh": 3.75, "wpm_en": 136}
+  ],
+  "voice_ducking_db": -11.5,
+  "sidechain_dynamics": {
+    "attack_ms": 25,
+    "release_ms": 300,
+    "bgm_bed_lufs": -22.5,
+    "chapter_bumper_bgm_db": -16.0
+  },
+  "audio_bed_ducking_cues": [
+    {"start_sec": 0.0, "end_sec": 12.0, "bed_source": "28_voice_pocket_and_40_stems", "stem_state": "curiosity_pulse_low", "duck_db": -11.0, "note": "Keep crystalline synth light under paradox question"},
+    {"start_sec": 12.0, "end_sec": 36.0, "bed_source": "28_voice_pocket_and_40_stems", "stem_state": "dialogue_voice_pocket", "duck_db": -12.0, "note": "Uncluttered midrange for mental wave-interference model"},
+    {"start_sec": 58.0, "end_sec": 62.0, "bed_source": "40_stems_swell", "stem_state": "experiment_demo_window", "duck_db": -8.0, "note": "Gentle harmonic rise during wave-cancellation demo"},
+    {"start_sec": 62.0, "end_sec": 87.5, "bed_source": "28_voice_pocket_and_40_stems", "stem_state": "clarity_resolve", "duck_db": -11.5, "note": "Support clear term lock before science harmonic ladder"}
+  ],
+  "target_voice_lufs": -15.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.07,
+    "predelay_ms": 8,
+    "highpass_hz": 85
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 19,
+    "max_chars_en_per_line": 44,
+    "min_cue_sec": 1.1,
+    "max_cue_sec": 5.0,
+    "clear_during_twist_silence": false
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_13_星际宇宙科幻人声槽混音_CosmicSciFiVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_13_星际宇宙科幻成套配乐包_CosmicSciFiKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_10_tech_keynote_innovation.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_26_中英双语双行科普_16x9.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_36_微信中视频九十秒三幕深度科普_WeChatMidVideo3ActExplainer_90s_16x9.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_34_科学频道晶透泛音音阶_ScienceChannelCrystallineHarmonicLadder.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_41_optics_physics_analogy_rhythm.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_46_multi_chapter_course_module_transition.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav' -filter_complex \"[0]highpass=f=85,equalizer=f=3000:t=q:w=1.4:g=1.8[e];[e][1]afir=dry=10:wet=2[wet];[e][wet]amix=2:weights='1 0.07',loudnorm=I=-15.0:TP=-1.5:LRA=6\" vo_optics_analogy.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_paradox_question",
+      "start_sec": 0.0,
+      "end_sec": 7.4,
+      "section": "intuition_paradox",
+      "cpm_zh": 245,
+      "wpm_en": 148,
+      "score_state": "curiosity_pulse_low",
+      "tags": ["[INTUITION_BREAK]"],
+      "text_zh": "透明的玻璃本来就能透光，为什么再镀上一层膜，反而透得更多？",
+      "text_en": "Clear glass already lets light through—why does adding a coating let even more pass?",
+      "ssml_zh": "<speak><prosody rate=\"-2%\" pitch=\"+0.5st\">透明的玻璃本来就能透光，<break time=\"220ms\"/>为什么再镀上一层膜，反而透得更多？</prosody><break time=\"450ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-2%\" pitch=\"+0.5st\">Clear glass already lets light through;<break time=\"200ms\"/> why does adding a coating let even more pass?</prosody><break time=\"450ms\"/></speak>"
+    },
+    {
+      "cue_id": "c02_water_analogy",
+      "start_sec": 13.0,
+      "end_sec": 20.5,
+      "section": "everyday_analogy",
+      "cpm_zh": 240,
+      "wpm_en": 144,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[ANALOGY_SHIFT]"],
+      "text_zh": "别急着算方程，先想象两列迎面撞上的水波。",
+      "text_en": "Skip the equations; picture two water ripples colliding head-on.",
+      "ssml_zh": "<speak><prosody rate=\"-4%\" pitch=\"+0.5st\">别急着算方程，<break time=\"200ms\"/>先想象两列迎面撞上的水波。</prosody><break time=\"480ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-4%\" pitch=\"+0.5st\">Skip the equations;<break time=\"180ms\"/> picture two water ripples colliding head-on.</prosody><break time=\"480ms\"/></speak>"
+    },
+    {
+      "cue_id": "c03_crest_trough",
+      "start_sec": 21.0,
+      "end_sec": 31.8,
+      "section": "everyday_analogy",
+      "cpm_zh": 236,
+      "wpm_en": 142,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[EXPERIMENT_HOLD_800MS]"],
+      "text_zh": "当第一列波的波峰，刚好对齐第二列波的波谷，水面会在交汇处归于平直。",
+      "text_en": "When one crest meets the other's trough, the surface flattens out.",
+      "ssml_zh": "<speak><prosody rate=\"-6%\" pitch=\"+0st\">当第一列波的<prosody rate=\"-12%\">波峰</prosody>，刚好对齐第二列波的<prosody rate=\"-12%\">波谷</prosody>，水面会在交汇处归于平直。</prosody><break time=\"800ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-6%\" pitch=\"+0st\">When one <prosody rate=\"-10%\">crest</prosody> meets the other's <prosody rate=\"-10%\">trough</prosody>, the surface flattens out.</prosody><break time=\"800ms\"/></speak>"
+    },
+    {
+      "cue_id": "c04_quarter_wave",
+      "start_sec": 48.5,
+      "end_sec": 57.8,
+      "section": "experiment_demo",
+      "cpm_zh": 228,
+      "wpm_en": 138,
+      "score_state": "experiment_demo_window",
+      "tags": ["[EXPERIMENT_HOLD_800MS]"],
+      "text_zh": "如果膜厚正好控制到四分之一波长，两束反射光就会步调完全相反。",
+      "text_en": "At exactly one quarter wavelength thick, the two reflections fall out of step.",
+      "ssml_zh": "<speak><prosody rate=\"-9%\" pitch=\"+0st\">如果膜厚正好控制到<break time=\"140ms\"/><prosody rate=\"-12%\">四分之一波长</prosody><break time=\"140ms\"/>，两束反射光就会步调完全相反。</prosody><break time=\"800ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-8%\" pitch=\"+0st\">At exactly <break time=\"140ms\"/><prosody rate=\"-10%\">one quarter wavelength</prosody><break time=\"140ms\"/> thick, the two reflections fall out of step.</prosody><break time=\"800ms\"/></speak>"
+    },
+    {
+      "cue_id": "c05_law_crystallize",
+      "start_sec": 62.0,
+      "end_sec": 74.5,
+      "section": "law_naming",
+      "cpm_zh": 232,
+      "wpm_en": 140,
+      "score_state": "clarity_resolve",
+      "tags": ["[LAW_CRYSTALLIZE]"],
+      "text_zh": "反射光彼此抵消，物理学上称作相消干涉；能量不会消失，它全部向前穿过了玻璃。",
+      "text_en": "The reflections cancel—destructive interference—so that energy goes forward through the glass.",
+      "ssml_zh": "<speak><prosody rate=\"-8%\" pitch=\"-0.5st\">反射光彼此抵消，物理学上称作<break time=\"140ms\"/><emphasis level=\"moderate\">相消干涉</emphasis>；<break time=\"260ms\"/>能量不会消失，它全部向前穿过了玻璃。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-8%\" pitch=\"-0.5st\">The reflections cancel—<break time=\"140ms\"/><emphasis level=\"moderate\">destructive interference</emphasis>—<break time=\"240ms\"/>so that energy goes forward through the glass.</prosody></speak>"
+    },
+    {
+      "cue_id": "c06_course_action_close",
+      "start_sec": 78.0,
+      "end_sec": 87.2,
+      "section": "daily_closure",
+      "cpm_zh": 225,
+      "wpm_en": 136,
+      "score_state": "outro_resolve",
+      "tags": ["[ACTION_PROMPT]"],
+      "text_zh": "下次在镜片上看到淡淡紫绿反光，那正是未被完全抵消的边缘波段。",
+      "text_en": "That faint purple-green sheen on a lens is simply the edge band left uncanceled.",
+      "ssml_zh": "<speak><prosody rate=\"-10%\" pitch=\"-0.5st\">下次在镜片上看到淡淡紫绿反光，<break time=\"240ms\"/>那正是未被完全抵消的边缘波段。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-10%\" pitch=\"-0.5st\">That faint purple-green sheen on a lens<break time=\"220ms\"/> is simply the edge band left uncanceled.</prosody></speak>"
+    }
+  ]
+}

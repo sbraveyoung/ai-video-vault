@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat43_script_pack_23_climate_oceanography_earth_science",
+  "file_name": "script_pack_23_climate_oceanography_earth_science.json",
+  "relative_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_pack_23_climate_oceanography_earth_science.json",
+  "category": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库",
+  "subcategory": "shot_cue_pack_json_16x9",
+  "asset_type": "shot_cue_json_pack",
+  "license_tier": "MIT-Code-And-Docs",
+  "title_zh": "气候、海洋光学与地球科学深度科普标准分镜可执行指令包",
+  "title_en": "Climate, Oceanography & Earth-Science Explainers Machine-Executable Shot-Cue Pack",
+  "summary_zh": "「气候、海洋光学与地球科学深度科普」机器可执行分镜指令包（16:9，聚合 4 部独立剧本：深海生物荧光与海洋光学密码、高空急流与地球大气环流力学、极地冰川消融与反照率正反馈、地壳板块构造与地震纵横波传播，共 46 镜 / 累计 502.0s），内含实盘校验素材路径、40_ 四轨配乐状态机、44_/45_/46_/48_/49_ 视听图文与 50_ 发布规范及 26_ 引擎就绪模板。",
+  "summary_en": "Machine-executable shot-cue JSON pack for 'Climate, Oceanography & Earth-Science Explainers' (16:9, bundling 4 bespoke scripts: Deep-Ocean Bioluminescence Optics, Atmospheric Jet-Stream Mechanics, Glacial Melt & Albedo Feedback, Tectonic Seismic Wave Propagation; 46 total shots, 502.0s combined), with disk-verified asset paths, 40_ 4-stem state timelines, 44_/45_/46_/48_/49_ cues, 50_ publish profiles, and 26_ .edit.json compiler-ready recipes.",
+  "synopsis_zh": "聚合 4 部 气候、海洋光学与地球科学深度科普 剧本（深海生物荧光与海洋光学密码、高空急流与地球大气环流力学、极地冰川消融与反照率正反馈、地壳板块构造与地震纵横波传播）的机器可执行分镜队列与 26_ 渲染模板。",
+  "synopsis_en": "Bundled machine-executable shot queues and 26_ .edit.json templates for 4 Climate, Oceanography & Earth-Science Explainers scripts (Deep-Ocean Bioluminescence Optics, Atmospheric Jet-Stream Mechanics, Glacial Melt & Albedo Feedback, Tectonic Seismic Wave Propagation).",
+  "ai_director_notes_zh": "本 JSON 包将 气候、海洋光学与地球科学深度科普 题材全部 4 份手工导演分镜编译为结构化时间码队列与 timeline_edit_ready（符合 26_ timeline_edit_schema.json v1.0），并绑定 50_ 平台发布规范与 40_ 四轨自动避让状态，可直接抽取任意单集交由 ai_timeline_renderer.py 渲染成片。",
+  "when_to_use_zh": "AI 自动剪辑引擎批量生产「气候、海洋光学与地球科学深度科普」成片、校验多集时间轴、40_ 四轨配乐状态及 50_ 平台质检规范时直接读取本指令包。",
+  "avoid_when_zh": "严禁在未保留 [VO_SLOT] 时间窗的前提下强行压缩镜头时长；所有内嵌素材路径均已相对仓库根目录校验，勿随意改写相对路径前缀。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_direct_media_track"],
+  "narrative_role": "executable_shot_cue_pack",
+  "mood_tags": ["科学震撼", "硬核清晰", "宏大行星视角", "逻辑严密", "探索敬畏"],
+  "scene_tags": [
+    "深海荧光焦散",
+    "平流层高空急流",
+    "极地冰川峡湾",
+    "地壳火山断层",
+    "可执行分镜包",
+    "自动剪辑配方",
+    "四轨分轨联动",
+    "climate_oceanography_earth_science",
+    "shot_cue_pack",
+    "timeline_edit_ready",
+    "4stem_music_states"
+  ],
+  "genre_fit": ["地球科学科普", "海洋气候纪录片", "自然物理中视频", "B站知乎长视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "manifest_recipe_json",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": 0.0,
+    "ffmpeg_snippet": "# Extract episode 0 to /tmp/ep.edit.json & dry-run render via 26_ engine:\n/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B -c \"import json; p=json.load(open('43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_pack_23_climate_oceanography_earth_science.json')); open('/tmp/cat43_ep.edit.json','w').write(json.dumps(p['episodes'][0]['timeline_edit_ready'],ensure_ascii=False,indent=2))\" && /Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B '26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py' /tmp/cat43_ep.edit.json --out /tmp/cat43_ep.mp4 --dry-run"
+  },
+  "measured_tech": {
+    "file_size_bytes": 171679,
+    "pack_id": "script_pack_23_climate_oceanography_earth_science",
+    "genre_zh": "气候、海洋光学与地球科学深度科普",
+    "genre_en": "Climate, Oceanography & Earth-Science Explainers",
+    "aspect_ratio": "16:9",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "episode_count": 4,
+    "total_shot_count": 46,
+    "total_duration_sec": 502.0,
+    "episode_ids": ["script_89", "script_90", "script_91", "script_92"],
+    "source_markdown_paths": [
+      "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_89_earth_science_deep_ocean_bioluminescence_optics.md",
+      "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_90_earth_science_atmospheric_jet_stream_mechanics.md",
+      "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_91_earth_science_glacial_melt_albedo_feedback.md",
+      "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_92_earth_science_tectonic_seismic_wave_propagation.md"
+    ],
+    "target_publish_profile_paths": [
+      "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_profile_07_bilibili_16x9_1080p60.json",
+      "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_profile_10_youtube_longform_16x9.json",
+      "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_profile_04_wechat_channels_16x9.json",
+      "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_profile_08_bilibili_16x9_4k60.json"
+    ],
+    "timeline_edit_schema_version": "1.0",
+    "all_paths_verified_on_disk": true
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_26_broadcastglasslowerthirdplate",
+  "file_name": "fusion_26_广电毛玻璃下三分之一标题板_BroadcastGlassLowerThirdPlate.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_26_广电毛玻璃下三分之一标题板_BroadcastGlassLowerThirdPlate.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 节点宏 `BroadcastGlassLowerThirdPlate`（「广电毛玻璃下三分之一标题板」）：对真实底层视频实时高斯磨砂折射与压暗、叠加高光细描边与自动跟随左侧强调色条，免字体依赖直接托底任意文字。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'BroadcastGlassLowerThirdPlate' crafting a real-time refractive frosted-glass lower-third backing plate with specular hairline rim and expression-aligned accent bar.",
+  "ai_director_notes_zh": "BorderRimMask 与 AccentBarMask 全部表达式绑定 PlateMask 尺寸与坐标，拖拽宽高即可自动重排整个玻璃卡片结构；直接在下游串联 Text+ 即可零穿帮出片。",
+  "when_to_use_zh": "财经科普、新闻访谈、播客栏目与纪录片地名/时间/专业术语注释条包装时使用。",
+  "avoid_when_zh": "用于 9:16 抖音竖屏时请将 PlateMask 中心 Y 调高至 0.24 以上以避开底部平台文案遮挡区。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_occluding_subject_or_text"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["现代极简", "广电专业", "玻璃拟态", "清晰易读"],
+  "scene_tags": [
+    "财经演播",
+    "访谈栏目",
+    "科普注释",
+    "信息包装",
+    "毛玻璃标题板",
+    "下三分之一",
+    "Lower Third",
+    "广电包装",
+    "达芬奇宏",
+    "glassmorphism",
+    "lower-third plate",
+    "broadcast graphics",
+    "frosted glass",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["商业科普", "财经分析", "播客视频", "纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_26_广电毛玻璃下三分之一标题板_BroadcastGlassLowerThirdPlate.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'BroadcastGlassLowerThirdPlate'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4590,
+    "line_count": 113,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "BroadcastGlassLowerThirdPlate",
+    "exposed_parameters": ["Plate Width", "Plate Height", "Corner Radius", "Frosted Glass Blur", "Glass Darkness Gain", "Accent Red", "Master Plate Opacity"],
+    "internal_nodes": [
+      "BgPlatePipe",
+      "PlateMask",
+      "FrostedGlassBlur",
+      "GlassDarkenTint",
+      "BorderRimMask",
+      "GlassRimHighlight",
+      "AccentBarMask",
+      "AccentBarColor",
+      "RimMerge",
+      "PlateFinalComp"
+    ]
+  }
+}

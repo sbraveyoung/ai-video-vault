@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>绿幕抠像与黑底滤色多层合成台 · Chroma &amp; Screen VFX Compositor</title>
+<style>
+  :root{--bg:#07090e;--panel:rgba(12,16,26,.85);--border:rgba(255,255,255,.14);--text:#eef3fb;--muted:#93a2b8;--accent:#38bdf8;--ok:#34d399;--danger:#f43f5e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;user-select:none}
+  .stage{position:fixed;inset:0;right:356px;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 45% 45%,#131a2c 0%,#05070b 100%)}
+  #compCanvas{display:block;max-width:100%;max-height:100%;border-radius:8px;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.78),0 0 0 1px rgba(255,255,255,.1)}
+  .panel{position:fixed;top:14px;right:14px;width:342px;max-height:calc(100vh - 28px);overflow-y:auto;padding:14px 15px;border-radius:16px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.58);z-index:10}
+  .panel::-webkit-scrollbar{width:5px}
+  .panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .title{font-size:14.5px;font-weight:700}
+  .sub{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(52,211,153,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.35);white-space:nowrap}
+  .sec{margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08)}
+  .lrow{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:4px;color:#dbe7f5}
+  .val{color:#7dd3fc;font-variant-numeric:tabular-nums;font-size:11px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .btn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:9px;padding:6px 7px;font-size:11px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s;text-align:center}
+  .btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+  .btn.active{background:rgba(56,189,248,.24);border-color:var(--accent);color:#e0f2fe}
+  .btn-rec{background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:rgba(255,255,255,.25);padding:9px 10px;font-size:12px}
+  .btn-rec.recording{background:linear-gradient(135deg,#e11d48,#f97316)}
+  .btn-ok{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.4);color:#a7f3d0;padding:8px 10px}
+  .srow{margin-bottom:6px}
+  input[type="range"]{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.15);outline:none;-webkit-appearance:none}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#38bdf8;border:2px solid #fff;cursor:pointer}
+  .msg{font-size:10.5px;color:#a7f3d0;margin-top:6px;line-height:1.4;min-height:15px}
+  @media(max-width:860px){.stage{right:0;bottom:48vh}.panel{top:auto;bottom:10px;left:10px;right:10px;width:auto;max-height:45vh}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="compCanvas" width="960" height="540"></canvas>
+</div>
+
+<aside class="panel">
+  <div class="head">
+    <div>
+      <div class="title">绿幕抠像与黑底滤色合成台</div>
+      <div class="sub">Chroma &amp; Screen VFX Compositor · 实时抠像 / WebM 录制</div>
+    </div>
+    <span class="badge" id="fpsBadge">LIVE 30fps</span>
+  </div>
+
+  <div class="sec">
+    <div class="lrow"><span>抠像 / 混合模式</span><span class="val" id="modeVal">绿幕抠像</span></div>
+    <div class="g3" id="modeBtns">
+      <button class="btn active" data-m="green" type="button">绿幕抠像</button>
+      <button class="btn" data-m="blue" type="button">蓝幕抠像</button>
+      <button class="btn" data-m="black" type="button">黑底滤色</button>
+    </div>
+    <div id="blendRow" class="g2" style="margin-top:5px;display:none">
+      <button class="btn active" data-bl="screen" type="button">滤色 (Screen)</button>
+      <button class="btn" data-bl="lighter" type="button">线性减淡 (Lighter)</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="srow"><div class="lrow"><span>抠像阈值 Threshold</span><span class="val" id="thV">42</span></div><input id="th" type="range" min="5" max="100" value="42"></div>
+    <div class="srow"><div class="lrow"><span>边缘羽化 Feather</span><span class="val" id="feV">26</span></div><input id="fe" type="range" min="2" max="70" value="26"></div>
+    <div class="srow"><div class="lrow"><span>溢色抑制 Spill</span><span class="val" id="spV">65%</span></div><input id="sp" type="range" min="0" max="100" value="65"></div>
+    <div class="g3">
+      <div class="srow"><div class="lrow"><span>缩放</span><span class="val" id="scV">100%</span></div><input id="sc" type="range" min="30" max="180" value="100"></div>
+      <div class="srow"><div class="lrow"><span>位移 X</span><span class="val" id="oxV">0</span></div><input id="ox" type="range" min="-360" max="360" value="0"></div>
+      <div class="srow"><div class="lrow"><span>位移 Y</span><span class="val" id="oyV">0</span></div><input id="oy" type="range" min="-220" max="220" value="0"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="lrow"><span>前景层素材</span><span class="val" id="fgVal">几何晶体</span></div>
+    <div class="g2" id="fgBtns">
+      <button class="btn active" data-fg="crystal" type="button">旋转几何晶体</button>
+      <button class="btn" data-fg="streaks" type="button">能量光轨特效</button>
+    </div>
+    <div class="g2" style="margin-top:5px">
+      <label class="btn">上传前景图/视频<input id="fgFile" type="file" accept="image/*,video/*" hidden></label>
+      <button id="fgReset" class="btn" type="button">恢复内置前景</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="lrow"><span>背景层素材</span><span class="val" id="bgVal">赛博网格</span></div>
+    <div class="g2" id="bgBtns">
+      <button class="btn active" data-bg="cyber" type="button">赛博网格夜景</button>
+      <button class="btn" data-bg="nebula" type="button">星云极光空间</button>
+      <button class="btn" data-bg="studio" type="button">极简展厅光影</button>
+      <button class="btn" data-bg="checker" type="button">透明棋盘格</button>
+    </div>
+    <div class="g2" style="margin-top:5px">
+      <label class="btn">上传背景图/视频<input id="bgFile" type="file" accept="image/*,video/*" hidden></label>
+      <button id="bgReset" class="btn" type="button">恢复内置背景</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="g2">
+      <button id="recBtn" class="btn btn-rec" style="grid-column:1/-1" type="button">● 开始录制合成 WebM 视频</button>
+      <button id="snapBtn" class="btn btn-ok" style="grid-column:1/-1" type="button">导出当前帧 PNG 快照</button>
+    </div>
+    <div class="msg" id="msg">支持绿幕/蓝幕溢色抑制与黑底光效无损滤色合成。</div>
+  </div>
+</aside>
+
+<script>
+(() => {
+  const W = 960, H = 540;
+  const cv = document.getElementById('compCanvas');
+  const ctx = cv.getContext('2d');
+  const fgCv = document.createElement('canvas'); fgCv.width = W; fgCv.height = H;
+  const fctx = fgCv.getContext('2d', {willReadFrequently: true});
+
+  const S = {
+    mode:'green', blend:'screen', th:42, fe:26, sp:0.65,
+    scale:1, ox:0, oy:0, fgPreset:'crystal', bgPreset:'cyber',
+    fgMedia:null, bgMedia:null
+  };
+
+  function drawCover(c, media, w, h) {
+    const mw = media.videoWidth || media.naturalWidth || w;
+    const mh = media.videoHeight || media.naturalHeight || h;
+    const mr = mw / mh, cr = w / h;
+    let dw = w, dh = h, dx = 0, dy = 0;
+    if (mr > cr) { dh = h; dw = h * mr; dx = (w - dw) / 2; }
+    else { dw = w; dh = w / mr; dy = (h - dh) / 2; }
+    c.drawImage(media, dx, dy, dw, dh);
+  }
+
+  function drawBg(t) {
+    if (S.bgMedia) { drawCover(ctx, S.bgMedia, W, H); return; }
+    if (S.bgPreset === 'checker') {
+      const sz = 24;
+      for (let y = 0; y < H; y += sz) for (let x = 0; x < W; x += sz) {
+        ctx.fillStyle = ((x/sz + y/sz) & 1) ? '#1c2434' : '#0f1522';
+        ctx.fillRect(x, y, sz, sz);
+      }
+      return;
+    }
+    if (S.bgPreset === 'cyber') {
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#070417'); g.addColorStop(0.55, '#190f38'); g.addColorStop(1, '#071c30');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      const hy = H * 0.56;
+      ctx.strokeStyle = 'rgba(56,189,248,0.28)'; ctx.lineWidth = 1.5;
+      for (let i = -9; i <= 9; i++) { ctx.beginPath(); ctx.moveTo(W/2 + i*34, hy); ctx.lineTo(W/2 + i*210, H); ctx.stroke(); }
+      for (let j = 0; j < 9; j++) {
+        const p = ((j + (t * 0.8) % 1) / 9);
+        const y = hy + (H - hy) * p * p;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+      const sun = ctx.createRadialGradient(W/2, hy - 30, 8, W/2, hy - 30, 180);
+      sun.addColorStop(0, 'rgba(244,114,182,0.55)'); sun.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sun; ctx.fillRect(0, 0, W, H);
+    } else if (S.bgPreset === 'nebula') {
+      ctx.fillStyle = '#050814'; ctx.fillRect(0, 0, W, H);
+      const blobs = [[W*(0.3+0.08*Math.sin(t*0.5)), H*0.42, 320, 'rgba(124,58,237,0.42)'],[W*(0.7+0.07*Math.cos(t*0.4)), H*0.55, 300, 'rgba(14,165,233,0.38)'],[W*0.5, H*0.35, 240, 'rgba(16,185,129,0.22)']];
+      blobs.forEach(([x,y,r,col]) => {
+        const rg = ctx.createRadialGradient(x,y,0,x,y,r);
+        rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+      });
+    } else {
+      const g = ctx.createRadialGradient(W*0.5, H*0.32, 30, W*0.5, H*0.5, W*0.72);
+      g.addColorStop(0, '#334155'); g.addColorStop(0.55, '#111827'); g.addColorStop(1, '#030712');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(0, H*0.76, W, H*0.24);
+    }
+  }
+
+  function drawProceduralFg(t) {
+    // Key background matching selected mode
+    fctx.fillStyle = S.mode === 'green' ? '#00b140' : (S.mode === 'blue' ? '#0047bb' : '#000000');
+    fctx.fillRect(0, 0, W, H);
+
+    const cx = W / 2, cy = H / 2;
+    if (S.fgPreset === 'crystal') {
+      // Rotating geometric crystal + orbiting rings
+      fctx.save(); fctx.translate(cx, cy);
+      for (let r = 0; r < 2; r++) {
+        fctx.save();
+        fctx.rotate(t * (r ? -0.7 : 0.9) + r * 1.1);
+        fctx.scale(1, 0.36);
+        fctx.strokeStyle = r ? '#fb923c' : '#f472b6';
+        fctx.lineWidth = 6;
+        fctx.beginPath(); fctx.arc(0, 0, 175 + r * 32, 0, Math.PI * 2); fctx.stroke();
+        fctx.restore();
+      }
+      const rot = t * 1.1;
+      const pts = [[0,-130],[Math.cos(rot)*95,0],[Math.cos(rot+1.57)*95,0],[Math.cos(rot+3.14)*95,0],[Math.cos(rot+4.71)*95,0],[0,130]];
+      const tris = [[0,1,2,'#f43f5e'],[0,2,3,'#fb923c'],[0,3,4,'#facc15'],[0,4,1,'#ec4899'],[5,1,2,'#be123c'],[5,2,3,'#ea580c'],[5,3,4,'#d97706'],[5,4,1,'#9d174d']];
+      tris.forEach(([a,b,c,col]) => {
+        fctx.fillStyle = col;
+        fctx.beginPath(); fctx.moveTo(pts[a][0], pts[a][1]); fctx.lineTo(pts[b][0], pts[b][1]); fctx.lineTo(pts[c][0], pts[c][1]); fctx.closePath();
+        fctx.fill();
+        fctx.strokeStyle = 'rgba(255,255,255,0.65)'; fctx.lineWidth = 2; fctx.stroke();
+      });
+      fctx.restore();
+    } else {
+      // Glowing light-streaks & energy sparks
+      fctx.save();
+      for (let k = 0; k < 5; k++) {
+        fctx.beginPath();
+        for (let i = 0; i <= 44; i++) {
+          const u = i / 44;
+          const x = W * (0.14 + u * 0.72);
+          const y = cy + Math.sin(u * 7 + t * 2.6 + k * 1.2) * (70 + k * 18) * Math.sin(u * Math.PI);
+          if (i === 0) fctx.moveTo(x, y); else fctx.lineTo(x, y);
+        }
+        fctx.strokeStyle = ['#fb7185','#fbbf24','#f472b6','#38bdf8','#f97316'][k];
+        fctx.lineWidth = 8 - k; fctx.lineCap = 'round';
+        fctx.shadowColor = fctx.strokeStyle; fctx.shadowBlur = 18;
+        fctx.stroke();
+      }
+      for (let p = 0; p < 18; p++) {
+        const a = t * 1.5 + p * 0.35;
+        const px = cx + Math.cos(a * 1.3 + p) * (120 + (p % 4) * 45);
+        const py = cy + Math.sin(a * 1.9 + p) * (65 + (p % 3) * 38);
+        fctx.fillStyle = p % 2 ? '#fef08a' : '#f472b6';
+        fctx.beginPath(); fctx.arc(px, py, 4 + (p % 4) * 1.5, 0, Math.PI * 2); fctx.fill();
+      }
+      fctx.restore();
+    }
+  }
+
+  function processForeground(t) {
+    if (S.fgMedia) {
+      fctx.clearRect(0, 0, W, H);
+      drawCover(fctx, S.fgMedia, W, H);
+    } else {
+      drawProceduralFg(t);
+    }
+    const img = fctx.getImageData(0, 0, W, H);
+    const d = img.data;
+    const th = S.th * 2.2, fe = Math.max(1, S.fe * 2.2), sp = S.sp;
+
+    if (S.mode === 'green') {
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i+1], b = d[i+2];
+        const rbMax = r > b ? r : b;
+        const dom = g - rbMax;
+        if (dom > th) {
+          d[i+3] = 0;
+        } else if (dom > th - fe) {
+          d[i+3] = Math.round(((th - dom) / fe) * 255);
+        }
+        if (sp > 0 && d[i+3] > 0 && g > rbMax) {
+          const avg = (r + b) * 0.5;
+          d[i+1] = Math.round(g - (g - avg) * sp);
+        }
+      }
+    } else if (S.mode === 'blue') {
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i+1], b = d[i+2];
+        const rgMax = r > g ? r : g;
+        const dom = b - rgMax;
+        if (dom > th) {
+          d[i+3] = 0;
+        } else if (dom > th - fe) {
+          d[i+3] = Math.round(((th - dom) / fe) * 255);
+        }
+        if (sp > 0 && d[i+3] > 0 && b > rgMax) {
+          const avg = (r + g) * 0.5;
+          d[i+2] = Math.round(b - (b - avg) * sp);
+        }
+      }
+    } else {
+      // Black-background luma crush + clean screen/lighter compositing
+      const cut = S.th * 1.4, soft = Math.max(1, S.fe * 1.8);
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = Math.max(d[i], d[i+1], d[i+2]);
+        if (lum <= cut) { d[i] = d[i+1] = d[i+2] = d[i+3] = 0; }
+        else if (lum < cut + soft) {
+          const k = (lum - cut) / soft;
+          d[i] = Math.round(d[i] * k); d[i+1] = Math.round(d[i+1] * k); d[i+2] = Math.round(d[i+2] * k);
+          d[i+3] = Math.round(255 * k);
+        }
+      }
+    }
+    fctx.putImageData(img, 0, 0);
+  }
+
+  function render(ms) {
+    const t = ms * 0.001;
+    drawBg(t);
+    processForeground(t);
+    ctx.save();
+    if (S.mode === 'black') ctx.globalCompositeOperation = S.blend;
+    const dw = W * S.scale, dh = H * S.scale;
+    const dx = (W - dw) / 2 + S.ox, dy = (H - dh) / 2 + S.oy;
+    ctx.drawImage(fgCv, dx, dy, dw, dh);
+    ctx.restore();
+    requestAnimationFrame(render);
+  }
+
+  function loadMedia(file, cb) {
+    const url = URL.createObjectURL(file);
+    if (file.type.startsWith('video/')) {
+      const v = document.createElement('video');
+      v.src = url; v.muted = true; v.loop = true; v.playsInline = true;
+      v.onloadeddata = () => { v.play(); cb(v); };
+    } else {
+      const im = new Image();
+      im.onload = () => cb(im);
+      im.src = url;
+    }
+  }
+
+  const MODE_LABEL = {green:'绿幕抠像', blue:'蓝幕抠像', black:'黑底滤色'};
+  document.getElementById('modeBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-m]'); if (!b) return;
+    S.mode = b.dataset.m;
+    document.getElementById('modeVal').textContent = MODE_LABEL[S.mode];
+    document.getElementById('blendRow').style.display = S.mode === 'black' ? 'grid' : 'none';
+    document.querySelectorAll('#modeBtns .btn').forEach(x => x.classList.toggle('active', x === b));
+  });
+  document.getElementById('blendRow').addEventListener('click', e => {
+    const b = e.target.closest('[data-bl]'); if (!b) return;
+    S.blend = b.dataset.bl;
+    document.querySelectorAll('#blendRow .btn').forEach(x => x.classList.toggle('active', x === b));
+  });
+  document.getElementById('fgBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-fg]'); if (!b) return;
+    S.fgPreset = b.dataset.fg; S.fgMedia = null;
+    document.getElementById('fgVal').textContent = b.textContent;
+    document.querySelectorAll('#fgBtns .btn').forEach(x => x.classList.toggle('active', x === b));
+  });
+  document.getElementById('bgBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-bg]'); if (!b) return;
+    S.bgPreset = b.dataset.bg; S.bgMedia = null;
+    document.getElementById('bgVal').textContent = b.textContent;
+    document.querySelectorAll('#bgBtns .btn').forEach(x => x.classList.toggle('active', x === b));
+  });
+
+  document.getElementById('fgFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    loadMedia(f, m => { S.fgMedia = m; document.getElementById('fgVal').textContent = f.name.slice(0,12); });
+  });
+  document.getElementById('bgFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    loadMedia(f, m => { S.bgMedia = m; document.getElementById('bgVal').textContent = f.name.slice(0,12); });
+  });
+  document.getElementById('fgReset').addEventListener('click', () => { S.fgMedia = null; document.getElementById('fgFile').value = ''; document.getElementById('fgVal').textContent = S.fgPreset==='crystal'?'旋转几何晶体':'能量光轨特效'; });
+  const BG_LABEL = {cyber:'赛博网格夜景', nebula:'星云极光空间', studio:'极简展厅光影', checker:'透明棋盘格'};
+  document.getElementById('bgReset').addEventListener('click', () => { S.bgMedia = null; document.getElementById('bgFile').value = ''; document.getElementById('bgVal').textContent = BG_LABEL[S.bgPreset] || S.bgPreset; });
+
+  const bind = (id, key, lbl, fmt) => document.getElementById(id).addEventListener('input', e => {
+    const v = Number(e.target.value);
+    S[key] = fmt ? fmt(v) : v;
+    document.getElementById(lbl).textContent = key === 'sp' || key === 'scale' ? v + '%' : String(v);
+  });
+  bind('th', 'th', 'thV'); bind('fe', 'fe', 'feV');
+  bind('sp', 'sp', 'spV', v => v / 100);
+  bind('sc', 'scale', 'scV', v => v / 100);
+  bind('ox', 'ox', 'oxV'); bind('oy', 'oy', 'oyV');
+
+  let recorder = null, chunks = [], recTimer = 0, recStart = 0;
+  document.getElementById('recBtn').addEventListener('click', () => {
+    const btn = document.getElementById('recBtn'), msg = document.getElementById('msg');
+    if (recorder && recorder.state === 'recording') {
+      recorder.stop();
+      clearInterval(recTimer);
+      btn.textContent = '● 开始录制合成 WebM 视频'; btn.classList.remove('recording');
+      return;
+    }
+    if (typeof MediaRecorder === 'undefined' || !cv.captureStream) {
+      msg.textContent = '当前浏览器不支持 MediaRecorder/captureStream，请使用下方 PNG 快照导出或在 Chrome/Edge 打开。';
+      return;
+    }
+    const stream = cv.captureStream(30);
+    const mimes = ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+    const mime = mimes.find(m => MediaRecorder.isTypeSupported(m)) || '';
+    try {
+      chunks = [];
+      recorder = mime ? new MediaRecorder(stream, {mimeType: mime, videoBitsPerSecond: 6000000}) : new MediaRecorder(stream);
+      recorder.ondataavailable = ev => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(chunks, {type: mime || 'video/webm'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = `chroma_comp_${Date.now()}.webm`; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        msg.textContent = `WebM 合成视频已导出（${(blob.size/1024).toFixed(1)} KB）`;
+      };
+      recorder.start();
+      recStart = Date.now();
+      btn.classList.add('recording');
+      recTimer = setInterval(() => {
+        btn.textContent = `■ 停止录制 (${((Date.now()-recStart)/1000).toFixed(1)}s)`;
+      }, 150);
+      msg.textContent = '正在以 30fps 实时录制画布合成结果…';
+    } catch (err) {
+      msg.textContent = '启动录制失败：' + err.message;
+    }
+  });
+
+  document.getElementById('snapBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = `chroma_snap_${Date.now()}.png`;
+    a.href = cv.toDataURL('image/png');
+    a.click();
+  });
+
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>

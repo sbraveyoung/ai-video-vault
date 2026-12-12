@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_wf_41_mac_mps_34_analog_35mm_halation_gate_texture_pass",
+  "file_name": "wf_41_mac_mps_34_analog_35mm_halation_gate_texture_pass.json",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_41_mac_mps_34_analog_35mm_halation_gate_texture_pass.json",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "comfyui_workflow_json",
+  "asset_type": "comfyui_workflow",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Apple Silicon (Mac MPS) 34_ 双频带 35mm 乳剂红晕 + 银盐颗粒 + 2.39:1 放映片门光学后处理工作流（15 节点 / 19 连线）：零模型权重，将 >0.74 高光拆分为紧致琥珀内晕（radius=10）与广域深绯外晕（radius=28）双频带合成，再叠合 10_ 35mm 颗粒与 20_ 2.39:1 宽银幕影院片门边框。",
+  "summary_en": "Apple Silicon MPS dual-band 35mm emulsion halation, silver grain, and 2.39:1 theatrical gate framing pass (15 nodes, 19 links): zero-checkpoint tensor graph splitting >0.74 highlights into tight amber inner glow (r=10) and wide crimson scatter (r=28), overlaying category 10_ 35mm grain and category 20_ 2.39:1 scope matte.",
+  "ai_director_notes_zh": "相较单层模糊光晕，双频带（radius=10 琥珀核心 + radius=28 绯红外晕）能更精准还原柯达 500T 乳剂反射的物理衰减梯度，且片门遮幅直接通过 ImageScaleToMatch 自适应任意 16:9 母版分辨率。",
+  "when_to_use_zh": "为 38_ 钟表工坊、暗夜街景、微电影空镜输出具备院线 35mm 胶片放映感与 2.39:1 宽银幕构图的关键帧或分镜定帧时使用。",
+  "avoid_when_zh": "目标交付为 9:16 竖屏信息流时请禁用节点 14 宽银幕遮幅支路，避免上下出现厚重黑边。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["35mm银盐", "双频红晕", "院线片门", "怀旧电影感"],
+  "scene_tags": [
+    "复古工坊",
+    "暗夜钨丝灯",
+    "宽银幕影院",
+    "胶片后处理",
+    "34_胶片红晕",
+    "双频带Halation",
+    "35mm银盐颗粒",
+    "2.39宽银幕片门",
+    "胶片模拟",
+    "Mac MPS",
+    "dual-band 35mm halation",
+    "analog film texture",
+    "2.39 cinemascope gate",
+    "category 34 companion"
+  ],
+  "genre_fit": ["年代微电影", "复古纪录片", "艺术MV", "影视预告"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_41_mac_mps_34_analog_35mm_halation_gate_texture_pass.json' in local Mac MPS ComfyUI (http://127.0.0.1:8188)"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8502,
+    "format": "comfyui_ui_workflow_json",
+    "backend": "apple_silicon_mps",
+    "node_count": 15,
+    "link_count": 19,
+    "node_types": [
+      "LoadImage",
+      "ImageLuminanceThreshold",
+      "ImageBlur",
+      "ImageColorBalance",
+      "ImageBlend",
+      "ImageScaleToMatch",
+      "ImageCompositeMasked",
+      "SaveImage"
+    ],
+    "referenced_models": []
+  }
+}

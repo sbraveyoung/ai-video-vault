@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 102 · 磨砂玻璃金句卡/章节卡与无品牌气泡工坊 · Glassmorphism Quote Builder</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070a12;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#101726;border-bottom:1px solid #23334e;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#a5b4fc}
+.bar{display:flex;gap:7px;flex-wrap:wrap}
+button,select,input,textarea{background:#172136;color:#e6eef8;border:1px solid #2b3e5e;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#a5b4fc}
+button.primary{background:#4f46e5;border-color:#818cf8;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:310px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #23334e;background:#0c111e;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:8px}
+.val{color:#c7d2fe;font-family:monospace;float:right}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+textarea{min-height:66px;resize:vertical;font-family:inherit}
+canvas{border:1px solid #263654;border-radius:10px;max-width:100%;max-height:70vh}
+canvas.checker{background:repeating-conic-gradient(#1b2436 0% 25%,#121826 0% 50%) 50%/20px 20px}
+canvas.dark{background:#060913}
+.bar-meta{width:100%;max-width:960px;background:#0e1526;border:1px solid #243451;border-radius:8px;padding:8px 12px;font-family:monospace;font-size:11px;color:#c7d2fe;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:920px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 102 · 磨砂玻璃金句卡 · 电影章节卡与无品牌对话气泡工坊 (Exact Safe BBox + Alpha)</h1>
+  <div class="bar">
+    <button id="mQuote">磨砂金句卡</button>
+    <button id="mChap">电影章节卡</button>
+    <button id="mChat">无品牌气泡</button>
+    <button id="btnReplay">重播入场</button>
+    <button id="btnGuides">安全区线: 开</button>
+    <button id="btnJson">导出 BBox JSON</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnRec" class="primary">录制 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>卡片版式 Layout Mode
+      <select id="mode">
+        <option value="quote">磨砂玻璃金句卡片 (Glass Quote)</option>
+        <option value="chapter">电影章节过场卡 (Chapter Bumper)</option>
+        <option value="chat">无品牌信息气泡流 (Neutral Chat)</option>
+      </select>
+    </label>
+    <div class="row2">
+      <label>画幅 Aspect
+        <select id="aspect"><option value="16:9">16:9 (1280×720)</option><option value="9:16">9:16 (720×1280)</option></select>
+      </label>
+      <label>背景输出 Background
+        <select id="bgMode"><option value="alpha">透明通道 Alpha</option><option value="ambient">流光极光暗底</option></select>
+      </label>
+    </div>
+    <label>顶部标签 / 章节号 Badge<input id="badge" type="text" value="CHAPTER 03 · 深度洞察"></label>
+    <label>主文案 Body / Quote (气泡模式按行分条)<textarea id="bodyTxt">真正的效率革命，不是把旧流程加速两倍，而是把零散环节重组为端到端闭环。
+我们测算了过去三年的数据密度变化。
+关键拐点发生在本地推理成本下降 80% 之后。</textarea></label>
+    <label>落款 / 副标 Attribution<input id="attr" type="text" value="—— 2026 算力与产业白皮书 · 摘录"></label>
+    <label>圆角半径 Radius <span class="val" id="vRad">24px</span><input id="rad" type="range" min="4" max="44" step="2" value="24"></label>
+    <label>玻璃透明度 Glass Opacity <span class="val" id="vOpa">0.72</span><input id="opa" type="range" min="0.25" max="0.95" step="0.05" value="0.72"></label>
+    <div class="row2">
+      <label>主光色 Accent A<input id="cA" type="color" value="#6366f1"></label>
+      <label>辅光色 Accent B<input id="cB" type="color" value="#22d3ee"></label>
+    </div>
+  </aside>
+  <section class="stage">
+    <canvas id="c" class="checker" width="1280" height="720"></canvas>
+    <div class="bar-meta">
+      <span id="bboxOut">text_safe_bbox_px: [0, 0, 0, 0]</span>
+      <span>Zero Brand Logos · Pure Geometric Glass UI · RGBA Alpha Ready</span>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("c"), ctx = canvas.getContext("2d");
+let showGuides = true, t0 = performance.now(), rec = null, chunks = [], safeBox = [0, 0, 0, 0];
+
+function easeOutExpo(x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * Math.max(0, x)); }
+
+function wrapLines(text, maxW, font) {
+  ctx.font = font;
+  const out = [];
+  for (const para of text.split("\n")) {
+    let line = "";
+    for (const ch of para) {
+      if (ctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; }
+      else line += ch;
+    }
+    if (line) out.push(line);
+  }
+  return out;
+}
+
+function drawGlassRect(x, y, w, h, r, opa, cA, cB, sheenPhase) {
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+  const bg = ctx.createLinearGradient(x, y, x + w, y + h);
+  bg.addColorStop(0, `rgba(22,30,52,${opa})`);
+  bg.addColorStop(1, `rgba(11,16,30,${Math.min(0.96, opa + 0.14)})`);
+  ctx.fillStyle = bg; ctx.fill();
+
+  // Animated diagonal glass specular highlight
+  ctx.clip();
+  const sx = x - w * 0.4 + sheenPhase * w * 1.8;
+  const sh = ctx.createLinearGradient(sx, y, sx + 140, y + h);
+  sh.addColorStop(0, "rgba(255,255,255,0)");
+  sh.addColorStop(0.5, "rgba(255,255,255,0.08)");
+  sh.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = sh; ctx.fillRect(x, y, w, h);
+  ctx.restore();
+
+  // Frosted rim border
+  const rim = ctx.createLinearGradient(x, y, x + w, y + h);
+  rim.addColorStop(0, cA + "cc"); rim.addColorStop(0.5, "rgba(255,255,255,0.38)"); rim.addColorStop(1, cB + "bb");
+  ctx.strokeStyle = rim; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.stroke();
+}
+
+function draw(now, hideGuides) {
+  const w = canvas.width, h = canvas.height;
+  const rad = +$("rad").value, opa = +$("opa").value;
+  const cA = $("cA").value, cB = $("cB").value;
+  const isAlpha = $("bgMode").value === "alpha";
+  canvas.className = isAlpha ? "checker" : "dark";
+  $("vRad").textContent = rad + "px"; $("vOpa").textContent = opa.toFixed(2);
+
+  ctx.clearRect(0, 0, w, h);
+  const el = (now - t0) * 0.001;
+  const sheen = (el * 0.22) % 1;
+
+  if (!isAlpha) {
+    ctx.fillStyle = "#060913"; ctx.fillRect(0, 0, w, h);
+    const o1 = ctx.createRadialGradient(w*0.28 + Math.sin(el)*40, h*0.32, 20, w*0.28, h*0.32, w*0.42);
+    o1.addColorStop(0, cA + "55"); o1.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = o1; ctx.fillRect(0, 0, w, h);
+    const o2 = ctx.createRadialGradient(w*0.74 - Math.cos(el*0.8)*40, h*0.70, 20, w*0.74, h*0.70, w*0.42);
+    o2.addColorStop(0, cB + "48"); o2.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = o2; ctx.fillRect(0, 0, w, h);
+  }
+
+  const mode = $("mode").value;
+  const isVert = h > w;
+  const cardW = Math.round(w * (isVert ? 0.84 : 0.72));
+  const cardH = Math.round(h * (isVert ? 0.48 : 0.56));
+  const cx = Math.round((w - cardW) * 0.5), cy = Math.round((h - cardH) * 0.5);
+  const p = easeOutExpo(el / 0.85);
+
+  ctx.save();
+  ctx.globalAlpha = p;
+  ctx.translate(0, (1 - p) * 28);
+
+  if (mode === "quote") {
+    drawGlassRect(cx, cy, cardW, cardH, rad, opa, cA, cB, sheen);
+    // Decorative quote accent bar
+    ctx.fillStyle = cB; ctx.fillRect(cx + 42, cy + 44, 48, 4);
+    ctx.fillStyle = cB; ctx.font = "700 15px monospace";
+    ctx.fillText($("badge").value, cx + 102, cy + 51);
+    const font = `700 ${isVert ? 28 : 32}px -apple-system,"PingFang SC",sans-serif`;
+    const firstPara = ($("bodyTxt").value.split("\n")[0] || "").trim();
+    const lines = wrapLines(firstPara, cardW - 96, font);
+    ctx.fillStyle = "#f8fafc"; ctx.font = font;
+    const lh = isVert ? 46 : 52;
+    lines.slice(0, 5).forEach((ln, i) => ctx.fillText(ln, cx + 44, cy + 122 + i * lh));
+    ctx.fillStyle = "#94a3b8"; ctx.font = "500 18px -apple-system,'PingFang SC',sans-serif";
+    ctx.fillText($("attr").value, cx + 44, cy + cardH - 40);
+    safeBox = [cx + 40, cy + 78, cardW - 80, cardH - 135];
+
+  } else if (mode === "chapter") {
+    drawGlassRect(cx, cy, cardW, cardH, rad, opa, cA, cB, sheen);
+    ctx.textAlign = "center";
+    ctx.fillStyle = cB; ctx.font = "700 18px monospace";
+    ctx.fillText($("badge").value, w * 0.5, cy + cardH * 0.30);
+    // Animated horizontal rule
+    const rw = (cardW * 0.42) * p;
+    const lg = ctx.createLinearGradient(w*0.5 - rw, 0, w*0.5 + rw, 0);
+    lg.addColorStop(0, "transparent"); lg.addColorStop(0.5, cA); lg.addColorStop(1, "transparent");
+    ctx.fillStyle = lg; ctx.fillRect(w * 0.5 - rw, cy + cardH * 0.36, rw * 2, 2);
+
+    const head = ($("bodyTxt").value.split("\n")[0] || "章节主标题").slice(0, 22);
+    ctx.fillStyle = "#ffffff"; ctx.font = `800 ${isVert ? 38 : 48}px -apple-system,"PingFang SC",sans-serif`;
+    ctx.fillText(head, w * 0.5, cy + cardH * 0.56);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "500 20px -apple-system,'PingFang SC',sans-serif";
+    ctx.fillText($("attr").value, w * 0.5, cy + cardH * 0.75);
+    ctx.textAlign = "left";
+    safeBox = [cx + 48, Math.round(cy + cardH * 0.22), cardW - 96, Math.round(cardH * 0.60)];
+
+  } else {
+    // Unbranded neutral glass chat bubbles (staggered animation, geometric A/B tags only)
+    const msgs = $("bodyTxt").value.split("\n").map(s => s.trim()).filter(Boolean).slice(0, 4);
+    const padX = isVert ? 48 : 160;
+    const areaW = w - padX * 2;
+    let yCur = isVert ? 240 : 120;
+    const startY = yCur;
+    msgs.forEach((m, i) => {
+      const mp = easeOutExpo((el - i * 0.35) / 0.65);
+      if (mp <= 0.01) return;
+      const right = i % 2 === 1;
+      const font = `500 ${isVert ? 22 : 24}px -apple-system,"PingFang SC",sans-serif`;
+      const bMaxW = Math.round(areaW * 0.72);
+      const lines = wrapLines(m, bMaxW - 44, font);
+      const bw = Math.min(bMaxW, Math.max(...lines.map(l => ctx.measureText(l).width)) + 52);
+      const bh = lines.length * 34 + 34;
+      const bx = right ? (w - padX - bw) : padX;
+      ctx.save();
+      ctx.globalAlpha = mp;
+      ctx.translate(right ? (1 - mp) * 32 : -(1 - mp) * 32, 0);
+      drawGlassRect(bx, yCur, bw, bh, Math.min(rad, 22), opa, right ? cB : cA, right ? cA : cB, sheen);
+      ctx.fillStyle = "#f8fafc"; ctx.font = font;
+      lines.forEach((ln, li) => ctx.fillText(ln, bx + 24, yCur + 38 + li * 34));
+      ctx.restore();
+      yCur += bh + 22;
+    });
+    safeBox = [padX, startY, areaW, Math.max(160, yCur - startY)];
+  }
+  ctx.restore();
+
+  $("bboxOut").textContent = `text_safe_bbox_px: [${safeBox.join(", ")}] | canvas: ${w}×${h}`;
+  if (showGuides && !hideGuides) {
+    ctx.save();
+    ctx.strokeStyle = "#818cf8"; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
+    ctx.strokeRect(safeBox[0], safeBox[1], safeBox[2], safeBox[3]);
+    ctx.restore();
+  }
+}
+
+function loop(now) { draw(now, rec && rec.state === "recording"); requestAnimationFrame(loop); }
+
+$("mQuote").onclick = () => { $("mode").value = "quote"; t0 = performance.now(); };
+$("mChap").onclick  = () => { $("mode").value = "chapter"; t0 = performance.now(); };
+$("mChat").onclick  = () => { $("mode").value = "chat"; t0 = performance.now(); };
+$("btnReplay").onclick = () => { t0 = performance.now(); };
+$("btnGuides").onclick = () => { showGuides = !showGuides; $("btnGuides").textContent = "安全区线: " + (showGuides ? "开" : "关"); };
+$("aspect").onchange = () => {
+  const v = $("aspect").value === "9:16";
+  canvas.width = v ? 720 : 1280; canvas.height = v ? 1280 : 720; t0 = performance.now();
+};
+$("btnPng").onclick = () => {
+  draw(t0 + 2000, true);
+  const a = document.createElement("a"); a.href = canvas.toDataURL("image/png");
+  a.download = `studio102_${$("mode").value}.png`; a.click();
+};
+$("btnJson").onclick = () => {
+  const obj = {
+    studio: "studio_102_glassmorphism_quote_card_builder", mode: $("mode").value,
+    aspect: $("aspect").value, resolution: [canvas.width, canvas.height],
+    text_safe_bbox_px: safeBox, badge: $("badge").value, attribution: $("attr").value
+  };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" }));
+  a.download = "studio102_safe_bbox.json"; a.click();
+};
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  t0 = performance.now(); chunks = [];
+  const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+  rec = new MediaRecorder(canvas.captureStream(60), { mimeType: mime, videoBitsPerSecond: 10000000 });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = `studio102_${$("mode").value}_alpha.webm`; a.click();
+    $("btnRec").textContent = "录制 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "录制中...";
+  setTimeout(() => { if (rec && rec.state === "recording") rec.stop(); }, 3400);
+};
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

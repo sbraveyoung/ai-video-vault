@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_24_auto_generate_46_caption_box_quote_sequence",
+  "file_name": "ae_24_auto_generate_46_caption_box_quote_sequence.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_24_auto_generate_46_caption_box_quote_sequence.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_24_auto_generate_46_caption_box_quote_sequence.jsx`（严格 ES3/ES5）：从 JSON 台词清单自动批量生成 46_ 无品牌金句卡与对话气泡序列，读取每个容器侧车的 text_safe_bbox_px 精确创建父子绑定段落文本框与弹性淡入淡出动画。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) generating timed unbranded chat-bubble and quote sequences from JSON scripts using category 46_ RGBA containers, auto-sizing parented paragraph text boxes directly from sidecar text_safe_bbox_px with smooth pop-in/fade-out keyframes.",
+  "ai_director_notes_zh": "文本框自动父子绑定至对应的 46_ RGBA 容器层，拖动卡片或改缩放时文字始终锁死在安全区内不越界；未选外部 JSON 时自带 3 段无人物演示序列便于即刻验证样式。",
+  "when_to_use_zh": "播客金句切片、知识科普要点摘录、无头像短信对话剧情演绎或新闻观点引用卡片批量上屏时运行。",
+  "avoid_when_zh": "确保单条文字长度适配 text_safe_bbox_px 像素高度；超长段落建议拆分为两张连续气泡卡或微调 doc.fontSize。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_exceeding_safe_area"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动排版", "安全区锁死", "极简无标", "高效出片"],
+  "scene_tags": [
+    "金句摘录",
+    "对话气泡",
+    "知识卡片",
+    "AE文字动画",
+    "After Effects",
+    "ExtendScript",
+    "46_信息气泡框",
+    "金句卡片序列",
+    "text_safe_bbox_px",
+    "caption box generator",
+    "chat bubble sequence",
+    "category 46 companion"
+  ],
+  "genre_fit": ["知识科普", "播客切片", "新闻评述", "悬疑短信剧情"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_24_auto_generate_46_caption_box_quote_sequence.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8186,
+    "line_count": 195,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库",
+    "functions": ["parseJsonSafe", "readTextFile", "readSafeBbox", "addPopInFadeOut", "buildCaptionSequence"]
+  }
+}

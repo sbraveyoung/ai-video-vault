@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffmpeg_recipes_catalog_json_6bfb",
+  "file_name": "ffmpeg_recipes_catalog.json",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffmpeg_recipes_catalog.json",
+  "category": "25_glsl_shaders_and_ffmpeg_filters",
+  "subcategory": "shader_catalog_json",
+  "asset_type": "structured_json_db",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "FFmpeg 特效与母带配方结构化目录 JSON（共 20 条可执行脚本索引），便于 AI Agent 按场景自动选型。",
+  "summary_en": "Structured catalog JSON indexing 20 FFmpeg filter recipes in category 25_.",
+  "ai_director_notes_zh": "平台适配：macOS (Apple Silicon / Homebrew)；包含全部 20 条 `.sh` 滤镜配方的输入参数、场景标签与输出规格。",
+  "when_to_use_zh": "AI 剪辑 Agent 自动检索适合当前镜头的 FFmpeg 滤镜脚本配方时优先查询本索引。",
+  "avoid_when_zh": "本文件为索引元数据，实际音视频处理请调用其中指向的具体 `ffmpeg_*.sh` 脚本。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["命令行滤镜"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 -c \"import json; d=json.load(open('25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffmpeg_recipes_catalog.json')); print('recipes:', d.get('total_recipes'))\""
+  },
+  "measured_tech": {
+    "file_size_bytes": 9329,
+    "top_level_keys": ["schema_version", "platform", "default_ffmpeg_bin", "total_recipes", "recipes"],
+    "schema_version": "1.0",
+    "platform": "macOS (Apple Silicon / Homebrew)",
+    "total_recipes": 20,
+    "record_list_key": "recipes",
+    "record_count": 20,
+    "record_sample_keys": ["id", "script_file", "title_zh", "title_en", "category", "ffmpeg_filters", "usage"]
+  }
+}

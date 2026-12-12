@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 86 · 抖音/视频号/小红书/B站封面安全区检测仪 · Cover SafeZone Tester</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090d16;color:#eaf0fa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#121826;border-bottom:1px solid #26344d;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#4ade80}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{background:#1b2436;color:#eaf0fa;border:1px solid #304260;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#4ade80}
+button.primary{background:#16a34a;border-color:#4ade80;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:310px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #26344d;background:#0e1421;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas{border:1px solid #2c3b57;border-radius:8px;max-height:78vh;max-width:100%}
+.alert{padding:8px 10px;border-radius:6px;font-size:12px;margin-top:8px;font-weight:600}
+.ok{background:#052e16;border:1px solid #22c55e;color:#86efac}
+.warn{background:#450a0a;border:1px solid #ef4444;color:#fca5a5}
+@media(max-width:920px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 86 · 多平台封面 & UI 安全区遮挡冲突检测台</h1>
+  <div class="bar">
+    <button id="pDy">抖音 9:16</button>
+    <button id="pWx">视频号 9:16</button>
+    <button id="pXhs">小红书 3:4</button>
+    <button id="pBili">B站 16:9</button>
+    <button id="btnJson">导出安全区 JSON</button>
+    <button id="btnPng" class="primary">导出体检图 PNG</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>加载待测封面图 (可选)<input id="imgIn" type="file" accept="image/*"></label>
+    <label>平台规范 Profile
+      <select id="platform">
+        <option value="douyin">抖音全屏 9:16 (1080×1920 + 3:4主页裁切)</option>
+        <option value="wechat">微信视频号 9:16 (1080×1920 + 6:7信息流)</option>
+        <option value="xhs">小红书笔记 3:4 (1242×1656)</option>
+        <option value="bili">B站横屏 16:9 (1920×1080 + 4:3裁切)</option>
+      </select>
+    </label>
+    <label>封面主标题文字<input id="title" value="三分钟看懂核心底层逻辑"></label>
+    <label>副标题 / 标签<input id="sub" value="全流程实战拆解 · 收藏备用"></label>
+    <div class="row">
+      <label>标题 Y% (<span id="vTy">38</span>%)<input id="ty" type="range" min="8" max="92" value="38"></label>
+      <label>字号 Size<input id="fsz" type="range" min="24" max="76" value="44"></label>
+    </div>
+    <div class="row">
+      <label>标题 X% (<span id="vTx">46</span>%)<input id="tx" type="range" min="10" max="90" value="46"></label>
+      <label>遮罩透明度<input id="op" type="range" min="0.1" max="0.85" step="0.05" value="0.45"></label>
+    </div>
+    <label>显示裁切框 (3:4 / 6:7 / 4:3)
+      <select id="showCrop"><option value="1">显示推荐裁切线</option><option value="0">仅显示安全区</option></select>
+    </label>
+    <div id="diagBox" class="alert ok">安全区体检：通过</div>
+  </aside>
+  <section class="stage">
+    <canvas id="cv" width="405" height="720"></canvas>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let bgImg = null;
+
+const SPEC = {
+  douyin: {
+    name: "Douyin 9:16", W: 1080, H: 1920, pw: 405, ph: 720,
+    safe: { x: 70, y: 260, w: 790, h: 1120 },
+    crop: { x: 0, y: 240, w: 1080, h: 1440, label: "3:4 主页封面裁切窗" },
+    zones: [
+      { label: "顶部导航栏", x: 0, y: 0, w: 1080, h: 220 },
+      { label: "右侧互动列", x: 890, y: 820, w: 190, h: 700 },
+      { label: "底部文案/进度区", x: 0, y: 1440, w: 1080, h: 480 }
+    ]
+  },
+  wechat: {
+    name: "WeChat Channels 9:16", W: 1080, H: 1920, pw: 405, ph: 720,
+    safe: { x: 75, y: 250, w: 860, h: 1160 },
+    crop: { x: 0, y: 330, w: 1080, h: 1260, label: "6:7 信息流封面窗" },
+    zones: [
+      { label: "顶部状态栏", x: 0, y: 0, w: 1080, h: 210 },
+      { label: "右侧角标区", x: 940, y: 1080, w: 140, h: 420 },
+      { label: "底部描述/互动条", x: 0, y: 1470, w: 1080, h: 450 }
+    ]
+  },
+  xhs: {
+    name: "Xiaohongshu 3:4", W: 1242, H: 1656, pw: 450, ph: 600,
+    safe: { x: 80, y: 120, w: 1082, h: 1380 },
+    crop: { x: 0, y: 207, w: 1242, h: 1242, label: "1:1 方形缩略参考" },
+    zones: [
+      { label: "顶部页码区", x: 0, y: 0, w: 1242, h: 110 },
+      { label: "底部标签区", x: 0, y: 1510, w: 1242, h: 146 }
+    ]
+  },
+  bili: {
+    name: "Bilibili 16:9", W: 1920, H: 1080, pw: 768, ph: 432,
+    safe: { x: 120, y: 95, w: 1680, h: 830 },
+    crop: { x: 240, y: 0, w: 1440, h: 1080, label: "4:3 推荐卡片窗" },
+    zones: [
+      { label: "顶部标题阴影", x: 0, y: 0, w: 1920, h: 88 },
+      { label: "右下角时长角标", x: 1640, y: 940, w: 280, h: 140 },
+      { label: "左下播放量条", x: 0, y: 940, w: 720, h: 140 }
+    ]
+  }
+};
+
+function overlap(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+function draw() {
+  $("vTy").textContent = $("ty").value;
+  $("vTx").textContent = $("tx").value;
+  const sp = SPEC[$("platform").value];
+  const cv = $("cv"); if (cv.width !== sp.pw || cv.height !== sp.ph) { cv.width = sp.pw; cv.height = sp.ph; }
+  const ctx = cv.getContext("2d"), sx = sp.pw / sp.W, sy = sp.ph / sp.H, op = Number($("op").value);
+
+  if (bgImg) {
+    const s = Math.max(sp.pw / bgImg.width, sp.ph / bgImg.height);
+    ctx.drawImage(bgImg, (sp.pw - bgImg.width * s) / 2, (sp.ph - bgImg.height * s) / 2, bgImg.width * s, bgImg.height * s);
+  } else {
+    const g = ctx.createLinearGradient(0, 0, sp.pw, sp.ph);
+    g.addColorStop(0, "#13223b"); g.addColorStop(0.5, "#1b2e4c"); g.addColorStop(1, "#0b111e");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, sp.pw, sp.ph);
+  }
+
+  // Title typography preview
+  const tx = sp.W * (Number($("tx").value) / 100), ty = sp.H * (Number($("ty").value) / 100);
+  const fsz = Number($("fsz").value) * 2.2;
+  ctx.save();
+  ctx.font = `900 ${Math.round(fsz * sx)}px "PingFang SC", sans-serif`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  const tw = ctx.measureText($("title").value).width / sx;
+  const titleRect = { x: tx - tw / 2, y: ty - fsz * 0.6, w: tw, h: fsz * 1.9 };
+  ctx.lineWidth = 5; ctx.strokeStyle = "#080c14";
+  ctx.strokeText($("title").value, tx * sx, ty * sy);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText($("title").value, tx * sx, ty * sy);
+  ctx.font = `700 ${Math.round(fsz * 0.48 * sx)}px "PingFang SC", sans-serif`;
+  ctx.fillStyle = "#fde047";
+  ctx.fillText($("sub").value, tx * sx, (ty + fsz * 0.9) * sy);
+  ctx.restore();
+
+  // Danger UI zones (pure geometric rectangles + abstract indicator dots, zero faces)
+  const hits = [];
+  sp.zones.forEach((z) => {
+    const isHit = overlap(titleRect, z);
+    if (isHit) hits.push(z.label);
+    ctx.fillStyle = isHit ? `rgba(239,68,68,${Math.min(0.85, op + 0.25)})` : `rgba(239,68,68,${op})`;
+    ctx.fillRect(z.x * sx, z.y * sy, z.w * sx, z.h * sy);
+    ctx.strokeStyle = "#f87171"; ctx.lineWidth = 1.5;
+    ctx.strokeRect(z.x * sx, z.y * sy, z.w * sx, z.h * sy);
+    ctx.fillStyle = "#fee2e2"; ctx.font = "bold 11px sans-serif";
+    ctx.fillText(z.label, z.x * sx + 8, z.y * sy + 18);
+  });
+
+  // Safe zone green dashed border
+  ctx.save();
+  ctx.setLineDash([7, 5]); ctx.strokeStyle = "#4ade80"; ctx.lineWidth = 2;
+  ctx.strokeRect(sp.safe.x * sx, sp.safe.y * sy, sp.safe.w * sx, sp.safe.h * sy);
+  if ($("showCrop").value === "1") {
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.5;
+    ctx.strokeRect(sp.crop.x * sx, sp.crop.y * sy, sp.crop.w * sx, sp.crop.h * sy);
+    ctx.fillStyle = "#7dd3fc"; ctx.font = "11px sans-serif";
+    ctx.fillText(sp.crop.label, sp.crop.x * sx + 8, sp.crop.y * sy + 16);
+  }
+  ctx.restore();
+
+  const db = $("diagBox");
+  if (hits.length) {
+    db.className = "alert warn";
+    db.textContent = "⚠ 检测到遮挡冲突：" + hits.join(" / ");
+  } else {
+    db.className = "alert ok";
+    db.textContent = "✓ 标题位于 " + sp.name + " 安全区内，无遮挡风险";
+  }
+}
+
+$("imgIn").onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const im = new Image(); im.onload = () => { bgImg = im; draw(); }; im.src = URL.createObjectURL(f);
+};
+["platform","title","sub","ty","tx","fsz","op","showCrop"].forEach((id) => $(id).addEventListener("input", draw));
+$("pDy").onclick = () => { $("platform").value = "douyin"; draw(); };
+$("pWx").onclick = () => { $("platform").value = "wechat"; draw(); };
+$("pXhs").onclick = () => { $("platform").value = "xhs"; draw(); };
+$("pBili").onclick = () => { $("platform").value = "bili"; draw(); };
+$("btnPng").onclick = () => { const a = document.createElement("a"); a.href = $("cv").toDataURL("image/png"); a.download = `safezone_${$("platform").value}.png`; a.click(); };
+$("btnJson").onclick = () => {
+  const sp = SPEC[$("platform").value];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(sp, null, 2) + "\n"], { type: "application/json" }));
+  a.download = `safezone_spec_${$("platform").value}.json`; a.click();
+};
+draw();
+</script>
+</body>
+</html>

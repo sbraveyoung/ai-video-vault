@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "02_bgm_34_wav",
+  "file_name": "bgm_34_仙侠云海史诗弦乐_98bpm_20s.wav",
+  "relative_path": "02_audio_音频素材/bgm_背景音乐/bgm_34_仙侠云海史诗弦乐_98bpm_20s.wav",
+  "category": "02_audio_音频素材",
+  "subcategory": "bgm_背景音乐",
+  "asset_type": "audio_bgm_loop",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "可无缝循环背景配乐「仙侠云海史诗弦乐」（无损母带 WAV，20.0s，98 BPM，每小节 2.449s），实测 RMS -12.88 dBFS / 峰值 -1.5 dBFS（峰值点 14.83s），纯音乐无人声。",
+  "summary_en": "Loopable instrumental BGM (sea of clouds, xianxia fantasy, WAV, 20.0s, 98 BPM, bar 2.449s); measured RMS -12.88 dBFS, peak -1.5 dBFS, no vocals.",
+  "ai_director_notes_zh": "作为情绪底轨以 -20.0 dB 铺入并按 2.449s 小节网格卡点切镜；支持 -stream_loop -1 长时循环，接缝处加 0.15s 交叉淡化，口播/对白轨进入时自动 ducking 至 -24 dB。",
+  "when_to_use_zh": "48kHz 立体声原创纯音乐（附无损 WAV）",
+  "avoid_when_zh": "切勿与另一条带强旋律线的 BGM 叠加以免和声打架；请勿在无闪避处理下以 0 dB 覆盖人声对白。",
+  "avoid_tags": [],
+  "narrative_role": "ducked_bgm",
+  "mood_tags": ["宏大开阔", "飘逸空灵", "音画同步", "四轨标准", "即插即用"],
+  "scene_tags": ["云海航拍", "仙侠奇观", "bgm", "后期混音", "情绪渲染"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "costume_xianxia"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "audio_bus",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": -20.0,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i video.mp4 -stream_loop -1 -i '02_audio_音频素材/bgm_背景音乐/bgm_34_仙侠云海史诗弦乐_98bpm_20s.wav' -filter_complex \"[1:a]volume=-20.0dB,afade=t=in:st=0:d=0.3[bed];[0:a][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map 0:v -map '[aout]' -c:v copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3840044,
+    "duration_sec": 20.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "audio_codec": "pcm_s16le",
+    "rms_db": -12.88,
+    "peak_db": -1.5,
+    "sync_peak_sec": 14.83,
+    "bpm": 98,
+    "bar_duration_sec": 2.449,
+    "section_cues_sec": null,
+    "companion_audio_path": "02_audio_音频素材/bgm_背景音乐/bgm_34_仙侠云海史诗弦乐_98bpm_20s.mp3"
+  }
+}

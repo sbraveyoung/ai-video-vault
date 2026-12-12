@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080p30" frameDuration="100/3000s" width="1920" height="1080" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="plate_07_弧形深色玻璃新闻虚拟演播厅_DarkGlassNewsroom_16x9.png" start="0s" duration="90000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_07_弧形深色玻璃新闻虚拟演播厅_DarkGlassNewsroom_16x9.png"/>
+    </asset>
+    <asset id="r3" name="broll_106_太空地球全息线框扫描_16x9_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_106_太空地球全息线框扫描_16x9_6s.mp4"/>
+    </asset>
+    <asset id="r4" name="box_02_暗夜磨砂玻璃金句卡片_FrostedDarkGlassQuote_16x9.png" start="0s" duration="45000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_02_暗夜磨砂玻璃金句卡片_FrostedDarkGlassQuote_16x9.png"/>
+    </asset>
+    <asset id="r5" name="box_10_极简左对齐对话气泡框_MinimalLeftBubble_16x9.png" start="0s" duration="30000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_10_极简左对齐对话气泡框_MinimalLeftBubble_16x9.png"/>
+    </asset>
+    <asset id="r6" name="box_12_极简右对齐强调气泡框_MinimalRightAccentBubble_16x9.png" start="0s" duration="30000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_12_极简右对齐强调气泡框_MinimalRightAccentBubble_16x9.png"/>
+    </asset>
+    <asset id="r7" name="l3rd_alpha_06_突发新闻绯红强调条_BreakingCrimsonRibbon_16x9.webm" start="0s" duration="15000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_06_突发新闻绯红强调条_BreakingCrimsonRibbon_16x9.webm"/>
+    </asset>
+    <asset id="r8" name="l3rd_alpha_02_极简白金双栏字幕条_EditorialWhiteGold_16x9.webm" start="0s" duration="15000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_02_极简白金双栏字幕条_EditorialWhiteGold_16x9.webm"/>
+    </asset>
+    <asset id="r9" name="l3rd_alpha_12_财经深蓝鎏金行情板_FinanceNavyGoldPlate_16x9.webm" start="0s" duration="15000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_12_财经深蓝鎏金行情板_FinanceNavyGoldPlate_16x9.webm"/>
+    </asset>
+    <asset id="r10" name="mix_07_财经深度科普人声槽混音_FinanceExplainerVoiceBed_60s.wav" start="0s" duration="180000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_07_财经深度科普人声槽混音_FinanceExplainerVoiceBed_60s.wav"/>
+    </asset>
+    <asset id="r11" name="mnemonic_31_突发快讯铜管木琴四音钩_BreakingNewsCrispBrassMarimbaHook.wav" start="0s" duration="9000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_31_突发快讯铜管木琴四音钩_BreakingNewsCrispBrassMarimbaHook.wav"/>
+    </asset>
+    <asset id="r12" name="mnemonic_40_权威新闻室低鼓与钟声标识_AuthorityNewsroomLowTomBellSignature.wav" start="0s" duration="12000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_40_权威新闻室低鼓与钟声标识_AuthorityNewsroomLowTomBellSignature.wav"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="NLE_32_DualCaptionBoxLowerThirdNews">
+      <project name="NLE_32_横屏双层信息框与栏目字幕条新闻广播时间线_16x9">
+        <sequence format="r1" duration="180000/3000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip name="Seg01_NewsroomDesk_BreakingIntro_20s" ref="r2" offset="0s" duration="60000/3000s" start="0s" role="video.studio">
+              <marker start="0s" duration="100/3000s" value="BREAKING_NEWS_STINGER_AND_RIBBON"/>
+              <asset-clip name="VoiceBed_NewsBroadcast_60s" ref="r10" lane="-1" offset="0s" duration="180000/3000s" start="0s" role="music.voicebed">
+                <adjust-volume amount="0dB"/>
+              </asset-clip>
+              <asset-clip name="Stinger_BreakingNewsHook" ref="r11" lane="-2" offset="0s" duration="9000/3000s" start="0s" role="music.mnemonic">
+                <adjust-volume amount="-7dB"/>
+              </asset-clip>
+              <asset-clip name="Layer1_CaptionBox_FrostedQuote" ref="r4" lane="1" offset="9000/3000s" duration="42000/3000s" start="0s" role="video.captionbox"/>
+              <asset-clip name="Layer2_LowerThird_BreakingCrimson" ref="r7" lane="2" offset="3000/3000s" duration="15000/3000s" start="0s" role="video.lowerthird"/>
+            </asset-clip>
+            <asset-clip name="Seg02_GlobalBriefing_DualBubbles_20s" ref="r3" offset="60000/3000s" duration="60000/3000s" start="0s" role="video.broll">
+              <marker start="0s" duration="100/3000s" value="DUAL_EXCHANGE_CAPTION_BUBBLES"/>
+              <asset-clip name="Layer1A_CaptionBox_LeftBubble" ref="r5" lane="1" offset="6000/3000s" duration="24000/3000s" start="0s" role="video.captionbox"/>
+              <asset-clip name="Layer1B_CaptionBox_RightAccent" ref="r6" lane="1" offset="30000/3000s" duration="24000/3000s" start="0s" role="video.captionbox"/>
+              <asset-clip name="Layer2_LowerThird_EditorialWhiteGold" ref="r8" lane="2" offset="6000/3000s" duration="15000/3000s" start="0s" role="video.lowerthird"/>
+            </asset-clip>
+            <asset-clip name="Seg03_NewsroomDesk_ClosingAnalysis_20s" ref="r2" offset="120000/3000s" duration="60000/3000s" start="0s" role="video.studio">
+              <marker start="0s" duration="100/3000s" value="CLOSING_FINANCE_PLATE_AND_SIGN_OFF"/>
+              <asset-clip name="Layer1_CaptionBox_ClosingTakeaway" ref="r4" lane="1" offset="6000/3000s" duration="39000/3000s" start="0s" role="video.captionbox"/>
+              <asset-clip name="Layer2_LowerThird_FinanceNavyGold" ref="r9" lane="2" offset="9000/3000s" duration="15000/3000s" start="0s" role="video.lowerthird"/>
+              <asset-clip name="Mnemonic_AuthorityNewsroomSignOff" ref="r12" lane="-2" offset="48000/3000s" duration="12000/3000s" start="0s" role="music.mnemonic">
+                <adjust-volume amount="-8dB"/>
+              </asset-clip>
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

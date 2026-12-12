@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_48_ass",
+  "file_name": "preset_48_播客对谈双声道区分_16x9.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_48_播客对谈双声道区分_16x9.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「播客对谈双声道区分」，画布 1920x1080，含 3 套样式（Main/Sub/Accent，主字体 Hiragino Sans GB 44px）与 5 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'podcast_dual_channel_dialogue_split' (preset_48_播客对谈双声道区分_16x9), PlayRes 1920x1080, 3 styles (Hiragino Sans GB 44px), 5 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：播客对谈双声道区分字幕（16:9 横屏）。支持直接传给 ai_timeline_renderer.py subtitles.path（Pillow RGBA 叠层与 libass 均兼容）或供 srt_to_ass_kinetic_upgrader.py 复用样式与动效标签。",
+  "when_to_use_zh": "适配双人视频播客、圆桌对谈与音频电台切片 16:9 横屏，左声道 A（Main，暖琥珀白左对齐）与右声道 B（Sub，薄荷青白右对齐）双向滑入，静音浏览也能清晰分辨发言轮次。",
+  "avoid_when_zh": "画布锁定为 16:9（1920x1080），烧录前确认目标画幅匹配且本机可用 Hiragino Sans GB 字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["视频播客", "双声道区分", "温润对谈", "清晰轮次"],
+  "scene_tags": ["字幕动效", "16:9", "podcast_dual_channel_dialogue_split"],
+  "genre_fit": ["视频播客", "深度对谈", "圆桌访谈", "双人电台"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -y -i '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_48_播客对谈双声道区分_16x9.ass' -c:s copy /tmp/preset_48_sub.mkv"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1900,
+    "comment_title": "Universal Kinetic Subtitle Preset: 播客对谈双声道区分字幕（16:9 横屏）",
+    "slug": "podcast_dual_channel_dialogue_split",
+    "play_res_x": 1920,
+    "play_res_y": 1080,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "Hiragino Sans GB",
+        "fontsize": "44",
+        "primary_colour": "&H00B8E8FF",
+        "outline_colour": "&H1E201812",
+        "alignment": "1"
+      },
+      {
+        "name": "Sub",
+        "font": "Hiragino Sans GB",
+        "fontsize": "44",
+        "primary_colour": "&H00E8F8C4",
+        "outline_colour": "&H1E182214",
+        "alignment": "3"
+      },
+      {
+        "name": "Accent",
+        "font": "Hiragino Sans GB",
+        "fontsize": "46",
+        "primary_colour": "&H00FFFFFF",
+        "outline_colour": "&H1C181410",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 5
+  }
+}

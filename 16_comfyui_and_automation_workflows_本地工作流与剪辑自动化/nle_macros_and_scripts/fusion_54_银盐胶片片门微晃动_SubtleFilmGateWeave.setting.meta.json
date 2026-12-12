@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_54_subtlefilmgateweave",
+  "file_name": "fusion_54_银盐胶片片门微晃动_SubtleFilmGateWeave.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_54_银盐胶片片门微晃动_SubtleFilmGateWeave.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 胶片机械物理宏 `SubtleFilmGateWeave`（「银盐胶片片门微晃动」）：以 1.012x 安全过扫描消除黑边，模拟 35mm 电影摄影机齿孔机械输片造成的亚像素高频片门微晃（±0.14% X / ±0.19% Y / ±0.09°）、1.2% 弧光放映微闪与 0.35px 光学乳剂微柔化。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'SubtleFilmGateWeave' reproducing authentic 35mm film camera sprocket gate weave (±0.14% X, ±0.19% Y, ±0.09°), 1.2% projector exposure flicker, and 0.35px emulsion micro-softening inside a 1.012x overscan safety frame.",
+  "ai_director_notes_zh": "幅度被严格克制在亚像素至 2 像素的真实机械公差区间，搭配 34_ 35mm/16mm 胶片颗粒视频与 wf_41 红晕滤镜使用，能彻底打消静态 AI 空镜「绝对静止像素锁死」的塑料数码感。",
+  "when_to_use_zh": "制作民国年代剧、复古港风、80 年代怀旧回忆片段或 35mm 胶片美学微电影的母版润色阶段挂接。",
+  "avoid_when_zh": "现代 UI 录屏演示、高精度软件教学或极简科技发布会画面不需要机械胶片抖动，请勿叠加。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["胶片机械感", "怀旧放映", "克制亚像素", "复古真实"],
+  "scene_tags": [
+    "35mm片门",
+    "年代剧后期",
+    "胶片模拟",
+    "怀旧闪回",
+    "胶片片门晃动",
+    "GateWeave",
+    "34_胶片配套",
+    "放映机微频闪",
+    "35mm银盐物理",
+    "达芬奇宏",
+    "film gate weave",
+    "35mm sprocket jitter",
+    "projector flicker",
+    "category 34 companion",
+    "DaVinci Fusion macro"
+  ],
+  "genre_fit": ["年代剧", "复古微电影", "文艺纪录片", "胶片MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_54_银盐胶片片门微晃动_SubtleFilmGateWeave.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'SubtleFilmGateWeave'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2786,
+    "line_count": 72,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "SubtleFilmGateWeave",
+    "exposed_parameters": ["Mechanical Overscan Margin", "Base Exposure Gain", "35mm Projection Softness", "Gate Weave Blend"],
+    "internal_nodes": ["FilmStripPipe", "GateOverscanPad", "SprocketJitterTransform", "GateFlickerPulse", "EmulsionMicroSoften", "GateWeaveFinalMix"]
+  }
+}

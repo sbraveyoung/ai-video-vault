@@ -1,0 +1,201 @@
+{
+  "last_node_id": 15,
+  "last_link_id": 15,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 70],
+      "size": [340, 82],
+      "title": "加载 FLUX.1-dev Q4_K_S GGUF (Apple Silicon MPS)",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["flux1-dev-Q4_K_S.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "SeamlessTile",
+      "pos": [420, 70],
+      "size": [260, 82],
+      "title": "启用 XY 双向环绕卷积无缝平铺 (tiling=enable)",
+      "properties": {"Node name for S&R": "SeamlessTile"},
+      "inputs": [{"name": "model", "type": "MODEL", "link": 1}],
+      "widgets_values": ["enable", "none", "none"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "DualCLIPLoader",
+      "pos": [40, 190],
+      "size": [340, 120],
+      "title": "双编码器 CLIP-L + T5-XXL FP8 (MPS)",
+      "properties": {"Node name for S&R": "DualCLIPLoader"},
+      "widgets_values": ["clip_l.safetensors", "t5xxl_fp8_e4m3fn.safetensors", "flux", "default"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [3, 4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [40, 350],
+      "size": [340, 68],
+      "title": "加载 FLUX VAE (ae.safetensors)",
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["ae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [420, 190],
+      "size": [370, 120],
+      "title": "PBR 材质提示词：可切换亚麻织物/洞石/宣纸肌理",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["orthographic 90-degree flat-lit seamless tileable PBR albedo texture of raw hand-woven warm beige linen fabric and subtle botanical paper fiber weave, even diffuse studio lighting, zero directional cast shadows, zero vignette, ultra crisp macro fiber detail, no text, no objects"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [6], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [420, 340],
+      "size": [370, 90],
+      "title": "负向提示词 (排除透视畸变/阴影梯度/人物)",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 4}],
+      "widgets_values": ["perspective, angled view, vignette, uneven lighting, directional shadow, seams, borders, human, hands, watermark, logo"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "FluxGuidance",
+      "pos": [830, 190],
+      "size": [220, 68],
+      "title": "FLUX 引导系数 (guidance=3.5)",
+      "properties": {"Node name for S&R": "FluxGuidance"},
+      "inputs": [{"name": "conditioning", "type": "CONDITIONING", "link": 6}],
+      "widgets_values": [3.5],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "EmptySD3LatentImage",
+      "pos": [420, 460],
+      "size": [260, 106],
+      "title": "正方形无缝 PBR 贴图潜空间 (1024x1024)",
+      "properties": {"Node name for S&R": "EmptySD3LatentImage"},
+      "widgets_values": [1024, 1024, 1],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "KSampler",
+      "pos": [1090, 170],
+      "size": [300, 260],
+      "title": "无缝环绕采样 (20步 euler simple)",
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 2},
+        {"name": "positive", "type": "CONDITIONING", "link": 8},
+        {"name": "negative", "type": "CONDITIONING", "link": 7},
+        {"name": "latent_image", "type": "LATENT", "link": 9}
+      ],
+      "widgets_values": [10432026, "fixed", 20, 1.0, "euler", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "CircularVAEDecode",
+      "pos": [1440, 210],
+      "size": [260, 96],
+      "title": "环绕边界 VAE 解码 (消除 1px 接缝)",
+      "properties": {"Node name for S&R": "CircularVAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 10},
+        {"name": "vae", "type": "VAE", "link": 5}
+      ],
+      "widgets_values": ["enable"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [11, 12, 13], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "ImageColorBalance",
+      "pos": [1750, 320],
+      "size": [270, 110],
+      "title": "衍生灰度高度/粗糙度贴图通道 (Roughness/Height)",
+      "properties": {"Node name for S&R": "ImageColorBalance"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 12}],
+      "widgets_values": [0.33, 0.33, 0.33, 1.45],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "SaveImage",
+      "pos": [2080, 60],
+      "size": [300, 210],
+      "title": "导出 10_ 无缝平铺 Albedo 材质贴图",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 11}],
+      "widgets_values": ["mac_mps_10_pbr_seamless_albedo"]
+    },
+    {
+      "id": 13,
+      "type": "SaveImage",
+      "pos": [2080, 300],
+      "size": [300, 210],
+      "title": "导出 10_ 配套 Roughness/Height 灰度贴图",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 14}],
+      "widgets_values": ["mac_mps_10_pbr_seamless_roughness"]
+    },
+    {
+      "id": 14,
+      "type": "ImageSharpen",
+      "pos": [1750, 520],
+      "size": [260, 106],
+      "title": "微纤维边缘锐化供法线贴图提取",
+      "properties": {"Node name for S&R": "ImageSharpen"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 13}],
+      "widgets_values": [2, 1.2, 0.75],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 15,
+      "type": "SaveImage",
+      "pos": [2080, 530],
+      "size": [300, 200],
+      "title": "导出 10_ 高频微纤维法线基底图",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 15}],
+      "widgets_values": ["mac_mps_10_pbr_seamless_detail_bump"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"],
+    [2, 2, 0, 9, 0, "MODEL"],
+    [3, 3, 0, 5, 0, "CLIP"],
+    [4, 3, 0, 6, 0, "CLIP"],
+    [5, 4, 0, 10, 1, "VAE"],
+    [6, 5, 0, 7, 0, "CONDITIONING"],
+    [7, 6, 0, 9, 2, "CONDITIONING"],
+    [8, 7, 0, 9, 1, "CONDITIONING"],
+    [9, 8, 0, 9, 3, "LATENT"],
+    [10, 9, 0, 10, 0, "LATENT"],
+    [11, 10, 0, 12, 0, "IMAGE"],
+    [12, 10, 0, 11, 0, "IMAGE"],
+    [13, 10, 0, 14, 0, "IMAGE"],
+    [14, 11, 0, 13, 0, "IMAGE"],
+    [15, 14, 0, 15, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_43 Mac MPS 10_ 四方连续无缝平铺 PBR 织物/石材/宣纸材质包生成工作流",
+      "bounding": [20, 20, 2380, 630],
+      "color": "#4f5d3b"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Apple Silicon MPS SeamlessTile + CircularVAEDecode workflow producing 1024x1024 zero-seam PBR albedo and roughness/height maps for category 10_ organic fabric, travertine stone, and xuan-paper overlays."
+  },
+  "version": 0.4
+}

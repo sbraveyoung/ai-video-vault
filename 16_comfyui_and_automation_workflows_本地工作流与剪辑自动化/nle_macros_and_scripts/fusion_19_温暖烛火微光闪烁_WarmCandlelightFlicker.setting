@@ -1,0 +1,49 @@
+{
+	Tools = ordered() {
+		WarmCandlelightFlicker = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "CandleGain", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "CandleGlow", Source = "Gain", Name = "Warm Glow Gain", Default = 0.85 },
+				Input2 = InstanceInput { SourceOp = "CandleGlow", Source = "XGlowSize", Name = "Candle Glow Radius", Default = 24.0 },
+				Input3 = InstanceInput { SourceOp = "CandleGain", Source = "Blend", Name = "Flicker Intensity", Default = 0.75 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "CandleGlow", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				CandleGain = BrightnessContrast {
+					Inputs = {
+						Gain = Input {
+							Value = 1.02,
+							Expression = "1.0 + 0.055 * sin(time * 0.63) + 0.03 * cos(time * 1.47)",
+						},
+						Gamma = Input { Value = 1.03 },
+						Blend = Input { Value = 0.75 },
+					},
+				},
+				WarmShift = ColorGain {
+					Inputs = {
+						Input = Input { SourceOp = "CandleGain", Source = "Output" },
+						GainRed = Input { Value = 1.12 },
+						GainGreen = Input { Value = 0.98 },
+						GainBlue = Input { Value = 0.82 },
+					},
+				},
+				CandleGlow = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "WarmShift", Source = "Output" },
+						Threshold = Input { Value = 0.55 },
+						Gain = Input { Value = 0.85 },
+						XGlowSize = Input { Value = 24.0 },
+						RedScale = Input { Value = 1.25 },
+						GreenScale = Input { Value = 0.88 },
+						BlueScale = Input { Value = 0.42 },
+						Blend = Input { Value = 0.55 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "WarmCandlelightFlicker",
+}

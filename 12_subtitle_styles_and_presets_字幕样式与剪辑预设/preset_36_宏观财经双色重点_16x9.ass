@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 宏观财经双色重点字幕（16:9 横屏）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Hiragino Sans GB,46,&H00FCFAF8,&H00BFD42D,&H1F26150D,&H1F26150D,-1,0,0,0,100,100,2,0,3,11,0,2,110,110,78,1
+Style: Sub,Hiragino Sans GB,32,&H00BFD42D,&H00FCFAF8,&H2E26150D,&H2E26150D,0,0,0,0,100,100,3,0,3,8,0,2,110,110,34,1
+Style: Accent,Hiragino Sans GB,50,&H000B9EF5,&H00BFD42D,&H1A26150D,&H1A26150D,-1,0,0,0,100,100,3,0,3,12,0,2,110,110,78,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:03.20,Accent,,0,0,0,,{\fad(100,110)\fsp5\t(0,180,\fsp3)}全球利率周期转向  ·  {\c&H00BFD42D&}制造业 PMI 重返扩张区间
+Dialogue: 0,0:00:03.40,0:00:06.60,Main,,0,0,0,,{\fad(100,110)}对比近十年通胀曲线，{\c&H000B9EF5&}实际利率中枢{\c&H00FCFAF8&}正在重塑资产定价
+Dialogue: 0,0:00:06.85,0:00:09.90,Sub,,0,0,0,,{\fad(100,110)}MACRO TRACKER  ·  PMI 51.4 (+1.2)  ·  CPI YOY 2.1%
+Dialogue: 0,0:00:10.15,0:00:13.10,Main,,0,0,0,,{\fad(100,110)}能源转型与算力资本开支，构成{\c&H00BFD42D&}双引擎结构性增量
+Dialogue: 0,0:00:13.35,0:00:15.00,Accent,,0,0,0,,{\fad(100,160)}宏观双色复盘 · 透视周期拐点

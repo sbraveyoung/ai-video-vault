@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat06_lut_06_moodyemeraldforest_cube_4a2a",
+  "file_name": "lut_06_森系雨林苍翠胶片_MoodyEmeraldForest.cube",
+  "relative_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_06_森系雨林苍翠胶片_MoodyEmeraldForest.cube",
+  "category": "06_luts_and_templates",
+  "subcategory": "cube_3d_lut",
+  "asset_type": "lut_3d",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "33³ 标准 3D 调色 LUT「森系雨林苍翠胶片」，实测中灰呈现中性均衡色温（warmth_bias=-0.005）与自然反差（contrast_gain=1.04），建议混合强度 81%。",
+  "summary_en": "33x33x33 3D .cube color grading LUT (Moody Emerald Forest, title: Moody Emerald Forest) with measured neutral balanced temperature (warmth_bias=-0.005) and contrast gain 1.04; recommended intensity 0.81.",
+  "ai_director_notes_zh": "中灰(0.5)实测偏移 RGB=[-0.0159, 0.0088, -0.0106]，暗部(0.15)映射=[0.0855, 0.1597, 0.1374]，高光(0.85)映射=[0.8632, 0.8757, 0.8513]。建议先完成基础曝光与白平衡校准，再以 0.81 强度叠加该 LUT，避免高饱和肤色或过曝天空断层。",
+  "when_to_use_zh": "适用于需要「森系雨林苍翠胶片」统一全片色彩风格的成片精调阶段，兼容 FFmpeg lut3d、达芬奇、Premiere Pro、剪映与 Final Cut Pro。",
+  "avoid_when_zh": "避免直接叠加在 Log/RAW 未还原灰片（需先 Rec.709 还原）或已严重偏色的强风格化镜头上；若出现暗部死黑请将混合强度降至 0.45 以下。",
+  "avoid_tags": [],
+  "narrative_role": "color_grading_look",
+  "mood_tags": ["中性色温", "电影感", "复古胶片", "叙事张力", "温暖", "治愈"],
+  "scene_tags": ["院线片头", "回忆闪回", "情绪空镜", "自然风光", "日常叙事"],
+  "genre_fit": ["影视混剪", "微电影", "文艺Vlog", "旅拍Vlog", "治愈短片", "生活方式"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "lut3d_grade",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"split[a][b];[b]lut3d=file='06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_06_森系雨林苍翠胶片_MoodyEmeraldForest.cube'[g];[a][g]blend=all_expr='A*(1-0.81)+B*0.81'\" -c:v libx264 -pix_fmt yuv420p -c:a copy graded_output.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 970389,
+    "lut_title": "Moody Emerald Forest",
+    "lut_size": 33,
+    "total_grid_points": 35937,
+    "midtone_rgb_mapped": [0.4841, 0.5088, 0.4894],
+    "midtone_rgb_shift": [-0.0159, 0.0088, -0.0106],
+    "shadow_rgb_mapped": [0.0855, 0.1597, 0.1374],
+    "highlight_rgb_mapped": [0.8632, 0.8757, 0.8513],
+    "contrast_gain": 1.0413,
+    "warmth_bias": -0.0054,
+    "recommended_intensity": 0.81
+  }
+}

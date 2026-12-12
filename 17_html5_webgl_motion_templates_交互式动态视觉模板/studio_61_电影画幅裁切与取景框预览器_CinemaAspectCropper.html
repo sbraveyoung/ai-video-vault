@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>电影画幅裁切与取景框预览器 · Cinema Aspect Cropper & Frame-Line Previewer</title>
+<style>
+:root{--bg:#070a10;--panel:rgba(12,17,28,.86);--border:rgba(255,255,255,.14);--text:#eef3fb;--muted:#93a2b8;--accent:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;user-select:none}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#131b2c 0%,#05070c 100%)}
+#stageCanvas{display:block;max-width:100vw;max-height:100vh;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.74),0 0 0 1px rgba(255,255,255,.08)}
+#stageCanvas.checker{background-image:linear-gradient(45deg,#1b2230 25%,transparent 25%),linear-gradient(-45deg,#1b2230 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2230 75%),linear-gradient(-45deg,transparent 75%,#1b2230 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0;background-color:#0f141e}
+.panel{position:fixed;top:16px;right:16px;width:356px;max-height:calc(100vh - 32px);overflow-y:auto;padding:15px;border-radius:16px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.58);transition:opacity .22s,transform .22s;z-index:20}
+.panel.hidden{opacity:0;pointer-events:none;transform:translateX(26px)}
+.panel::-webkit-scrollbar{width:5px}.panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:9px}
+.title{font-size:15px;font-weight:700;line-height:1.3}.sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35}
+.badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.38);white-space:nowrap}
+.sec{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.09)}
+.lr{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:5px;color:#d8e2f0}
+.val{color:#7dd3fc;font-variant-numeric:tabular-nums;font-size:11px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.btn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:9px;padding:7px 8px;font-size:11.5px;font-weight:600;cursor:pointer;transition:.15s;text-align:center}
+.btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3)}
+.btn.active{background:rgba(56,189,248,.22);border-color:var(--accent);color:#e0f2fe}
+.pbtn{display:flex;align-items:center;gap:6px;text-align:left;padding:7px 8px;font-size:11px}
+.sw{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,.45)}
+.txt,select.txt{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(5,8,15,.78);color:var(--text);padding:6px 8px;font-size:12px;outline:none;user-select:text;font-family:inherit;margin-bottom:6px}
+.txt:focus{border-color:var(--accent)}
+textarea.txt{resize:vertical;min-height:82px;line-height:1.45;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+.crow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+input[type=color]{width:34px;height:26px;border:1px solid rgba(255,255,255,.25);border-radius:6px;background:none;cursor:pointer;padding:1px}
+.swrap{margin-bottom:7px}
+input[type=range]{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.15);outline:none;-webkit-appearance:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#38bdf8;border:2px solid #fff;cursor:pointer;box-shadow:0 0 8px rgba(56,189,248,.7)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.btn-rec{grid-column:1/-1;background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:rgba(255,255,255,.28);padding:9px 12px;font-size:12.5px}
+.btn-rec.recording{background:linear-gradient(135deg,#e11d48,#f97316);animation:pr 1.1s infinite}
+@keyframes pr{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.55)}50%{box-shadow:0 0 0 8px rgba(244,63,94,0)}}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:4px}
+.codebox{width:100%;background:rgba(3,6,12,.9);border:1px solid rgba(56,189,248,.32);border-radius:8px;padding:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#a5f3fc;user-select:text;white-space:pre-wrap;word-break:break-all;max-height:130px;overflow-y:auto;margin-top:6px}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+.swcard{border-radius:7px;padding:6px 3px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.2);font-size:9.5px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:10px;color:var(--muted)}
+.pill{position:fixed;bottom:16px;right:16px;z-index:19;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(12,17,28,.76);color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.pill.show{opacity:.85;pointer-events:auto}.pill:hover{opacity:1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(14,165,233,.92);color:#fff;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s;z-index:40}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="stage"><canvas id="stageCanvas" width="1920" height="1080"></canvas></div>
+<aside class="panel" id="panel">
+  <div class="head">
+    <div><div class="title">电影画幅裁切与取景框预览器</div><div class="sub">Cinema Aspect Cropper & Frame-Line Previewer · 2.39:1 / 1.85:1 / 4:3 / 9:16 构图参考线 + 无损裁切 PNG 导出</div></div>
+    <span class="badge">STUDIO 61</span>
+  </div>
+  <div class="sec">
+    <div class="lr"><span>画幅比例 Aspect</span><span class="val">Zero-CDN</span></div>
+    <div class="seg3">
+      <button class="btn active" data-aspect="16:9">16:9 横屏</button>
+      <button class="btn" data-aspect="9:16">9:16 竖屏</button>
+      <button class="btn" data-aspect="1:1">1:1 方形</button>
+    </div>
+  </div>
+  <div class="sec"><div class="lr"><span>风格预设 Presets</span></div><div class="seg"><button class="btn pbtn active" data-preset="0"><span class="sw" style="background:#facc15"></span><span>2.39:1 变形宽银幕</span></button><button class="btn pbtn" data-preset="1"><span class="sw" style="background:#38bdf8"></span><span>1.85:1 院线标准</span></button><button class="btn pbtn" data-preset="2"><span class="sw" style="background:#f97316"></span><span>4:3 复古学院派</span></button><button class="btn pbtn" data-preset="3"><span class="sw" style="background:#10b981"></span><span>9:16 竖屏裁切预览</span></button></div></div>
+  <div class="sec">
+<div class="lr"><span>上传待构图/裁切图像 (支持任意本地图)</span></div>
+<input class="txt" type="file" id="cropImg" accept="image/*" style="padding:4px">
+<div class="lr"><span>目标电影画幅比</span></div>
+<select class="txt" data-key="ratio">
+  <option value="2.39">2.39:1 Anamorphic 变形宽银幕</option>
+  <option value="2.0">2.00:1 Univisium 流媒体宽屏</option>
+  <option value="1.85">1.85:1 Academy Flat 院线遮幅</option>
+  <option value="1.777">16:9 标准横屏</option>
+  <option value="1.333">4:3 复古胶片学院画幅</option>
+  <option value="0.75">3:4 小红书封面</option>
+  <option value="0.5625">9:16 抖音/短视频竖屏</option>
+</select>
+<div class="lr"><span>取景参考线叠层</span></div>
+<select class="txt" data-key="guide">
+  <option value="thirds">三分法网格 (Rule of Thirds)</option>
+  <option value="cross">中心十字 + 90% 安全区</option>
+  <option value="safe">双层广播安全框 (90% / 80%)</option>
+  <option value="none">纯遮幅无参考线</option>
+</select>
+<div class="crow"><span style="font-size:11px;flex:1">参考线颜色</span><input type="color" data-key="lineColor"></div>
+<div class="swrap"><div class="lr"><span>遮幅黑边浓度</span><span class="val" id="val_maskOpacity">0.78</span></div>
+  <input type="range" data-key="maskOpacity" min="0.2" max="1" step="0.02"></div>
+<div class="swrap"><div class="lr"><span>画面缩放</span><span class="val" id="val_zoom">1.0</span></div>
+  <input type="range" data-key="zoom" min="0.6" max="2.4" step="0.05" data-unit="x"></div>
+<div class="swrap"><div class="lr"><span>水平平移 X</span><span class="val" id="val_panX">0</span></div>
+  <input type="range" data-key="panX" min="-350" max="350" step="5" data-unit="px"></div>
+<div class="swrap"><div class="lr"><span>垂直平移 Y</span><span class="val" id="val_panY">0</span></div>
+  <input type="range" data-key="panY" min="-350" max="350" step="5" data-unit="px"></div>
+</div>
+  <div class="sec">
+    <div class="actions">
+      <button class="btn" id="btnPlay" onclick="togglePlay()">⏸ 暂停</button>
+      <button class="btn" onclick="replayAnim()">↺ 重播</button>
+      <button class="btn" id="btnAlpha" onclick="toggleAlpha()">透明底: 关 (黑/景)</button>
+      <button class="btn" onclick="exportPNG()">⬇ 导出 PNG</button>
+      <button class="btn" style="grid-column:1/-1;background:rgba(250,204,21,0.18);border-color:#facc15" onclick="exportCropped()">✂ 仅导出纯净裁切区域 PNG</button>
+      <button class="btn btn-rec" id="btnRec" onclick="toggleRecord()">● 录制 WebM 视频</button>
+    </div>
+    <div class="foot"><span>快捷键: H 隐藏面板 · 空格 暂停 · R 重播</span><button class="btn" style="padding:3px 8px;font-size:10px" onclick="togglePanel()">隐藏</button></div>
+  </div>
+</aside>
+<button class="pill" id="pill" onclick="togglePanel()">⚙ 显示控制台 (H)</button>
+<div class="toast" id="toast"></div>
+<script>
+const STUDIO_SLUG = "studio_61_cinema_cropper";
+const INIT_STATE = {"ratio": "2.39", "guide": "thirds", "maskOpacity": 0.78, "zoom": 1.0, "panX": 0, "panY": 0, "lineColor": "#facc15"};
+const PRESETS = [{"label": "2.39:1 变形宽银幕", "dot": "#facc15", "vals": {"ratio": "2.39", "guide": "thirds", "maskOpacity": 0.82}}, {"label": "1.85:1 院线标准", "dot": "#38bdf8", "vals": {"ratio": "1.85", "guide": "thirds", "maskOpacity": 0.75}}, {"label": "4:3 复古学院派", "dot": "#f97316", "vals": {"ratio": "1.333", "guide": "cross", "maskOpacity": 0.85}}, {"label": "9:16 竖屏裁切预览", "dot": "#10b981", "vals": {"ratio": "0.5625", "guide": "safe", "maskOpacity": 0.82}}];
+
+const canvas = document.getElementById('stageCanvas');
+const ctx = canvas.getContext('2d');
+const panel = document.getElementById('panel');
+const pill = document.getElementById('pill');
+const toastEl = document.getElementById('toast');
+const ASPECTS = {'16:9':[1920,1080],'9:16':[1080,1920],'1:1':[1080,1080]};
+const S = Object.assign({aspect:'16:9',alpha:false,playing:true,time:0}, INIT_STATE);
+let recorder = null, recChunks = [], recStart = 0, lastTs = performance.now();
+
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>toastEl.classList.remove('show'), 2200);
+}
+function applyAspect(a){
+  S.aspect = a;
+  const [w,h] = ASPECTS[a] || ASPECTS['16:9'];
+  canvas.width = w; canvas.height = h;
+  document.querySelectorAll('[data-aspect]').forEach(b=>b.classList.toggle('active', b.dataset.aspect===a));
+  if(typeof onResize === 'function') onResize(w,h);
+}
+function toggleAlpha(){
+  S.alpha = !S.alpha;
+  canvas.classList.toggle('checker', S.alpha);
+  const b = document.getElementById('btnAlpha');
+  if(b){ b.classList.toggle('active', S.alpha); b.textContent = S.alpha ? '透明底: 开 (Alpha)' : '透明底: 关 (黑/景)'; }
+}
+function togglePanel(){
+  const h = panel.classList.toggle('hidden');
+  pill.classList.toggle('show', h);
+}
+function togglePlay(){
+  S.playing = !S.playing;
+  const b = document.getElementById('btnPlay');
+  if(b) b.textContent = S.playing ? '⏸ 暂停' : '▶ 播放';
+}
+function replayAnim(){
+  S.time = 0; S.playing = true;
+  const b = document.getElementById('btnPlay');
+  if(b) b.textContent = '⏸ 暂停';
+  if(typeof onReset === 'function') onReset();
+}
+function exportPNG(customName){
+  renderFrame(ctx, canvas.width, canvas.height, S.time, 0);
+  const a = document.createElement('a');
+  a.download = (customName || STUDIO_SLUG) + '_' + Date.now() + '.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  showToast('已导出 PNG 图像');
+}
+function toggleRecord(){
+  const btn = document.getElementById('btnRec');
+  if(recorder && recorder.state === 'recording'){
+    recorder.stop();
+    btn.classList.remove('recording');
+    btn.textContent = '● 录制 WebM 视频';
+    return;
+  }
+  if(!canvas.captureStream){ showToast('当前浏览器不支持 Canvas 录制'); return; }
+  const stream = canvas.captureStream(30);
+  if(typeof attachAudioToStream === 'function') attachAudioToStream(stream);
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+  recChunks = [];
+  recorder = new MediaRecorder(stream, {mimeType:mime, videoBitsPerSecond:8000000});
+  recorder.ondataavailable = e => { if(e.data && e.data.size) recChunks.push(e.data); };
+  recorder.onstop = () => {
+    const blob = new Blob(recChunks, {type:mime});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = STUDIO_SLUG + '_' + S.aspect.replace(':','x') + '.webm';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 5000);
+    showToast('WebM 视频已保存');
+  };
+  recStart = performance.now();
+  recorder.start(120);
+  btn.classList.add('recording');
+  btn.textContent = '■ 停止录制 (0.0s)';
+}
+function bindUI(){
+  document.querySelectorAll('[data-aspect]').forEach(b=>b.onclick=()=>applyAspect(b.dataset.aspect));
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k = el.dataset.key;
+    const isRange = el.type === 'range';
+    const isCheck = el.type === 'checkbox';
+    if(isCheck) el.checked = !!S[k];
+    else if(S[k] !== undefined) el.value = S[k];
+    const syncLabel = ()=>{
+      const lbl = document.getElementById('val_' + k);
+      if(lbl) lbl.textContent = (el.dataset.prefix||'') + el.value + (el.dataset.unit||'');
+    };
+    syncLabel();
+    const handler = ()=>{
+      S[k] = isCheck ? el.checked : (isRange || el.type === 'number' ? parseFloat(el.value) : el.value);
+      syncLabel();
+      if(typeof onStateChange === 'function') onStateChange(k, S[k]);
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  });
+  document.querySelectorAll('[data-preset]').forEach(b=>{
+    b.onclick = ()=>{
+      const idx = parseInt(b.dataset.preset, 10);
+      const p = PRESETS[idx];
+      if(!p) return;
+      Object.assign(S, p.vals);
+      document.querySelectorAll('[data-key]').forEach(el=>{
+        const k = el.dataset.key;
+        if(p.vals[k] !== undefined){
+          if(el.type==='checkbox') el.checked = !!p.vals[k];
+          else el.value = p.vals[k];
+          const lbl = document.getElementById('val_' + k);
+          if(lbl) lbl.textContent = (el.dataset.prefix||'') + el.value + (el.dataset.unit||'');
+        }
+      });
+      document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('active', x===b));
+      if(typeof onStateChange === 'function') onStateChange('preset', idx);
+    };
+  });
+  window.addEventListener('keydown', e=>{
+    if(e.target && (e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')) return;
+    if(e.key==='h'||e.key==='H') togglePanel();
+    if(e.key===' '){ e.preventDefault(); togglePlay(); }
+    if(e.key==='r'||e.key==='R') replayAnim();
+  });
+}
+function tick(now){
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  if(S.playing) S.time += dt;
+  if(recorder && recorder.state === 'recording'){
+    const sec = ((now - recStart)/1000).toFixed(1);
+    const btn = document.getElementById('btnRec');
+    if(btn) btn.textContent = '■ 停止录制 (' + sec + 's)';
+  }
+  renderFrame(ctx, canvas.width, canvas.height, S.time, dt);
+  requestAnimationFrame(tick);
+}
+
+
+let srcImg = null, cropBox = {x:0,y:0,w:1920,h:800};
+function onInit(){
+  const inp = document.getElementById('cropImg');
+  inp.onchange = ()=>{
+    const f = inp.files && inp.files[0]; if(!f) return;
+    const im = new Image(); im.onload = ()=>{ srcImg = im; showToast('已加载图像 ' + im.naturalWidth + 'x' + im.naturalHeight); };
+    im.src = URL.createObjectURL(f);
+  };
+}
+function drawSampleScene(ctx, w, h){
+  const g = ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,'#0c1e38'); g.addColorStop(0.52,'#28527a'); g.addColorStop(0.75,'#f4a261'); g.addColorStop(1,'#1d2432');
+  ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(w*0.64, h*0.44, Math.min(w,h)*0.09, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#0f172a';
+  ctx.beginPath(); ctx.moveTo(0,h); ctx.lineTo(0,h*0.66); ctx.lineTo(w*0.28,h*0.46); ctx.lineTo(w*0.54,h*0.62); ctx.lineTo(w*0.82,h*0.40); ctx.lineTo(w,h*0.58); ctx.lineTo(w,h); ctx.closePath(); ctx.fill();
+}
+function drawSourceLayer(ctx, w, h){
+  ctx.save();
+  ctx.translate(w*0.5 + S.panX, h*0.5 + S.panY);
+  ctx.scale(S.zoom, S.zoom);
+  if(srcImg && srcImg.naturalWidth > 0){
+    const sc = Math.max(w / srcImg.naturalWidth, h / srcImg.naturalHeight);
+    const dw = srcImg.naturalWidth * sc, dh = srcImg.naturalHeight * sc;
+    ctx.drawImage(srcImg, -dw/2, -dh/2, dw, dh);
+  } else {
+    ctx.translate(-w*0.5, -h*0.5); drawSampleScene(ctx, w, h);
+  }
+  ctx.restore();
+}
+function exportCropped(){
+  const oc = document.createElement('canvas');
+  oc.width = Math.max(2, Math.round(cropBox.w)); oc.height = Math.max(2, Math.round(cropBox.h));
+  const ox = oc.getContext('2d');
+  ox.translate(-cropBox.x, -cropBox.y);
+  drawSourceLayer(ox, canvas.width, canvas.height);
+  const a = document.createElement('a');
+  a.download = 'cropped_' + S.ratio + '_' + oc.width + 'x' + oc.height + '.png';
+  a.href = oc.toDataURL('image/png'); a.click();
+  showToast('已导出纯净裁切图 ' + oc.width + 'x' + oc.height);
+}
+function renderFrame(ctx, w, h){
+  ctx.clearRect(0,0,w,h);
+  drawSourceLayer(ctx, w, h);
+  const target = parseFloat(S.ratio) || 2.39;
+  let cw = w, ch = w / target;
+  if(ch > h){ ch = h; cw = h * target; }
+  const cx = (w - cw) / 2, cy = (h - ch) / 2;
+  cropBox = {x:cx, y:cy, w:cw, h:ch};
+
+  // Matte mask outside frame
+  ctx.fillStyle = 'rgba(0,0,0,' + S.maskOpacity + ')';
+  ctx.fillRect(0, 0, w, cy); ctx.fillRect(0, cy+ch, w, h-(cy+ch));
+  ctx.fillRect(0, cy, cx, ch); ctx.fillRect(cx+cw, cy, w-(cx+cw), ch);
+
+  // Frame border + guides
+  ctx.save();
+  ctx.strokeStyle = S.lineColor; ctx.lineWidth = 2.4;
+  ctx.strokeRect(cx, cy, cw, ch);
+  ctx.globalAlpha = 0.65; ctx.lineWidth = 1.5;
+  if(S.guide === 'thirds'){
+    for(let i=1;i<=2;i++){
+      ctx.beginPath(); ctx.moveTo(cx+cw*i/3, cy); ctx.lineTo(cx+cw*i/3, cy+ch); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx, cy+ch*i/3); ctx.lineTo(cx+cw, cy+ch*i/3); ctx.stroke();
+    }
+  } else if(S.guide === 'cross'){
+    ctx.beginPath(); ctx.moveTo(cx+cw/2-28, cy+ch/2); ctx.lineTo(cx+cw/2+28, cy+ch/2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx+cw/2, cy+ch/2-28); ctx.lineTo(cx+cw/2, cy+ch/2+28); ctx.stroke();
+    ctx.strokeRect(cx+cw*0.05, cy+ch*0.05, cw*0.9, ch*0.9);
+  } else if(S.guide === 'safe'){
+    ctx.strokeRect(cx+cw*0.05, cy+ch*0.05, cw*0.9, ch*0.9);
+    ctx.setLineDash([8,6]); ctx.strokeRect(cx+cw*0.1, cy+ch*0.1, cw*0.8, ch*0.8);
+  }
+  ctx.setLineDash([]); ctx.globalAlpha = 0.92;
+  ctx.fillStyle = S.lineColor; ctx.font = '700 22px ui-monospace,monospace';
+  ctx.fillText('ASPECT ' + S.ratio + ':1  [' + Math.round(cw) + '×' + Math.round(ch) + ']', cx + 16, Math.max(30, cy - 12));
+  ctx.restore();
+}
+
+applyAspect("16:9");
+bindUI();
+if(typeof onInit === 'function') onInit();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

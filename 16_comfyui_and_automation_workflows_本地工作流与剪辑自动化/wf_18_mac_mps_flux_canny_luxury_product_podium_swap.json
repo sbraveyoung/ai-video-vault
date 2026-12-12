@@ -1,0 +1,236 @@
+{
+  "last_node_id": 17,
+  "last_link_id": 20,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 80],
+      "size": [360, 58],
+      "title": "Mac MPS 推荐：Flux.1-dev GGUF Q8_0",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Flux/flux1-dev-Q8_0.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "DualCLIPLoader",
+      "pos": [40, 180],
+      "size": [360, 106],
+      "properties": {"Node name for S&R": "DualCLIPLoader"},
+      "widgets_values": ["clip_l.safetensors", "t5xxl_fp16.safetensors", "flux"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [2, 3], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [40, 325],
+      "size": [360, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["ae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [4, 15], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "ControlNetLoader",
+      "pos": [40, 420],
+      "size": [360, 58],
+      "title": "Flux Canny ControlNet FP16",
+      "properties": {"Node name for S&R": "ControlNetLoader"},
+      "widgets_values": ["Flux/flux-canny-controlnet-fp16.safetensors"],
+      "outputs": [{"name": "CONTROL_NET", "type": "CONTROL_NET", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": [40, 520],
+      "size": [340, 220],
+      "title": "加载白底无标产品轮廓图（保持几何边缘零漂移）",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["studio_unbranded_vessel_silhouette_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [6], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 6,
+      "type": "ImageScale",
+      "pos": [440, 520],
+      "size": [250, 130],
+      "title": "9:16 竖屏电商画幅对齐 (896x1536)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 6}],
+      "widgets_values": ["lanczos", 896, 1536, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [7, 8], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "Canny",
+      "pos": [730, 520],
+      "size": [250, 82],
+      "title": "Canny 硬边轮廓提取 (0.18 / 0.42)",
+      "properties": {"Node name for S&R": "Canny"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 7}],
+      "widgets_values": [0.18, 0.42],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [9, 10], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncodeFlux",
+      "pos": [440, 80],
+      "size": [430, 165],
+      "title": "高奢产品展台换景提示词（零品牌文字/零人物）",
+      "properties": {"Node name for S&R": "CLIPTextEncodeFlux"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 2}],
+      "widgets_values": [
+        "Commercial macro tabletop photography of an unbranded smoked-crystal geometric vessel centered on a tiered matte dark travertine stone podium with subtle brushed champagne-gold trim, sculpted diagonal studio key light casting crisp glass caustics on dark slate sweep, ultra-sharp commercial optics, strictly no brand logos, no labels, no text, no hands, no people.",
+        "Luxury dark travertine podium commercial product photography, brushed gold accent, dramatic studio rim lighting, crisp reflections, strictly unbranded, zero text, zero people.",
+        4.0
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncode",
+      "pos": [440, 280],
+      "size": [430, 90],
+      "title": "负向过滤（禁文字/禁商标/禁人手）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["logo, brand name, text, typography, label, barcode, watermark, hands, fingers, people, face, cartoon, cheap plastic, cluttered background"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "FluxGuidance",
+      "pos": [910, 80],
+      "size": [220, 58],
+      "properties": {"Node name for S&R": "FluxGuidance"},
+      "inputs": [{"name": "conditioning", "type": "CONDITIONING", "link": 11}],
+      "widgets_values": [4.0],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "ControlNetApplyAdvanced",
+      "pos": [1170, 140],
+      "size": [300, 175],
+      "title": "Canny 轮廓强约束 (0.88, 0.0 -> 0.90)",
+      "properties": {"Node name for S&R": "ControlNetApplyAdvanced"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 13},
+        {"name": "negative", "type": "CONDITIONING", "link": 12},
+        {"name": "control_net", "type": "CONTROL_NET", "link": 5},
+        {"name": "image", "type": "IMAGE", "link": 9}
+      ],
+      "widgets_values": [0.88, 0.0, 0.9],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [14], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [16], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 12,
+      "type": "VAEEncode",
+      "pos": [1170, 360],
+      "size": [220, 50],
+      "properties": {"Node name for S&R": "VAEEncode"},
+      "inputs": [
+        {"name": "pixels", "type": "IMAGE", "link": 8},
+        {"name": "vae", "type": "VAE", "link": 4}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [17], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "KSampler",
+      "pos": [1520, 80],
+      "size": [320, 262],
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 14},
+        {"name": "negative", "type": "CONDITIONING", "link": 16},
+        {"name": "latent_image", "type": "LATENT", "link": 17}
+      ],
+      "widgets_values": [89124377, "randomize", 26, 1.0, "euler", "simple", 0.88],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [18], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "VAEDecode",
+      "pos": [1880, 80],
+      "size": [210, 46],
+      "properties": {"Node name for S&R": "VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 18},
+        {"name": "vae", "type": "VAE", "link": 15}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [19], "slot_index": 0}]
+    },
+    {
+      "id": 15,
+      "type": "ImageSharpen",
+      "pos": [2130, 80],
+      "size": [240, 106],
+      "title": "商业微锐化增强材质质感",
+      "properties": {"Node name for S&R": "ImageSharpen"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 19}],
+      "widgets_values": [1, 0.75, 0.25],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [20], "slot_index": 0}]
+    },
+    {
+      "id": 16,
+      "type": "SaveImage",
+      "pos": [2410, 80],
+      "size": [300, 260],
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 20}],
+      "widgets_values": ["mac_mps_flux_canny_luxury_podium_swap"]
+    },
+    {
+      "id": 17,
+      "type": "PreviewImage",
+      "pos": [1030, 520],
+      "size": [250, 220],
+      "title": "Canny 边缘图预检",
+      "properties": {"Node name for S&R": "PreviewImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 10}]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 13, 0, "MODEL"],
+    [2, 2, 0, 8, 0, "CLIP"],
+    [3, 2, 0, 9, 0, "CLIP"],
+    [4, 3, 0, 12, 1, "VAE"],
+    [5, 4, 0, 11, 2, "CONTROL_NET"],
+    [6, 5, 0, 6, 0, "IMAGE"],
+    [7, 6, 0, 7, 0, "IMAGE"],
+    [8, 6, 0, 12, 0, "IMAGE"],
+    [9, 7, 0, 11, 3, "IMAGE"],
+    [10, 7, 0, 17, 0, "IMAGE"],
+    [11, 8, 0, 10, 0, "CONDITIONING"],
+    [12, 9, 0, 11, 1, "CONDITIONING"],
+    [13, 10, 0, 11, 0, "CONDITIONING"],
+    [14, 11, 0, 13, 1, "CONDITIONING"],
+    [15, 3, 0, 14, 1, "VAE"],
+    [16, 11, 1, 13, 2, "CONDITIONING"],
+    [17, 12, 0, 13, 3, "LATENT"],
+    [18, 13, 0, 14, 0, "LATENT"],
+    [19, 14, 0, 15, 0, "IMAGE"],
+    [20, 15, 0, 16, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_18 Mac Apple Silicon (MPS) Flux Canny-Edge 高奢产品展台无损换景工作流",
+      "bounding": [20, 20, 2710, 750],
+      "color": "#6f5327"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Locks exact unbranded silhouette edges via native Canny + Flux Canny ControlNet FP16 on Apple Silicon MPS to swap plain studio plates into luxury dark-travertine commercial podiums."
+  },
+  "version": 0.4
+}

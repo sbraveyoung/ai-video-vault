@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Precision Watch Escapement Gear Train (16x9)</title>
+  <defs>
+    <linearGradient id="horologyBg60" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#05070B" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="brassGear60" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="steelBridge60" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <filter id="rubyGlow60" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Horological Movement Mainplate Frame -->
+  <rect x="65" y="65" width="1790" height="950" rx="40" fill="url(#horologyBg60)" stroke="#475569" stroke-width="4"/>
+
+  <!-- Decorative Côtes de Genève Subtle Background Stripes -->
+  <g stroke="#1E293B" stroke-width="2" opacity="0.55">
+    <path d="M120 180 H1800 M120 300 H1800 M120 420 H1800 M120 540 H1800 M120 660 H1800 M120 780 H1800 M120 900 H1800"/>
+  </g>
+
+  <!-- Gear 1 (Left): Mainspring Great Wheel (Slow Clockwise Rotation) -->
+  <g transform="translate(460 540)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/>
+      <circle r="272" fill="none" stroke="url(#brassGear60)" stroke-width="24" stroke-dasharray="28 19"/>
+      <circle r="245" fill="#171C26" stroke="url(#brassGear60)" stroke-width="16"/>
+      <circle r="185" fill="none" stroke="#92400E" stroke-width="6"/>
+      <!-- 6 Skeleton Spokes -->
+      <g stroke="url(#brassGear60)" stroke-width="18" stroke-linecap="round">
+        <line x1="0" y1="-235" x2="0" y2="235"/>
+        <line x1="-203" y1="-117" x2="203" y2="117"/>
+        <line x1="-203" y1="117" x2="203" y2="-117"/>
+      </g>
+      <circle r="56" fill="#1E293B" stroke="#FDE68A" stroke-width="6"/>
+    </g>
+    <!-- Synthetic Ruby Pivot Jewel -->
+    <circle r="22" fill="#E11D48" stroke="#FDA4AF" stroke-width="3" filter="url(#rubyGlow60)"/>
+  </g>
+
+  <!-- Gear 2 (Center-Left): Third & Fourth Intermediate Pinion (Counter-Clockwise) -->
+  <g transform="translate(880 540)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="6s" repeatCount="indefinite"/>
+      <circle r="168" fill="none" stroke="url(#steelBridge60)" stroke-width="20" stroke-dasharray="22 15"/>
+      <circle r="146" fill="#0F172A" stroke="#94A3B8" stroke-width="12"/>
+      <g stroke="#CBD5E1" stroke-width="12" stroke-linecap="round">
+        <line x1="0" y1="-140" x2="0" y2="140"/>
+        <line x1="-140" y1="0" x2="140" y2="0"/>
+      </g>
+      <circle r="38" fill="#1E293B" stroke="#F59E0B" stroke-width="5"/>
+    </g>
+    <circle r="16" fill="#E11D48" stroke="#FDA4AF" stroke-width="2.5" filter="url(#rubyGlow60)"/>
+  </g>
+
+  <!-- Gear 3 (Center-Right): Swiss Lever Escape Wheel (Stepped Impulse Cadence) -->
+  <g transform="translate(1170 430)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0;30;60;90;120;150;180;210;240;270;300;330;360" dur="4.8s" repeatCount="indefinite"/>
+      <circle r="138" fill="none" stroke="url(#brassGear60)" stroke-width="22" stroke-dasharray="16 20"/>
+      <circle r="112" fill="none" stroke="#F59E0B" stroke-width="10"/>
+      <g stroke="#FBBF24" stroke-width="9">
+        <line x1="0" y1="-112" x2="0" y2="112"/>
+        <line x1="-97" y1="-56" x2="97" y2="56"/>
+        <line x1="-97" y1="56" x2="97" y2="-56"/>
+      </g>
+      <circle r="28" fill="#1E293B" stroke="#FDE68A" stroke-width="4"/>
+    </g>
+    <circle r="13" fill="#E11D48" filter="url(#rubyGlow60)"/>
+  </g>
+
+  <!-- Oscillating Swiss Pallet Fork -->
+  <g transform="translate(1285 590)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-14;14;-14" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1" dur="0.8s" repeatCount="indefinite"/>
+      <path d="M-95 -60 L-20 -15 L110 20 M-45 -105 L-20 -15" fill="none" stroke="#E2E8F0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Ruby Pallet Stones -->
+      <rect x="-106" y="-72" width="18" height="24" rx="3" fill="#F43F5E" filter="url(#rubyGlow60)"/>
+      <rect x="-56" y="-118" width="18" height="24" rx="3" fill="#F43F5E" filter="url(#rubyGlow60)"/>
+    </g>
+    <circle r="14" fill="#94A3B8" stroke="#F8FAFC" stroke-width="3"/>
+  </g>
+
+  <!-- Gear 4 (Right): Oscillating Balance Wheel & Breathing Hairspring -->
+  <g transform="translate(1520 620)">
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-68;68;-68" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="1.6s" repeatCount="indefinite"/>
+      <circle r="228" fill="none" stroke="url(#brassGear60)" stroke-width="18"/>
+      <!-- Poising Rim Screws -->
+      <circle r="244" fill="none" stroke="#FDE68A" stroke-width="10" stroke-dasharray="10 38"/>
+      <line x1="-220" y1="0" x2="220" y2="0" stroke="url(#brassGear60)" stroke-width="16"/>
+    </g>
+    <!-- Concentric Breathing Blue-Steel Hairspring Coil -->
+    <g fill="none" stroke="#38BDF8" stroke-width="3.5" opacity="0.85">
+      <circle r="118"><animate attributeName="r" values="108;126;108" dur="1.6s" repeatCount="indefinite"/></circle>
+      <circle r="90"><animate attributeName="r" values="82;98;82" dur="1.6s" repeatCount="indefinite"/></circle>
+      <circle r="62"><animate attributeName="r" values="56;68;56" dur="1.6s" repeatCount="indefinite"/></circle>
+      <circle r="36"><animate attributeName="r" values="32;40;32" dur="1.6s" repeatCount="indefinite"/></circle>
+    </g>
+    <!-- Shock-Protected Incabloc Jewel Cap -->
+    <circle r="20" fill="#E11D48" stroke="#FDE68A" stroke-width="4" filter="url(#rubyGlow60)"/>
+  </g>
+</svg>

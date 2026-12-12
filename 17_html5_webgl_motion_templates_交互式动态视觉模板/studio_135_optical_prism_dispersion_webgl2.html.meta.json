@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_135",
+  "file_name": "studio_135_optical_prism_dispersion_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_135_optical_prism_dispersion_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl2_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 三棱镜光谱色散合成器《Studio 135 · WebGL2 光学晶体三棱镜色散与彩虹焦散光束合成器 (screen_blend WebM) · Optical Prism Dispersion WebGL2》：通过 GLSL ES 3.00 实时计算白光入射束、等边晶体棱镜菲涅尔轮廓、内部折射辉光与 14 波段连续 Cauchy 彩虹色散光扇及干涉焦散条纹，纯黑底色零抬黑，直出 screen_blend WebM 与 PNG。",
+  "summary_en": "Zero-CDN offline WebGL2 optical dispersion studio (Studio 135 · Optical Prism Dispersion WebGL2): GLSL ES 3.00 triangular crystal prism SDF with Fresnel glass rim, incident white beam, internal crystal refraction, 14-band continuous Cauchy spectral rainbow fan, and caustic interference striations on pure black for screen_blend WebM/PNG export.",
+  "ai_director_notes_zh": "内置 7 个棱镜光学与色散角控件及 7 个操作按钮（含牛顿暗室经典分光、宽银幕彩虹光瀑、微距钻石高色散火彩、极细激光干涉 4 组预设），适合科技发布会片头、光学物理科普与高级电影漏光转场。",
+  "when_to_use_zh": "需要高品质的光学三棱镜彩虹分光背景、晶体色散漏光转场叠层或物理光学科普动态演示画面时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出 WebM/PNG，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["三棱镜色散", "彩虹焦散光束", "光学晶体美学"],
+  "scene_tags": ["WebGL2连续光谱", "纯黑screen_blend", "高级漏光转场"],
+  "genre_fit": ["科技发布会", "物理光学科普", "音乐视觉与片头"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_135_optical_prism_dispersion_webgl2.html' locally to export 6s optical prism spectral dispersion WebM/PNG for RGB screen_blend."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12098,
+    "line_count": 210,
+    "html_title": "Studio 135 · WebGL2 光学晶体三棱镜色散与彩虹焦散光束合成器 (screen_blend WebM) · Optical Prism Dispersion WebGL2",
+    "render_engine": "WebGL2 (GLSL ES 3.00)",
+    "zero_cdn_offline": true,
+    "control_input_count": 7,
+    "button_count": 7,
+    "sample_buttons": ["⏸ 暂停呼吸", "⬇ 导出光学 PNG", "● 录制 6s 色散 WebM", "牛顿暗室经典分光", "宽银幕彩虹光瀑", "微距钻石高色散火彩"],
+    "export_capabilities": ["6.0s Pure-Black Spectral Dispersion WebM", "High-Res Optical Prism PNG"]
+  }
+}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080p30" frameDuration="100/3000s" width="1920" height="1080" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="pair_01a_日照金山晴昼云海_9x16.png" start="0s" duration="30000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/18_matched_scene_pairs_同机位昼夜气象对照场景/pair_01a_日照金山晴昼云海_9x16.png"/>
+    </asset>
+    <asset id="r3" name="pair_01b_同机位雪山月夜星河_9x16.png" start="0s" duration="30000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/18_matched_scene_pairs_同机位昼夜气象对照场景/pair_01b_同机位雪山月夜星河_9x16.png"/>
+    </asset>
+    <asset id="r4" name="pair_02a_迷雾森林晴日晨光_9x16.png" start="0s" duration="30000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/18_matched_scene_pairs_同机位昼夜气象对照场景/pair_02a_迷雾森林晴日晨光_9x16.png"/>
+    </asset>
+    <asset id="r5" name="pair_02b_同机位森林暗夜荧光萤火_9x16.png" start="0s" duration="30000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/18_matched_scene_pairs_同机位昼夜气象对照场景/pair_02b_同机位森林暗夜荧光萤火_9x16.png"/>
+    </asset>
+    <asset id="r6" name="matte_02_对角利刃分屏滑入_DiagonalRazorSplitSlide_16x9_4s.mp4" start="0s" duration="12000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_02_对角利刃分屏滑入_DiagonalRazorSplitSlide_16x9_4s.mp4"/>
+    </asset>
+    <asset id="r7" name="amb_01_山林清脆鸟鸣与微风树叶_10s.wav" start="0s" duration="30000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/02_audio_音频素材/ambience_自然环境底噪/amb_01_山林清脆鸟鸣与微风树叶_10s.wav"/>
+    </asset>
+    <asset id="r8" name="sfx_02_快速挥动转场_FastWhoosh.wav" start="0s" duration="3000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/02_audio_音频素材/sfx_高频音效/sfx_02_快速挥动转场_FastWhoosh.wav"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="NLE_16_DayToNightTimelapseSplit">
+      <project name="NLE_16_横屏昼夜延时对照分屏时间线_16x9">
+        <sequence format="r1" duration="90000/3000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip name="Pair01_DayBase_15s" ref="r2" offset="0s" duration="45000/3000s" start="0s" role="video.day">
+              <marker start="0s" duration="100/3000s" value="PAIR01_DAYLIGHT_ESTABLISH"/>
+              <marker start="12000/3000s" duration="100/3000s" value="PAIR01_SPLIT_WIPE_START"/>
+              <asset-clip name="Pair01_NightReveal_SplitRight" ref="r3" lane="1" offset="12000/3000s" duration="33000/3000s" start="0s" role="video.night">
+                <adjust-crop mode="trim">
+                  <trim-rect left="50"/>
+                </adjust-crop>
+              </asset-clip>
+              <asset-clip name="DiagonalSplitMatte_Pair01" ref="r6" lane="2" offset="12000/3000s" duration="12000/3000s" start="0s" role="video.matte"/>
+              <asset-clip name="NatureAmb_Pair01" ref="r7" lane="-1" offset="0s" duration="30000/3000s" start="0s" role="ambience">
+                <adjust-volume amount="-24dB"/>
+              </asset-clip>
+              <asset-clip name="WipeWhoosh_Pair01" ref="r8" lane="-2" offset="12000/3000s" duration="3000/3000s" start="0s" role="effects">
+                <adjust-volume amount="-11dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Pair02_DayForestBase_15s" ref="r4" offset="45000/3000s" duration="45000/3000s" start="0s" role="video.day">
+              <marker start="0s" duration="100/3000s" value="PAIR02_FOREST_DAY_ESTABLISH"/>
+              <marker start="12000/3000s" duration="100/3000s" value="PAIR02_NIGHT_GLOW_REVEAL"/>
+              <asset-clip name="Pair02_NightFirefly_SplitRight" ref="r5" lane="1" offset="12000/3000s" duration="33000/3000s" start="0s" role="video.night">
+                <adjust-crop mode="trim">
+                  <trim-rect left="50"/>
+                </adjust-crop>
+              </asset-clip>
+              <asset-clip name="DiagonalSplitMatte_Pair02" ref="r6" lane="2" offset="12000/3000s" duration="12000/3000s" start="0s" role="video.matte"/>
+              <asset-clip name="WipeWhoosh_Pair02" ref="r8" lane="-2" offset="12000/3000s" duration="3000/3000s" start="0s" role="effects">
+                <adjust-volume amount="-11dB"/>
+              </asset-clip>
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

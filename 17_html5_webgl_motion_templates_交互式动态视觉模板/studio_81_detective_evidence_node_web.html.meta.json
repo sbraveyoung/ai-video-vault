@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_81",
+  "file_name": "studio_81_detective_evidence_node_web.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_81_detective_evidence_node_web.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D 交互式视觉工作室《Studio 81 · 悬疑线索红线关联图谱工作台 · Evidence Node Web》：悬疑线索红线关联与时间轴节点图谱工作室（纯几何证据卡片、零人脸人物），支持拖拽排布及 WebM/PNG/JSON 导出。",
+  "summary_en": "Zero-CDN offline Canvas 2D interactive studio (Studio 81 · 悬疑线索红线关联图谱工作台 · Evidence Node Web): Interactive glowing red-thread evidence and timeline connection graph Canvas2D studio (pure geometric cards, zero faces) with WebM/PNG/JSON export.",
+  "ai_director_notes_zh": "内置 8 个调参控件与 8 个操作按钮（如：暗黑红线档案, 情报蓝链追踪, 商战资金链路, + 添加线索卡, ↺ 动画重播, 导出图谱 JSON），支持 WebM Video (MediaRecorder), PNG Snapshot, Graph JSON。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 81 · 悬疑线索红线关联图谱工作台 · Evidence Node Web」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["悬疑紧张", "推理叙事", "零CDN离线"],
+  "scene_tags": ["线索图谱", "案件时间轴", "红线关联"],
+  "genre_fit": ["悬疑短剧", "知识中视频", "财经解说"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_81_detective_evidence_node_web.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 10453,
+    "line_count": 206,
+    "html_title": "Studio 81 · 悬疑线索红线关联图谱工作台 · Evidence Node Web",
+    "render_engine": "Canvas 2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 8,
+    "sample_buttons": ["暗黑红线档案", "情报蓝链追踪", "商战资金链路", "+ 添加线索卡", "↺ 动画重播", "导出图谱 JSON", "导出 PNG", "录制 WebM"],
+    "export_capabilities": ["WebM Video (MediaRecorder)", "PNG Snapshot", "Graph JSON"]
+  }
+}

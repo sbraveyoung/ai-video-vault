@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_05_16x9_srt_407d",
+  "file_name": "preset_05_电影宽银幕中英双语暖白_16x9.srt",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.srt",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "srt_subtitle_sample",
+  "asset_type": "subtitle_srt",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "SRT 配套标准时间轴字幕样本「电影宽银幕中英双语暖白」，含 3 条时间码条目（00:00:00,300 至 00:00:12,400）。",
+  "summary_en": "Companion SRT timed subtitle template (preset_05_电影宽银幕中英双语暖白_16x9) with 3 cues (00:00:00,300 -> 00:00:12,400).",
+  "ai_director_notes_zh": "示例首句：[电影宽银幕中文主字幕占位文本] [Cinema Widescreen English Subtitle Placeholder]; [纪录片叙事中英双语对照占位文本] [Documentary Bilingual Narrative Line Placeholder]。可直接导入剪映/PR/达芬奇或与同前缀 .ass/.json 样式联用。",
+  "when_to_use_zh": "作为「电影宽银幕中英双语暖白」时间轴字幕测试样本或批量替换为实际台词的 SRT 模板。",
+  "avoid_when_zh": "纯 SRT 不保留复杂 ASS 卡拉OK动效与双层描边，精细动画请优先使用同名前缀 `.ass` 文件。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["字幕排版", "视觉强调", "电影感", "复古胶片", "叙事张力"],
+  "scene_tags": ["院线片头", "回忆闪回", "情绪空镜"],
+  "genre_fit": ["影视混剪", "微电影", "文艺Vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"subtitles='12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.srt':force_style='FontName=PingFang SC,FontSize=24'\" -c:v libx264 -pix_fmt yuv420p -c:a copy srt_burned.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 382,
+    "cue_count": 3,
+    "first_timecode": "00:00:00,300",
+    "last_end_timecode": "00:00:12,400",
+    "sample_text": [
+      "[电影宽银幕中文主字幕占位文本] [Cinema Widescreen English Subtitle Placeholder]",
+      "[纪录片叙事中英双语对照占位文本] [Documentary Bilingual Narrative Line Placeholder]"
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_103_cyber_hologram_telemetry_scan_9x16",
+  "title_zh": "科幻全息青光遥测破译（9:16）",
+  "title_en": "Sci-Fi Holographic Cyan Telemetry Scan (9:16)",
+  "genre": "scifi_tech_9x16",
+  "description_zh": "Wave 9 120配方里程碑全链路配方「科幻全息青光遥测破译（9:16）」（9:16，约 13.93s），联动 20 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、新字幕预设与四轨广播音频总线。",
+  "description_en": "Wave 9 120-recipe milestone pipeline 'Sci-Fi Holographic Cyan Telemetry Scan (9:16)' (9:16, ~13.93s) combining 20 categories: sets/b-roll, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, caption boxes, new subtitle presets and 4-track audio.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.2,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_111_科幻实验室纯净青蓝调_SciFiLabCleanCyan.cube",
+    "intensity": 0.54
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_17_全息立方体矩阵聚能脉冲_HoloCubePulse_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.5,
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_27_青电等离子鞭击闪爆套件_CyanPlasmaWhipZap_9x16_60fps.mp4"
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_16_竖屏赛博暗紫虚拟舱呼吸_CyberPodBreath_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_25_磨砂青蓝玻璃百叶遮幕_FrostedCyanGlassLouver_9x16.webm"
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_207_摩天楼黄昏转赛博霓虹雨夜延时_9x16_6s.mp4",
+      "duration": 3.1,
+      "transition_out": {
+        "type": "luma_matte",
+        "duration": 0.85,
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/depthmatte_13_径向变焦中心清晰度遮罩_RadialZoomCenterClarity_9x16.png"
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_47_神经脉络青靛网格光网循环_NeuralPlexusGrid_9x16_6s.mp4",
+      "duration": 2.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "smoothleft",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_07_赛博故障能量开场面板_CyberGlitchOpener_9x16_3.5s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_17_赛博光学深度激光扫描网_OpticalDepthLaserGrid_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.3,
+      "end": 4.2,
+      "opacity": 0.72
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_57_透明KPI环形进度甜甜圈_AlphaKpiDonutRing_9x16_4s.webm",
+      "mode": "auto",
+      "start": 3.3,
+      "end": 7.3,
+      "opacity": 0.92
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm",
+      "mode": "auto",
+      "start": 3.5,
+      "end": 7.5,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_09_赛博全息信息面板展开_CyberHologramUnfold_9x16.webm",
+      "mode": "auto",
+      "start": 7.5,
+      "end": 11.4,
+      "opacity": 0.95
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_09_环形AI扫描进度瞄准镜_CircularAiScanReticle_9x16.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.93,
+      "opacity": 0.84,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_01_变形镜头青蓝光斑横扫_AnamorphicCyanStreak_9x16.mp4",
+      "mode": "auto",
+      "start": 10.5,
+      "end": 13.5,
+      "opacity": 0.55
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_06_赛博雨夜暗黑人声槽混音_CyberpunkRainNoirVoiceBed_60s.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_16_赛博霓虹工业_CyberpunkIndustrial_124bpm_low_subkick.wav",
+      "gain_db": -6.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_29_modern_elevator_lobby_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_71_全息界面玻璃开机铃音_HolographicUIGlassPowerUp.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_72_雷达声呐单次脉冲滴声_RadarSonarSinglePing.wav",
+        "at": 6.0,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_19_科幻跃迁充能截断_SciFiWarpChargeCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_73_数字遥测数据流蜂鸣簇_DigitalTelemetryBeepCluster.wav",
+        "at": 10.2,
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_04_未来全息能量绽放_FuturisticHologramPowerBloom.wav",
+        "at": 12.68,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_37_科幻全息青光扫描_9x16.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 3.37,
+        "style": "Main",
+        "text": "全息矩阵 · 遥测启动"
+      },
+      {
+        "start": 3.62,
+        "end": 6.64,
+        "style": "Main",
+        "text": "都市夜幕 · 赛博脉冲"
+      },
+      {
+        "start": 6.89,
+        "end": 9.91,
+        "style": "Main",
+        "text": "神经网格 · 信号破译"
+      },
+      {
+        "start": 10.16,
+        "end": 13.18,
+        "style": "Main",
+        "text": "核心节点 · 同步完成"
+      }
+    ]
+  }
+}

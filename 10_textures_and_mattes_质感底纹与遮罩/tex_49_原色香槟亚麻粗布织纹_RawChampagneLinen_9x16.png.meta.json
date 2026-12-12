@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_49_rawchampagnelinen_9x16_png_ecbb",
+  "file_name": "tex_49_原色香槟亚麻粗布织纹_RawChampagneLinen_9x16.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_49_原色香槟亚麻粗布织纹_RawChampagneLinen_9x16.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "material_surface_texture",
+  "asset_type": "image_texture",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）无缝高清 PNG「原色香槟亚麻粗布织纹」，推荐合成模式 overlay_blend，实测平均亮度 0.55，主色调 #988878, #787868, #A8A898。",
+  "summary_en": "1080x1920 (9:16) seamless PNG texture/matte (Raw Champagne Linen); recommended compositing mode: overlay_blend, measured mean luma 0.55.",
+  "ai_director_notes_zh": "分辨率 1080x1920（9:16），无透明通道（RGB），通过 overlay_blend 混合接入时间线；支持 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "适合以叠加（Overlay/SoftLight）模式覆盖于主画面表面消除数字塑料感，注入「原色香槟亚麻粗布织纹」细腻物理材质肌理。",
+  "avoid_when_zh": "不透明度高于 0.60 会过度拉高局部对比度，建议保持 0.20–0.38 以呈现自然胶片材质感。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "texture_overlay",
+  "mood_tags": ["质感肌理", "温润", "自然", "高奢"],
+  "scene_tags": ["织物肌理", "品牌片头", "生活方式"],
+  "genre_fit": ["品牌TVC", "文艺Vlog", "电商带货"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "overlay_blend",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -loop 1 -i '10_textures_and_mattes_质感底纹与遮罩/tex_49_原色香槟亚麻粗布织纹_RawChampagneLinen_9x16.png' -filter_complex \"[1:v]scale=iw:ih[ov];[0:v][ov]blend=all_mode=overlay:all_opacity=0.32:shortest=1\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3280034,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#988878", "#787868", "#A8A898", "#C8B8A8"],
+    "mean_luma": 0.546
+  }
+}

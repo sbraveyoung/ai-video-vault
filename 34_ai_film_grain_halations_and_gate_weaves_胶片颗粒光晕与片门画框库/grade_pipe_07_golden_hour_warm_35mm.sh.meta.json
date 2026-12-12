@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat34_grade_pipe_07_sh_963d",
+  "file_name": "grade_pipe_07_golden_hour_warm_35mm.sh",
+  "relative_path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/grade_pipe_07_golden_hour_warm_35mm.sh",
+  "category": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库",
+  "subcategory": "ffmpeg_film_emulation_pipeline_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "title_zh": "黄金时刻暖调35mm胶片一键管线",
+  "title_en": "Golden Hour Warm 35mm One-Click Film Emulation Pipeline",
+  "summary_zh": "一键可执行 FFmpeg 胶片模拟管线「黄金时刻暖调35mm胶片一键管线」（grade_pipe_07_golden_hour_warm_35mm.sh）：串联 06_ 3D LUT + 红通道高斯高光晕光 + 34_ 中性灰颗粒叠层 + 片门微抖动，输出 BT.709 TV H.264 High。",
+  "summary_en": "Executable one-click FFmpeg film emulation pipeline (Golden Hour Warm 35mm One-Click Film Emulation Pipeline): combines verified 06_ .cube LUT + red-channel Gaussian highlight halation + 34_ grain overlay + subtle gate-weave into BT.709 TV H.264 High.",
+  "ai_director_notes_zh": "自动识别输入视频横竖屏并匹配 34_ 颗粒母版（9:16=film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4 / 16:9=film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4），调用 06_ LUT (06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_05_自然风光落日流金_GoldenHourSunset.cube)，支持 FFMPEG_BIN / GRAIN_OPACITY / HALATION_OPACITY 环境变量覆写。",
+  "when_to_use_zh": "在 CLI、CI 或 AI 自动剪辑工作流中一键为成片施加「黄金时刻暖调35mm胶片一键管线」全链路物理胶片质感。",
+  "avoid_when_zh": "请勿将输入与输出指向同一路径；执行前确保仓库内 06_ 与 34_ 依赖资产完整存在。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_film_emulation_pipeline",
+  "mood_tags": ["黄金时刻", "暖金日落", "35mm日光"],
+  "scene_tags": ["一键胶片调色", "自动化母带", "AI短剧后期", "ffmpeg_pipeline", "film_emulation", "halation", "gate_weave", "bt709"],
+  "genre_fit": ["AI短剧", "微电影", "影视混剪", "文艺Vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_opacity": 1.0,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/grade_pipe_07_golden_hour_warm_35mm.sh' input.mp4 output.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2581,
+    "line_count": 57,
+    "executable": true,
+    "cli_usage": "./grade_pipe_07_golden_hour_warm_35mm.sh <input.mp4> <output.mp4>",
+    "pipeline_stages": "lut_05 + golden-peach halation + 35mm 250D daylight grain + smooth 35mm weave",
+    "referenced_lut_rel": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_05_自然风光落日流金_GoldenHourSunset.cube",
+    "referenced_grain_9x16": "film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4",
+    "referenced_grain_16x9": "film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4",
+    "output_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

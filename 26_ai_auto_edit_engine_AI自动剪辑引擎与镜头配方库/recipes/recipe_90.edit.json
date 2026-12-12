@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_90_macro_finance_quarterly_16x9",
+  "title_zh": "宏观财经季度复盘中视频（16:9）",
+  "title_en": "Macro Finance Quarterly Review (16:9)",
+  "genre": "finance_explainer_16x9",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「宏观财经季度复盘中视频（16:9）」（16:9，约 14.48s），联动 19 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Macro Finance Quarterly Review (16:9)' (16:9, ~14.48s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_104_摩天总裁蓝金商战调_SkyscraperCEOBlueGold.cube",
+    "intensity": 0.5
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_20_财经K线飙升能量爆发_CandlestickSurge_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_13_横屏全息激光矩阵扫描套件_HoloLaserGridImpact_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_07_金融财经大屏玻璃网格律动_FinanceGlassGrid_16x9_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_32_解说图表L型侧栏滑入遮罩_LShapedExplainerSidePanel_16x9_4s.mp4",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_176_高空天际线总裁董事会议室_16x9_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_36_极速动感黑曜石竖条扫屏_MotionBlurObsidianBars_16x9.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_56_暗色金融抽象矩阵脉动循环_DarkFinanceMatrix_16x9_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "smoothleft",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_22_横屏财经科普极简白金章节卡_FinanceMinimalCard_16x9_3.5s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_12_动态横向章节进度条_DynamicChapterProgressBar_16x9.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.48,
+      "opacity": 0.85,
+      "loop": true
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_52_双轴宏观通胀利率交叉线_DualAxisMacroCross_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.4,
+      "opacity": 0.8
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_12_财经深蓝鎏金行情板_FinanceNavyGoldPlate_16x9.webm",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.4,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_14_财经核心指标滑入卡片_FinancialMetricSlideCard_16x9.webm",
+      "mode": "auto",
+      "start": 7.6,
+      "end": 11.6,
+      "opacity": 0.95
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_60_悬浮四栏柱状竞速对比卡_AlphaBarRace4Col_16x9_4s.webm",
+      "mode": "auto",
+      "start": 10.6,
+      "end": 13.8,
+      "opacity": 0.9
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_07_财经深度科普人声槽混音_FinanceExplainerVoiceBed_60s.wav",
+      "gain_db": -1.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_07_商业动能推进_CorporateMomentum_110bpm_low_subkick.wav",
+      "gain_db": -7.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_05_executive_boardroom_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_69_机械键盘疾速敲击簇_MechanicalKeyboardRapidTyping.wav",
+        "at": 3.6,
+        "align_peak": false,
+        "gain_db": -10.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_70_鼠标清脆微动双击_MouseDoubleClickCrisp.wav",
+        "at": 7.6,
+        "align_peak": true,
+        "gain_db": -8.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_09_机械发条加速爬升_ClockworkAccelerationRiser_2s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_36_数据看板疾速钟音汇总_DataDashboardRapidChimeSummaryCue.wav",
+        "at": 13.18,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_21_财经彭博数据条_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.54,
+        "style": "Main",
+        "text": "季度复盘 · K线说话"
+      },
+      {
+        "start": 3.9,
+        "end": 7.04,
+        "style": "Main",
+        "text": "通胀与利率 · 双轴交叉"
+      },
+      {
+        "start": 7.39,
+        "end": 10.54,
+        "style": "Main",
+        "text": "董事会关注的三个指标"
+      },
+      {
+        "start": 10.88,
+        "end": 14.03,
+        "style": "Main",
+        "text": "四大板块 · 竞速对比"
+      }
+    ]
+  }
+}

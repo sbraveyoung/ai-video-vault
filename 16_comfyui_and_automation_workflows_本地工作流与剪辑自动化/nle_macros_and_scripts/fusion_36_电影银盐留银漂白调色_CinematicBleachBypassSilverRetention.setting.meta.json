@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_36_cinematicbleachbypasssilverretention",
+  "file_name": "fusion_36_电影银盐留银漂白调色_CinematicBleachBypassSilverRetention.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_36_电影银盐留银漂白调色_CinematicBleachBypassSilverRetention.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 胶片洗印调色宏 `CinematicBleachBypassSilverRetention`（「电影银盐留银漂白调色」）：抽离高反差黑白银盐通道 Overlay 回叠至低饱和底片，搭配冷钢青暗部偏色与高光柔辉。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'CinematicBleachBypassSilverRetention' emulating photochemical silver-retention bleach-bypass processing via high-contrast monochrome Overlay compositing, cool steel shadow split-toning, and subtle highlight bloom.",
+  "ai_director_notes_zh": "遵循真实光化学留银原理而非粗暴拉对比度：底层先降至 0.72 饱和度再叠加黑白银盐层，最后用 MasterLookBlend 控制全局强度（推荐 0.75-0.90）保留暗部阶调。",
+  "when_to_use_zh": "罪案悬疑、法庭律政、硬核军事/历史纪录片、赛博冷峻工业空镜需要强质感冷硬电影影调时使用。",
+  "avoid_when_zh": "美食、清新旅拍或治愈系暖调短片禁用此宏，否则会显得压抑冷酷。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["冷峻硬核", "银盐反差", "胶片质感", "悬疑肃杀"],
+  "scene_tags": [
+    "审讯室",
+    "法庭悬疑",
+    "雨夜街头",
+    "工业纪录",
+    "留银漂白",
+    "Bleach Bypass",
+    "银盐高反差",
+    "悬疑冷调",
+    "电影调色",
+    "达芬奇宏",
+    "silver retention",
+    "noir color grade",
+    "steel shadows",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["悬疑探案", "律政短剧", "战争历史", "黑色电影"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_36_电影银盐留银漂白调色_CinematicBleachBypassSilverRetention.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'CinematicBleachBypassSilverRetention'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3995,
+    "line_count": 96,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "CinematicBleachBypassSilverRetention",
+    "exposed_parameters": [
+      "Bleach-Bypass Silver Amount",
+      "Base Chroma Retention",
+      "Silver Halide S-Contrast",
+      "Steel Shadow Tint",
+      "Silver Highlight Bloom",
+      "Master Look Intensity"
+    ],
+    "internal_nodes": [
+      "GradeInPipe",
+      "OriginalDesat",
+      "SilverMonochromeExtract",
+      "SilverContrastCurve",
+      "SilverRetentionMix",
+      "CoolShadowSplitTone",
+      "HighlightBloomSoft",
+      "MasterLookBlend"
+    ]
+  }
+}

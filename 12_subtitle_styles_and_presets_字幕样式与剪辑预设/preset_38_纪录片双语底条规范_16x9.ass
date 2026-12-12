@@ -1,0 +1,25 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 纪录片双语底条规范字幕（16:9 横屏）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Hiragino Sans GB,44,&H00F9F7F5,&H0075C2E2,&H2E1A1410,&H2E1A1410,0,0,0,0,100,100,2,0,3,9,0,2,130,130,82,1
+Style: Sub,Hiragino Sans GB,28,&H00E1D5CB,&H00F9F7F5,&H381A1410,&H381A1410,0,0,0,0,100,100,2,0,3,7,0,2,130,130,36,1
+Style: Accent,Hiragino Sans GB,46,&H0075C2E2,&H00F9F7F5,&H261A1410,&H261A1410,-1,0,0,0,100,100,3,0,3,10,0,2,130,130,82,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:03.60,Accent,,0,0,0,,{\fad(180,180)}海拔四千六百米 · 横断山脉冰川融水的起点
+Dialogue: 0,0:00:00.30,0:00:03.60,Sub,,0,0,0,,{\fad(180,180)}4,600 Meters Above Sea Level — Headwaters of the Hengduan Glaciers
+Dialogue: 0,0:00:03.90,0:00:07.60,Main,,0,0,0,,{\fad(180,180)}每年春季解冻后，清冽雪水沿着玄武岩峡谷奔流向东
+Dialogue: 0,0:00:03.90,0:00:07.60,Sub,,0,0,0,,{\fad(180,180)}Every spring thaw sends clear snowmelt racing eastward through basalt gorges.
+Dialogue: 0,0:00:07.90,0:00:11.60,Main,,0,0,0,,{\fad(180,180)}千年冲刷出的阶地，构成了流域生态系统最稳定的蓄水层
+Dialogue: 0,0:00:07.90,0:00:11.60,Sub,,0,0,0,,{\fad(180,180)}Millennia of erosion carved terraces that anchor the basin's natural aquifers.
+Dialogue: 0,0:00:11.90,0:00:15.00,Accent,,0,0,0,,{\fad(180,220)}自然地理纪实 · 高原水系观测志
+Dialogue: 0,0:00:11.90,0:00:15.00,Sub,,0,0,0,,{\fad(180,220)}Natural Geography Archive — High-Plateau Hydrology

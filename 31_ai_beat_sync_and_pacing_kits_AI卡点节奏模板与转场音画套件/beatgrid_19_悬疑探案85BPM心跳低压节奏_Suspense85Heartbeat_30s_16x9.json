@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "grid_id": "beatgrid_19_suspense85heartbeat",
+  "title_zh": "悬疑探案85BPM心跳低压节奏（85 BPM · 30s · 16:9）",
+  "title_en": "Suspense85Heartbeat Beat-Sync Cut Grid (85 BPM, 30s, 16:9)",
+  "platform_profile": "wechat_bilibili_16x9",
+  "aspect_ratio": "16:9",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "bpm": 85,
+  "time_signature": "4/4",
+  "sec_per_beat": 0.705882,
+  "sec_per_bar": 2.823529,
+  "target_duration_sec": 30,
+  "actual_grid_duration_sec": 29.647,
+  "pacing_curve": "suspense_staircase",
+  "contains_people": false,
+  "contains_vocals": false,
+  "audio_backbone": {
+    "drum_loop": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_29_悬疑心跳低频律动_SuspenseHeartbeatKit_85bpm_4bar.wav",
+      "bpm": 85,
+      "duration_sec": 11.294,
+      "sync_peak_sec": 10.96,
+      "loop": true,
+      "recommended_gain_db": -14.0
+    },
+    "voice_pocket_submix_60s": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_12_悬疑探案推理人声槽混音_MysteryInvestigationVoiceBed_60s.wav",
+      "bpm": 108,
+      "measured_lufs": -20.0,
+      "recommended_gain_db": -2.0
+    }
+  },
+  "hero_presynced_av_transition": {
+    "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_19_横屏霓虹散景流光漫溢套件_NeonBokehFlood_16x9_60fps.mp4",
+    "visual_cut_peak_sec": 0.733,
+    "sync_peak_sec": 0.728,
+    "av_sync_offset_ms": -5.0,
+    "mode": "screen_blend"
+  },
+  "cuts": [
+    {
+      "cut_index": 0,
+      "bar": 1,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 0.0,
+      "time_sec": 0.0,
+      "frame_30fps": 0,
+      "frame_60fps": 0,
+      "shot_duration_sec": 5.6471,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "establish",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": null,
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 1,
+      "bar": 3,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 8.0,
+      "time_sec": 5.6471,
+      "frame_30fps": 169,
+      "frame_60fps": 339,
+      "shot_duration_sec": 2.8235,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "build",
+      "camera_motion_hint": "pan_left",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_12_梦幻彩虹棱镜眩光扫掠_PrismFlareSweep_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.617,
+        "overlay_start_sec": 5.0301,
+        "overlay_start_frame_30fps": 151,
+        "overlay_start_frame_60fps": 302,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_113_两段式悬疑情绪拉升_MultiStageRiser_3s.wav",
+        "sync_peak_sec": 2.96,
+        "trigger_start_sec": 2.6871,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 2,
+      "bar": 4,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 12.0,
+      "time_sec": 8.4706,
+      "frame_30fps": 254,
+      "frame_60fps": 508,
+      "shot_duration_sec": 2.8235,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "tension",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_31_镜头焦外散景闪切_BokehFlash_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 7.9376,
+        "overlay_start_frame_30fps": 238,
+        "overlay_start_frame_60fps": 476,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_118_黑暗恐怖金属刮擦拉升_DarkScrapeRiser.wav",
+        "sync_peak_sec": 2.1,
+        "trigger_start_sec": 6.3706,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 3,
+      "bar": 5,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 16.0,
+      "time_sec": 11.2941,
+      "frame_30fps": 339,
+      "frame_60fps": 678,
+      "shot_duration_sec": 1.4118,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "escalation",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_11_双向电影快门上下合拢_CinemaShutterMatte_1080p60.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.733,
+        "overlay_start_sec": 10.5611,
+        "overlay_start_frame_30fps": 317,
+        "overlay_start_frame_60fps": 634,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_123_深渊回响悬念定音_AbyssalStinger.wav",
+        "sync_peak_sec": 0.27,
+        "trigger_start_sec": 11.0241,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 4,
+      "bar": 5,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 18.0,
+      "time_sec": 12.7059,
+      "frame_30fps": 381,
+      "frame_60fps": 762,
+      "shot_duration_sec": 1.4118,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax_slam",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_19_横屏霓虹散景流光漫溢套件_NeonBokehFlood_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.733,
+        "overlay_start_sec": 11.9729,
+        "overlay_start_frame_30fps": 359,
+        "overlay_start_frame_60fps": 718,
+        "duration_sec": 1.5
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 5,
+      "bar": 6,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 20.0,
+      "time_sec": 14.1177,
+      "frame_30fps": 424,
+      "frame_60fps": 847,
+      "shot_duration_sec": 2.8235,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "breather",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_31_镜头焦外散景闪切_BokehFlash_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 13.5847,
+        "overlay_start_frame_30fps": 408,
+        "overlay_start_frame_60fps": 815,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_113_两段式悬疑情绪拉升_MultiStageRiser_3s.wav",
+        "sync_peak_sec": 2.96,
+        "trigger_start_sec": 11.1577,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 6,
+      "bar": 7,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 24.0,
+      "time_sec": 16.9412,
+      "frame_30fps": 508,
+      "frame_60fps": 1016,
+      "shot_duration_sec": 5.6471,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "establish",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_11_双向电影快门上下合拢_CinemaShutterMatte_1080p60.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.733,
+        "overlay_start_sec": 16.2082,
+        "overlay_start_frame_30fps": 486,
+        "overlay_start_frame_60fps": 972,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_118_黑暗恐怖金属刮擦拉升_DarkScrapeRiser.wav",
+        "sync_peak_sec": 2.1,
+        "trigger_start_sec": 14.8412,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 7,
+      "bar": 9,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 32.0,
+      "time_sec": 22.5883,
+      "frame_30fps": 678,
+      "frame_60fps": 1355,
+      "shot_duration_sec": 2.8235,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "build",
+      "camera_motion_hint": "pan_left",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_12_梦幻彩虹棱镜眩光扫掠_PrismFlareSweep_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.617,
+        "overlay_start_sec": 21.9713,
+        "overlay_start_frame_30fps": 659,
+        "overlay_start_frame_60fps": 1318,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_123_深渊回响悬念定音_AbyssalStinger.wav",
+        "sync_peak_sec": 0.27,
+        "trigger_start_sec": 22.3183,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 8,
+      "bar": 10,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 36.0,
+      "time_sec": 25.4118,
+      "frame_30fps": 762,
+      "frame_60fps": 1525,
+      "shot_duration_sec": 2.8235,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "tension",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_31_镜头焦外散景闪切_BokehFlash_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 24.8788,
+        "overlay_start_frame_30fps": 746,
+        "overlay_start_frame_60fps": 1493,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_10_心跳加速悬念_HeartbeatTension_4s.wav",
+        "sync_peak_sec": 3.32,
+        "trigger_start_sec": 22.0918,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 9,
+      "bar": 11,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 40.0,
+      "time_sec": 28.2353,
+      "frame_30fps": 847,
+      "frame_60fps": 1694,
+      "shot_duration_sec": 1.4118,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "escalation",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_11_双向电影快门上下合拢_CinemaShutterMatte_1080p60.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.733,
+        "overlay_start_sec": 27.5023,
+        "overlay_start_frame_30fps": 825,
+        "overlay_start_frame_60fps": 1650,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_113_两段式悬疑情绪拉升_MultiStageRiser_3s.wav",
+        "sync_peak_sec": 2.96,
+        "trigger_start_sec": 25.2753,
+        "gain_db": -10.0
+      }
+    }
+  ]
+}

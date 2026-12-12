@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_27_tech_pip_radar_review",
+  "title_zh": "竖屏科技画中画与雷达数据速评（9:16）",
+  "title_en": "Vertical Tech Studio PIP & Radar Benchmark Review (9:16)",
+  "genre": "tech_review_9x16",
+  "description_zh": "19_深空蓝霓虹直播间与赛博虚拟舱，结合29_右上角流光画中画实装次路空镜、22_3秒倒计时与五维对比雷达、24_步骤01/03弹窗与31_极速光刃转场。",
+  "description_en": "Neon stream wall & cyber pod virtual sets (19_), top-right glow PIP rig (29_) with secondary live feed, 3s countdown & 5-axis radar (22_), step badges 01/03 (24_), tech keynote bed (28_), and laser blade AV transition (31_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_90_钛合金科幻冷钢金属影调_TitaniumSciFiSteel.cube",
+    "intensity": 0.5
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_11_竖屏深空蓝霓虹直播间循环_NeonStreamWall_9x16_6s.mp4",
+      "duration": 4.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_01_极速光刃闪白冲击套件_LaserBladeFlash_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true
+      }
+    },
+    {
+      "id": "s2",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_16_竖屏赛博暗紫虚拟舱呼吸_CyberPodBreath_9x16_6s.mp4",
+      "duration": 4.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_86_光晕色散推进闪白_ChromaticHaloPush_9x16_60fps.mp4",
+        "micro_xfade": 0.1
+      }
+    },
+    {
+      "id": "s3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_100_赛博霓虹暗巷矩阵光柱雨_9x16_6s.mp4",
+      "duration": 4.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_25_极简青光3秒数字倒计时_DigitalCountdown3s_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 0.2,
+      "end": 3.8,
+      "opacity": 0.95
+    },
+    {
+      "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_01_数字步骤徽章01弹窗_StepBadge01_9x16_3s.webm",
+      "mode": "alpha_over",
+      "start": 1.2,
+      "end": 4.2,
+      "opacity": 0.95
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_123_赛博霓虹粉青斜雨轻轨_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 4.6,
+      "end": 9.2,
+      "x": 676,
+      "y": 160,
+      "width": 344,
+      "height": 540,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_05_竖屏右上角流光画中画框_VertPIPTopRightGlow_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 4.6,
+      "end": 9.2,
+      "opacity": 0.96,
+      "loop": true
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_15_五维紫金双层对比雷达图_DualRadar5Axis_9x16_5s.mp4",
+      "mode": "screen_blend",
+      "start": 9.3,
+      "end": 13.8,
+      "opacity": 0.9
+    },
+    {
+      "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_03_数字步骤徽章03弹窗_StepBadge03_9x16_3s.webm",
+      "mode": "alpha_over",
+      "start": 9.6,
+      "end": 12.6,
+      "opacity": 0.95
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_08_科技硬件发布人声槽混音_TechKeynoteVoiceBed_60s.wav",
+      "trim_start": 4.0,
+      "gain_db": -4.0
+    },
+    "rhythm": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_17_故障科技微粒节拍_GlitchTechMicroBeat_128bpm_8bar.wav",
+      "gain_db": -16.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_107_全息投影启动嗡鸣_HologramBootHum.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -9.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "model_15_obj",
+  "file_name": "model_15_晶莹碧玉莲花底座_JadeLotusBase.obj",
+  "relative_path": "05_3d_models_3D模型/model_15_晶莹碧玉莲花底座_JadeLotusBase.obj",
+  "category": "05_3d_models_3D模型",
+  "subcategory": "wavefront_obj_mesh",
+  "asset_type": "model_3d_obj",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "Wavefront OBJ 网格文件「晶莹碧玉莲花底座」（隶属主包 model_15_晶莹碧玉莲花底座_JadeLotusBase.glb），实测 2,600 顶点、4,236 面片，关联材质库 model_15_晶莹碧玉莲花底座_JadeLotusBase.mtl，包围盒 1.62×0.79×1.54。",
+  "summary_en": "Wavefront OBJ geometry companion for 'Jade Lotus Base' (2600 verts, 4236 faces, mtllib=model_15_晶莹碧玉莲花底座_JadeLotusBase.mtl; primary GLB: 05_3d_models_3D模型/model_15_晶莹碧玉莲花底座_JadeLotusBase.glb).",
+  "ai_director_notes_zh": "面向传统 DCC 软件（Maya/3ds Max/C4D/AE Element 3D）的通用 OBJ 网格，导入时须保持同目录 model_15_晶莹碧玉莲花底座_JadeLotusBase.mtl 完整；Web/现代 PBR 流程优先使用主包 05_3d_models_3D模型/model_15_晶莹碧玉莲花底座_JadeLotusBase.glb。",
+  "when_to_use_zh": "适合需要编辑拓扑或导入旧版三维插件渲染「晶莹碧玉莲花底座」模型的场景。",
+  "avoid_when_zh": "勿脱离同目录 .mtl 文件单独移动，否则材质漫反射颜色将丢失；切勿直接作为 FFmpeg 视频输入。",
+  "avoid_tags": [],
+  "narrative_role": "3d_prop_mesh_companion",
+  "mood_tags": ["古风雅致", "仙侠神秘", "东方史诗", "仪式感"],
+  "scene_tags": ["古装短剧", "仙侠剧集", "非遗文化", "国风片头"],
+  "genre_fit": ["universal_overlay_1x1", "guofeng_xianxia", "short_drama_9x16", "documentary_culture", "wechat_mid_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "3d_scene_import",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 4 -i \"05_3d_models_3D模型/model_15_晶莹碧玉莲花底座_JadeLotusBase_preview.png\" -vf \"scale=1080:1080,zoompan=z='min(zoom+0.0012,1.15)':d=120:s=1080x1080:fps=30,format=yuv420p\" -c:v libx264 out_3d_showcase.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 337242,
+    "primary_bundle_glb": "05_3d_models_3D模型/model_15_晶莹碧玉莲花底座_JadeLotusBase.glb",
+    "obj_vertex_count": 2600,
+    "obj_normal_count": 2600,
+    "obj_uv_count": 0,
+    "obj_face_count": 4236,
+    "mtllib_ref": "model_15_晶莹碧玉莲花底座_JadeLotusBase.mtl",
+    "vertex_count": 2600,
+    "triangle_count": 4236,
+    "mesh_count": 1,
+    "material_count": 1,
+    "bbox_min": [-0.8104, -0.51, -0.7707],
+    "bbox_max": [0.8104, 0.2755, 0.7707],
+    "companion_files": {
+      "glb": "05_3d_models_3D模型/model_15_晶莹碧玉莲花底座_JadeLotusBase.glb",
+      "obj": "05_3d_models_3D模型/model_15_晶莹碧玉莲花底座_JadeLotusBase.obj",
+      "mtl": "05_3d_models_3D模型/model_15_晶莹碧玉莲花底座_JadeLotusBase.mtl",
+      "preview_png": "05_3d_models_3D模型/model_15_晶莹碧玉莲花底座_JadeLotusBase_preview.png"
+    }
+  }
+}

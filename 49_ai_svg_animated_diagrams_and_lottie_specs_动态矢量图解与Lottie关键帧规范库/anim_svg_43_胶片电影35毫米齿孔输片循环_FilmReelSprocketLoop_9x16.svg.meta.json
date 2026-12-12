@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_43_filmreelsprocketloop_9x16",
+  "file_name": "anim_svg_43_胶片电影35毫米齿孔输片循环_FilmReelSprocketLoop_9x16.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_43_胶片电影35毫米齿孔输片循环_FilmReelSprocketLoop_9x16.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「胶片电影35毫米齿孔输片循环」（9:16 竖屏，viewBox `0 0 1080 1920`），含 8 个原生 SMIL 动画节点与 82 个矢量图元。竖屏 35mm 电影放映机输片循环剖面：上下六辐精钢片盘同步旋转，双排齿孔胶片经驱动链轮匀速下移，中部双叶蝴蝶旋转快门与暖琥珀放映光锥同步频闪。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Photochemical 35mm Film Reel Sprocket Transport Loop' (9:16, viewBox '0 0 1080 1920', 8 SMIL animation elements, 82 vector primitives). Portrait 35mm cinema projector loop: synchronized 6-spoke supply and take-up reels feeding perforated celluloid film past toothed sprockets, rotary butterfly shutter, and warm lamp cone.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1080 1920`，8 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 9:16 主轨。",
+  "when_to_use_zh": "用于电影史科普、影视拉片解说、复古胶片质感片头、影评频道竖屏过场包装。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "animated_cinema_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "复古胶片", "电影工业", "暖金金属", "机械韵律"],
+  "scene_tags": ["电影拉片", "胶片放映", "影视科普", "9:16 竖屏包装"],
+  "genre_fit": ["影评解说", "纪录片", "艺术美学", "片头包装"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_9x16.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1080:1920[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_43.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 9144,
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "animation_element_count": 8,
+    "smil_tag_breakdown": {
+      "animate": 2,
+      "animateTransform": 6,
+      "animateMotion": 0
+    },
+    "element_count": 82,
+    "vector_element_count": 82,
+    "total_xml_nodes": 130,
+    "dominant_hex_colors": ["#1C1917", "#F59E0B", "#0C0A09", "#451A03", "#78350F", "#292524"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

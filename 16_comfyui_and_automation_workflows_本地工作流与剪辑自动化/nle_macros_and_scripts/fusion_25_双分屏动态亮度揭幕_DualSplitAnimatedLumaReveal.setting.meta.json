@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_25_dualsplitanimatedlumareveal",
+  "file_name": "fusion_25_双分屏动态亮度揭幕_DualSplitAnimatedLumaReveal.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_25_双分屏动态亮度揭幕_DualSplitAnimatedLumaReveal.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 双输入节点宏 `DualSplitAnimatedLumaReveal`（「双分屏动态亮度揭幕」）：接入 Shot A/B 两路画面，通过可控倾角平滑遮罩与自动跟随发光分割光刃实现 Before/After 及双视角揭幕。",
+  "summary_en": "Dual-input DaVinci Resolve Fusion MacroOperator 'DualSplitAnimatedLumaReveal' revealing Shot B over Shot A via an angled soft-edge split matte with an expression-tracked luminous divider seam.",
+  "ai_director_notes_zh": "SeamLineMask 自动通过表达式追踪 SplitWipeMask 的中心与倾角，无需二次对位；搭配 18_ 同机位昼夜对照图或 LUT 调色前后对照效果极佳。",
+  "when_to_use_zh": "展示调色前后对比、18_ 昼夜同机位渐变、AI 修复对比或双时空并行分屏叙事时调用。",
+  "avoid_when_zh": "本宏需同时连接 MainInput1（Shot A）与 MainInput2（Shot B），在剪辑页使用时请通过 Fusion Transition 或 Compound Clip 接入双轨。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["精密对比", "科技光刃", "双重视角", "工程提效"],
+  "scene_tags": [
+    "前后对比",
+    "昼夜分屏",
+    "多机位对照",
+    "动态遮罩",
+    "双分屏揭幕",
+    "BeforeAfter对比",
+    "发光分割线",
+    "斜切转场",
+    "双输入宏",
+    "达芬奇",
+    "dual split screen",
+    "luma reveal",
+    "before after wipe",
+    "glowing divider",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["数码评测", "调色展示", "建筑延时", "科普对比"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_25_双分屏动态亮度揭幕_DualSplitAnimatedLumaReveal.setting' into DaVinci Resolve Fusion Templates/Edit/Transitions/ and apply 'DualSplitAnimatedLumaReveal'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3607,
+    "line_count": 88,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "DualSplitAnimatedLumaReveal",
+    "exposed_parameters": [
+      "Shot A (Base)",
+      "Shot B (Reveal)",
+      "Split Position (X,Y)",
+      "Diagonal Split Angle",
+      "Luma Edge Feather",
+      "Seam Line Thickness",
+      "Seam Luminous Glow",
+      "Seam Visibility"
+    ],
+    "internal_nodes": ["ShotAPipe", "ShotBPipe", "SplitWipeMask", "SplitComposite", "SeamLineMask", "SeamColorBg", "SeamGlow", "SeamOverlay"]
+  }
+}

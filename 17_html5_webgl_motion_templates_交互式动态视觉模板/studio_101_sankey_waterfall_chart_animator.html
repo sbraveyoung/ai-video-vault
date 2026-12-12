@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 101 · 财经瀑布图与桑基流向动效生成台 · Waterfall & Sankey Animator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060911;color:#e6eef8;font-family:-apple-system,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#0f1625;border-bottom:1px solid #23334e;flex-wrap:wrap;gap:6px}
+header h1{font-size:14px;color:#34d399}.bar{display:flex;gap:5px;flex-wrap:wrap}
+button,select,input,textarea{background:#162033;color:#e6eef8;border:1px solid #2b3e5e;border-radius:6px;padding:5px 8px;font-size:12px}
+button{cursor:pointer}button:hover{border-color:#34d399}button.primary{background:#059669;border-color:#34d399;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:300px 1fr;flex:1}.side{padding:10px;border-right:1px solid #23334e;background:#0b101d;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#94a3b8}.val{color:#6ee7b7;font-family:monospace;float:right}
+textarea{width:100%;min-height:185px;font:11px/1.38 monospace;resize:vertical}
+canvas{border:1px solid #253654;border-radius:8px;max-width:100%;max-height:76vh}canvas.dark{background:#070c17}
+canvas.checker{background:repeating-conic-gradient(#1a2436 0% 25%,#111827 0% 50%) 50%/20px 20px}
+.err{color:#f87171;font:11px monospace;min-height:13px}@media(max-width:920px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 101 · 财经瀑布利润桥 (Waterfall) 与桑基资金流 (Sankey) 动效动画台</h1>
+  <div class="bar">
+    <button id="pWater">利润桥瀑布图</button>
+    <button id="pSankey">营收拆解桑基流</button>
+    <button id="pGrowth">流量转化桑基流</button>
+    <button id="btnReplay">重播动画</button>
+    <button id="btnJson">导出 JSON</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnRec" class="primary">录制 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>图表引擎 Chart Mode
+      <select id="mode"><option value="waterfall">财经瀑布利润桥 (Waterfall)</option><option value="sankey">多列桑基流向图 (Sankey)</option></select>
+    </label>
+    <label>画幅 Aspect
+      <select id="aspect"><option value="16:9">16:9 (1280×720)</option><option value="9:16">9:16 (720×1280)</option></select>
+    </label>
+    <label>背景输出 Background
+      <select id="bgMode"><option value="dark">深海暗黑底</option><option value="alpha">透明通道 Alpha</option></select>
+    </label>
+    <label>入场时长 Duration <span class="val" id="vDur">2.2s</span><input id="dur" type="range" min="0.8" max="5.0" step="0.2" value="2.2"></label>
+    <label>主标题 Title<input id="titleIn" type="text" value="Q4 营业利润桥归因拆解 (亿元)"></label>
+    <label>可编辑 JSON 数据</label>
+    <textarea id="dataIn" spellcheck="false"></textarea>
+    <div id="errBox" class="err"></div>
+    <button id="btnApply" class="primary">应用数据并重播</button>
+  </aside>
+  <section class="stage"><canvas id="c" class="dark" width="1280" height="720"></canvas></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("c"), ctx = canvas.getContext("2d");
+let t0 = performance.now(), rec = null, chunks = [];
+
+const PRESETS = {
+  waterfall: {
+    title:"Q4 营业利润桥归因拆解 (亿元)", mode:"waterfall",
+    items:[
+      { label:"基础营收", val:420, type:"total" }, { label:"AI算力", val:145, type:"delta" },
+      { label:"海外订阅", val:85, type:"delta" }, { label:"供应链", val:-180, type:"delta" },
+      { label:"核心研发", val:-110, type:"delta" }, { label:"营销费", val:-65, type:"delta" },
+      { label:"期末净利", val:295, type:"total" }
+    ]
+  },
+  sankeyRev: {
+    title:"核心营收 -> 成本与净利桑基流向 (亿元)", mode:"sankey",
+    nodes:[
+      { id:"cloud", col:0, label:"云算力", color:"#38bdf8" }, { id:"saas", col:0, label:"企业订阅", color:"#818cf8" },
+      { id:"edge", col:0, label:"终端硬件", color:"#2dd4bf" }, { id:"gross", col:1, label:"毛利池", color:"#10b981" },
+      { id:"cogs", col:1, label:"直接成本", color:"#f97316" }, { id:"net", col:2, label:"净利润", color:"#34d399" },
+      { id:"rd", col:2, label:"核心研发", color:"#a78bfa" }, { id:"ops", col:2, label:"运营交付", color:"#fb7185" }
+    ],
+    links:[
+      { from:"cloud", to:"gross", val:240 }, { from:"cloud", to:"cogs", val:80 }, { from:"saas", to:"gross", val:170 },
+      { from:"saas", to:"cogs", val:30 }, { from:"edge", to:"gross", val:65 }, { from:"edge", to:"cogs", val:95 },
+      { from:"gross", to:"net", val:235 }, { from:"gross", to:"rd", val:165 }, { from:"gross", to:"ops", val:75 }, { from:"cogs", to:"ops", val:205 }
+    ]
+  },
+  sankeyFunnel: {
+    title:"全链路内容获客转化桑基图 (万曝光)", mode:"sankey",
+    nodes:[
+      { id:"short", col:0, label:"短视频", color:"#f43f5e" }, { id:"search", col:0, label:"搜索长尾", color:"#38bdf8" },
+      { id:"mid", col:1, label:"深度完播", color:"#f59e0b" }, { id:"drop", col:1, label:"自然划走", color:"#64748b" },
+      { id:"fan", col:2, label:"新增关注", color:"#10b981" }, { id:"conv", col:2, label:"商业转化", color:"#a855f7" }
+    ],
+    links:[
+      { from:"short", to:"mid", val:320 }, { from:"short", to:"drop", val:260 },
+      { from:"search", to:"mid", val:190 }, { from:"search", to:"drop", val:70 },
+      { from:"mid", to:"fan", val:340 }, { from:"mid", to:"conv", val:170 }
+    ]
+  }
+};
+let parsed = PRESETS.waterfall;
+const easeOut = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+
+function drawWaterfall(w, h, p) {
+  const items = parsed.items || []; if (!items.length) return;
+  let run = 0, minV = 0, maxV = 10;
+  const bars = items.map(it => {
+    const y0 = it.type === "total" ? 0 : run, y1 = it.type === "total" ? it.val : run + it.val;
+    run = y1; maxV = Math.max(maxV, y0, y1); minV = Math.min(minV, y0, y1); return { ...it, y0, y1 };
+  });
+  const padL = 72, padR = 46, padT = 108, padB = 88, cw = w - padL - padR, ch = h - padT - padB;
+  const span = Math.max(1, (maxV - minV) * 1.12), toY = (v) => padT + ch - ((v - minV) / span) * ch;
+
+  ctx.strokeStyle = "rgba(148,163,184,0.16)"; ctx.fillStyle = "#94a3b8"; ctx.font = "12px monospace";
+  for (let i = 0; i <= 5; i++) {
+    const v = minV + (span * i) / 5, y = toY(v);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke(); ctx.fillText(Math.round(v), 18, y + 4);
+  }
+  const slotW = cw / bars.length, bw = Math.min(84, slotW * 0.58);
+  bars.forEach((b, i) => {
+    const lp = easeOut((p * bars.length - i * 0.55) / 1.15);
+    const cx = padL + slotW * (i + 0.5), x = cx - bw * 0.5;
+    const yt = toY(Math.max(b.y0, b.y1)), yb = toY(Math.min(b.y0, b.y1)), ah = Math.max(4, yb - yt) * lp;
+    const dy = b.val >= 0 ? yb - ah : yt;
+    if (i > 0 && lp > 0.1) {
+      const cy = toY(b.type === "total" ? b.y1 : b.y0);
+      ctx.strokeStyle = "rgba(148,163,184,0.42)"; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(padL + slotW*(i-0.5) + bw*0.5, cy); ctx.lineTo(x, cy); ctx.stroke(); ctx.setLineDash([]);
+    }
+    const col = b.type === "total" ? "#38bdf8" : b.val >= 0 ? "#10b981" : "#f43f5e";
+    const g = ctx.createLinearGradient(x, dy, x, dy + ah); g.addColorStop(0, col); g.addColorStop(1, col + "88");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(x, dy, bw, ah, 6); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.textAlign = "center";
+    if (lp > 0.05) { const d = Math.round(b.val * lp); ctx.fillStyle = "#f8fafc"; ctx.font = "bold 15px monospace"; ctx.fillText((b.type==="delta"&&d>0?"+":"")+d, cx, Math.min(yt, yb) - 9); }
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "600 13px sans-serif"; ctx.fillText(b.label, cx, h - padB + 26);
+  });
+  ctx.textAlign = "left";
+}
+
+function drawSankey(w, h, p, now) {
+  const nodes = parsed.nodes || [], links = parsed.links || []; if (!nodes.length || !links.length) return;
+  const padX = 108, padT = 100, padB = 52, nw = 24, uh = h - padT - padB, cols = [[],[],[]], map = {};
+  nodes.forEach(n => { map[n.id] = { ...n, inS:0, outS:0, inO:0, outO:0 }; cols[Math.max(0, Math.min(2, n.col||0))].push(map[n.id]); });
+  links.forEach(l => { if (map[l.from]) map[l.from].outS += l.val; if (map[l.to]) map[l.to].inS += l.val; });
+  const maxT = Math.max(1, ...cols.map(c => c.reduce((s, n) => s + Math.max(n.inS, n.outS, 10), 0))), gap = 20;
+  cols.forEach((col, ci) => {
+    const cT = col.reduce((s, n) => s + Math.max(n.inS, n.outS, 10), 0);
+    const sc = (uh - Math.max(0, col.length - 1) * gap) / maxT;
+    let y = padT + (uh - (cT * sc + Math.max(0, col.length - 1) * gap)) * 0.5;
+    const x = padX + (ci / 2) * (w - padX * 2 - nw);
+    col.forEach(n => { n.x = x; n.y = y; n.h = Math.max(16, Math.max(n.inS, n.outS, 10) * sc); y += n.h + gap; });
+  });
+  const fp = easeOut(p), pulse = (now * 0.00045) % 1;
+  links.forEach(l => {
+    const a = map[l.from], b = map[l.to]; if (!a || !b) return;
+    const hA = (l.val / Math.max(1, a.outS)) * a.h, hB = (l.val / Math.max(1, b.inS)) * b.h;
+    const y0 = a.y + a.outO + hA * 0.5, y1 = b.y + b.inO + hB * 0.5; a.outO += hA; b.inO += hB;
+    const x0 = a.x + nw, x1 = x0 + (b.x - x0) * fp, xm = (x0 + x1) * 0.5;
+    const g = ctx.createLinearGradient(x0, y0, b.x, y1); g.addColorStop(0, (a.color||"#38bdf8")+"88"); g.addColorStop(1, (b.color||"#10b981")+"66");
+    ctx.strokeStyle = g; ctx.lineWidth = Math.max(2, (hA + hB) * 0.48);
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo(xm, y0, xm, y1, x1, y1); ctx.stroke();
+    if (fp > 0.92) {
+      const t = pulse, m = 1 - t;
+      const px = m*m*m*x0 + 3*m*m*t*xm + 3*m*t*t*xm + t*t*t*b.x, py = m*m*m*y0 + 3*m*m*t*y0 + 3*m*t*t*y1 + t*t*t*y1;
+      ctx.fillStyle = "rgba(255,255,255,0.75)"; ctx.beginPath(); ctx.arc(px, py, Math.min(4.5, Math.max(2, hA*0.14)), 0, 6.2832); ctx.fill();
+    }
+  });
+  nodes.forEach(raw => {
+    const n = map[raw.id], v = Math.max(n.inS, n.outS);
+    ctx.fillStyle = n.color || "#38bdf8"; ctx.beginPath(); ctx.roundRect(n.x, n.y, nw, n.h, 5); ctx.fill();
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 14px sans-serif";
+    if (n.col === 0) { ctx.textAlign="right"; ctx.fillText(`${n.label} ${v}`, n.x-9, n.y+n.h*0.5+4); }
+    else if (n.col === 2) { ctx.textAlign="left"; ctx.fillText(`${n.label} ${v}`, n.x+nw+9, n.y+n.h*0.5+4); }
+    else { ctx.textAlign="center"; ctx.fillText(`${n.label} (${v})`, n.x+nw*0.5, n.y-7); }
+  });
+  ctx.textAlign = "left";
+}
+
+function render(now) {
+  const w = canvas.width, h = canvas.height, dur = +$("dur").value, isA = $("bgMode").value === "alpha";
+  $("vDur").textContent = dur.toFixed(1) + "s"; canvas.className = isA ? "checker" : "dark";
+  ctx.clearRect(0, 0, w, h);
+  if (!isA) { const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,"#091020"); g.addColorStop(1,"#050811"); ctx.fillStyle=g; ctx.fillRect(0,0,w,h); }
+  ctx.fillStyle = "#34d399"; ctx.fillRect(38, 32, 6, 28);
+  ctx.fillStyle = "#f8fafc"; ctx.font = "700 23px -apple-system,'PingFang SC',sans-serif";
+  ctx.fillText($("titleIn").value || "Financial Motion Chart", 54, 54);
+  const p = Math.min(1, ((now - t0) * 0.001) / dur);
+  if ($("mode").value === "waterfall") drawWaterfall(w, h, p); else drawSankey(w, h, p, now);
+  requestAnimationFrame(render);
+}
+
+const loadP=(p)=>{$("mode").value=p.mode;$("titleIn").value=p.title;$("dataIn").value=JSON.stringify(p,null,2);parsed=p;$("errBox").textContent="";t0=performance.now();};
+$("pWater").onclick=()=>loadP(PRESETS.waterfall);$("pSankey").onclick=()=>loadP(PRESETS.sankeyRev);$("pGrowth").onclick=()=>loadP(PRESETS.sankeyFunnel);
+$("btnReplay").onclick=()=>{t0=performance.now();};
+$("btnApply").onclick=()=>{try{const o=JSON.parse($("dataIn").value);parsed=o;if(o.mode)$("mode").value=o.mode;if(o.title)$("titleIn").value=o.title;$("errBox").textContent="";t0=performance.now();}catch(e){$("errBox").textContent="JSON错误: "+e.message;}};
+$("aspect").onchange=()=>{const v=$("aspect").value==="9:16";canvas.width=v?720:1280;canvas.height=v?1280:720;t0=performance.now();};
+$("btnPng").onclick=()=>{const a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download=`studio101_${$("mode").value}.png`;a.click();};
+$("btnJson").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("dataIn").value],{type:"application/json"}));a.download=`studio101_${$("mode").value}.json`;a.click();};
+$("btnRec").onclick=()=>{
+  if(rec&&rec.state==="recording"){rec.stop();return;}
+  t0=performance.now();chunks=[];const m=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
+  rec=new MediaRecorder(canvas.captureStream(60),{mimeType:m,videoBitsPerSecond:10000000});
+  rec.ondataavailable=(e)=>{if(e.data.size)chunks.push(e.data);};
+  rec.onstop=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));a.download=`studio101_${$("mode").value}.webm`;a.click();$("btnRec").textContent="录制 WebM";};
+  rec.start();$("btnRec").textContent="自动录制中...";
+  setTimeout(()=>{if(rec&&rec.state==="recording")rec.stop();},(+$("dur").value+1.5)*1000);
+};
+loadP(PRESETS.waterfall);requestAnimationFrame(render);
+</script>
+</body>
+</html>

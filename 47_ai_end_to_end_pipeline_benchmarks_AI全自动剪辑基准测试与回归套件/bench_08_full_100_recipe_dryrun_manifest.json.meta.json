@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat47_bench_08_full_100_recipe_dryrun_manifest",
+  "file_name": "bench_08_full_100_recipe_dryrun_manifest.json",
+  "relative_path": "47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/bench_08_full_100_recipe_dryrun_manifest.json",
+  "category": "47_ai_end_to_end_pipeline_benchmarks",
+  "subcategory": "benchmark_matrix_specs",
+  "asset_type": "benchmark_matrix_spec",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "基准测试矩阵规格「全 100 配方 dry-run 回归清单」（100 个用例，100 个素材/配方引用全部落盘校验）：recipe_01..100 全量清单；--full 模式逐个 json.loads + 全引用落盘校验 + ai_timeline_renderer.py --dry-run（期望 exit 0）。",
+  "summary_en": "Benchmark matrix spec 'Full 100-Recipe Dry-Run Manifest' (100 cases, 100 on-disk verified refs).",
+  "ai_director_notes_zh": "由 run_ai_editor_regression.py 及 CI 读取；suite=dryrun_manifest，所有路径均相对素材库根目录，可直接用于自动化断言。",
+  "when_to_use_zh": "任何 26_ 配方或渲染器提交前的全量回归运行该基准矩阵做回归验收。",
+  "avoid_when_zh": "不产出任何画面/音频素材，仅用于自动化验收与回归；不要当作剪辑素材检索。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "qa_benchmark",
+  "mood_tags": ["全量回归", "百配方"],
+  "scene_tags": ["dry-run清单", "recipe_01..100"],
+  "genre_fit": ["ai_pipeline", "qa_regression", "automation"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "manifest_recipe_json",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": 0.0,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B -c \"import json;d=json.load(open('47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/bench_08_full_100_recipe_dryrun_manifest.json'));print(d['bench_id'],len(d['matrix']))\""
+  },
+  "measured_tech": {
+    "file_size_bytes": 28494,
+    "bench_id": "bench_08_full_100_recipe_dryrun_manifest",
+    "suite": "dryrun_manifest",
+    "case_count": 100,
+    "asset_refs_verified_on_disk": 100,
+    "json_valid": true
+  }
+}

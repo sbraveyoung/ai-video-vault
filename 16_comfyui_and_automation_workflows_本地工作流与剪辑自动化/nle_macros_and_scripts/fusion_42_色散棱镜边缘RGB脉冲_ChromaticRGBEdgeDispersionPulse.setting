@@ -1,0 +1,101 @@
+{
+	Tools = ordered() {
+		ChromaticRGBEdgeDispersionPulse = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "PrismInPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "RedRadialScale", Source = "Size", Name = "Red Fringe Spread", Default = 1.016 },
+				Input2 = InstanceInput { SourceOp = "BlueRadialScale", Source = "Size", Name = "Blue Fringe Spread", Default = 0.986 },
+				Input3 = InstanceInput { SourceOp = "CenterCleanLensMask", Source = "Width", Name = "Center Sharp Sweet-Spot", Default = 0.56 },
+				Input4 = InstanceInput { SourceOp = "CenterCleanLensMask", Source = "SoftEdge", Name = "Edge Falloff Feather", Default = 0.24 },
+				Input5 = InstanceInput { SourceOp = "EdgePrismBlur", Source = "Length", Name = "Radial Prism Blur", Default = 0.018 },
+				Input6 = InstanceInput { SourceOp = "FinalPrismComp", Source = "Blend", Name = "Dispersion Pulse Mix", Default = 0.88 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FinalPrismComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				PrismInPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 180 } },
+				},
+				RedRadialScale = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "PrismInPipe", Source = "Output" },
+						Edges = Input { Value = 3 },
+						Size = Input {
+							Value = 1.016,
+							Expression = "1.006 + 0.014 * abs(sin(time * 0.22))",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 320, 70 } },
+				},
+				BlueRadialScale = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "PrismInPipe", Source = "Output" },
+						Edges = Input { Value = 3 },
+						Size = Input {
+							Value = 0.986,
+							Expression = "0.994 - 0.012 * abs(sin(time * 0.22))",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 320, 290 } },
+				},
+				CombineRedGreen = ChannelBooleans {
+					Inputs = {
+						Background = Input { SourceOp = "PrismInPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "RedRadialScale", Source = "Output" },
+						ToRed = Input { Value = 5 },
+						ToGreen = Input { Value = 1 },
+						ToBlue = Input { Value = 2 },
+						ToAlpha = Input { Value = 3 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 560, 140 } },
+				},
+				CombineRGBPrism = ChannelBooleans {
+					Inputs = {
+						Background = Input { SourceOp = "CombineRedGreen", Source = "Output" },
+						Foreground = Input { SourceOp = "BlueRadialScale", Source = "Output" },
+						ToRed = Input { Value = 0 },
+						ToGreen = Input { Value = 1 },
+						ToBlue = Input { Value = 7 },
+						ToAlpha = Input { Value = 3 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 780, 180 } },
+				},
+				CenterCleanLensMask = EllipseMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 0.56 },
+						Height = Input { Value = 0.56 },
+						SoftEdge = Input { Value = 0.24 },
+						Invert = Input { Value = 1 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 780, 350 } },
+				},
+				EdgePrismBlur = DirectionalBlur {
+					Inputs = {
+						Input = Input { SourceOp = "CombineRGBPrism", Source = "Output" },
+						EffectMask = Input { SourceOp = "CenterCleanLensMask", Source = "Mask" },
+						Type = Input { Value = 2 },
+						Center = Input { Value = { 0.5, 0.5 } },
+						Length = Input {
+							Value = 0.018,
+							Expression = "0.008 + 0.018 * abs(sin(time * 0.22))",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1010, 180 } },
+				},
+				FinalPrismComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PrismInPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "EdgePrismBlur", Source = "Output" },
+						EffectMask = Input { SourceOp = "CenterCleanLensMask", Source = "Mask" },
+						Blend = Input { Value = 0.88 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1240, 180 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "ChromaticRGBEdgeDispersionPulse",
+}

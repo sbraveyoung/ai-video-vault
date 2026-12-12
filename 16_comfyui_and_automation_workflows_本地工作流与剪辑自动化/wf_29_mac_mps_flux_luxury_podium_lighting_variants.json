@@ -1,0 +1,352 @@
+{
+  "last_node_id": 22,
+  "last_link_id": 37,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 60],
+      "size": [370, 58],
+      "title": "Mac MPS 推荐：Flux.1-Dev GGUF Q6_K",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Flux/flux1-dev-Q6_K.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1, 28, 29], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "DualCLIPLoader",
+      "pos": [40, 155],
+      "size": [370, 106],
+      "properties": {"Node name for S&R": "DualCLIPLoader"},
+      "widgets_values": ["clip_l.safetensors", "t5xxl_fp16.safetensors", "flux"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [2, 3, 4], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [40, 295],
+      "size": [370, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["ae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [5, 19, 20, 21, 32, 33], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "ControlNetLoader",
+      "pos": [40, 390],
+      "size": [370, 58],
+      "title": "Flux Depth ControlNet 锁定展台几何",
+      "properties": {"Node name for S&R": "ControlNetLoader"},
+      "widgets_values": ["Flux/flux-depth-controlnet-v3.safetensors"],
+      "outputs": [{"name": "CONTROL_NET", "type": "CONTROL_NET", "links": [6, 7, 8], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": [40, 485],
+      "size": [340, 200],
+      "title": "19_ 高奢展台基底参考图",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_11_奢华香槟金无影弧形演播舞台_LuxuryChampagneCyc_16x9.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [9], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 6,
+      "type": "DepthAnythingV2Preprocessor",
+      "pos": [430, 510],
+      "size": [290, 98],
+      "title": "提取展台几何深度图（三套布光共用像素对齐几何）",
+      "properties": {"Node name for S&R": "DepthAnythingV2Preprocessor"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 9}],
+      "widgets_values": ["depth_anything_v2_vitl.pth", 1024],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [10, 11, 12], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncodeFlux",
+      "pos": [450, 50],
+      "size": [420, 130],
+      "title": "方案 A：香槟暖金日落斜射光影展台",
+      "properties": {"Node name for S&R": "CLIPTextEncodeFlux"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 2}],
+      "widgets_values": [
+        "Luxury commercial product podium, warm champagne gold key light, travertine stone pedestal, studio macro",
+        "Empty architectural commercial product stage with honed travertine pedestal bathed in warm 3200K champagne gold directional sunlight and soft architectural Venetian blind shadows, clean empty center hero spot ready for product compositing, zero products, zero logos, zero people.",
+        3.5
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncodeFlux",
+      "pos": [450, 200],
+      "size": [420, 130],
+      "title": "方案 B：黑曜石冷调聚光轮廓光展台",
+      "properties": {"Node name for S&R": "CLIPTextEncodeFlux"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": [
+        "Obsidian luxury studio stage, dramatic overhead rim spotlight, brushed dark basalt podium",
+        "Empty high-fashion obsidian dark slate product podium illuminated by a crisp cool-white overhead Fresnel spotlight with subtle silver rim reflections across matte stone, clean empty center hero zone, zero logos, zero people.",
+        3.5
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncodeFlux",
+      "pos": [450, 350],
+      "size": [420, 130],
+      "title": "方案 C：卡拉拉白玉高调漫射柔光展台",
+      "properties": {"Node name for S&R": "CLIPTextEncodeFlux"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 4}],
+      "widgets_values": [
+        "Carrara white marble skincare podium, soft diffused daylight studio, translucent glass refraction",
+        "Empty editorial cosmetic product podium crafted from polished Carrara white marble under soft 5600K diffused softbox daylight with delicate caustic water-glass light ripples on the cyclorama wall, zero bottles, zero logos, zero people.",
+        3.5
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "ControlNetApplySD3",
+      "pos": [920, 60],
+      "size": [270, 150],
+      "title": "深度绑定 A (strength=0.72)",
+      "properties": {"Node name for S&R": "ControlNetApplySD3"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 13},
+        {"name": "negative", "type": "CONDITIONING", "link": 13},
+        {"name": "control_net", "type": "CONTROL_NET", "link": 6},
+        {"name": "vae", "type": "VAE", "link": 5},
+        {"name": "image", "type": "IMAGE", "link": 10}
+      ],
+      "widgets_values": [0.72, 0.0, 0.78],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [16], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [22], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 11,
+      "type": "ControlNetApplySD3",
+      "pos": [920, 240],
+      "size": [270, 150],
+      "title": "深度绑定 B (strength=0.72)",
+      "properties": {"Node name for S&R": "ControlNetApplySD3"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 14},
+        {"name": "negative", "type": "CONDITIONING", "link": 14},
+        {"name": "control_net", "type": "CONTROL_NET", "link": 7},
+        {"name": "vae", "type": "VAE", "link": 19},
+        {"name": "image", "type": "IMAGE", "link": 11}
+      ],
+      "widgets_values": [0.72, 0.0, 0.78],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [17], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [23], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 12,
+      "type": "ControlNetApplySD3",
+      "pos": [920, 420],
+      "size": [270, 150],
+      "title": "深度绑定 C (strength=0.72)",
+      "properties": {"Node name for S&R": "ControlNetApplySD3"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 15},
+        {"name": "negative", "type": "CONDITIONING", "link": 15},
+        {"name": "control_net", "type": "CONTROL_NET", "link": 8},
+        {"name": "vae", "type": "VAE", "link": 20},
+        {"name": "image", "type": "IMAGE", "link": 12}
+      ],
+      "widgets_values": [0.72, 0.0, 0.78],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [18], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [24], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 13,
+      "type": "EmptySD3LatentImage",
+      "pos": [920, 600],
+      "size": [270, 106],
+      "widgets_values": [1344, 768, 1],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [25, 30, 31], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "KSampler",
+      "pos": [1250, 50],
+      "size": [300, 240],
+      "title": "采样方案 A（香槟暖光）",
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 16},
+        {"name": "negative", "type": "CONDITIONING", "link": 22},
+        {"name": "latent_image", "type": "LATENT", "link": 25}
+      ],
+      "widgets_values": [29100011, "fixed", 24, 1.0, "euler", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [26], "slot_index": 0}]
+    },
+    {
+      "id": 15,
+      "type": "KSampler",
+      "pos": [1250, 320],
+      "size": [300, 240],
+      "title": "采样方案 B（黑曜聚光）",
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 28},
+        {"name": "positive", "type": "CONDITIONING", "link": 17},
+        {"name": "negative", "type": "CONDITIONING", "link": 23},
+        {"name": "latent_image", "type": "LATENT", "link": 30}
+      ],
+      "widgets_values": [29100011, "fixed", 24, 1.0, "euler", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [34], "slot_index": 0}]
+    },
+    {
+      "id": 16,
+      "type": "KSampler",
+      "pos": [1250, 590],
+      "size": [300, 240],
+      "title": "采样方案 C（大理石漫射）",
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 29},
+        {"name": "positive", "type": "CONDITIONING", "link": 18},
+        {"name": "negative", "type": "CONDITIONING", "link": 24},
+        {"name": "latent_image", "type": "LATENT", "link": 31}
+      ],
+      "widgets_values": [29100011, "fixed", 24, 1.0, "euler", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [35], "slot_index": 0}]
+    },
+    {
+      "id": 17,
+      "type": "VAEDecodeTiled",
+      "pos": [1610, 50],
+      "size": [250, 145],
+      "title": "解码方案 A",
+      "properties": {"Node name for S&R": "VAEDecodeTiled"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 26},
+        {"name": "vae", "type": "VAE", "link": 21}
+      ],
+      "widgets_values": [512, 64, 64, 8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [27], "slot_index": 0}]
+    },
+    {
+      "id": 18,
+      "type": "VAEDecodeTiled",
+      "pos": [1610, 320],
+      "size": [250, 145],
+      "title": "解码方案 B",
+      "properties": {"Node name for S&R": "VAEDecodeTiled"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 34},
+        {"name": "vae", "type": "VAE", "link": 32}
+      ],
+      "widgets_values": [512, 64, 64, 8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [36], "slot_index": 0}]
+    },
+    {
+      "id": 19,
+      "type": "VAEDecodeTiled",
+      "pos": [1610, 590],
+      "size": [250, 145],
+      "title": "解码方案 C",
+      "properties": {"Node name for S&R": "VAEDecodeTiled"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 35},
+        {"name": "vae", "type": "VAE", "link": 33}
+      ],
+      "widgets_values": [512, 64, 64, 8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [37], "slot_index": 0}]
+    },
+    {
+      "id": 20,
+      "type": "SaveImage",
+      "pos": [1920, 40],
+      "size": [320, 220],
+      "title": "导出方案 A（香槟暖光展台）",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 27}],
+      "widgets_values": ["mac_mps_flux_luxury_podium_variant_A_champagne"]
+    },
+    {
+      "id": 21,
+      "type": "SaveImage",
+      "pos": [1920, 310],
+      "size": [320, 220],
+      "title": "导出方案 B（黑曜石聚光展台）",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 36}],
+      "widgets_values": ["mac_mps_flux_luxury_podium_variant_B_obsidian"]
+    },
+    {
+      "id": 22,
+      "type": "SaveImage",
+      "pos": [1920, 580],
+      "size": [320, 220],
+      "title": "导出方案 C（卡拉拉玉石漫射展台）",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 37}],
+      "widgets_values": ["mac_mps_flux_luxury_podium_variant_C_carrara"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 14, 0, "MODEL"],
+    [2, 2, 0, 7, 0, "CLIP"],
+    [3, 2, 0, 8, 0, "CLIP"],
+    [4, 2, 0, 9, 0, "CLIP"],
+    [5, 3, 0, 10, 3, "VAE"],
+    [6, 4, 0, 10, 2, "CONTROL_NET"],
+    [7, 4, 0, 11, 2, "CONTROL_NET"],
+    [8, 4, 0, 12, 2, "CONTROL_NET"],
+    [9, 5, 0, 6, 0, "IMAGE"],
+    [10, 6, 0, 10, 4, "IMAGE"],
+    [11, 6, 0, 11, 4, "IMAGE"],
+    [12, 6, 0, 12, 4, "IMAGE"],
+    [13, 7, 0, 10, 0, "CONDITIONING"],
+    [14, 8, 0, 11, 0, "CONDITIONING"],
+    [15, 9, 0, 12, 0, "CONDITIONING"],
+    [16, 10, 0, 14, 1, "CONDITIONING"],
+    [17, 11, 0, 15, 1, "CONDITIONING"],
+    [18, 12, 0, 16, 1, "CONDITIONING"],
+    [19, 3, 0, 11, 3, "VAE"],
+    [20, 3, 0, 12, 3, "VAE"],
+    [21, 3, 0, 17, 1, "VAE"],
+    [22, 10, 1, 14, 2, "CONDITIONING"],
+    [23, 11, 1, 15, 2, "CONDITIONING"],
+    [24, 12, 1, 16, 2, "CONDITIONING"],
+    [25, 13, 0, 14, 3, "LATENT"],
+    [26, 14, 0, 17, 0, "LATENT"],
+    [27, 17, 0, 20, 0, "IMAGE"],
+    [28, 1, 0, 15, 0, "MODEL"],
+    [29, 1, 0, 16, 0, "MODEL"],
+    [30, 13, 0, 15, 3, "LATENT"],
+    [31, 13, 0, 16, 3, "LATENT"],
+    [32, 3, 0, 18, 1, "VAE"],
+    [33, 3, 0, 19, 1, "VAE"],
+    [34, 15, 0, 18, 0, "LATENT"],
+    [35, 16, 0, 19, 0, "LATENT"],
+    [36, 18, 0, 21, 0, "IMAGE"],
+    [37, 19, 0, 22, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_29 Mac Apple Silicon (MPS) Flux 高奢商业展台三套灯光变体生成工作流 (19_风格)",
+      "bounding": [20, 15, 2240, 860],
+      "color": "#6d4c25"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Flux.1-Dev GGUF Q6_K + Depth ControlNet luxury commercial product podium lighting variation generator (Champagne Gold / Obsidian Rim / Carrara Diffused) aligned with category 19_ compositing plates on Apple Silicon MPS."
+  },
+  "version": 0.4
+}

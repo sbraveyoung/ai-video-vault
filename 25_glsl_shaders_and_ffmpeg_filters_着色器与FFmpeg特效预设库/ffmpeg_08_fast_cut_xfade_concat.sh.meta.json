@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffmpeg_08_fast_cut_xfade_concat_sh_b0ff",
+  "file_name": "ffmpeg_08_fast_cut_xfade_concat.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffmpeg_08_fast_cut_xfade_concat.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 特效/母带处理 Bash 脚本 `ffmpeg_08_fast_cut_xfade_concat.sh`：Concatenate 2+ Video Clips with Smooth xfade Transitions (fade, wipeleft, smoothleft, circleopen, di；用法：`./ffmpeg_08_fast_cut_xfade_concat.sh <out.mp4> <fade_sec=0.4> <xfade_type=fade> <clip1> <clip2> [...]`。",
+  "summary_en": "Executable FFmpeg Bash filter recipe (ffmpeg_08_fast_cut_xfade_concat.sh): Concatenate 2+ Video Clips with Smooth xfade Transitions (fade, wipeleft, smoothleft, circleopen, dissolve); usage: ./ffmpeg_08_fast_cut_xfade_concat.sh <out.mp4> <fade_sec=0.4> <xfade_type=fade> <clip1> <clip2> [...].",
+  "ai_director_notes_zh": "支持环境变量覆写：FFMPEG_BIN, FFPROBE_BIN；内置核心滤镜链：`$FC`。",
+  "when_to_use_zh": "在命令行/CI/AI Agent 流水线中一键复现 `ffmpeg_08_fast_cut_xfade_concat` 广播级视音频后期处理时直接调用。",
+  "avoid_when_zh": "执行前确保已安装 `/opt/homebrew/bin/ffmpeg`（或通过 `FFMPEG_BIN` 环境变量指向自定义 FFmpeg），并指定独立输出路径防止原地覆盖。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["命令行滤镜"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffmpeg_08_fast_cut_xfade_concat.sh' input.mp4 output.mp4  # ./ffmpeg_08_fast_cut_xfade_concat.sh <out.mp4> <fade_sec=0.4> <xfade_type=fade> <clip1> <clip2> [...]"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1594,
+    "line_count": 41,
+    "description": "Concatenate 2+ Video Clips with Smooth xfade Transitions (fade, wipeleft, smoothleft, circleopen, dissolve)",
+    "cli_usage": "./ffmpeg_08_fast_cut_xfade_concat.sh <out.mp4> <fade_sec=0.4> <xfade_type=fade> <clip1> <clip2> [...]",
+    "env_overrides": ["FFMPEG_BIN", "FFPROBE_BIN"],
+    "ffmpeg_filter_snippets": ["$FC"]
+  }
+}

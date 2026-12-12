@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 82 · 财经 K 线与面积图动态演示台 · Candlestick Animator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080c13;color:#e7effa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#111827;border-bottom:1px solid #24334b;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#34d399}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input,textarea{background:#192336;color:#e7effa;border:1px solid #2f405e;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#34d399}
+button.primary{background:#059669;border-color:#34d399;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:310px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #24334b;background:#0d1421;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas{border:1px solid #283852;border-radius:8px;max-width:100%;max-height:76vh}
+textarea{font-family:monospace;font-size:10.5px;height:170px}
+@media(max-width:920px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 82 · 财经 K 线 / 面积图动效演示与 CSV 数据录制台</h1>
+  <div class="bar">
+    <button id="pBull">多头突破行情</button>
+    <button id="pCrash">闪崩深V反转</button>
+    <button id="pSteady">稳健复利曲线</button>
+    <button id="btnReplay">↺ 重播动画</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnRec" class="primary">录制 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>标的标题<input id="ticker" value="INDEX-AI · 科技成长指数"></label>
+    <div class="row">
+      <label>画幅
+        <select id="aspect"><option value="16:9">16:9 (960×540)</option><option value="9:16">9:16 (540×960)</option></select>
+      </label>
+      <label>图表类型
+        <select id="mode">
+          <option value="candle_ma">K线 + 均线 MA5</option>
+          <option value="candle">纯 K 线 Candlestick</option>
+          <option value="area">发光面积折线图</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>涨跌配色
+        <select id="palette">
+          <option value="cn">A股习惯 (红涨绿跌)</option>
+          <option value="us">国际习惯 (绿涨红跌)</option>
+        </select>
+      </label>
+      <label>动画时长 (s)<input id="dur" type="number" min="1.5" max="12" step="0.5" value="4.5"></label>
+    </div>
+    <label>自定义 OHLC CSV (label,open,high,low,close)
+      <textarea id="csv"></textarea>
+    </label>
+    <div id="info" style="font-size:11px;color:#6ee7b7">Parsed rows: 0</div>
+  </aside>
+  <section class="stage">
+    <canvas id="cv" width="960" height="540"></canvas>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let rows = [], startTs = performance.now(), rec = null, chunks = [];
+
+const PRESETS = {
+  bull: `M01,100,106,98,104\nM02,104,110,102,108\nM03,108,112,104,105\nM04,105,115,104,114\nM05,114,122,112,120\nM06,120,125,116,118\nM07,118,129,117,128\nM08,128,136,125,134\nM09,134,142,130,139\nM10,139,149,137,147\nM11,147,156,144,154\nM12,154,166,152,164`,
+  crash: `D01,220,226,216,222\nD02,222,225,210,212\nD03,212,214,188,192\nD04,192,195,164,168\nD05,168,175,152,158\nD06,158,176,155,174\nD07,174,190,171,188\nD08,188,205,185,202\nD09,202,218,198,215\nD10,215,232,211,229\nD11,229,244,225,241\nD12,241,252,236,249`,
+  steady: `Q1,50,54,49,53\nQ2,53,58,52,57\nQ3,57,62,56,61\nQ4,61,67,60,66\nQ5,66,72,64,71\nQ6,71,78,70,77\nQ7,77,85,75,84\nQ8,84,92,82,90\nQ9,90,99,88,97\nQ10,97,108,95,106`
+};
+
+function parseCsv() {
+  const out = [];
+  $("csv").value.split("\n").forEach((ln) => {
+    const p = ln.split(",").map((s) => s.trim());
+    if (p.length >= 5) {
+      const o = +p[1], h = +p[2], l = +p[3], c = +p[4];
+      if ([o, h, l, c].every(Number.isFinite)) out.push({ label: p[0], o, h, l, c });
+    }
+  });
+  rows = out.length ? out : [{ label: "T1", o: 100, h: 110, l: 95, c: 108 }];
+  $("info").textContent = `Parsed rows: ${rows.length}`;
+}
+
+function draw(now) {
+  const cv = $("cv"), is916 = $("aspect").value === "9:16";
+  const W = is916 ? 540 : 960, H = is916 ? 960 : 540;
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext("2d");
+  const dur = Math.max(1, Number($("dur").value) || 4.5);
+  const progress = Math.min(1, ((now - startTs) / 1000) / dur);
+
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#0b1220"); bg.addColorStop(1, "#060910");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  const padL = 62, padR = 32, padT = 82, padB = 56;
+  const cw = W - padL - padR, ch = H - padT - padB;
+  const minP = Math.min(...rows.map((r) => r.l)) * 0.96;
+  const maxP = Math.max(...rows.map((r) => r.h)) * 1.04;
+  const yOf = (v) => padT + ch - ((v - minP) / Math.max(1e-6, maxP - minP)) * ch;
+
+  // Grid lines & Y-axis labels
+  ctx.strokeStyle = "rgba(148,163,184,0.14)"; ctx.lineWidth = 1;
+  ctx.fillStyle = "#64748b"; ctx.font = "11px monospace";
+  for (let i = 0; i <= 5; i++) {
+    const val = minP + (maxP - minP) * (i / 5), y = yOf(val);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+    ctx.fillText(val.toFixed(1), 10, y + 4);
+  }
+
+  const upCol = $("palette").value === "cn" ? "#ef4444" : "#22c55e";
+  const dnCol = $("palette").value === "cn" ? "#22c55e" : "#ef4444";
+  const count = rows.length, visFloat = progress * count;
+  const stepX = cw / Math.max(1, count);
+  const mode = $("mode").value;
+
+  if (mode === "area") {
+    const nVis = Math.max(1, Math.min(count, Math.ceil(visFloat)));
+    ctx.beginPath();
+    for (let i = 0; i < nVis; i++) {
+      const x = padL + (i + 0.5) * stepX, y = yOf(rows[i].c);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3; ctx.stroke();
+    const lastX = padL + (nVis - 0.5) * stepX;
+    ctx.lineTo(lastX, padT + ch); ctx.lineTo(padL + 0.5 * stepX, padT + ch); ctx.closePath();
+    const ag = ctx.createLinearGradient(0, padT, 0, padT + ch);
+    ag.addColorStop(0, "rgba(56,189,248,0.42)"); ag.addColorStop(1, "rgba(56,189,248,0.02)");
+    ctx.fillStyle = ag; ctx.fill();
+  } else {
+    for (let i = 0; i < count; i++) {
+      const local = Math.max(0, Math.min(1, visFloat - i));
+      if (local <= 0) continue;
+      const r = rows[i], x = padL + (i + 0.5) * stepX;
+      const isUp = r.c >= r.o, col = isUp ? upCol : dnCol;
+      const yO = yOf(r.o), yC = yOf(r.o + (r.c - r.o) * local);
+      const yH = yOf(r.o + (r.h - r.o) * local), yL = yOf(r.o + (r.l - r.o) * local);
+      ctx.strokeStyle = col; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, yH); ctx.lineTo(x, yL); ctx.stroke();
+      const bw = Math.max(6, stepX * 0.56);
+      ctx.fillStyle = col;
+      ctx.fillRect(x - bw / 2, Math.min(yO, yC), bw, Math.max(2, Math.abs(yC - yO)));
+    }
+    if (mode === "candle_ma") {
+      ctx.beginPath(); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 2.5;
+      const nVis = Math.min(count, Math.ceil(visFloat));
+      for (let i = 0; i < nVis; i++) {
+        const win = rows.slice(Math.max(0, i - 3), i + 1);
+        const avg = win.reduce((s, r) => s + r.c, 0) / win.length;
+        const x = padL + (i + 0.5) * stepX, y = yOf(avg);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+
+  // X-axis labels & Header readout
+  ctx.fillStyle = "#94a3b8"; ctx.font = "11px monospace"; ctx.textAlign = "center";
+  rows.forEach((r, i) => ctx.fillText(r.label, padL + (i + 0.5) * stepX, H - 24));
+  ctx.textAlign = "left";
+  const curIdx = Math.max(0, Math.min(count - 1, Math.ceil(visFloat) - 1));
+  const cur = rows[curIdx], chg = ((cur.c - rows[0].o) / Math.max(1e-6, rows[0].o)) * 100;
+  ctx.fillStyle = "#f8fafc"; ctx.font = "bold 20px 'PingFang SC', sans-serif";
+  ctx.fillText($("ticker").value, padL, 38);
+  ctx.fillStyle = chg >= 0 ? upCol : dnCol; ctx.font = "bold 18px monospace";
+  ctx.fillText(`${cur.c.toFixed(2)}  (${chg >= 0 ? "+" : ""}${chg.toFixed(2)}%)`, padL, 64);
+
+  requestAnimationFrame(draw);
+}
+
+function loadPreset(k) { $("csv").value = PRESETS[k]; parseCsv(); startTs = performance.now(); }
+$("pBull").onclick = () => loadPreset("bull");
+$("pCrash").onclick = () => loadPreset("crash");
+$("pSteady").onclick = () => loadPreset("steady");
+$("btnReplay").onclick = () => { startTs = performance.now(); };
+$("csv").oninput = parseCsv;
+$("btnPng").onclick = () => { const a = document.createElement("a"); a.href = $("cv").toDataURL("image/png"); a.download = "financial_chart.png"; a.click(); };
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  if (!window.MediaRecorder) return;
+  startTs = performance.now(); chunks = [];
+  rec = new MediaRecorder($("cv").captureStream(60), { mimeType: "video/webm" });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = "candlestick_chart.webm"; a.click(); $("btnRec").textContent = "录制 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "⏹ 停止录制";
+};
+loadPreset("bull"); requestAnimationFrame(draw);
+</script>
+</body>
+</html>

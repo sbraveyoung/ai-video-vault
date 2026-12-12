@@ -1,0 +1,84 @@
+{
+	Tools = ordered() {
+		MacroClueSpotlightRackFocus = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "PropPlatePipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "FocusSpotMask", Source = "Center", Name = "Clue Prop Focus Center" },
+				Input2 = InstanceInput { SourceOp = "FocusSpotMask", Source = "Width", Name = "Focus Spot Width", Default = 0.44 },
+				Input3 = InstanceInput { SourceOp = "FocusSpotMask", Source = "Height", Name = "Focus Spot Height", Default = 0.44 },
+				Input4 = InstanceInput { SourceOp = "FocusSpotMask", Source = "SoftEdge", Name = "Bokeh Transition Feather", Default = 0.19 },
+				Input5 = InstanceInput { SourceOp = "OutOfFocusBokeh", Source = "XBlurSize", Name = "Surround Rack-Focus Blur", Default = 13.5 },
+				Input6 = InstanceInput { SourceOp = "SurroundDimGrade", Source = "Gain", Name = "Surround Exposure Dim", Default = 0.52 },
+				Input7 = InstanceInput { SourceOp = "PropMicroSharpen", Source = "Size", Name = "In-Focus Prop Crispness", Default = 1.25 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "RackFocusSpotlightComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				PropPlatePipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 60, 130 } },
+				},
+				FocusSpotMask = EllipseMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 0.44 },
+						Height = Input { Value = 0.44 },
+						SoftEdge = Input { Value = 0.19 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 320 } },
+				},
+				OutOfFocusBokeh = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "PropPlatePipe", Source = "Output" },
+						XBlurSize = Input {
+							Value = 13.5,
+							Expression = "13.5 * min(1.0, max(0.0, time / 24.0))",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 300, 130 } },
+				},
+				SurroundDimGrade = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "OutOfFocusBokeh", Source = "Output" },
+						Gain = Input {
+							Value = 0.52,
+							Expression = "1.0 - 0.48 * min(1.0, max(0.0, time / 24.0))",
+						},
+						Saturation = Input { Value = 0.78 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 540, 130 } },
+				},
+				PropMicroSharpen = UnsharpMask {
+					Inputs = {
+						Input = Input { SourceOp = "PropPlatePipe", Source = "Output" },
+						Size = Input { Value = 1.25 },
+						Gain = Input { Value = 1.35 },
+						Threshold = Input { Value = 0.02 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 540, 260 } },
+				},
+				PropKeyWarmLift = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "PropMicroSharpen", Source = "Output" },
+						Gain = Input { Value = 1.09 },
+						Contrast = Input { Value = 0.08 },
+						RedGain = Input { Value = 1.05 },
+						BlueGain = Input { Value = 0.96 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 780, 260 } },
+				},
+				RackFocusSpotlightComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "SurroundDimGrade", Source = "Output" },
+						Foreground = Input { SourceOp = "PropKeyWarmLift", Source = "Output" },
+						EffectMask = Input { SourceOp = "FocusSpotMask", Source = "Mask" },
+						Blend = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1030, 130 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "MacroClueSpotlightRackFocus",
+}

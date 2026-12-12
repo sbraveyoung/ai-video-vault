@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_comfyui_mps_h3_acestep_producer",
+  "file_name": "comfyui_mps_h3_acestep_vault_producer.py",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/comfyui_mps_h3_acestep_vault_producer.py",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Apple Silicon (MPS) 本机 ComfyUI MiniMax H3（8 支 73 帧物理空镜 I2VA/FL2VA）与 ACE-Step v1 3.5B（12 首 60s 零人声纯器乐配乐）素材库生产与预检 CLI，默认只读 `--dry-run` 校验 8188 节点与统一内存安全线，需显式 `--execute-approved` 方可顺序提交。",
+  "summary_en": "Apple Silicon (MPS) local ComfyUI MiniMax H3 (8 zero-human 73-frame I2VA/FL2VA shots) and ACE-Step v1 3.5B (12 zero-vocal 60s pure instrumental tracks) vault producer CLI; defaults to read-only --dry-run live /object_info & unified-memory precheck and gates live /prompt submission behind --execute-approved.",
+  "ai_director_notes_zh": "内置 h3-quick-start-mac 同源 snap17 / fit_aspect / auto_profile（17k+5 帧、32 倍数画幅、相对成本 <1.2x 安全预算）、macOS sysctl vm.swapusage + /system_stats 统一内存预检、concurrency=1 严格顺序队列锁，以及 FFmpeg 两遍 -16 LUFS 48kHz WAV 标准化、15s/30s 自动剪辑版与精简侧车写入。",
+  "when_to_use_zh": "在 Apple Silicon Mac 上校验 127.0.0.1:8188 的 MiniMax H3 与 ACE-Step 3.5B 节点/权重完备性、测算统一内存安全余量，或在用户审批后按单并发批量生产零人物零人声素材并自动生成 .meta.json 侧车时调用。",
+  "avoid_when_zh": "严禁在未获用户审批前传入 `--execute-approved` 触发实际神经生成；请勿修改 concurrency=1 顺序执行约束以免顶爆统一内存。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效", "Apple Silicon MPS"],
+  "scene_tags": ["ComfyUI生产管线", "MiniMax H3", "ACE-Step 3.5B", "AI剪辑自动化"],
+  "genre_fit": ["AI短剧", "抖音短视频", "小红书3比4", "微信视频号", "知识中视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/comfyui_mps_h3_acestep_vault_producer.py' --dry-run --validate-against-8188 --json"
+  },
+  "measured_tech": {
+    "file_size_bytes": 71698,
+    "line_count": 1468,
+    "docstring_summary": "Apple Silicon (MPS) ComfyUI MiniMax H3 & ACE-Step v1 3.5B Vault Producer with strict --dry-run live 8188 validator and --execute-approved safety gate.",
+    "cli_flags": [
+      "--root",
+      "--comfy-url",
+      "--dry-run",
+      "--validate-against-8188",
+      "--execute-approved",
+      "--only",
+      "--ids",
+      "--export-workflows-dir",
+      "--output-dir",
+      "--json"
+    ],
+    "top_functions": [
+      "snap17",
+      "fit_aspect",
+      "auto_profile",
+      "check_mps_memory_budget",
+      "build_h3_workflow",
+      "build_acestep_workflow",
+      "validate_workflow_against_object_info",
+      "validate_manifest",
+      "postprocess_h3_video",
+      "postprocess_acestep_audio",
+      "execute_approved_batch",
+      "main"
+    ]
+  }
+}

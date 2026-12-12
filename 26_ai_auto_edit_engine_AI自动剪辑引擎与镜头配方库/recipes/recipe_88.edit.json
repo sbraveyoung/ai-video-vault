@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_88_full_46cat_vertical_milestone_9x16",
+  "title_zh": "全46类目竖屏百配方里程碑总览（9:16）",
+  "title_en": "Full 46-Category Vertical 100-Recipe Milestone (9:16)",
+  "genre": "annual_showreel_9x16",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「全46类目竖屏百配方里程碑总览（9:16）」（9:16，约 14.86s），联动 23 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Full 46-Category Vertical 100-Recipe Milestone (9:16)' (9:16, ~14.86s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_130_超清商业广告Rec709增强调_HyperCrispCommercialRec709Boost.cube",
+    "intensity": 0.48
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_23_宇宙星云超新星曲速跃迁_CosmicSupernovaWarp_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_09_星际曲速流光拉伸套件_WarpStreakJump_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_08_moongate_snowy_plum_garden_9x16_6s.mp4",
+      "duration": 2.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_09_液态拉丝鎏金缎带_LiquidGoldRibbonSweep_9x16.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_15_竖屏艺术画廊射灯微尘光_GallerySpotDust_9x16_6s.mp4",
+      "duration": 2.6,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_23_四象限错落入场分屏遮罩_FourQuadrantStaggeredReveal_9x16_4s.mp4",
+        "duration": 0.8
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_21_kintsugi_gold_porcelain_vase_9x16.png",
+      "duration": 2.4,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_17_包豪斯三原色极简色块_BauhausTriColorBlocks_9x16.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_29_暗夜翡翠极光垂幕循环_NightEmeraldAurora_9x16_6s.mp4",
+      "duration": 2.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_09_抖音竖屏下集预告双框片尾_DouyinNextEpOutro_9x16_4s.mp4",
+      "duration": 3.2
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_09_体积棱镜折射光条底板_VolumetricPrismGlow_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.3,
+      "end": 3.2,
+      "opacity": 0.75
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_29_深空宇宙紫蓝星云星尘_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 3.4,
+      "end": 6.8,
+      "opacity": 1.0,
+      "x": 676,
+      "y": 160,
+      "width": 344,
+      "height": 540,
+      "scale_mode": "cover",
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_05_竖屏右上角流光画中画框_VertPIPTopRightGlow_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 3.4,
+      "end": 6.8,
+      "opacity": 0.95,
+      "loop": true
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_59_悬浮四栏柱状竞速对比卡_AlphaBarRace4Col_9x16_4s.webm",
+      "mode": "auto",
+      "start": 7.0,
+      "end": 10.4,
+      "opacity": 0.9
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_03_双气泡极简对话连弹框_UnbrandedDualChatPop_9x16.webm",
+      "mode": "auto",
+      "start": 10.4,
+      "end": 13.8,
+      "opacity": 0.95
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_11_动态横向章节进度条_DynamicChapterProgressBar_9x16.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.86,
+      "opacity": 0.85,
+      "loop": true
+    },
+    {
+      "path": "10_textures_and_mattes_质感底纹与遮罩/tex_25_温暖金色散景光斑叠加纹理_WarmGoldenBokeh_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.86,
+      "opacity": 0.22,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_31_sunlit_art_loft_studio_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 14.86
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 14.86
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_71_全息界面玻璃开机铃音_HolographicUIGlassPowerUp.wav",
+        "at": 3.0,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_22_深空超新星蓄能攀升_DeepSpaceSupernovaRiser_120bpm_8s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_75_古董八音盒金属拨片乐句_AntiqueMusicBoxPluckPhrase.wav",
+        "at": 9.2,
+        "align_peak": false,
+        "gain_db": -10.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_20_史诗大片打击乐与钟鸣标识_GrandBlockbusterPercussionChimeLogo.wav",
+        "at": 13.56,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_18_综艺弹跳圆角描边_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.64,
+        "style": "Main",
+        "text": "第 100 号配方 · 全库启航"
+      },
+      {
+        "start": 3.99,
+        "end": 7.23,
+        "style": "Main",
+        "text": "年代实景 × 虚拟演播"
+      },
+      {
+        "start": 7.58,
+        "end": 10.82,
+        "style": "Main",
+        "text": "分屏遮罩 × 真透明转场"
+      },
+      {
+        "start": 11.17,
+        "end": 14.41,
+        "style": "Main",
+        "text": "46 类目 · 一键成片"
+      }
+    ]
+  }
+}

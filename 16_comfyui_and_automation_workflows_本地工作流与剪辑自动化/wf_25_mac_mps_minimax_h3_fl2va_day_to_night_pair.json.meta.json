@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_wf_25_mac_mps_minimax_h3_fl2va_day_to_night_pair",
+  "file_name": "wf_25_mac_mps_minimax_h3_fl2va_day_to_night_pair.json",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_25_mac_mps_minimax_h3_fl2va_day_to_night_pair.json",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "comfyui_workflow_json",
+  "asset_type": "comfyui_workflow",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Apple Silicon (Mac MPS) MiniMax H3 FL2VA 首尾帧昼夜对照无缝延时音画工作流（14 节点 / 16 连线）：锚定 18_ 同机位昼夜静帧，严格锁定 17k+5 帧数规范（124 帧 @ 24fps）与 32 倍数画幅（576x1024），同步生成 48kHz 立体声环境声场。",
+  "summary_en": "Apple Silicon MPS MiniMax H3 FL2VA day-to-night seamless pair video-audio workflow (14 nodes, 16 links) anchored to category 18_ matched day/night plates with strict 17k+5 frame snap (124 frames @ 24fps), 32-aligned 576x1024 framing, and synchronized 48kHz stereo soundscape.",
+  "ai_director_notes_zh": "节点 4 与 5 默认载入 18_ 同机位雪山昼/夜对照图，经 ImageScale 规整为 576x1024（32 倍数）并锁定 124 帧（17x7+5）；输出自带 48kHz 零人声山风与环境弦乐铺底，直接进剪辑主轨。",
+  "when_to_use_zh": "需要将 18_ 任意同机位昼夜或晴雨对照静帧生成平滑时间流逝过场（含同步环境音效）时使用。",
+  "avoid_when_zh": "首尾帧构图透视未对齐时切勿直接强行插值，否则中段会出现建筑/山体形变；请优先使用 18_ 或 wf_30 产出的同机位对照图。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["昼夜流逝", "空灵史诗", "音画同出", "自动化流水线"],
+  "scene_tags": [
+    "同机位延时",
+    "雪山星河",
+    "首尾帧转场",
+    "H3音画管线",
+    "MiniMax H3",
+    "FL2VA",
+    "昼夜延时",
+    "17k+5帧规范",
+    "18_同机位对照",
+    "Mac MPS",
+    "day to night timelapse",
+    "17k+5 snap",
+    "matched scene pairs",
+    "MPS"
+  ],
+  "genre_fit": ["纪录片", "AI短剧", "文旅宣传", "电影感空镜"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_25_mac_mps_minimax_h3_fl2va_day_to_night_pair.json' in local Mac MPS ComfyUI (http://127.0.0.1:8188)"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8745,
+    "format": "comfyui_ui_workflow_json",
+    "backend": "apple_silicon_mps",
+    "node_count": 14,
+    "link_count": 16,
+    "node_types": [
+      "MiniMaxH3ModelLoader",
+      "MiniMaxH3TextEncoderLoader",
+      "MiniMaxH3VAELoader",
+      "LoadImage",
+      "ImageScale",
+      "MiniMaxH3PromptComposer",
+      "MiniMaxH3ConditioningEncode",
+      "CLIPTextEncode",
+      "MiniMaxH3FL2VALatent",
+      "MiniMaxH3Sampler",
+      "MiniMaxH3VAEDecode",
+      "VHS_VideoCombine"
+    ],
+    "referenced_models": [
+      "MiniMaxH3/minimax_h3_fl2va_bf16.safetensors",
+      "MiniMaxH3/qwen3_text_encoder_fp16.safetensors",
+      "MiniMaxH3/h3_video_audio_vae_fp16.safetensors"
+    ]
+  }
+}

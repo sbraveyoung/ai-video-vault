@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Dual-Bus Voice-Pocket EQ Notch Animation (16x9)</title>
+  <defs>
+    <linearGradient id="eqBg61" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1120" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="voiceCurveFill61" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="bgmCurveFill61" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/>
+    </linearGradient>
+    <filter id="eqGlow61" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Parametric EQ Console Enclosure -->
+  <rect x="65" y="65" width="1790" height="950" rx="36" fill="url(#eqBg61)" stroke="#1E3A5F" stroke-width="4"/>
+
+  <!-- Logarithmic Frequency & Gain Grid (20Hz -> 20kHz, +12dB -> -18dB) -->
+  <g stroke="#1E293B" stroke-width="1.5">
+    <path d="M135 200 H1785 M135 340 H1785 M135 480 H1785 M135 620 H1785 M135 760 H1785 M135 880 H1785"/>
+    <path d="M135 150 V890 M360 150 V890 M620 150 V890 M900 150 V890 M1180 150 V890 M1470 150 V890 M1785 150 V890"/>
+  </g>
+  <!-- 0 dB Unity Reference Line -->
+  <line x1="135" y1="480" x2="1785" y2="480" stroke="#475569" stroke-width="2.5" stroke-dasharray="10 10"/>
+
+  <!-- Highlighted 1.0kHz - 3.5kHz Vocal Presence Pocket Band -->
+  <rect x="860" y="150" width="440" height="740" fill="#F59E0B" opacity="0.08">
+    <animate attributeName="opacity" values="0.05;0.14;0.05" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <line x1="860" y1="150" x2="860" y2="890" stroke="#F59E0B" stroke-width="2" stroke-dasharray="10 8" opacity="0.65"/>
+  <line x1="1300" y1="150" x2="1300" y2="890" stroke="#F59E0B" stroke-width="2" stroke-dasharray="10 8" opacity="0.65"/>
+
+  <!-- Bus 1 (Amber): Voice Presence Formant Spectrum Envelope (Pulsing Active) -->
+  <path d="M135 880 C340 875 560 855 720 710 C845 590 950 280 1080 250 C1210 220 1310 560 1440 735 C1565 860 1680 875 1785 880 Z" fill="url(#voiceCurveFill61)">
+    <animate attributeName="d" values="M135 880 C340 875 560 855 720 710 C845 590 950 280 1080 250 C1210 220 1310 560 1440 735 C1565 860 1680 875 1785 880 Z;M135 880 C340 875 560 855 720 690 C845 540 950 225 1080 205 C1210 190 1310 520 1440 715 C1565 855 1680 875 1785 880 Z;M135 880 C340 875 560 855 720 710 C845 590 950 280 1080 250 C1210 220 1310 560 1440 735 C1565 860 1680 875 1785 880 Z" dur="4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M135 880 C340 875 560 855 720 710 C845 590 950 280 1080 250 C1210 220 1310 560 1440 735 C1565 860 1680 875 1785 880" fill="none" stroke="#FBBF24" stroke-width="5.5" filter="url(#eqGlow61)">
+    <animate attributeName="d" values="M135 880 C340 875 560 855 720 710 C845 590 950 280 1080 250 C1210 220 1310 560 1440 735 C1565 860 1680 875 1785 880;M135 880 C340 875 560 855 720 690 C845 540 950 225 1080 205 C1210 190 1310 520 1440 715 C1565 855 1680 875 1785 880;M135 880 C340 875 560 855 720 710 C845 590 950 280 1080 250 C1210 220 1310 560 1440 735 C1565 860 1680 875 1785 880" dur="4s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Bus 2 (Cyan): BGM Music Bed Dynamic EQ Curve Carving -3.4dB Voice Pocket Notch -->
+  <path d="M135 480 C380 480 650 480 820 480 C930 480 990 495 1080 510 C1170 495 1230 480 1340 480 C1500 480 1650 480 1785 480 L1785 880 L135 880 Z" fill="url(#bgmCurveFill61)">
+    <animate attributeName="d" values="M135 480 C380 480 650 480 820 480 C930 480 990 495 1080 510 C1170 495 1230 480 1340 480 C1500 480 1650 480 1785 480 L1785 880 L135 880 Z;M135 480 C380 480 650 480 820 480 C930 480 990 665 1080 695 C1170 665 1230 480 1340 480 C1500 480 1650 480 1785 480 L1785 880 L135 880 Z;M135 480 C380 480 650 480 820 480 C930 480 990 495 1080 510 C1170 495 1230 480 1340 480 C1500 480 1650 480 1785 480 L1785 880 L135 880 Z" dur="4s" repeatCount="indefinite"/>
+  </path>
+  <path d="M135 480 C380 480 650 480 820 480 C930 480 990 495 1080 510 C1170 495 1230 480 1340 480 C1500 480 1650 480 1785 480" fill="none" stroke="#38BDF8" stroke-width="7" stroke-linecap="round" filter="url(#eqGlow61)">
+    <animate attributeName="d" values="M135 480 C380 480 650 480 820 480 C930 480 990 495 1080 510 C1170 495 1230 480 1340 480 C1500 480 1650 480 1785 480;M135 480 C380 480 650 480 820 480 C930 480 990 665 1080 695 C1170 665 1230 480 1340 480 C1500 480 1650 480 1785 480;M135 480 C380 480 650 480 820 480 C930 480 990 495 1080 510 C1170 495 1230 480 1340 480 C1500 480 1650 480 1785 480" dur="4s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Parametric EQ Bell Control Handle Node Tracking Notch Depth -->
+  <g filter="url(#eqGlow61)">
+    <line x1="1080" y1="480" x2="1080" y2="510" stroke="#67E8F9" stroke-width="4" stroke-dasharray="8 6">
+      <animate attributeName="y2" values="510;695;510" dur="4s" repeatCount="indefinite"/>
+    </line>
+    <circle cx="1080" cy="510" r="18" fill="#020617" stroke="#38BDF8" stroke-width="5">
+      <animate attributeName="cy" values="510;695;510" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1080" cy="510" r="7" fill="#67E8F9">
+      <animate attributeName="cy" values="510;695;510" dur="4s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Bottom Sidechain Gain-Reduction Meter Rail -->
+  <rect x="135" y="928" width="1650" height="22" rx="11" fill="#1E293B"/>
+  <rect x="860" y="928" width="440" height="22" rx="11" fill="#38BDF8" opacity="0.25"/>
+  <rect x="1080" y="928" width="40" height="22" rx="11" fill="#38BDF8" filter="url(#eqGlow61)">
+    <animate attributeName="x" values="1060;880;1060" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="width" values="40;400;40" dur="4s" repeatCount="indefinite"/>
+  </rect>
+</svg>

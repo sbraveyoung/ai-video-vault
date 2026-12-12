@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_108_retro_diner_1980s_courtyard_9x16",
+  "title_zh": "八十年代霓虹餐吧与阳光院落（9:16）",
+  "title_en": "1980s Retro Neon Diner & Sunlit Courtyard (9:16)",
+  "genre": "retro_nostalgia_9x16",
+  "description_zh": "Wave 9 120配方里程碑全链路配方「八十年代霓虹餐吧与阳光院落（9:16）」（9:16，约 13.83s），联动 17 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、新字幕预设与四轨广播音频总线。",
+  "description_en": "Wave 9 120-recipe milestone pipeline '1980s Retro Neon Diner & Sunlit Courtyard (9:16)' (9:16, ~13.83s) combining 17 categories: sets/b-roll, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, caption boxes, new subtitle presets and 4-track audio.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.2,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_120_复古八零年代霓虹餐吧调_Retro1980sNeonDiner.cube",
+    "intensity": 0.54
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_21_胶片场记闪光快门定格_FilmShutterSnap_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.5,
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_25_复古绯红胶片回带闪切套件_CrimsonFilmRewind_9x16_60fps.mp4"
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_02_1980s_sunlit_brick_courtyard_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_19_复古35mm黑底胶片片头条_Vintage35mmFilmLeader_9x16.webm"
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_173_深夜复古美式餐吧卡座空镜_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "luma_matte",
+        "duration": 0.85,
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_27_斜向百叶窗叶片扫过遮罩_DiagonalBlindsLouverSweep_9x16_4s.mp4"
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_17_1990s_sunlit_school_corridor_9x16.png",
+      "duration": 2.8,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_09_抖音竖屏下集预告双框片尾_DouyinNextEpOutro_9x16_4s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_13_复古幻灯片斜切卡纸画框_VintageSlideMount_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 5.5,
+      "opacity": 0.72,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_09_磨砂玻璃胶囊双行卡_FrostedGlassPillCard_9x16.webm",
+      "mode": "auto",
+      "start": 3.3,
+      "end": 7.3,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_05_剪报荧光笔划亮摘录框_NewspaperHighlighterSweep_9x16.webm",
+      "mode": "auto",
+      "start": 7.3,
+      "end": 11.2,
+      "opacity": 0.95
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.83,
+      "opacity": 0.35,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_14_复古港风霓虹人声槽混音_RetroHongKongVoiceBed_60s.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_13_抖音时尚走秀_DouyinCatwalk_120bpm_low_subkick.wav",
+      "gain_db": -6.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_22_retro_diner_booth_night_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_74_黑胶唱机落针噼啪起声_VinylTurntableNeedleDrop.wav",
+        "at": "cut:1",
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_27_意式咖啡机蒸汽嘶鸣_EspressoSteamHissBurst.wav",
+        "at": 6.2,
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_10_黑胶加速旋起膨胀_VinylSpinUpSwell_2s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_44_暖咖电钢琴大七和弦收束_WarmCafeElectricPianoMajor7thResolve.wav",
+        "at": 12.58,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_30_爆款短剧情绪炸裂弹字_9x16.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 3.35,
+        "style": "Main",
+        "text": "回到1988 · 胶片倒带"
+      },
+      {
+        "start": 3.6,
+        "end": 6.6,
+        "style": "Main",
+        "text": "红砖旧院 · 午后暖阳"
+      },
+      {
+        "start": 6.84,
+        "end": 9.84,
+        "style": "Main",
+        "text": "霓虹餐吧 · 磁带旋律"
+      },
+      {
+        "start": 10.08,
+        "end": 13.07,
+        "style": "Main",
+        "text": "青春回响 · 永不褪色"
+      }
+    ]
+  }
+}

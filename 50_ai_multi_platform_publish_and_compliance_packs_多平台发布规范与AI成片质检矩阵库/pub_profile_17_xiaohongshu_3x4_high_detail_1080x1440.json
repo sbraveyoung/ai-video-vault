@@ -1,0 +1,198 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "pub_profile_17_xiaohongshu_3x4_high_detail_1080x1440",
+  "platform": "xiaohongshu",
+  "platform_zh": "小红书（高细节精编）",
+  "title_zh": "小红书 3:4 杂志级高细节静物精编交付档（1080×1440）",
+  "title_en": "Xiaohongshu 3:4 High-Detail Editorial Craft Delivery (1080x1440)",
+  "use_case_zh": "高质感静物微距、家居空间美学、设计排版与干货收藏清单 3:4 高码率精编",
+  "use_case_en": "High-detail 3:4 vertical editorial video for macro craft, interior design, and save-driven guides",
+  "resolution": {
+    "width": 1080,
+    "height": 1440,
+    "aspect_ratio": "3:4"
+  },
+  "fps": 30,
+  "fps_mode": "cfr",
+  "container": "mp4",
+  "faststart": true,
+  "codec": "h264",
+  "encoder": "libx264",
+  "codec_profile": "high",
+  "codec_level": "4.1",
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_trc": "bt709",
+  "color_range": "tv",
+  "rate_control": {
+    "mode": "crf_capped_vbv",
+    "crf": 16,
+    "preset": "slow"
+  },
+  "target_video_bitrate_kbps": 10000,
+  "maxrate_kbps": 15000,
+  "bufsize_kbps": 30000,
+  "gop": {
+    "keyint_frames": 60,
+    "min_keyint_frames": 30,
+    "keyint_sec": 2.0,
+    "closed_gop": true,
+    "bframes": 2
+  },
+  "audio_codec": "aac",
+  "audio_profile": "LC",
+  "audio_sr_hz": 48000,
+  "audio_channels": 2,
+  "audio_bitrate_kbps": 256,
+  "target_lufs": -14.0,
+  "lufs_tolerance_lu": 0.8,
+  "true_peak_dbtp": -1.5,
+  "lra_max_lu": 9,
+  "min_duration_sec": 3,
+  "max_duration_sec": 900,
+  "max_file_size_mb": 4096,
+  "active_image_bbox_px": null,
+  "ui_safe_bbox_px": [
+    72,
+    120,
+    936,
+    1140
+  ],
+  "ui_danger_zones_px": [
+    {
+      "label": "top_play_badge_and_status",
+      "bbox": [
+        0,
+        0,
+        1080,
+        120
+      ]
+    },
+    {
+      "label": "bottom_title_and_tags",
+      "bbox": [
+        0,
+        1260,
+        1080,
+        180
+      ]
+    }
+  ],
+  "safezone_guide_assets": [
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_07_小红书3比4封面黄金安全区_Xiaohongshu_3x4.png"
+  ],
+  "cover_spec": {
+    "width": 1080,
+    "height": 1440,
+    "aspect_ratio": "3:4",
+    "format": "jpg",
+    "max_kb": 4096,
+    "title_safe_bbox_px": [
+      72,
+      120,
+      936,
+      1140
+    ],
+    "secondary_crops": [],
+    "frame_template_assets": [
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_25_暖杏奶油治愈系圆角3比4框_WarmCreamHealing_3x4.png",
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_17_好物测评对比双栏红蓝角框_ProductCompareFrame_3x4.png",
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_20_复古英文报刊头版质感3比4框_VintageNewspaper_3x4.png"
+    ],
+    "min_title_px": 96
+  },
+  "subtitle_policy": {
+    "preferred": "hard_burn_ass",
+    "font_px": 60,
+    "max_chars_per_line_zh": 13,
+    "max_lines": 2,
+    "baseline_y_px": 1120,
+    "outline_px": 3,
+    "notes_zh": "双列瀑布流 3:4 零裁切；末尾保留 3-4 秒高清参数速查卡拉高收藏率，主字幕避开底部 y>1240。"
+  },
+  "title_spec": {
+    "max_chars_zh": 20,
+    "max_chars_en": 40,
+    "max_hashtags": 6,
+    "recommended_chars_zh": 16
+  },
+  "chapter_spec": {
+    "supported": false,
+    "format": null,
+    "notes_zh": "用左上角常驻步骤胶囊与正文要点索引替代平台章节。"
+  },
+  "qc_thresholds": {
+    "bitrate_ceiling_kbps": 18500,
+    "bitrate_floor_kbps": 3000,
+    "fps_tolerance": 0.02,
+    "max_keyint_sec": 2.15,
+    "require_faststart": true,
+    "require_bt709_tv": true,
+    "reject_full_range_yuvj": true
+  },
+  "compliance": {
+    "contains_people_allowed": false,
+    "contains_vocals_in_library_assets": false,
+    "zero_copyright_audio_required": true,
+    "no_fake_brand_or_efficacy_claims": true,
+    "ai_generated_label_required": true
+  },
+  "ffmpeg_args": [
+    "-c:v",
+    "libx264",
+    "-profile:v",
+    "high",
+    "-level:v",
+    "4.1",
+    "-preset",
+    "slow",
+    "-crf",
+    "16",
+    "-maxrate",
+    "15000k",
+    "-bufsize",
+    "30000k",
+    "-g",
+    "60",
+    "-keyint_min",
+    "30",
+    "-bf",
+    "2",
+    "-flags",
+    "+cgop",
+    "-x264-params",
+    "aq-mode=3:aq-strength=0.85:deblock=-1,-1",
+    "-pix_fmt",
+    "yuv420p",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-colorspace",
+    "bt709",
+    "-color_range",
+    "tv",
+    "-r",
+    "30",
+    "-fps_mode",
+    "cfr",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "256k",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    "-movflags",
+    "+faststart"
+  ],
+  "ffmpeg_vf_reference": "scale=1080:1440:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1440,setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+  "ffmpeg_af_single_pass_reference": "loudnorm=I=-14.0:TP=-1.5:LRA=9,aresample=48000",
+  "ffmpeg_cmd_example": "/opt/homebrew/bin/ffmpeg -y -i master.mp4 -vf \"scale=1080:1440:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1440,setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709\" -af \"loudnorm=I=-14.0:TP=-1.5:LRA=9,aresample=48000\" -c:v libx264 -profile:v high -level:v 4.1 -preset slow -crf 16 -maxrate 15000k -bufsize 30000k -g 60 -keyint_min 30 -bf 2 -flags +cgop -x264-params aq-mode=3:aq-strength=0.85:deblock=-1,-1 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -r 30 -fps_mode cfr -c:a aac -b:a 256k -ar 48000 -ac 2 -movflags +faststart out_xiaohongshu_3x4_high_detail_1080x1440.mp4",
+  "notes_zh": "相较标准 05 档升级至 CRF 16 + aq-mode=3 暗部保真与 256k 音频，专攻静物微距、暗部渐变与杂志感教程细节。",
+  "notes_en": "Upgrades over profile 05 with CRF 16, aq-mode=3 shadow preservation, and 256k AAC for editorial macro craft.",
+  "disclaimer_zh": "平台规则动态调整：本档为本库内部交付基线（2026-12 复核），上传前以平台官方创作者后台实时说明为准；本文件不代表任何平台官方背书。",
+  "disclaimer_en": "House delivery baseline (reviewed 2026-12). Platform rules change; always confirm in the official creator console. Not endorsed by any platform."
+}

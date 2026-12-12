@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_ui_41",
+  "file_name": "ui_41_荧光笔手绘圆圈重点标注贴纸_900x420.png",
+  "relative_path": "01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_41_荧光笔手绘圆圈重点标注贴纸_900x420.png",
+  "category": "01_images_图片素材",
+  "subcategory": "overlays_UI贴纸与字幕条_透明PNG",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "原生 RGBA 透明通道 UI 叠加层「荧光笔手绘圆圈重点标注贴纸」（900x420 / 15:7），透明区域占比 80.2%，实测有效实体位于 [80, 15, 778, 374]，最大纯净透明视窗为 [204,128,464,184]，图形呈偏暖色调、中等明度层次（平均亮度 139.0，主色 #F7EB46/#3E3807/#6F650B）。",
+  "summary_en": "Transparent RGBA PNG overlay (900x420, 15:7, 80.2% transparent) featuring transparent UI overlay graphic; primary transparent viewport [204,128,464,184], dominant tones #F7EB46/#3E3807/#6F650B.",
+  "ai_director_notes_zh": "局部透明组件（900x420），建议按目标画幅等比缩放后通过 overlay=x=48:y=160 叠加，并配合 0.25s 淡入淡出（fade=in/out:alpha=1）及气泡/提示音效同步入场。",
+  "when_to_use_zh": "适合荧光笔手绘圆圈重点标注贴纸的信息强化、核心卖点/金句提示、角标身份标注或片尾互动引导节点。",
+  "avoid_when_zh": "避免遮挡画面人物面部或平台原生 UI 按钮区（抖音右侧交互栏与底部文案区），切勿无淡入直接硬切突兀闪现。",
+  "avoid_tags": ["avoid_occluding_subject_or_text"],
+  "narrative_role": "overlay_ui",
+  "mood_tags": ["清晰包装", "透明叠加", "信息增强"],
+  "scene_tags": ["UI贴片", "15:7包装", "后期合成"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i input.mp4 -loop 1 -t 4 -i '01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_41_荧光笔手绘圆圈重点标注贴纸_900x420.png' -filter_complex \"[1:v]format=rgba,fade=t=in:st=0:d=0.25:alpha=1,fade=t=out:st=3.75:d=0.25:alpha=1[ov];[0:v][ov]overlay=x=48:y=160:enable='between(t,1,5)'\" -c:v libx264 -pix_fmt yuv420p -c:a copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 186794,
+    "width": 900,
+    "height": 420,
+    "aspect_ratio": "15:7",
+    "color_mode": "RGBA",
+    "dominant_hex_colors": ["#F7EB46", "#3E3807", "#6F650B", "#BFB11E"],
+    "mean_luma": 139.0,
+    "color_temp_feel": "warm",
+    "transparent_ratio": 0.8018,
+    "opaque_bbox": [80, 15, 778, 374],
+    "transparent_viewport_bbox": [204, 128, 464, 184],
+    "is_reference_guide": false
+  }
+}

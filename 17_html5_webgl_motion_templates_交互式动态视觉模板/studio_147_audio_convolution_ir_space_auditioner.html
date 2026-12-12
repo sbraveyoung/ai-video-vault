@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 147 · 立体声卷积混响脉冲响应 (IR) 空间设计试听台 (48kHz WAV) · Audio Convolution IR Space Auditioner</title>
+<style>
+:root{--bg:#06080f;--pn:#101423;--cd:#0b0f1b;--ln:#232b44;--tx:#eef2fb;--mt:#8896b8;--ac:#22d3ee;--ok:#34d399;--gd:#facc15}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(34,211,238,.15);color:#67e8f9;border:1px solid rgba(34,211,238,.45)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#182036;color:var(--tx);border:1px solid #2e3b5f;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ac);background:#222e4e}
+button.pri{background:linear-gradient(135deg,#0891b2,#7c3aed);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:340px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:11px;color:var(--ac);letter-spacing:.6px;display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pre button{font-size:11px;padding:5px}
+.row{display:grid;grid-template-columns:100px 1fr 50px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input{width:100%;accent-color:var(--ac)}
+select{background:#141b2e;color:var(--tx);border:1px solid #2b385a;border-radius:5px;padding:4px 6px;font-size:12px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.met{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.mb{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:8px 10px}
+.mb .k{font-size:10px;color:var(--mt)}.mb .v{font-size:16px;font-weight:700;font-family:monospace;margin-top:2px;color:var(--ac)}
+.vp{flex:1;background:#070a14;border:1px solid var(--ln);border-radius:10px;padding:8px;display:flex;min-height:0}
+#cv{width:100%;height:100%;border-radius:5px}
+.bar{display:flex;justify-content:space-between;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 147 · 立体声卷积混响脉冲响应 (IR) 空间设计试听台</span><span class="tag">RT60 0.3s–4.5s · ConvolverNode · 48kHz WAV</span></div>
+  <div class="btns">
+    <button id="btnClap" class="pri">👏 击掌试听</button>
+    <button id="btnPluck">🎵 拨弦试听</button>
+    <button id="btnWav" class="ok">⬇ 导出 48kHz IR WAV</button>
+    <button id="btnAfir">⬇ FFmpeg afir 脚本</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>建筑声学预设 <span>SPACES</span></h3><div class="pre">
+      <button data-p="booth">紧致录音室 (0.4s)</button><button data-p="hall">石壁音乐厅 (2.1s)</button>
+      <button data-p="cathedral">穹顶教堂 (4.2s)</button><button data-p="plate">复古金属板 (1.6s)</button>
+    </div></div>
+    <div class="card"><h3>房间声学参数 <span>ACOUSTICS</span></h3>
+      <div class="row"><label>混响 RT60</label><input id="rt60" type="range" min="0.3" max="4.5" step="0.1" value="1.8"><span id="vRt">1.8s</span></div>
+      <div class="row"><label>预延迟 ms</label><input id="preMs" type="range" min="0" max="120" step="2" value="18"><span id="vPre">18ms</span></div>
+      <div class="row"><label>早期反射</label><input id="erAmt" type="range" min="0" max="1" step="0.05" value="0.65"><span id="vEr">0.65</span></div>
+      <div class="row"><label>高频阻尼</label><input id="damp" type="range" min="1200" max="16000" step="200" value="6400"><span id="vDmp">6.4kHz</span></div>
+      <div class="row"><label>低频高通</label><input id="hpHz" type="range" min="40" max="420" step="10" value="110"><span id="vHp">110Hz</span></div>
+      <div class="row"><label>立体声宽</label><input id="spread" type="range" min="0" max="1" step="0.05" value="0.85"><span id="vSpr">0.85</span></div>
+      <div class="row"><label>干湿比 Wet</label><input id="wet" type="range" min="0" max="1" step="0.05" value="0.58"><span id="vWet">58%</span></div>
+      <div class="row"><label>包络形态</label><select id="envMode"><option value="exp">自然指数衰减</option><option value="gated">80s 门控截止</option><option value="rev">电影反向膨胀</option></select><span>ENV</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="met">
+      <div class="mb"><div class="k">Target RT60</div><div id="mRt" class="v">1.80s</div></div>
+      <div class="mb"><div class="k">Pre-Delay</div><div id="mPre" class="v" style="color:var(--gd)">18 ms</div></div>
+      <div class="mb"><div class="k">IR Length (48k)</div><div id="mLen" class="v" style="color:var(--ok)">92,160</div></div>
+      <div class="mb"><div class="k">Mode</div><div class="v" style="color:#c084fc;font-size:12px">convolution_ir_wav</div></div>
+    </div>
+    <div class="vp"><canvas id="cv" width="1200" height="480"></canvas></div>
+    <div class="bar"><span style="color:var(--ac)">STEREO IR WAVEFORM + SCHROEDER ENERGY DECAY CURVE (0 → -60dB)</span><span id="st" style="color:var(--ok)">READY</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+const PRE={
+  booth:{rt60:.4,preMs:6,erAmt:.85,damp:11000,hpHz:160,spread:.45,wet:.38,envMode:'exp'},
+  hall:{rt60:2.1,preMs:28,erAmt:.7,damp:5600,hpHz:100,spread:.9,wet:.58,envMode:'exp'},
+  cathedral:{rt60:4.2,preMs:46,erAmt:.55,damp:3800,hpHz:80,spread:1,wet:.72,envMode:'exp'},
+  plate:{rt60:1.6,preMs:2,erAmt:.3,damp:9600,hpHz:220,spread:.95,wet:.55,envMode:'exp'}
+};
+let irBuf=null,ac=null;
+async function buildIR(){
+  const rt=+$('rt60').value,pre=+$('preMs').value/1000,er=+$('erAmt').value,dmp=+$('damp').value,hp=+$('hpHz').value,sp=+$('spread').value,md=$('envMode').value;
+  const sr=48000,dur=Math.max(.4,rt+pre+.15),n=Math.ceil(dur*sr),preN=Math.floor(pre*sr),tau=rt/6.9078;
+  $('vRt').textContent=rt.toFixed(1)+'s';$('vPre').textContent=$('preMs').value+'ms';$('vEr').textContent=er.toFixed(2);
+  $('vDmp').textContent=(dmp/1000).toFixed(1)+'kHz';$('vHp').textContent=hp+'Hz';$('vSpr').textContent=sp.toFixed(2);$('vWet').textContent=Math.round((+$('wet').value)*100)+'%';
+  $('mRt').textContent=rt.toFixed(2)+'s';$('mPre').textContent=$('preMs').value+' ms';$('mLen').textContent=n.toLocaleString();
+  const off=new OfflineAudioContext(2,n,sr),raw=off.createBuffer(2,n,sr),mono=new Float32Array(n);
+  for(let i=0;i<n;i++)mono[i]=Math.random()*2-1;
+  for(let ch=0;ch<2;ch++){
+    const d=raw.getChannelData(ch);
+    [.009,.017,.023,.031,.041,.053,.067,.083].forEach((s,k)=>{const idx=preN+Math.floor((s+(ch?.0023:-.0017)*sp)*sr);if(idx<n)d[idx]+=(k%2?1:-1)*er*Math.exp(-s*12)*.9;});
+    for(let i=preN;i<n;i++){
+      const t=(i-preN)/sr,u=t/Math.max(.05,rt);
+      let env=Math.exp(-t/tau)*Math.min(1,t/.018);
+      if(md==='gated')env=u<.75?Math.exp(-t/(tau*2.4)):Math.max(0,1-(u-.75)/.12)*.25;
+      else if(md==='rev')env=u<=1?Math.pow(u,2.4)*Math.min(1,(1-u)*22):0;
+      d[i]+=(mono[i]*(1-sp)+(Math.random()*2-1)*sp)*env*.45;
+    }
+  }
+  const src=off.createBufferSource(),fH=off.createBiquadFilter(),fL=off.createBiquadFilter();
+  src.buffer=raw;fH.type='highpass';fH.frequency.value=hp;fL.type='lowpass';
+  fL.frequency.setValueAtTime(Math.min(18000,dmp*1.6),0);fL.frequency.exponentialRampToValueAtTime(Math.max(600,dmp*.35),dur);
+  src.connect(fH);fH.connect(fL);fL.connect(off.destination);src.start(0);
+  const out=await off.startRendering();let pk=0;
+  for(let ch=0;ch<2;ch++){const d=out.getChannelData(ch);for(let i=0;i<d.length;i++)pk=Math.max(pk,Math.abs(d[i]));}
+  if(pk>1e-4){const g=.794/pk;for(let ch=0;ch<2;ch++){const d=out.getChannelData(ch);for(let i=0;i<d.length;i++)d[i]*=g;}}
+  irBuf=out;drawIR();
+}
+function drawIR(){
+  const W=cv.width,H=cv.height;ctx.fillStyle='#060912';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#151d33';ctx.fillStyle='#64748b';ctx.font='11px monospace';
+  [0,-15,-30,-45,-60].forEach((db,i)=>{const y=24+(i/4)*(H-48);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();ctx.fillText(db+' dB',8,y-4);});
+  if(!irBuf)return;
+  const L=irBuf.getChannelData(0),R=irBuf.getChannelData(1),st=Math.max(1,Math.floor(L.length/W));
+  [[L,H*.34,'rgba(34,211,238,.82)'],[R,H*.66,'rgba(168,85,247,.82)']].forEach(([a,cy,c])=>{
+    ctx.strokeStyle=c;ctx.beginPath();for(let x=0;x<W;x++){let m=0,s=x*st;for(let j=0;j<st&&s+j<a.length;j+=4)m=Math.max(m,Math.abs(a[s+j]));ctx.moveTo(x,cy-m*H*.22);ctx.lineTo(x,cy+m*H*.22);}ctx.stroke();
+  });
+  let totE=1e-12;for(let i=0;i<L.length;i+=8)totE+=L[i]*L[i]+R[i]*R[i];
+  let runE=totE;ctx.strokeStyle='#facc15';ctx.lineWidth=2.2;ctx.beginPath();
+  for(let x=0;x<W;x++){const s=x*st;for(let j=0;j<st&&s+j<L.length;j+=8)runE=Math.max(1e-12,runE-(L[s+j]*L[s+j]+R[s+j]*R[s+j]));const y=24+(-Math.max(-60,10*Math.log10(runE/totE))/60)*(H-48);x?ctx.lineTo(x,y):ctx.moveTo(x,y);}
+  ctx.stroke();
+}
+async function aud(kind){
+  if(!irBuf)await buildIR();ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();
+  const conv=ac.createConvolver(),w=+$('wet').value,dG=ac.createGain(),wG=ac.createGain();
+  conv.buffer=irBuf;dG.gain.value=1-w*.65;wG.gain.value=w*1.35;dG.connect(ac.destination);conv.connect(wG);wG.connect(ac.destination);
+  const t=ac.currentTime+.02;
+  if(kind==='clap'){
+    const nb=ac.createBuffer(1,Math.ceil(.06*ac.sampleRate),ac.sampleRate),d=nb.getChannelData(0);
+    for(let i=0;i<d.length;i++){const s=i/ac.sampleRate;d[i]=(Math.random()*2-1)*(Math.exp(-s*95)+.7*Math.exp(-Math.abs(s-.011)*180)+.6*Math.exp(-Math.abs(s-.021)*140))*.65;}
+    const src=ac.createBufferSource(),bp=ac.createBiquadFilter();src.buffer=nb;bp.type='bandpass';bp.frequency.value=1450;src.connect(bp);bp.connect(dG);bp.connect(conv);src.start(t);
+    $('st').textContent='👏 AUDITIONING CLAP IN SPACE';
+  }else{
+    [220,329.63,440].forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=hz;g.gain.setValueAtTime(.001,t+i*.09);g.gain.linearRampToValueAtTime(.32,t+i*.09+.008);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.32);o.connect(g);g.connect(dG);g.connect(conv);o.start(t+i*.09);o.stop(t+i*.09+.35);});
+    $('st').textContent='🎵 AUDITIONING PLUCK IN SPACE';
+  }
+}
+$('btnClap').onclick=()=>aud('clap');$('btnPluck').onclick=()=>aud('pluck');
+$('btnWav').onclick=async()=>{
+  if(!irBuf)await buildIR();const n=irBuf.length,sr=irBuf.sampleRate,by=n*4,ab=new ArrayBuffer(44+by),v=new DataView(ab),ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,'RIFF');v.setUint32(4,36+by,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,by,true);
+  const L=irBuf.getChannelData(0),R=irBuf.getChannelData(1);let p=44;for(let i=0;i<n;i++){v.setInt16(p,Math.max(-1,Math.min(1,L[i]))*32767,true);p+=2;v.setInt16(p,Math.max(-1,Math.min(1,R[i]))*32767,true);p+=2;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ab],{type:'audio/wav'}));a.download=`studio_147_ir_${$('rt60').value}s_48k.wav`;a.click();$('st').textContent='✓ EXPORTED 48KHZ IR WAV';
+};
+$('btnAfir').onclick=()=>{const w=(+$('wet').value*10).toFixed(1),sh=`#!/usr/bin/env bash\n/opt/homebrew/bin/ffmpeg -y -i dry.wav -i studio_147_ir_${$('rt60').value}s_48k.wav -filter_complex "[0:a][1:a]afir=dry=10:wet=${w},alimiter=limit=0.89" -ar 48000 -ac 2 convolved.wav\n`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sh],{type:'text/plain'}));a.download='studio_147_afir.sh';a.click();};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);buildIR();});
+['rt60','preMs','erAmt','damp','hpHz','spread','wet','envMode'].forEach(id=>$(id).addEventListener('change',buildIR));
+buildIR();
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_41_chromascreencompositor_html_e53b",
+  "file_name": "studio_41_绿幕抠像与黑底滤色多层合成台_ChromaScreenCompositor.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_41_绿幕抠像与黑底滤色多层合成台_ChromaScreenCompositor.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D 交互式视觉工作室《绿幕抠像与黑底滤色多层合成台 · Chroma &amp; Screen VFX Compositor》，内置 8 个调参控件与 15 个操作按钮，支持 WebM Video (MediaRecorder), PNG Snapshot, Alpha / Transparent Background。",
+  "summary_en": "Zero-CDN offline Canvas 2D interactive motion studio (Chroma Screen Compositor: 绿幕抠像与黑底滤色多层合成台 · Chroma &amp; Screen VFX Compositor), 8 parameter controls, 15 buttons, exports: WebM Video (MediaRecorder), PNG Snapshot, Alpha / Transparent Background.",
+  "ai_director_notes_zh": "按钮交互包括：绿幕抠像, 蓝幕抠像, 黑底滤色, 滤色 (Screen), 线性减淡 (Lighter), 旋转几何晶体。可直接通过预览网关或本地浏览器打开实时修改文案/配色/速度并录制 WebM/PNG 资产回流剪辑时间线。",
+  "when_to_use_zh": "需要在线自定义文字、颜色、节奏并即时生成「绿幕抠像与黑底滤色多层合成台」专属动态包装或转场视频时打开使用。",
+  "avoid_when_zh": "HTML5 交互模板需在浏览器（或无头 Playwright）渲染录制后导出视频/图片，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["交互实时渲染", "零CDN离线", "专业", "清晰", "信息密度高"],
+  "scene_tags": ["知识科普", "财经分析", "访谈演播"],
+  "genre_fit": ["财经解说", "知识中视频", "行业报告"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_41_绿幕抠像与黑底滤色多层合成台_ChromaScreenCompositor.html' in Chrome/Safari to configure & export WebM/PNG, then transcode/overlay:\nffmpeg -i main.mp4 -c:v libvpx-vp9 -i exported_studio.webm -filter_complex \"[0:v][1:v]overlay=0:0\" -c:v libx264 -pix_fmt yuv420p final_out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 20910,
+    "line_count": 412,
+    "html_title": "绿幕抠像与黑底滤色多层合成台 · Chroma &amp; Screen VFX Compositor",
+    "render_engine": "Canvas 2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 15,
+    "sample_buttons": ["绿幕抠像", "蓝幕抠像", "黑底滤色", "滤色 (Screen)", "线性减淡 (Lighter)", "旋转几何晶体", "能量光轨特效", "恢复内置前景", "赛博网格夜景", "星云极光空间"],
+    "export_capabilities": ["WebM Video (MediaRecorder)", "PNG Snapshot", "Alpha / Transparent Background"]
+  }
+}

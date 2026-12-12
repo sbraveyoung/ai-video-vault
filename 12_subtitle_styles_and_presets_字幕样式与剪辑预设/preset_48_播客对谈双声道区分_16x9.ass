@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 播客对谈双声道区分字幕（16:9 横屏）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Hiragino Sans GB,44,&H00B8E8FF,&H00FFFFFF,&H1E201812,&H4014100C,-1,0,0,0,100,100,3,0,1,3,3,1,110,420,90,1
+Style: Sub,Hiragino Sans GB,44,&H00E8F8C4,&H00FFFFFF,&H1E182214,&H4010180E,-1,0,0,0,100,100,3,0,1,3,3,3,420,110,90,1
+Style: Accent,Hiragino Sans GB,46,&H00FFFFFF,&H00B8E8FF,&H1C181410,&H1C181410,-1,0,0,0,100,100,4,0,3,10,0,2,140,140,86,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:03.50,Main,,0,0,0,,{\fad(120,120)\move(92,990,110,990,0,180)\bord4.2\t(0,180,\bord3)\shad4\t(0,180,\shad3)}[ 左声道 A ]  今天想聊聊，为什么好内容往往诞生于克制的剪辑节奏？
+Dialogue: 0,0:00:03.75,0:00:07.30,Sub,,0,0,0,,{\fad(120,120)\move(1828,990,1810,990,0,180)\bord4.2\t(0,180,\bord3)\shad4\t(0,180,\shad3)}因为留白本身就在传递信息，让听众有半秒钟消化观点  [ 右声道 B ]
+Dialogue: 0,0:00:07.55,0:00:10.90,Main,,0,0,0,,{\fad(120,120)\move(92,990,110,990,0,180)\bord4.2\t(0,180,\bord3)}[ 左声道 A ]  没错，音频响度稳定在 -14 LUFS 时，对话听感最放松
+Dialogue: 0,0:00:11.15,0:00:13.45,Sub,,0,0,0,,{\fad(120,120)\move(1828,990,1810,990,0,180)\bord4.2\t(0,180,\bord3)}左右声道区分色温，连无声观看也能秒懂谁在发言  [ 右声道 B ]
+Dialogue: 0,0:00:13.70,0:00:15.00,Accent,,0,0,0,,{\fad(120,180)\bord12\t(0,180,\bord10)}双声道对谈精选 · 声音与观点的共振

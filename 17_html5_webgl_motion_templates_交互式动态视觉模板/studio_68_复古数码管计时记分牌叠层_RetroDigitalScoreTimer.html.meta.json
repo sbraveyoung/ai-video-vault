@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_68_retrodigitalscoretimer_html_1bc6",
+  "file_name": "studio_68_复古数码管计时记分牌叠层_RetroDigitalScoreTimer.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_68_复古数码管计时记分牌叠层_RetroDigitalScoreTimer.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D 交互式视觉工作室《复古数码管计时记分牌叠层 · Retro Digital Score / Timer Overlay》，内置 8 个调参控件与 14 个操作按钮，支持 WebM Video (MediaRecorder), PNG Snapshot, Alpha / Transparent Background。",
+  "summary_en": "Zero-CDN offline Canvas 2D interactive motion studio (Retro Digital Score Timer: 复古数码管计时记分牌叠层 · Retro Digital Score / Timer Overlay), 8 parameter controls, 14 buttons, exports: WebM Video (MediaRecorder), PNG Snapshot, Alpha / Transparent Background.",
+  "ai_director_notes_zh": "按钮交互包括：16:9 横屏, 9:16 竖屏, 1:1 方形, 经典赛场红 LED, 复古辉光管琥珀, VFD 荧光青绿。可直接通过预览网关或本地浏览器打开实时修改文案/配色/速度并录制 WebM/PNG 资产回流剪辑时间线。",
+  "when_to_use_zh": "需要在线自定义文字、颜色、节奏并即时生成「复古数码管计时记分牌叠层」专属动态包装或转场视频时打开使用。",
+  "avoid_when_zh": "HTML5 交互模板需在浏览器（或无头 Playwright）渲染录制后导出视频/图片，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["交互实时渲染", "零CDN离线", "科技感", "未来感", "高能", "电影感"],
+  "scene_tags": ["都市夜景", "科技演播", "数据可视化", "院线片头", "回忆闪回", "情绪空镜"],
+  "genre_fit": ["科幻短剧", "数码评测", "商业科普", "影视混剪", "微电影", "文艺Vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_68_复古数码管计时记分牌叠层_RetroDigitalScoreTimer.html' in Chrome/Safari to configure & export WebM/PNG, then transcode/overlay:\nffmpeg -i main.mp4 -c:v libvpx-vp9 -i exported_studio.webm -filter_complex \"[0:v][1:v]overlay=0:0\" -c:v libx264 -pix_fmt yuv420p final_out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 18981,
+    "line_count": 319,
+    "html_title": "复古数码管计时记分牌叠层 · Retro Digital Score / Timer Overlay",
+    "render_engine": "Canvas 2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 14,
+    "sample_buttons": ["16:9 横屏", "9:16 竖屏", "1:1 方形", "经典赛场红 LED", "复古辉光管琥珀", "VFD 荧光青绿", "战术冰蓝秒表", "⏸ 暂停", "↺ 重播", "透明底: 关 (黑/景)"],
+    "export_capabilities": ["WebM Video (MediaRecorder)", "PNG Snapshot", "Alpha / Transparent Background"]
+  }
+}

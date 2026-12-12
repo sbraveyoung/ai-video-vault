@@ -1,0 +1,1074 @@
+{
+  "schema_version": "1.1",
+  "grid_id": "beatgrid_24_accelerando90to140climax",
+  "title_zh": "渐快节拍调制高潮（90 BPM · 4/4 · 30s · 9:16）",
+  "title_en": "Accelerando90to140Climax Multi-Meter Beat-Sync Grid (90 BPM, 4/4, 30s, 9:16)",
+  "platform_profile": "douyin_9x16",
+  "aspect_ratio": "9:16",
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "bpm": 90,
+  "bpm_end": 140,
+  "meter": "4/4",
+  "time_signature": "4/4",
+  "beats_per_bar": 4,
+  "tempo_mode": "accelerando_90_to_140",
+  "sec_per_beat": 0.666667,
+  "sec_per_bar": 2.666667,
+  "target_duration_sec": 30,
+  "actual_grid_duration_sec": 30.0,
+  "pacing_curve": "accelerando_climax",
+  "story_acts": [
+    {
+      "act_label": "act1_90bpm_setup",
+      "start_sec": 0.0,
+      "end_sec": 10.0641,
+      "cut_count": 7
+    },
+    {
+      "act_label": "act2_modulating_115bpm",
+      "start_sec": 10.0641,
+      "end_sec": 22.7273,
+      "cut_count": 10
+    },
+    {
+      "act_label": "act3_140bpm_climax",
+      "start_sec": 22.7273,
+      "end_sec": 29.9999,
+      "cut_count": 8
+    }
+  ],
+  "contains_people": false,
+  "contains_vocals": false,
+  "audio_backbone": {
+    "drum_loop": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_32_深夜庭审钟摆滴答_CourtroomClockPulse_90bpm_4bar.wav",
+      "bpm": 90,
+      "duration_sec": 10.667,
+      "sync_peak_sec": 8.02,
+      "loop": true,
+      "recommended_gain_db": -14.0
+    },
+    "voice_pocket_submix_60s": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_01_都市悬疑人声槽混音_UrbanSuspenseVoiceBed_60s.wav",
+      "bpm": 112,
+      "measured_lufs": -20.0,
+      "recommended_gain_db": -2.0
+    },
+    "percussion_stems_33": [
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav",
+        "bpm": 90,
+        "duration_sec": 10.667,
+        "recommended_gain_db": -15.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_10_悬疑心跳追逐_SuspenseHeartbeat_118bpm_low_subkick.wav",
+        "bpm": 118,
+        "duration_sec": 8.136,
+        "recommended_gain_db": -15.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_25_动作预告重踏_ActionTrailer_140bpm_low_subkick.wav",
+        "bpm": 140,
+        "duration_sec": 13.714,
+        "recommended_gain_db": -15.0
+      }
+    ],
+    "tension_risers_33": [
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_09_机械发条加速爬升_ClockworkAccelerationRiser_2s.wav",
+        "duration_sec": 2.0,
+        "sync_peak_sec": 1.85,
+        "recommended_gain_db": -10.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_23_工业机械过载加速_IndustrialOverdriveRiser_120bpm_8s.wav",
+        "duration_sec": 8.0,
+        "sync_peak_sec": 4.01,
+        "recommended_gain_db": -10.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_25_终极对决倒数脉冲_FinalShowdownPulseRiser_120bpm_8s.wav",
+        "duration_sec": 8.0,
+        "sync_peak_sec": 3.81,
+        "recommended_gain_db": -10.0
+      }
+    ],
+    "multitrack_score_stems_40": {
+      "bass": {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_bass.wav",
+        "bpm": 96,
+        "duration_sec": 30.0,
+        "recommended_gain_db": -16.0
+      },
+      "drums": {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_drums.wav",
+        "bpm": 96,
+        "duration_sec": 30.0,
+        "recommended_gain_db": -16.0
+      },
+      "harmony_pad": {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav",
+        "bpm": 96,
+        "duration_sec": 30.0,
+        "recommended_gain_db": -18.0
+      },
+      "lead_melody": {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_lead_melody.wav",
+        "bpm": 96,
+        "duration_sec": 30.0,
+        "recommended_gain_db": -16.0
+      }
+    }
+  },
+  "hero_presynced_av_transition": {
+    "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_33_霓虹矩阵撕裂超低坠落套件_CyberMatrixSubDrop_9x16_60fps.mp4",
+    "visual_cut_peak_sec": 0.65,
+    "sync_peak_sec": 0.652,
+    "av_sync_offset_ms": 2.0,
+    "mode": "screen_blend"
+  },
+  "secondary_presynced_av_transition": {
+    "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_06_分形闪电霹雳闪白套件_LightningCrackFlash_9x16_60fps.mp4",
+    "visual_cut_peak_sec": 0.583,
+    "sync_peak_sec": 0.583,
+    "av_sync_offset_ms": 0.0,
+    "mode": "screen_blend"
+  },
+  "cuts": [
+    {
+      "cut_index": 0,
+      "bar": 1,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 0.0,
+      "local_bpm": 90.0,
+      "time_sec": 0.0,
+      "frame_30fps": 0,
+      "frame_60fps": 0,
+      "shot_duration_sec": 2.6667,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "accel_establish",
+      "act_label": "act1_90bpm_setup",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": null,
+      "sfx_asset": null,
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 1,
+      "bar": 2,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 4.0,
+      "local_bpm": 92.17,
+      "time_sec": 2.6667,
+      "frame_30fps": 80,
+      "frame_60fps": 160,
+      "shot_duration_sec": 2.5782,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "accel_build",
+      "act_label": "act1_90bpm_setup",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_127_霓虹赛博故障RGB爆闪_NeonCyberGlitchRGBBurst_9x16.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 2.1667,
+        "overlay_start_frame_30fps": 65,
+        "overlay_start_frame_60fps": 130,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_120_极速808低频骤降_Heavy808Drop.wav",
+        "sync_peak_sec": 0.03,
+        "trigger_start_sec": 2.6367,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 2,
+      "bar": 3,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 8.0,
+      "local_bpm": 94.35,
+      "time_sec": 5.2449,
+      "frame_30fps": 157,
+      "frame_60fps": 315,
+      "shot_duration_sec": 1.2406,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "accel_push",
+      "act_label": "act1_90bpm_setup",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_100_暗夜闪电双屏裂变转场_NightLightningFissure_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 4.7119,
+        "overlay_start_frame_30fps": 141,
+        "overlay_start_frame_60fps": 283,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_62_连拍马达五连快门_MotorDrive5FrameShutterBurst.wav",
+        "sync_peak_sec": 0.596,
+        "trigger_start_sec": 4.6489,
+        "gain_db": -10.0
+      },
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_25_终极对决倒数脉冲_FinalShowdownPulseRiser_120bpm_8s.wav",
+        "sync_peak_sec": 3.81,
+        "trigger_start_sec": 1.4349,
+        "duration_sec": 8.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_62_连拍马达五连快门_MotorDrive5FrameShutterBurst.wav",
+        "sync_peak_sec": 0.596,
+        "trigger_start_sec": 4.6489,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 3,
+      "bar": 3,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 10.0,
+      "local_bpm": 96.52,
+      "time_sec": 6.4855,
+      "frame_30fps": 195,
+      "frame_60fps": 389,
+      "shot_duration_sec": 1.2172,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "drop",
+      "act_label": "act1_90bpm_setup",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_06_分形闪电霹雳闪白套件_LightningCrackFlash_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.583,
+        "overlay_start_sec": 5.9025,
+        "overlay_start_frame_30fps": 177,
+        "overlay_start_frame_60fps": 354,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_09_机械发条加速爬升_ClockworkAccelerationRiser_2s.wav",
+        "sync_peak_sec": 1.85,
+        "trigger_start_sec": 4.6355,
+        "duration_sec": 2.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": null
+    },
+    {
+      "cut_index": 4,
+      "bar": 4,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 12.0,
+      "local_bpm": 98.7,
+      "time_sec": 7.7027,
+      "frame_30fps": 231,
+      "frame_60fps": 462,
+      "shot_duration_sec": 1.1944,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "accel_surge",
+      "act_label": "act1_90bpm_setup",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_127_霓虹赛博故障RGB爆闪_NeonCyberGlitchRGBBurst_9x16.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 7.2027,
+        "overlay_start_frame_30fps": 216,
+        "overlay_start_frame_60fps": 432,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_45_厚重实木大门怒摔闭合_HeavyWoodenDoorDramaticSlam.wav",
+        "sync_peak_sec": 0.248,
+        "trigger_start_sec": 7.4547,
+        "gain_db": -10.0
+      },
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_23_工业机械过载加速_IndustrialOverdriveRiser_120bpm_8s.wav",
+        "sync_peak_sec": 4.01,
+        "trigger_start_sec": 3.6927,
+        "duration_sec": 8.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_45_厚重实木大门怒摔闭合_HeavyWoodenDoorDramaticSlam.wav",
+        "sync_peak_sec": 0.248,
+        "trigger_start_sec": 7.4547,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 5,
+      "bar": 4,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 14.0,
+      "local_bpm": 100.87,
+      "time_sec": 8.8971,
+      "frame_30fps": 267,
+      "frame_60fps": 534,
+      "shot_duration_sec": 0.5862,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "act_label": "act1_90bpm_setup",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_100_暗夜闪电双屏裂变转场_NightLightningFissure_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 8.3641,
+        "overlay_start_frame_30fps": 251,
+        "overlay_start_frame_60fps": 502,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_122_干脆重拳闷击卡点_PunchyThudHit.wav",
+        "sync_peak_sec": 0.045,
+        "trigger_start_sec": 8.8521,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 6,
+      "bar": 4,
+      "beat_in_bar": 4.0,
+      "cumulative_beat": 15.0,
+      "local_bpm": 103.04,
+      "time_sec": 9.4833,
+      "frame_30fps": 284,
+      "frame_60fps": 569,
+      "shot_duration_sec": 0.5808,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "act_label": "act1_90bpm_setup",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_105_径向钟表光圈扫掠遮罩_RadialClockIris_LumaMatte_9x16.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.558,
+        "overlay_start_sec": 8.9253,
+        "overlay_start_frame_30fps": 268,
+        "overlay_start_frame_60fps": 536,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_15_机械腕表上链咔哒_MechanicalWristwatchWindTick.wav",
+        "sync_peak_sec": 0.298,
+        "trigger_start_sec": 9.1853,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_15_机械腕表上链咔哒_MechanicalWristwatchWindTick.wav",
+        "sync_peak_sec": 0.298,
+        "trigger_start_sec": 9.1853,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 7,
+      "bar": 5,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 16.0,
+      "local_bpm": 105.22,
+      "time_sec": 10.0641,
+      "frame_30fps": 302,
+      "frame_60fps": 604,
+      "shot_duration_sec": 1.1512,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax",
+      "act_label": "act2_modulating_115bpm",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_06_分形闪电霹雳闪白套件_LightningCrackFlash_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.583,
+        "overlay_start_sec": 9.4811,
+        "overlay_start_frame_30fps": 284,
+        "overlay_start_frame_60fps": 569,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_23_工业机械过载加速_IndustrialOverdriveRiser_120bpm_8s.wav",
+        "sync_peak_sec": 4.01,
+        "trigger_start_sec": 6.0541,
+        "duration_sec": 8.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": null
+    },
+    {
+      "cut_index": 8,
+      "bar": 5,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 18.0,
+      "local_bpm": 107.39,
+      "time_sec": 11.2153,
+      "frame_30fps": 336,
+      "frame_60fps": 673,
+      "shot_duration_sec": 2.2614,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "accel_establish",
+      "act_label": "act2_modulating_115bpm",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_100_暗夜闪电双屏裂变转场_NightLightningFissure_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 10.6823,
+        "overlay_start_frame_30fps": 320,
+        "overlay_start_frame_60fps": 641,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_62_连拍马达五连快门_MotorDrive5FrameShutterBurst.wav",
+        "sync_peak_sec": 0.596,
+        "trigger_start_sec": 10.6193,
+        "gain_db": -10.0
+      },
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_25_终极对决倒数脉冲_FinalShowdownPulseRiser_120bpm_8s.wav",
+        "sync_peak_sec": 3.81,
+        "trigger_start_sec": 7.4053,
+        "duration_sec": 8.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_62_连拍马达五连快门_MotorDrive5FrameShutterBurst.wav",
+        "sync_peak_sec": 0.596,
+        "trigger_start_sec": 10.6193,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 9,
+      "bar": 6,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 22.0,
+      "local_bpm": 109.57,
+      "time_sec": 13.4767,
+      "frame_30fps": 404,
+      "frame_60fps": 809,
+      "shot_duration_sec": 2.1834,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "accel_build",
+      "act_label": "act2_modulating_115bpm",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_105_径向钟表光圈扫掠遮罩_RadialClockIris_LumaMatte_9x16.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.558,
+        "overlay_start_sec": 12.9187,
+        "overlay_start_frame_30fps": 388,
+        "overlay_start_frame_60fps": 775,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_116_反向低音吸气冲击_ReverseBassSuck.wav",
+        "sync_peak_sec": 1.565,
+        "trigger_start_sec": 11.9117,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 10,
+      "bar": 7,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 26.0,
+      "local_bpm": 111.74,
+      "time_sec": 15.6601,
+      "frame_30fps": 470,
+      "frame_60fps": 940,
+      "shot_duration_sec": 1.0556,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "accel_push",
+      "act_label": "act2_modulating_115bpm",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_127_霓虹赛博故障RGB爆闪_NeonCyberGlitchRGBBurst_9x16.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 15.1601,
+        "overlay_start_frame_30fps": 455,
+        "overlay_start_frame_60fps": 910,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_45_厚重实木大门怒摔闭合_HeavyWoodenDoorDramaticSlam.wav",
+        "sync_peak_sec": 0.248,
+        "trigger_start_sec": 15.4121,
+        "gain_db": -10.0
+      },
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_23_工业机械过载加速_IndustrialOverdriveRiser_120bpm_8s.wav",
+        "sync_peak_sec": 4.01,
+        "trigger_start_sec": 11.6501,
+        "duration_sec": 8.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_45_厚重实木大门怒摔闭合_HeavyWoodenDoorDramaticSlam.wav",
+        "sync_peak_sec": 0.248,
+        "trigger_start_sec": 15.4121,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 11,
+      "bar": 8,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 28.0,
+      "local_bpm": 113.91,
+      "time_sec": 16.7157,
+      "frame_30fps": 501,
+      "frame_60fps": 1003,
+      "shot_duration_sec": 1.0388,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "drop",
+      "act_label": "act2_modulating_115bpm",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_06_分形闪电霹雳闪白套件_LightningCrackFlash_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.583,
+        "overlay_start_sec": 16.1327,
+        "overlay_start_frame_30fps": 484,
+        "overlay_start_frame_60fps": 968,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_25_终极对决倒数脉冲_FinalShowdownPulseRiser_120bpm_8s.wav",
+        "sync_peak_sec": 3.81,
+        "trigger_start_sec": 12.9057,
+        "duration_sec": 8.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": null
+    },
+    {
+      "cut_index": 12,
+      "bar": 8,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 30.0,
+      "local_bpm": 116.09,
+      "time_sec": 17.7545,
+      "frame_30fps": 533,
+      "frame_60fps": 1065,
+      "shot_duration_sec": 1.0226,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "accel_surge",
+      "act_label": "act2_modulating_115bpm",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_105_径向钟表光圈扫掠遮罩_RadialClockIris_LumaMatte_9x16.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.558,
+        "overlay_start_sec": 17.1965,
+        "overlay_start_frame_30fps": 516,
+        "overlay_start_frame_60fps": 1032,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_15_机械腕表上链咔哒_MechanicalWristwatchWindTick.wav",
+        "sync_peak_sec": 0.298,
+        "trigger_start_sec": 17.4565,
+        "gain_db": -10.0
+      },
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_09_机械发条加速爬升_ClockworkAccelerationRiser_2s.wav",
+        "sync_peak_sec": 1.85,
+        "trigger_start_sec": 15.9045,
+        "duration_sec": 2.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_15_机械腕表上链咔哒_MechanicalWristwatchWindTick.wav",
+        "sync_peak_sec": 0.298,
+        "trigger_start_sec": 17.4565,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 13,
+      "bar": 9,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 32.0,
+      "local_bpm": 118.26,
+      "time_sec": 18.7771,
+      "frame_30fps": 563,
+      "frame_60fps": 1127,
+      "shot_duration_sec": 0.5035,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "act_label": "act2_modulating_115bpm",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_127_霓虹赛博故障RGB爆闪_NeonCyberGlitchRGBBurst_9x16.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 18.2771,
+        "overlay_start_frame_30fps": 548,
+        "overlay_start_frame_60fps": 1097,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_120_极速808低频骤降_Heavy808Drop.wav",
+        "sync_peak_sec": 0.03,
+        "trigger_start_sec": 18.7471,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 14,
+      "bar": 9,
+      "beat_in_bar": 2.0,
+      "cumulative_beat": 33.0,
+      "local_bpm": 120.43,
+      "time_sec": 19.2806,
+      "frame_30fps": 578,
+      "frame_60fps": 1157,
+      "shot_duration_sec": 0.4997,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "act_label": "act2_modulating_115bpm",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_100_暗夜闪电双屏裂变转场_NightLightningFissure_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 18.7476,
+        "overlay_start_frame_30fps": 562,
+        "overlay_start_frame_60fps": 1125,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_62_连拍马达五连快门_MotorDrive5FrameShutterBurst.wav",
+        "sync_peak_sec": 0.596,
+        "trigger_start_sec": 18.6846,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_62_连拍马达五连快门_MotorDrive5FrameShutterBurst.wav",
+        "sync_peak_sec": 0.596,
+        "trigger_start_sec": 18.6846,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 15,
+      "bar": 9,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 34.0,
+      "local_bpm": 122.61,
+      "time_sec": 19.7803,
+      "frame_30fps": 593,
+      "frame_60fps": 1187,
+      "shot_duration_sec": 0.992,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax",
+      "act_label": "act2_modulating_115bpm",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_06_分形闪电霹雳闪白套件_LightningCrackFlash_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.583,
+        "overlay_start_sec": 19.1973,
+        "overlay_start_frame_30fps": 576,
+        "overlay_start_frame_60fps": 1152,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_09_机械发条加速爬升_ClockworkAccelerationRiser_2s.wav",
+        "sync_peak_sec": 1.85,
+        "trigger_start_sec": 17.9303,
+        "duration_sec": 2.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": null
+    },
+    {
+      "cut_index": 16,
+      "bar": 10,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 36.0,
+      "local_bpm": 124.78,
+      "time_sec": 20.7723,
+      "frame_30fps": 623,
+      "frame_60fps": 1246,
+      "shot_duration_sec": 1.955,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "accel_establish",
+      "act_label": "act2_modulating_115bpm",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_127_霓虹赛博故障RGB爆闪_NeonCyberGlitchRGBBurst_9x16.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 20.2723,
+        "overlay_start_frame_30fps": 608,
+        "overlay_start_frame_60fps": 1216,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_45_厚重实木大门怒摔闭合_HeavyWoodenDoorDramaticSlam.wav",
+        "sync_peak_sec": 0.248,
+        "trigger_start_sec": 20.5243,
+        "gain_db": -10.0
+      },
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_23_工业机械过载加速_IndustrialOverdriveRiser_120bpm_8s.wav",
+        "sync_peak_sec": 4.01,
+        "trigger_start_sec": 16.7623,
+        "duration_sec": 8.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_45_厚重实木大门怒摔闭合_HeavyWoodenDoorDramaticSlam.wav",
+        "sync_peak_sec": 0.248,
+        "trigger_start_sec": 20.5243,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 17,
+      "bar": 11,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 40.0,
+      "local_bpm": 126.96,
+      "time_sec": 22.7273,
+      "frame_30fps": 682,
+      "frame_60fps": 1364,
+      "shot_duration_sec": 1.8998,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "accel_build",
+      "act_label": "act3_140bpm_climax",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_100_暗夜闪电双屏裂变转场_NightLightningFissure_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 22.1943,
+        "overlay_start_frame_30fps": 666,
+        "overlay_start_frame_60fps": 1332,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_122_干脆重拳闷击卡点_PunchyThudHit.wav",
+        "sync_peak_sec": 0.045,
+        "trigger_start_sec": 22.6823,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 18,
+      "bar": 12,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 44.0,
+      "local_bpm": 129.13,
+      "time_sec": 24.6271,
+      "frame_30fps": 739,
+      "frame_60fps": 1478,
+      "shot_duration_sec": 0.9241,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "accel_push",
+      "act_label": "act3_140bpm_climax",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_105_径向钟表光圈扫掠遮罩_RadialClockIris_LumaMatte_9x16.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.558,
+        "overlay_start_sec": 24.0691,
+        "overlay_start_frame_30fps": 722,
+        "overlay_start_frame_60fps": 1444,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_15_机械腕表上链咔哒_MechanicalWristwatchWindTick.wav",
+        "sync_peak_sec": 0.298,
+        "trigger_start_sec": 24.3291,
+        "gain_db": -10.0
+      },
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_09_机械发条加速爬升_ClockworkAccelerationRiser_2s.wav",
+        "sync_peak_sec": 1.85,
+        "trigger_start_sec": 22.7771,
+        "duration_sec": 2.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_15_机械腕表上链咔哒_MechanicalWristwatchWindTick.wav",
+        "sync_peak_sec": 0.298,
+        "trigger_start_sec": 24.3291,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 19,
+      "bar": 12,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 46.0,
+      "local_bpm": 131.3,
+      "time_sec": 25.5512,
+      "frame_30fps": 767,
+      "frame_60fps": 1533,
+      "shot_duration_sec": 0.9121,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "drop",
+      "act_label": "act3_140bpm_climax",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_06_分形闪电霹雳闪白套件_LightningCrackFlash_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.583,
+        "overlay_start_sec": 24.9682,
+        "overlay_start_frame_30fps": 749,
+        "overlay_start_frame_60fps": 1498,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_23_工业机械过载加速_IndustrialOverdriveRiser_120bpm_8s.wav",
+        "sync_peak_sec": 4.01,
+        "trigger_start_sec": 21.5412,
+        "duration_sec": 8.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": null
+    },
+    {
+      "cut_index": 20,
+      "bar": 13,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 48.0,
+      "local_bpm": 133.48,
+      "time_sec": 26.4633,
+      "frame_30fps": 794,
+      "frame_60fps": 1588,
+      "shot_duration_sec": 0.9004,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "accel_surge",
+      "act_label": "act3_140bpm_climax",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_100_暗夜闪电双屏裂变转场_NightLightningFissure_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 25.9303,
+        "overlay_start_frame_30fps": 778,
+        "overlay_start_frame_60fps": 1556,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_62_连拍马达五连快门_MotorDrive5FrameShutterBurst.wav",
+        "sync_peak_sec": 0.596,
+        "trigger_start_sec": 25.8673,
+        "gain_db": -10.0
+      },
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_25_终极对决倒数脉冲_FinalShowdownPulseRiser_120bpm_8s.wav",
+        "sync_peak_sec": 3.81,
+        "trigger_start_sec": 22.6533,
+        "duration_sec": 8.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_62_连拍马达五连快门_MotorDrive5FrameShutterBurst.wav",
+        "sync_peak_sec": 0.596,
+        "trigger_start_sec": 25.8673,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 21,
+      "bar": 13,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 50.0,
+      "local_bpm": 135.65,
+      "time_sec": 27.3637,
+      "frame_30fps": 821,
+      "frame_60fps": 1642,
+      "shot_duration_sec": 0.4445,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "act_label": "act3_140bpm_climax",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_105_径向钟表光圈扫掠遮罩_RadialClockIris_LumaMatte_9x16.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.558,
+        "overlay_start_sec": 26.8057,
+        "overlay_start_frame_30fps": 804,
+        "overlay_start_frame_60fps": 1608,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_116_反向低音吸气冲击_ReverseBassSuck.wav",
+        "sync_peak_sec": 1.565,
+        "trigger_start_sec": 25.7987,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 22,
+      "bar": 13,
+      "beat_in_bar": 4.0,
+      "cumulative_beat": 51.0,
+      "local_bpm": 137.83,
+      "time_sec": 27.8082,
+      "frame_30fps": 834,
+      "frame_60fps": 1668,
+      "shot_duration_sec": 0.4418,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "act_label": "act3_140bpm_climax",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_127_霓虹赛博故障RGB爆闪_NeonCyberGlitchRGBBurst_9x16.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 27.3082,
+        "overlay_start_frame_30fps": 819,
+        "overlay_start_frame_60fps": 1638,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_45_厚重实木大门怒摔闭合_HeavyWoodenDoorDramaticSlam.wav",
+        "sync_peak_sec": 0.248,
+        "trigger_start_sec": 27.5602,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_45_厚重实木大门怒摔闭合_HeavyWoodenDoorDramaticSlam.wav",
+        "sync_peak_sec": 0.248,
+        "trigger_start_sec": 27.5602,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 23,
+      "bar": 14,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 52.0,
+      "local_bpm": 140.0,
+      "time_sec": 28.25,
+      "frame_30fps": 848,
+      "frame_60fps": 1695,
+      "shot_duration_sec": 0.8781,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax",
+      "act_label": "act3_140bpm_climax",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_06_分形闪电霹雳闪白套件_LightningCrackFlash_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.583,
+        "overlay_start_sec": 27.667,
+        "overlay_start_frame_30fps": 830,
+        "overlay_start_frame_60fps": 1660,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_25_终极对决倒数脉冲_FinalShowdownPulseRiser_120bpm_8s.wav",
+        "sync_peak_sec": 3.81,
+        "trigger_start_sec": 24.44,
+        "duration_sec": 8.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": null
+    },
+    {
+      "cut_index": 24,
+      "bar": 14,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 54.0,
+      "local_bpm": 140.0,
+      "time_sec": 29.1281,
+      "frame_30fps": 874,
+      "frame_60fps": 1748,
+      "shot_duration_sec": 0.8718,
+      "shot_duration_beats": 2.01,
+      "shot_energy": "accel_establish",
+      "act_label": "act3_140bpm_climax",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_105_径向钟表光圈扫掠遮罩_RadialClockIris_LumaMatte_9x16.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.558,
+        "overlay_start_sec": 28.5701,
+        "overlay_start_frame_30fps": 857,
+        "overlay_start_frame_60fps": 1714,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_15_机械腕表上链咔哒_MechanicalWristwatchWindTick.wav",
+        "sync_peak_sec": 0.298,
+        "trigger_start_sec": 28.8301,
+        "gain_db": -10.0
+      },
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_09_机械发条加速爬升_ClockworkAccelerationRiser_2s.wav",
+        "sync_peak_sec": 1.85,
+        "trigger_start_sec": 27.2781,
+        "duration_sec": 2.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_15_机械腕表上链咔哒_MechanicalWristwatchWindTick.wav",
+        "sync_peak_sec": 0.298,
+        "trigger_start_sec": 28.8301,
+        "gain_db": -12.0
+      }
+    }
+  ]
+}

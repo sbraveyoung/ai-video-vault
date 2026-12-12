@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_tool_ai_chapter_metadata_packager",
+  "file_name": "ai_chapter_metadata_packager.py",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/ai_chapter_metadata_packager.py",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "章节与发布元数据打包 CLI：读取 26_ .edit.json 或 43_ script_pack_*.json，导出 YouTube（校验 00:00/≥3/≥10 秒）、B 站章节、视频号描述时间轴、按各档 title_spec 截断的中英标题/描述模板、AI 与零真人声明及技术清单 JSON（含素材存在性审计）。",
+  "summary_en": "Chapter & metadata packager CLI: reads a 26_ edit.json or 43_ script pack and exports validated YouTube chapters, Bilibili chapters, WeChat timeline, bilingual titles/descriptions trimmed per profile, disclosures and a tech manifest with asset audit.",
+  "ai_director_notes_zh": "核心函数：ts, label_from_path, clip, vo_label, segments_from_edit, segments_from_episode, chapters, load_profile, package, parse_args；CLI 参数：--episode, --out-dir, --dry-run。支持 --help，已在 26_/renders/ai_cut_01.mp4 与 26_/43_ 配方上实测通过。",
+  "when_to_use_zh": "成片发布时一键生成可粘贴的标题、简介、章节时间戳与技术清单。",
+  "avoid_when_zh": "短于 30 秒的成片通常无法满足 YouTube 章节规则，工具会如实标记 youtube_valid=false。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "发布质检"],
+  "scene_tags": ["多平台发布", "AI剪辑自动化", "成片质检"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号", "知识中视频", "YouTube"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/ai_chapter_metadata_packager.py' --help  # Key flags: --episode --out-dir --dry-run"
+  },
+  "measured_tech": {
+    "file_size_bytes": 12340,
+    "line_count": 216,
+    "docstring_summary": "AI chapter & metadata packager: 26_ *.edit.json or 43_ script_pack_*.json -> ready-to-paste publish metadata.",
+    "cli_flags": ["--episode", "--out-dir", "--dry-run"],
+    "top_functions": [
+      "ts",
+      "label_from_path",
+      "clip",
+      "vo_label",
+      "segments_from_edit",
+      "segments_from_episode",
+      "chapters",
+      "load_profile",
+      "package",
+      "parse_args",
+      "main"
+    ],
+    "executable": true,
+    "interpreter": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python",
+    "exit_codes": {
+      "0": "success",
+      "1": "input error"
+    }
+  }
+}

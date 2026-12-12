@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_130",
+  "file_name": "studio_130_kinetic_split_screen_choreographer.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_130_kinetic_split_screen_choreographer.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线动态分屏与灰度遮罩编排器《Studio 130 · 动态多屏分镜与 39_ 灰度遮罩关键帧编排器 (Luma Matte WebM + slot_bboxes_px) · Kinetic Split-Screen Choreographer》：支持电影斜切双屏、三栏手风琴展开、四宫格错峰入场与悬浮滑入画中画 4 套运动编排，内置多种缓动曲线并可在彩色坐标预览与 39_ 纯黑白单槽 Luma Matte 通道间一键切换，导出动态遮罩 WebM、PNG 与标准 slot_bboxes_px JSON。",
+  "summary_en": "Zero-CDN offline split-screen choreographer (Studio 130 · Kinetic Split-Screen Choreographer): Keyframe-animated diagonal split, 3-panel elastic accordion, staggered quad grid, and dynamic corner PiP studio switching between color bbox guide and pure B&W 39_ luma_matte per-slot masks, exporting WebM, PNG, and slot_bboxes_px JSON.",
+  "ai_director_notes_zh": "内置 9 个运动曲线与遮罩通道控件及 8 个操作按钮，导出纯黑白单槽 WebM 可直接喂给 FFmpeg alphamerge 管线或剪映/PR 亮度蒙版轨道，同时导出标准 slot_bboxes_px 坐标供 AI 剪辑脚本精准裁剪铺入。",
+  "when_to_use_zh": "需要制作带弹性缓动的多屏对比、斜切对峙或动态画中画镜头，并希望一次性拿到标准 39_ 灰度遮罩视频与各槽位像素矩形坐标时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出 WebM/PNG/JSON，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["动态分屏编排", "灰度Luma遮罩", "关键帧缓动"],
+  "scene_tags": ["斜切双屏对撞", "三栏手风琴分镜", "slot_bboxes_px输出"],
+  "genre_fit": ["快节奏短剧", "多视角对比评测", "高能混剪卡点"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_130_kinetic_split_screen_choreographer.html' locally to export 39_ B&W luma_matte WebM/PNG masks and slot_bboxes_px JSON."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13018,
+    "line_count": 216,
+    "html_title": "Studio 130 · 动态多屏分镜与 39_ 灰度遮罩关键帧编排器 (Luma Matte WebM + slot_bboxes_px) · Kinetic Split-Screen Choreographer",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 9,
+    "button_count": 8,
+    "sample_buttons": ["⏸ 暂停编排", "● 录制动态遮罩 WebM", "⬇ 导出当前帧 PNG", "⬇ 导出 slot_bboxes_px JSON", "电影斜切双屏对撞", "三栏手风琴弹性展开"],
+    "export_capabilities": ["Per-Slot 39_ Grayscale Luma Matte WebM", "Split-Screen Guide / Matte PNG", "slot_bboxes_px Coordinate JSON"]
+  }
+}

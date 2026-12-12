@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_28_md",
+  "file_name": "pub_guide_28_commercial_broadcast_r128_bs1770_4_true_peak_sop.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_28_commercial_broadcast_r128_bs1770_4_true_peak_sop.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "商业广电与 OTT 平台 EBU R128 / ITU-R BS.1770-4 真峰值合规 SOP：−23 LUFS / −24 LKFS、4x 过采样真峰值 <= −2.0 dBTP、双遍线性母带与对话门限。",
+  "summary_en": "Commercial broadcast & OTT EBU R128 / ITU-R BS.1770-4 true-peak SOP: -23 LUFS / -24 LKFS, 4x oversampled <= -2.0 dBTP, dual-pass linear mastering, and sync checks.",
+  "ai_director_notes_zh": "核心章节：1. 全球广电与 OTT 响度标准矩阵 / Broadcast & OTT Loudness Matrix / 2. 为什么单遍动态 `loudnorm` 严禁用于广电交付 / Why Single-Pass Fails / 3. 广电/OTT 严格合规母带处理命令 / Broadcast-Compliant Two-Pass Commands / 3.1 自动化脚本（推荐，自动双遍测量 + 线性写入 + 复检） / Apple TV / OTT 4K24 BT.709 母版（-24.0 LKFS / <= -2.0 dBTP）。含具体参数表、可直接执行的 FFmpeg/Python CLI 命令、验收清单与排坑指引，可与同目录 pub_profile_*.json 及 4 个自动化 CLI 配套调用。",
+  "when_to_use_zh": "交付 Apple TV、商业广告贴片、卫视频道或海外 OTT 长片，需零容忍通过广电响度与真峰值机审时查阅。",
+  "avoid_when_zh": "本文件为发布与质检规范手册，不含媒体素材；各平台后台规则会动态调整，上传前请以官方实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["广电母带", "OTT交付", "响度合规"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_28_commercial_broadcast_r128_bs1770_4_true_peak_sop.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6824,
+    "line_count": 84,
+    "char_count": 4482,
+    "heading_count": 15,
+    "title": "Pub Guide 28 — 商业广电与 OTT 平台 EBU R128 / ITU-R BS.1770-4 真峰值合规 SOP",
+    "top_headings": [
+      "Pub Guide 28 — 商业广电与 OTT 平台 EBU R128 / ITU-R BS.1770-4 真峰值合规 SOP",
+      "Commercial Broadcast & OTT EBU R128 / ITU-R BS.1770-4 True-Peak Compliance SOP",
+      "1. 全球广电与 OTT 响度标准矩阵 / Broadcast & OTT Loudness Matrix",
+      "2. 为什么单遍动态 `loudnorm` 严禁用于广电交付 / Why Single-Pass Fails",
+      "3. 广电/OTT 严格合规母带处理命令 / Broadcast-Compliant Two-Pass Commands",
+      "3.1 自动化脚本（推荐，自动双遍测量 + 线性写入 + 复检）",
+      "Apple TV / OTT 4K24 BT.709 母版（-24.0 LKFS / <= -2.0 dBTP）",
+      "3.2 纯 FFmpeg 独立双遍 + EBU R128 全维审计（含 Max Short-Term / Momentary）"
+    ],
+    "table_rows": 10,
+    "code_blocks": 2,
+    "language": "zh-Hans+en"
+  }
+}

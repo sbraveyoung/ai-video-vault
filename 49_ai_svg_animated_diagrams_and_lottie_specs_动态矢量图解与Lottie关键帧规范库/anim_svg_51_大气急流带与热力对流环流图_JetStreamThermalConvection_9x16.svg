@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Atmospheric Jet-Stream and Thermal Convection Cell Diagram (9x16)</title>
+  <defs>
+    <linearGradient id="atmoCol" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.96"/>
+      <stop offset="48%" stop-color="#0F172A" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="warmPlume" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="55%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FACC15"/>
+    </linearGradient>
+    <linearGradient id="coldSink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="jetCore" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <filter id="atmoGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Vertical Atmospheric Cross-Section Enclosure -->
+  <rect x="85" y="90" width="910" height="1740" rx="42" fill="url(#atmoCol)" stroke="#38BDF8" stroke-width="3.5"/>
+
+  <!-- Curved Atmospheric Altitude Boundary Strata (Stratosphere / Tropopause / Planetary Boundary) -->
+  <g fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="12 10" opacity="0.65">
+    <path d="M110 390 Q540 285 970 390"/>
+    <path d="M110 755 Q540 650 970 755"/>
+    <path d="M110 1230 Q540 1125 970 1230"/>
+  </g>
+
+  <!-- Upper Zone: Oscillating Rossby Planetary Jet-Stream Core Ribbon -->
+  <g transform="translate(0 38)">
+    <path d="M120 495 C270 365 405 625 540 495 C675 365 810 625 960 495" fill="none" stroke="url(#jetCore)" stroke-width="26" stroke-linecap="round" opacity="0.28" filter="url(#atmoGlow)">
+      <animate attributeName="d" values="M120 495 C270 365 405 625 540 495 C675 365 810 625 960 495;M120 495 C270 625 405 365 540 495 C675 625 810 365 960 495;M120 495 C270 365 405 625 540 495 C675 365 810 625 960 495" dur="6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M120 495 C270 365 405 625 540 495 C675 365 810 625 960 495" fill="none" stroke="url(#jetCore)" stroke-width="9" stroke-linecap="round" filter="url(#atmoGlow)">
+      <animate attributeName="d" values="M120 495 C270 365 405 625 540 495 C675 365 810 625 960 495;M120 495 C270 625 405 365 540 495 C675 625 810 365 960 495;M120 495 C270 365 405 625 540 495 C675 365 810 625 960 495" dur="6s" repeatCount="indefinite"/>
+    </path>
+    <!-- Jet-Stream Velocity Arrows Racing Eastward -->
+    <g filter="url(#atmoGlow)">
+      <polygon points="18,0 -12,-9 -6,0 -12,9" fill="#FEF08A">
+        <animateMotion path="M120 495 C270 395 405 595 540 495 C675 395 810 595 960 495" dur="3.6s" repeatCount="indefinite" rotate="auto"/>
+      </polygon>
+      <polygon points="16,0 -10,-8 -5,0 -10,8" fill="#FFFFFF">
+        <animateMotion path="M120 495 C270 395 405 595 540 495 C675 395 810 595 960 495" begin="1.2s" dur="3.6s" repeatCount="indefinite" rotate="auto"/>
+      </polygon>
+      <polygon points="16,0 -10,-8 -5,0 -10,8" fill="#67E8F9">
+        <animateMotion path="M120 495 C270 395 405 595 540 495 C675 395 810 595 960 495" begin="2.4s" dur="3.6s" repeatCount="indefinite" rotate="auto"/>
+      </polygon>
+    </g>
+  </g>
+
+  <!-- Central Zone: Twin Counter-Rotating Thermal Convection Cells (Warm Equatorial Updraft + Cold Polar Downdrafts) -->
+  <!-- Left Convection Cell (Counter-Clockwise: Warm Rise at Center, Cold Sink on Left) -->
+  <g fill="none">
+    <path d="M510 1445 C510 1200 510 990 485 880 C430 820 265 820 215 890 C185 1015 185 1235 215 1440 C265 1510 450 1510 510 1445 Z" stroke="#F97316" stroke-width="6" stroke-dasharray="22 14" opacity="0.82">
+      <animate attributeName="stroke-dashoffset" values="360;0" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <!-- Right Convection Cell (Clockwise: Warm Rise at Center, Cold Sink on Right) -->
+    <path d="M570 1445 C570 1200 570 990 595 880 C650 820 815 820 865 890 C895 1015 895 1235 865 1440 C815 1510 630 1510 570 1445 Z" stroke="#38BDF8" stroke-width="6" stroke-dasharray="22 14" opacity="0.82">
+      <animate attributeName="stroke-dashoffset" values="360;0" dur="4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Central Rising Thermal Updraft Plume Columns -->
+  <g stroke="url(#warmPlume)" stroke-width="8" stroke-linecap="round" stroke-dasharray="26 20" filter="url(#atmoGlow)">
+    <line x1="518" y1="1450" x2="518" y2="875"><animate attributeName="stroke-dashoffset" values="0;92" dur="1.4s" repeatCount="indefinite"/></line>
+    <line x1="562" y1="1450" x2="562" y2="875"><animate attributeName="stroke-dashoffset" values="0;92" dur="1.4s" repeatCount="indefinite"/></line>
+  </g>
+  <!-- Outer Flanking Cold Subsidence Downdrafts -->
+  <g stroke="url(#coldSink)" stroke-width="7" stroke-linecap="round" stroke-dasharray="24 20" filter="url(#atmoGlow)">
+    <line x1="205" y1="885" x2="205" y2="1445"><animate attributeName="stroke-dashoffset" values="88;0" dur="1.6s" repeatCount="indefinite"/></line>
+    <line x1="875" y1="885" x2="875" y2="1445"><animate attributeName="stroke-dashoffset" values="88;0" dur="1.6s" repeatCount="indefinite"/></line>
+  </g>
+
+  <!-- Air Parcel Chevrons Circulating Continuously Around Both Thermal Cells -->
+  <g filter="url(#atmoGlow)">
+    <polygon points="16,0 -11,-8 -5,0 -11,8" fill="#FACC15">
+      <animateMotion path="M510 1445 C510 1200 510 990 485 880 C430 820 265 820 215 890 C185 1015 185 1235 215 1440 C265 1510 450 1510 510 1445 Z" dur="6.4s" repeatCount="indefinite" rotate="auto"/>
+    </polygon>
+    <polygon points="15,0 -10,-7 -5,0 -10,7" fill="#FB923C">
+      <animateMotion path="M510 1445 C510 1200 510 990 485 880 C430 820 265 820 215 890 C185 1015 185 1235 215 1440 C265 1510 450 1510 510 1445 Z" begin="3.2s" dur="6.4s" repeatCount="indefinite" rotate="auto"/>
+    </polygon>
+    <polygon points="16,0 -11,-8 -5,0 -11,8" fill="#67E8F9">
+      <animateMotion path="M570 1445 C570 1200 570 990 595 880 C650 820 815 820 865 890 C895 1015 895 1235 865 1440 C815 1510 630 1510 570 1445 Z" dur="6.4s" repeatCount="indefinite" rotate="auto"/>
+    </polygon>
+    <polygon points="15,0 -10,-7 -5,0 -10,7" fill="#38BDF8">
+      <animateMotion path="M570 1445 C570 1200 570 990 595 880 C650 820 815 820 865 890 C895 1015 895 1235 865 1440 C815 1510 630 1510 570 1445 Z" begin="3.2s" dur="6.4s" repeatCount="indefinite" rotate="auto"/>
+    </polygon>
+  </g>
+
+  <!-- Curved Planetary Surface Horizon & Thermal Heating Core at Bottom -->
+  <path d="M90 1630 Q540 1515 990 1630 V1790 Q990 1826 952 1826 H128 Q90 1826 90 1790 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="4"/>
+  <!-- Surface Warm Low-Pressure Core & Flanking Cold High-Pressure Nodes -->
+  <g transform="translate(540 1625)">
+    <ellipse rx="145" ry="38" fill="#F97316" opacity="0.35" filter="url(#atmoGlow)">
+      <animate attributeName="rx" values="120;175;120" dur="3.5s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse rx="74" ry="20" fill="#FACC15" opacity="0.85"/>
+  </g>
+  <g transform="translate(215 1665)">
+    <circle r="34" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-dasharray="10 8">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="12" fill="#38BDF8"/>
+  </g>
+  <g transform="translate(865 1665)">
+    <circle r="34" fill="none" stroke="#38BDF8" stroke-width="3.5" stroke-dasharray="10 8">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="9s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="12" fill="#38BDF8"/>
+  </g>
+</svg>

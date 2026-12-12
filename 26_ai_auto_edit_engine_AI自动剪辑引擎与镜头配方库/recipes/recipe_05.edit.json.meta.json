@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "26_recipe_05_edit",
+  "file_name": "recipe_05.edit.json",
+  "relative_path": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_05.edit.json",
+  "category": "26_ai_auto_edit_engine",
+  "subcategory": "declarative_edit_recipes",
+  "asset_type": "edit_timeline_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可一键渲染 AI 剪辑配方「同机位昼夜气象延时转场（9:16 竖屏）」（9:16，4 镜 / 1 叠层，约 16.2s）：调用18_同机位昼夜对照场景pair_01/pair_02，配合Ken Burns同步微推镜与长dissolve无缝完成晴昼到星空/夜幕演变。",
+  "summary_en": "Ready-to-render AI edit recipe 'Matched-Angle Day-to-Night Time-Lapse (9:16)' (9:16, 4 shots, 1 overlays, ~16.2s): Matched camera-angle day-to-night transformations from category 18 using synchronized Ken Burns motion and silky long dissolves.",
+  "ai_director_notes_zh": "可直接交给 ai_timeline_renderer.py 渲染，或替换 shots 中的镜头素材路径复用其转场节奏、LUT 与 4 轨混音架构（适配 9:16）。",
+  "when_to_use_zh": "制作 timelapse_visual_9x16 / 9:16 成品短视频、片头或分镜样片时一键套用。",
+  "avoid_when_zh": "画幅锁定为 9:16，若目标画幅不同请同步替换对应画幅素材并更新 canvas。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["一键出片", "声明式配方", "timelapse_visual_9x16"],
+  "scene_tags": ["9:16", "镜头配方", "多轨混音", "自动剪辑"],
+  "genre_fit": ["timelapse_visual_9x16", "short_drama_9x16", "ai_pipeline"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -14.0,
+    "ffmpeg_snippet": "python 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_05.edit.json --out /tmp/recipe_05_day_to_night_timelapse.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3228,
+    "recipe_id": "recipe_05_day_to_night_timelapse",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "duration_sec": 16.2,
+    "shot_count": 4,
+    "overlay_count": 1,
+    "sfx_count": 1,
+    "has_global_lut": true,
+    "has_subtitles": false
+  }
+}

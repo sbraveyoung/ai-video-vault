@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_113_neoclassical_museum_bilingual_doc_16x9",
+  "title_zh": "古典穹顶美术馆双语人文纪录（16:9）",
+  "title_en": "Neoclassical Museum Dome Bilingual Documentary (16:9)",
+  "genre": "culture_documentary_16x9",
+  "description_zh": "Wave 9 120配方里程碑全链路配方「古典穹顶美术馆双语人文纪录（16:9）」（16:9，约 14.48s），联动 19 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、新字幕预设与四轨广播音频总线。",
+  "description_en": "Wave 9 120-recipe milestone pipeline 'Neoclassical Museum Dome Bilingual Documentary (16:9)' (16:9, ~14.48s) combining 19 categories: sets/b-roll, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, caption boxes, new subtitle presets and 4-track audio.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.2,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_119_新古典美术馆石雕灰调_NeoclassicalMuseumStone.cube",
+    "intensity": 0.52
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_22_胶片场记闪光快门定格_FilmShutterSnap_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.5,
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4"
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_228_古典大理石博物馆穹顶大厅空镜_16x9_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_22_折纸米白羊皮纸菱形闭合_OrigamiParchmentFold_16x9.webm"
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_220_复古舆图手工工作台缓推滑轨_16x9_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "luma_matte",
+        "duration": 0.9,
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/depthmatte_06_电影级椭圆柔光暗角遮罩_EllipticalSpotlightVignette_16x9.png"
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_12_brass_compass_blank_parchment_16x9.png",
+      "duration": 2.9,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_14_横屏宽银幕史诗黑金片头卡_EpicGoldChapter_16x9_4.5s.mp4",
+      "duration": 3.9
+    }
+  ],
+  "overlays": [
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_04_历史时间轴脉冲标尺_TimelineScrubberRuler_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 0.4,
+      "end": 4.4,
+      "opacity": 0.72
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_14_黑色纪录片石板竖标_NoirDocSlateStrip_16x9.webm",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.4,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_06_剪报荧光笔划亮摘录框_NewspaperHighlighterSweep_16x9.webm",
+      "mode": "auto",
+      "start": 7.5,
+      "end": 11.5,
+      "opacity": 0.95
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_12_院线239圆角放映机遮幅_Cinema239RoundedMask_16x9.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.48,
+      "opacity": 0.8,
+      "loop": true
+    },
+    {
+      "path": "10_textures_and_mattes_质感底纹与遮罩/tex_70_古旧羊皮纸斑驳暗角底纹_StainedParchmentVignette_16x9.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.48,
+      "opacity": 0.22,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_09_治愈自然纪录人声槽混音_HealingNatureDocVoiceBed_60s.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_07_商业动能推进_CorporateMomentum_110bpm_low_subkick.wav",
+      "gain_db": -6.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_21_museum_marble_rotunda_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_49_大理石地面清脆五步_FootstepsPolishedMarble5.wav",
+        "at": "cut:1",
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_03_厚重典籍翻页_HeavyBookPageTurn.wav",
+        "at": 6.4,
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_21_院线预告片史诗攀升_TrailerEpicHybridRiser_120bpm_8s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_14_黄铜怀表罗盘盖啪合_BrassCompassLidSnap.wav",
+        "at": 10.6,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_38_历史档案暖黑胶竖琴收束_HistoricalArchiveWarmVinylHarpCadence.wav",
+        "at": 13.23,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_38_纪录片双语底条规范_16x9.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 3.51,
+        "style": "Main",
+        "text": "穹顶之下 · 百年建筑史诗"
+      },
+      {
+        "start": 3.76,
+        "end": 6.92,
+        "style": "Main",
+        "text": "复古舆图 · 测绘文明经纬"
+      },
+      {
+        "start": 7.17,
+        "end": 10.33,
+        "style": "Main",
+        "text": "黄铜罗盘 · 跨越时光考证"
+      },
+      {
+        "start": 10.57,
+        "end": 13.73,
+        "style": "Main",
+        "text": "历史回响 · 纪录片典藏"
+      }
+    ]
+  }
+}

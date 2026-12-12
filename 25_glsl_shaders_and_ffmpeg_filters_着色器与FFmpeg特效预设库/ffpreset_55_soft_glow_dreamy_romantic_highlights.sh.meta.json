@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_55",
+  "file_name": "ffpreset_55_soft_glow_dreamy_romantic_highlights.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_55_soft_glow_dreamy_romantic_highlights.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「梦幻柔光浪漫高光晕染」（ffpreset_55_soft_glow_dreamy_romantic_highlights.sh）：专业黑柔/奥顿梦幻高光管线：在 RGB gbrp 空间以软拐点提取高光，经双步宽高斯模糊（gblur）与玫瑰香槟暖偏后滤色（screen）叠加，暗部零发灰。 用法：`./ffpreset_55_soft_glow_dreamy_romantic_highlights.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Soft-Glow Dreamy Romantic Highlights' (ffpreset_55_soft_glow_dreamy_romantic_highlights.sh): Pro-Mist / Orton dreamy romantic highlight bloom extracting highlights in gbrp RGB, applying wide gblur with rose-champagne tint, and screen-blending cleanly over deep shadows. Usage: ./ffpreset_55_soft_glow_dreamy_romantic_highlights.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, setsar, format, split, curves, colorbalance, eq, vignette, gblur, blend, setparams），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, GLOW_SIGMA, GLOW_OPACITY, ROSE_TINT, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「梦幻柔光浪漫高光晕染」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["唯美浪漫", "轻柔梦幻", "命令行滤镜", "高光羽化"],
+  "scene_tags": ["逆光花海", "暖光静物", "治愈空镜", "梦幻柔光", "高光晕染", "黑柔滤镜", "浪漫氛围", "soft-glow", "dreamy-highlights", "gblur-screen", "promist-bloom"],
+  "genre_fit": ["治愈短片", "高奢香氛", "浪漫MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_55_soft_glow_dreamy_romantic_highlights.sh' input.mp4 output.mp4  # ./ffpreset_55_soft_glow_dreamy_romantic_highlights.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2249,
+    "line_count": 46,
+    "description": "Soft-Glow Dreamy Romantic Highlights (梦幻柔光浪漫高光晕染)",
+    "cli_usage": "./ffpreset_55_soft_glow_dreamy_romantic_highlights.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "GLOW_SIGMA", "GLOW_OPACITY", "ROSE_TINT", "CRF"],
+    "ffmpeg_filters": ["scale", "setsar", "format", "split", "curves", "colorbalance", "eq", "vignette", "gblur", "blend", "setparams"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

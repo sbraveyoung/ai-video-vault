@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_85",
+  "file_name": "studio_85_parallax_kenburns_framing_previewer.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_85_parallax_kenburns_framing_previewer.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D 交互式视觉工作室《Studio 85 · 视差与 Ken Burns 首尾帧构图及 FFmpeg 导出台 · KenBurns Framer》：静帧图片拖拽 Ken Burns 首尾关键帧构图预览台，实时输出精确 BT.709 TV FFmpeg zoompan 命令行与 WebM/PNG 预览。",
+  "summary_en": "Zero-CDN offline Canvas 2D interactive studio (Studio 85 · 视差与 Ken Burns 首尾帧构图及 FFmpeg 导出台 · KenBurns Framer): Drag-and-drop still-image Ken Burns start/end keyframe framer outputting exact BT.709 FFmpeg zoompan CLI commands, PNG and WebM.",
+  "ai_director_notes_zh": "内置 12 个调参控件与 7 个操作按钮（如：慢速推进, 缓拉全景, 横向摇镜, 对角线揭示, 复制 FFmpeg CLI, 导出首尾帧图），支持 FFmpeg zoompan CLI, WebM Video (MediaRecorder), PNG Snapshot。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 85 · 视差与 Ken Burns 首尾帧构图及 FFmpeg 导出台 · KenBurns Framer」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["工程提效", "平滑运镜", "零CDN离线"],
+  "scene_tags": ["静帧动效", "空镜推进", "构图预览"],
+  "genre_fit": ["AI短剧", "纪录片", "知识中视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_85_parallax_kenburns_framing_previewer.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 11083,
+    "line_count": 197,
+    "html_title": "Studio 85 · 视差与 Ken Burns 首尾帧构图及 FFmpeg 导出台 · KenBurns Framer",
+    "render_engine": "Canvas 2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 12,
+    "button_count": 7,
+    "sample_buttons": ["慢速推进", "缓拉全景", "横向摇镜", "对角线揭示", "复制 FFmpeg CLI", "导出首尾帧图", "录制 WebM"],
+    "export_capabilities": ["FFmpeg zoompan CLI", "WebM Video (MediaRecorder)", "PNG Snapshot"]
+  }
+}

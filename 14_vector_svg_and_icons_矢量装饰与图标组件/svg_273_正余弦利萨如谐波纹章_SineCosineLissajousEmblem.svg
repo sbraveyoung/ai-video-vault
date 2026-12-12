@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Sine-Cosine 3:2 Harmonic Lissajous Geometric Emblem</title>
+  <defs>
+    <linearGradient id="lis273" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="lis273b" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <!-- Oscilloscope Calibration Bezel -->
+  <circle cx="256" cy="256" r="224" stroke="#334155" stroke-width="5"/>
+  <circle cx="256" cy="256" r="204" stroke="#38BDF8" stroke-width="2" stroke-dasharray="8 10" opacity="0.65"/>
+  <path d="M52 256 H460 M256 52 V460" stroke="#475569" stroke-width="2" stroke-dasharray="8 8"/>
+  <!-- Outer Harmonic Figure-Eight & 3:2 Lissajous Knot Curves -->
+  <path d="M256 96 C380 96 426 176 356 256 C286 336 226 176 156 256 C86 336 132 416 256 416 C380 416 426 336 356 256 C286 176 226 336 156 256 C86 176 132 96 256 96 Z" stroke="url(#lis273)" stroke-width="9" stroke-linejoin="round"/>
+  <!-- Secondary Phase-Shifted Orthogonal Harmonic Loop -->
+  <path d="M96 256 C96 132 176 86 256 156 C336 226 176 286 256 356 C336 426 416 380 416 256 C416 132 336 86 256 156 C176 226 336 286 256 356 C176 426 96 380 96 256 Z" stroke="url(#lis273b)" stroke-width="5" opacity="0.82"/>
+  <!-- Harmonic Phase Nodes -->
+  <g fill="#FDE047" stroke="#0F172A" stroke-width="3">
+    <circle cx="256" cy="256" r="12"/>
+    <circle cx="156" cy="256" r="8"/><circle cx="356" cy="256" r="8"/>
+    <circle cx="256" cy="156" r="8"/><circle cx="256" cy="356" r="8"/>
+  </g>
+</svg>

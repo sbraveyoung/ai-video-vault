@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>建筑工程蓝图线条绘制器 · Architectural Blueprint Line-Draw</title>
+<style>
+:root{--bg:#070a10;--panel:rgba(12,17,28,.86);--border:rgba(255,255,255,.14);--text:#eef3fb;--muted:#93a2b8;--accent:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;user-select:none}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#131b2c 0%,#05070c 100%)}
+#stageCanvas{display:block;max-width:100vw;max-height:100vh;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.74),0 0 0 1px rgba(255,255,255,.08)}
+#stageCanvas.checker{background-image:linear-gradient(45deg,#1b2230 25%,transparent 25%),linear-gradient(-45deg,#1b2230 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2230 75%),linear-gradient(-45deg,transparent 75%,#1b2230 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0;background-color:#0f141e}
+.panel{position:fixed;top:16px;right:16px;width:356px;max-height:calc(100vh - 32px);overflow-y:auto;padding:15px;border-radius:16px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.58);transition:opacity .22s,transform .22s;z-index:20}
+.panel.hidden{opacity:0;pointer-events:none;transform:translateX(26px)}
+.panel::-webkit-scrollbar{width:5px}.panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:9px}
+.title{font-size:15px;font-weight:700;line-height:1.3}.sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35}
+.badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.38);white-space:nowrap}
+.sec{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.09)}
+.lr{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:5px;color:#d8e2f0}
+.val{color:#7dd3fc;font-variant-numeric:tabular-nums;font-size:11px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.btn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:9px;padding:7px 8px;font-size:11.5px;font-weight:600;cursor:pointer;transition:.15s;text-align:center}
+.btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3)}
+.btn.active{background:rgba(56,189,248,.22);border-color:var(--accent);color:#e0f2fe}
+.pbtn{display:flex;align-items:center;gap:6px;text-align:left;padding:7px 8px;font-size:11px}
+.sw{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,.45)}
+.txt,select.txt{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(5,8,15,.78);color:var(--text);padding:6px 8px;font-size:12px;outline:none;user-select:text;font-family:inherit;margin-bottom:6px}
+.txt:focus{border-color:var(--accent)}
+textarea.txt{resize:vertical;min-height:82px;line-height:1.45;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+.crow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+input[type=color]{width:34px;height:26px;border:1px solid rgba(255,255,255,.25);border-radius:6px;background:none;cursor:pointer;padding:1px}
+.swrap{margin-bottom:7px}
+input[type=range]{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.15);outline:none;-webkit-appearance:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#38bdf8;border:2px solid #fff;cursor:pointer;box-shadow:0 0 8px rgba(56,189,248,.7)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.btn-rec{grid-column:1/-1;background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:rgba(255,255,255,.28);padding:9px 12px;font-size:12.5px}
+.btn-rec.recording{background:linear-gradient(135deg,#e11d48,#f97316);animation:pr 1.1s infinite}
+@keyframes pr{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.55)}50%{box-shadow:0 0 0 8px rgba(244,63,94,0)}}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:4px}
+.codebox{width:100%;background:rgba(3,6,12,.9);border:1px solid rgba(56,189,248,.32);border-radius:8px;padding:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#a5f3fc;user-select:text;white-space:pre-wrap;word-break:break-all;max-height:130px;overflow-y:auto;margin-top:6px}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+.swcard{border-radius:7px;padding:6px 3px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.2);font-size:9.5px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:10px;color:var(--muted)}
+.pill{position:fixed;bottom:16px;right:16px;z-index:19;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(12,17,28,.76);color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.pill.show{opacity:.85;pointer-events:auto}.pill:hover{opacity:1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(14,165,233,.92);color:#fff;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s;z-index:40}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="stage"><canvas id="stageCanvas" width="1920" height="1080"></canvas></div>
+<aside class="panel" id="panel">
+  <div class="head">
+    <div><div class="title">建筑工程蓝图线条绘制器</div><div class="sub">Architectural Blueprint Line-Draw · 氰版工程蓝图逐笔勾勒 + 尺寸标尺 + 图框铭牌</div></div>
+    <span class="badge">STUDIO 59</span>
+  </div>
+  <div class="sec">
+    <div class="lr"><span>画幅比例 Aspect</span><span class="val">Zero-CDN</span></div>
+    <div class="seg3">
+      <button class="btn active" data-aspect="16:9">16:9 横屏</button>
+      <button class="btn" data-aspect="9:16">9:16 竖屏</button>
+      <button class="btn" data-aspect="1:1">1:1 方形</button>
+    </div>
+  </div>
+  <div class="sec"><div class="lr"><span>风格预设 Presets</span></div><div class="seg"><button class="btn pbtn active" data-preset="0"><span class="sw" style="background:#0284c7"></span><span>经典氰版蓝图</span></button><button class="btn pbtn" data-preset="1"><span class="sw" style="background:#22d3ee"></span><span>暗黑CAD青线</span></button><button class="btn pbtn" data-preset="2"><span class="sw" style="background:#d6cbb5"></span><span>羊皮纸建筑墨线</span></button><button class="btn pbtn" data-preset="3"><span class="sw" style="background:#10b981"></span><span>深绿制图板白线</span></button></div></div>
+  <div class="sec">
+<div class="lr"><span>建筑图样类型</span></div>
+<select class="txt" data-key="plan">
+  <option value="arch">现代拱桥与展馆立面 (Elevation)</option>
+  <option value="tower">桁架高塔结构图 (Truss Tower)</option>
+  <option value="plan">对称庭院平面图 (Floor Plan)</option>
+</select>
+<div class="lr"><span>图纸主标题</span></div>
+<input class="txt" data-key="title">
+<div class="lr"><span>比例尺编号</span></div>
+<input class="txt" data-key="scaleTag">
+<div class="crow"><span style="font-size:11px;flex:1">底色 / 主线条 / 标注色</span>
+  <input type="color" data-key="bg"><input type="color" data-key="line"><input type="color" data-key="accent"></div>
+<div class="swrap"><div class="lr"><span>绘制速度</span><span class="val" id="val_speed">1.0</span></div>
+  <input type="range" data-key="speed" min="0.4" max="2.5" step="0.1" data-unit="x"></div>
+</div>
+  <div class="sec">
+    <div class="actions">
+      <button class="btn" id="btnPlay" onclick="togglePlay()">⏸ 暂停</button>
+      <button class="btn" onclick="replayAnim()">↺ 重播</button>
+      <button class="btn" id="btnAlpha" onclick="toggleAlpha()">透明底: 关 (黑/景)</button>
+      <button class="btn" onclick="exportPNG()">⬇ 导出 PNG</button>
+      
+      <button class="btn btn-rec" id="btnRec" onclick="toggleRecord()">● 录制 WebM 视频</button>
+    </div>
+    <div class="foot"><span>快捷键: H 隐藏面板 · 空格 暂停 · R 重播</span><button class="btn" style="padding:3px 8px;font-size:10px" onclick="togglePanel()">隐藏</button></div>
+  </div>
+</aside>
+<button class="pill" id="pill" onclick="togglePanel()">⚙ 显示控制台 (H)</button>
+<div class="toast" id="toast"></div>
+<script>
+const STUDIO_SLUG = "studio_59_blueprint_draw";
+const INIT_STATE = {"plan": "arch", "title": "STRUCTURAL PAVILION ELEVATION", "scaleTag": "SCALE 1:100 · DWG-2026-A", "bg": "#0b2447", "line": "#e0f2fe", "accent": "#38bdf8", "speed": 1.0};
+const PRESETS = [{"label": "经典氰版蓝图", "dot": "#0284c7", "vals": {"bg": "#0b2447", "line": "#e0f2fe", "accent": "#38bdf8"}}, {"label": "暗黑CAD青线", "dot": "#22d3ee", "vals": {"bg": "#090d14", "line": "#67e8f9", "accent": "#f59e0b"}}, {"label": "羊皮纸建筑墨线", "dot": "#d6cbb5", "vals": {"bg": "#f0e8d8", "line": "#1e293b", "accent": "#b91c1c"}}, {"label": "深绿制图板白线", "dot": "#10b981", "vals": {"bg": "#082920", "line": "#ecfdf5", "accent": "#34d399"}}];
+
+const canvas = document.getElementById('stageCanvas');
+const ctx = canvas.getContext('2d');
+const panel = document.getElementById('panel');
+const pill = document.getElementById('pill');
+const toastEl = document.getElementById('toast');
+const ASPECTS = {'16:9':[1920,1080],'9:16':[1080,1920],'1:1':[1080,1080]};
+const S = Object.assign({aspect:'16:9',alpha:false,playing:true,time:0}, INIT_STATE);
+let recorder = null, recChunks = [], recStart = 0, lastTs = performance.now();
+
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>toastEl.classList.remove('show'), 2200);
+}
+function applyAspect(a){
+  S.aspect = a;
+  const [w,h] = ASPECTS[a] || ASPECTS['16:9'];
+  canvas.width = w; canvas.height = h;
+  document.querySelectorAll('[data-aspect]').forEach(b=>b.classList.toggle('active', b.dataset.aspect===a));
+  if(typeof onResize === 'function') onResize(w,h);
+}
+function toggleAlpha(){
+  S.alpha = !S.alpha;
+  canvas.classList.toggle('checker', S.alpha);
+  const b = document.getElementById('btnAlpha');
+  if(b){ b.classList.toggle('active', S.alpha); b.textContent = S.alpha ? '透明底: 开 (Alpha)' : '透明底: 关 (黑/景)'; }
+}
+function togglePanel(){
+  const h = panel.classList.toggle('hidden');
+  pill.classList.toggle('show', h);
+}
+function togglePlay(){
+  S.playing = !S.playing;
+  const b = document.getElementById('btnPlay');
+  if(b) b.textContent = S.playing ? '⏸ 暂停' : '▶ 播放';
+}
+function replayAnim(){
+  S.time = 0; S.playing = true;
+  const b = document.getElementById('btnPlay');
+  if(b) b.textContent = '⏸ 暂停';
+  if(typeof onReset === 'function') onReset();
+}
+function exportPNG(customName){
+  renderFrame(ctx, canvas.width, canvas.height, S.time, 0);
+  const a = document.createElement('a');
+  a.download = (customName || STUDIO_SLUG) + '_' + Date.now() + '.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  showToast('已导出 PNG 图像');
+}
+function toggleRecord(){
+  const btn = document.getElementById('btnRec');
+  if(recorder && recorder.state === 'recording'){
+    recorder.stop();
+    btn.classList.remove('recording');
+    btn.textContent = '● 录制 WebM 视频';
+    return;
+  }
+  if(!canvas.captureStream){ showToast('当前浏览器不支持 Canvas 录制'); return; }
+  const stream = canvas.captureStream(30);
+  if(typeof attachAudioToStream === 'function') attachAudioToStream(stream);
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+  recChunks = [];
+  recorder = new MediaRecorder(stream, {mimeType:mime, videoBitsPerSecond:8000000});
+  recorder.ondataavailable = e => { if(e.data && e.data.size) recChunks.push(e.data); };
+  recorder.onstop = () => {
+    const blob = new Blob(recChunks, {type:mime});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = STUDIO_SLUG + '_' + S.aspect.replace(':','x') + '.webm';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 5000);
+    showToast('WebM 视频已保存');
+  };
+  recStart = performance.now();
+  recorder.start(120);
+  btn.classList.add('recording');
+  btn.textContent = '■ 停止录制 (0.0s)';
+}
+function bindUI(){
+  document.querySelectorAll('[data-aspect]').forEach(b=>b.onclick=()=>applyAspect(b.dataset.aspect));
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k = el.dataset.key;
+    const isRange = el.type === 'range';
+    const isCheck = el.type === 'checkbox';
+    if(isCheck) el.checked = !!S[k];
+    else if(S[k] !== undefined) el.value = S[k];
+    const syncLabel = ()=>{
+      const lbl = document.getElementById('val_' + k);
+      if(lbl) lbl.textContent = (el.dataset.prefix||'') + el.value + (el.dataset.unit||'');
+    };
+    syncLabel();
+    const handler = ()=>{
+      S[k] = isCheck ? el.checked : (isRange || el.type === 'number' ? parseFloat(el.value) : el.value);
+      syncLabel();
+      if(typeof onStateChange === 'function') onStateChange(k, S[k]);
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  });
+  document.querySelectorAll('[data-preset]').forEach(b=>{
+    b.onclick = ()=>{
+      const idx = parseInt(b.dataset.preset, 10);
+      const p = PRESETS[idx];
+      if(!p) return;
+      Object.assign(S, p.vals);
+      document.querySelectorAll('[data-key]').forEach(el=>{
+        const k = el.dataset.key;
+        if(p.vals[k] !== undefined){
+          if(el.type==='checkbox') el.checked = !!p.vals[k];
+          else el.value = p.vals[k];
+          const lbl = document.getElementById('val_' + k);
+          if(lbl) lbl.textContent = (el.dataset.prefix||'') + el.value + (el.dataset.unit||'');
+        }
+      });
+      document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('active', x===b));
+      if(typeof onStateChange === 'function') onStateChange('preset', idx);
+    };
+  });
+  window.addEventListener('keydown', e=>{
+    if(e.target && (e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')) return;
+    if(e.key==='h'||e.key==='H') togglePanel();
+    if(e.key===' '){ e.preventDefault(); togglePlay(); }
+    if(e.key==='r'||e.key==='R') replayAnim();
+  });
+}
+function tick(now){
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  if(S.playing) S.time += dt;
+  if(recorder && recorder.state === 'recording'){
+    const sec = ((now - recStart)/1000).toFixed(1);
+    const btn = document.getElementById('btnRec');
+    if(btn) btn.textContent = '■ 停止录制 (' + sec + 's)';
+  }
+  renderFrame(ctx, canvas.width, canvas.height, S.time, dt);
+  requestAnimationFrame(tick);
+}
+
+
+function getSegments(plan, w, h){
+  const cx=w*0.5, cy=h*0.52, u=Math.min(w,h)*0.001;
+  const segs = [];
+  const L = (x1,y1,x2,y2,acc)=>segs.push({x1:cx+x1*u,y1:cy+y1*u,x2:cx+x2*u,y2:cy+y2*u,acc:!!acc});
+  if(plan==='tower'){
+    L(-220,260,220,260); L(-150,260,-70,-280); L(150,260,70,-280); L(-70,-280,70,-280);
+    L(0,-350,0,-280,true); L(-55,-280,0,-350); L(55,-280,0,-350);
+    for(let i=0;i<6;i++){
+      const y1=260-i*90, y2=260-(i+1)*90;
+      const w1=150-i*13.3, w2=150-(i+1)*13.3;
+      L(-w1,y1,w1,y1); L(-w1,y1,w2,y2,true); L(w1,y1,-w2,y2,true);
+    }
+    L(-280,260,-280,-280,true); L(-295,260,-265,260,true); L(-295,-280,-265,-280,true);
+  } else if(plan==='plan'){
+    L(-340,-220,340,-220); L(340,-220,340,220); L(340,220,-340,220); L(-340,220,-340,-220);
+    L(-310,-190,310,-190); L(310,-190,310,190); L(310,190,-310,190); L(-310,190,-310,-190);
+    L(-120,-190,-120,190); L(120,-190,120,190); L(-310,0,-120,0); L(120,0,310,0);
+    for(let a=0;a<24;a++){
+      const r1=a*Math.PI/12, r2=(a+1)*Math.PI/12;
+      L(Math.cos(r1)*82, Math.sin(r1)*82, Math.cos(r2)*82, Math.sin(r2)*82, true);
+    }
+    L(-340,275,340,275,true); L(-340,260,-340,290,true); L(340,260,340,290,true);
+  } else {
+    L(-420,210,420,210); L(-360,210,-360,-90); L(360,210,360,-90); L(-390,-90,390,-90);
+    L(-390,-90,0,-250); L(390,-90,0,-250); L(-320,-90,0,-215,true); L(320,-90,0,-215,true);
+    for(let x=-280;x<=280;x+=112){ L(x,210,x,-90); L(x+20,210,x+20,-90); }
+    for(let a=0;a<20;a++){
+      const t1=Math.PI+a*Math.PI/20, t2=Math.PI+(a+1)*Math.PI/20;
+      L(Math.cos(t1)*135, 210+Math.sin(t1)*135, Math.cos(t2)*135, 210+Math.sin(t2)*135, true);
+    }
+    L(-420,275,420,275,true); L(-420,258,-420,292,true); L(420,258,420,292,true);
+  }
+  return segs;
+}
+function renderFrame(ctx, w, h, t){
+  ctx.clearRect(0,0,w,h);
+  if(!S.alpha){ ctx.fillStyle = S.bg; ctx.fillRect(0,0,w,h); }
+  const s = Math.min(w,h)/1080;
+  // Blueprint minor & major grid
+  ctx.save();
+  ctx.strokeStyle = S.line;
+  for(let x=0;x<w;x+=36*s){ ctx.globalAlpha = 0.06; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+  for(let y=0;y<h;y+=36*s){ ctx.globalAlpha = 0.06; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+  for(let x=0;x<w;x+=180*s){ ctx.globalAlpha = 0.14; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+  for(let y=0;y<h;y+=180*s){ ctx.globalAlpha = 0.14; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+
+  // Outer engineering border
+  ctx.globalAlpha = 0.6; ctx.lineWidth = 2.4*s;
+  ctx.strokeRect(42*s, 42*s, w-84*s, h-84*s);
+
+  const segs = getSegments(S.plan, w, h);
+  const progress = Math.min(1, (t * S.speed) / 3.4) * segs.length;
+  ctx.lineCap = 'round';
+  segs.forEach((sg, idx)=>{
+    const local = Math.max(0, Math.min(1, progress - idx));
+    if(local <= 0) return;
+    const ex = sg.x1 + (sg.x2 - sg.x1)*local;
+    const ey = sg.y1 + (sg.y2 - sg.y1)*local;
+    ctx.globalAlpha = sg.acc ? 0.92 : 0.96;
+    ctx.strokeStyle = sg.acc ? S.accent : S.line;
+    ctx.lineWidth = (sg.acc ? 2.4 : 3.4) * s;
+    ctx.beginPath(); ctx.moveTo(sg.x1, sg.y1); ctx.lineTo(ex, ey); ctx.stroke();
+    if(local < 1){
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(ex, ey, 5.5*s, 0, Math.PI*2); ctx.fill();
+    }
+  });
+
+  // Title block bottom-right
+  const tbW = 460*s, tbH = 92*s, tbx = w-42*s-tbW, tby = h-42*s-tbH;
+  ctx.globalAlpha = 0.78; ctx.strokeStyle = S.line; ctx.lineWidth = 2*s;
+  ctx.strokeRect(tbx, tby, tbW, tbH);
+  ctx.fillStyle = S.line; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = '700 ' + Math.round(22*s) + 'px ui-monospace,monospace';
+  ctx.fillText(S.title || '', tbx + 20*s, tby + 34*s);
+  ctx.fillStyle = S.accent;
+  ctx.font = '600 ' + Math.round(16*s) + 'px ui-monospace,monospace';
+  ctx.fillText(S.scaleTag || '', tbx + 20*s, tby + 66*s);
+  ctx.restore();
+}
+
+applyAspect("16:9");
+bindUI();
+if(typeof onInit === 'function') onInit();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+{
+	Tools = ordered() {
+		SoftRaindropOnGlassRefraction = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "WindowViewPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "RainDropletField", Source = "Scale", Name = "Droplet Field Scale", Default = 22.0 },
+				Input2 = InstanceInput { SourceOp = "RainGlassDisplace", Source = "RefractionStrength", Name = "Droplet Lens Refraction", Default = 0.045 },
+				Input3 = InstanceInput { SourceOp = "WindowCondensationBlur", Source = "XBlurSize", Name = "Glass Mist Softness", Default = 3.2 },
+				Input4 = InstanceInput { SourceOp = "DropletSpecularComp", Source = "Blend", Name = "Wet Bead Specular Glint", Default = 0.36 },
+				Input5 = InstanceInput { SourceOp = "WetGlassMasterMix", Source = "Blend", Name = "Master Raindrop Intensity", Default = 0.90 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "WetGlassMasterMix", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				WindowViewPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 110 } },
+				},
+				WindowCondensationBlur = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "WindowViewPipe", Source = "Output" },
+						XBlurSize = Input { Value = 3.2 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 290, 110 } },
+				},
+				RainDropletField = FastNoise {
+					Inputs = {
+						Detail = Input { Value = 2.0 },
+						Contrast = Input { Value = 4.2 },
+						Brightness = Input { Value = -0.35 },
+						Scale = Input { Value = 22.0 },
+						SeetheRate = Input { Value = 0.04 },
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(0.5, 0.5 - time * 0.0025)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 290, 290 } },
+				},
+				RainStreakTrails = FastNoise {
+					Inputs = {
+						Detail = Input { Value = 3.0 },
+						Contrast = Input { Value = 3.6 },
+						Brightness = Input { Value = -0.45 },
+						LockXY = Input { Value = 0 },
+						XScale = Input { Value = 34.0 },
+						YScale = Input { Value = 4.5 },
+						SeetheRate = Input { Value = 0.02 },
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(0.5, 0.5 - time * 0.006)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 290, 440 } },
+				},
+				CombineDropsAndStreaks = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "RainDropletField", Source = "Output" },
+						Foreground = Input { SourceOp = "RainStreakTrails", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.72 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 520, 340 } },
+				},
+				SmoothDropLenses = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "CombineDropsAndStreaks", Source = "Output" },
+						XBlurSize = Input { Value = 2.2 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 710, 340 } },
+				},
+				RainGlassDisplace = Displace {
+					Inputs = {
+						Input = Input { SourceOp = "WindowCondensationBlur", Source = "Output" },
+						Foreground = Input { SourceOp = "SmoothDropLenses", Source = "Output" },
+						Type = Input { Value = 0 },
+						RefractionStrength = Input { Value = 0.045 },
+						LightAngle = Input { Value = 55.0 },
+						LightPower = Input { Value = 0.35 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 760, 110 } },
+				},
+				DropletSpecularEmboss = Filter {
+					Inputs = {
+						Input = Input { SourceOp = "SmoothDropLenses", Source = "Output" },
+						FilterType = Input { Value = 4 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 920, 340 } },
+				},
+				DropletSpecularComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "RainGlassDisplace", Source = "Output" },
+						Foreground = Input { SourceOp = "DropletSpecularEmboss", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.36 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1080, 110 } },
+				},
+				WetGlassMasterMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "WindowViewPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "DropletSpecularComp", Source = "Output" },
+						Blend = Input { Value = 0.90 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1290, 110 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "SoftRaindropOnGlassRefraction",
+}

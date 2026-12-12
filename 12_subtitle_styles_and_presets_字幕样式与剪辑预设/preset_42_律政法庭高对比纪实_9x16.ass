@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 律政法庭高对比纪实字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,STHeiti Medium,56,&H00FAFAF8,&H001EA6F5,&H1A120E0A,&H1A120E0A,-1,0,0,0,100,100,3,0,3,12,0,2,74,74,340,1
+Style: Sub,STHeiti Medium,36,&H00CBD5E1,&H00FAFAF8,&H24120E0A,&H24120E0A,0,0,0,0,100,100,4,0,3,9,0,2,74,74,268,1
+Style: Accent,STHeiti Medium,60,&H0018B3FA,&H00FAFAF8,&H12120E0A,&H12120E0A,-1,0,0,0,100,100,4,0,3,14,0,2,74,74,344,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:03.10,Accent,,0,0,0,,{\fad(70,80)\move(540,1594,540,1576,0,130)\bord18\t(0,140,\bord14)\shad3\t(0,140,\shad0)}证物清单第 04 号 · 原始合同时间戳核验
+Dialogue: 0,0:00:03.30,0:00:06.50,Main,,0,0,0,,{\fad(70,80)\bord15\t(0,120,\bord12)}依照民法典第四百九十条，双方电子签章链路完整闭环
+Dialogue: 0,0:00:06.70,0:00:09.75,Sub,,0,0,0,,{\fad(65,75)\bord11\t(0,110,\bord9)}COURT RECORD EXHIBIT 04  ·  VERIFIED CHAIN OF CUSTODY
+Dialogue: 0,0:00:09.95,0:00:13.05,Main,,0,0,0,,{\fad(70,80)\bord15\t(0,120,\bord12)}关键违约条款的举证责任，在庭审质证阶段一目了然
+Dialogue: 0,0:00:13.25,0:00:15.00,Accent,,0,0,0,,{\fad(70,110)\bord17\t(0,130,\bord14)}证据链闭环 · 事实即裁决

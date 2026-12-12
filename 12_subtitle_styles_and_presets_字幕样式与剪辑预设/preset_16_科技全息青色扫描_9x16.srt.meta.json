@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_16_9x16_srt_50a6",
+  "file_name": "preset_16_科技全息青色扫描_9x16.srt",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_16_科技全息青色扫描_9x16.srt",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "srt_subtitle_sample",
+  "asset_type": "subtitle_srt",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "SRT 配套标准时间轴字幕样本「科技全息青色扫描」，含 3 条时间码条目（00:00:00,200 至 00:00:09,400）。",
+  "summary_en": "Companion SRT timed subtitle template (preset_16_科技全息青色扫描_9x16) with 3 cues (00:00:00,200 -> 00:00:09,400).",
+  "ai_director_notes_zh": "示例首句：[字幕占位文本：核心硬件架构全息扫描启动]; [字幕占位文本：微米级光学模组实测功耗曲线]。可直接导入剪映/PR/达芬奇或与同前缀 .ass/.json 样式联用。",
+  "when_to_use_zh": "作为「科技全息青色扫描」时间轴字幕测试样本或批量替换为实际台词的 SRT 模板。",
+  "avoid_when_zh": "纯 SRT 不保留复杂 ASS 卡拉OK动效与双层描边，精细动画请优先使用同名前缀 `.ass` 文件。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["字幕排版", "视觉强调", "科技感", "未来感", "高能"],
+  "scene_tags": ["都市夜景", "科技演播", "数据可视化"],
+  "genre_fit": ["科幻短剧", "数码评测", "商业科普"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"subtitles='12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_16_科技全息青色扫描_9x16.srt':force_style='FontName=PingFang SC,FontSize=24'\" -c:v libx264 -pix_fmt yuv420p -c:a copy srt_burned.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 278,
+    "cue_count": 3,
+    "first_timecode": "00:00:00,200",
+    "last_end_timecode": "00:00:09,400",
+    "sample_text": ["[字幕占位文本：核心硬件架构全息扫描启动]", "[字幕占位文本：微米级光学模组实测功耗曲线]"]
+  }
+}

@@ -1,0 +1,19 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 抖音高能爆款黄白粗体描边（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,PingFang SC,76,&H0026D8FF,&H00FFFFFF,&H0012100E,&H88000000,-1,0,0,0,100,100,2,0,1,6,4,2,64,64,410,1
+Style: Sub,PingFang SC,65,&H00FFFFFF,&H0026D8FF,&H0012100E,&H88000000,0,0,0,0,100,100,1,0,1,5,4,2,64,64,410,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:02.60,Main,,0,0,0,,{\fad(80,80)\fscx90\fscy90\t(0,110,\fscx106\fscy106)\t(110,190,\fscx100\fscy100)}[开场黄金3秒高能主标题占位]
+Dialogue: 0,0:00:02.70,0:00:05.80,Sub,,0,0,0,,{\fad(80,80)}[重点信息一行字幕占位文本]
+Dialogue: 0,0:00:06.00,0:00:09.20,Main,,0,0,0,,{\fad(80,100)\fscx94\fscy94\t(0,120,\fscx103\fscy103)\t(120,210,\fscx100\fscy100)}[核心转折金句高亮占位文本]

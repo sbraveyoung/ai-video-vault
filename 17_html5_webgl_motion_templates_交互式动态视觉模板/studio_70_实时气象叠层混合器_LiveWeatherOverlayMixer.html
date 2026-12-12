@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>实时气象叠层混合器 · Live Weather Overlay Mixer</title>
+<style>
+:root{--bg:#070a10;--panel:rgba(12,17,28,.86);--border:rgba(255,255,255,.14);--text:#eef3fb;--muted:#93a2b8;--accent:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;user-select:none}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#131b2c 0%,#05070c 100%)}
+#stageCanvas{display:block;max-width:100vw;max-height:100vh;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.74),0 0 0 1px rgba(255,255,255,.08)}
+#stageCanvas.checker{background-image:linear-gradient(45deg,#1b2230 25%,transparent 25%),linear-gradient(-45deg,#1b2230 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2230 75%),linear-gradient(-45deg,transparent 75%,#1b2230 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0;background-color:#0f141e}
+.panel{position:fixed;top:16px;right:16px;width:356px;max-height:calc(100vh - 32px);overflow-y:auto;padding:15px;border-radius:16px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.58);transition:opacity .22s,transform .22s;z-index:20}
+.panel.hidden{opacity:0;pointer-events:none;transform:translateX(26px)}
+.panel::-webkit-scrollbar{width:5px}.panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:9px}
+.title{font-size:15px;font-weight:700;line-height:1.3}.sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35}
+.badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.38);white-space:nowrap}
+.sec{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.09)}
+.lr{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:5px;color:#d8e2f0}
+.val{color:#7dd3fc;font-variant-numeric:tabular-nums;font-size:11px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.btn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:9px;padding:7px 8px;font-size:11.5px;font-weight:600;cursor:pointer;transition:.15s;text-align:center}
+.btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3)}
+.btn.active{background:rgba(56,189,248,.22);border-color:var(--accent);color:#e0f2fe}
+.pbtn{display:flex;align-items:center;gap:6px;text-align:left;padding:7px 8px;font-size:11px}
+.sw{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,.45)}
+.txt,select.txt{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(5,8,15,.78);color:var(--text);padding:6px 8px;font-size:12px;outline:none;user-select:text;font-family:inherit;margin-bottom:6px}
+.txt:focus{border-color:var(--accent)}
+textarea.txt{resize:vertical;min-height:82px;line-height:1.45;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+.crow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+input[type=color]{width:34px;height:26px;border:1px solid rgba(255,255,255,.25);border-radius:6px;background:none;cursor:pointer;padding:1px}
+.swrap{margin-bottom:7px}
+input[type=range]{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.15);outline:none;-webkit-appearance:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#38bdf8;border:2px solid #fff;cursor:pointer;box-shadow:0 0 8px rgba(56,189,248,.7)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.btn-rec{grid-column:1/-1;background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:rgba(255,255,255,.28);padding:9px 12px;font-size:12.5px}
+.btn-rec.recording{background:linear-gradient(135deg,#e11d48,#f97316);animation:pr 1.1s infinite}
+@keyframes pr{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.55)}50%{box-shadow:0 0 0 8px rgba(244,63,94,0)}}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:4px}
+.codebox{width:100%;background:rgba(3,6,12,.9);border:1px solid rgba(56,189,248,.32);border-radius:8px;padding:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#a5f3fc;user-select:text;white-space:pre-wrap;word-break:break-all;max-height:130px;overflow-y:auto;margin-top:6px}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+.swcard{border-radius:7px;padding:6px 3px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.2);font-size:9.5px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:10px;color:var(--muted)}
+.pill{position:fixed;bottom:16px;right:16px;z-index:19;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(12,17,28,.76);color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.pill.show{opacity:.85;pointer-events:auto}.pill:hover{opacity:1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(14,165,233,.92);color:#fff;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s;z-index:40}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="stage"><canvas id="stageCanvas" width="1920" height="1080"></canvas></div>
+<aside class="panel" id="panel">
+  <div class="head">
+    <div><div class="title">实时气象叠层混合器</div><div class="sub">Live Weather Overlay Mixer · 暴雨 + 飞雪 + 流动浓雾 + 随机闪电实时混合 -> 直接录制 WebM 叠加视频</div></div>
+    <span class="badge">STUDIO 70</span>
+  </div>
+  <div class="sec">
+    <div class="lr"><span>画幅比例 Aspect</span><span class="val">Zero-CDN</span></div>
+    <div class="seg3">
+      <button class="btn active" data-aspect="16:9">16:9 横屏</button>
+      <button class="btn" data-aspect="9:16">9:16 竖屏</button>
+      <button class="btn" data-aspect="1:1">1:1 方形</button>
+    </div>
+  </div>
+  <div class="sec"><div class="lr"><span>风格预设 Presets</span></div><div class="seg"><button class="btn pbtn active" data-preset="0"><span class="sw" style="background:#38bdf8"></span><span>暴风雨闪电夜</span></button><button class="btn pbtn" data-preset="1"><span class="sw" style="background:#e2e8f0"></span><span>静谧寒冬鹅毛雪</span></button><button class="btn pbtn" data-preset="2"><span class="sw" style="background:#94a3b8"></span><span>山谷晨雾细雨</span></button><button class="btn pbtn" data-preset="3"><span class="sw" style="background:#a855f7"></span><span>风雪雷电极境</span></button></div></div>
+  <div class="sec">
+<div class="swrap"><div class="lr"><span>雨势密度 Rain</span><span class="val" id="val_rain">0.72</span></div>
+  <input type="range" data-key="rain" min="0" max="1" step="0.05"></div>
+<div class="swrap"><div class="lr"><span>降雪密度 Snow</span><span class="val" id="val_snow">0.15</span></div>
+  <input type="range" data-key="snow" min="0" max="1" step="0.05"></div>
+<div class="swrap"><div class="lr"><span>流动雾气 Fog</span><span class="val" id="val_fog">0.45</span></div>
+  <input type="range" data-key="fog" min="0" max="1" step="0.05"></div>
+<div class="swrap"><div class="lr"><span>雷电闪光频度 Lightning</span><span class="val" id="val_lightning">0.45</span></div>
+  <input type="range" data-key="lightning" min="0" max="1" step="0.05"></div>
+<div class="swrap"><div class="lr"><span>风向倾斜角 Wind</span><span class="val" id="val_wind">0.3</span></div>
+  <input type="range" data-key="wind" min="-1" max="1" step="0.05"></div>
+<div class="crow"><span style="font-size:11px;flex:1">暗底颜色 (可切透明底导 Alpha WebM)</span><input type="color" data-key="bg"></div>
+</div>
+  <div class="sec">
+    <div class="actions">
+      <button class="btn" id="btnPlay" onclick="togglePlay()">⏸ 暂停</button>
+      <button class="btn" onclick="replayAnim()">↺ 重播</button>
+      <button class="btn" id="btnAlpha" onclick="toggleAlpha()">透明底: 关 (黑/景)</button>
+      <button class="btn" onclick="exportPNG()">⬇ 导出 PNG</button>
+      
+      <button class="btn btn-rec" id="btnRec" onclick="toggleRecord()">● 录制 WebM 视频</button>
+    </div>
+    <div class="foot"><span>快捷键: H 隐藏面板 · 空格 暂停 · R 重播</span><button class="btn" style="padding:3px 8px;font-size:10px" onclick="togglePanel()">隐藏</button></div>
+  </div>
+</aside>
+<button class="pill" id="pill" onclick="togglePanel()">⚙ 显示控制台 (H)</button>
+<div class="toast" id="toast"></div>
+<script>
+const STUDIO_SLUG = "studio_70_weather_mixer";
+const INIT_STATE = {"rain": 0.72, "snow": 0.15, "fog": 0.45, "lightning": 0.45, "wind": 0.3, "bg": "#060a14"};
+const PRESETS = [{"label": "暴风雨闪电夜", "dot": "#38bdf8", "vals": {"rain": 0.95, "snow": 0.0, "fog": 0.48, "lightning": 0.85, "wind": 0.65}}, {"label": "静谧寒冬鹅毛雪", "dot": "#e2e8f0", "vals": {"rain": 0.0, "snow": 0.9, "fog": 0.35, "lightning": 0.0, "wind": 0.25}}, {"label": "山谷晨雾细雨", "dot": "#94a3b8", "vals": {"rain": 0.35, "snow": 0.0, "fog": 0.85, "lightning": 0.0, "wind": 0.12}}, {"label": "风雪雷电极境", "dot": "#a855f7", "vals": {"rain": 0.45, "snow": 0.75, "fog": 0.65, "lightning": 0.7, "wind": 0.8}}];
+
+const canvas = document.getElementById('stageCanvas');
+const ctx = canvas.getContext('2d');
+const panel = document.getElementById('panel');
+const pill = document.getElementById('pill');
+const toastEl = document.getElementById('toast');
+const ASPECTS = {'16:9':[1920,1080],'9:16':[1080,1920],'1:1':[1080,1080]};
+const S = Object.assign({aspect:'16:9',alpha:false,playing:true,time:0}, INIT_STATE);
+let recorder = null, recChunks = [], recStart = 0, lastTs = performance.now();
+
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>toastEl.classList.remove('show'), 2200);
+}
+function applyAspect(a){
+  S.aspect = a;
+  const [w,h] = ASPECTS[a] || ASPECTS['16:9'];
+  canvas.width = w; canvas.height = h;
+  document.querySelectorAll('[data-aspect]').forEach(b=>b.classList.toggle('active', b.dataset.aspect===a));
+  if(typeof onResize === 'function') onResize(w,h);
+}
+function toggleAlpha(){
+  S.alpha = !S.alpha;
+  canvas.classList.toggle('checker', S.alpha);
+  const b = document.getElementById('btnAlpha');
+  if(b){ b.classList.toggle('active', S.alpha); b.textContent = S.alpha ? '透明底: 开 (Alpha)' : '透明底: 关 (黑/景)'; }
+}
+function togglePanel(){
+  const h = panel.classList.toggle('hidden');
+  pill.classList.toggle('show', h);
+}
+function togglePlay(){
+  S.playing = !S.playing;
+  const b = document.getElementById('btnPlay');
+  if(b) b.textContent = S.playing ? '⏸ 暂停' : '▶ 播放';
+}
+function replayAnim(){
+  S.time = 0; S.playing = true;
+  const b = document.getElementById('btnPlay');
+  if(b) b.textContent = '⏸ 暂停';
+  if(typeof onReset === 'function') onReset();
+}
+function exportPNG(customName){
+  renderFrame(ctx, canvas.width, canvas.height, S.time, 0);
+  const a = document.createElement('a');
+  a.download = (customName || STUDIO_SLUG) + '_' + Date.now() + '.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  showToast('已导出 PNG 图像');
+}
+function toggleRecord(){
+  const btn = document.getElementById('btnRec');
+  if(recorder && recorder.state === 'recording'){
+    recorder.stop();
+    btn.classList.remove('recording');
+    btn.textContent = '● 录制 WebM 视频';
+    return;
+  }
+  if(!canvas.captureStream){ showToast('当前浏览器不支持 Canvas 录制'); return; }
+  const stream = canvas.captureStream(30);
+  if(typeof attachAudioToStream === 'function') attachAudioToStream(stream);
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+  recChunks = [];
+  recorder = new MediaRecorder(stream, {mimeType:mime, videoBitsPerSecond:8000000});
+  recorder.ondataavailable = e => { if(e.data && e.data.size) recChunks.push(e.data); };
+  recorder.onstop = () => {
+    const blob = new Blob(recChunks, {type:mime});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = STUDIO_SLUG + '_' + S.aspect.replace(':','x') + '.webm';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 5000);
+    showToast('WebM 视频已保存');
+  };
+  recStart = performance.now();
+  recorder.start(120);
+  btn.classList.add('recording');
+  btn.textContent = '■ 停止录制 (0.0s)';
+}
+function bindUI(){
+  document.querySelectorAll('[data-aspect]').forEach(b=>b.onclick=()=>applyAspect(b.dataset.aspect));
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k = el.dataset.key;
+    const isRange = el.type === 'range';
+    const isCheck = el.type === 'checkbox';
+    if(isCheck) el.checked = !!S[k];
+    else if(S[k] !== undefined) el.value = S[k];
+    const syncLabel = ()=>{
+      const lbl = document.getElementById('val_' + k);
+      if(lbl) lbl.textContent = (el.dataset.prefix||'') + el.value + (el.dataset.unit||'');
+    };
+    syncLabel();
+    const handler = ()=>{
+      S[k] = isCheck ? el.checked : (isRange || el.type === 'number' ? parseFloat(el.value) : el.value);
+      syncLabel();
+      if(typeof onStateChange === 'function') onStateChange(k, S[k]);
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  });
+  document.querySelectorAll('[data-preset]').forEach(b=>{
+    b.onclick = ()=>{
+      const idx = parseInt(b.dataset.preset, 10);
+      const p = PRESETS[idx];
+      if(!p) return;
+      Object.assign(S, p.vals);
+      document.querySelectorAll('[data-key]').forEach(el=>{
+        const k = el.dataset.key;
+        if(p.vals[k] !== undefined){
+          if(el.type==='checkbox') el.checked = !!p.vals[k];
+          else el.value = p.vals[k];
+          const lbl = document.getElementById('val_' + k);
+          if(lbl) lbl.textContent = (el.dataset.prefix||'') + el.value + (el.dataset.unit||'');
+        }
+      });
+      document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('active', x===b));
+      if(typeof onStateChange === 'function') onStateChange('preset', idx);
+    };
+  });
+  window.addEventListener('keydown', e=>{
+    if(e.target && (e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')) return;
+    if(e.key==='h'||e.key==='H') togglePanel();
+    if(e.key===' '){ e.preventDefault(); togglePlay(); }
+    if(e.key==='r'||e.key==='R') replayAnim();
+  });
+}
+function tick(now){
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  if(S.playing) S.time += dt;
+  if(recorder && recorder.state === 'recording'){
+    const sec = ((now - recStart)/1000).toFixed(1);
+    const btn = document.getElementById('btnRec');
+    if(btn) btn.textContent = '■ 停止录制 (' + sec + 's)';
+  }
+  renderFrame(ctx, canvas.width, canvas.height, S.time, dt);
+  requestAnimationFrame(tick);
+}
+
+
+const DROPS = Array.from({length:360}, (_,i)=>({x:(i*0.6180339)%1, y:(i*0.381966)%1, spd:0.85+(i%7)*0.18, len:22+(i%5)*11}));
+const FLAKES = Array.from({length:240}, (_,i)=>({x:(i*0.75487)%1, y:(i*0.56984)%1, r:2+(i%6)*1.4, spd:0.12+(i%5)*0.04, ph:i*1.3}));
+function renderFrame(ctx, w, h, t, dt){
+  ctx.clearRect(0,0,w,h);
+  if(!S.alpha){ ctx.fillStyle = S.bg; ctx.fillRect(0,0,w,h); }
+  const s = Math.min(w,h)/1080;
+
+  // Lightning burst & jagged bolt
+  let flash = 0;
+  if(S.lightning > 0.05){
+    const cycle = t * (0.4 + S.lightning * 0.9);
+    const f = cycle - Math.floor(cycle);
+    if(f < 0.075){
+      flash = Math.sin((f/0.075)*Math.PI) * (0.45 + 0.55*S.lightning);
+      ctx.fillStyle = 'rgba(200,228,255,' + (flash * 0.36) + ')';
+      ctx.fillRect(0,0,w,h);
+      ctx.save(); ctx.strokeStyle = 'rgba(230,245,255,' + Math.min(1, flash*1.4) + ')';
+      ctx.shadowColor = '#7dd3fc'; ctx.shadowBlur = 24*s; ctx.lineWidth = 3.6*s;
+      let bx = w * (0.2 + ((Math.floor(cycle)*0.618)%0.6)), by = 0;
+      ctx.beginPath(); ctx.moveTo(bx, by);
+      for(let k=1;k<=12;k++){
+        bx += Math.sin(k*9.3 + Math.floor(cycle)*5)*52*s; by = (k/12)*h*0.72;
+        ctx.lineTo(bx, by);
+      }
+      ctx.stroke(); ctx.restore();
+    }
+  }
+
+  // Drifting mist / fog layers
+  if(S.fog > 0.02){
+    for(let i=0;i<5;i++){
+      const fx = ((t*(0.03 + i*0.012)*(S.wind>=0?1:-1) + i*0.23)%1.4 - 0.2) * w;
+      const fy = h*(0.45 + i*0.13);
+      const rad = w*0.42;
+      const g = ctx.createRadialGradient(fx, fy, 10, fx, fy, rad);
+      g.addColorStop(0,'rgba(210,225,245,' + (0.16*S.fog) + ')'); g.addColorStop(1,'rgba(210,225,245,0)');
+      ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+    }
+  }
+
+  // Rain streaks
+  const rn = Math.round(DROPS.length * S.rain);
+  ctx.strokeStyle = 'rgba(186,230,253,0.58)'; ctx.lineWidth = 1.6*s; ctx.lineCap = 'round';
+  ctx.beginPath();
+  for(let i=0;i<rn;i++){
+    const d = DROPS[i];
+    if(S.playing){ d.y = (d.y + dt*d.spd*1.45)%1; d.x = (d.x + dt*S.wind*0.45 + 1)%1; }
+    const x1 = d.x*w, y1 = d.y*h;
+    ctx.moveTo(x1, y1); ctx.lineTo(x1 + S.wind*26*s, y1 + d.len*s);
+  }
+  ctx.stroke();
+
+  // Snow flakes
+  const sn = Math.round(FLAKES.length * S.snow);
+  ctx.fillStyle = 'rgba(248,250,252,0.82)';
+  for(let i=0;i<sn;i++){
+    const f = FLAKES[i];
+    if(S.playing){ f.y = (f.y + dt*f.spd)%1; f.x = (f.x + dt*(S.wind*0.16 + Math.sin(t*1.5+f.ph)*0.03) + 1)%1; }
+    ctx.beginPath(); ctx.arc(f.x*w, f.y*h, f.r*s, 0, Math.PI*2); ctx.fill();
+  }
+}
+
+applyAspect("16:9");
+bindUI();
+if(typeof onInit === 'function') onInit();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

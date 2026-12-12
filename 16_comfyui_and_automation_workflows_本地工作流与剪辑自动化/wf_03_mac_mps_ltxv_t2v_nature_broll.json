@@ -1,0 +1,164 @@
+{
+  "last_node_id": 11,
+  "last_link_id": 14,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [40, 80],
+      "size": [340, 98],
+      "properties": {"Node name for S&R": "CheckpointLoaderSimple"},
+      "widgets_values": ["LTXV/ltx-video-2b-v0.9.5.safetensors"],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0},
+        {"name": "CLIP", "type": "CLIP", "links": null, "slot_index": 1},
+        {"name": "VAE", "type": "VAE", "links": [10], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [40, 220],
+      "size": [340, 82],
+      "properties": {"Node name for S&R": "CLIPLoader"},
+      "widgets_values": ["t5xxl_fp16.safetensors", "ltxv"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [2, 3], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [430, 80],
+      "size": [420, 150],
+      "title": "正向提示词（直连T5，已摘除高风险Florence-2增强节点）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 2}],
+      "widgets_values": ["Slow aerial drone camera gliding smoothly forward over a misty emerald mountain waterfall plunging into a crystal jade pool, white mist rising slowly through warm dawn sunbeams, natural cinema photography, strictly no people, no humans, no text, no watermark."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [430, 270],
+      "size": [420, 100],
+      "title": "负向提示词",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["low quality, worst quality, deformed, jittery, morphing, people, humans, faces, text, watermark, subtitle, logo"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "LTXVConditioning",
+      "pos": [890, 80],
+      "size": [240, 78],
+      "properties": {"Node name for S&R": "LTXVConditioning"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 4},
+        {"name": "negative", "type": "CONDITIONING", "link": 5}
+      ],
+      "widgets_values": [24.0],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [6], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [7], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 6,
+      "type": "EmptyLTXVLatentVideo",
+      "pos": [430, 410],
+      "size": [320, 130],
+      "title": "帧数 8k+1（97帧≈4s@24fps），宽高32倍数",
+      "properties": {"Node name for S&R": "EmptyLTXVLatentVideo"},
+      "widgets_values": [768, 512, 97, 1],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [8, 14], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "LTXVScheduler",
+      "pos": [890, 200],
+      "size": [260, 154],
+      "properties": {"Node name for S&R": "LTXVScheduler"},
+      "inputs": [{"name": "latent", "type": "LATENT", "link": 14}],
+      "widgets_values": [25, 2.05, 0.95, true, 0.1],
+      "outputs": [{"name": "SIGMAS", "type": "SIGMAS", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "KSamplerSelect",
+      "pos": [890, 390],
+      "size": [260, 58],
+      "properties": {"Node name for S&R": "KSamplerSelect"},
+      "widgets_values": ["euler"],
+      "outputs": [{"name": "SAMPLER", "type": "SAMPLER", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "SamplerCustom",
+      "pos": [1200, 80],
+      "size": [320, 230],
+      "properties": {"Node name for S&R": "SamplerCustom"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 6},
+        {"name": "negative", "type": "CONDITIONING", "link": 7},
+        {"name": "sampler", "type": "SAMPLER", "link": 12},
+        {"name": "sigmas", "type": "SIGMAS", "link": 11},
+        {"name": "latent_image", "type": "LATENT", "link": 8}
+      ],
+      "widgets_values": [true, 77421908, "randomize", 3.0],
+      "outputs": [
+        {"name": "output", "type": "LATENT", "links": [9], "slot_index": 0},
+        {"name": "denoised_output", "type": "LATENT", "links": null, "slot_index": 1}
+      ]
+    },
+    {
+      "id": 10,
+      "type": "VAEDecode",
+      "pos": [1560, 80],
+      "size": [210, 46],
+      "properties": {"Node name for S&R": "VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 9},
+        {"name": "vae", "type": "VAE", "link": 10}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "VHS_VideoCombine",
+      "pos": [1810, 80],
+      "size": [340, 260],
+      "properties": {"Node name for S&R": "VHS_VideoCombine"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 13}],
+      "widgets_values": [24, 0, "mac_mps_ltxv_t2v_broll", "video/h264-mp4", false, true, "yuv420p", 18]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 9, 0, "MODEL"],
+    [2, 2, 0, 3, 0, "CLIP"],
+    [3, 2, 0, 4, 0, "CLIP"],
+    [4, 3, 0, 5, 0, "CONDITIONING"],
+    [5, 4, 0, 5, 1, "CONDITIONING"],
+    [6, 5, 0, 9, 1, "CONDITIONING"],
+    [7, 5, 1, 9, 2, "CONDITIONING"],
+    [8, 6, 0, 9, 5, "LATENT"],
+    [9, 9, 0, 10, 0, "LATENT"],
+    [10, 1, 2, 10, 1, "VAE"],
+    [11, 7, 0, 9, 4, "SIGMAS"],
+    [12, 8, 0, 9, 3, "SAMPLER"],
+    [13, 10, 0, 11, 0, "IMAGE"],
+    [14, 6, 0, 7, 0, "LATENT"]
+  ],
+  "groups": [
+    {
+      "title": "Mac Apple Silicon (MPS) LTX-Video 0.9.5 文生自然空镜视频（零Florence-2/零CUDA依赖）",
+      "bounding": [20, 20, 2150, 540],
+      "color": "#2f5d50"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Apple Silicon MPS-native LTX-Video 0.9.5 (2B) for >=16GB unified memory; uses t5xxl_fp16.safetensors with direct T5 conditioning."
+  },
+  "version": 0.4
+}

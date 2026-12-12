@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "26_recipe_10_edit",
+  "file_name": "recipe_10.edit.json",
+  "relative_path": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_10.edit.json",
+  "category": "26_ai_auto_edit_engine",
+  "subcategory": "declarative_edit_recipes",
+  "asset_type": "edit_timeline_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可一键渲染 AI 剪辑配方「自然慢生活疗愈空镜（9:16 竖屏）」（9:16，3 镜 / 1 叠层，约 15.0s）：晨光森林、蔚蓝海岸与溪谷慢镜柔和溶解，配清新木吉他民谣与山林鸟鸣自然白噪音。",
+  "summary_en": "Ready-to-render AI edit recipe 'Healing Slow-Life Nature Vignette (9:16)' (9:16, 3 shots, 1 overlays, ~15.0s): Gentle slow-life vertical vignette dissolving across sunlit forests, coastal waves, and mossy streams with acoustic folk score and birdsong.",
+  "ai_director_notes_zh": "可直接交给 ai_timeline_renderer.py 渲染，或替换 shots 中的镜头素材路径复用其转场节奏、LUT 与 4 轨混音架构（适配 9:16）。",
+  "when_to_use_zh": "制作 healing_lifestyle_9x16 / 9:16 成品短视频、片头或分镜样片时一键套用。",
+  "avoid_when_zh": "画幅锁定为 9:16，若目标画幅不同请同步替换对应画幅素材并更新 canvas。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["一键出片", "声明式配方", "healing_lifestyle_9x16"],
+  "scene_tags": ["9:16", "镜头配方", "多轨混音", "自动剪辑"],
+  "genre_fit": ["healing_lifestyle_9x16", "short_drama_9x16", "ai_pipeline"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -14.0,
+    "ffmpeg_snippet": "python 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_10.edit.json --out /tmp/recipe_10_healing_slow_life.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2491,
+    "recipe_id": "recipe_10_healing_slow_life",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "duration_sec": 15.0,
+    "shot_count": 3,
+    "overlay_count": 1,
+    "sfx_count": 0,
+    "has_global_lut": true,
+    "has_subtitles": false
+  }
+}

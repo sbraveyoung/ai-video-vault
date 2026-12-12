@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 131 · 电影级色彩和谐轮与 33³ 3D LUT 生成室 (.cube + Palette JSON) · Color Harmony Palette & LUT Studio</title>
+<style>
+:root{--bg:#07090f;--p:#111521;--ln:#232c42;--t:#e6edf8;--m:#8999b8;--a:#38bdf8;--g:#f59e0b;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:var(--bg);color:var(--t);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--p);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.16);color:var(--a);border:1px solid rgba(56,189,248,.4)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#192235;color:var(--t);border:1px solid #2d3b58;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--a);background:#24314c}
+button.primary{background:linear-gradient(135deg,#0284c7,#d97706);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:325px 1fr;min-height:0}
+aside{background:var(--p);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:#0c101b;border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:7px}
+.card h3{font-size:11px;color:var(--g);letter-spacing:.7px;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:98px 1fr 44px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--m)}.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range]{width:100%;accent-color:var(--g)}
+select{background:#151d2e;color:var(--t);border:1px solid #2a3752;border-radius:6px;padding:4px 6px;font-size:12px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:5px}.presets button{font-size:11px;padding:5px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.top-grid{display:grid;grid-template-columns:270px 1fr;gap:8px;min-height:0;flex:1}
+.box{background:#090d16;border:1px solid var(--ln);border-radius:11px;padding:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;overflow:hidden}
+#wheel{cursor:crosshair;max-width:100%}
+#gradeCv{width:100%;height:100%;max-height:460px;object-fit:contain;border-radius:6px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sw{background:var(--p);border:1px solid var(--ln);border-radius:8px;padding:7px;display:flex;align-items:center;gap:8px;font-family:monospace;font-size:11.5px}
+.sw i{width:26px;height:26px;border-radius:6px;display:inline-block;border:1px solid rgba(255,255,255,.2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 131 · 电影级色彩和谐轮与 33³ 3D LUT 生成室</span>
+    <span class="tag">标准 Adobe / FFmpeg lut3d · 35,937 三元组 .cube 直出</span>
+  </div>
+  <div class="btns">
+    <button id="btnCube" class="primary">⬇ 导出标准 33³ .cube LUT</button>
+    <button id="btnJson" class="ok">⬇ 导出色彩配方 JSON</button>
+    <button id="btnPng">⬇ 导出调色对照图 PNG</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>四大电影和谐色盘 <span>CINEMA HARMONIES</span></h3>
+      <div class="presets">
+        <button data-p="tealOrange">青橙好莱坞大片</button>
+        <button data-p="nocturne">暗夜冷蓝霓虹金</button>
+        <button data-p="triad">复古胶片三色组</button>
+        <button data-p="jade">国风青黛暖朱砂</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>色环几何规则 <span>COLOR HARMONY</span></h3>
+      <div class="row"><label>和谐法则</label><select id="rule">
+        <option value="comp">Complementary 互补 (180°)</option>
+        <option value="split">Split-Comp 分裂互补 (150°)</option>
+        <option value="triad">Film Triad 三等分 (120°)</option>
+        <option value="analog">Analogous 邻近色 (40°)</option>
+      </select><span>RULE</span></div>
+      <div class="row"><label>暗部色相 Hue</label><input id="hue" type="range" min="0" max="360" step="1" value="198"><span id="vHue">198°</span></div>
+      <div class="row"><label>冷暖分离强度</label><input id="splitAmt" type="range" min="0" max="1" step="0.02" value="0.56"><span id="vSpl">56%</span></div>
+    </div>
+    <div class="card">
+      <h3>影调曲线与密度 <span>TONE CURVE</span></h3>
+      <div class="row"><label>S 曲线对比度</label><input id="contrast" type="range" min="0.7" max="1.6" step="0.02" value="1.18"><span id="vCon">1.18</span></div>
+      <div class="row"><label>整体饱和度</label><input id="sat" type="range" min="0.4" max="1.6" step="0.02" value="1.12"><span id="vSat">1.12</span></div>
+      <div class="row"><label>暗部胶片抬灰</label><input id="fade" type="range" min="0" max="0.14" step="0.005" value="0.025"><span id="vFad">2.5%</span></div>
+      <div class="row"><label>中间调偏移</label><input id="gamma" type="range" min="0.75" max="1.35" step="0.02" value="0.98"><span id="vGam">0.98</span></div>
+      <div class="row"><label>左右分屏对比</label><input id="wipe" type="range" min="0" max="100" step="1" value="50"><span id="vWip">50%</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="top-grid">
+      <div class="box">
+        <canvas id="wheel" width="248" height="248"></canvas>
+        <div style="font-size:11px;color:var(--m);font-family:monospace">点击或拖动色轮旋转主暗部色相</div>
+      </div>
+      <div class="box">
+        <canvas id="gradeCv" width="840" height="460"></canvas>
+      </div>
+    </div>
+    <div class="swatches" id="swatchBar"></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const PRESETS={
+  tealOrange:{rule:'comp',hue:198,splitAmt:0.62,contrast:1.2,sat:1.15,fade:0.02,gamma:0.96},
+  nocturne:{rule:'split',hue:220,splitAmt:0.55,contrast:1.26,sat:1.05,fade:0.015,gamma:0.92},
+  triad:{rule:'triad',hue:175,splitAmt:0.46,contrast:1.14,sat:1.08,fade:0.045,gamma:1.02},
+  jade:{rule:'comp',hue:168,splitAmt:0.52,contrast:1.12,sat:0.96,fade:0.035,gamma:1.0}
+};
+const clamp01=x=>x<0?0:(x>1?1:x);
+function hsl2rgb(h,s,l){
+  h=((h%360)+360)%360/360;
+  const q=l<0.5?l*(1+s):l+s-l*s,p=2*l-q;
+  const f=t=>{t=(t+1)%1;return t<1/6?p+(q-p)*6*t:t<0.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p;};
+  return [f(h+1/3),f(h),f(h-1/3)];
+}
+const rgbHex=c=>'#'+c.map(v=>Math.round(clamp01(v)*255).toString(16).padStart(2,'0')).join('');
+function getHarmonyColors(){
+  const h=+$('hue').value,r=$('rule').value;
+  const offs=r==='comp'?[0,180,20,200]:r==='split'?[0,150,210,30]:r==='triad'?[0,120,240,60]:[0,38,-38,180];
+  return offs.map((d,i)=>hsl2rgb(h+d,i===0?0.78:0.82,i===0?0.42:0.58));
+}
+function applyGrade(r,g,b,cols){
+  const con=+$('contrast').value,sat=+$('sat').value,fade=+$('fade').value,gam=+$('gamma').value,sp=+$('splitAmt').value;
+  // Gamma & S-curve contrast
+  let R=Math.pow(clamp01(r),1/gam),G=Math.pow(clamp01(g),1/gam),B=Math.pow(clamp01(b),1/gam);
+  const scurve=v=>clamp01(0.5+(v-0.5)*con+(v*(1-v)*(v-0.5))*(con-1)*1.4);
+  R=scurve(R);G=scurve(G);B=scurve(B);
+  const lum=0.2126*R+0.7152*G+0.0722*B;
+  // Split-tone shadow (cols[0]) -> highlight (cols[1]) + midtone nudge (cols[2])
+  const wSh=Math.pow(1-lum,1.7)*sp*0.42;
+  const wHi=Math.pow(lum,1.5)*sp*0.42;
+  const wMid=4*lum*(1-lum)*sp*0.14;
+  R=R*(1-wSh-wHi-wMid)+cols[0][0]*wSh+cols[1][0]*wHi+cols[2][0]*wMid;
+  G=G*(1-wSh-wHi-wMid)+cols[0][1]*wSh+cols[1][1]*wHi+cols[2][1]*wMid;
+  B=B*(1-wSh-wHi-wMid)+cols[0][2]*wSh+cols[1][2]*wHi+cols[2][2]*wMid;
+  // Saturation
+  const l2=0.2126*R+0.7152*G+0.0722*B;
+  R=l2+(R-l2)*sat;G=l2+(G-l2)*sat;B=l2+(B-l2)*sat;
+  // Matte fade black-point lift
+  R=fade+R*(1-fade*0.85);G=fade+G*(1-fade*0.85);B=fade+B*(1-fade*0.85);
+  return [clamp01(R),clamp01(G),clamp01(B)];
+}
+function drawWheel(cols){
+  const cv=$('wheel'),ctx=cv.getContext('2d'),W=cv.width,cx=W/2,cy=W/2,rad=W*0.44;
+  ctx.clearRect(0,0,W,W);
+  for(let a=0;a<360;a+=2){
+    ctx.beginPath();ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,rad,(a-1)*Math.PI/180,(a+2)*Math.PI/180);
+    ctx.fillStyle=`hsl(${a},80%,52%)`;ctx.fill();
+  }
+  ctx.beginPath();ctx.arc(cx,cy,rad*0.46,0,Math.PI*2);ctx.fillStyle='#090d16';ctx.fill();
+  const h=+$('hue').value,r=$('rule').value;
+  const offs=r==='comp'?[0,180]:r==='split'?[0,150,210]:r==='triad'?[0,120,240]:[0,38,-38];
+  ctx.strokeStyle='#fff';ctx.lineWidth=1.6;ctx.beginPath();
+  offs.forEach((d,i)=>{
+    const ang=((h+d)*Math.PI)/180,px=cx+Math.cos(ang)*rad*0.74,py=cy+Math.sin(ang)*rad*0.74;
+    i?ctx.lineTo(px,py):ctx.moveTo(px,py);
+  });
+  ctx.closePath();ctx.stroke();
+  offs.forEach((d,i)=>{
+    const ang=((h+d)*Math.PI)/180,px=cx+Math.cos(ang)*rad*0.74,py=cy+Math.sin(ang)*rad*0.74;
+    ctx.fillStyle=rgbHex(cols[i]);ctx.beginPath();ctx.arc(px,py,i===0?10:7.5,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+  });
+}
+function renderPreview(){
+  $('vHue').textContent=$('hue').value+'°';$('vSpl').textContent=Math.round(+$('splitAmt').value*100)+'%';
+  $('vCon').textContent=(+$('contrast').value).toFixed(2);$('vSat').textContent=(+$('sat').value).toFixed(2);
+  $('vFad').textContent=(+$('fade').value*100).toFixed(1)+'%';$('vGam').textContent=(+$('gamma').value).toFixed(2);
+  $('vWip').textContent=$('wipe').value+'%';
+  const cols=getHarmonyColors();
+  drawWheel(cols);
+  const labels=['SHADOW 暗部','HIGHLIGHT 高光','MIDTONE 中灰','ACCENT 辅色'];
+  $('swatchBar').innerHTML=cols.map((c,i)=>`<div class="sw"><i style="background:${rgbHex(c)}"></i><div><div style="color:var(--m);font-size:10px">${labels[i]}</div><b>${rgbHex(c).toUpperCase()}</b></div></div>`).join('');
+  // Render procedural cinema test chart + sky/architecture ramp with live before/after wipe
+  const cv=$('gradeCv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  const img=ctx.createImageData(W,H),d=img.data,splitX=Math.round((+$('wipe').value/100)*W);
+  for(let y=0;y<H;y++){
+    const ny=y/H;
+    for(let x=0;x<W;x++){
+      const nx=x/W;
+      let r,g,b;
+      if(ny<0.62){
+        // Procedural twilight sky + glowing sun disc + mountain silhouette geometry (zero people)
+        const sun=Math.exp(-Math.hypot((nx-0.68)*1.5,ny-0.28)*4.5);
+        const ridge=0.44+0.07*Math.sin(nx*9.0)+0.04*Math.cos(nx*21.0);
+        if(ny>ridge){r=0.10+0.12*(1-ny);g=0.11+0.11*(1-ny);b=0.14+0.12*(1-ny);}
+        else{r=0.15+0.68*ny+sun*0.75;g=0.22+0.44*ny+sun*0.58;b=0.45+0.25*(1-ny)+sun*0.32;}
+      }else if(ny<0.82){
+        // 12-hue saturation chart
+        const c=hsl2rgb(nx*360,0.72,0.5);r=c[0];g=c[1];b=c[2];
+      }else{
+        // 16-step grayscale exposure ramp
+        const st=Math.floor(nx*16)/15;r=st;g=st;b=st;
+      }
+      if(x>=splitX){const o=applyGrade(r,g,b,cols);r=o[0];g=o[1];b=o[2];}
+      const p=(y*W+x)*4;
+      d[p]=clamp01(r)*255;d[p+1]=clamp01(g)*255;d[p+2]=clamp01(b)*255;d[p+3]=255;
+    }
+  }
+  ctx.putImageData(img,0,0);
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(splitX,0);ctx.lineTo(splitX,H);ctx.stroke();
+  ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(10,10,92,22);ctx.fillRect(W-118,10,108,22);
+  ctx.fillStyle='#cbd5e1';ctx.font='700 11px monospace';ctx.fillText('ORIGINAL',18,25);
+  ctx.fillStyle='#34d399';ctx.fillText('33³ LUT GRADED',W-110,25);
+}
+function exportCube(){
+  const cols=getHarmonyColors(),N=33,lines=['TITLE "Studio 131 Color Harmony 33x33x33 LUT"','LUT_3D_SIZE 33','DOMAIN_MIN 0.0 0.0 0.0','DOMAIN_MAX 1.0 1.0 1.0'];
+  for(let b=0;b<N;b++){
+    const fb=b/(N-1);
+    for(let g=0;g<N;g++){
+      const fg=g/(N-1);
+      for(let r=0;r<N;r++){
+        const [or,og,ob]=applyGrade(r/(N-1),fg,fb,cols);
+        lines.push(`${or.toFixed(6)} ${og.toFixed(6)} ${ob.toFixed(6)}`);
+      }
+    }
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain'}));
+  a.download=`studio_131_${$('rule').value}_h${$('hue').value}_33.cube`;a.click();
+}
+let dragging=false;
+function pickWheel(e){
+  const rc=$('wheel').getBoundingClientRect();
+  const dx=e.clientX-rc.left-rc.width/2,dy=e.clientY-rc.top-rc.height/2;
+  const deg=(Math.round((Math.atan2(dy,dx)*180)/Math.PI)+360)%360;
+  $('hue').value=deg;renderPreview();
+}
+$('wheel').onmousedown=e=>{dragging=true;pickWheel(e);};
+window.addEventListener('mousemove',e=>{if(dragging)pickWheel(e);});
+window.addEventListener('mouseup',()=>dragging=false);
+$('btnCube').onclick=exportCube;
+$('btnPng').onclick=()=>$('gradeCv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='studio_131_lut_preview.png';a.click();});
+$('btnJson').onclick=()=>{
+  const cols=getHarmonyColors();
+  const cfg={studio:'studio_131',lut_size:33,rule:$('rule').value,hue_deg:+$('hue').value,split_strength:+$('splitAmt').value,contrast:+$('contrast').value,saturation:+$('sat').value,fade:+$('fade').value,gamma:+$('gamma').value,palette_hex:cols.map(rgbHex)};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}));a.download='studio_131_palette_lut.json';a.click();
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);renderPreview();
+});
+['rule','hue','splitAmt','contrast','sat','fade','gamma','wipe'].forEach(id=>$(id).addEventListener('input',renderPreview));
+renderPreview();
+</script>
+</body>
+</html>

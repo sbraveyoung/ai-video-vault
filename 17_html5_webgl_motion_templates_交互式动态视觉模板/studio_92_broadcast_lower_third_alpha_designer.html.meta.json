@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_92",
+  "file_name": "studio_92_broadcast_lower_third_alpha_designer.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_92_broadcast_lower_third_alpha_designer.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 交互式视觉工作室《Studio 92 · 广播级透明通道人名条/字幕条设计台 · Broadcast Lower-Third Studio》：广播级透明通道人名条与章节信息条设计台，内置 6 套视觉主题与入场/停留/退场时序滑块，实时标注像素级 primary_text_bbox_px 并直出透明 WebM/PNG。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 92 · 广播级透明通道人名条/字幕条设计台 · Broadcast Lower-Third Studio): Broadcast-grade transparent lower-third ribbon studio featuring 6 visual themes, in/hold/out animation timing sliders, pixel-exact primary_text_bbox_px overlay readout and alpha WebM/PNG export.",
+  "ai_director_notes_zh": "内置 13 个调参控件与 5 个操作按钮（如：重播入场动效, 安全框显示: 开, 导出 BBox JSON, 导出透明 PNG, 录制透明 WebM），支持 Transparent VP9 WebM, RGBA Alpha PNG, BBox Layout JSON。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 92 · 广播级透明通道人名条/字幕条设计台 · Broadcast Lower-Third Studio」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["广播包装", "信息清晰", "零CDN离线"],
+  "scene_tags": ["字幕条", "人物/章节铭牌", "RGBA透明叠层"],
+  "genre_fit": ["科普解说", "财经访谈", "纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_92_broadcast_lower_third_alpha_designer.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12884,
+    "line_count": 272,
+    "html_title": "Studio 92 · 广播级透明通道人名条/字幕条设计台 · Broadcast Lower-Third Studio",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 13,
+    "button_count": 5,
+    "sample_buttons": ["重播入场动效", "安全框显示: 开", "导出 BBox JSON", "导出透明 PNG", "录制透明 WebM"],
+    "export_capabilities": ["Transparent VP9 WebM", "RGBA Alpha PNG", "BBox Layout JSON"]
+  }
+}

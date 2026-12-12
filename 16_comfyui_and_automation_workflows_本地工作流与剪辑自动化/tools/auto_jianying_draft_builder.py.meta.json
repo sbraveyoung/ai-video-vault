@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_auto_jianying_draft_builder_py_0176",
+  "file_name": "auto_jianying_draft_builder.py",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/auto_jianying_draft_builder.py",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Python 剪辑自动化 CLI 工具 `auto_jianying_draft_builder.py`：支持 `--from-edit-json`（委托 `26_/ai_nle_project_exporter.py` 一键导出剪映/FCPXML/OTIO）及传统 `--broll/--transition/--bgm/--sfx` 参数生成可导入剪映/CapCut 草稿。",
+  "summary_en": "Python editing automation CLI (auto_jianying_draft_builder.py): generates importable JianYing/CapCut drafts (and optional FCPXML 1.10 / OTIO via --from-edit-json delegating to 26_/ai_nle_project_exporter.py) while retaining full backward compatibility with --broll/--transition/--bgm/--sfx.",
+  "ai_director_notes_zh": "核心函数：probe_media, _uid, build_draft, _load_nle_exporter, export_from_edit_json, main；支持 --from-edit-json、--export-format（jianying|fcpxml|otio|all）、--root 及全部传统参数 --name, --out-dir, --broll, --transition, --bgm, --sfx, --aspect, --clip-sec。",
+  "when_to_use_zh": "需要命令行批量自动化执行 `auto_jianying_draft_builder` 对应后期工序（Ken Burns、安全区封面、响度标准化、自动闪避、剪映草稿等）时调用。",
+  "avoid_when_zh": "调用前务必先运行 `--help` 确认必填输入输出路径，避免覆盖原始母带文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/auto_jianying_draft_builder.py' --help  # Key flags: --name --out-dir --broll --transition --bgm --sfx"
+  },
+  "measured_tech": {
+    "file_size_bytes": 13042,
+    "line_count": 338,
+    "docstring_summary": "Generate an importable JianYing / CapCut draft skeleton (`draft_content.json` +",
+    "cli_flags": [
+      "--name",
+      "--out-dir",
+      "--from-edit-json",
+      "--export-format",
+      "--root",
+      "--broll",
+      "--transition",
+      "--bgm",
+      "--sfx",
+      "--aspect",
+      "--clip-sec"
+    ],
+    "top_functions": ["probe_media", "_uid", "build_draft", "_load_nle_exporter", "export_from_edit_json", "main"]
+  }
+}

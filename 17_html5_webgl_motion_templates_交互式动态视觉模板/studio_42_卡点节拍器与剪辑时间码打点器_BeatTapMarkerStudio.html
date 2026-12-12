@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>卡点节拍器与剪辑时间码打点器 · Beat Tap &amp; Marker Studio</title>
+<style>
+  :root{--bg:#07090e;--card:rgba(13,18,30,.85);--border:rgba(255,255,255,.13);--text:#eef3fb;--muted:#93a2b8;--accent:#38bdf8;--ok:#34d399;--warn:#f59e0b;--danger:#f43f5e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:radial-gradient(circle at 25% 0%,#131b31 0%,#06080d 72%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;overflow:hidden}
+  .app{display:flex;flex-direction:column;height:100vh;padding:14px 16px;gap:11px}
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 15px;border-radius:14px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(16px)}
+  .title{font-size:15.5px;font-weight:700}
+  .sub{font-size:11px;color:var(--muted);margin-top:2px}
+  .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .btn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:9px;padding:7px 11px;font-size:11.5px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,transform .08s}
+  .btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)}
+  .btn:active{transform:scale(.97)}
+  .btn.active{background:rgba(56,189,248,.24);border-color:var(--accent);color:#e0f2fe}
+  .btn-pri{background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:rgba(255,255,255,.25)}
+  .btn-pri.playing{background:linear-gradient(135deg,#e11d48,#f97316)}
+  .btn-ok{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.4);color:#a7f3d0}
+  .btn-tap{background:linear-gradient(135deg,#f59e0b,#ef4444);border-color:rgba(255,255,255,.3);color:#fff;padding:10px 18px;font-size:13px;font-weight:800;min-width:170px}
+  .controls{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px}
+  @media(max-width:960px){.controls{grid-template-columns:1fr 1fr}}
+  .card{padding:11px 13px;border-radius:14px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(16px)}
+  .lrow{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#cbd5e1;margin-bottom:6px}
+  .val{color:#7dd3fc;font-variant-numeric:tabular-nums;font-weight:700}
+  .big-bpm{font-size:28px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  input[type="range"]{width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.15);outline:none;-webkit-appearance:none}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#38bdf8;border:2px solid #fff;cursor:pointer}
+  .tl-card{padding:11px 14px;border-radius:14px;background:var(--card);border:1px solid var(--border)}
+  .tl-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;font-size:11.5px;color:var(--muted)}
+  .beats{display:flex;gap:6px;align-items:center}
+  .led{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.14);transition:background .06s,transform .06s}
+  .led.on{background:#38bdf8;transform:scale(1.25);box-shadow:0 0 10px #38bdf8}
+  .led.acc.on{background:#f59e0b;box-shadow:0 0 12px #f59e0b}
+  #tlCanvas{display:block;width:100%;height:152px;border-radius:9px;background:#05080f;border:1px solid rgba(255,255,255,.08);cursor:crosshair}
+  .list-wrap{flex:1;min-height:0;overflow:auto;border-radius:14px;background:var(--card);border:1px solid var(--border)}
+  .list-wrap::-webkit-scrollbar{width:6px}
+  .list-wrap::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
+  table{width:100%;border-collapse:collapse}
+  thead th{position:sticky;top:0;background:#0e1424;color:#b8c7dd;font-size:11px;text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.12)}
+  tbody td{padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px;font-variant-numeric:tabular-nums}
+  .in{width:100%;background:rgba(5,8,15,.72);color:var(--text);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:4px 8px;font-size:12px;outline:none}
+  .in:focus{border-color:var(--accent)}
+  .tc{color:#7dd3fc;font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <div class="title">卡点节拍器与剪辑时间码打点器</div>
+      <div class="sub">Beat Tap &amp; Marker Studio · 空格测速/打点 / 高精度节拍音轨 / FCPXML·SRT·JSON 导出</div>
+    </div>
+    <div class="acts">
+      <button id="playBtn" class="btn btn-pri" type="button">▶ 播放节拍器</button>
+      <button id="dropBtn" class="btn" type="button">+ 当前位置打点 (M)</button>
+      <button id="muteBtn" class="btn active" type="button">节拍音：开</button>
+      <button id="expFcp" class="btn btn-ok" type="button">导出 .FCPXML</button>
+      <button id="expSrt" class="btn btn-ok" type="button">导出 .SRT</button>
+      <button id="expJson" class="btn btn-ok" type="button">导出 .JSON</button>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div style="flex:1">
+        <div class="lrow"><span>速度 BPM (60–180)</span><span class="big-bpm" id="bpmNum">120</span></div>
+        <input id="bpmRange" type="range" min="60" max="180" step="1" value="120">
+      </div>
+      <button id="tapBtn" class="btn btn-tap" type="button">TAP 测速 / 空格敲击</button>
+    </div>
+
+    <div class="card">
+      <div class="lrow"><span>拍号 Time Signature</span><span class="val" id="sigVal">4/4</span></div>
+      <div class="seg" id="sigBtns">
+        <button class="btn active" data-sig="4/4" type="button">4/4</button>
+        <button class="btn" data-sig="3/4" type="button">3/4</button>
+        <button class="btn" data-sig="6/8" type="button">6/8</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lrow"><span>工程帧率 FPS</span><span class="val" id="fpsVal">30 fps</span></div>
+      <div class="seg4" id="fpsBtns">
+        <button class="btn" data-fps="24" type="button">24</button>
+        <button class="btn" data-fps="25" type="button">25</button>
+        <button class="btn active" data-fps="30" type="button">30</button>
+        <button class="btn" data-fps="60" type="button">60</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="lrow"><span>时间轴小节 &amp; 吸附</span><span class="val" id="durVal">16.00s</span></div>
+      <div class="seg4" id="barBtns">
+        <button class="btn" data-b="4" type="button">4小节</button>
+        <button class="btn active" data-b="8" type="button">8小节</button>
+        <button class="btn" data-b="16" type="button">16小节</button>
+        <button id="snapBtn" class="btn active" type="button">吸附开</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-card">
+    <div class="tl-head">
+      <span id="tlStatus">点击下方节拍网格可自由添加打点；按 <strong>空格键</strong> 测速（播放时按 <strong>M</strong> 或点击画布实时打点）</span>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="tc" id="tcReadout">00:00:00:00</span>
+        <div class="beats" id="beatLeds"></div>
+        <button id="autoFill" class="btn" style="padding:4px 8px;font-size:11px" type="button">自动填充重拍</button>
+        <button id="clearMk" class="btn" style="padding:4px 8px;font-size:11px" type="button">清空打点</button>
+      </div>
+    </div>
+    <canvas id="tlCanvas"></canvas>
+  </section>
+
+  <main class="list-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:66px">序号</th>
+          <th style="width:104px">秒数 (s)</th>
+          <th style="width:136px">SMPTE 时间码</th>
+          <th style="width:94px">帧号 Frame</th>
+          <th style="width:96px">小节.拍</th>
+          <th>剪辑打点标签</th>
+          <th style="width:74px">操作</th>
+        </tr>
+      </thead>
+      <tbody id="mkBody"></tbody>
+    </table>
+  </main>
+</div>
+
+<script>
+(() => {
+  const S = {bpm:120, sig:'4/4', beatsPerBar:4, fps:30, bars:8, snap:true, muted:false};
+  let markers = [];
+  let actx = null, playing = false, startAudioT = 0, playhead = 0, schedTimer = 0, nextBeatIdx = 0, activeBeat = -1;
+  let tapTimes = [];
+
+  const cv = document.getElementById('tlCanvas');
+  const ctx = cv.getContext('2d');
+  const pad2 = n => String(Math.floor(n)).padStart(2, '0');
+  const pad3 = n => String(Math.floor(n)).padStart(3, '0');
+
+  function beatSec() { return S.sig === '6/8' ? (60 / S.bpm) * 0.5 : (60 / S.bpm); }
+  function totalBeats() { return S.bars * S.beatsPerBar; }
+  function totalSec() { return totalBeats() * beatSec(); }
+
+  function fmtSMPTE(sec) {
+    const framesTotal = Math.round(Math.max(0, sec) * S.fps);
+    const ff = framesTotal % S.fps;
+    const totalS = Math.floor(framesTotal / S.fps);
+    const ss = totalS % 60, mm = Math.floor(totalS / 60) % 60, hh = Math.floor(totalS / 3600);
+    return `${pad2(hh)}:${pad2(mm)}:${pad2(ss)}:${pad2(ff)}`;
+  }
+  function fmtSRT(sec) {
+    const ms = Math.round(Math.max(0, sec) * 1000);
+    const h = Math.floor(ms/3600000), m = Math.floor((ms%3600000)/60000), s = Math.floor((ms%60000)/1000);
+    return `${pad2(h)}:${pad2(m)}:${pad2(s)},${pad3(ms%1000)}`;
+  }
+  function barBeatOf(sec) {
+    const b = sec / beatSec();
+    const bar = Math.floor(b / S.beatsPerBar) + 1;
+    const beat = (b % S.beatsPerBar) + 1;
+    return `${bar}.${beat.toFixed(1).replace(/\.0$/, '')}`;
+  }
+
+  function renderLeds() {
+    const box = document.getElementById('beatLeds');
+    box.innerHTML = '';
+    for (let i = 0; i < S.beatsPerBar; i++) {
+      const d = document.createElement('span');
+      d.className = 'led' + (i === 0 ? ' acc' : '') + (i === activeBeat ? ' on' : '');
+      box.appendChild(d);
+    }
+  }
+
+  function ensureAudio() {
+    if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; actx = new AC(); }
+    if (actx.state === 'suspended') actx.resume();
+  }
+
+  function playClick(time, accent) {
+    if (S.muted || !actx) return;
+    const osc = actx.createOscillator(), g = actx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(accent ? 1320 : 820, time);
+    osc.frequency.exponentialRampToValueAtTime(accent ? 660 : 420, time + 0.035);
+    g.gain.setValueAtTime(accent ? 0.34 : 0.18, time);
+    g.gain.exponentialRampToValueAtTime(0.0008, time + 0.055);
+    osc.connect(g); g.connect(actx.destination);
+    osc.start(time); osc.stop(time + 0.06);
+  }
+
+  function scheduler() {
+    if (!playing || !actx) return;
+    const bs = beatSec(), tb = totalBeats();
+    const elapsed = actx.currentTime - startAudioT;
+    if (elapsed >= totalSec()) {
+      startAudioT += totalSec();
+      nextBeatIdx = 0;
+    }
+    while (nextBeatIdx < tb) {
+      const bt = startAudioT + nextBeatIdx * bs;
+      if (bt > actx.currentTime + 0.12) break;
+      if (bt >= actx.currentTime - 0.02) playClick(bt, nextBeatIdx % S.beatsPerBar === 0);
+      nextBeatIdx++;
+    }
+  }
+
+  function togglePlay() {
+    ensureAudio();
+    const btn = document.getElementById('playBtn');
+    if (playing) {
+      playing = false; clearInterval(schedTimer); activeBeat = -1; renderLeds();
+      btn.textContent = '▶ 播放节拍器'; btn.classList.remove('playing');
+      return;
+    }
+    playing = true;
+    startAudioT = actx.currentTime;
+    nextBeatIdx = 0;
+    schedTimer = setInterval(scheduler, 25);
+    btn.textContent = '■ 停止节拍器'; btn.classList.add('playing');
+  }
+
+  function addMarker(sec, label) {
+    const dur = totalSec();
+    let t = Math.max(0, Math.min(dur - 0.01, sec));
+    if (S.snap) {
+      const grid = beatSec() * 0.5;
+      t = Math.round(t / grid) * grid;
+    }
+    const bb = barBeatOf(t);
+    const isAcc = Math.abs((t / beatSec()) % S.beatsPerBar) < 0.08;
+    markers.push({
+      id: Date.now() + Math.random(),
+      time: Number(t.toFixed(4)),
+      label: label || (isAcc ? `Bar ${bb} 重拍切点` : `Bar ${bb} 卡点`)
+    });
+    markers.sort((a, b) => a.time - b.time);
+    renderMarkers();
+  }
+
+  function renderMarkers() {
+    const body = document.getElementById('mkBody');
+    body.innerHTML = '';
+    markers.forEach((m, i) => {
+      const tr = document.createElement('tr');
+      const frame = Math.round(m.time * S.fps);
+      tr.innerHTML = `
+        <td>M${pad2(i + 1)}</td>
+        <td>${m.time.toFixed(3)}s</td>
+        <td class="tc">${fmtSMPTE(m.time)}</td>
+        <td>${frame}</td>
+        <td>${barBeatOf(m.time)}</td>
+        <td><input class="in" value="${m.label.replace(/"/g,'&quot;')}" data-i="${i}"></td>
+        <td><button class="btn" style="padding:3px 8px;font-size:11px" data-del="${i}" type="button">删除</button></td>`;
+      body.appendChild(tr);
+    });
+    body.querySelectorAll('input[data-i]').forEach(el => el.addEventListener('input', e => {
+      markers[Number(e.target.dataset.i)].label = e.target.value;
+    }));
+    body.querySelectorAll('[data-del]').forEach(btn => btn.addEventListener('click', () => {
+      markers.splice(Number(btn.dataset.del), 1); renderMarkers();
+    }));
+  }
+
+  function drawTimeline() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.max(320, cv.clientWidth), H = cv.clientHeight || 152;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    const padX = 18, topY = 26, botY = H - 22, pw = W - padX * 2;
+    const tb = totalBeats(), dur = totalSec();
+
+    for (let i = 0; i <= tb; i++) {
+      const x = padX + (i / tb) * pw;
+      const isBar = i % S.beatsPerBar === 0;
+      ctx.strokeStyle = isBar ? 'rgba(56,189,248,0.48)' : 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = isBar ? 1.6 : 1;
+      ctx.beginPath(); ctx.moveTo(x, isBar ? topY - 4 : topY + 12); ctx.lineTo(x, botY); ctx.stroke();
+      if (isBar && i < tb) {
+        const barNum = i / S.beatsPerBar + 1;
+        ctx.fillStyle = '#94a3b8'; ctx.font = '700 10.5px -apple-system,sans-serif'; ctx.textAlign = 'left';
+        ctx.fillText(`Bar ${barNum}`, x + 4, 15);
+        ctx.fillStyle = '#64748b'; ctx.font = '600 9.5px -apple-system,sans-serif';
+        ctx.fillText((i * beatSec()).toFixed(1) + 's', x + 4, H - 6);
+      }
+    }
+
+    // Markers
+    markers.forEach((m, idx) => {
+      if (m.time > dur) return;
+      const x = padX + (m.time / dur) * pw;
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(x, topY + 6); ctx.lineTo(x, botY); ctx.stroke();
+      ctx.fillStyle = '#10b981';
+      ctx.beginPath(); ctx.moveTo(x, topY + 16); ctx.lineTo(x - 6, topY + 4); ctx.lineTo(x + 6, topY + 4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#a7f3d0'; ctx.font = '700 9.5px -apple-system,sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('M' + (idx + 1), x, topY + 32 + (idx % 2) * 12);
+    });
+
+    // Playhead
+    const px = padX + (playhead / Math.max(0.001, dur)) * pw;
+    ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(px, topY - 8); ctx.lineTo(px, botY + 4); ctx.stroke();
+    ctx.fillStyle = '#f43f5e';
+    ctx.beginPath(); ctx.arc(px, topY - 8, 5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function loop() {
+    if (playing && actx) {
+      const dur = totalSec();
+      playhead = ((actx.currentTime - startAudioT) % dur + dur) % dur;
+      const bIdx = Math.floor(playhead / beatSec()) % S.beatsPerBar;
+      if (bIdx !== activeBeat) { activeBeat = bIdx; renderLeds(); }
+      document.getElementById('tcReadout').textContent = fmtSMPTE(playhead);
+    }
+    drawTimeline();
+    requestAnimationFrame(loop);
+  }
+
+  function tapTempo() {
+    const now = performance.now();
+    if (tapTimes.length && now - tapTimes[tapTimes.length - 1] > 2200) tapTimes = [];
+    tapTimes.push(now);
+    if (tapTimes.length > 6) tapTimes.shift();
+    if (tapTimes.length >= 2) {
+      let sum = 0;
+      for (let i = 1; i < tapTimes.length; i++) sum += tapTimes[i] - tapTimes[i - 1];
+      const bpm = Math.max(60, Math.min(180, Math.round(60000 / (sum / (tapTimes.length - 1)))));
+      setBPM(bpm);
+    }
+    if (playing) addMarker(playhead);
+  }
+
+  function setBPM(val) {
+    const oldPhase = playing ? (playhead / Math.max(0.001, totalSec())) : 0;
+    S.bpm = val;
+    document.getElementById('bpmNum').textContent = String(val);
+    document.getElementById('bpmRange').value = String(val);
+    document.getElementById('durVal').textContent = totalSec().toFixed(2) + 's';
+    if (playing && actx) {
+      playhead = oldPhase * totalSec();
+      startAudioT = actx.currentTime - playhead;
+      nextBeatIdx = Math.ceil(playhead / beatSec());
+    }
+  }
+
+  function dl(name, text, mime) {
+    const blob = new Blob([text], {type: mime});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  const xmlEsc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+  document.getElementById('expFcp').addEventListener('click', () => {
+    const totalFrames = Math.round(totalSec() * S.fps);
+    const mkXml = markers.map((m, i) => {
+      const fr = Math.round(m.time * S.fps);
+      return `            <marker start="${fr}/${S.fps}s" duration="1/${S.fps}s" value="${xmlEsc(m.label || 'Marker ' + (i+1))}"/>`;
+    }).join('\n');
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.9">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080p${S.fps}" frameDuration="1/${S.fps}s" width="1920" height="1080"/>
+  </resources>
+  <library>
+    <event name="BeatMarkers_${S.bpm}BPM">
+      <project name="BeatTap_${S.bpm}BPM_${S.sig.replace('/','-')}">
+        <sequence format="r1" duration="${totalFrames}/${S.fps}s" tcStart="0s" tcFormat="NDF">
+          <spine>
+            <gap name="BeatGuide_${S.bpm}BPM" offset="0s" start="0s" duration="${totalFrames}/${S.fps}s">
+${mkXml}
+            </gap>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>\n`;
+    dl(`beat_markers_${S.bpm}bpm_${S.fps}fps.fcpxml`, xml, 'application/xml;charset=utf-8');
+  });
+
+  document.getElementById('expSrt').addEventListener('click', () => {
+    const cues = markers.map((m, i) => `${i+1}\r\n${fmtSRT(m.time)} --> ${fmtSRT(m.time + Math.min(0.45, beatSec()*0.8))}\r\n[M${pad2(i+1)}] ${m.label}`);
+    dl(`beat_cues_${S.bpm}bpm.srt`, cues.join('\r\n\r\n') + '\r\n', 'text/plain;charset=utf-8');
+  });
+
+  document.getElementById('expJson').addEventListener('click', () => {
+    dl(`beat_markers_${S.bpm}bpm.json`, JSON.stringify({
+      bpm: S.bpm, timeSignature: S.sig, fps: S.fps, bars: S.bars, totalSec: Number(totalSec().toFixed(3)),
+      markers: markers.map((m, i) => ({index:i+1, timeSec:m.time, frame:Math.round(m.time*S.fps), timecode:fmtSMPTE(m.time), barBeat:barBeatOf(m.time), label:m.label}))
+    }, null, 2), 'application/json;charset=utf-8');
+  });
+
+  cv.addEventListener('click', e => {
+    const r = cv.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (e.clientX - r.left - 18) / Math.max(1, r.width - 36)));
+    addMarker(frac * totalSec());
+  });
+
+  document.getElementById('playBtn').addEventListener('click', togglePlay);
+  document.getElementById('tapBtn').addEventListener('click', tapTempo);
+  document.getElementById('dropBtn').addEventListener('click', () => addMarker(playhead));
+  document.getElementById('muteBtn').addEventListener('click', e => {
+    S.muted = !S.muted; e.target.classList.toggle('active', !S.muted);
+    e.target.textContent = S.muted ? '节拍音：关' : '节拍音：开';
+  });
+  document.getElementById('snapBtn').addEventListener('click', e => {
+    S.snap = !S.snap; e.target.classList.toggle('active', S.snap);
+    e.target.textContent = S.snap ? '吸附开' : '自由点';
+  });
+  document.getElementById('bpmRange').addEventListener('input', e => setBPM(Number(e.target.value)));
+  document.getElementById('sigBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-sig]'); if (!b) return;
+    S.sig = b.dataset.sig; S.beatsPerBar = parseInt(S.sig.split('/')[0], 10);
+    document.getElementById('sigVal').textContent = S.sig;
+    document.getElementById('durVal').textContent = totalSec().toFixed(2) + 's';
+    document.querySelectorAll('#sigBtns .btn').forEach(x => x.classList.toggle('active', x === b));
+    renderLeds(); renderMarkers();
+  });
+  document.getElementById('fpsBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-fps]'); if (!b) return;
+    S.fps = Number(b.dataset.fps);
+    document.getElementById('fpsVal').textContent = S.fps + ' fps';
+    document.querySelectorAll('#fpsBtns .btn').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('tcReadout').textContent = fmtSMPTE(playhead);
+    renderMarkers();
+  });
+  document.getElementById('barBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-b]'); if (!b) return;
+    S.bars = Number(b.dataset.b);
+    document.getElementById('durVal').textContent = totalSec().toFixed(2) + 's';
+    document.querySelectorAll('#barBtns [data-b]').forEach(x => x.classList.toggle('active', x === b));
+  });
+  document.getElementById('autoFill').addEventListener('click', () => {
+    markers = [];
+    for (let bar = 0; bar < S.bars; bar++) addMarker(bar * S.beatsPerBar * beatSec(), `Bar ${bar+1}.1 重拍切点`);
+  });
+  document.getElementById('clearMk').addEventListener('click', () => { markers = []; renderMarkers(); });
+
+  window.addEventListener('keydown', e => {
+    if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.code === 'Space') { e.preventDefault(); tapTempo(); }
+    else if (e.key === 'm' || e.key === 'M') { e.preventDefault(); addMarker(playhead); }
+  });
+
+  // Seed default downbeat markers for 4 bars
+  for (let b = 0; b < 4; b++) addMarker(b * S.beatsPerBar * beatSec(), `Bar ${b+1}.1 重拍切点`);
+  renderLeds();
+  setBPM(120);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

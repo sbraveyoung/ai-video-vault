@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_98",
+  "file_name": "shader_98_tungsten_daylight_kelvin_white_balance.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_98_tungsten_daylight_kelvin_white_balance.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「色温开尔文与色调矩阵校正」（shader_98_tungsten_daylight_kelvin_white_balance.glsl）：线性 Rec.709 光学空间黑体辐射曲线色温白平衡转换（2200K 钨丝灯至 10000K 日光），集成绿/洋红 CIE Duv 色偏微调与亮度锁定机制，保持曝光恒定。 暴露 7 个 Uniform（sampler2D u_tex, vec2  u_resolution, float u_time, float u_src_kelvin, float u_dst_kelvin, float u_tint_duv, float u_preserve_luma）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Tungsten-to-Daylight Kelvin White Balance' (shader_98_tungsten_daylight_kelvin_white_balance.glsl): Linear Rec.709 Planckian blackbody Kelvin chromatic adaptation (2200K-10000K) with green-magenta CIE Duv tint offset and luminance-locked exposure stability. Exposes 7 uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_src_kelvin, float u_dst_kelvin, float u_tint_duv, float u_preserve_luma.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「色温开尔文与色调矩阵校正」光学、胶片或视觉后处理效果时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["精准校色", "光影写实", "冷暖切换"],
+  "scene_tags": ["混合光源校正", "日夜色温匹配", "电影调色", "开尔文色温", "白平衡校正", "钨丝转日光", "Duv色调", "kelvin-wb", "color-temperature", "blackbody-adaptation", "duv-tint"],
+  "genre_fit": ["全题材调色", "商业片", "纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_98_tungsten_daylight_kelvin_white_balance.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_src_kelvin, float u_dst_kelvin, float u_tint_duv, float u_preserve_luma"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3638,
+    "line_count": 83,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_98: Tungsten-to-Daylight Kelvin White Balance (色温开尔文与色调矩阵校正)",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2  u_resolution",
+      "float u_time",
+      "float u_src_kelvin",
+      "float u_dst_kelvin",
+      "float u_tint_duv",
+      "float u_preserve_luma"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

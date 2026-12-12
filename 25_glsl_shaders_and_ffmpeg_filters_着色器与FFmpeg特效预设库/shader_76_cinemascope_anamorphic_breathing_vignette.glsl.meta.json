@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_76",
+  "file_name": "shader_76_cinemascope_anamorphic_breathing_vignette.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_76_cinemascope_anamorphic_breathing_vignette.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「宽银幕变形镜头呼吸暗角与边缘柔焦滚降」（shader_76_cinemascope_anamorphic_breathing_vignette.glsl）：还原经典 2x 前置变形宽银幕电影镜头光学特性：双谐波呼吸视场微缩、非对称猫眼椭圆 cos^4 机械暗角与边缘纵向拉伸柔焦色散。 暴露 7 个 Uniform（sampler2D u_tex, vec2  u_resolution, float u_time, float u_breath_amp, float u_breath_hz, float u_vignette_str, float u_rolloff_blur）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'CinemaScope Anamorphic Breathing Vignette & Focus Roll-Off' (shader_76_cinemascope_anamorphic_breathing_vignette.glsl): Simulates classic 2x front-anamorphic cinema glass with dual-harmonic focus breathing, elliptical cat's-eye cos^4 mechanical vignetting, and vertical astigmatic edge bokeh. Exposes 7 uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_breath_amp, float u_breath_hz, float u_vignette_str, float u_rolloff_blur.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「宽银幕变形镜头呼吸暗角与边缘柔焦滚降」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["电影质感", "呼吸律动", "GPU着色器", "光学宽银幕"],
+  "scene_tags": ["大银幕叙事", "拉焦转场", "城市空镜", "宽银幕变形", "镜头呼吸", "猫眼暗角", "边缘柔焦", "cinemascope", "anamorphic-breathing", "cat-eye-vignette", "focus-rolloff"],
+  "genre_fit": ["剧情大片", "商业TVC", "音乐MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_76_cinemascope_anamorphic_breathing_vignette.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_breath_amp, float u_breath_hz, float u_vignette_str, float u_rolloff_blur"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5023,
+    "line_count": 105,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_76: CinemaScope Anamorphic Breathing Vignette & Focus Roll-Off (宽银幕变形镜头呼吸暗角与边缘柔焦滚降)",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2  u_resolution",
+      "float u_time",
+      "float u_breath_amp",
+      "float u_breath_hz",
+      "float u_vignette_str",
+      "float u_rolloff_blur"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

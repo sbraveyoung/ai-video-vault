@@ -1,0 +1,88 @@
+{
+	Tools = ordered() {
+		CyberRGBGlitch = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "GlitchDisplace",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "ShiftRed",
+					Source = "Center",
+					Name = "Red Channel Offset",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "ShiftBlue",
+					Source = "Center",
+					Name = "Blue Channel Offset",
+				},
+				Input3 = InstanceInput {
+					SourceOp = "GlitchDisplace",
+					Source = "RefractionStrength",
+					Name = "Horizontal Tear Strength",
+					Default = 0.035,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "CombineRGB",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				TearNoise = FastNoise {
+					Inputs = {
+						Width = Input { Value = 1920 },
+						Height = Input { Value = 1080 },
+						Detail = Input { Value = 2.0 },
+						Contrast = Input { Value = 3.5 },
+						XScale = Input { Value = 1.2 },
+						YScale = Input { Value = 42.0 },
+						SeetheRate = Input { Value = 1.8 },
+					},
+				},
+				GlitchDisplace = Displace {
+					Inputs = {
+						Type = Input { Value = 1 },
+						XRefraction = Input { Value = 0.035 },
+						YRefraction = Input { Value = 0.0 },
+						RefractionStrength = Input { Value = 0.035 },
+						Foreground = Input { SourceOp = "TearNoise", Source = "Output" },
+					},
+				},
+				ShiftRed = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "GlitchDisplace", Source = "Output" },
+						Center = Input { Value = { 0.506, 0.5 } },
+					},
+				},
+				ShiftBlue = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "GlitchDisplace", Source = "Output" },
+						Center = Input { Value = { 0.494, 0.5 } },
+					},
+				},
+				CombineRG = ChannelBooleans {
+					Inputs = {
+						Background = Input { SourceOp = "GlitchDisplace", Source = "Output" },
+						Foreground = Input { SourceOp = "ShiftRed", Source = "Output" },
+						ToRed = Input { Value = 0 },
+						ToGreen = Input { Value = 6 },
+						ToBlue = Input { Value = 7 },
+					},
+				},
+				CombineRGB = ChannelBooleans {
+					Inputs = {
+						Background = Input { SourceOp = "CombineRG", Source = "Output" },
+						Foreground = Input { SourceOp = "ShiftBlue", Source = "Output" },
+						ToRed = Input { Value = 5 },
+						ToGreen = Input { Value = 6 },
+						ToBlue = Input { Value = 2 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "CyberRGBGlitch",
+}

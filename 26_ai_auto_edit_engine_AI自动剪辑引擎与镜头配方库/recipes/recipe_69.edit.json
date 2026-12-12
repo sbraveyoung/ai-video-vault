@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_69_macro_finance_deep_dive_16x9",
+  "title_zh": "宏观财经数据深度拆解中视频配方（16:9）",
+  "title_en": "Macro Finance & Quant Market Deep-Dive Showcase (16:9)",
+  "genre": "finance_explainer_16x9",
+  "description_zh": "Wave 2-7 全链路长片展示配方「宏观财经深度拆解」（16:9，约 22.25s），联动年代/日常实景、微距线索、黄金三秒片头、帧级音画转场、动态分屏遮罩、HUD/栏目包装、四轨分轨配乐、匹配空间底噪与道具拟音。",
+  "description_en": "Wave 2-7 long-form showcase recipe 'Macro Finance & Quant Market Deep-Dive Showcase (16:9)' (16:9, ~22.25s) combining drama sets, macro clue inserts, 3s hook openers, AV transitions, animated luma mattes, broadcast lower-thirds, 4-stem score/voice-pocket mixes, matched roomtones, and prop foley.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_104_摩天总裁蓝金商战调_SkyscraperCEOBlueGold.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_20_财经K线飙升能量爆发_CandlestickSurge_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_13_横屏全息激光矩阵扫描套件_HoloLaserGridImpact_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_176_高空天际线总裁董事会议室_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_32_解说图表L型侧栏滑入遮罩_LShapedExplainerSidePanel_16x9_4s.mp4",
+        "duration": 1.1
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_181_重型精钢银行金库大门空镜_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_14_横屏极速甩镜光流模糊套件_WhipPanLightStreak_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_15_vintage_marble_bank_hall_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "smoothleft",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "08_broll_videos_动态自然空镜视频/broll_195_木质西洋棋残局对弈特写_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_13_横屏全息激光矩阵扫描套件_HoloLaserGridImpact_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "08_broll_videos_动态自然空镜视频/broll_182_暮色摩天楼顶直升机停机坪_16x9_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_7",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_22_横屏财经科普极简白金章节卡_FinanceMinimalCard_16x9_3.5s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_08_量化金融盘口动量网格_QuantOrderbookWaveGrid_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 2.9,
+      "end": 7.8,
+      "opacity": 0.62,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_12_财经深蓝鎏金行情板_FinanceNavyGoldPlate_16x9.webm",
+      "mode": "auto",
+      "start": 3.5,
+      "end": 7.5,
+      "opacity": 0.94
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_05_翡翠绿牛市突破折线图_BullBreakoutCurve_16x9_5s.webm",
+      "mode": "alpha_over",
+      "start": 8.0,
+      "end": 13.0,
+      "opacity": 0.92
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_20_全球航线贸易走廊弧线网_GlobalTradeArcOverlay_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 13.0,
+      "end": 18.0,
+      "opacity": 0.56,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_02_金辉横扫光刃底板_GoldenLightBlade_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 14.0,
+      "end": 18.0,
+      "opacity": 0.78
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_14_横屏宽银幕光学玻璃反光_OpticalGlassSheen_16x9.mp4",
+      "mode": "auto",
+      "start": 9.0,
+      "end": 14.0,
+      "opacity": 0.36,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_05_financial_news_pulse_112bpm_Gm_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 4.0,
+          "end": 8.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_05_financial_news_pulse_112bpm_Gm_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_05_executive_boardroom_30s.wav",
+      "gain_db": -11.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_05_financial_news_pulse_112bpm_Gm_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 22.25
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_05_financial_news_pulse_112bpm_Gm_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 22.25
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_73_数字遥测数据流蜂鸣簇_DigitalTelemetryBeepCluster.wav",
+        "at": 0.6,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_10_金库钢轮旋钮卡扣_VaultSteelWheelSpinLatch.wav",
+        "at": 6.4,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_08_铜管合成号角澎湃_BrassySynthHornSwell_2s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_20_木质棋子脆落棋盘_WoodenChessPieceFirmTap.wav",
+        "at": 13.4,
+        "align_peak": true,
+        "gain_db": -7.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_69_机械键盘疾速敲击簇_MechanicalKeyboardRapidTyping.wav",
+        "at": 16.5,
+        "align_peak": false,
+        "gain_db": -9.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_21_财经彭博数据条_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 2.8,
+        "style": "Main",
+        "text": "全球资本周期 · 宏观拐点拆解"
+      },
+      {
+        "start": 0.4,
+        "end": 2.8,
+        "style": "Sub",
+        "text": "Global Capital Cycles & Macro Inflection"
+      },
+      {
+        "start": 3.6,
+        "end": 7.6,
+        "style": "Main",
+        "text": "利率锚定与量化盘口流动性的结构演变"
+      },
+      {
+        "start": 8.4,
+        "end": 12.8,
+        "style": "Main",
+        "text": "突破临界区间 · 历史估值中枢回测"
+      },
+      {
+        "start": 13.8,
+        "end": 17.8,
+        "style": "Main",
+        "text": "跨境贸易走廊重塑 · 资本博弈新格局"
+      },
+      {
+        "start": 19.0,
+        "end": 22.0,
+        "style": "Main",
+        "text": "深度财研专栏 · 每周持续更新"
+      }
+    ]
+  }
+}

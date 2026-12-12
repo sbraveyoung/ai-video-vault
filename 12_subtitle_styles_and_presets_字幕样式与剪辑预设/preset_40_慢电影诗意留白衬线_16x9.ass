@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 慢电影诗意留白衬线字幕（16:9 横屏）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Songti SC,42,&H00E4ECEF,&H00B5C1C6,&H57181A18,&H8F0E0F0D,0,0,0,0,100,100,9,0,1,2,3,2,160,160,86,1
+Style: Sub,Songti SC,28,&H00B5C1C6,&H00E4ECEF,&H66181A18,&H990E0F0D,0,1,0,0,100,100,7,0,1,1,2,2,160,160,36,1
+Style: Accent,Songti SC,46,&H009BC5DE,&H00E4ECEF,&H4D181A18,&H800E0F0D,0,0,0,0,100,100,12,0,1,2,3,2,160,160,88,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.40,0:00:03.70,Accent,,0,0,0,,{\fad(460,440)\blur1.4\t(0,520,\blur0.3)}立秋之后，山间的雾总比天光更早醒来
+Dialogue: 0,0:00:04.10,0:00:07.60,Main,,0,0,0,,{\fad(460,440)\blur1.2\t(0,480,\blur0.2)}长镜头里没有催促，只有檐角滴落的雨滴声
+Dialogue: 0,0:00:07.90,0:00:10.90,Sub,,0,0,0,,{\fad(420,420)}After early autumn, mountain mist wakes before the daylight.
+Dialogue: 0,0:00:11.20,0:00:13.80,Main,,0,0,0,,{\fad(460,440)\blur1.2\t(0,480,\blur0.2)}时间像一页未曾翻动的宣纸，安静停在黄昏边缘
+Dialogue: 0,0:00:14.00,0:00:15.00,Accent,,0,0,0,,{\fad(360,440)}风过空林 · 余韵留白

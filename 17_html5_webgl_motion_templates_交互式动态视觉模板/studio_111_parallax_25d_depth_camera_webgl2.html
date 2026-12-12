@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 111 · WebGL2 2.5D 深度图视差运镜模拟器 (WebM + PNG) · 2.5D Depth Camera Parallax</title>
+<style>
+:root{--bg:#080b11;--panel:#111622;--line:#232d42;--txt:#e6edf7;--muted:#8a99b5;--acc:#22d3ee;--acc2:#818cf8;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(34,211,238,.15);color:var(--acc);border:1px solid rgba(34,211,238,.38)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button,label.up{background:#1b2335;color:var(--txt);border:1px solid #2e3b56;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center}
+button:hover,label.up:hover{border-color:var(--acc);background:#243047}
+button.primary{background:linear-gradient(135deg,#0891b2,#6366f1);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:330px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0d121c;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:105px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range]{width:100%;accent-color:var(--acc)}
+select{background:#161e2e;color:var(--txt);border:1px solid #2b374e;border-radius:6px;padding:5px 7px;font-size:12px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.vp{flex:1;background:#05070b;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;padding:8px}
+#gl{max-width:100%;max-height:100%;border-radius:6px;cursor:grab}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 111 · WebGL2 2.5D 深度图视差运镜模拟器</span>
+    <span class="tag">POM 多步视差位移 · 景深虚化 · WebM/PNG</span>
+  </div>
+  <div class="btns">
+    <label class="up">🖼 载入原图<input id="inImg" type="file" accept="image/*" hidden></label>
+    <label class="up">🗺 载入深度图<input id="inDepth" type="file" accept="image/*" hidden></label>
+    <button id="btnPlay" class="primary">⏸ 暂停运镜</button>
+    <button id="btnPng">⬇ 导出 PNG</button>
+    <button id="btnWebm" class="ok">● 录制循环 WebM</button>
+    <button id="btnCurve">⬇ 导出运镜 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>内置 2.5D 场景+深度对 <span>BUILT-IN SCENES</span></h3>
+      <div class="presets">
+        <button data-sc="ridge">云海层峦山脊</button>
+        <button data-sc="corridor">赛博霓虹深邃廊道</button>
+        <button data-sc="arch">古风石拱庭院</button>
+        <button data-sc="monolith">悬浮几何峡谷</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>摄影机运动轨迹 <span>CAMERA RIG</span></h3>
+      <div class="row"><label>运镜轨迹</label><select id="motion">
+        <option value="orbit">Orbit 环绕轨道</option>
+        <option value="dolly">Dolly 推进拉远</option>
+        <option value="breathe">Breathe 呼吸起伏</option>
+        <option value="pan">Parallax 水平横移</option>
+        <option value="mouse">Mouse 鼠标交互直控</option>
+      </select><span>RIG</span></div>
+      <div class="row"><label>深度位移强度</label><input id="depthAmp" type="range" min="0.005" max="0.085" step="0.002" value="0.038"><span id="vAmp">0.038</span></div>
+      <div class="row"><label>焦点景深平面</label><input id="focus" type="range" min="0" max="1" step="0.02" value="0.52"><span id="vFoc">0.52</span></div>
+      <div class="row"><label>循环周期</label><input id="period" type="range" min="2.5" max="8.0" step="0.5" value="5.0"><span id="vPer">5.0s</span></div>
+      <div class="row"><label>运镜幅度</label><input id="ampScale" type="range" min="0.2" max="1.6" step="0.05" value="1.0"><span id="vScale">1.00</span></div>
+      <div class="row"><label>边缘防裁缩放</label><input id="edgeZoom" type="range" min="1.0" max="1.25" step="0.01" value="1.08"><span id="vZoom">1.08×</span></div>
+    </div>
+    <div class="card">
+      <h3>光学与深度诊断 <span>OPTICS &amp; DEBUG</span></h3>
+      <div class="row"><label>景深散景模糊</label><input id="dof" type="range" min="0" max="1.0" step="0.05" value="0.35"><span id="vDof">35%</span></div>
+      <div class="row"><label>大气深度雾</label><input id="fog" type="range" min="0" max="0.55" step="0.02" value="0.16"><span id="vFog">16%</span></div>
+      <div class="row"><label>色散偏移</label><input id="ca" type="range" min="0" max="0.012" step="0.001" value="0.003"><span id="vCa">0.003</span></div>
+      <div class="row"><label>视图模式</label><select id="viewMode">
+        <option value="0">2.5D 实时渲染成片</option>
+        <option value="1">左实景 / 右深度图对比</option>
+        <option value="2">纯深度图查看 (白近黑远)</option>
+      </select><span>VIEW</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="gl" width="1280" height="720"></canvas></div>
+    <div class="bar">
+      <span id="camReadout" style="font-family:monospace;color:var(--acc)">CAM X:+0.00 Y:+0.00 Z:+0.00</span>
+      <span id="statusTxt">WebGL2 8步视差遮挡映射运行中 · 可拖拽或上传本地原图与深度图</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const glCv=$('gl'),gl=glCv.getContext('webgl2',{preserveDrawingBuffer:true});
+const cCv=document.createElement('canvas'),dCv=document.createElement('canvas');
+cCv.width=dCv.width=1280;cCv.height=dCv.height=720;
+const cctx=cCv.getContext('2d'),dctx=dCv.getContext('2d');
+let playing=true,tSec=0,lastTs=0,mX=0,mY=0,curScene='ridge';
+
+function buildScenePair(kind){
+  const W=1280,H=720;
+  cctx.clearRect(0,0,W,H);dctx.fillStyle='#080808';dctx.fillRect(0,0,W,H);
+  if(kind==='ridge'){
+    const sky=cctx.createLinearGradient(0,0,0,H);
+    sky.addColorStop(0,'#091833');sky.addColorStop(0.45,'#352b54');sky.addColorStop(0.72,'#e07a5f');sky.addColorStop(1,'#141e30');
+    cctx.fillStyle=sky;cctx.fillRect(0,0,W,H);
+    const sun=cctx.createRadialGradient(W*0.58,H*0.36,8,W*0.58,H*0.36,180);
+    sun.addColorStop(0,'#fff3d1');sun.addColorStop(0.35,'rgba(255,180,100,0.6)');sun.addColorStop(1,'rgba(255,150,90,0)');
+    cctx.fillStyle=sun;cctx.fillRect(0,0,W,H);
+    const layers=[
+      {y:330,amp:95,freq:0.0042,ph:1.2,col:'#2f3557',dep:'#383838'},
+      {y:420,amp:85,freq:0.0055,ph:3.7,col:'#232946',dep:'#6e6e6e'},
+      {y:505,amp:75,freq:0.0068,ph:5.1,col:'#171d33',dep:'#a8a8a8'},
+      {y:595,amp:65,freq:0.0082,ph:0.8,col:'#0c1121',dep:'#ececec'}
+    ];
+    layers.forEach((L,idx)=>{
+      const drawPoly=(g,fill)=>{
+        g.beginPath();g.moveTo(0,H);
+        for(let x=0;x<=W;x+=12){
+          const y=L.y+Math.sin(x*L.freq+L.ph)*L.amp+Math.cos(x*L.freq*2.3+idx)*L.amp*0.35;
+          g.lineTo(x,y);
+        }
+        g.lineTo(W,H);g.closePath();g.fillStyle=fill;g.fill();
+      };
+      drawPoly(cctx,L.col);drawPoly(dctx,L.dep);
+    });
+  }else if(kind==='corridor'){
+    cctx.fillStyle='#060913';cctx.fillRect(0,0,W,H);
+    for(let i=0;i<14;i++){
+      const z=i/13,s=0.14+z*0.92,rw=W*s,rh=H*s,x=(W-rw)/2,y=(H-rh)/2;
+      const gVal=Math.round(28+z*225);
+      dctx.strokeStyle=`rgb(${gVal},${gVal},${gVal})`;dctx.lineWidth=14+z*28;
+      dctx.strokeRect(x,y,rw,rh);
+      cctx.strokeStyle=i%2?'#22d3ee':'#f472b6';cctx.lineWidth=4+z*8;
+      cctx.shadowColor=cctx.strokeStyle;cctx.shadowBlur=18;
+      cctx.strokeRect(x,y,rw,rh);cctx.shadowBlur=0;
+    }
+  }else if(kind==='arch'){
+    const bg=cctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#1e3346');bg.addColorStop(0.6,'#c8a97e');bg.addColorStop(1,'#473c33');
+    cctx.fillStyle=bg;cctx.fillRect(0,0,W,H);
+    const drawArch=(rIn,col,dep)=>{
+      const draw=(g,f)=>{
+        g.fillStyle=f;g.beginPath();g.rect(0,0,W,H);
+        g.arc(W/2,H*0.56,rIn,Math.PI,0,false);g.lineTo(W/2+rIn,H);g.lineTo(W/2-rIn,H);g.closePath();
+        g.fill('evenodd');
+      };
+      draw(cctx,col);draw(dctx,dep);
+    };
+    drawArch(170,'#3b4252','#606060');drawArch(270,'#282c38','#a8a8a8');drawArch(380,'#161922','#f0f0f0');
+  }else{
+    const g=cctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0,'#0f172a');g.addColorStop(1,'#311042');
+    cctx.fillStyle=g;cctx.fillRect(0,0,W,H);
+    const objs=[
+      {x:260,y:340,w:150,h:340,c:'#38bdf8',d:'#707070'},
+      {x:840,y:280,w:180,h:400,c:'#a78bfa',d:'#969696'},
+      {x:540,y:170,w:200,h:380,c:'#f59e0b',d:'#eaeaea'}
+    ];
+    objs.forEach(o=>{
+      const gr=cctx.createLinearGradient(o.x,o.y,o.x+o.w,o.y+o.h);
+      gr.addColorStop(0,o.c);gr.addColorStop(1,'#0f172a');
+      cctx.fillStyle=gr;cctx.fillRect(o.x,o.y,o.w,o.h);
+      cctx.strokeStyle='rgba(255,255,255,0.45)';cctx.lineWidth=3;cctx.strokeRect(o.x,o.y,o.w,o.h);
+      dctx.fillStyle=o.d;dctx.fillRect(o.x,o.y,o.w,o.h);
+    });
+  }
+  uploadTex(texColor,cCv);uploadTex(texDepth,dCv);
+}
+
+const VS=`#version 300 es
+in vec2 aPos;out vec2 vUv;
+void main(){vUv=aPos*0.5+0.5;vUv.y=1.0-vUv.y;gl_Position=vec4(aPos,0.0,1.0);}`;
+const FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 fragColor;
+uniform sampler2D uCol,uDep;
+uniform vec3 uCam; // dx, dy, dz
+uniform float uAmp,uFocus,uZoom,uDof,uFog,uCa;
+uniform int uView;
+
+vec2 parallaxUv(vec2 uv,vec3 cam,float amp){
+  vec2 p=(uv-0.5)/uZoom+0.5;
+  vec2 cur=p;
+  float d=0.5;
+  for(int i=0;i<8;i++){
+    d=texture(uDep,clamp(cur,0.002,0.998)).r;
+    float shift=(d-uFocus);
+    vec2 target=p+cam.xy*shift*amp+(p-0.5)*(-cam.z*shift*amp*2.2);
+    cur=mix(cur,target,0.55);
+  }
+  return clamp(cur,0.002,0.998);
+}
+
+void main(){
+  vec2 pUv=parallaxUv(vUv,uCam,uAmp);
+  float dep=texture(uDep,pUv).r;
+  if(uView==2){fragColor=vec4(vec3(dep),1.0);return;}
+  if(uView==1&&vUv.x>0.5){fragColor=vec4(vec3(dep),1.0);return;}
+
+  float coc=abs(dep-uFocus)*uDof*0.012;
+  vec3 acc=vec3(0.0);
+  vec2 dir=normalize(vUv-0.5+0.0001);
+  for(int i=0;i<8;i++){
+    float a=float(i)*0.785398;
+    vec2 off=vec2(cos(a),sin(a))*coc;
+    float r=texture(uCol,clamp(pUv+off+dir*uCa,0.0,1.0)).r;
+    float g=texture(uCol,clamp(pUv+off,0.0,1.0)).g;
+    float b=texture(uCol,clamp(pUv+off-dir*uCa,0.0,1.0)).b;
+    acc+=vec3(r,g,b);
+  }
+  vec3 col=acc/8.0;
+  float fogAmt=(1.0-dep)*uFog;
+  col=mix(col,vec3(0.08,0.13,0.22),fogAmt);
+  if(uView==1&&abs(vUv.x-0.5)<0.002)col=vec3(0.13,0.83,0.93);
+  fragColor=vec4(col,1.0);
+}`;
+
+function mkSh(tp,src){const s=gl.createShader(tp);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+const prog=gl.createProgram();
+gl.attachShader(prog,mkSh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,mkSh(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);gl.useProgram(prog);
+const vbo=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const aLoc=gl.getAttribLocation(prog,'aPos');gl.enableVertexAttribArray(aLoc);gl.vertexAttribPointer(aLoc,2,gl.FLOAT,false,0,0);
+
+function makeTex(){
+  const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  return t;
+}
+const texColor=makeTex(),texDepth=makeTex();
+function uploadTex(t,src){gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);}
+
+function evalCam(t){
+  const m=$('motion').value,per=+$('period').value,s=+$('ampScale').value;
+  const ph=(t/per)*Math.PI*2;
+  if(m==='orbit')return [Math.cos(ph)*s,Math.sin(ph)*0.65*s,Math.sin(ph)*0.25*s];
+  if(m==='dolly')return [Math.sin(ph)*0.2*s,Math.sin(ph*2)*0.1*s,Math.sin(ph)*1.1*s];
+  if(m==='breathe')return [Math.sin(ph)*0.3*s,Math.cos(ph)*0.85*s,Math.sin(ph)*0.35*s];
+  if(m==='pan')return [Math.sin(ph)*1.2*s,0,0];
+  return [mX*s,mY*s,0];
+}
+
+function drawFrame(t){
+  const [cx,cy,cz]=evalCam(t);
+  gl.viewport(0,0,1280,720);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texColor);gl.uniform1i(gl.getUniformLocation(prog,'uCol'),0);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texDepth);gl.uniform1i(gl.getUniformLocation(prog,'uDep'),1);
+  gl.uniform3f(gl.getUniformLocation(prog,'uCam'),cx,cy,cz);
+  gl.uniform1f(gl.getUniformLocation(prog,'uAmp'),+$('depthAmp').value);
+  gl.uniform1f(gl.getUniformLocation(prog,'uFocus'),+$('focus').value);
+  gl.uniform1f(gl.getUniformLocation(prog,'uZoom'),+$('edgeZoom').value);
+  gl.uniform1f(gl.getUniformLocation(prog,'uDof'),+$('dof').value);
+  gl.uniform1f(gl.getUniformLocation(prog,'uFog'),+$('fog').value);
+  gl.uniform1f(gl.getUniformLocation(prog,'uCa'),+$('ca').value);
+  gl.uniform1i(gl.getUniformLocation(prog,'uView'),+$('viewMode').value);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  $('camReadout').textContent=`CAM X:${cx>=0?'+':''}${cx.toFixed(2)} Y:${cy>=0?'+':''}${cy.toFixed(2)} Z:${cz>=0?'+':''}${cz.toFixed(2)}`;
+}
+
+function syncUI(){
+  $('vAmp').textContent=(+$('depthAmp').value).toFixed(3);
+  $('vFoc').textContent=(+$('focus').value).toFixed(2);
+  $('vPer').textContent=(+$('period').value).toFixed(1)+'s';
+  $('vScale').textContent=(+$('ampScale').value).toFixed(2);
+  $('vZoom').textContent=(+$('edgeZoom').value).toFixed(2)+'×';
+  $('vDof').textContent=Math.round((+$('dof').value)*100)+'%';
+  $('vFog').textContent=Math.round((+$('fog').value)*100)+'%';
+  $('vCa').textContent=(+$('ca').value).toFixed(3);
+}
+function anim(ts){
+  if(!lastTs)lastTs=ts;
+  const dt=(ts-lastTs)/1000;lastTs=ts;
+  if(playing)tSec+=dt;
+  drawFrame(tSec);
+  requestAnimationFrame(anim);
+}
+function loadFile(input,targetCanvas,targetTex){
+  const f=input.files[0];if(!f)return;
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{
+    const g=targetCanvas.getContext('2d');g.clearRect(0,0,1280,720);
+    const s=Math.max(1280/img.width,720/img.height),w=img.width*s,h=img.height*s;
+    g.drawImage(img,(1280-w)/2,(720-h)/2,w,h);
+    uploadTex(targetTex,targetCanvas);URL.revokeObjectURL(u);
+    $('statusTxt').textContent='已载入本地贴图：'+f.name;
+  };
+  img.src=u;
+}
+function dl(b,n){const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+
+$('inImg').onchange=e=>loadFile(e.target,cCv,texColor);
+$('inDepth').onchange=e=>loadFile(e.target,dCv,texDepth);
+glCv.addEventListener('pointermove',e=>{
+  const r=glCv.getBoundingClientRect();
+  mX=((e.clientX-r.left)/r.width)*2-1;mY=((e.clientY-r.top)/r.height)*2-1;
+});
+document.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{curScene=b.dataset.sc;buildScenePair(curScene);});
+$('btnPlay').onclick=()=>{playing=!playing;$('btnPlay').textContent=playing?'⏸ 暂停运镜':'▶ 恢复运镜';};
+$('btnPng').onclick=()=>glCv.toBlob(b=>dl(b,`parallax_25d_${curScene}.png`),'image/png');
+$('btnCurve').onclick=()=>{
+  const per=+$('period').value,fps=30,frames=Math.round(per*fps),samples=[];
+  for(let i=0;i<frames;i++){const [x,y,z]=evalCam(i/fps);samples.push({frame:i,t:+(i/fps).toFixed(3),x:+x.toFixed(4),y:+y.toFixed(4),z:+z.toFixed(4)});}
+  dl(new Blob([JSON.stringify({studio:'studio_111_parallax_25d_depth_camera_webgl2',motion:$('motion').value,period_sec:per,fps,samples},null,2)],{type:'application/json'}),'parallax_camera_curve.json');
+};
+$('btnWebm').onclick=()=>{
+  const per=+$('period').value;
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  const rec=new MediaRecorder(glCv.captureStream(60),{mimeType:mime,videoBitsPerSecond:10000000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{dl(new Blob(ch,{type:'video/webm'}),`parallax_25d_${$('motion').value}_${per}s.webm`);$('statusTxt').textContent='循环 WebM 导出完成';};
+  $('statusTxt').textContent=`正在录制 ${per}s 无缝循环 WebM...`;
+  const was=playing;playing=false;rec.start();
+  const t0=performance.now();
+  const step=now=>{
+    const s=(now-t0)/1000;
+    drawFrame(Math.min(per,s));
+    if(s<per)requestAnimationFrame(step);
+    else{setTimeout(()=>{rec.stop();playing=was;},80);}
+  };
+  requestAnimationFrame(step);
+};
+document.querySelectorAll('select,input[type=range]').forEach(el=>el.addEventListener('input',syncUI));
+syncUI();buildScenePair('ridge');requestAnimationFrame(anim);
+</script>
+</body>
+</html>

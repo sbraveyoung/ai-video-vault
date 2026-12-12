@@ -1,0 +1,71 @@
+{
+	Tools = ordered() {
+		AnamorphicStreakFlare = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "FlareMerge",
+					Source = "Background",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "HighKeyIsolate",
+					Source = "Low",
+					Name = "Streak Threshold",
+					Default = 0.72,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "HorizStreakBlur",
+					Source = "Length",
+					Name = "Anamorphic Streak Length",
+					Default = 0.16,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "FlareMerge",
+					Source = "Blend",
+					Name = "Flare Mix Intensity",
+					Default = 0.65,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "FlareMerge",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				HighKeyIsolate = BrightnessContrast {
+					Inputs = {
+						Low = Input { Value = 0.72 },
+						High = Input { Value = 1.0 },
+						ClipBlack = Input { Value = 1 },
+					},
+				},
+				HorizStreakBlur = DirectionalBlur {
+					Inputs = {
+						Input = Input { SourceOp = "HighKeyIsolate", Source = "Output" },
+						Type = Input { Value = 0 },
+						Length = Input { Value = 0.16 },
+						Angle = Input { Value = 0.0 },
+						Glow = Input { Value = 0.25 },
+					},
+				},
+				StreakTint = ColorCorrector {
+					Inputs = {
+						Input = Input { SourceOp = "HorizStreakBlur", Source = "Output" },
+						MasterRGBGain = Input { Value = 1.35 },
+						WheelTintAngle1 = Input { Value = 0.60 },
+						WheelTintLength1 = Input { Value = 0.45 },
+					},
+				},
+				FlareMerge = Merge {
+					Inputs = {
+						Foreground = Input { SourceOp = "StreakTint", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.65 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "AnamorphicStreakFlare",
+}

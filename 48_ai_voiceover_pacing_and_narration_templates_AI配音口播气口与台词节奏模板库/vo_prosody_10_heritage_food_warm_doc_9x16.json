@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_10_heritage_food_warm_doc_9x16",
+  "title_zh": "美食非遗微纪录温润口播韵律参数包",
+  "title_en": "Intangible-Heritage Food Micro-Doc Warm Prosody Profile (9:16)",
+  "genre_zh": "美食非遗手艺微纪录温润口播",
+  "genre_en": "Artisanal Heritage Food Micro-Documentary Warm Narration",
+  "aspect_ratio": "9:16",
+  "target_duration_sec": 60.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [200, 225],
+  "cpm_zh_target": 212,
+  "wpm_en_range": [115, 130],
+  "wpm_en_target": 122,
+  "ssml_rate": "-15%",
+  "ssml_pitch_st": -0.5,
+  "ssml_pitch_str": "-0.5st",
+  "pause_budget_ms": {
+    "comma": 240,
+    "period": 410,
+    "paragraph": 600,
+    "twist_silence": 900,
+    "action_foley_gap": 450
+  },
+  "voice_ducking_db": -10.0,
+  "sidechain_dynamics": {
+    "attack_ms": 35,
+    "release_ms": 320,
+    "bgm_bed_lufs": -20.0,
+    "action_foley_db": -18.0
+  },
+  "target_voice_lufs": -15.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.12,
+    "predelay_ms": 12,
+    "highpass_hz": 80
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 10,
+    "max_chars_en_per_line": 36,
+    "min_cue_sec": 1.1,
+    "max_cue_sec": 3.8,
+    "clear_during_twist_silence": true
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_09_治愈自然纪录人声槽混音_HealingNatureDocVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_09_治愈自然纪录成套配乐包_HealingNatureDocKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_11_cinematic_travel_horizon.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_08_marble_kitchen_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_10_国风朱砂竖排印章_9x16.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_30_三拍暖烛治愈慢旅拍_Waltz34CandleHealing_45s_9x16.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_25_水墨卷轴醒木与竖琴_InkScrollWarmWoodenClapperHarp.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_10_heritage_food_micro_doc_warm.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav' -filter_complex \"[0]highpass=f=80,equalizer=f=250:t=q:w=1.2:g=1[dry];[dry][1]afir=dry=10:wet=2[wet];[dry][wet]amix=2:weights='1 0.12',loudnorm=I=-15:TP=-1.5:LRA=8\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_season_open",
+      "start_sec": 0.0,
+      "end_sec": 4.8,
+      "section": "seasonal_scene",
+      "cpm_zh": 205,
+      "wpm_en": 118,
+      "score_state": "intro_hook",
+      "tags": ["[SENSORY_SLOW]"],
+      "text_zh": "霜降过后，山里的面，才算晾得透。",
+      "text_en": "After the first frost, the mountain noodles finally dry right.",
+      "ssml_zh": "<speak><prosody rate=\"-15%\" pitch=\"-0.5st\">霜降过后，<break time=\"260ms\"/>山里的面，<break time=\"240ms\"/>才算晾得透。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-14%\" pitch=\"-0.5st\">After the first frost,<break time=\"260ms\"/> the mountain noodles finally dry right.</prosody></speak>"
+    },
+    {
+      "cue_id": "c02_craft_knead",
+      "start_sec": 8.6,
+      "end_sec": 17.2,
+      "section": "craft_step_one",
+      "cpm_zh": 220,
+      "wpm_en": 126,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[NUMBER_WEIGHT]", "[ACTION_GAP]"],
+      "text_zh": "凌晨四点，和面。盐水分三次加，每一次，都要等面团喝饱。",
+      "text_en": "Four in the morning: mixing the dough. Salt water goes in three times so the dough can drink.",
+      "ssml_zh": "<speak><prosody rate=\"-12%\" pitch=\"-0.5st\"><break time=\"150ms\"/>凌晨四点，和面。<break time=\"450ms\"/>盐水分三次加，每一次，<break time=\"240ms\"/>都要等面团喝饱。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-10%\" pitch=\"-0.5st\">Four in the morning: mixing the dough.<break time=\"450ms\"/> Salt water goes in three times so the dough can drink.</prosody></speak>"
+    },
+    {
+      "cue_id": "c03_tasting_note",
+      "start_sec": 42.0,
+      "end_sec": 48.9,
+      "section": "sensory_tasting",
+      "cpm_zh": 185,
+      "wpm_en": 108,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[SENSORY_SLOW]", "[HOLD_VOWEL]", "[PAUSE_900MS]"],
+      "text_zh": "入口是韧的，咽下去，有一点回甜。",
+      "text_en": "Chewy on the first bite, then a faint sweetness stays.",
+      "ssml_zh": "<speak><prosody rate=\"-22%\" pitch=\"-0.5st\">入口是韧的，<break time=\"260ms\"/>咽下去，有一点回甜。</prosody><break time=\"900ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-20%\" pitch=\"-0.5st\">Chewy on the first bite,<break time=\"260ms\"/> then a faint sweetness stays.</prosody><break time=\"900ms\"/></speak>"
+    },
+    {
+      "cue_id": "c04_craft_closing",
+      "start_sec": 49.6,
+      "end_sec": 58.0,
+      "section": "humble_wisdom",
+      "cpm_zh": 195,
+      "wpm_en": 112,
+      "score_state": "outro_resolve",
+      "tags": ["[SMILE_TONE]"],
+      "text_zh": "手艺没有秘诀，就是每一步，都不偷懒。慢一点的东西，才留得住。",
+      "text_en": "No secret to the craft, just never cut a corner. Slow things are the ones that last.",
+      "ssml_zh": "<speak><prosody rate=\"-18%\" pitch=\"-0.3st\">手艺没有秘诀，就是每一步，<break time=\"240ms\"/>都不偷懒。<break time=\"450ms\"/>慢一点的东西，才留得住。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-16%\" pitch=\"-0.3st\">No secret to the craft, just never cut a corner.<break time=\"450ms\"/> Slow things are the ones that last.</prosody></speak>"
+    }
+  ]
+}

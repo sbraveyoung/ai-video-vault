@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_ui_71",
+  "file_name": "ui_71_手绘箭头气泡框_1024x1024.png",
+  "relative_path": "01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_71_手绘箭头气泡框_1024x1024.png",
+  "category": "01_images_图片素材",
+  "subcategory": "overlays_UI贴纸与字幕条_透明PNG",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "原生 RGBA 透明通道 UI 叠加层「手绘箭头气泡框」（1024x1024 / 1:1），透明区域占比 80.3%，实测有效实体位于 [126, 156, 786, 717]，最大纯净透明视窗为 [385,570,635,450]，图形呈中性自然色调、暗调低明度（平均亮度 50.3，主色 #121720/#F6EEB9/#696540）。",
+  "summary_en": "Transparent RGBA PNG overlay (1024x1024, 1:1, 80.3% transparent) featuring speech bubble overlay, pointer arrow callout; primary transparent viewport [385,570,635,450], dominant tones #121720/#F6EEB9/#696540.",
+  "ai_director_notes_zh": "局部透明组件（1024x1024），建议按目标画幅等比缩放后通过 overlay=x=48:y=160 叠加，并配合 0.25s 淡入淡出（fade=in/out:alpha=1）及气泡/提示音效同步入场。",
+  "when_to_use_zh": "适合手绘箭头气泡框的信息强化、核心卖点/金句提示、角标身份标注或片尾互动引导节点。",
+  "avoid_when_zh": "避免遮挡画面人物面部或平台原生 UI 按钮区（抖音右侧交互栏与底部文案区），切勿无淡入直接硬切突兀闪现。",
+  "avoid_tags": ["avoid_non_square_stretch", "avoid_occluding_subject_or_text"],
+  "narrative_role": "overlay_ui",
+  "mood_tags": ["活泼轻量", "重点指引", "清晰包装", "透明叠加", "信息增强"],
+  "scene_tags": ["弹幕对话", "讲解标注", "UI贴片", "1:1包装", "后期合成"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "ecommerce_square"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i input.mp4 -loop 1 -t 4 -i '01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_71_手绘箭头气泡框_1024x1024.png' -filter_complex \"[1:v]format=rgba,fade=t=in:st=0:d=0.25:alpha=1,fade=t=out:st=3.75:d=0.25:alpha=1[ov];[0:v][ov]overlay=x=48:y=160:enable='between(t,1,5)'\" -c:v libx264 -pix_fmt yuv420p -c:a copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 80197,
+    "width": 1024,
+    "height": 1024,
+    "aspect_ratio": "1:1",
+    "color_mode": "RGBA",
+    "dominant_hex_colors": ["#121720", "#F6EEB9", "#696540", "#030817"],
+    "mean_luma": 50.3,
+    "color_temp_feel": "neutral",
+    "transparent_ratio": 0.8028,
+    "opaque_bbox": [126, 156, 786, 717],
+    "transparent_viewport_bbox": [385, 570, 635, 450],
+    "is_reference_guide": false
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "bench_id": "bench_05_four_bus_audio_r128_matrix",
+  "title_zh": "四轨音频总线与 EBU R128 母带矩阵",
+  "title_en": "Four-Bus Audio & EBU R128 Matrix",
+  "suite": "audio_r128",
+  "description_zh": "BGM/Score、Ambience、Rhythm、SFX 四轨按推荐电平混音，loudnorm -14 LUFS + alimiter，再经 R128 两遍母带至 -1 dBTP。",
+  "runner": {
+    "regression_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --quick",
+    "full_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --full --json"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "master": {
+    "target_lufs": -14.0,
+    "true_peak_db": -1.5,
+    "lra": 9.0,
+    "post_master_tool": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/auto_episode_loudness_master_r128.py --preset douyin"
+  },
+  "acceptance": {
+    "volumedetect_mean_db": [
+      -17.0,
+      -12.5
+    ],
+    "volumedetect_max_db_le": -0.1,
+    "sample_rate": 48000,
+    "channels": 2
+  },
+  "matrix": [
+    {
+      "bus": "bgm_score_stems",
+      "assets": [
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_drums.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_bass.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_lead_melody.wav"
+      ],
+      "gain_db": [
+        0.0,
+        -1.0,
+        -2.0,
+        0.5
+      ]
+    },
+    {
+      "bus": "bgm_voice_pocket_mix",
+      "assets": [
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_07_财经深度科普人声槽混音_FinanceExplainerVoiceBed_60s.wav",
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_16_史诗大片预告人声槽混音_EpicTrailerVoiceBed_60s.wav"
+      ],
+      "gain_db": [
+        -1.0
+      ]
+    },
+    {
+      "bus": "ambience",
+      "assets": [
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_18_bank_vault_steel_door_30s.wav"
+      ],
+      "gain_db": [
+        -10.5
+      ]
+    },
+    {
+      "bus": "rhythm",
+      "assets": [
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_07_商业动能推进_CorporateMomentum_110bpm_low_subkick.wav",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_25_动作预告重踏_ActionTrailer_140bpm_low_subkick.wav"
+      ],
+      "gain_db": [
+        -7.0
+      ]
+    },
+    {
+      "bus": "sfx_foley_risers",
+      "assets": [
+        "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_01_火漆封蜡脆裂开启_WaxSealCrackOpen.wav",
+        "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_79_银行金库液压锁解锁_BankVaultHydraulicDisengage.wav",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_13_暗夜心跳高压攀升_DarkHeartbeatTensionCutoff_120bpm_4s.wav"
+      ],
+      "gain_db": [
+        -8.0,
+        -9.0
+      ]
+    },
+    {
+      "bus": "sonic_logo",
+      "assets": [
+        "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_12_黑色电影颤音琴悬念刺音_NoirVibraphoneSuspenseSting.wav",
+        "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_36_数据看板疾速钟音汇总_DataDashboardRapidChimeSummaryCue.wav"
+      ],
+      "gain_db": [
+        -7.0
+      ],
+      "at": "total-1.3s align_peak"
+    },
+    {
+      "bus": "room_ir_afir",
+      "assets": [
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_05_concrete_interrogation_0.85s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_13_museum_marble_rotunda_3.10s.wav"
+      ],
+      "filter": "[0:a][1:a]afir"
+    }
+  ],
+  "asset_refs_verified_on_disk": 17
+}

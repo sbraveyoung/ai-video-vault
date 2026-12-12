@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_97",
+  "file_name": "studio_97_volumetric_godrays_tyndall_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_97_volumetric_godrays_tyndall_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 交互式视觉工作室《Studio 97 · WebGL2 体积丁达尔光束与尘埃粒子发生台 · Volumetric God-Rays》：WebGL2 实时体积丁达尔光束（God-Rays）与多层逆光浮尘粒子发生台，支持鼠标交互定位光源与 4 套氛围预设，直出纯黑底 Screen Blend 叠层 WebM/PNG。",
+  "summary_en": "Zero-CDN offline WebGL2 interactive studio (Studio 97 · WebGL2 体积丁达尔光束与尘埃粒子发生台 · Volumetric God-Rays): Real-time WebGL2 volumetric crepuscular god-rays (Tyndall light shafts) and backlit floating dust motes generator on pure black screen-blend canvas with interactive light origin and WebM/PNG export.",
+  "ai_director_notes_zh": "内置 8 个调参控件与 6 个操作按钮（如：林间晨光, 教堂圣光, 深海蓝束, 赛博冷雾, 导出 PNG, 录制黑底 WebM），支持 Pure-Black Screen-Blend WebM, PNG Snapshot。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 97 · WebGL2 体积丁达尔光束与尘埃粒子发生台 · Volumetric God-Rays」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["电影氛围", "空灵光影", "零CDN离线"],
+  "scene_tags": ["丁达尔光束", "浮尘粒子", "纯黑滤色叠层"],
+  "genre_fit": ["剧情短片", "风光纪录片", "国风美学"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_97_volumetric_godrays_tyndall_webgl2.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 10462,
+    "line_count": 215,
+    "html_title": "Studio 97 · WebGL2 体积丁达尔光束与尘埃粒子发生台 · Volumetric God-Rays",
+    "render_engine": "WebGL2",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 6,
+    "sample_buttons": ["林间晨光", "教堂圣光", "深海蓝束", "赛博冷雾", "导出 PNG", "录制黑底 WebM"],
+    "export_capabilities": ["Pure-Black Screen-Blend WebM", "PNG Snapshot"]
+  }
+}

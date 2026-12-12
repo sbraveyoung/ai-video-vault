@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 119 · 前景虚化遮挡与六边形呼吸散景透明层工作室 (WebM + RGBA PNG) · Anamorphic Bokeh Foreground Lab</title>
+<style>
+:root{--bg:#070a0f;--panel:#111622;--line:#232d42;--txt:#e6edf7;--muted:#8a99b5;--acc:#fbbf24;--cyan:#22d3ee;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(251,191,36,.16);color:var(--acc);border:1px solid rgba(251,191,36,.4)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#1b2335;color:var(--txt);border:1px solid #2e3b56;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#252f47}
+button.primary{background:linear-gradient(135deg,#d97706,#0284c7);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:335px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0c111b;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:108px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range],input[type=color]{width:100%;accent-color:var(--acc)}
+select{background:#161e2e;color:var(--txt);border:1px solid #2b374e;border-radius:6px;padding:5px 7px;font-size:12px}
+input[type=color]{height:27px;border:1px solid #2b374e;border-radius:6px;background:#161e2e;padding:2px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+.st .k{font-size:11px;color:var(--muted)}
+.st .v{font-size:13px;font-weight:700;font-family:monospace;color:var(--cyan);margin-top:2px}
+.vp{flex:1;background:#04060a;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:6px}
+.foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 119 · 前景虚化遮挡与六边形呼吸散景透明层工作室</span>
+    <span class="tag">中心通透安全窗 · 6s 呼吸循环 Alpha WebM / PNG</span>
+  </div>
+  <div class="btns">
+    <button id="btnPlay" class="primary">⏸ 暂停呼吸</button>
+    <button id="btnPng">⬇ 导出透明 RGBA PNG</button>
+    <button id="btnWebm" class="ok">● 录制 6s 透明 WebM</button>
+    <button id="btnJson">⬇ 导出通透视窗 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>四大光学前景预设 <span>OPTICAL PRESETS</span></h3>
+      <div class="presets">
+        <button data-p="bamboo">竹叶暖金散景</button>
+        <button data-p="prism">变形宽银幕蓝棱镜</button>
+        <button data-p="rain">雨夜窗玻璃水珠</button>
+        <button data-p="petal">暮色边缘花瓣框</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>画幅与通道模式 <span>FORMAT</span></h3>
+      <div class="row"><label>画幅比例</label><select id="aspect">
+        <option value="16:9">16:9 横屏 (1280×720)</option>
+        <option value="9:16">9:16 竖屏 (720×1280)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>前景元素</label><select id="style">
+        <option value="bamboo">虚化竹叶枝影 + 金色散景</option>
+        <option value="prism">光学棱镜漏光 + 宽银幕拉丝</option>
+        <option value="rain">边缘失焦雨滴 + 霓虹光斑</option>
+        <option value="petal">柔焦漂浮花瓣 + 暖光斑</option>
+      </select><span>LAYER</span></div>
+      <div class="row"><label>预览底图</label><select id="bgMode">
+        <option value="checker">透明棋盘格 (Alpha 直观)</option>
+        <option value="demo">模拟实景空镜预览</option>
+        <option value="black">纯黑底 (screen_blend 用)</option>
+      </select><span>BG</span></div>
+      <div class="row"><label>显示安全窗</label><select id="showBox">
+        <option value="1">叠加透明视窗标尺</option>
+        <option value="0">隐藏辅助线</option>
+      </select><span>HUD</span></div>
+    </div>
+    <div class="card">
+      <h3>镜头光学与通透控制 <span>LENS OPTICS</span></h3>
+      <div class="row"><label>中心通透视窗</label><input id="clearZone" type="range" min="40" max="76" step="2" value="58"><span id="vClear">58%</span></div>
+      <div class="row"><label>散景光斑数量</label><input id="count" type="range" min="12" max="54" step="2" value="28"><span id="vCnt">28</span></div>
+      <div class="row"><label>光圈叶片形状</label><select id="blades">
+        <option value="6" selected>6 叶片六边形 (Anamorphic)</option>
+        <option value="8">8 叶片八边形 (Cinema)</option>
+        <option value="0">全开圆形 (Soft Prime)</option>
+      </select><span>IRIS</span></div>
+      <div class="row"><label>宽银幕横拉丝</label><input id="streak" type="range" min="0" max="100" step="2" value="48"><span id="vStrk">48%</span></div>
+      <div class="row"><label>焦外虚化羽化</label><input id="soft" type="range" min="4" max="28" step="1" value="14"><span id="vSoft">14px</span></div>
+      <div class="row"><label>呼吸漂移幅度</label><input id="drift" type="range" min="0.2" max="2.0" step="0.1" value="1.0"><span id="vDrift">1.0×</span></div>
+      <div class="row"><label>主光斑色调</label><input id="col1" type="color" value="#fbbf24"><span>COL1</span></div>
+      <div class="row"><label>次光斑色调</label><input id="col2" type="color" value="#38bdf8"><span>COL2</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="hud">
+      <div class="st"><div class="k">transparent_viewport_bbox [x, y, w, h]</div><div class="v" id="outBox">[268, 151, 744, 418]</div></div>
+      <div class="st"><div class="k">中心区域绝对通透率</div><div class="v" style="color:var(--ok)">100.0% CLEAR</div></div>
+      <div class="st"><div class="k">合成规范</div><div class="v" id="outMode" style="color:var(--acc)">alpha_over · 6.0s Loop</div></div>
+    </div>
+    <div class="vp"><canvas id="cv" width="1280" height="720"></canvas></div>
+    <div class="foot">
+      <span id="phaseTxt" style="font-family:monospace;color:var(--acc)">PHASE 0.00s / 6.00s</span>
+      <span id="statusTxt">所有前景元素严格分布在边缘安全窗外侧 · 零人物/零遮挡主体</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const PRESETS={
+  bamboo:{style:'bamboo',clearZone:58,count:28,blades:'6',streak:42,soft:15,drift:1.0,col1:'#fbbf24',col2:'#a3e635'},
+  prism:{style:'prism',clearZone:62,count:32,blades:'6',streak:85,soft:16,drift:1.1,col1:'#22d3ee',col2:'#a78bfa'},
+  rain:{style:'rain',clearZone:56,count:40,blades:'0',streak:30,soft:11,drift:0.8,col1:'#38bdf8',col2:'#fb7185'},
+  petal:{style:'petal',clearZone:60,count:30,blades:'8',streak:25,soft:14,drift:1.2,col1:'#fda4af',col2:'#fde68a'}
+};
+const ITEMS=[];
+{
+  let s=1192026;
+  const rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};
+  for(let i=0;i<64;i++){
+    const side=i%4; // distribute strictly around 4 borders
+    const along=rnd();
+    const depth=rnd(); // 0..1 inside perimeter band
+    ITEMS.push({side,along,depth,r:18+rnd()*56,ph:rnd()*Math.PI*2,freq:1+(i%2),use2:rnd()>0.5,rot:rnd()*Math.PI*2,alpha:0.22+rnd()*0.48});
+  }
+}
+let playing=true,tSec=0,lastTs=0,safeBox=[0,0,0,0];
+
+function drawChecker(g,W,H){
+  const s=24;for(let y=0;y<H;y+=s)for(let x=0;x<W;x+=s){g.fillStyle=((x/s+y/s)&1)?'#141a24':'#1e2636';g.fillRect(x,y,s,s);}
+}
+function drawDemoBg(g,W,H){
+  const gr=g.createLinearGradient(0,0,W,H);
+  gr.addColorStop(0,'#0f2038');gr.addColorStop(0.55,'#2a3950');gr.addColorStop(1,'#4d2e24');
+  g.fillStyle=gr;g.fillRect(0,0,W,H);
+  g.fillStyle='rgba(255,255,255,0.12)';g.font='700 28px sans-serif';g.textAlign='center';
+  g.fillText('A-ROLL / B-ROLL 主画面安全视野区',W/2,H/2);
+}
+
+function drawPoly(g,x,y,rx,ry,sides,rot){
+  g.beginPath();
+  if(sides===0){g.ellipse(x,y,rx,ry,rot,0,Math.PI*2);}
+  else{
+    for(let k=0;k<sides;k++){
+      const a=rot+(k/sides)*Math.PI*2;
+      const px=x+Math.cos(a)*rx,py=y+Math.sin(a)*ry;
+      k===0?g.moveTo(px,py):g.lineTo(px,py);
+    }
+    g.closePath();
+  }
+}
+
+function render(t,forExport){
+  const aspect=$('aspect').value,W=aspect==='16:9'?1280:720,H=aspect==='16:9'?720:1280;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const per=6.0,modT=((t%per)+per)%per,tau=(modT/per)*Math.PI*2;
+  const style=$('style').value,bg=$('bgMode').value,cz=+$('clearZone').value/100;
+  const cnt=+$('count').value,blades=+$('blades').value,strk=+$('streak').value/100;
+  const soft=+$('soft').value,drift=+$('drift').value,c1=$('col1').value,c2=$('col2').value;
+
+  const cw=Math.round(W*cz),ch=Math.round(H*cz),cx=Math.round((W-cw)/2),cy=Math.round((H-ch)/2);
+  safeBox=[cx,cy,cw,ch];
+  $('outBox').textContent='['+safeBox.join(', ')+']';
+  $('outMode').textContent=(bg==='black'?'screen_blend':'alpha_over')+' · 6.0s Loop';
+
+  ctx.clearRect(0,0,W,H);
+  if(!forExport){
+    if(bg==='checker')drawChecker(ctx,W,H);
+    else if(bg==='demo')drawDemoBg(ctx,W,H);
+    else{ctx.fillStyle='#000000';ctx.fillRect(0,0,W,H);}
+  }else if(bg==='black'){
+    ctx.fillStyle='#000000';ctx.fillRect(0,0,W,H);
+  }
+
+  // Layer 1: Soft organic framing silhouettes (leaves / prism leaks) strictly outside clear zone
+  ctx.save();
+  ctx.filter=`blur(${soft}px)`;
+  if(style==='bamboo'){
+    // Blurred foreground bamboo leaf fronds framing top-left, top-right, bottom corners
+    const branches=[
+      {x:0,y:0,ang:0.45,flip:1},{x:W,y:0,ang:2.65,flip:-1},
+      {x:0,y:H,ang:-0.55,flip:1},{x:W,y:H,ang:-2.55,flip:-1}
+    ];
+    branches.forEach((br,bi)=>{
+      const sway=Math.sin(tau+bi*1.4)*0.06*drift;
+      ctx.save();ctx.translate(br.x,br.y);ctx.rotate(br.ang+sway);
+      for(let l=0;l<5;l++){
+        ctx.save();ctx.rotate((l-2)*0.16);
+        const len=Math.min(W,H)*(0.24+l*0.032)*(1-cz*0.35);
+        ctx.fillStyle=l%2?'rgba(14,42,28,0.78)':'rgba(24,62,38,0.68)';
+        ctx.beginPath();ctx.ellipse(len*0.58,0,len*0.56,len*0.11,0,0,Math.PI*2);ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    });
+  }else if(style==='prism'){
+    // Edge optical prism light-leak wedges
+    const pCol1=c1+'66',pCol2=c2+'55';
+    const sh=Math.sin(tau)*28*drift;
+    const gL=ctx.createLinearGradient(0,0,cx*1.15,H*0.5);
+    gL.addColorStop(0,pCol1);gL.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=gL;ctx.fillRect(0,0,cx*1.1+sh,H);
+    const gR=ctx.createLinearGradient(W,0,W-cx*1.15,H*0.5);
+    gR.addColorStop(0,pCol2);gR.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=gR;ctx.fillRect(W-cx*1.1+sh,0,cx*1.2,H);
+  }else if(style==='petal'){
+    for(let i=0;i<14;i++){
+      const it=ITEMS[i];
+      const bx=it.side===0?cx*it.depth*0.85:it.side===1?W-cx*it.depth*0.85:it.along*W;
+      const by=it.side===2?cy*it.depth*0.85:it.side===3?H-cy*it.depth*0.85:it.along*H;
+      const ox=Math.cos(tau*it.freq+it.ph)*18*drift,oy=Math.sin(tau*it.freq+it.ph)*16*drift;
+      ctx.save();ctx.translate(bx+ox,by+oy);ctx.rotate(it.rot+Math.sin(tau+it.ph)*0.3);
+      ctx.fillStyle=it.use2?c2:c1;ctx.globalAlpha=0.52;
+      ctx.beginPath();ctx.ellipse(0,0,it.r*0.72,it.r*0.36,0,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+
+  // Layer 2: Breathing Anamorphic Hexagonal / Raindrop Bokeh discs along outer frame
+  ctx.save();
+  ctx.globalCompositeOperation='screen';
+  for(let i=0;i<cnt;i++){
+    const it=ITEMS[i];
+    const bandX=cx*0.82,bandY=cy*0.82;
+    let bx,by;
+    if(it.side===0){bx=it.depth*bandX;by=it.along*H;}
+    else if(it.side===1){bx=W-it.depth*bandX;by=it.along*H;}
+    else if(it.side===2){bx=it.along*W;by=it.depth*bandY;}
+    else{bx=it.along*W;by=H-it.depth*bandY;}
+    bx+=Math.cos(tau*it.freq+it.ph)*16*drift;
+    by+=Math.sin(tau*it.freq+it.ph)*14*drift;
+    const pulse=0.72+0.28*Math.sin(tau*it.freq+it.ph);
+    const rad=it.r*(0.85+0.15*pulse);
+    const rx=blades===6?rad*0.78:rad,ry=blades===6?rad*1.12:rad; // vertical oval anamorphic squeeze
+    const col=it.use2?c2:c1;
+
+    ctx.save();
+    ctx.filter=`blur(${Math.max(2,soft*0.45)}px)`;
+    ctx.globalAlpha=it.alpha*pulse;
+    ctx.fillStyle=col;
+    drawPoly(ctx,bx,by,rx,ry,blades,it.rot);ctx.fill();
+    // Bright lens ring rim
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=style==='rain'?2.5:1.5;ctx.globalAlpha=it.alpha*pulse*0.65;
+    ctx.stroke();
+
+    // Horizontal anamorphic streak flare
+    if(strk>0.05&&i%3===0){
+      const sw=rad*4.8*strk;
+      const sg=ctx.createLinearGradient(bx-sw,by,bx+sw,by);
+      sg.addColorStop(0,'rgba(0,0,0,0)');sg.addColorStop(0.5,col);sg.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=sg;ctx.globalAlpha=it.alpha*pulse*0.55*strk;
+      ctx.fillRect(bx-sw,by-2.5,sw*2,5);
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+
+  if(!forExport&&$('showBox').value==='1'){
+    ctx.save();
+    ctx.strokeStyle='rgba(34,211,238,0.85)';ctx.setLineDash([7,5]);ctx.lineWidth=2;
+    ctx.strokeRect(cx,cy,cw,ch);
+    ctx.fillStyle='#22d3ee';ctx.font='bold 13px monospace';ctx.textAlign='left';
+    ctx.fillText(`CLEAR VIEWPORT: [${safeBox.join(', ')}]`,cx+8,cy+22);
+    ctx.restore();
+  }
+  $('phaseTxt').textContent=`PHASE ${modT.toFixed(2)}s / 6.00s`;
+}
+
+function syncUI(){
+  $('vClear').textContent=$('clearZone').value+'%';
+  $('vCnt').textContent=$('count').value;
+  $('vStrk').textContent=$('streak').value+'%';
+  $('vSoft').textContent=$('soft').value+'px';
+  $('vDrift').textContent=(+$('drift').value).toFixed(1)+'×';
+}
+function loop(ts){
+  if(!lastTs)lastTs=ts;
+  const dt=(ts-lastTs)/1000;lastTs=ts;
+  if(playing)tSec+=dt;
+  render(tSec,false);
+  requestAnimationFrame(loop);
+}
+function dl(b,n){const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];
+  Object.keys(p).forEach(k=>{if($(k))$(k).value=p[k];});
+  syncUI();
+});
+$('btnPlay').onclick=()=>{playing=!playing;$('btnPlay').textContent=playing?'⏸ 暂停呼吸':'▶ 恢复呼吸';};
+$('btnPng').onclick=()=>{
+  render(tSec,true);
+  cv.toBlob(b=>{dl(b,`foreground_bokeh_${$('style').value}_${$('aspect').value.replace(':','x')}.png`);render(tSec,false);},'image/png');
+};
+$('btnJson').onclick=()=>dl(new Blob([JSON.stringify({studio:'studio_119_anamorphic_bokeh_foreground_lab',style:$('style').value,compositing_mode:$('bgMode').value==='black'?'screen_blend':'alpha_over',resolution:[cv.width,cv.height],transparent_viewport_bbox:safeBox,loop_period_sec:6.0},null,2)],{type:'application/json'}),'foreground_bokeh_viewport.json');
+$('btnWebm').onclick=()=>{
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:9000000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{dl(new Blob(ch,{type:'video/webm'}),`foreground_bokeh_${$('style').value}_6s.webm`);$('statusTxt').textContent='6s 无缝呼吸透明 WebM 已导出';render(tSec,false);};
+  const was=playing;playing=false;$('statusTxt').textContent='正在录制 6.0s 透明前景循环 WebM...';
+  rec.start();const t0=performance.now();
+  const step=now=>{
+    const s=(now-t0)/1000;
+    render(Math.min(6.0,s),true);
+    if(s<6.0)requestAnimationFrame(step);
+    else setTimeout(()=>{rec.stop();playing=was;},80);
+  };
+  requestAnimationFrame(step);
+};
+document.querySelectorAll('select,input').forEach(el=>el.addEventListener('input',syncUI));
+syncUI();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

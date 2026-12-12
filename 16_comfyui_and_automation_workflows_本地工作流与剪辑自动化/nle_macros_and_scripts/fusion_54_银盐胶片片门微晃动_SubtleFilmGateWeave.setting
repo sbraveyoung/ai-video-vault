@@ -1,0 +1,72 @@
+{
+	Tools = ordered() {
+		SubtleFilmGateWeave = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "FilmStripPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "GateOverscanPad", Source = "Size", Name = "Mechanical Overscan Margin", Default = 1.012 },
+				Input2 = InstanceInput { SourceOp = "GateFlickerPulse", Source = "Gain", Name = "Base Exposure Gain", Default = 1.0 },
+				Input3 = InstanceInput { SourceOp = "EmulsionMicroSoften", Source = "XBlurSize", Name = "35mm Projection Softness", Default = 0.35 },
+				Input4 = InstanceInput { SourceOp = "GateWeaveFinalMix", Source = "Blend", Name = "Gate Weave Blend", Default = 1.0 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "GateWeaveFinalMix", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				FilmStripPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 60, 120 } },
+				},
+				GateOverscanPad = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "FilmStripPipe", Source = "Output" },
+						Size = Input { Value = 1.012 },
+						Edges = Input { Value = 1 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 280, 120 } },
+				},
+				SprocketJitterTransform = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "GateOverscanPad", Source = "Output" },
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(0.5 + 0.0014 * sin(time * 0.71) + 0.0007 * cos(time * 1.93), 0.5 + 0.0019 * sin(time * 0.53 + 0.8) + 0.0009 * sin(time * 2.37))",
+						},
+						Angle = Input {
+							Value = 0.0,
+							Expression = "0.09 * sin(time * 0.67 + 0.3) + 0.04 * cos(time * 1.79)",
+						},
+						Edges = Input { Value = 1 },
+						FilterMethod = Input { Value = 6 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 530, 120 } },
+				},
+				GateFlickerPulse = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "SprocketJitterTransform", Source = "Output" },
+						Gain = Input {
+							Value = 1.0,
+							Expression = "1.0 + 0.012 * sin(time * 1.47) + 0.008 * cos(time * 3.11)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 780, 120 } },
+				},
+				EmulsionMicroSoften = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "GateFlickerPulse", Source = "Output" },
+						XBlurSize = Input { Value = 0.35 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1010, 120 } },
+				},
+				GateWeaveFinalMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "FilmStripPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "EmulsionMicroSoften", Source = "Output" },
+						Blend = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1240, 120 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "SubtleFilmGateWeave",
+}

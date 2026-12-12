@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_156",
+  "file_name": "studio_156_data_timeline_gantt_roadmap_canvas.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_156_data_timeline_gantt_roadmap_canvas.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas2d_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线多里程碑数据时间轴与甘特路线图动画演示台《Studio 156 · 多里程碑数据时间轴与甘特路线图动画演示台》：支持自定义 CSV 里程碑行编辑、16:9 / 9:16 画幅自适应排版、扫描游标推进、三次缓动条形生长、里程碑菱形节点与贝塞尔依赖连线，一键导出 60fps WebM、PNG 与无损矢量 SVG。",
+  "summary_en": "Zero-CDN offline multi-milestone data timeline and Gantt roadmap animated presenter (Studio 156): editable milestone rows, responsive 16:9 and 9:16 layout, animated sweep playhead, cubic-eased bar reveals, dependency Bezier arcs, 4 editorial palettes, exporting WebM, PNG, and vector SVG.",
+  "ai_director_notes_zh": "内置年度产品路线图、AI 工程里程碑、半导体工艺演进时间轴与资本周期复盘 4 套模板，与 22_ 科普数据图表视频规范无缝互补。",
+  "when_to_use_zh": "商业拆解、科技进展盘点、项目复盘或行业周期解说视频需要高可读性的动态甘特图或里程碑时间轴插片时使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出对应媒体/规范文件，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["专业清晰", "商业叙事", "数据权威"],
+  "scene_tags": ["甘特图动画", "产品路线图", "历史纪年时间轴"],
+  "genre_fit": ["财经商业", "科技深度科普", "企业汇报视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_156_data_timeline_gantt_roadmap_canvas.html' locally to export animated milestone Gantt roadmap WebM, PNG, or SVG."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13361,
+    "line_count": 151,
+    "html_title": "Studio 156 · 多里程碑数据时间轴与甘特路线图动画演示台 (WebM/PNG/SVG) · Data Timeline & Gantt Roadmap Canvas2D",
+    "render_engine": "Canvas2D + SVG Vector Export",
+    "zero_cdn_offline": true,
+    "control_input_count": 7,
+    "button_count": 8,
+    "sample_buttons": ["▶ 播放推进", "⬇ SVG", "⬇ PNG", "● 录制 5s WebM", "年度产品路线图", "AI 工程里程碑"],
+    "export_capabilities": ["60fps Animated Gantt Roadmap 5s WebM", "Vector Roadmap SVG", "High-Res Slide PNG"]
+  }
+}

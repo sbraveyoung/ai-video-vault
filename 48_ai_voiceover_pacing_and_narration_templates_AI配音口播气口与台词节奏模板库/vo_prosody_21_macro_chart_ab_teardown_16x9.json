@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_21_macro_chart_ab_teardown_16x9",
+  "title_zh": "宏观图表曲线拆解与A/B硬核对比韵律参数包",
+  "title_en": "Macro Chart Curve Breakdown & Comparative A/B Teardown Prosody Profile (16:9)",
+  "genre_zh": "16:9 宏观图表逐帧拆解与硬件/方案 A/B 硬核评测",
+  "genre_en": "16:9 Macro Chart Curve Breakdown & Comparative A/B Teardown",
+  "aspect_ratio": "16:9",
+  "target_duration_sec": 90.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [235, 265],
+  "cpm_zh_target": 250,
+  "wpm_en_range": [142, 160],
+  "wpm_en_target": 151,
+  "cps_zh_target": 4.17,
+  "ssml_rate": "+0%",
+  "ssml_pitch_st": -0.5,
+  "ssml_pitch_str": "-0.5st",
+  "pause_budget_ms": {
+    "comma": 200,
+    "period": 400,
+    "axis_lock": 250,
+    "number_guard": 120,
+    "side_switch": 240,
+    "curve_hold": 700,
+    "breath_in": 240
+  },
+  "wpm_cps_curve": [
+    {"section": "divergence_hook", "start_sec": 0.0, "end_sec": 10.0, "cpm_zh": 255, "cps_zh": 4.25, "wpm_en": 154},
+    {"section": "axis_definition", "start_sec": 10.0, "end_sec": 24.0, "cpm_zh": 235, "cps_zh": 3.92, "wpm_en": 142},
+    {"section": "inflection_points", "start_sec": 24.0, "end_sec": 48.0, "cpm_zh": 250, "cps_zh": 4.17, "wpm_en": 150},
+    {"section": "scissors_comparison", "start_sec": 48.0, "end_sec": 72.0, "cpm_zh": 245, "cps_zh": 4.08, "wpm_en": 148},
+    {"section": "mechanism_takeaway", "start_sec": 72.0, "end_sec": 90.0, "cpm_zh": 230, "cps_zh": 3.83, "wpm_en": 138}
+  ],
+  "voice_ducking_db": -10.0,
+  "sidechain_dynamics": {
+    "attack_ms": 22,
+    "release_ms": 260,
+    "bgm_bed_lufs": -21.0,
+    "curve_hold_bgm_db": -17.5
+  },
+  "audio_bed_ducking_cues": [
+    {"start_sec": 0.0, "end_sec": 24.0, "bed_source": "28_voice_pocket_and_40_stems", "stem_state": "dialogue_voice_pocket", "duck_db": -10.0, "note": "Keep 105 BPM clock pulse steady under axis lock"},
+    {"start_sec": 24.0, "end_sec": 35.0, "bed_source": "28_voice_pocket_and_40_stems", "stem_state": "data_pin_clarity", "duck_db": -11.0, "note": "Carve extra 2.5-4 kHz clarity for numeric percentages"},
+    {"start_sec": 35.0, "end_sec": 48.0, "bed_source": "40_stems_pulse_lift", "stem_state": "curve_crossover_highlight", "duck_db": -8.0, "note": "Allow subtle pulse swell during 700ms crossover hold"},
+    {"start_sec": 72.0, "end_sec": 87.5, "bed_source": "28_voice_pocket_and_40_stems", "stem_state": "outro_resolve", "duck_db": -10.5, "note": "Clean bed for final mechanism summary before bell logo"}
+  ],
+  "target_voice_lufs": -15.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.08,
+    "predelay_ms": 8,
+    "highpass_hz": 85
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 20,
+    "max_chars_en_per_line": 44,
+    "min_cue_sec": 1.0,
+    "max_cue_sec": 4.8,
+    "clear_during_twist_silence": false
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_07_财经深度科普人声槽混音_FinanceExplainerVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_07_财经深度科普成套配乐包_FinanceExplainerKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_05_financial_news_pulse.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_05_executive_boardroom_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_36_宏观财经双色重点_16x9.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_18_财经科普105BPM精密数据时钟_Finance105ClockGrid_60s_16x9.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_32_金融开市钟与暖电钢和弦_FinancialMarketBellWarmRhodesChord.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_35_macro_chart_curve_breakdown_16x9.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_43_comparative_ab_teardown_pacing.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav' -filter_complex \"[0]highpass=f=85,equalizer=f=2800:t=q:w=1.4:g=2[e];[e][1]afir=dry=10:wet=2[wet];[e][wet]amix=2:weights='1 0.08',loudnorm=I=-15.0:TP=-1.5:LRA=6\" vo_macro_chart.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_divergence_hook",
+      "start_sec": 0.0,
+      "end_sec": 6.2,
+      "section": "divergence_hook",
+      "cpm_zh": 255,
+      "wpm_en": 154,
+      "score_state": "intro_hook",
+      "tags": ["[PAUSE_400MS]"],
+      "text_zh": "当两条一向同向波动的曲线突然劈叉，市场往往已经在提前定价。",
+      "text_en": "When two aligned curves suddenly split, the market is already pricing ahead.",
+      "ssml_zh": "<speak><prosody rate=\"+2%\" pitch=\"-0.5st\">当两条一向同向波动的曲线突然劈叉，<break time=\"200ms\"/>市场往往已经在提前定价。</prosody><break time=\"400ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+2%\" pitch=\"-0.5st\">When two aligned curves suddenly split,<break time=\"180ms\"/> the market is already pricing ahead.</prosody><break time=\"400ms\"/></speak>"
+    },
+    {
+      "cue_id": "c02_axis_lock",
+      "start_sec": 10.0,
+      "end_sec": 18.8,
+      "section": "axis_definition",
+      "cpm_zh": 235,
+      "wpm_en": 142,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[AXIS_LOCK_250MS]"],
+      "text_zh": "横轴是二零一六到二零二六的季度窗口，蓝线代表名义增速，金线代表实际融资成本。",
+      "text_en": "The horizontal axis spans 2016 to 2026; blue is nominal growth, gold is real funding cost.",
+      "ssml_zh": "<speak><prosody rate=\"-6%\" pitch=\"-0.5st\">横轴是二零一六到二零二六的季度窗口，<break time=\"220ms\"/>蓝线代表名义增速，金线代表实际融资成本。</prosody><break time=\"250ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-5%\" pitch=\"-0.5st\">The horizontal axis spans 2016 to 2026;<break time=\"200ms\"/> blue is nominal growth, gold is real funding cost.</prosody><break time=\"250ms\"/></speak>"
+    },
+    {
+      "cue_id": "c03_inflection_data",
+      "start_sec": 24.0,
+      "end_sec": 33.4,
+      "section": "inflection_points",
+      "cpm_zh": 250,
+      "wpm_en": 150,
+      "score_state": "data_pin_clarity",
+      "tags": ["[DATA_PIN]"],
+      "text_zh": "注意第一个拐点：第三年第四季度，蓝线回落一点八个百分点，金线却横盘不动。",
+      "text_en": "Watch the first inflection: in Q4 of year three, blue drops 1.8 points while gold stays flat.",
+      "ssml_zh": "<speak><prosody rate=\"+0%\" pitch=\"-0.5st\">注意第一个拐点：<break time=\"180ms\"/>第三年第四季度，蓝线回落<break time=\"120ms\"/><prosody rate=\"-12%\">一点八个百分点</prosody><break time=\"120ms\"/>，金线却横盘不动。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+0%\" pitch=\"-0.5st\">Watch the first inflection:<break time=\"180ms\"/> in Q4 of year three, blue drops <break time=\"120ms\"/><prosody rate=\"-10%\">one point eight points</prosody><break time=\"120ms\"/> while gold stays flat.</prosody></speak>"
+    },
+    {
+      "cue_id": "c04_curve_crossover",
+      "start_sec": 35.0,
+      "end_sec": 42.6,
+      "section": "inflection_points",
+      "cpm_zh": 245,
+      "wpm_en": 148,
+      "score_state": "curve_crossover_highlight",
+      "tags": ["[CURVE_HOLD_700MS]"],
+      "text_zh": "真正的分水岭出现在第六年，两条线首次形成倒挂。",
+      "text_en": "The real watershed arrives in year six, as the two curves invert for the first time.",
+      "ssml_zh": "<speak><prosody rate=\"-2%\" pitch=\"-0.5st\">真正的分水岭出现在第六年，<break time=\"200ms\"/>两条线首次形成倒挂。</prosody><break time=\"700ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-2%\" pitch=\"-0.5st\">The real watershed arrives in year six,<break time=\"180ms\"/> as the two curves invert for the first time.</prosody><break time=\"700ms\"/></speak>"
+    },
+    {
+      "cue_id": "c05_ab_split_compare",
+      "start_sec": 59.0,
+      "end_sec": 68.5,
+      "section": "scissors_comparison",
+      "cpm_zh": 256,
+      "wpm_en": 154,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[SIDE_A_CUE]", "[SIDE_B_CUE]"],
+      "text_zh": "峰值区间内，两者利差扩大到二百四十个基点，创下十年新高。",
+      "text_en": "At peak divergence, the spread widens to 240 basis points, a ten-year high.",
+      "ssml_zh": "<speak><prosody rate=\"+2%\" pitch=\"-0.5st\">峰值区间内，两者利差扩大到<break time=\"120ms\"/><prosody rate=\"-10%\">二百四十个基点</prosody><break time=\"120ms\"/>，创下十年新高。</prosody><break time=\"240ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+2%\" pitch=\"-0.5st\">At peak divergence, the spread widens to <break time=\"120ms\"/><prosody rate=\"-10%\">two hundred forty basis points</prosody>,<break time=\"120ms\"/> a ten-year high.</prosody><break time=\"240ms\"/></speak>"
+    },
+    {
+      "cue_id": "c06_takeaway_drop",
+      "start_sec": 80.0,
+      "end_sec": 87.2,
+      "section": "mechanism_takeaway",
+      "cpm_zh": 230,
+      "wpm_en": 138,
+      "score_state": "outro_resolve",
+      "tags": ["[TAKEAWAY_DROP]"],
+      "text_zh": "读懂宏观周期，看单点涨跌没用，看两条曲线何时重新收口。",
+      "text_en": "To read macro cycles, ignore single ticks; watch when the two lines converge again.",
+      "ssml_zh": "<speak><prosody rate=\"-10%\" pitch=\"-1.5st\">读懂宏观周期，看单点涨跌没用，<break time=\"260ms\"/>看两条曲线何时重新收口。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-10%\" pitch=\"-1.5st\">To read macro cycles, ignore single ticks;<break time=\"240ms\"/> watch when the two lines converge again.</prosody></speak>"
+    }
+  ]
+}

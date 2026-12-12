@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_nle_automation_guide_md_111d",
+  "file_name": "NLE_AUTOMATION_GUIDE.md",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/NLE_AUTOMATION_GUIDE.md",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "documentation_md",
+  "asset_type": "documentation",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "本地工作流与 NLE 自动化使用手册《专业剪辑软件（DaVinci Resolve / After Effects / Premiere Pro / FCP）宏节点、脚本与 XML 模板速查手册》，包含 7 章节与 1 个操作示例。",
+  "summary_en": "Local workflow & NLE automation guide (专业剪辑软件（DaVinci Resolve / After Effects / Premiere Pro / FCP）宏节点、脚本与 XML 模板速查手册), 7 sections, 1 code examples.",
+  "ai_director_notes_zh": "覆盖主题：专业剪辑软件（DaVinci Resolve / After Effects / Premiere Pro / FCP）宏节点、脚本与 XML 模板速查手册 / 一、DaVinci Resolve Fusion 宏节点（`fusion_01`..`fusion_10.setting`） / 安装与导入路径 / 10 款节点功能一览 / 二、After Effects ExtendScript 脚本（`ae_01`..`ae_06.jsx`） / 安装与运行方式。首次部署 ComfyUI MPS 或批量调用 NLE 脚本前优先查阅。",
+  "when_to_use_zh": "排查 Apple Silicon ComfyUI 节点依赖或查阅 AE/Fusion/XML/Python 工具集成步骤时阅读。",
+  "avoid_when_zh": "参考说明文档，不直接进入媒体渲染轨道。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Workflow documentation (16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/NLE_AUTOMATION_GUIDE.md); inspect via: head -n 80 '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/NLE_AUTOMATION_GUIDE.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6095,
+    "line_count": 66,
+    "char_count": 3700,
+    "heading_count": 7,
+    "title": "专业剪辑软件（DaVinci Resolve / After Effects / Premiere Pro / FCP）宏节点、脚本与 XML 模板速查手册",
+    "top_headings": [
+      "专业剪辑软件（DaVinci Resolve / After Effects / Premiere Pro / FCP）宏节点、脚本与 XML 模板速查手册",
+      "一、DaVinci Resolve Fusion 宏节点（`fusion_01`..`fusion_10.setting`）",
+      "安装与导入路径",
+      "10 款节点功能一览",
+      "二、After Effects ExtendScript 脚本（`ae_01`..`ae_06.jsx`）",
+      "安装与运行方式",
+      "三、Premiere Pro / Final Cut Pro / DaVinci 通用 XML 时间线模板（`nle_01`..`nle_06.xml`）"
+    ],
+    "table_rows": 28,
+    "code_blocks": 1
+  }
+}

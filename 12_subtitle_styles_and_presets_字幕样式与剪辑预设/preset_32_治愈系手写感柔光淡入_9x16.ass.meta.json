@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_32_ass",
+  "file_name": "preset_32_治愈系手写感柔光淡入_9x16.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_32_治愈系手写感柔光淡入_9x16.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「治愈系手写感柔光淡入」，画布 1080x1920，含 3 套样式（Main/Sub/Accent，主字体 Songti SC 54px）与 5 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'healing_soft_glow' (preset_32_治愈系手写感柔光淡入_9x16), PlayRes 1080x1920, 3 styles (Songti SC 54px), 5 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：治愈系手写感柔光淡入字幕（9:16 竖屏）。支持直接传给 ai_timeline_renderer.py subtitles.path 或供 libass / srt_to_ass_kinetic_upgrader.py 复用样式与动效标签。",
+  "when_to_use_zh": "适配治愈系风景空镜、手冲咖啡慢生活与温暖随笔 9:16 竖屏，奶杏暖白宋体配可可棕柔光边缘与 340ms 柔和晕开淡入。",
+  "avoid_when_zh": "画布锁定为 9:16（1080x1920），烧录前确认目标画幅匹配且本机可用 Songti SC 字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["温暖治愈", "柔光淡入", "慢生活感", "奶杏暖白"],
+  "scene_tags": ["字幕动效", "9:16", "healing_soft_glow"],
+  "genre_fit": ["治愈Vlog", "生活随笔", "自然空镜", "晚安电台"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"subtitles='12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_32_治愈系手写感柔光淡入_9x16.ass'\" -c:v libx264 -pix_fmt yuv420p -c:a copy sub_burned.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1578,
+    "comment_title": "Universal Kinetic Subtitle Preset: 治愈系手写感柔光淡入字幕（9:16 竖屏）",
+    "slug": "healing_soft_glow",
+    "play_res_x": 1080,
+    "play_res_y": 1920,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "Songti SC",
+        "fontsize": "54",
+        "primary_colour": "&H00ECF7FF",
+        "outline_colour": "&H333A4658",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "Songti SC",
+        "fontsize": "36",
+        "primary_colour": "&H00C6E1F9",
+        "outline_colour": "&H443A4658",
+        "alignment": "2"
+      },
+      {
+        "name": "Accent",
+        "font": "Songti SC",
+        "fontsize": "58",
+        "primary_colour": "&H00A8CCF5",
+        "outline_colour": "&H333A4658",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 5
+  }
+}

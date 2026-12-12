@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_tool_ai_meta_validator",
+  "file_name": "ai_meta_validator.py",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/ai_meta_validator.py",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Python AI 剪辑自动化 CLI 工具 `ai_meta_validator.py`：高速独立的素材库侧车 Schema 与 1:1 资产配对审计 CLI，支持按类目或单文件校验、--strict 严格检查及 JSON 报告输出。",
+  "summary_en": "Python AI-editing automation CLI (ai_meta_validator.py): Fast standalone schema and 1:1 parity auditor for numbered categories or single .meta.json sidecars with --strict checks and JSON reporting.",
+  "ai_director_notes_zh": "核心函数：find_target_dirs, validate_sidecar, audit_directory, parse_args, main；CLI 参数：--root, --category, --file, --strict, --json-report, --dry-run。支持 --help 与 --dry-run，可直接由 AI Agent 命令行批量调度。",
+  "when_to_use_zh": "新增或批量修改资产与 .meta.json 后快速执行 1:1 缺失/孤儿排查及 HTML 零 CDN 校验时调用。",
+  "avoid_when_zh": "执行批量写入前建议先加 `--dry-run` 预检参数与路径，避免覆盖原始母带文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "AI剪辑自动化", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号", "知识中视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/ai_meta_validator.py' --help  # Key flags: --root --category --file --strict --json-report --dry-run"
+  },
+  "measured_tech": {
+    "file_size_bytes": 10145,
+    "line_count": 271,
+    "docstring_summary": "Standalone schema and 1:1 parity auditor for numbered video library categories and .meta.json sidecars.",
+    "cli_flags": ["--root", "--category", "--file", "--strict", "--json-report", "--dry-run"],
+    "top_functions": ["find_target_dirs", "validate_sidecar", "audit_directory", "parse_args", "main"]
+  }
+}

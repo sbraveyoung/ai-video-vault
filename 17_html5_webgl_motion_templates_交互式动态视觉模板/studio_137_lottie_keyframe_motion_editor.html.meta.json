@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_137",
+  "file_name": "studio_137_lottie_keyframe_motion_editor.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_137_lottie_keyframe_motion_editor.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线矢量关键帧动效编辑器《Studio 137 · Lottie v5.7 矢量关键帧动效编辑器 (Bodymovin JSON / WebM / PNG) · Lottie Keyframe Motion Editor》：与 49_ 动态矢量图解规范库联动，支持多图层几何形状（进度圆环 Trim、圆点、圆角底板、六角星芒）实时编辑缩放/旋转/Trim 关键帧与三次贝塞尔缓动曲线，一键导出标准 Bodymovin/Lottie v5.7.4 .json、透明 PNG 与 WebM 动效。",
+  "summary_en": "Zero-CDN offline vector keyframe motion studio (Studio 137 · Lottie Keyframe Motion Editor): Multi-layer geometric vector animator with cubic Bezier easing, Trim Path progress arcs, interactive timeline scrubber, and 1-click export of valid Bodymovin/Lottie v5.7.4 JSON (paired with category 49_), transparent PNG, and WebM.",
+  "ai_director_notes_zh": "内置 13 个矢量图形与关键帧控件及 9 个操作按钮（含圆形进度环、几何爆点徽章、字幕底板揭示、双环雷达脉冲 4 套 49_ 联动预设），适合批量生产无损矢量包装组件与 Lottie 动效工程。",
+  "when_to_use_zh": "需要在线下浏览器可视化调校矢量关键帧动画，并直接导出兼容 After Effects/Lottie-Web/49_ 规范库的 Bodymovin v5.7.4 .json、透明 PNG 或 WebM 包装资产时使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 Lottie JSON / WebM / PNG，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["Lottie关键帧", "矢量动效包装", "零CDN离线"],
+  "scene_tags": ["Bodymovin导出", "Trim路径动画", "49类目联动"],
+  "genre_fit": ["信息科普包装", "数据仪表盘动效", "UI产品演示"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_137_lottie_keyframe_motion_editor.html' locally to author and export Lottie v5.7.4 JSON, transparent PNG, or WebM."
+  },
+  "measured_tech": {
+    "file_size_bytes": 14307,
+    "line_count": 125,
+    "html_title": "Studio 137 · Lottie v5.7 矢量关键帧动效编辑器 (Bodymovin JSON / WebM / PNG) · Lottie Keyframe Motion Editor",
+    "render_engine": "HTML5 Canvas2D + Lottie v5.7.4 Exporter",
+    "zero_cdn_offline": true,
+    "control_input_count": 13,
+    "button_count": 9,
+    "sample_buttons": ["⏸ 暂停", "⬇ 导出 Lottie .json", "⬇ PNG", "● WebM", "圆形进度环", "几何爆点徽章"],
+    "export_capabilities": ["Valid Bodymovin/Lottie v5.7.4 JSON", "Transparent Vector Frame PNG", "Loopable Motion Graphic WebM"]
+  }
+}

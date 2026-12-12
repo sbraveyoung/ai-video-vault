@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_69",
+  "file_name": "shader_69_high_speed_whip_pan_elliptical_motion_blur.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_69_high_speed_whip_pan_elliptical_motion_blur.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「高速甩镜椭圆方向动态模糊」（shader_69_high_speed_whip_pan_elliptical_motion_blur.glsl）：19 抽头高斯加权高速甩镜快门卷积，带边缘弧线节点加速、交错梯度抖动消断层与高速快门红蓝微色散拖拽。 暴露 7 个 Uniform（sampler2D u_tex, vec2 u_resolution, float u_time, float u_velocity_px, float u_angle_deg, float u_ellipse_arc, float u_chroma_drag）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'High-Speed Whip-Pan Elliptical Motion Blur' (shader_69_high_speed_whip_pan_elliptical_motion_blur.glsl): 19-tap Gaussian directional whip-pan shutter blur with peripheral elliptical rotation arc, interleaved noise anti-banding, and shutter chroma drag. Exposes 7 uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_velocity_px, float u_angle_deg, float u_ellipse_arc, float u_chroma_drag.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「高速甩镜椭圆方向动态模糊」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["极速动感", "硬核甩镜", "GPU着色器", "节奏转场"],
+  "scene_tags": ["卡点切镜", "竞速画面", "动作高潮", "高速甩镜", "椭圆动糊", "动作转场", "快门拖尾", "whip-pan", "motion-blur", "elliptical-streak", "action-blur"],
+  "genre_fit": ["混剪卡点", "汽车广告", "动作短剧"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_69_high_speed_whip_pan_elliptical_motion_blur.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_velocity_px, float u_angle_deg, float u_ellipse_arc, float u_chroma_drag"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4332,
+    "line_count": 102,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_69: High-Speed Whip-Pan Elliptical Motion Blur (高速甩镜椭圆方向动态模糊) | Algorithm: Action-cinema swish/whip-pan directional shutter convolution:",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2 u_resolution",
+      "float u_time",
+      "float u_velocity_px",
+      "float u_angle_deg",
+      "float u_ellipse_arc",
+      "float u_chroma_drag"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

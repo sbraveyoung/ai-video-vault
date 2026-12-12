@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 93 · 多层拟音冲击波合成器 (48kHz Stereo WAV) · Foley Impact Synthesizer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07090f;color:#e6eef8;font-family:-apple-system,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#101625;border-bottom:1px solid #24334b;flex-wrap:wrap;gap:6px}
+header h1{font-size:14px;color:#fb7185}.bar{display:flex;gap:5px;flex-wrap:wrap}
+button,input{background:#182235;color:#e6eef8;border:1px solid #2d3f5e;border-radius:6px;padding:5px 8px;font-size:12px}
+button{cursor:pointer}button:hover{border-color:#fb7185}button.primary{background:#e11d48;border-color:#fb7185;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:312px 1fr;flex:1}.side{padding:9px;border-right:1px solid #24334b;background:#0c111e;overflow:auto}
+.stage{padding:11px;display:flex;flex-direction:column;gap:9px;overflow:auto}
+.layer{background:#11192c;border:1px solid #253654;border-radius:7px;padding:7px 8px;margin-bottom:7px}
+.layer h3{font-size:12px;margin-bottom:5px;display:flex;justify-content:space-between}.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:#94a3b8}.val{color:#fda4af;font-family:monospace;float:right}
+canvas{width:100%;background:#050810;border:1px solid #243552;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.card{background:#0f1626;border:1px solid #23334e;border-radius:7px;padding:6px 8px}
+.card .k{font-size:10px;color:#94a3b8;text-transform:uppercase}.card .v{font-size:14px;font-family:monospace;color:#fda4af;margin-top:2px;font-weight:600}
+@media(max-width:900px){main{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 93 · 多层拟音与电影冲击波合成器 (Sub/Metal/Glass/Whoosh · 48kHz WAV)</h1>
+  <div class="bar">
+    <button id="pTrailer">预告片重锤</button>
+    <button id="pMetal">刃器交鸣</button>
+    <button id="pGlass">晶壁碎裂</button>
+    <button id="pWhoosh">转场呼啸</button>
+    <button id="btnAud" class="primary">试听冲击波</button>
+    <button id="btnJson">导出 JSON</button>
+    <button id="btnWav" class="primary">导出 48kHz WAV</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <div class="layer"><h3 style="color:#f97316">1. Sub-Boom 低频重击 <span class="val" id="vSubG">0.90</span></h3>
+      <div class="g2">
+        <label>Gain<input id="subG" type="range" min="0" max="1.2" step="0.02" value="0.90"></label>
+        <label>Pitch Hz <span class="val" id="vSubF">130</span><input id="subF" type="range" min="55" max="260" step="5" value="130"></label>
+        <label>Decay <span class="val" id="vSubD">0.65s</span><input id="subD" type="range" min="0.1" max="1.8" step="0.05" value="0.65"></label>
+        <label>Drive <span class="val" id="vSubDr">2.2</span><input id="subDr" type="range" min="1" max="6" step="0.2" value="2.2"></label>
+      </div></div>
+    <div class="layer"><h3 style="color:#38bdf8">2. Metallic Ring 金属共振 <span class="val" id="vMetG">0.55</span></h3>
+      <div class="g2">
+        <label>Gain<input id="metG" type="range" min="0" max="1.2" step="0.02" value="0.55"></label>
+        <label>Base Hz <span class="val" id="vMetF">620</span><input id="metF" type="range" min="220" max="1800" step="20" value="620"></label>
+        <label>Tail <span class="val" id="vMetD">0.85s</span><input id="metD" type="range" min="0.1" max="2.0" step="0.05" value="0.85"></label>
+        <label>Detune<input id="metInh" type="range" min="0.1" max="1.0" step="0.05" value="0.45"></label>
+      </div></div>
+    <div class="layer"><h3 style="color:#a78bfa">3. Glass Crack 脆裂瞬态 <span class="val" id="vGlsG">0.45</span></h3>
+      <div class="g2">
+        <label>Gain<input id="glsG" type="range" min="0" max="1.2" step="0.02" value="0.45"></label>
+        <label>Shards <span class="val" id="vGlsN">18</span><input id="glsN" type="range" min="4" max="42" step="1" value="18"></label>
+        <label>Bright Hz<input id="glsB" type="range" min="1800" max="7500" step="100" value="4400"></label>
+        <label>Spread<input id="glsS" type="range" min="0.08" max="0.9" step="0.02" value="0.32"></label>
+      </div></div>
+    <div class="layer"><h3 style="color:#34d399">4. Whoosh Tail 空气呼啸 <span class="val" id="vWhoG">0.65</span></h3>
+      <div class="g2">
+        <label>Gain<input id="whoG" type="range" min="0" max="1.2" step="0.02" value="0.65"></label>
+        <label>Pre (s) <span class="val" id="vPre">0.35s</span><input id="preSec" type="range" min="0" max="1.2" step="0.05" value="0.35"></label>
+        <label>Total (s) <span class="val" id="vTot">2.2s</span><input id="totSec" type="range" min="0.8" max="4.0" step="0.1" value="2.2"></label>
+        <label>Seed <span class="val" id="vSeed">42</span><input id="seed" type="range" min="1" max="999" step="1" value="42"></label>
+      </div></div>
+  </aside>
+  <section class="stage">
+    <div class="stats">
+      <div class="card"><div class="k">sync_peak_sec</div><div class="v" id="stPeak">0.352 s</div></div>
+      <div class="card"><div class="k">Peak Level</div><div class="v" id="stDb">-0.9 dBFS</div></div>
+      <div class="card"><div class="k">RMS Loudness</div><div class="v" id="stRms">-13.4 dB</div></div>
+      <div class="card"><div class="k">Output PCM</div><div class="v">48kHz / 16b ST</div></div>
+    </div>
+    <canvas id="waveC" width="960" height="280"></canvas>
+    <canvas id="envC" width="960" height="140"></canvas>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let actx = null, lastBuf = null;
+const KEYS = ["subG","subF","subD","subDr","metG","metF","metD","metInh","glsG","glsN","glsB","glsS","whoG","preSec","totSec","seed"];
+const readP = () => Object.fromEntries(KEYS.map(k => [k, +$(k).value]));
+
+function synthesize(p) {
+  const sr = 48000, n = Math.max(Math.floor((p.preSec + 0.5) * sr), Math.floor(p.totSec * sr));
+  const L = new Float32Array(n), R = new Float32Array(n), imp = Math.floor(p.preSec * sr);
+  let s = p.seed * 1973 + 17;
+  const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 1073741823.5 - 1; };
+
+  if (p.subG > 0) {
+    let ph = 0;
+    for (let i = imp; i < n; i++) {
+      const t = (i - imp) / sr; ph += 2 * Math.PI * (32 + (p.subF - 32) * Math.exp(-t * 16)) / sr;
+      const v = Math.tanh(Math.sin(ph) * p.subDr) * Math.min(1, t*240) * Math.exp(-t / Math.max(0.06, p.subD * 0.45)) * p.subG * 0.72;
+      L[i] += v; R[i] += v;
+    }
+  }
+  if (p.metG > 0) {
+    const freqs = [1, 1.41, 1.73, 2.27, 2.89, 3.64, 4.52].map((r, k) => p.metF * (1 + (r-1)*(0.65 + p.metInh*0.7)) * (1 + (k%2?0.004:-0.004)));
+    for (let i = imp; i < n; i++) {
+      const t = (i - imp) / sr; if (t > p.metD * 2.5) break;
+      const atk = Math.min(1, t * 600); let sl = 0, srV = 0;
+      for (let k = 0; k < freqs.length; k++) {
+        const w = Math.sin(2*Math.PI*freqs[k]*t) * Math.exp(-t / Math.max(0.04, p.metD * (0.62 / (1 + k*0.38)))) / (1 + k*0.45);
+        const pan = k % 2 ? 0.28 : 0.72; sl += w * pan; srV += w * (1 - pan);
+      }
+      L[i] += sl * atk * p.metG * 0.34; R[i] += srV * atk * p.metG * 0.34;
+    }
+  }
+  if (p.glsG > 0) {
+    for (let k = 0; k < p.glsN; k++) {
+      const i0 = imp + Math.floor(Math.abs(rnd()) * p.glsS * sr);
+      const dur = Math.floor((0.025 + Math.abs(rnd()) * 0.085) * sr);
+      const f = p.glsB * (0.55 + Math.abs(rnd()) * 1.15), pan = 0.2 + Math.abs(rnd()) * 0.6;
+      const amp = (0.35 + Math.abs(rnd()) * 0.65) * p.glsG * 0.22;
+      for (let j = 0; j < dur && i0 + j < n; j++) {
+        const t = j / sr, sig = (Math.sin(2*Math.PI*f*t)*0.65 + rnd()*0.35) * Math.exp(-t*48) * amp;
+        L[i0+j] += sig * pan; R[i0+j] += sig * (1 - pan);
+      }
+    }
+  }
+  if (p.whoG > 0) {
+    let lpL = 0, lpR = 0;
+    for (let i = 0; i < n; i++) {
+      const t = i / sr;
+      const pre = t <= p.preSec && p.preSec > 0.01;
+      const u = pre ? t / p.preSec : t - p.preSec;
+      const env = pre ? u*u*u : Math.exp(-u * 2.4);
+      const cut = pre ? 180 + u*u*3600 : 3400 * Math.exp(-u*2.8) + 220;
+      const a = Math.min(0.92, (6.283*cut)/(sr + 6.283*cut)), sw = Math.sin(t * 7.5) * 0.28;
+      lpL += a * (rnd() - lpL); lpR += a * (rnd() - lpR);
+      L[i] += lpL * env * p.whoG * (0.58 + sw); R[i] += lpR * env * p.whoG * (0.58 - sw);
+    }
+  }
+  let peak = 1e-6, pIdx = imp, sq = 0;
+  for (let i = 0; i < n; i++) {
+    L[i] = Math.tanh(L[i]*1.1)*0.92; R[i] = Math.tanh(R[i]*1.1)*0.92;
+    const a = Math.max(Math.abs(L[i]), Math.abs(R[i]));
+    if (a > peak) { peak = a; pIdx = i; }
+    sq += (L[i]*L[i] + R[i]*R[i]) * 0.5;
+  }
+  return { sr, n, L, R, syncPeakSec: pIdx/sr, peakDb: 20*Math.log10(Math.max(1e-5, peak)), rmsDb: 20*Math.log10(Math.max(1e-5, Math.sqrt(sq/n))) };
+}
+
+function drawScopes(p,b){
+  const wc=$("waveC"),ctx=wc.getContext("2d"),w=wc.width,h=wc.height,st=Math.max(1,Math.floor(b.n/w));
+  ctx.fillStyle="#050810";ctx.fillRect(0,0,w,h);
+  const dCh=(arr,ym,col)=>{ctx.strokeStyle=col;ctx.lineWidth=1.2;ctx.beginPath();for(let x=0;x<w;x++){let mn=1,mx=-1,s0=x*st;for(let j=0;j<st&&s0+j<b.n;j+=Math.max(1,st>>3)){const v=arr[s0+j];if(v<mn)mn=v;if(v>mx)mx=v;}ctx.moveTo(x,ym-mx*h*0.21);ctx.lineTo(x,ym-mn*h*0.21);}ctx.stroke();};
+  dCh(b.L,h*0.26,"#fb7185");dCh(b.R,h*0.74,"#38bdf8");
+  const px=(b.syncPeakSec/(b.n/b.sr))*w;ctx.strokeStyle="#facc15";ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,h);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#facc15";ctx.font="12px monospace";ctx.fillText(`PEAK ${b.syncPeakSec.toFixed(3)}s`,Math.min(w-110,px+6),18);
+  const ec=$("envC"),ectx=ec.getContext("2d"),ew=ec.width,eh=ec.height,tot=b.n/b.sr;ectx.fillStyle="#050810";ectx.fillRect(0,0,ew,eh);
+  const plot=(col,fn)=>{ectx.strokeStyle=col;ectx.lineWidth=2;ectx.beginPath();for(let x=0;x<ew;x+=2){const y=eh-12-Math.min(1,fn((x/ew)*tot))*(eh-26);x?ectx.lineTo(x,y):ectx.moveTo(x,y);}ectx.stroke();};
+  plot("#f97316",t=>t<p.preSec?0:Math.exp(-(t-p.preSec)/Math.max(0.06,p.subD*0.45))*p.subG);
+  plot("#38bdf8",t=>t<p.preSec?0:Math.exp(-(t-p.preSec)/Math.max(0.06,p.metD*0.55))*p.metG);
+  plot("#a78bfa",t=>t<p.preSec||t>p.preSec+p.glsS?0:(1-(t-p.preSec)/p.glsS)*p.glsG);
+  plot("#34d399",t=>(t<=p.preSec&&p.preSec>0.01?Math.pow(t/p.preSec,3):Math.exp(-(t-p.preSec)*2.4))*p.whoG);
+  ectx.fillStyle="#94a3b8";ectx.font="11px monospace";ectx.fillText("Envelopes: Orange=Sub Cyan=Metal Violet=Glass Green=Whoosh",10,15);
+}
+function updateUI(){
+  const p=readP();
+  $("vSubG").textContent=p.subG.toFixed(2);$("vSubF").textContent=p.subF;$("vSubD").textContent=p.subD.toFixed(2)+"s";$("vSubDr").textContent=p.subDr.toFixed(1);
+  $("vMetG").textContent=p.metG.toFixed(2);$("vMetF").textContent=p.metF;$("vMetD").textContent=p.metD.toFixed(2)+"s";
+  $("vGlsG").textContent=p.glsG.toFixed(2);$("vGlsN").textContent=p.glsN;$("vWhoG").textContent=p.whoG.toFixed(2);
+  $("vPre").textContent=p.preSec.toFixed(2)+"s";$("vTot").textContent=p.totSec.toFixed(1)+"s";$("vSeed").textContent=p.seed;
+  lastBuf=synthesize(p);$("stPeak").textContent=lastBuf.syncPeakSec.toFixed(3)+" s";
+  $("stDb").textContent=lastBuf.peakDb.toFixed(1)+" dBFS";$("stRms").textContent=lastBuf.rmsDb.toFixed(1)+" dB";
+  drawScopes(p,lastBuf);
+}
+function audition(){
+  actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
+  const ab=actx.createBuffer(2,lastBuf.n,lastBuf.sr);ab.copyToChannel(lastBuf.L,0);ab.copyToChannel(lastBuf.R,1);
+  const src=actx.createBufferSource();src.buffer=ab;src.connect(actx.destination);src.start();
+}
+
+function exportWav(){
+  const{sr,n,L,R}=lastBuf,bytes=n*4,buf=new ArrayBuffer(44+bytes),dv=new DataView(buf);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,"RIFF");dv.setUint32(4,36+bytes,true);ws(8,"WAVE");ws(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,2,true);
+  dv.setUint32(24,sr,true);dv.setUint32(28,sr*4,true);dv.setUint16(32,4,true);dv.setUint16(34,16,true);ws(36,"data");dv.setUint32(40,bytes,true);
+  for(let i=0,p=44;i<n;i++,p+=4){dv.setInt16(p,Math.max(-32768,Math.min(32767,(L[i]*32767)|0)),true);dv.setInt16(p+2,Math.max(-32768,Math.min(32767,(R[i]*32767)|0)),true);}
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));a.download="studio93_foley_impact_48k.wav";a.click();
+}
+const setP=(c)=>{Object.keys(c).forEach(k=>{if($(k))$(k).value=c[k];});updateUI();audition();};
+$("pTrailer").onclick=()=>setP({subG:1.1,subF:140,subD:1.2,subDr:3.4,metG:0.45,metF:340,metD:1.1,glsG:0.15,whoG:0.85,preSec:0.55,totSec:2.8});
+$("pMetal").onclick=()=>setP({subG:0.35,subF:110,subD:0.35,subDr:1.8,metG:1.05,metF:960,metD:1.3,glsG:0.35,whoG:0.25,preSec:0.08,totSec:1.8});
+$("pGlass").onclick=()=>setP({subG:0.25,subF:95,subD:0.25,subDr:1.5,metG:0.2,metF:1400,metD:0.35,glsG:1.1,glsN:34,glsB:5600,glsS:0.45,whoG:0.2,preSec:0.05,totSec:1.4});
+$("pWhoosh").onclick=()=>setP({subG:0.45,subF:90,subD:0.4,subDr:1.6,metG:0,glsG:0,whoG:1.15,preSec:0.75,totSec:2.0});
+document.querySelectorAll("input").forEach(el=>el.oninput=updateUI);
+$("btnAud").onclick=audition;$("btnWav").onclick=exportWav;
+$("btnJson").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({studio:"studio_93_foley_impact_layer_synthesizer",params:readP(),sync_peak_sec:+lastBuf.syncPeakSec.toFixed(4)},null,2)],{type:"application/json"}));a.download="studio93_foley_patch.json";a.click();};
+updateUI();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 视频号极简知识黑底白字卡片（16:9 横屏）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,PingFang SC,52,&H00FAFAFA,&H0080D4FF,&H50141210,&H50141210,0,0,0,0,100,100,2,0,3,16,0,2,64,64,68,1
+Style: Sub,PingFang SC,44,&H0080D4FF,&H00FAFAFA,&H50141210,&H50141210,0,0,0,0,100,100,1,0,3,15,0,2,64,64,68,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:03.60,Main,,0,0,0,,{\fad(150,150)}[视频号知识科普核心论点占位]
+Dialogue: 0,0:00:03.75,0:00:07.40,Sub,,0,0,0,,{\fad(120,120)}[清晰克制黑底白字讲解字幕占位文本]
+Dialogue: 0,0:00:07.60,0:00:11.20,Main,,0,0,0,,{\fad(150,180)}[方法论总结与行动建议占位文本]

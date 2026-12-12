@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_24_courtroom_quad_cctv_cliffhanger",
+  "title_zh": "竖屏法庭悬疑监控多视角与集尾脉冲（9:16）",
+  "title_en": "Vertical Courtroom Suspense 2x2 CCTV & Cliffhanger Pulse (9:16)",
+  "genre": "courtroom_suspense_9x16",
+  "description_zh": "30_法庭冷峻悬念开场+29_2x2四宫格监控矩阵实装4路暗夜空镜+23_监控鱼眼与门缝POV前景+24_高能提示条+30_猩红悬念定格脉冲边框+28_法庭人声槽混音+02_庭审钟摆鼓点+31_闪电同步转场。",
+  "description_en": "Courtroom tension opener (30_), 2x2 quad CCTV grid (29_) populated with 4 distinct scene feeds, CCTV & doorway-crack POV overlays (23_), alert strip (24_), crimson cliffhanger pulse (30_), courtroom voice-pocket mix (28_) + clock drums + lightning AV transition (31_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_95_卤化银经典黑白黑色电影调_SilverHalideNoir.cube",
+    "intensity": 0.45
+  },
+  "shots": [
+    {
+      "id": "court",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_11_法庭冷峻悬念转场定版卡_CourtroomTensionCard_9x16_3.5s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_06_分形闪电霹雳闪白套件_LightningCrackFlash_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "quad_bg",
+      "path": "08_broll_videos_动态自然空镜视频/broll_08_暗夜暴雨霓虹细雨淅沥_9x16_6s.mp4",
+      "duration": 4.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_56_复古VHS磁带故障撕裂_VHSGlitchTear_9x16_60fps.mp4",
+        "micro_xfade": 0.1
+      }
+    },
+    {
+      "id": "pov",
+      "path": "08_broll_videos_动态自然空镜视频/broll_126_复古CRT胶片暗黑哥特古堡_9x16_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_100_暗夜闪电双屏裂变转场_NightLightningFissure_9x16_60fps.mp4",
+        "micro_xfade": 0.1
+      }
+    },
+    {
+      "id": "cliff",
+      "path": "08_broll_videos_动态自然空镜视频/broll_100_赛博霓虹暗巷矩阵光柱雨_9x16_6s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_08_暗夜暴雨霓虹细雨淅沥_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 3.1,
+      "end": 7.2,
+      "x": 48,
+      "y": 220,
+      "width": 476,
+      "height": 720,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_100_赛博霓虹暗巷矩阵光柱雨_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 3.1,
+      "end": 7.2,
+      "x": 556,
+      "y": 220,
+      "width": 476,
+      "height": 720,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_123_赛博霓虹粉青斜雨轻轨_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 3.1,
+      "end": 7.2,
+      "x": 48,
+      "y": 980,
+      "width": 476,
+      "height": 720,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_126_复古CRT胶片暗黑哥特古堡_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 3.1,
+      "end": 7.2,
+      "x": 556,
+      "y": 980,
+      "width": 476,
+      "height": 720,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_07_竖屏2x2四宫格监控矩阵框_Vert2x2QuadGrid_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 3.1,
+      "end": 7.2,
+      "opacity": 0.96,
+      "loop": true
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_20_暗门微启门缝偷窥视窗_DoorwayCrackPOV_9x16.png",
+      "mode": "alpha_over",
+      "start": 7.2,
+      "end": 10.5,
+      "opacity": 0.72
+    },
+    {
+      "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_23_竖屏高能置顶空白提示条_AlertBannerVert_9x16_4s.mp4",
+      "mode": "screen_blend",
+      "start": 7.4,
+      "end": 10.5,
+      "opacity": 0.9
+    },
+    {
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_03_猩红悬念定格脉冲边框_CrimsonCliffhangerPulse_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 10.5,
+      "end": 14.1,
+      "opacity": 0.96
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_02_法庭庭审悬疑人声槽混音_CourtroomTensionVoiceBed_60s.wav",
+      "trim_start": 4.0,
+      "gain_db": -4.5
+    },
+    "rhythm": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_32_深夜庭审钟摆滴答_CourtroomClockPulse_90bpm_4bar.wav",
+      "gain_db": -16.5,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_110_戏剧心跳双连重击_HeartbeatDouble.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_23_心跳骤停反抽重击_ReverseSuckImpact_3s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -8.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_07_悬疑惊悚红黑冲击标题_9x16.ass",
+    "lines": [
+      {
+        "start": 3.4,
+        "end": 6.9,
+        "style": "Main",
+        "text": "四路监控 · 同步锁定"
+      },
+      {
+        "start": 10.8,
+        "end": 13.8,
+        "style": "Main",
+        "text": "证据链出现最后缺口"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_116",
+  "file_name": "studio_116_svg_ornament_frame_composer.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_116_svg_ornament_frame_composer.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线矢量装饰边框工作室《Studio 116 · 矢量纹样边框生成器：国风回纹 / Art-Deco / 科幻 HUD (.svg + RGBA PNG) · SVG Ornament Frame Composer》：纯参数化矢量几何引擎，支持国风回纹角饰、1920s Art-Deco 折扇金框、科幻战术 HUD 标尺框与极简双线框 4 大流派，自动测算透明安全视窗 transparent_viewport_bbox 并导出独立 .svg 与高清透明 RGBA .png。",
+  "summary_en": "Zero-CDN offline vector interactive studio (Studio 116 · 矢量纹样边框生成器：国风回纹 / Art-Deco / 科幻 HUD (.svg + RGBA PNG) · SVG Ornament Frame Composer): Parametric Chinese Huiwen, Art-Deco fan, Sci-Fi HUD, and editorial hairline border generator with live transparent_viewport_bbox calculation, standalone .svg export, and high-res RGBA .png rasterization.",
+  "ai_director_notes_zh": "内置 11 个调参控件与 7 个操作按钮（如：⬇ 导出无损矢量 .svg、⬇ 导出透明 RGBA .png、国风金边回纹、Art-Deco 爵士金框、科幻战术 HUD 框），适配 1920×1080、1080×1920 与 1080×1080 三种标准画幅，零锯齿无损缩放。",
+  "when_to_use_zh": "需要为封面、片头、国风诗词、科技解说或商业海报快速生成可无限放大的透明装饰边框 .svg / RGBA .png 时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["国风回纹", "无损矢量边框", "零CDN离线"],
+  "scene_tags": ["Art-Deco金框", "科幻HUD边框", "SVG透明装饰层"],
+  "genre_fit": ["国风古韵", "封面包装", "科技解说"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_116_svg_ornament_frame_composer.html' locally in Chrome/Safari to generate & export standalone vector .svg borders and RGBA .png overlays."
+  },
+  "measured_tech": {
+    "file_size_bytes": 17638,
+    "line_count": 275,
+    "html_title": "Studio 116 · 矢量纹样边框生成器：国风回纹 / Art-Deco / 科幻 HUD (.svg + RGBA PNG) · SVG Ornament Frame Composer",
+    "render_engine": "HTML5 DOM + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 11,
+    "button_count": 7,
+    "sample_buttons": ["⬇ 导出无损矢量 .svg", "⬇ 导出透明 RGBA .png", "⬇ 导出安全窗 BBox JSON", "国风金边回纹", "Art-Deco 爵士金框", "科幻战术 HUD 框"],
+    "export_capabilities": ["Standalone Vector .svg", "High-Res Transparent RGBA .png", "transparent_viewport_bbox JSON"]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_160",
+  "file_name": "studio_160_broadcast_smpte_slate_2pop_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_160_broadcast_smpte_slate_2pop_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas2d_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线广电技术场记板、SMPTE 彩条与 2-Pop 倒计时同步生成台《Studio 160 · 广电技术场记板、SMPTE 彩条与 2-Pop 倒计时同步生成台》：一站式生成 SMPTE RP 219 高清 75% 彩条与 PLUGE 黑电平校色条、可编辑项目/镜号/色彩响度技术场记板，以及 5-4-3-2-1 雷达扫针倒计时（在 00:59:58:00 精准触发 1kHz 1 帧 2-Pop 音画同步闪帧），导出 48kHz 2-Pop WAV、PNG 与同步 WebM。",
+  "summary_en": "Zero-CDN offline broadcast technical slate, SMPTE RP 219 color bars, and 2-pop countdown generator (Studio 160): HD 75% color bars with PLUGE calibration strip, editable master technical slate, radial 5-4-3-2-1 leader with exact 1000Hz 1-frame 2-pop audio/visual sync flash at -2.0s before FFOA, exporting 48kHz WAV, PNG, and WebM.",
+  "ai_director_notes_zh": "支持 24/25/30fps 时基与 16:9 / 9:16 画幅切换，导出 48kHz 16-bit 立体声精准 2-Pop 音频轨用于音画对齐质检与多平台母带片头规范。",
+  "when_to_use_zh": "影视成片交付母带前制作专业倒计时片头、校对 Rec.709 彩条与黑位、或验证多轨剪辑音画零延迟同步时使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出对应媒体/规范文件，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["广电专业", "技术严谨", "母带校准"],
+  "scene_tags": ["SMPTE彩条校准", "2-Pop音画同步倒计时", "母带技术场记板"],
+  "genre_fit": ["影视母带交付", "播控质检基准", "后期工作流"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_160_broadcast_smpte_slate_2pop_webgl2.html' locally to export broadcast SMPTE bars, technical slate PNG, 48kHz 2-pop WAV, and countdown WebM."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13046,
+    "line_count": 143,
+    "html_title": "Studio 160 · 广电技术场记板、SMPTE 彩条与 2-Pop 倒计时同步生成台 (WebM/WAV/PNG) · Broadcast SMPTE Slate & 2-Pop Studio",
+    "render_engine": "Canvas2D + WebAudio API",
+    "zero_cdn_offline": true,
+    "control_input_count": 7,
+    "button_count": 8,
+    "sample_buttons": ["▶ 运行 6s 倒计时", "⬇ PNG", "⬇ 2-Pop WAV", "● 录制 WebM", "5-4-3-2 场记倒计时", "SMPTE RP219 彩条"],
+    "export_capabilities": ["6s Broadcast Leader Countdown WebM", "48kHz 1kHz 1-Frame 2-Pop Sync WAV", "SMPTE / Slate Calibration PNG"]
+  }
+}

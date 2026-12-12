@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_112",
+  "file_name": "studio_112_newspaper_dossier_highlight_animator.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_112_newspaper_dossier_highlight_animator.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 叙事动效工作室《Studio 112 · 档案剪报与荧光笔高亮扫光动画器 (WebM + PNG) · Newspaper Dossier Highlight Animator》：内置做旧暖报纸、牛皮卷宗、米白印刷与暗房微缩胶片 4 套纸张肌理，支持 ==重点高亮== 荧光笔 Multiply 扫光动画与 [[涉密涂黑]] 语法、复古印章及微推进运镜，导出高亮动画 WebM 与高清 PNG。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 112 · 档案剪报与荧光笔高亮扫光动画器 (WebM + PNG) · Newspaper Dossier Highlight Animator): Archival newspaper clipping and detective case-file highlighter sweep studio with aged paper grain, fold creases, redaction bars, translucent yellow/crimson multiply marker brush animation, subtle camera push-in, and WebM/PNG export.",
+  "ai_director_notes_zh": "内置 12 个调参控件与 8 个操作按钮（如：▶ 播放划重点动画、⬇ 导出高清 PNG、● 录制高亮 WebM、调查新闻剪报、解封案件卷宗），同时导出每条荧光笔扫光起止时刻 JSON，便于配乐与翻页/划线音效精准卡点。",
+  "when_to_use_zh": "需要为悬疑探案、商业复盘、财经财报解读或历史纪录片快速制作复古报纸/卷宗划重点动画插片时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["档案卷宗", "荧光笔划重点", "零CDN离线"],
+  "scene_tags": ["调查新闻剪报", "财报要点扫光", "悬疑证据展示"],
+  "genre_fit": ["悬疑探案", "财经商业", "历史纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_112_newspaper_dossier_highlight_animator.html' locally in Chrome/Safari to author archival highlight sweeps and export WebM/PNG/cue JSON."
+  },
+  "measured_tech": {
+    "file_size_bytes": 18874,
+    "line_count": 364,
+    "html_title": "Studio 112 · 档案剪报与荧光笔高亮扫光动画器 (WebM + PNG) · Newspaper Dossier Highlight Animator",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 12,
+    "button_count": 8,
+    "sample_buttons": ["▶ 播放划重点动画", "⬇ 导出高清 PNG", "● 录制高亮 WebM", "⬇ 导出高亮时刻 JSON", "调查新闻剪报", "解封案件卷宗"],
+    "export_capabilities": ["Animated Highlighter Sweep WebM", "Archival Clipping PNG", "Highlight Timing Cue JSON"]
+  }
+}

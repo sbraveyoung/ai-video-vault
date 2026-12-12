@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 87 · 声学房间混响 RT60 与立体声 IR .wav 设计台 · Room Reverb IR Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080c14;color:#eaf0fa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#111827;border-bottom:1px solid #25344d;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#34d399}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{background:#1a2436;color:#eaf0fa;border:1px solid #304260;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#34d399}
+button.primary{background:#059669;border-color:#34d399;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:300px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #25344d;background:#0d1320;overflow:auto}
+.stage{padding:14px;display:flex;flex-direction:column;gap:12px;align-items:center}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:9px}
+.val{color:#6ee7b7;font-family:monospace;float:right}
+canvas{width:100%;max-width:920px;border:1px solid #263650;border-radius:8px;background:#05080f}
+.meta{font-family:monospace;font-size:12px;color:#a7f3d0}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 87 · 立体声卷积混响脉冲响应 (IR) & RT60 衰减包络设计器 (48kHz WAV)</h1>
+  <div class="bar">
+    <button id="pCloset">紧凑衣帽间 0.35s</button>
+    <button id="pWood">木质录音室 0.75s</button>
+    <button id="pHall">混凝大厅 1.80s</button>
+    <button id="pCath">宏大教堂 3.40s</button>
+    <button id="btnAudition">🔊 试听卷积脉冲</button>
+    <button id="btnPng">导出波形 PNG</button>
+    <button id="btnWav" class="primary">导出 48kHz 立体声 IR .wav</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>IR 文件名<input id="irName" value="ir_custom_room_0.85s"></label>
+    <label>总衰变时长 Decay (s) <span class="val" id="vDec">0.85</span><input id="dec" type="range" min="0.25" max="4.5" step="0.05" value="0.85"></label>
+    <label>预延迟 Pre-Delay (ms) <span class="val" id="vPre">8</span><input id="pre" type="range" min="0" max="60" step="1" value="8"></label>
+    <label>早期反射密度 Early <span class="val" id="vEarly">0.55</span><input id="early" type="range" min="0.1" max="1.0" step="0.05" value="0.55"></label>
+    <label>高频吸音阻尼 HF Damp <span class="val" id="vDamp">0.45</span><input id="damp" type="range" min="0.05" max="0.92" step="0.02" value="0.45"></label>
+    <label>立体声扩散 Width <span class="val" id="vWid">0.85</span><input id="wid" type="range" min="0" max="1.0" step="0.05" value="0.85"></label>
+    <label>随机种子 Seed<input id="seed" type="number" min="1" max="9999" value="42"></label>
+    <div style="font-size:11px;color:#94a3b8;line-height:1.6;margin-top:8px">
+      生成的真实立体声 48kHz 16-bit PCM WAV 可直接喂给 <code>ai_room_ir_convolver.py</code> 或 FFmpeg <code>afir=dry=1:wet=1:gtype=none:irnorm=2</code>。
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="meta" id="metaLine"></div>
+    <canvas id="waveCv" width="900" height="240"></canvas>
+    <canvas id="edcCv" width="900" height="200"></canvas>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const SR = 48000;
+let irL = new Float32Array(1), irR = new Float32Array(1), audioCtx = null;
+
+function mulberry32(a) {
+  return function() {
+    let t = a += 0x6D2B79F5;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function synthIR() {
+  const dec = +$("dec").value, preMs = +$("pre").value, early = +$("early").value, damp = +$("damp").value, wid = +$("wid").value;
+  $("vDec").textContent = dec.toFixed(2); $("vPre").textContent = preMs;
+  $("vEarly").textContent = early.toFixed(2); $("vDamp").textContent = damp.toFixed(2); $("vWid").textContent = wid.toFixed(2);
+
+  const N = Math.max(4800, Math.round(dec * SR));
+  const L = new Float32Array(N), R = new Float32Array(N);
+  const rng = mulberry32(Number($("seed").value) || 42);
+  const preSmp = Math.round((preMs / 1000) * SR);
+  const tau = dec / 6.907755; // -60dB decay time constant
+
+  // Early reflections (image-source taps)
+  const taps = 12;
+  for (let k = 0; k < taps; k++) {
+    const tMs = preMs + 4 + k * (45 / taps) * (0.7 + 0.5 * rng());
+    const idxL = Math.min(N - 1, Math.round((tMs / 1000) * SR));
+    const idxR = Math.min(N - 1, Math.round(((tMs + (rng() - 0.5) * 3.5 * wid) / 1000) * SR));
+    const amp = early * Math.exp(-tMs / (dec * 450)) * (rng() > 0.5 ? 1 : -1);
+    L[idxL] += amp; R[idxR] += amp * (0.85 + 0.15 * rng());
+  }
+
+  // Diffuse stereo tail with 1-pole HF damping
+  let lpL = 0, lpR = 0;
+  for (let i = preSmp; i < N; i++) {
+    const t = (i - preSmp) / SR;
+    const env = Math.exp(-t / tau) * (1 - Math.exp(-t / 0.015));
+    const n1 = rng() * 2 - 1, n2 = rng() * 2 - 1;
+    const sL = n1, sR = n1 * (1 - wid) + n2 * wid;
+    const alpha = Math.max(0.05, Math.min(0.96, 1 - damp * (0.35 + 0.65 * (t / dec))));
+    lpL = lpL + alpha * (sL - lpL);
+    lpR = lpR + alpha * (sR - lpR);
+    L[i] += lpL * env * 0.42;
+    R[i] += lpR * env * 0.42;
+  }
+
+  // Normalize peak to -1.5 dBFS (0.8414)
+  let peak = 1e-6, sumSq = 0;
+  for (let i = 0; i < N; i++) { peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i])); }
+  const g = 0.8414 / peak;
+  for (let i = 0; i < N; i++) { L[i] *= g; R[i] *= g; sumSq += L[i] * L[i] + R[i] * R[i]; }
+  const rmsDb = 10 * Math.log10(Math.max(1e-12, sumSq / (2 * N)));
+  irL = L; irR = R;
+  $("metaLine").textContent = `48000 Hz · 2ch Stereo PCM16 · Frames: ${N} · Est RT60: ${(dec * 0.94).toFixed(2)}s · Peak: -1.50 dBFS · RMS: ${rmsDb.toFixed(1)} dBFS`;
+  drawPlots();
+}
+
+function drawPlots() {
+  const wc = $("waveCv"), wctx = wc.getContext("2d"), W = wc.width, H = wc.height;
+  wctx.fillStyle = "#05080f"; wctx.fillRect(0, 0, W, H);
+  wctx.strokeStyle = "#1e293b"; wctx.beginPath(); wctx.moveTo(0, H * 0.25); wctx.lineTo(W, H * 0.25); wctx.moveTo(0, H * 0.75); wctx.lineTo(W, H * 0.75); wctx.stroke();
+  const step = Math.max(1, Math.floor(irL.length / W));
+  const drawCh = (buf, cy, col) => {
+    wctx.strokeStyle = col; wctx.lineWidth = 1; wctx.beginPath();
+    for (let x = 0; x < W; x++) {
+      let mx = 0;
+      for (let k = 0; k < step && x * step + k < buf.length; k++) mx = Math.max(mx, Math.abs(buf[x * step + k]));
+      wctx.moveTo(x, cy - mx * (H * 0.22)); wctx.lineTo(x, cy + mx * (H * 0.22));
+    }
+    wctx.stroke();
+  };
+  drawCh(irL, H * 0.25, "#34d399");
+  drawCh(irR, H * 0.75, "#38bdf8");
+  wctx.fillStyle = "#cbd5e1"; wctx.font = "11px monospace";
+  wctx.fillText("CH-L Stereo Impulse", 10, 18); wctx.fillText("CH-R Stereo Impulse", 10, H * 0.5 + 18);
+
+  // Schroeder Energy Decay Curve (dB)
+  const ec = $("edcCv"), ectx = ec.getContext("2d"), EH = ec.height;
+  ectx.fillStyle = "#05080f"; ectx.fillRect(0, 0, W, EH);
+  const bins = 240, binLen = Math.max(1, Math.floor(irL.length / bins));
+  const energy = new Float64Array(bins);
+  for (let b = 0; b < bins; b++) {
+    let s = 0;
+    for (let k = 0; k < binLen && b * binLen + k < irL.length; k++) {
+      const idx = b * binLen + k; s += irL[idx] * irL[idx] + irR[idx] * irR[idx];
+    }
+    energy[b] = s;
+  }
+  const cum = new Float64Array(bins);
+  let acc = 0;
+  for (let b = bins - 1; b >= 0; b--) { acc += energy[b]; cum[b] = acc; }
+  const maxE = Math.max(1e-12, cum[0]);
+  ectx.strokeStyle = "#1e293b"; ectx.fillStyle = "#64748b"; ectx.font = "10px monospace";
+  [-20, -40, -60].forEach((db) => {
+    const y = 20 + (-db / 70) * (EH - 36);
+    ectx.beginPath(); ectx.moveTo(0, y); ectx.lineTo(W, y); ectx.stroke();
+    ectx.fillText(db + " dB", 8, y - 3);
+  });
+  ectx.strokeStyle = "#fbbf24"; ectx.lineWidth = 2.2; ectx.beginPath();
+  for (let b = 0; b < bins; b++) {
+    const db = Math.max(-70, 10 * Math.log10(Math.max(1e-12, cum[b] / maxE)));
+    const x = (b / (bins - 1)) * W, y = 20 + (-db / 70) * (EH - 36);
+    if (b === 0) ectx.moveTo(x, y); else ectx.lineTo(x, y);
+  }
+  ectx.stroke();
+  ectx.fillStyle = "#fde68a"; ectx.fillText("Schroeder Backward Energy Decay Curve (RT60)", 70, 18);
+}
+
+function encodeStereoWav(L, R) {
+  const N = L.length, buf = new ArrayBuffer(44 + N * 4), v = new DataView(buf);
+  const str = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+  str(0, "RIFF"); v.setUint32(4, 36 + N * 4, true); str(8, "WAVE");
+  str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+  v.setUint32(24, SR, true); v.setUint32(28, SR * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true);
+  str(36, "data"); v.setUint32(40, N * 4, true);
+  let off = 44;
+  for (let i = 0; i < N; i++) {
+    v.setInt16(off, Math.max(-1, Math.min(1, L[i])) * 32767, true); off += 2;
+    v.setInt16(off, Math.max(-1, Math.min(1, R[i])) * 32767, true); off += 2;
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+
+$("btnAudition").onclick = () => {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const irBuf = audioCtx.createBuffer(2, irL.length, SR);
+  irBuf.copyToChannel(irL, 0); irBuf.copyToChannel(irR, 1);
+  const conv = audioCtx.createConvolver(); conv.buffer = irBuf;
+  const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = "triangle"; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(160, now + 0.04);
+  g.gain.setValueAtTime(0.6, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+  osc.connect(g); g.connect(conv); conv.connect(audioCtx.destination);
+  osc.start(now); osc.stop(now + 0.05);
+};
+function setP(m) { Object.entries(m).forEach(([k, v]) => $(k).value = v); synthIR(); }
+$("pCloset").onclick = () => setP({ irName: "ir_tight_closet_0.35s", dec: 0.35, pre: 2, early: 0.7, damp: 0.80, wid: 0.45 });
+$("pWood").onclick = () => setP({ irName: "ir_wood_studio_0.75s", dec: 0.75, pre: 7, early: 0.6, damp: 0.52, wid: 0.78 });
+$("pHall").onclick = () => setP({ irName: "ir_concrete_hall_1.80s", dec: 1.80, pre: 18, early: 0.5, damp: 0.32, wid: 0.92 });
+$("pCath").onclick = () => setP({ irName: "ir_grand_cathedral_3.40s", dec: 3.40, pre: 34, early: 0.42, damp: 0.25, wid: 1.0 });
+["dec","pre","early","damp","wid","seed"].forEach((id) => $(id).addEventListener("input", synthIR));
+$("btnPng").onclick = () => { const a = document.createElement("a"); a.href = $("waveCv").toDataURL("image/png"); a.download = ($("irName").value || "ir") + "_wave.png"; a.click(); };
+$("btnWav").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(encodeStereoWav(irL, irR));
+  a.download = (($("irName").value.trim() || "custom_ir").replace(/[^a-zA-Z0-9._-]/g, "_")) + ".wav";
+  a.click();
+};
+synthIR();
+</script>
+</body>
+</html>

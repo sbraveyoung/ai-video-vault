@@ -1,0 +1,80 @@
+# CLAUDE.md — AI 视频素材库极速桥接
+
+> **FIRST**: 进入本仓立即阅读根手册 [`AGENTS.md`](./AGENTS.md)（引擎底层与 6 大架构细则见 [`AI_EDITOR_INTEGRATION_SPEC.md`](./AI_EDITOR_INTEGRATION_SPEC.md)）。
+> **Scale**: **50 个连续类目**（`01_`–`50_`，零空缺）· **5,372** 项主资产（`01_`=282，`08_`=244，`12_`=117，`16_`=201，`21_`=86，`26_`=186，`38_`=56，`50_`=61）· **5,372** 份精简 `.meta.json` 侧车（总计 **10,744** 文件，**7.41 GB**，含 12 套同场景四机位套图 + 59 项原生 `3:4` 资产）。
+
+## 1. 优先通过 MCP 与模块化 Skills 接入
+
+- **本地零依赖 MCP Server**（`mcp_server/ai_video_vault_mcp.py`，配置参考 `mcp_server/mcp_config_example.json`）：
+  - **9 Tools**: `vault_doctor`、`search_assets`、`get_asset_sidecar`、`validate_timeline`、`render_timeline`、`compile_voice_timeline`、`export_nle_project`、`run_prepublish_qc`、`run_director_autopilot`
+  - **3 Resources**: `vault://manual/agents`、`vault://manual/spec`、`vault://index/router`
+- **全局集成与常驻服务**（`scripts/install_global_integration.py` 支持 `--apply` / `--verify` / `--json`）：
+  - **18 条全局技能软链**：将 `skills/*/SKILL.md` 6 套技能统一软链至 `~/.agents/skills`、`~/.gemini/skills`、`~/.claude/skills`。
+  - **4 份全局 MCP 客户端配置**：幂等注册 `ai-video-vault` 至 `~/.gemini/config/mcp_config.json`、`~/.gemini/settings.json`、`~/.claude.json`、`~/.codex/config.toml`。
+  - **常驻 macOS `LaunchAgent`**：`com.sbraveyoung.ai-video-vault.preview` 守护 `preview_hub/server.py` 绑定 `127.0.0.1:18920` 并登记至 `devgate`。
+- **一键导演成片与 Apple Silicon MPS 预审生产器**：
+  - `26_/ai_director_autopilot.py`（及 MCP `run_director_autopilot`）面向 `douyin_9x16` / `xiaohongshu_3x4` / `wechat_16x9` / `bilibili_16x9` 全本地生成 5 产物套件（`timeline.edit.json`+`subtitles.ass`、R128 `final_master.mp4`+凭证、`qc_report.json`+联系表、`nle_handoff/` 剪映/FCPXML/OTIO、`platform_cover.png` 与 `bundle_manifest.json`）。
+  - `16_/tools/comfyui_mps_h3_acestep_vault_producer.py` 面向 Apple Silicon MPS MiniMax H3 + ACE-Step v1 3.5B，默认只读 `--dry-run --validate-against-8188` 校验 20 项工作流与统一内存预算，实际提交 `/prompt` 严格锁定在 `--execute-approved` 门禁后。
+- **跨机便携路径**：所有核心工具自动识别 `$AI_VIDEO_VAULT_ROOT` 与 `PATH`/`/opt/homebrew/bin` 下的 `ffmpeg`/`ffprobe`/`node`；新机先运行 `scripts/vault_doctor.py`，若仅拉取轻量 Git 仓可用 `scripts/fetch_media_shards.py` 按 `media_shards_manifest.json` 增量拉取媒体分片。
+
+## 2. 本机已验证运行时
+
+- **Python Venv** (PIL/NumPy/SciPy/PyTorch): `/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python`
+- **FFmpeg / FFprobe**: `/opt/homebrew/bin/ffmpeg` (**9.0.1**) · `/opt/homebrew/bin/ffprobe` · **Node.js**: `/opt/homebrew/bin/node`
+  - 若宿主 FFmpeg 无 `libass`，`26_.../ai_renderer_audio_subs.py` 自动回退至 Pillow 抗锯齿 RGBA PNG 字幕叠加。
+  - 双遍响度母带优先调用 `16_.../tools/auto_episode_loudness_master_r128.py`（`-14 LUFS`，视频 `-c:v copy`）。
+- **中文字体**: `/System/Library/Fonts/STHeiti Medium.ttc` · `/System/Library/Fonts/Hiragino Sans GB.ttc` · `/System/Library/Fonts/Supplemental/Songti.ttc`
+- **常驻预览服务** (`com.sbraveyoung.ai-video-vault.preview` LaunchAgent → `preview_hub/server.py`, HTTP 206 Range + 3D `.glb` + `.meta.json` 弹窗):
+  http://127.0.0.1:18920/
+
+## 3. 高频 CLI 命令速查
+
+```bash
+export ROOT="${AI_VIDEO_VAULT_ROOT:-/Users/sbraveyoung/Downloads/AI/video}"
+export PY=/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python
+export ENG="$ROOT/26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库"
+
+# 1) 环境自检、全局集成验证 & 混合语义/多机位/3:4/光学检索（ai_semantic_index.npz + 238 词簇）
+$PY -B "$ROOT/scripts/vault_doctor.py"
+$PY -B "$ROOT/scripts/install_global_integration.py" --verify --json
+$PY -B "$ENG/ai_asset_retriever.py" --room-pack room_01 --with-meta
+$PY -B "$ENG/ai_asset_retriever.py" --aspect 3:4 --luma-min 150 --top-k 8
+$PY -B "$ENG/ai_asset_retriever.py" --category 38 --query "古风酒楼" \
+  --color-temp warm --luma-min 40 --luma-max 160 --top-k 5 --with-meta
+$PY -B "$ENG/ai_asset_retriever.py" --category 02,41 --query "打雷" \
+  --exclude-tag "循环铺底" --top-k 5
+
+# 2) 一键导演 5 产物套件 / Apple Silicon MPS 预审生产器 / 口播编译
+$PY -B "$ENG/ai_director_autopilot.py" --platform douyin_9x16 --room-pack room_01 \
+  --title "午夜董事局密会" --out-dir /tmp/autopilot_bundle --dry-run
+$PY -B "$ROOT/16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/comfyui_mps_h3_acestep_vault_producer.py" \
+  --dry-run --validate-against-8188 --json
+$PY -B "$ENG/voice_to_timeline_compiler.py" \
+  --prosody-profile 48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_prosody_01_urban_suspense_twist_9x16.json \
+  --out /tmp/vo_compile.edit.json --out-ass /tmp/vo_compile.ass
+
+# 3) 声明式渲染（自动落盘 <out>.receipt.json 溯源凭证）& 无损多 NLE 导出（剪映/FCPXML/OTIO）
+$PY -B "$ENG/ai_timeline_renderer.py" "$ENG/recipes/recipe_01.edit.json" \
+  --out /tmp/ai_preview.mp4 --dry-run
+$PY -B "$ENG/ai_nle_project_exporter.py" "$ENG/recipes/recipe_01.edit.json" \
+  --format all --out-dir /tmp/nle_export
+$PY -B "$ROOT/16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/auto_jianying_draft_builder.py" \
+  --from-edit-json "$ENG/recipes/recipe_01.edit.json" --out-dir /tmp/jy_draft
+
+# 4) 回归套件 + 视觉防遮挡巡检 + 发片前质检 + MCP 协议自测
+$PY -B "$ROOT/47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py" --quick
+$PY -B "$ROOT/50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/ai_visual_frame_inspector.py" \
+  "$ENG/renders/ai_cut_01.mp4" --contact-sheet-out /tmp/qc_sheet.png
+$PY -B "$ROOT/50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/ai_prepublish_qc_gate.py" \
+  /tmp/ai_preview.mp4 --deep --visual-inspect \
+  --profile "$ROOT/50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_profile_01_douyin_9x16_1080p30.json"
+$PY -B "$ROOT/mcp_server/test_mcp_stdio.py"
+```
+
+## 4. 硬性红线（零例外）
+
+1. **禁止 Glob/读取原始二进制媒体**：优先用 MCP `search_assets`/`get_asset_sidecar` 或 `ai_asset_retriever.py`，仅读命中素材的 `<filename>.meta.json`。
+2. **禁止代码绘制人物与卡通角色（`video-character-guard`）**：严禁用 PIL/SVG/Canvas/HTML/Three.js/Manim/Remotion 画人或角色。
+3. **严格遵守 `.meta.json`**：尊重 `compositing.mode`、`avoid_tags`、`license_tier`、`visual_cut_peak_sec`、`sync_peak_sec`、`transparent_viewport_bbox`、`slot_bboxes_px`、`text_safe_bbox_px`、`recommended_gain_db`。
+4. **编码规范**：H.264 High `yuv420p` BT.709 TV `+faststart`（禁 `yuvj420p`）；透明 VP9 WebM 解码必在 `-i` 前加 `-c:v libvpx-vp9`；黑底滤色用 RGB `format=gbrp` `screen`；音频 48 kHz `-14 LUFS`。
+5. **只读保护**：勿修改 `01_`–`50_` 既有素材，临时文件落 `/tmp/`。

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080x1920p30" frameDuration="100/3000s" width="1080" height="1920" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="hook_01_棱镜碎裂传送门爆发_GlassPrismBurst_9x16_3s.mp4" start="0s" duration="9000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_01_棱镜碎裂传送门爆发_GlassPrismBurst_9x16_3s.mp4"/>
+    </asset>
+    <asset id="r3" name="broll_01_日照金山云海流光空镜_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r4" name="broll_02_迷雾森林丁达尔晨光鸟鸣_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_02_迷雾森林丁达尔晨光鸟鸣_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r5" name="broll_03_蔚蓝海岸悬崖白浪海风_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_03_蔚蓝海岸悬崖白浪海风_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r6" name="broll_04_深山飞瀑碧潭流雾溪声_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_04_深山飞瀑碧潭流雾溪声_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r7" name="av_trans_01_极速光刃闪白冲击套件_LaserBladeFlash_9x16_60fps.mp4" start="0s" duration="3600/3000s" hasVideo="1" format="r1" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_01_极速光刃闪白冲击套件_LaserBladeFlash_9x16_60fps.mp4"/>
+    </asset>
+    <asset id="r8" name="trans_01_胶片漏光烧灼闪白_LightLeakBurn_1080p60.mp4" start="0s" duration="3000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/03_transitions_视频转场/trans_01_胶片漏光烧灼闪白_LightLeakBurn_1080p60.mp4"/>
+    </asset>
+    <asset id="r9" name="drum_09_国潮电音太鼓节奏_GuochaoTaikoBeat_128bpm_8bar.wav" start="0s" duration="45000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_09_国潮电音太鼓节奏_GuochaoTaikoBeat_128bpm_8bar.wav"/>
+    </asset>
+    <asset id="r10" name="sfx_01_重低音卡点冲击_CinematicBoom.wav" start="0s" duration="6000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/02_audio_音频素材/sfx_高频音效/sfx_01_重低音卡点冲击_CinematicBoom.wav"/>
+    </asset>
+    <asset id="r11" name="riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav" start="0s" duration="6000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="NLE_13_Douyin15sHookDrop120bpm">
+      <project name="NLE_13_抖音15秒120BPM钩子卡点骨架_9x16">
+        <sequence format="r1" duration="45000/3000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip name="Shot01_GoldenHook_2s_4Beats" ref="r3" offset="0s" duration="6000/3000s" start="0s" role="video">
+              <marker start="0s" duration="100/3000s" value="BAR1_B1_HOOK_START"/>
+              <marker start="1500/3000s" duration="100/3000s" value="BAR1_B2_120BPM"/>
+              <marker start="3000/3000s" duration="100/3000s" value="BAR1_B3_120BPM"/>
+              <marker start="4500/3000s" duration="100/3000s" value="BAR1_B4_PRE_DROP"/>
+              <asset-clip name="HookOpener_GlassPrism" ref="r2" lane="1" offset="0s" duration="6000/3000s" start="0s" role="video.overlay">
+                <adjust-blend mode="screen" amount="0.9"/>
+              </asset-clip>
+              <asset-clip name="AudioBus_120BPM_Percussion_Bed" ref="r9" lane="-1" offset="0s" duration="45000/3000s" start="0s" role="music">
+                <adjust-volume amount="-14dB"/>
+              </asset-clip>
+              <asset-clip name="Riser_PreDrop_2s" ref="r11" lane="-2" offset="6000/3000s" duration="6000/3000s" start="0s" role="effects">
+                <adjust-volume amount="-10dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Shot02_BuildA_2s_4Beats" ref="r4" offset="6000/3000s" duration="6000/3000s" start="0s" role="video">
+              <marker start="0s" duration="100/3000s" value="BAR2_B1_BUILD"/>
+              <asset-clip name="AVTrans_PeakAligned_Drop" ref="r7" lane="1" offset="4250/3000s" duration="3600/3000s" start="0s" role="video.transition">
+                <adjust-blend mode="screen" amount="1.0"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Shot03_DropImpact_1s_2Beats" ref="r5" offset="12000/3000s" duration="3000/3000s" start="0s" role="video">
+              <marker start="0s" duration="100/3000s" value="BAR3_B1_MAIN_DROP_IMPACT"/>
+              <asset-clip name="SFX_DropBoom" ref="r10" lane="-2" offset="0s" duration="6000/3000s" start="0s" role="effects">
+                <adjust-volume amount="-9dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Shot04_DropPulse_1s_2Beats" ref="r6" offset="15000/3000s" duration="3000/3000s" start="0s" role="video">
+              <marker start="0s" duration="100/3000s" value="BAR3_B3_FAST_CUT"/>
+            </asset-clip>
+            <asset-clip name="Shot05_RapidHitA_1s_2Beats" ref="r3" offset="18000/3000s" duration="3000/3000s" start="6000/3000s" role="video">
+              <marker start="0s" duration="100/3000s" value="BAR4_B1_RAPID_A"/>
+              <asset-clip name="FlashBurn_Cut05" ref="r8" lane="1" offset="1500/3000s" duration="3000/3000s" start="0s" role="video.transition">
+                <adjust-blend mode="screen" amount="1.0"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Shot06_RapidHitB_1s_2Beats" ref="r4" offset="21000/3000s" duration="3000/3000s" start="6000/3000s" role="video">
+              <marker start="0s" duration="100/3000s" value="BAR4_B3_RAPID_B"/>
+            </asset-clip>
+            <asset-clip name="Shot07_ClimaxBurstA_1.5s_3Beats" ref="r5" offset="24000/3000s" duration="4500/3000s" start="3000/3000s" role="video">
+              <marker start="0s" duration="100/3000s" value="BAR5_B1_CLIMAX_A"/>
+            </asset-clip>
+            <asset-clip name="Shot08_ClimaxBurstB_1.5s_3Beats" ref="r6" offset="28500/3000s" duration="4500/3000s" start="3000/3000s" role="video">
+              <marker start="0s" duration="100/3000s" value="BAR5_B4_CLIMAX_B"/>
+            </asset-clip>
+            <asset-clip name="Shot09_HeroPayoff_2s_4Beats" ref="r3" offset="33000/3000s" duration="6000/3000s" start="9000/3000s" role="video">
+              <marker start="0s" duration="100/3000s" value="BAR6_B3_HERO_PAYOFF"/>
+            </asset-clip>
+            <asset-clip name="Shot10_LoopResolve_2s_4Beats" ref="r4" offset="39000/3000s" duration="6000/3000s" start="9000/3000s" role="video">
+              <marker start="0s" duration="100/3000s" value="BAR7_B3_CTA_OUTRO"/>
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

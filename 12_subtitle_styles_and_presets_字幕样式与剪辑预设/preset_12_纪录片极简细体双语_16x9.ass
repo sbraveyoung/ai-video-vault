@@ -1,0 +1,19 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 纪录片极简细体双语字幕（16:9 横屏）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,PingFang SC Light,44,&H00FAF7F4,&H00D4C5B9,&H0017110D,&H90000000,0,0,0,0,100,100,5,0,1,2,2,2,64,64,48,1
+Style: Sub,PingFang SC Light,28,&H00D4C5B9,&H00FAF7F4,&H0017110D,&H90000000,0,0,0,0,100,100,4,0,1,2,2,2,64,64,48,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:04.00,Main,,0,0,0,,{\fad(260,240)}[字幕占位文本：自然地貌纪实中文叙事]\N{\fs26\fnHelvetica Neue\fsp2\c&H00D4C5B9&}[Subtitle Placeholder: Natural History Narrative Line]
+Dialogue: 0,0:00:04.20,0:00:08.20,Main,,0,0,0,,{\fad(260,240)}[字幕占位文本：冰川与星河跨季演变观察]\N{\fs26\fnHelvetica Neue\fsp2\c&H00D4C5B9&}[Subtitle Placeholder: Seasonal Landscape Time-Lapse Note]
+Dialogue: 0,0:00:08.40,0:00:12.40,Main,,0,0,0,,{\fad(260,240)}[字幕占位文本：人文纪录片尾声留白独白]\N{\fs26\fnHelvetica Neue\fsp2\c&H00D4C5B9&}[Subtitle Placeholder: Documentary Epilogue Reflection]

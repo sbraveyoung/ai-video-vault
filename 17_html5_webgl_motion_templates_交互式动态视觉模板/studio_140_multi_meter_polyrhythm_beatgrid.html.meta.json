@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_140",
+  "file_name": "studio_140_multi_meter_polyrhythm_beatgrid.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_140_multi_meter_polyrhythm_beatgrid.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webaudio_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线复拍子与渐快多节奏卡点编排台《Studio 140 · 复拍子与渐快多节奏卡点编排台 (31_ beatgrid_*.json / WAV) · Multi-Meter Polyrhythm Beatgrid》：支持 3/4、6/8、5/4、7/8 与 4/4 多拍号、3:2/4:3/5:4 复节奏叠层及起止 BPM 渐快速度曲线，支持在画布上点选任意拍位切换切镜点并实时播放 WebAudio 节拍器，导出完全兼容 31_ 卡点套件规范的 beatgrid_*.json 与 48kHz Click Track WAV。",
+  "summary_en": "Zero-CDN offline multi-meter and accelerando beat-sync editor (Studio 140 · Multi-Meter Polyrhythm Beatgrid): Supports 3/4, 6/8, 5/4, 7/8, and 4/4 meters, 3:2/4:3/5:4 polyrhythm overlays, linear BPM accelerando ramps, clickable Canvas2D cut-point toggles, WebAudio click track auditioning, and export of 31_-compatible beatgrid_*.json plus 48kHz Click Track WAV.",
+  "ai_director_notes_zh": "内置 7 个拍号速度控件及 7 个操作按钮（含 3/4 华尔兹叙事、6/8 史诗推进、5/4 悬疑奇数拍、渐快冲刺 100→156 四套预设），打破传统 4/4 匀速限制，轻松编排电影级加速蒙太奇与悬疑奇数拍卡点。",
+  "when_to_use_zh": "需要为非线性加速蒙太奇、3/4 叙事片、6/8 史诗片或 5/4 悬疑动作快剪生成精确到 30/60fps 帧号的 31_ beatgrid_*.json 与参考节拍音轨时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 beatgrid JSON / WAV，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["复拍子卡点", "渐快蒙太奇", "复节奏律动"],
+  "scene_tags": ["31类目节拍网格", "WebAudio节拍器", "变速剪辑蓝图"],
+  "genre_fit": ["悬疑动作快剪", "音乐踩点混剪", "史诗情绪推进"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_140_multi_meter_polyrhythm_beatgrid.html' locally to design multi-meter/accelerando cut grids and export 31_ beatgrid_*.json + 48kHz click WAV."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13395,
+    "line_count": 146,
+    "html_title": "Studio 140 · 复拍子与渐快多节奏卡点编排台 (31_ beatgrid_*.json / WAV) · Multi-Meter Polyrhythm Beatgrid",
+    "render_engine": "WebAudio API + HTML5 Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 7,
+    "button_count": 7,
+    "sample_buttons": ["▶ 播放 Click", "⬇ 导出 beatgrid_*.json", "⬇ 导出 Click WAV", "3/4 华尔兹叙事", "6/8 史诗推进", "5/4 悬疑奇数拍"],
+    "export_capabilities": ["31_-Compatible Multi-Meter beatgrid_*.json", "48kHz Stereo Reference Click Track WAV"]
+  }
+}

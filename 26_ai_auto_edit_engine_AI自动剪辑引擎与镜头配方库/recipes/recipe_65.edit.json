@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_65_luxury_ecommerce_podium_9x16",
+  "title_zh": "高奢电商展台与商业光影配方（9:16）",
+  "title_en": "Luxury E-Commerce Product Podium Showcase (9:16)",
+  "genre": "luxury_commerce_9x16",
+  "description_zh": "Wave 2-7 全链路长片展示配方「奢品电商展台秀」（9:16，约 22.20s），联动年代/日常实景、微距线索、黄金三秒片头、帧级音画转场、动态分屏遮罩、HUD/栏目包装、四轨分轨配乐、匹配空间底噪与道具拟音。",
+  "description_en": "Wave 2-7 long-form showcase recipe 'Luxury E-Commerce Product Podium Showcase (9:16)' (9:16, ~22.20s) combining drama sets, macro clue inserts, 3s hook openers, AV transitions, animated luma mattes, broadcast lower-thirds, 4-stem score/voice-pocket mixes, matched roomtones, and prop foley.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_107_高奢大理石杂志冷白调_LuxuryMarbleEditorial.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_13_黑曜石聚光灯高奢升台_ObsidianSpotlightPodium_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_07_棱镜彩虹折射横扫套件_PrismRainbowSweep_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_01_travertine_water_ripple_9x16.png",
+      "duration": 3.5,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_17_旋转菱形光圈展开遮罩_RotatingDiamondAperture_9x16_4s.mp4",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_04_champagne_gold_silk_drape_9x16.png",
+      "duration": 3.6,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_03_黑金流光脉冲重击套件_BlackGoldPulseHit_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_219_柔光丝绸美妆梳妆台缓推滑轨_9x16_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "smoothleft",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "08_broll_videos_动态自然空镜视频/broll_222_轻奢高端直播间虚拟棚缓推空镜_9x16_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_07_棱镜彩虹折射横扫套件_PrismRainbowSweep_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "08_broll_videos_动态自然空镜视频/broll_230_金缮修复青瓷古瓶微距特写_9x16_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_7",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_10_抖音高能关注引导暗金片尾_DouyinGoldFollowOutro_9x16_4s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_19_奢华钻芒舞台底板_LuxuryDiamondGlint_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 2.9,
+      "end": 6.8,
+      "opacity": 0.8
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_06_建筑黄金比例构图网格_GoldenRatioGrid_9x16.webm",
+      "mode": "auto",
+      "start": 6.2,
+      "end": 10.5,
+      "opacity": 0.72,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+      "mode": "auto",
+      "start": 9.8,
+      "end": 13.8,
+      "opacity": 0.94
+    },
+    {
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_alpha_11_金星满分爆发评分条_GoldenStarBurst_9x16.webm",
+      "mode": "auto",
+      "start": 14.0,
+      "end": 17.5,
+      "opacity": 0.94
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_15_相机闪光灯光学辉光爆发_CameraFlashBloom_9x16.mp4",
+      "mode": "auto",
+      "start": 13.0,
+      "end": 17.5,
+      "opacity": 0.36,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_01_65mm大画幅细腻电影胶片颗粒_65mmFineGrain_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 22.2,
+      "opacity": 0.22,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 4.0,
+          "end": 8.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_17_luxury_walkin_closet_30s.wav",
+      "gain_db": -11.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 22.2
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 22.2
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_32_香槟木塞砰然开启_ChampagneCorkPop.wav",
+        "at": 0.8,
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_17_高奢香槟微光蓄势_LuxuryShimmerBuildCutoff_120bpm_4s.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_37_丝绸桌布拂动展开_SilkTableclothRustleSweep.wav",
+        "at": 9.4,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_61_单反相机快门清脆单拍_DSLRCameraShutterSnap.wav",
+        "at": 13.4,
+        "align_peak": true,
+        "gain_db": -8.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_20_电商倒计时爆点急刹_EcommerceDropBuildCutoff_120bpm_4s.wav",
+        "at": "cut:5",
+        "align_peak": true,
+        "gain_db": -8.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_13_电商红金促销角标_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 2.8,
+        "style": "Main",
+        "text": "高奢新品视觉大秀 · 聚光揭幕"
+      },
+      {
+        "start": 3.5,
+        "end": 6.8,
+        "style": "Main",
+        "text": "洞石水波与香槟真丝 · 极简美学"
+      },
+      {
+        "start": 9.8,
+        "end": 13.4,
+        "style": "Main",
+        "text": "丝绸梳妆台面 · 顶级棚拍光影"
+      },
+      {
+        "start": 14.0,
+        "end": 17.5,
+        "style": "Main",
+        "text": "金缮工艺微距质感 · 满星臻选"
+      },
+      {
+        "start": 18.6,
+        "end": 22.0,
+        "style": "Main",
+        "text": "点击预约 · 旗舰限量首发"
+      }
+    ]
+  }
+}

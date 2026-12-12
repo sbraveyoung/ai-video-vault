@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_22_md",
+  "file_name": "pub_guide_22_wechat_channels_hdr_to_sdr_bt709_tone_mapping.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_22_wechat_channels_hdr_to_sdr_bt709_tone_mapping.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "微信视频号 HDR/HLG/PQ 转 SDR BT.709 色偏与过曝治理指南：32-bit 浮点线性 zscale+tonemap=mobius/hable 链路与 signalstats 校验。",
+  "summary_en": "WeChat Video Channels HDR-to-SDR BT.709 color-shift mitigation SOP: 32-bit float linear zscale+tonemap (mobius/hable) chains and signalstats verification.",
+  "ai_director_notes_zh": "核心章节：1. 为什么视频号极易出现 HDR 色偏 / Root Cause of WeChat Color Shift / 2. 常见源片色彩特征与诊断表 / Source Color Diagnosis / 3. 生产级 FFmpeg HDR → SDR 安全链路 / Production Tone-Mapping Chains / 3.1 HLG（iPhone / 消费级相机）→ BT.709 SDR（推荐 `mobius`） / 3.2 PQ HDR10（1000 nit 渲染/CG 母版）→ BT.709 SDR（推荐 `hable`）。含具体参数表、可直接执行的 FFmpeg/Python CLI 命令、验收清单与排坑指引，可与同目录 pub_profile_*.json 及 4 个自动化 CLI 配套调用。",
+  "when_to_use_zh": "把 iPhone HLG/DV 或相机 PQ HDR10 素材交付微信视频号，需彻底消除二压泛白、发灰与高光截断时查阅。",
+  "avoid_when_zh": "本文件为发布与质检规范手册，不含媒体素材；各平台后台规则会动态调整，上传前请以官方实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["微信视频号", "色彩管理", "HDR转SDR"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_22_wechat_channels_hdr_to_sdr_bt709_tone_mapping.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6876,
+    "line_count": 107,
+    "char_count": 4928,
+    "heading_count": 11,
+    "title": "Pub Guide 22 — 微信视频号 HDR 转 SDR BT.709 色偏与过曝治理指南",
+    "top_headings": [
+      "Pub Guide 22 — 微信视频号 HDR 转 SDR BT.709 色偏与过曝治理指南",
+      "WeChat Video Channels HDR-to-SDR BT.709 Color-Shift & Tone-Mapping SOP",
+      "1. 为什么视频号极易出现 HDR 色偏 / Root Cause of WeChat Color Shift",
+      "2. 常见源片色彩特征与诊断表 / Source Color Diagnosis",
+      "3. 生产级 FFmpeg HDR → SDR 安全链路 / Production Tone-Mapping Chains",
+      "3.1 HLG（iPhone / 消费级相机）→ BT.709 SDR（推荐 `mobius`）",
+      "3.2 PQ HDR10（1000 nit 渲染/CG 母版）→ BT.709 SDR（推荐 `hable`）",
+      "4. 转换后客观色彩与波形校验 / Objective Verification"
+    ],
+    "table_rows": 10,
+    "code_blocks": 5,
+    "language": "zh-Hans+en"
+  }
+}

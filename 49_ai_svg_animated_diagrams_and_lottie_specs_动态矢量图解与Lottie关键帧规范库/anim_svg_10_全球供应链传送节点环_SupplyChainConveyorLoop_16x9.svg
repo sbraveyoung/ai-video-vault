@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Global Supply-Chain Conveyor Node Loop (16x9): hexagon logistics network around a spinning wireframe globe</title>
+  <defs>
+    <radialGradient id="globe" cx="0.4" cy="0.35"><stop offset="0" stop-color="#1E3A5F"/><stop offset="1" stop-color="#07111F"/></radialGradient>
+    <linearGradient id="arc" x1="0" x2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#D97706"/></linearGradient>
+    <filter id="nf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <path id="ring" d="M320 500 Q400 300 640 240 Q960 140 1280 240 Q1520 300 1600 500 Q1520 700 1280 760 Q960 860 640 760 Q400 700 320 500Z"/>
+    <path id="hex" d="M0 -62 L54 -31 L54 31 L0 62 L-54 31 L-54 -31 Z"/>
+  </defs>
+
+  <use href="#ring" fill="none" stroke="#1E293B" stroke-width="30"/>
+  <use href="#ring" fill="none" stroke="url(#arc)" stroke-width="6" stroke-dasharray="18 14">
+    <animate attributeName="stroke-dashoffset" values="0;-64" dur="1s" repeatCount="indefinite"/>
+  </use>
+
+  <g stroke="#334155" stroke-width="3" stroke-dasharray="8 10">
+    <path d="M960 500 L320 500 M960 500 L640 240 M960 500 L1280 240 M960 500 L1600 500 M960 500 L1280 760 M960 500 L640 760">
+      <animate attributeName="stroke-dashoffset" values="0;36" dur="1.2s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <g transform="translate(960 500)">
+    <circle r="150" fill="url(#globe)" stroke="#38BDF8" stroke-width="4"/>
+    <g fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.7">
+      <ellipse rx="150" ry="40"/><ellipse rx="140" ry="40" cy="-70" transform="scale(0.88 1)"/><ellipse rx="140" ry="40" cy="70" transform="scale(0.88 1)"/>
+      <ellipse rx="10" ry="150"><animate attributeName="rx" values="10;150;10" dur="6s" repeatCount="indefinite"/></ellipse>
+      <ellipse rx="80" ry="150"><animate attributeName="rx" values="80;150;10;80" keyTimes="0;0.23;0.73;1" dur="6s" repeatCount="indefinite"/></ellipse>
+      <ellipse rx="150" ry="150"><animate attributeName="rx" values="150;10;150" dur="6s" repeatCount="indefinite"/></ellipse>
+    </g>
+    <g>
+      <circle r="190" fill="none" stroke="#22D3EE" stroke-width="3" stroke-dasharray="30 20"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <circle r="212" fill="none" stroke="#A78BFA" stroke-width="2" stroke-dasharray="4 16"/>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="24s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <g fill="url(#box)" stroke="#78350F" stroke-width="3">
+    <rect x="-22" y="-16" width="44" height="32" rx="4"><animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#ring"/></animateMotion></rect>
+    <rect x="-22" y="-16" width="44" height="32" rx="4"><animateMotion dur="14s" begin="-2.8s" repeatCount="indefinite" rotate="auto"><mpath href="#ring"/></animateMotion></rect>
+    <rect x="-22" y="-16" width="44" height="32" rx="4"><animateMotion dur="14s" begin="-5.6s" repeatCount="indefinite" rotate="auto"><mpath href="#ring"/></animateMotion></rect>
+    <rect x="-22" y="-16" width="44" height="32" rx="4"><animateMotion dur="14s" begin="-8.4s" repeatCount="indefinite" rotate="auto"><mpath href="#ring"/></animateMotion></rect>
+    <rect x="-22" y="-16" width="44" height="32" rx="4"><animateMotion dur="14s" begin="-11.2s" repeatCount="indefinite" rotate="auto"><mpath href="#ring"/></animateMotion></rect>
+  </g>
+  <g fill="#E0F2FE" filter="url(#nf)">
+    <circle r="7"><animateMotion dur="1.6s" repeatCount="indefinite" path="M960 500 L320 500"/></circle>
+    <circle r="7"><animateMotion dur="1.6s" begin="0.3s" repeatCount="indefinite" path="M960 500 L1280 240"/></circle>
+    <circle r="7"><animateMotion dur="1.6s" begin="0.6s" repeatCount="indefinite" path="M1280 760 L960 500"/></circle>
+    <circle r="7"><animateMotion dur="1.6s" begin="0.9s" repeatCount="indefinite" path="M640 240 L960 500"/></circle>
+  </g>
+
+  <g stroke-width="5" fill="#0F172A">
+    <g transform="translate(320 500)"><use href="#hex" stroke="#22D3EE"/><path d="M-26 22 V-8 L-10 -18 V-8 L6 -18 V-8 L26 -18 V22Z" fill="#22D3EE"/></g>
+    <g transform="translate(640 240)"><use href="#hex" stroke="#38BDF8"/><path d="M-28 20 V-6 L0 -26 L28 -6 V20Z" fill="#38BDF8"/></g>
+    <g transform="translate(1280 240)"><use href="#hex" stroke="#818CF8"/><path d="M-30 10 H30 L18 26 H-18Z M-4 10 V-28 L22 6Z" fill="#818CF8"/></g>
+    <g transform="translate(1600 500)"><use href="#hex" stroke="#A78BFA"/><circle r="24" fill="none" stroke="#A78BFA" stroke-width="8"/><path d="M0 -24V24M-24 0H24" stroke="#A78BFA" stroke-width="4"/></g>
+    <g transform="translate(1280 760)"><use href="#hex" stroke="#F472B6"/><rect x="-26" y="-14" width="36" height="28" fill="#F472B6"/><path d="M10 -6 H22 L30 4 V14 H10Z" fill="#F472B6"/></g>
+    <g transform="translate(640 760)"><use href="#hex" stroke="#FBBF24"/><path d="M-28 -8 H28 V24 H-28Z M-32 -8 L-24 -26 H24 L32 -8" fill="#FBBF24"/></g>
+  </g>
+  <g fill="none" stroke-width="4">
+    <use href="#hex" x="320" y="500" stroke="#22D3EE"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="0s" repeatCount="indefinite"/></use>
+    <use href="#hex" x="640" y="240" stroke="#38BDF8"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="0.4s" repeatCount="indefinite"/></use>
+    <use href="#hex" x="1280" y="240" stroke="#818CF8"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="0.8s" repeatCount="indefinite"/></use>
+    <use href="#hex" x="1600" y="500" stroke="#A78BFA"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="1.2s" repeatCount="indefinite"/></use>
+    <use href="#hex" x="1280" y="760" stroke="#F472B6"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="1.6s" repeatCount="indefinite"/></use>
+    <use href="#hex" x="640" y="760" stroke="#FBBF24"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="2s" repeatCount="indefinite"/></use>
+  </g>
+
+  <g transform="translate(560 930)">
+    <rect width="800" height="90" rx="45" fill="#0B1220" fill-opacity="0.8" stroke="#1E293B" stroke-width="3"/>
+    <g fill="#22D3EE">
+      <rect x="60" y="22" width="40" height="46" rx="6"><animate attributeName="height" values="20;46;30;20" dur="2s" repeatCount="indefinite"/></rect>
+      <rect x="160" y="22" width="40" height="46" rx="6" fill="#38BDF8"><animate attributeName="height" values="46;24;40;46" dur="2s" repeatCount="indefinite"/></rect>
+      <rect x="260" y="22" width="40" height="46" rx="6" fill="#818CF8"><animate attributeName="height" values="30;46;18;30" dur="2s" repeatCount="indefinite"/></rect>
+      <rect x="360" y="22" width="40" height="46" rx="6" fill="#A78BFA"><animate attributeName="height" values="18;36;46;18" dur="2s" repeatCount="indefinite"/></rect>
+      <rect x="460" y="22" width="40" height="46" rx="6" fill="#F472B6"><animate attributeName="height" values="40;20;46;40" dur="2s" repeatCount="indefinite"/></rect>
+      <rect x="560" y="22" width="40" height="46" rx="6" fill="#FBBF24"><animate attributeName="height" values="24;46;28;24" dur="2s" repeatCount="indefinite"/></rect>
+    </g>
+    <circle cx="710" cy="45" r="16" fill="#4ADE80"><animate attributeName="opacity" values="1;0.3;1" dur="1s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>

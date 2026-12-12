@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 159 · 矢量 SVG SMIL 路径变形与虚线描边工坊 (49_ 兼容 SVG/WebM) · Animated SVG SMIL Path-Morph Workbench</title>
+<style>
+:root{--bg:#060812;--pn:#101526;--cd:#0b0f1e;--ln:#222c4a;--tx:#eef2fc;--mt:#8a97ba;--ac:#a78bfa;--cy:#38bdf8;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(167,139,250,.16);color:#c4b5fd;border:1px solid rgba(167,139,250,.45)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#182038;color:var(--tx);border:1px solid #2e3b63;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ac);background:#222e4f}
+button.pri{background:linear-gradient(135deg,#7c3aed,#0284c7);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:345px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:7px}
+.card h3{font-size:11px;color:var(--ac);letter-spacing:.6px;display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pre button{font-size:11px;padding:5px}
+.row{display:grid;grid-template-columns:102px 1fr 48px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px;font-family:monospace}
+select,input[type=range],input[type=color]{width:100%;accent-color:var(--ac)}
+select{background:#131b31;color:var(--tx);border:1px solid #2c3b64;border-radius:5px;padding:4px 6px;font-size:12px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.vp{flex:1;background:#04060d;border:1px solid var(--ln);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:5px}
+.bar{display:flex;justify-content:space-between;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 11px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 159 · 矢量 SVG SMIL 路径变形与虚线描边工坊</span>
+    <span class="tag">49_ Animated SVG · Equal-Vertex Morph · stroke-dasharray · SMIL + WebM</span>
+  </div>
+  <div class="btns">
+    <button id="btnPause" class="pri">⏸ 暂停循环</button>
+    <button id="btnSvg" class="ok">⬇ 导出动态 SMIL SVG</button>
+    <button id="btnPng">⬇ PNG</button>
+    <button id="btnWebm">● 录制 WebM</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>几何矢量演化预设 <span>MORPH PRESETS</span></h3><div class="pre">
+      <button data-p="hexStar">六边形→星芒脉冲</button><button data-p="shieldWave">盾徽→谐波环</button>
+      <button data-p="roseDiamond">几何玫瑰→菱晶</button><button data-p="orbit">三叶轨→圆环扫描</button>
+    </div></div>
+    <div class="card"><h3>起止路径拓扑 <span>PATH A → PATH B</span></h3>
+      <div class="row"><label>起始形态 A</label><select id="shapeA">
+        <option value="hex" selected>正六边形 Hexagon</option>
+        <option value="circle">标准圆环 Circle</option>
+        <option value="diamond">切角菱形 Diamond</option>
+        <option value="trefoil">三叶结 Trefoil</option>
+      </select><span>A</span></div>
+      <div class="row"><label>目标形态 B</label><select id="shapeB">
+        <option value="star" selected>八角星芒 Starburst</option>
+        <option value="wave">六瓣谐波 Harmonic</option>
+        <option value="rose">四瓣几何玫瑰 Rose</option>
+        <option value="circle">标准圆环 Circle</option>
+      </select><span>B</span></div>
+      <div class="row"><label>循环时长 s</label><input id="dur" type="range" min="1.5" max="8" step="0.5" value="3.5"><span id="vDu">3.5s</span></div>
+      <div class="row"><label>叠加环数</label><input id="rings" type="range" min="1" max="5" step="1" value="3"><span id="vRg">3</span></div>
+    </div>
+    <div class="card"><h3>描边虚线与渐变配色 <span>STROKE &amp; DASHARRAY</span></h3>
+      <div class="row"><label>线宽 px</label><input id="sw" type="range" min="1.5" max="12" step="0.5" value="4.5"><span id="vSw">4.5</span></div>
+      <div class="row"><label>虚线段长</label><input id="dash" type="range" min="0" max="120" step="4" value="48"><span id="vDs">48</span></div>
+      <div class="row"><label>虚线间距</label><input id="gap" type="range" min="0" max="80" step="4" value="20"><span id="vGp">20</span></div>
+      <div class="row"><label>行进速度</label><input id="dashSpd" type="range" min="0" max="300" step="10" value="120"><span id="vSp">120</span></div>
+      <div class="row"><label>渐变起色</label><input id="c1" type="color" value="#38bdf8"><span>C1</span></div>
+      <div class="row"><label>渐变终色</label><input id="c2" type="color" value="#c084fc"><span>C2</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv" width="960" height="720"></canvas></div>
+    <div class="bar"><span id="info" style="color:var(--ac)">48-VERTEX TOPOLOGY LOCKED · ZERO-JS STANDALONE SMIL &lt;animate&gt; EXPORT</span><span id="st" style="color:var(--ok)">READY</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+const SVG_NS='http'+'://www.w3.org/2000/svg';
+const N=48;
+const PRE={
+  hexStar:{shapeA:'hex',shapeB:'star',dur:3.5,rings:3,sw:4.5,dash:48,gap:20,dashSpd:120,c1:'#38bdf8',c2:'#c084fc'},
+  shieldWave:{shapeA:'diamond',shapeB:'wave',dur:4.0,rings:4,sw:3.5,dash:64,gap:16,dashSpd:160,c1:'#34d399',c2:'#38bdf8'},
+  roseDiamond:{shapeA:'rose',shapeB:'diamond',dur:3.0,rings:3,sw:5.0,dash:0,gap:0,dashSpd:0,c1:'#fbbf24',c2:'#f43f5e'},
+  orbit:{shapeA:'trefoil',shapeB:'circle',dur:4.5,rings:5,sw:3.0,dash:36,gap:24,dashSpd:200,c1:'#22d3ee',c2:'#818cf8'}
+};
+function sampleShape(kind,R,cx,cy){
+  const pts=[];
+  for(let i=0;i<N;i++){
+    const a=(i/N)*Math.PI*2-Math.PI/2;
+    let r=R;
+    if(kind==='hex'){const seg=Math.PI/3,da=((a+Math.PI)%seg)-seg/2;r=R*0.88/Math.cos(da);}
+    else if(kind==='diamond'){const seg=Math.PI/2,da=((a+Math.PI)%seg)-seg/2;r=R*0.82/Math.cos(da);}
+    else if(kind==='star'){r=R*(0.68+0.34*Math.cos(a*8));}
+    else if(kind==='wave'){r=R*(0.82+0.20*Math.sin(a*6));}
+    else if(kind==='rose'){r=R*(0.65+0.35*Math.cos(a*4));}
+    else if(kind==='trefoil'){r=R*(0.76+0.26*Math.cos(a*3));}
+    pts.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r]);
+  }
+  return pts;
+}
+function ptsToPath(pts){
+  let d=`M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for(let i=1;i<pts.length;i++)d+=` L ${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
+  return d+' Z';
+}
+let paused=false,simT=0,lastTs=0;
+function sync(){
+  $('vDu').textContent=(+$('dur').value).toFixed(1)+'s';$('vRg').textContent=$('rings').value;
+  $('vSw').textContent=(+$('sw').value).toFixed(1);$('vDs').textContent=$('dash').value;
+  $('vGp').textContent=$('gap').value;$('vSp').textContent=$('dashSpd').value;
+}
+function render(ts){
+  if(!lastTs)lastTs=ts;const dt=Math.min(0.05,(ts-lastTs)/1000);lastTs=ts;
+  if(!paused)simT+=dt;
+  const W=cv.width,H=cv.height,cx=W/2,cy=H/2,dur=+$('dur').value;
+  const u=0.5-0.5*Math.cos((simT/dur)*Math.PI*2);
+  ctx.fillStyle='#04060d';ctx.fillRect(0,0,W,H);
+  // Subtle blueprint crosshair
+  ctx.strokeStyle='rgba(148,163,184,0.12)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(cx,24);ctx.lineTo(cx,H-24);ctx.moveTo(24,cy);ctx.lineTo(W-24,cy);ctx.stroke();
+  const rings=+$('rings').value,sw=+$('sw').value,dash=+$('dash').value,gap=+$('gap').value,spd=+$('dashSpd').value;
+  const grad=ctx.createLinearGradient(cx-240,cy-240,cx+240,cy+240);
+  grad.addColorStop(0,$('c1').value);grad.addColorStop(1,$('c2').value);
+  for(let r=0;r<rings;r++){
+    const sc=1-r*0.17,R=235*sc;
+    const pA=sampleShape($('shapeA').value,R,cx,cy),pB=sampleShape($('shapeB').value,R,cx,cy);
+    ctx.beginPath();
+    for(let i=0;i<N;i++){
+      const x=pA[i][0]+(pB[i][0]-pA[i][0])*u,y=pA[i][1]+(pB[i][1]-pA[i][1])*u;
+      i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle=grad;ctx.globalAlpha=1-r*0.18;ctx.lineWidth=Math.max(1,sw*(1-r*0.12));
+    if(dash>0&&gap>0){ctx.setLineDash([dash,gap]);ctx.lineDashOffset=-(simT*spd*(r%2?-1:1));}else ctx.setLineDash([]);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);ctx.globalAlpha=1;
+  ctx.fillStyle='#94a3b8';ctx.font='12px monospace';
+  ctx.fillText(`MORPH ${$('shapeA').value.toUpperCase()} <-> ${$('shapeB').value.toUpperCase()} · u=${u.toFixed(2)}`,20,H-18);
+  requestAnimationFrame(render);
+}
+function exportSmilSvg(){
+  const W=960,H=720,cx=480,cy=360,dur=+$('dur').value,rings=+$('rings').value,sw=+$('sw').value,dash=+$('dash').value,gap=+$('gap').value,spd=+$('dashSpd').value;
+  const daAttr=(dash>0&&gap>0)?` stroke-dasharray="${dash} ${gap}"`:'';
+  const offsetPerCycle=(dash+gap)*Math.max(1,Math.round((spd*dur)/Math.max(1,dash+gap)));
+  let s=`<svg xmlns="${SVG_NS}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">\n<defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${$('c1').value}"/><stop offset="100%" stop-color="${$('c2').value}"/></linearGradient></defs>\n<rect width="${W}" height="${H}" fill="#04060d"/>\n`;
+  for(let r=0;r<rings;r++){
+    const R=235*(1-r*0.17),dA=ptsToPath(sampleShape($('shapeA').value,R,cx,cy)),dB=ptsToPath(sampleShape($('shapeB').value,R,cx,cy));
+    const op=(1-r*0.18).toFixed(2),lw=Math.max(1,sw*(1-r*0.12)).toFixed(1);
+    s+=`<path d="${dA}" fill="none" stroke="url(#g1)" stroke-width="${lw}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"${daAttr}>\n`;
+    s+=`  <animate attributeName="d" dur="${dur}s" repeatCount="indefinite" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" values="${dA};${dB};${dA}"/>\n`;
+    if(dash>0&&gap>0&&spd>0)s+=`  <animate attributeName="stroke-dashoffset" dur="${dur}s" repeatCount="indefinite" from="0" to="${r%2?offsetPerCycle:-offsetPerCycle}"/>\n`;
+    s+=`</path>\n`;
+  }
+  s+='</svg>';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));a.download=`studio_159_${$('shapeA').value}_to_${$('shapeB').value}_smil.svg`;a.click();
+  $('st').textContent='✓ STANDALONE SMIL SVG EXPORTED';
+}
+$('btnPause').onclick=()=>{paused=!paused;$('btnPause').textContent=paused?'▶ 继续循环':'⏸ 暂停循环';};
+$('btnSvg').onclick=exportSmilSvg;
+$('btnPng').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='studio_159_path_morph.png';a.click();$('st').textContent='✓ PNG EXPORTED';});
+$('btnWebm').onclick=()=>{
+  const ms=(+$('dur').value)*1000;
+  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(60),{mimeType:mime,videoBitsPerSecond:8000000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:mime}));a.download='studio_159_path_morph.webm';a.click();$('st').textContent='✓ WEBM EXPORTED';};
+  $('st').textContent='● RECORDING LOOP WEBM...';rec.start();setTimeout(()=>rec.stop(),ms+60);
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);sync();});
+['shapeA','shapeB','dur','rings','sw','dash','gap','dashSpd','c1','c2'].forEach(id=>$(id).addEventListener('input',sync));
+sync();requestAnimationFrame(render);
+</script>
+</body>
+</html>

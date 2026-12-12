@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "26_recipe_06_edit",
+  "file_name": "recipe_06.edit.json",
+  "relative_path": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_06.edit.json",
+  "category": "26_ai_auto_edit_engine",
+  "subcategory": "declarative_edit_recipes",
+  "asset_type": "edit_timeline_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可一键渲染 AI 剪辑配方「128BPM高燃快剪踩点混剪（9:16 竖屏）」（9:16，6 镜 / 1 叠层，约 11.38s）：严格按128BPM每小节1.875秒节拍切镜，6镜高速节奏配陷阱鼓组与高燃史诗配乐，关键拍点叠加闪白转场与低音重击。",
+  "summary_en": "Ready-to-render AI edit recipe '128 BPM Fast-Cut Beat Montage (9:16)' (9:16, 6 shots, 1 overlays, ~11.38s): Beat-locked 128 BPM montage (1.875s per bar) driving 6 high-contrast vertical B-rolls with trap percussion and peak-aligned bass hits.",
+  "ai_director_notes_zh": "可直接交给 ai_timeline_renderer.py 渲染，或替换 shots 中的镜头素材路径复用其转场节奏、LUT 与 4 轨混音架构（适配 9:16）。",
+  "when_to_use_zh": "制作 douyin_short / 9:16 成品短视频、片头或分镜样片时一键套用。",
+  "avoid_when_zh": "画幅锁定为 9:16，若目标画幅不同请同步替换对应画幅素材并更新 canvas。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["一键出片", "声明式配方", "douyin_short"],
+  "scene_tags": ["9:16", "镜头配方", "多轨混音", "自动剪辑"],
+  "genre_fit": ["douyin_short", "short_drama_9x16", "ai_pipeline"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -14.0,
+    "ffmpeg_snippet": "python 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_06.edit.json --out /tmp/recipe_06_bpm_fast_cut_montage.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3615,
+    "recipe_id": "recipe_06_bpm_fast_cut_montage",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "duration_sec": 11.38,
+    "shot_count": 6,
+    "overlay_count": 1,
+    "sfx_count": 2,
+    "has_global_lut": true,
+    "has_subtitles": false
+  }
+}

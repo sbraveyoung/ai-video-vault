@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_76",
+  "file_name": "studio_76_film_halation_grain_simulator.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_76_film_halation_grain_simulator.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_webgl_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 交互式视觉工作室《Studio 76 · WebGL2 胶片颗粒与光晕片门模拟器 · Film Halation Lab》：WebGL2 实时光化学胶片颗粒、红橙光晕 Halation 与片门微抖模拟器，支持加载底图及 PNG/WebM 录制导出。",
+  "summary_en": "Zero-CDN offline WebGL2 interactive studio (Studio 76 · WebGL2 胶片颗粒与光晕片门模拟器 · Film Halation Lab): Real-time WebGL2 photochemical film grain, red-orange halation bloom and gate-weave simulator with custom image input and PNG/WebM export.",
+  "ai_director_notes_zh": "内置 10 个调参控件与 6 个操作按钮（如：Kodak 35mm, 16mm 独立暖调, 暗夜霓虹光晕, 黑白银盐颗粒, 录制 WebM, 导出 PNG），支持 WebM Video (MediaRecorder), PNG Snapshot。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 76 · WebGL2 胶片颗粒与光晕片门模拟器 · Film Halation Lab」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["电影胶片", "复古质感", "零CDN离线"],
+  "scene_tags": ["胶片调色", "光晕叠层", "片门画框"],
+  "genre_fit": ["AI短剧", "电影感Vlog", "品牌TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_76_film_halation_grain_simulator.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 11067,
+    "line_count": 228,
+    "html_title": "Studio 76 · WebGL2 胶片颗粒与光晕片门模拟器 · Film Halation Lab",
+    "render_engine": "WebGL2",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 6,
+    "sample_buttons": ["Kodak 35mm", "16mm 独立暖调", "暗夜霓虹光晕", "黑白银盐颗粒", "录制 WebM", "导出 PNG"],
+    "export_capabilities": ["WebM Video (MediaRecorder)", "PNG Snapshot"]
+  }
+}

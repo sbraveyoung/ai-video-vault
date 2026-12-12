@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_21_redchannelphotochemicalhalation",
+  "file_name": "fusion_21_35mm红通道光化学光晕_RedChannelPhotochemicalHalation.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_21_35mm红通道光化学光晕_RedChannelPhotochemicalHalation.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 节点宏 `RedChannelPhotochemicalHalation`（「35mm 红通道光化学光晕」）：模拟胶片片基反射物理，采用高光抽取+红通道双半径（内紧外宽）散射滤色叠加，开放 6 个电影级调参滑块。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'RedChannelPhotochemicalHalation' modeling 35mm film base red-orange dual-radius photochemical halation via LumaKeyer, ChannelBooleans, ColorGain, dual Gaussian Blurs, and Screen Merge.",
+  "ai_director_notes_zh": "内部节点链路：HalationPipe -> HighlightExtract -> RedLayerIsolate -> EmulsionRedGain -> InnerScatterBlur/WideEmulsionBlur -> WideMerge -> FinalHalationComposite；建议放在色彩空间转换之后、胶片颗粒之前。",
+  "when_to_use_zh": "在达芬奇后期为夜景霓虹、烛光、逆光剪影或年代剧空镜注入真实 35mm 柯达胶片红橙高光光晕时套用。",
+  "avoid_when_zh": "大面积高光过曝的纯白棚拍商业底图需调高 Highlight Threshold 至 0.85 以上，避免泛红。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_bright_white_bg"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["35mm胶片", "光化学红晕", "院线电影感", "复古质感"],
+  "scene_tags": [
+    "夜景霓虹",
+    "逆光高光",
+    "年代剧调色",
+    "达芬奇精修",
+    "红通道光晕",
+    "Halation",
+    "达芬奇宏",
+    "Fusion",
+    "电影感",
+    "35mm halation",
+    "red channel",
+    "photochemical",
+    "DaVinci Fusion",
+    "MacroOperator",
+    "film emulation"
+  ],
+  "genre_fit": ["微电影", "年代剧", "AI短剧", "影视混剪"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_21_35mm红通道光化学光晕_RedChannelPhotochemicalHalation.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'RedChannelPhotochemicalHalation'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3617,
+    "line_count": 89,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "RedChannelPhotochemicalHalation",
+    "exposed_parameters": ["Highlight Threshold", "Inner Halation Radius", "Wide Emulsion Spread", "Orange Warmth Shift", "Wide Backing Mix", "Master Halation Mix"],
+    "internal_nodes": [
+      "HalationPipe",
+      "HighlightExtract",
+      "RedLayerIsolate",
+      "EmulsionRedGain",
+      "InnerScatterBlur",
+      "WideEmulsionBlur",
+      "WideMerge",
+      "FinalHalationComposite"
+    ]
+  }
+}

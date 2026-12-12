@@ -1,0 +1,19 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 国风朱砂竖排印章字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Songti SC,64,&H00E2EFF6,&H004EA8D9,&H00181D8C,&H88080A24,-1,0,0,0,100,100,6,0,1,4,3,6,64,64,160,1
+Style: Sub,Songti SC,50,&H004EA8D9,&H00E2EFF6,&H00181D8C,&H88080A24,0,0,0,0,100,100,5,0,1,2,3,6,64,64,160,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:03.20,Main,,0,0,0,,{\fad(220,200)\blur1.2\fscx96\fscy96\t(0,220,\fscx100\fscy100)}[字幕占位文本]\N{\c&H002632C8&}[朱砂印章题记]
+Dialogue: 0,0:00:03.40,0:00:06.80,Sub,,0,0,0,,{\fad(220,200)\blur1.2\fscx96\fscy96\t(0,220,\fscx100\fscy100)}[字幕占位文本]\N[古风诗意竖排节选]
+Dialogue: 0,0:00:07.00,0:00:10.40,Main,,0,0,0,,{\fad(220,200)\blur1.2\fscx96\fscy96\t(0,220,\fscx100\fscy100)}[字幕占位文本]\N{\c&H004EA8D9&}[卷终落款印记]

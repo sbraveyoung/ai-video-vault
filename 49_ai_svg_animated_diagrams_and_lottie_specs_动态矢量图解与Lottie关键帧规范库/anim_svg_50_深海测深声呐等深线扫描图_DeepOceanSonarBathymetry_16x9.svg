@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Deep-Ocean Bathymetric Sonar Depth-Contour Sweep (16x9)</title>
+  <defs>
+    <linearGradient id="oceanWideD" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#083344" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#0C4A6E" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="sweepWedge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="trenchFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="50%" stop-color="#134E4A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <filter id="glowS" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Main Widescreen Hydrographic Sonar Console -->
+  <rect x="75" y="75" width="1770" height="930" rx="38" fill="url(#oceanWideD)" stroke="#0891B2" stroke-width="4"/>
+
+  <!-- Left Panel: Circular Polar Bathymetric Topographic Sonar Map -->
+  <g transform="translate(505 540)">
+    <circle r="370" fill="#020617" stroke="#0891B2" stroke-width="5"/>
+    <!-- Concentric Range Rings & Crosshairs -->
+    <g fill="none" stroke="#164E63" stroke-width="2">
+      <circle r="290"/><circle r="210"/><circle r="130"/><circle r="55"/>
+      <path d="M-360 0 H360 M0 -360 V360 M-254 -254 L254 254 M254 -254 L-254 254"/>
+    </g>
+    <!-- Bathymetric Trench Topographic Contour Loops -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M-230 -80 C-150 -230 160 -210 245 -50 C295 45 180 230 -40 240 C-210 245 -290 40 -230 -80 Z" stroke="#0E7490" stroke-width="3"/>
+      <path d="M-165 -55 C-105 -160 110 -150 175 -35 C210 35 125 165 -30 170 C-145 175 -205 28 -165 -55 Z" stroke="#22D3EE" stroke-width="3.5" stroke-dasharray="14 8"/>
+      <path d="M-95 -30 C-60 -95 65 -90 105 -20 C125 20 75 95 -20 100 C-85 102 -120 16 -95 -30 Z" stroke="#5EEAD4" stroke-width="4" filter="url(#glowS)"/>
+    </g>
+    <!-- Rotating Polar Sonar Sweep Wedge -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>
+      <path d="M0 0 L0 -360 A360 360 0 0 1 254 -254 Z" fill="url(#sweepWedge)"/>
+      <line x1="0" y1="0" x2="0" y2="-360" stroke="#67E8F9" stroke-width="4" filter="url(#glowS)"/>
+    </g>
+    <!-- Hydrothermal & Ridge Echo Blips Blinking on Sweep -->
+    <g fill="#5EEAD4" filter="url(#glowS)">
+      <circle cx="115" cy="-125" r="10"><animate attributeName="opacity" values="0.15;1;0.2;0.15" keyTimes="0;0.14;0.35;1" dur="6s" repeatCount="indefinite"/></circle>
+      <circle cx="170" cy="85" r="9"><animate attributeName="opacity" values="0.15;0.15;1;0.2;0.15" keyTimes="0;0.3;0.38;0.58;1" dur="6s" repeatCount="indefinite"/></circle>
+      <circle cx="-135" cy="110" r="10"><animate attributeName="opacity" values="0.15;0.15;1;0.2;0.15" keyTimes="0;0.58;0.66;0.84;1" dur="6s" repeatCount="indefinite"/></circle>
+    </g>
+  </g>
+
+  <!-- Right Panel: Synchronized Multi-Beam Echosounder Water Column & Trench Profiler -->
+  <g transform="translate(945 135)">
+    <rect x="0" y="0" width="845" height="810" rx="28" fill="#020617" stroke="#0891B2" stroke-width="3.5"/>
+    <!-- Depth Zone Grid -->
+    <g stroke="#164E63" stroke-width="1.5">
+      <path d="M30 160 H815 M30 290 H815 M30 420 H815 M30 550 H815 M30 680 H815"/>
+    </g>
+    <!-- Surface Acoustic Vessel -->
+    <g transform="translate(422 86)">
+      <path d="M-95 -18 H95 L74 20 H-74 Z" fill="#1E293B" stroke="#67E8F9" stroke-width="3"/>
+      <circle cx="0" cy="20" r="12" fill="#22D3EE" filter="url(#glowS)"/>
+    </g>
+    <!-- Oscillating Multi-Beam Acoustic Fan -->
+    <g transform="translate(422 106)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-22;22;-22" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" repeatCount="indefinite"/>
+        <polygon points="0,0 -78,570 78,570" fill="#22D3EE" opacity="0.22"/>
+        <line x1="0" y1="0" x2="0" y2="575" stroke="#A5F3FC" stroke-width="3.5" stroke-dasharray="14 10" filter="url(#glowS)"/>
+      </g>
+      <!-- Downward Acoustic Wavefront Arcs -->
+      <g fill="none" stroke="#67E8F9" stroke-width="3.5" filter="url(#glowS)">
+        <path d="M-40 50 Q0 72 40 50"><animate attributeName="d" values="M-40 50 Q0 72 40 50;M-320 550 Q0 620 320 550" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.95;0" dur="3s" repeatCount="indefinite"/></path>
+        <path d="M-40 50 Q0 72 40 50"><animate attributeName="d" values="M-40 50 Q0 72 40 50;M-320 550 Q0 620 320 550" begin="1.5s" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.95;0" begin="1.5s" dur="3s" repeatCount="indefinite"/></path>
+      </g>
+    </g>
+    <!-- Abyssal Trench & Seamount Ridge Floor -->
+    <path d="M4 620 L115 560 L215 635 L325 690 L425 755 L520 740 L615 625 L725 545 L841 610 V784 Q841 806 818 806 H26 Q4 806 4 784 Z" fill="url(#trenchFill)" stroke="#2DD4BF" stroke-width="4"/>
+    <path d="M4 620 L115 560 L215 635 L325 690 L425 755 L520 740 L615 625 L725 545 L841 610" fill="none" stroke="#5EEAD4" stroke-width="6" filter="url(#glowS)">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <!-- Rising Return-Echo Pulses -->
+    <g filter="url(#glowS)">
+      <circle r="8" fill="#5EEAD4"><animateMotion path="M425 750 L422 110" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/></circle>
+      <circle r="7" fill="#67E8F9"><animateMotion path="M215 635 L422 110" begin="1s" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" begin="1s" dur="3s" repeatCount="indefinite"/></circle>
+      <circle r="7" fill="#22D3EE"><animateMotion path="M725 545 L422 110" begin="2s" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" begin="2s" dur="3s" repeatCount="indefinite"/></circle>
+    </g>
+  </g>
+</svg>

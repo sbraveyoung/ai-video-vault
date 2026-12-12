@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 109 · FCPXML 1.10 节拍切镜与章节时间线生成器 · FCPXML Beat Timeline Generator</title>
+<style>
+:root{--bg:#0a0d13;--panel:#121723;--line:#242e44;--txt:#e6edf7;--muted:#8a99b5;--acc:#38bdf8;--gold:#f59e0b;--ok:#34d399;--pink:#f472b6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.16);color:var(--acc);border:1px solid rgba(56,189,248,.38)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#1b2335;color:var(--txt);border:1px solid #2d3a54;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#243048}
+button.primary{background:linear-gradient(135deg,#0284c7,#6366f1);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:340px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0d121c;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+input[type=text],select,input[type=range],textarea{width:100%;background:#161e2e;color:var(--txt);border:1px solid #2b374e;border-radius:6px;font-size:12px;accent-color:var(--acc)}
+input[type=text],select{padding:5px 7px}
+textarea{padding:7px;font-family:monospace;font-size:11px;line-height:1.4;min-height:92px;resize:vertical}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+.st .k{font-size:11px;color:var(--muted)}
+.st .v{font-size:14px;font-weight:700;font-family:monospace;color:var(--acc);margin-top:2px}
+.tl-wrap{height:245px;background:#070a10;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+#tl{width:100%;height:198px;cursor:pointer;border-radius:6px}
+.xml-wrap{flex:1;background:#080b11;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.xml-head{padding:7px 12px;background:#101521;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+#xmlPre{flex:1;overflow:auto;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.45;color:#cbd5e1;white-space:pre}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 109 · FCPXML 1.10 节拍切镜与章节时间线生成器</span>
+    <span class="tag">Premiere / Final Cut Pro / DaVinci 直导 .fcpxml</span>
+  </div>
+  <div class="btns">
+    <button id="btnMetro" class="primary">▶ 试听节拍器</button>
+    <button id="btnRegen">↻ 重新生成切点</button>
+    <button id="btnXml" class="ok">⬇ 导出 FCPXML 1.10 (.fcpxml)</button>
+    <button id="btnJson">⬇ 导出 BeatGrid JSON</button>
+    <button id="btnPng">⬇ 导出时间线图 PNG</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>节奏模板预设 <span>TEMPLATES</span></h3>
+      <div class="presets">
+        <button data-p="trailer">预告片加速剪 128BPM</button>
+        <button data-p="vlog">轻快旅拍 110BPM</button>
+        <button data-p="docu">纪录片舒缓 84BPM</button>
+        <button data-p="phonk">电子卡点 144BPM</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>序列与节拍参数 <span>SEQUENCE SPEC</span></h3>
+      <div class="row"><label>工程名称</label><input id="projName" type="text" value="EP01_BeatCut_Timeline"><span>NAME</span></div>
+      <div class="row"><label>画幅规格</label><select id="res">
+        <option value="1920x1080">1920×1080 (16:9)</option>
+        <option value="1080x1920">1080×1920 (9:16)</option>
+        <option value="3840x2160">3840×2160 (4K)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>帧率 FPS</label><select id="fps">
+        <option value="24">24 fps (电影)</option>
+        <option value="25">25 fps (PAL)</option>
+        <option value="30" selected>30 fps (通用)</option>
+        <option value="60">60 fps (高帧)</option>
+      </select><span>FPS</span></div>
+      <div class="row"><label>速度 BPM</label><input id="bpm" type="range" min="65" max="175" step="1" value="120"><span id="vBpm">120</span></div>
+      <div class="row"><label>小节数 Bars</label><input id="bars" type="range" min="4" max="24" step="2" value="12"><span id="vBars">12</span></div>
+      <div class="row"><label>拍号 Meter</label><select id="meter">
+        <option value="4">4/4 拍</option>
+        <option value="3">3/4 拍</option>
+      </select><span>SIG</span></div>
+      <div class="row"><label>切镜律动</label><select id="pattern">
+        <option value="every4">每 4 拍切镜 (1 小节)</option>
+        <option value="every2" selected>每 2 拍切镜 (半小节)</option>
+        <option value="every1">每拍强卡点</option>
+        <option value="ramp">前慢后快爆发 (4→2→1)</option>
+      </select><span>CUTS</span></div>
+      <div class="row"><label>离线素材路径</label><input id="mediaRoot" type="text" value="file:///media/shots/"><span>URI</span></div>
+    </div>
+    <div class="card">
+      <h3>章节标记清单 <span>每行: 小节号|章节名</span></h3>
+      <textarea id="chapters">1|01 开篇引入 Hook
+5|02 核心展开 Build
+9|03 高潮卡点 Climax
+11|04 尾声收束 Outro</textarea>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="stats">
+      <div class="st"><div class="k">总时长 / 总帧数</div><div class="v" id="stDur">24.00s · 720f</div></div>
+      <div class="st"><div class="k">切镜片段数 (V1 Clips)</div><div class="v" id="stClips">24 clips</div></div>
+      <div class="st"><div class="k">章节标记 (Markers)</div><div class="v" id="stMarks" style="color:var(--gold)">4 markers</div></div>
+      <div class="st"><div class="k">单拍帧数 (帧对齐)</div><div class="v" id="stBpf" style="color:var(--ok)">15 frames</div></div>
+    </div>
+    <div class="tl-wrap">
+      <div style="font-size:11px;color:var(--muted);display:flex;justify-content:space-between">
+        <span>交互式多轨时间线预览 · <strong style="color:var(--txt)">点击任意拍位可手动增删切点</strong></span>
+        <span id="playInfo">节拍器待机</span>
+      </div>
+      <canvas id="tl" width="1100" height="198"></canvas>
+    </div>
+    <div class="xml-wrap">
+      <div class="xml-head">
+        <span>实时 FCPXML 1.10 代码预览（已按帧率有理数 timebase 精确对齐，零漂移）</span>
+        <span id="xmlBytes">0 KB</span>
+      </div>
+      <pre id="xmlPre"></pre>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const tlCv=$('tl'),tctx=tlCv.getContext('2d');
+const PRESETS={
+  trailer:{bpm:128,bars:12,meter:4,pattern:'ramp',chapters:'1|01 悬念铺垫\n5|02 冲突升级\n9|03 高能快剪\n11|04 标题定格'},
+  vlog:{bpm:110,bars:12,meter:4,pattern:'every4',chapters:'1|01 启程空镜\n5|02 沿途风景\n9|03 日落延时'},
+  docu:{bpm:84,bars:8,meter:4,pattern:'every4',chapters:'1|01 序幕\n3|02 溯源\n6|03 结语'},
+  phonk:{bpm:144,bars:12,meter:4,pattern:'every2',chapters:'1|01 Intro\n3|02 Drop A\n7|03 Breakdown\n9|04 Drop B'}
+};
+const PALETTE=['#0ea5e9','#6366f1','#14b8a6','#8b5cf6','#f59e0b','#ec4899'];
+let cutBeats=new Set(),clips=[],markers=[],totalFrames=0,playTimer=0,audCtx=null,playBeat=-1;
+
+function getCfg(){
+  const [w,h]=$('res').value.split('x').map(Number);
+  return {
+    name:$('projName').value.trim()||'BeatCut_Project',w,h,
+    fps:+$('fps').value,bpm:+$('bpm').value,bars:+$('bars').value,
+    meter:+$('meter').value,pattern:$('pattern').value,
+    mediaRoot:$('mediaRoot').value.trim()||'file:///media/shots/'
+  };
+}
+function escXml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmtRat(frames,fps){return `${frames*100}/${fps*100}s`;}
+
+function generateDefaultCuts(){
+  const c=getCfg(),totalBeats=c.bars*c.meter;
+  cutBeats=new Set([0]);
+  for(let b=1;b<totalBeats;b++){
+    if(c.pattern==='every1')cutBeats.add(b);
+    else if(c.pattern==='every2'&&b%2===0)cutBeats.add(b);
+    else if(c.pattern==='every4'&&b%c.meter===0)cutBeats.add(b);
+    else if(c.pattern==='ramp'){
+      const ratio=b/totalBeats;
+      if(ratio<0.4&&b%c.meter===0)cutBeats.add(b);
+      else if(ratio>=0.4&&ratio<0.75&&b%2===0)cutBeats.add(b);
+      else if(ratio>=0.75)cutBeats.add(b);
+    }
+  }
+  rebuildTimeline();
+}
+
+function parseChapters(c){
+  const totalBeats=c.bars*c.meter,beatSec=60/c.bpm;
+  const out=[];
+  $('chapters').value.split('\n').map(s=>s.trim()).filter(Boolean).forEach(ln=>{
+    const [barStr,title]=ln.split('|');
+    const bar=Math.max(1,parseInt(barStr,10)||1);
+    const beat=(bar-1)*c.meter;
+    if(beat<totalBeats){
+      const frame=Math.round(beat*beatSec*c.fps);
+      out.push({bar,beat,frame,sec:+(frame/c.fps).toFixed(3),name:(title||'Chapter '+bar).trim()});
+    }
+  });
+  return out;
+}
+
+function rebuildTimeline(){
+  const c=getCfg(),totalBeats=c.bars*c.meter,beatSec=60/c.bpm;
+  totalFrames=Math.round(totalBeats*beatSec*c.fps);
+  const sorted=[...cutBeats].filter(b=>b>=0&&b<totalBeats).sort((a,b)=>a-b);
+  if(sorted[0]!==0)sorted.unshift(0);
+  clips=[];
+  for(let i=0;i<sorted.length;i++){
+    const b0=sorted[i],b1=i+1<sorted.length?sorted[i+1]:totalBeats;
+    const f0=Math.round(b0*beatSec*c.fps),f1=Math.round(b1*beatSec*c.fps);
+    const durF=Math.max(1,f1-f0);
+    clips.push({
+      idx:i+1,name:`Shot_${String(i+1).padStart(2,'0')}`,
+      startBeat:b0,endBeat:b1,startFrame:f0,durFrames:durF,
+      startSec:+(f0/c.fps).toFixed(3),durSec:+(durF/c.fps).toFixed(3)
+    });
+  }
+  markers=parseChapters(c);
+  $('vBpm').textContent=c.bpm;$('vBars').textContent=c.bars;
+  $('stDur').textContent=`${(totalFrames/c.fps).toFixed(2)}s · ${totalFrames}f`;
+  $('stClips').textContent=`${clips.length} clips`;
+  $('stMarks').textContent=`${markers.length} markers`;
+  $('stBpf').textContent=`${(beatSec*c.fps).toFixed(1)} f/beat`;
+  const xml=buildFcpXml(c);
+  $('xmlPre').textContent=xml;
+  $('xmlBytes').textContent=(new Blob([xml]).size/1024).toFixed(2)+' KB';
+  drawTimeline();
+}
+
+function buildFcpXml(c){
+  const fd=`100/${c.fps*100}s`;
+  const lines=[
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<!DOCTYPE fcpxml>',
+    '<fcpxml version="1.10">',
+    '  <resources>',
+    `    <format id="r1" name="FFVideoFormat${c.h}p${c.fps}" frameDuration="${fd}" width="${c.w}" height="${c.h}" colorSpace="1-1-1 (Rec. 709)"/>`,
+    `    <asset id="r2" name="${escXml(c.name)}_BGM" uid="BGM-STUDIO109-${c.bpm}" start="0s" duration="${fmtRat(totalFrames,c.fps)}" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000">`,
+    `      <media-rep kind="original-media" src="${escXml(c.mediaRoot)}bgm_${c.bpm}bpm.wav"/>`,
+    '    </asset>'
+  ];
+  clips.forEach(cl=>{
+    const rid=`r${cl.idx+2}`;
+    lines.push(`    <asset id="${rid}" name="${cl.name}" uid="SHOT-${cl.idx}-${c.bpm}" start="0s" duration="${fmtRat(cl.durFrames,c.fps)}" hasVideo="1" format="r1">`);
+    lines.push(`      <media-rep kind="original-media" src="${escXml(c.mediaRoot)}${cl.name}.mp4"/>`);
+    lines.push('    </asset>');
+  });
+  lines.push('  </resources>');
+  lines.push('  <library>');
+  lines.push(`    <event name="${escXml(c.name)}_Event">`);
+  lines.push(`      <project name="${escXml(c.name)}">`);
+  lines.push(`        <sequence format="r1" duration="${fmtRat(totalFrames,c.fps)}" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">`);
+  lines.push('          <spine>');
+  clips.forEach(cl=>{
+    const rid=`r${cl.idx+2}`;
+    const mInside=markers.filter(m=>m.frame>=cl.startFrame&&m.frame<cl.startFrame+cl.durFrames);
+    if(!mInside.length){
+      lines.push(`            <asset-clip ref="${rid}" offset="${fmtRat(cl.startFrame,c.fps)}" name="${cl.name}" start="0s" duration="${fmtRat(cl.durFrames,c.fps)}" format="r1"/>`);
+    }else{
+      lines.push(`            <asset-clip ref="${rid}" offset="${fmtRat(cl.startFrame,c.fps)}" name="${cl.name}" start="0s" duration="${fmtRat(cl.durFrames,c.fps)}" format="r1">`);
+      mInside.forEach(m=>{
+        lines.push(`              <chapter-marker start="${fmtRat(m.frame-cl.startFrame,c.fps)}" duration="${fd}" value="${escXml(m.name)}"/>`);
+      });
+      lines.push('            </asset-clip>');
+    }
+  });
+  lines.push('          </spine>');
+  lines.push('        </sequence>');
+  lines.push('      </project>');
+  lines.push('    </event>');
+  lines.push('  </library>');
+  lines.push('</fcpxml>');
+  return lines.join('\n');
+}
+
+function drawTimeline(){
+  const c=getCfg(),W=tlCv.width,H=tlCv.height,totalBeats=c.bars*c.meter;
+  const padL=44,padR=16,uw=W-padL-padR;
+  tctx.fillStyle='#070a10';tctx.fillRect(0,0,W,H);
+  // Ruler & Beat lines
+  for(let b=0;b<=totalBeats;b++){
+    const x=padL+(b/totalBeats)*uw;
+    const isBar=b%c.meter===0;
+    tctx.strokeStyle=isBar?'rgba(148,163,184,0.38)':'rgba(148,163,184,0.12)';
+    tctx.lineWidth=isBar?1.5:1;
+    tctx.beginPath();tctx.moveTo(x,22);tctx.lineTo(x,H-8);tctx.stroke();
+    if(isBar&&b<totalBeats){
+      tctx.fillStyle='#94a3b8';tctx.font='11px monospace';
+      tctx.fillText('B'+(b/c.meter+1),x+3,15);
+    }
+  }
+  // Track labels
+  tctx.fillStyle='#64748b';tctx.font='bold 11px monospace';
+  tctx.fillText('CH',10,48);tctx.fillText('V1',10,104);tctx.fillText('A1',10,162);
+
+  // Markers track
+  markers.forEach(m=>{
+    const x=padL+(m.beat/totalBeats)*uw;
+    tctx.fillStyle='#f59e0b';
+    tctx.beginPath();tctx.moveTo(x,34);tctx.lineTo(x+7,44);tctx.lineTo(x,54);tctx.lineTo(x-7,44);tctx.closePath();tctx.fill();
+    tctx.font='11px sans-serif';tctx.fillText(m.name,x+10,48);
+  });
+
+  // V1 Clips
+  clips.forEach((cl,i)=>{
+    const x0=padL+(cl.startBeat/totalBeats)*uw;
+    const x1=padL+(cl.endBeat/totalBeats)*uw;
+    const bw=Math.max(4,x1-x0-2);
+    tctx.fillStyle=PALETTE[i%PALETTE.length];
+    tctx.globalAlpha=0.82;
+    tctx.beginPath();tctx.roundRect(x0+1,68,bw,64,6);tctx.fill();
+    tctx.globalAlpha=1;
+    tctx.strokeStyle='rgba(255,255,255,0.35)';tctx.lineWidth=1;tctx.stroke();
+    if(bw>38){
+      tctx.fillStyle='#fff';tctx.font='bold 11px monospace';
+      tctx.fillText(cl.name,x0+6,92);
+      tctx.fillStyle='rgba(255,255,255,0.82)';tctx.font='10px monospace';
+      tctx.fillText(cl.durSec.toFixed(2)+'s',x0+6,112);
+    }
+  });
+
+  // A1 BGM Beat Wave bar
+  tctx.fillStyle='rgba(52,211,153,0.18)';
+  tctx.beginPath();tctx.roundRect(padL,142,uw,40,6);tctx.fill();
+  tctx.strokeStyle='rgba(52,211,153,0.55)';tctx.stroke();
+  for(let b=0;b<totalBeats;b++){
+    const x=padL+((b+0.5)/totalBeats)*uw;
+    const bh=(b%c.meter===0)?28:15;
+    tctx.fillStyle=b===playBeat?'#f59e0b':'#34d399';
+    tctx.fillRect(x-2,162-bh/2,4,bh);
+  }
+  if(playBeat>=0){
+    const px=padL+(playBeat/totalBeats)*uw;
+    tctx.strokeStyle='#f472b6';tctx.lineWidth=2;
+    tctx.beginPath();tctx.moveTo(px,18);tctx.lineTo(px,H-6);tctx.stroke();
+  }
+}
+
+function toggleMetro(){
+  if(playTimer){clearInterval(playTimer);playTimer=0;playBeat=-1;$('btnMetro').textContent='▶ 试听节拍器';$('playInfo').textContent='节拍器待机';drawTimeline();return;}
+  const c=getCfg(),totalBeats=c.bars*c.meter;
+  if(!audCtx)audCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audCtx.state==='suspended')audCtx.resume();
+  playBeat=0;$('btnMetro').textContent='⏹ 停止节拍器';
+  const fire=()=>{
+    const isCut=cutBeats.has(playBeat),isBar=playBeat%c.meter===0;
+    const o=audCtx.createOscillator(),g=audCtx.createGain();
+    o.type=isCut?'triangle':'sine';
+    o.frequency.value=isBar?1180:isCut?880:520;
+    g.gain.setValueAtTime(isCut?0.26:0.12,audCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audCtx.currentTime+0.075);
+    o.connect(g);g.connect(audCtx.destination);o.start();o.stop(audCtx.currentTime+0.08);
+    $('playInfo').textContent=`拍位 ${playBeat+1}/${totalBeats} ${isCut?'· ✂ 切镜点':''}`;
+    drawTimeline();
+    playBeat=(playBeat+1)%totalBeats;
+  };
+  fire();
+  playTimer=setInterval(fire,(60/c.bpm)*1000);
+}
+
+tlCv.addEventListener('click',e=>{
+  const r=tlCv.getBoundingClientRect(),c=getCfg(),totalBeats=c.bars*c.meter;
+  const x=(e.clientX-r.left)*(tlCv.width/r.width);
+  const norm=(x-44)/(tlCv.width-60);
+  const beat=Math.round(norm*totalBeats);
+  if(beat>0&&beat<totalBeats){
+    if(cutBeats.has(beat))cutBeats.delete(beat);else cutBeats.add(beat);
+    rebuildTimeline();
+  }
+});
+
+function dl(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+$('btnMetro').onclick=toggleMetro;
+$('btnRegen').onclick=generateDefaultCuts;
+$('btnXml').onclick=()=>{
+  const c=getCfg();
+  dl(new Blob([buildFcpXml(c)],{type:'application/xml'}),`${c.name}_${c.bpm}bpm.fcpxml`);
+};
+$('btnJson').onclick=()=>{
+  const c=getCfg();
+  const payload={studio:'studio_109_fcpxml_beat_timeline_generator',bpm:c.bpm,fps:c.fps,resolution:[c.w,c.h],total_frames:totalFrames,clips,markers};
+  dl(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),`${c.name}_beatgrid.json`);
+};
+$('btnPng').onclick=()=>tlCv.toBlob(b=>dl(b,'beat_timeline_preview.png'),'image/png');
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];
+  $('bpm').value=p.bpm;$('bars').value=p.bars;$('meter').value=p.meter;$('pattern').value=p.pattern;$('chapters').value=p.chapters;
+  generateDefaultCuts();
+});
+['bpm','bars','meter','pattern'].forEach(id=>$(id).addEventListener('input',generateDefaultCuts));
+['projName','res','fps','mediaRoot','chapters'].forEach(id=>$(id).addEventListener('input',rebuildTimeline));
+generateDefaultCuts();
+</script>
+</body>
+</html>

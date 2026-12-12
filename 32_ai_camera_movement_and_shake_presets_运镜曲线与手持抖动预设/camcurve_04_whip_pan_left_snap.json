@@ -1,0 +1,992 @@
+{
+  "schema_version": "1.0",
+  "preset_id": "camcurve_04_whip_pan_left_snap",
+  "name_zh": "向左极速甩镜急停卡点",
+  "name_en": "Whip Pan Left Snap",
+  "fps": 60,
+  "duration_sec": 2.0,
+  "loopable": false,
+  "intensity_tier": "extreme",
+  "recommended_genres": [
+    "douyin_short",
+    "action_trailer",
+    "ecommerce_promo"
+  ],
+  "overscan_factor": 1.1,
+  "ffmpeg_zoompan_expr": "zoompan=z='1.22+0.06*exp(-pow(((on/60)-0.45)/0.14,2))':x='clip(iw/2-(iw/zoom/2)+iw*(0.09-0.18/(1+exp(-18*((on/60)-0.45)))-0.014*exp(-6*max(0,(on/60)-0.52))*sin(18*max(0,(on/60)-0.52))),0,iw-iw/zoom)':y='clip(ih/2-(ih/zoom/2)+ih*(-0.004*sin(2*PI*(on/60)*1.5)*exp(-2.0*(on/60))),0,ih-ih/zoom)':d=1:s=1920x1080:fps=60",
+  "ffmpeg_rotate_expr": "rotate=a='(2.6*exp(-pow((t-0.45)/0.12,2))-0.9*exp(-5.5*max(0,t-0.50))*sin(16*max(0,t-0.50)))*PI/180':ow=iw:oh=ih:fillcolor=black",
+  "ffmpeg_ready_filter_chain": "zoompan=z='1.22+0.06*exp(-pow(((on/60)-0.45)/0.14,2))':x='clip(iw/2-(iw/zoom/2)+iw*(0.09-0.18/(1+exp(-18*((on/60)-0.45)))-0.014*exp(-6*max(0,(on/60)-0.52))*sin(18*max(0,(on/60)-0.52))),0,iw-iw/zoom)':y='clip(ih/2-(ih/zoom/2)+ih*(-0.004*sin(2*PI*(on/60)*1.5)*exp(-2.0*(on/60))),0,ih-ih/zoom)':d=1:s=1920x1080:fps=60,scale=trunc(iw*1.10/2)*2:trunc(ih*1.10/2)*2,rotate=a='(2.6*exp(-pow((t-0.45)/0.12,2))-0.9*exp(-5.5*max(0,t-0.50))*sin(16*max(0,t-0.50)))*PI/180':ow=iw:oh=ih:fillcolor=black,crop=1920:1080,format=yuv420p",
+  "ffmpeg_ready_filter_chain_9x16": "zoompan=z='1.22+0.06*exp(-pow(((on/60)-0.45)/0.14,2))':x='clip(iw/2-(iw/zoom/2)+iw*(0.09-0.18/(1+exp(-18*((on/60)-0.45)))-0.014*exp(-6*max(0,(on/60)-0.52))*sin(18*max(0,(on/60)-0.52))),0,iw-iw/zoom)':y='clip(ih/2-(ih/zoom/2)+ih*(-0.004*sin(2*PI*(on/60)*1.5)*exp(-2.0*(on/60))),0,ih-ih/zoom)':d=1:s=1080x1920:fps=60,scale=trunc(iw*1.10/2)*2:trunc(ih*1.10/2)*2,rotate=a='(2.6*exp(-pow((t-0.45)/0.12,2))-0.9*exp(-5.5*max(0,t-0.50))*sin(16*max(0,t-0.50)))*PI/180':ow=iw:oh=ih:fillcolor=black,crop=1080:1920,format=yuv420p",
+  "measured_stats": {
+    "frame_count": 120,
+    "peak_shake_sec": 0.417,
+    "min_zoom": 1.22,
+    "max_zoom": 1.28,
+    "max_roll_deg": 2.6,
+    "max_dx_norm": 0.091,
+    "max_dy_norm": 0.0029,
+    "max_motion_blur_weight": 0.95
+  },
+  "keyframes_60fps": [
+    {
+      "t": 0.0,
+      "dx_norm": 0.08995,
+      "dy_norm": -0.0,
+      "zoom": 1.22,
+      "roll_deg": 0.0,
+      "motion_blur_weight": 0.0475
+    },
+    {
+      "t": 0.0167,
+      "dx_norm": 0.08993,
+      "dy_norm": -0.00061,
+      "zoom": 1.22,
+      "roll_deg": 0.0,
+      "motion_blur_weight": 0.0454
+    },
+    {
+      "t": 0.0333,
+      "dx_norm": 0.0899,
+      "dy_norm": -0.00116,
+      "zoom": 1.22001,
+      "roll_deg": 0.0,
+      "motion_blur_weight": 0.0408
+    },
+    {
+      "t": 0.05,
+      "dx_norm": 0.08987,
+      "dy_norm": -0.00164,
+      "zoom": 1.22002,
+      "roll_deg": 0.0,
+      "motion_blur_weight": 0.0355
+    },
+    {
+      "t": 0.0667,
+      "dx_norm": 0.08982,
+      "dy_norm": -0.00206,
+      "zoom": 1.22003,
+      "roll_deg": 0.0001,
+      "motion_blur_weight": 0.0298
+    },
+    {
+      "t": 0.0833,
+      "dx_norm": 0.08976,
+      "dy_norm": -0.00239,
+      "zoom": 1.22006,
+      "roll_deg": 0.0002,
+      "motion_blur_weight": 0.0241
+    },
+    {
+      "t": 0.1,
+      "dx_norm": 0.08967,
+      "dy_norm": -0.00265,
+      "zoom": 1.22012,
+      "roll_deg": 0.0005,
+      "motion_blur_weight": 0.019
+    },
+    {
+      "t": 0.1167,
+      "dx_norm": 0.08955,
+      "dy_norm": -0.00282,
+      "zoom": 1.22021,
+      "roll_deg": 0.0012,
+      "motion_blur_weight": 0.0163
+    },
+    {
+      "t": 0.1333,
+      "dx_norm": 0.0894,
+      "dy_norm": -0.00291,
+      "zoom": 1.22036,
+      "roll_deg": 0.0025,
+      "motion_blur_weight": 0.0186
+    },
+    {
+      "t": 0.15,
+      "dx_norm": 0.08919,
+      "dy_norm": -0.00293,
+      "zoom": 1.22061,
+      "roll_deg": 0.005,
+      "motion_blur_weight": 0.0264
+    },
+    {
+      "t": 0.1667,
+      "dx_norm": 0.08891,
+      "dy_norm": -0.00287,
+      "zoom": 1.221,
+      "roll_deg": 0.0099,
+      "motion_blur_weight": 0.0388
+    },
+    {
+      "t": 0.1833,
+      "dx_norm": 0.08853,
+      "dy_norm": -0.00274,
+      "zoom": 1.22159,
+      "roll_deg": 0.0186,
+      "motion_blur_weight": 0.056
+    },
+    {
+      "t": 0.2,
+      "dx_norm": 0.08802,
+      "dy_norm": -0.00255,
+      "zoom": 1.22247,
+      "roll_deg": 0.0339,
+      "motion_blur_weight": 0.0791
+    },
+    {
+      "t": 0.2167,
+      "dx_norm": 0.08734,
+      "dy_norm": -0.00231,
+      "zoom": 1.22373,
+      "roll_deg": 0.0593,
+      "motion_blur_weight": 0.1094
+    },
+    {
+      "t": 0.2333,
+      "dx_norm": 0.08643,
+      "dy_norm": -0.00203,
+      "zoom": 1.22547,
+      "roll_deg": 0.0998,
+      "motion_blur_weight": 0.1483
+    },
+    {
+      "t": 0.25,
+      "dx_norm": 0.08521,
+      "dy_norm": -0.00172,
+      "zoom": 1.2278,
+      "roll_deg": 0.1617,
+      "motion_blur_weight": 0.1967
+    },
+    {
+      "t": 0.2667,
+      "dx_norm": 0.0836,
+      "dy_norm": -0.00138,
+      "zoom": 1.2308,
+      "roll_deg": 0.2519,
+      "motion_blur_weight": 0.2553
+    },
+    {
+      "t": 0.2833,
+      "dx_norm": 0.08146,
+      "dy_norm": -0.00103,
+      "zoom": 1.23454,
+      "roll_deg": 0.3778,
+      "motion_blur_weight": 0.3235
+    },
+    {
+      "t": 0.3,
+      "dx_norm": 0.07866,
+      "dy_norm": -0.00068,
+      "zoom": 1.23904,
+      "roll_deg": 0.545,
+      "motion_blur_weight": 0.4004
+    },
+    {
+      "t": 0.3167,
+      "dx_norm": 0.07503,
+      "dy_norm": -0.00033,
+      "zoom": 1.24422,
+      "roll_deg": 0.7565,
+      "motion_blur_weight": 0.4843
+    },
+    {
+      "t": 0.3333,
+      "dx_norm": 0.07036,
+      "dy_norm": -0.0,
+      "zoom": 1.24996,
+      "roll_deg": 1.0103,
+      "motion_blur_weight": 0.5728
+    },
+    {
+      "t": 0.35,
+      "dx_norm": 0.06447,
+      "dy_norm": 0.00031,
+      "zoom": 1.25602,
+      "roll_deg": 1.2983,
+      "motion_blur_weight": 0.6639
+    },
+    {
+      "t": 0.3667,
+      "dx_norm": 0.05716,
+      "dy_norm": 0.00059,
+      "zoom": 1.2621,
+      "roll_deg": 1.6052,
+      "motion_blur_weight": 0.7552
+    },
+    {
+      "t": 0.3833,
+      "dx_norm": 0.04833,
+      "dy_norm": 0.00084,
+      "zoom": 1.26783,
+      "roll_deg": 1.9096,
+      "motion_blur_weight": 0.8438
+    },
+    {
+      "t": 0.4,
+      "dx_norm": 0.03797,
+      "dy_norm": 0.00106,
+      "zoom": 1.27281,
+      "roll_deg": 2.1856,
+      "motion_blur_weight": 0.9249
+    },
+    {
+      "t": 0.4167,
+      "dx_norm": 0.02622,
+      "dy_norm": 0.00123,
+      "zoom": 1.27669,
+      "roll_deg": 2.4069,
+      "motion_blur_weight": 0.95
+    },
+    {
+      "t": 0.4333,
+      "dx_norm": 0.0134,
+      "dy_norm": 0.00136,
+      "zoom": 1.27916,
+      "roll_deg": 2.5503,
+      "motion_blur_weight": 0.95
+    },
+    {
+      "t": 0.45,
+      "dx_norm": 0.0,
+      "dy_norm": 0.00145,
+      "zoom": 1.28,
+      "roll_deg": 2.6,
+      "motion_blur_weight": 0.95
+    },
+    {
+      "t": 0.4667,
+      "dx_norm": -0.0134,
+      "dy_norm": 0.0015,
+      "zoom": 1.27916,
+      "roll_deg": 2.5503,
+      "motion_blur_weight": 0.95
+    },
+    {
+      "t": 0.4833,
+      "dx_norm": -0.02622,
+      "dy_norm": 0.0015,
+      "zoom": 1.27669,
+      "roll_deg": 2.4069,
+      "motion_blur_weight": 0.95
+    },
+    {
+      "t": 0.5,
+      "dx_norm": -0.03797,
+      "dy_norm": 0.00147,
+      "zoom": 1.27281,
+      "roll_deg": 2.1856,
+      "motion_blur_weight": 0.9478
+    },
+    {
+      "t": 0.5167,
+      "dx_norm": -0.04833,
+      "dy_norm": 0.00141,
+      "zoom": 1.26783,
+      "roll_deg": 1.6932,
+      "motion_blur_weight": 0.95
+    },
+    {
+      "t": 0.5333,
+      "dx_norm": -0.06024,
+      "dy_norm": 0.00131,
+      "zoom": 1.2621,
+      "roll_deg": 1.2243,
+      "motion_blur_weight": 0.95
+    },
+    {
+      "t": 0.55,
+      "dx_norm": -0.07048,
+      "dy_norm": 0.00119,
+      "zoom": 1.25602,
+      "roll_deg": 0.8079,
+      "motion_blur_weight": 0.8416
+    },
+    {
+      "t": 0.5667,
+      "dx_norm": -0.07824,
+      "dy_norm": 0.00104,
+      "zoom": 1.24996,
+      "roll_deg": 0.4642,
+      "motion_blur_weight": 0.6619
+    },
+    {
+      "t": 0.5833,
+      "dx_norm": -0.08373,
+      "dy_norm": 0.00088,
+      "zoom": 1.24422,
+      "roll_deg": 0.2034,
+      "motion_blur_weight": 0.4989
+    },
+    {
+      "t": 0.6,
+      "dx_norm": -0.08725,
+      "dy_norm": 0.00071,
+      "zoom": 1.23904,
+      "roll_deg": 0.026,
+      "motion_blur_weight": 0.3622
+    },
+    {
+      "t": 0.6167,
+      "dx_norm": -0.08919,
+      "dy_norm": 0.00053,
+      "zoom": 1.23454,
+      "roll_deg": -0.0754,
+      "motion_blur_weight": 0.2582
+    },
+    {
+      "t": 0.6333,
+      "dx_norm": -0.08992,
+      "dy_norm": 0.00035,
+      "zoom": 1.2308,
+      "roll_deg": -0.1137,
+      "motion_blur_weight": 0.1899
+    },
+    {
+      "t": 0.65,
+      "dx_norm": -0.08982,
+      "dy_norm": 0.00017,
+      "zoom": 1.2278,
+      "roll_deg": -0.1048,
+      "motion_blur_weight": 0.1524
+    },
+    {
+      "t": 0.6667,
+      "dx_norm": -0.08922,
+      "dy_norm": 0.0,
+      "zoom": 1.22547,
+      "roll_deg": -0.0647,
+      "motion_blur_weight": 0.1326
+    },
+    {
+      "t": 0.6833,
+      "dx_norm": -0.08839,
+      "dy_norm": -0.00016,
+      "zoom": 1.22373,
+      "roll_deg": -0.0086,
+      "motion_blur_weight": 0.1164
+    },
+    {
+      "t": 0.7,
+      "dx_norm": -0.08756,
+      "dy_norm": -0.0003,
+      "zoom": 1.22247,
+      "roll_deg": 0.0514,
+      "motion_blur_weight": 0.097
+    },
+    {
+      "t": 0.7167,
+      "dx_norm": -0.08686,
+      "dy_norm": -0.00043,
+      "zoom": 1.22159,
+      "roll_deg": 0.1059,
+      "motion_blur_weight": 0.0732
+    },
+    {
+      "t": 0.7333,
+      "dx_norm": -0.08641,
+      "dy_norm": -0.00054,
+      "zoom": 1.221,
+      "roll_deg": 0.149,
+      "motion_blur_weight": 0.0475
+    },
+    {
+      "t": 0.75,
+      "dx_norm": -0.08623,
+      "dy_norm": -0.00063,
+      "zoom": 1.22061,
+      "roll_deg": 0.1772,
+      "motion_blur_weight": 0.0252
+    },
+    {
+      "t": 0.7667,
+      "dx_norm": -0.08633,
+      "dy_norm": -0.0007,
+      "zoom": 1.22036,
+      "roll_deg": 0.1898,
+      "motion_blur_weight": 0.0215
+    },
+    {
+      "t": 0.7833,
+      "dx_norm": -0.08667,
+      "dy_norm": -0.00074,
+      "zoom": 1.22021,
+      "roll_deg": 0.1876,
+      "motion_blur_weight": 0.0356
+    },
+    {
+      "t": 0.8,
+      "dx_norm": -0.0872,
+      "dy_norm": -0.00077,
+      "zoom": 1.22012,
+      "roll_deg": 0.1727,
+      "motion_blur_weight": 0.0489
+    },
+    {
+      "t": 0.8167,
+      "dx_norm": -0.08784,
+      "dy_norm": -0.00077,
+      "zoom": 1.22006,
+      "roll_deg": 0.1481,
+      "motion_blur_weight": 0.0572
+    },
+    {
+      "t": 0.8333,
+      "dx_norm": -0.08854,
+      "dy_norm": -0.00076,
+      "zoom": 1.22003,
+      "roll_deg": 0.1171,
+      "motion_blur_weight": 0.06
+    },
+    {
+      "t": 0.85,
+      "dx_norm": -0.08922,
+      "dy_norm": -0.00072,
+      "zoom": 1.22002,
+      "roll_deg": 0.0829,
+      "motion_blur_weight": 0.0578
+    },
+    {
+      "t": 0.8667,
+      "dx_norm": -0.08982,
+      "dy_norm": -0.00067,
+      "zoom": 1.22001,
+      "roll_deg": 0.0485,
+      "motion_blur_weight": 0.0516
+    },
+    {
+      "t": 0.8833,
+      "dx_norm": -0.09033,
+      "dy_norm": -0.00061,
+      "zoom": 1.22,
+      "roll_deg": 0.0163,
+      "motion_blur_weight": 0.0425
+    },
+    {
+      "t": 0.9,
+      "dx_norm": -0.0907,
+      "dy_norm": -0.00053,
+      "zoom": 1.22,
+      "roll_deg": -0.0116,
+      "motion_blur_weight": 0.0321
+    },
+    {
+      "t": 0.9167,
+      "dx_norm": -0.09094,
+      "dy_norm": -0.00045,
+      "zoom": 1.22,
+      "roll_deg": -0.034,
+      "motion_blur_weight": 0.0217
+    },
+    {
+      "t": 0.9333,
+      "dx_norm": -0.09104,
+      "dy_norm": -0.00036,
+      "zoom": 1.22,
+      "roll_deg": -0.0503,
+      "motion_blur_weight": 0.0132
+    },
+    {
+      "t": 0.95,
+      "dx_norm": -0.09103,
+      "dy_norm": -0.00027,
+      "zoom": 1.22,
+      "roll_deg": -0.0601,
+      "motion_blur_weight": 0.0102
+    },
+    {
+      "t": 0.9667,
+      "dx_norm": -0.09093,
+      "dy_norm": -0.00018,
+      "zoom": 1.22,
+      "roll_deg": -0.064,
+      "motion_blur_weight": 0.0131
+    },
+    {
+      "t": 0.9833,
+      "dx_norm": -0.09076,
+      "dy_norm": -9e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0626,
+      "motion_blur_weight": 0.0168
+    },
+    {
+      "t": 1.0,
+      "dx_norm": -0.09055,
+      "dy_norm": -0.0,
+      "zoom": 1.22,
+      "roll_deg": -0.0569,
+      "motion_blur_weight": 0.0191
+    },
+    {
+      "t": 1.0167,
+      "dx_norm": -0.09032,
+      "dy_norm": 8e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0481,
+      "motion_blur_weight": 0.0198
+    },
+    {
+      "t": 1.0333,
+      "dx_norm": -0.09011,
+      "dy_norm": 0.00016,
+      "zoom": 1.22,
+      "roll_deg": -0.0373,
+      "motion_blur_weight": 0.0188
+    },
+    {
+      "t": 1.05,
+      "dx_norm": -0.08993,
+      "dy_norm": 0.00022,
+      "zoom": 1.22,
+      "roll_deg": -0.0256,
+      "motion_blur_weight": 0.0167
+    },
+    {
+      "t": 1.0667,
+      "dx_norm": -0.08978,
+      "dy_norm": 0.00028,
+      "zoom": 1.22,
+      "roll_deg": -0.014,
+      "motion_blur_weight": 0.0137
+    },
+    {
+      "t": 1.0833,
+      "dx_norm": -0.08969,
+      "dy_norm": 0.00032,
+      "zoom": 1.22,
+      "roll_deg": -0.0033,
+      "motion_blur_weight": 0.0105
+    },
+    {
+      "t": 1.1,
+      "dx_norm": -0.08963,
+      "dy_norm": 0.00036,
+      "zoom": 1.22,
+      "roll_deg": 0.0058,
+      "motion_blur_weight": 0.0074
+    },
+    {
+      "t": 1.1167,
+      "dx_norm": -0.08962,
+      "dy_norm": 0.00038,
+      "zoom": 1.22,
+      "roll_deg": 0.013,
+      "motion_blur_weight": 0.0052
+    },
+    {
+      "t": 1.1333,
+      "dx_norm": -0.08965,
+      "dy_norm": 0.00039,
+      "zoom": 1.22,
+      "roll_deg": 0.018,
+      "motion_blur_weight": 0.0045
+    },
+    {
+      "t": 1.15,
+      "dx_norm": -0.0897,
+      "dy_norm": 0.0004,
+      "zoom": 1.22,
+      "roll_deg": 0.0209,
+      "motion_blur_weight": 0.005
+    },
+    {
+      "t": 1.1667,
+      "dx_norm": -0.08977,
+      "dy_norm": 0.00039,
+      "zoom": 1.22,
+      "roll_deg": 0.0218,
+      "motion_blur_weight": 0.0059
+    },
+    {
+      "t": 1.1833,
+      "dx_norm": -0.08985,
+      "dy_norm": 0.00037,
+      "zoom": 1.22,
+      "roll_deg": 0.0209,
+      "motion_blur_weight": 0.0064
+    },
+    {
+      "t": 1.2,
+      "dx_norm": -0.08992,
+      "dy_norm": 0.00035,
+      "zoom": 1.22,
+      "roll_deg": 0.0188,
+      "motion_blur_weight": 0.0066
+    },
+    {
+      "t": 1.2167,
+      "dx_norm": -0.08999,
+      "dy_norm": 0.00031,
+      "zoom": 1.22,
+      "roll_deg": 0.0156,
+      "motion_blur_weight": 0.0064
+    },
+    {
+      "t": 1.2333,
+      "dx_norm": -0.09005,
+      "dy_norm": 0.00027,
+      "zoom": 1.22,
+      "roll_deg": 0.0118,
+      "motion_blur_weight": 0.006
+    },
+    {
+      "t": 1.25,
+      "dx_norm": -0.0901,
+      "dy_norm": 0.00023,
+      "zoom": 1.22,
+      "roll_deg": 0.0078,
+      "motion_blur_weight": 0.0054
+    },
+    {
+      "t": 1.2667,
+      "dx_norm": -0.09012,
+      "dy_norm": 0.00019,
+      "zoom": 1.22,
+      "roll_deg": 0.0039,
+      "motion_blur_weight": 0.0049
+    },
+    {
+      "t": 1.2833,
+      "dx_norm": -0.09013,
+      "dy_norm": 0.00014,
+      "zoom": 1.22,
+      "roll_deg": 0.0004,
+      "motion_blur_weight": 0.0046
+    },
+    {
+      "t": 1.3,
+      "dx_norm": -0.09013,
+      "dy_norm": 9e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0026,
+      "motion_blur_weight": 0.0043
+    },
+    {
+      "t": 1.3167,
+      "dx_norm": -0.09012,
+      "dy_norm": 4e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0048,
+      "motion_blur_weight": 0.0042
+    },
+    {
+      "t": 1.3333,
+      "dx_norm": -0.09009,
+      "dy_norm": 0.0,
+      "zoom": 1.22,
+      "roll_deg": -0.0064,
+      "motion_blur_weight": 0.004
+    },
+    {
+      "t": 1.35,
+      "dx_norm": -0.09007,
+      "dy_norm": -4e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0072,
+      "motion_blur_weight": 0.0038
+    },
+    {
+      "t": 1.3667,
+      "dx_norm": -0.09004,
+      "dy_norm": -8e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0074,
+      "motion_blur_weight": 0.0035
+    },
+    {
+      "t": 1.3833,
+      "dx_norm": -0.09001,
+      "dy_norm": -0.00011,
+      "zoom": 1.22,
+      "roll_deg": -0.007,
+      "motion_blur_weight": 0.0032
+    },
+    {
+      "t": 1.4,
+      "dx_norm": -0.08999,
+      "dy_norm": -0.00014,
+      "zoom": 1.22,
+      "roll_deg": -0.0062,
+      "motion_blur_weight": 0.0027
+    },
+    {
+      "t": 1.4167,
+      "dx_norm": -0.08997,
+      "dy_norm": -0.00017,
+      "zoom": 1.22,
+      "roll_deg": -0.005,
+      "motion_blur_weight": 0.0022
+    },
+    {
+      "t": 1.4333,
+      "dx_norm": -0.08996,
+      "dy_norm": -0.00018,
+      "zoom": 1.22,
+      "roll_deg": -0.0037,
+      "motion_blur_weight": 0.0017
+    },
+    {
+      "t": 1.45,
+      "dx_norm": -0.08995,
+      "dy_norm": -0.0002,
+      "zoom": 1.22,
+      "roll_deg": -0.0024,
+      "motion_blur_weight": 0.0013
+    },
+    {
+      "t": 1.4667,
+      "dx_norm": -0.08995,
+      "dy_norm": -0.0002,
+      "zoom": 1.22,
+      "roll_deg": -0.0011,
+      "motion_blur_weight": 0.001
+    },
+    {
+      "t": 1.4833,
+      "dx_norm": -0.08996,
+      "dy_norm": -0.0002,
+      "zoom": 1.22,
+      "roll_deg": 0.0001,
+      "motion_blur_weight": 0.0009
+    },
+    {
+      "t": 1.5,
+      "dx_norm": -0.08996,
+      "dy_norm": -0.0002,
+      "zoom": 1.22,
+      "roll_deg": 0.0011,
+      "motion_blur_weight": 0.001
+    },
+    {
+      "t": 1.5167,
+      "dx_norm": -0.08997,
+      "dy_norm": -0.00019,
+      "zoom": 1.22,
+      "roll_deg": 0.0018,
+      "motion_blur_weight": 0.0012
+    },
+    {
+      "t": 1.5333,
+      "dx_norm": -0.08998,
+      "dy_norm": -0.00018,
+      "zoom": 1.22,
+      "roll_deg": 0.0022,
+      "motion_blur_weight": 0.0014
+    },
+    {
+      "t": 1.55,
+      "dx_norm": -0.08999,
+      "dy_norm": -0.00016,
+      "zoom": 1.22,
+      "roll_deg": 0.0025,
+      "motion_blur_weight": 0.0016
+    },
+    {
+      "t": 1.5667,
+      "dx_norm": -0.09,
+      "dy_norm": -0.00014,
+      "zoom": 1.22,
+      "roll_deg": 0.0025,
+      "motion_blur_weight": 0.0017
+    },
+    {
+      "t": 1.5833,
+      "dx_norm": -0.09001,
+      "dy_norm": -0.00012,
+      "zoom": 1.22,
+      "roll_deg": 0.0023,
+      "motion_blur_weight": 0.0018
+    },
+    {
+      "t": 1.6,
+      "dx_norm": -0.09001,
+      "dy_norm": -0.0001,
+      "zoom": 1.22,
+      "roll_deg": 0.002,
+      "motion_blur_weight": 0.0019
+    },
+    {
+      "t": 1.6167,
+      "dx_norm": -0.09002,
+      "dy_norm": -7e-05,
+      "zoom": 1.22,
+      "roll_deg": 0.0016,
+      "motion_blur_weight": 0.002
+    },
+    {
+      "t": 1.6333,
+      "dx_norm": -0.09002,
+      "dy_norm": -5e-05,
+      "zoom": 1.22,
+      "roll_deg": 0.0012,
+      "motion_blur_weight": 0.0019
+    },
+    {
+      "t": 1.65,
+      "dx_norm": -0.09002,
+      "dy_norm": -2e-05,
+      "zoom": 1.22,
+      "roll_deg": 0.0007,
+      "motion_blur_weight": 0.0019
+    },
+    {
+      "t": 1.6667,
+      "dx_norm": -0.09001,
+      "dy_norm": -0.0,
+      "zoom": 1.22,
+      "roll_deg": 0.0003,
+      "motion_blur_weight": 0.0018
+    },
+    {
+      "t": 1.6833,
+      "dx_norm": -0.09001,
+      "dy_norm": 2e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0001,
+      "motion_blur_weight": 0.0017
+    },
+    {
+      "t": 1.7,
+      "dx_norm": -0.09001,
+      "dy_norm": 4e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0004,
+      "motion_blur_weight": 0.0015
+    },
+    {
+      "t": 1.7167,
+      "dx_norm": -0.09,
+      "dy_norm": 6e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0006,
+      "motion_blur_weight": 0.0013
+    },
+    {
+      "t": 1.7333,
+      "dx_norm": -0.09,
+      "dy_norm": 7e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0008,
+      "motion_blur_weight": 0.0011
+    },
+    {
+      "t": 1.75,
+      "dx_norm": -0.09,
+      "dy_norm": 9e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0008,
+      "motion_blur_weight": 0.0009
+    },
+    {
+      "t": 1.7667,
+      "dx_norm": -0.09,
+      "dy_norm": 9e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0008,
+      "motion_blur_weight": 0.0006
+    },
+    {
+      "t": 1.7833,
+      "dx_norm": -0.09,
+      "dy_norm": 0.0001,
+      "zoom": 1.22,
+      "roll_deg": -0.0008,
+      "motion_blur_weight": 0.0004
+    },
+    {
+      "t": 1.8,
+      "dx_norm": -0.08999,
+      "dy_norm": 0.0001,
+      "zoom": 1.22,
+      "roll_deg": -0.0007,
+      "motion_blur_weight": 0.0002
+    },
+    {
+      "t": 1.8167,
+      "dx_norm": -0.08999,
+      "dy_norm": 0.0001,
+      "zoom": 1.22,
+      "roll_deg": -0.0005,
+      "motion_blur_weight": 0.0001
+    },
+    {
+      "t": 1.8333,
+      "dx_norm": -0.08999,
+      "dy_norm": 0.0001,
+      "zoom": 1.22,
+      "roll_deg": -0.0004,
+      "motion_blur_weight": 0.0003
+    },
+    {
+      "t": 1.85,
+      "dx_norm": -0.09,
+      "dy_norm": 0.0001,
+      "zoom": 1.22,
+      "roll_deg": -0.0002,
+      "motion_blur_weight": 0.0005
+    },
+    {
+      "t": 1.8667,
+      "dx_norm": -0.09,
+      "dy_norm": 9e-05,
+      "zoom": 1.22,
+      "roll_deg": -0.0001,
+      "motion_blur_weight": 0.0006
+    },
+    {
+      "t": 1.8833,
+      "dx_norm": -0.09,
+      "dy_norm": 8e-05,
+      "zoom": 1.22,
+      "roll_deg": 0.0001,
+      "motion_blur_weight": 0.0007
+    },
+    {
+      "t": 1.9,
+      "dx_norm": -0.09,
+      "dy_norm": 7e-05,
+      "zoom": 1.22,
+      "roll_deg": 0.0002,
+      "motion_blur_weight": 0.0008
+    },
+    {
+      "t": 1.9167,
+      "dx_norm": -0.09,
+      "dy_norm": 6e-05,
+      "zoom": 1.22,
+      "roll_deg": 0.0002,
+      "motion_blur_weight": 0.0009
+    },
+    {
+      "t": 1.9333,
+      "dx_norm": -0.09,
+      "dy_norm": 5e-05,
+      "zoom": 1.22,
+      "roll_deg": 0.0003,
+      "motion_blur_weight": 0.001
+    },
+    {
+      "t": 1.95,
+      "dx_norm": -0.09,
+      "dy_norm": 4e-05,
+      "zoom": 1.22,
+      "roll_deg": 0.0003,
+      "motion_blur_weight": 0.001
+    },
+    {
+      "t": 1.9667,
+      "dx_norm": -0.09,
+      "dy_norm": 2e-05,
+      "zoom": 1.22,
+      "roll_deg": 0.0003,
+      "motion_blur_weight": 0.001
+    },
+    {
+      "t": 1.9833,
+      "dx_norm": -0.09,
+      "dy_norm": 1e-05,
+      "zoom": 1.22,
+      "roll_deg": 0.0003,
+      "motion_blur_weight": 0.001
+    }
+  ]
+}

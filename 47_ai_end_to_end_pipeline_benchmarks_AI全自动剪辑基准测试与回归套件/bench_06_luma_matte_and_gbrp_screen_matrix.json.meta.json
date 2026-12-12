@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat47_bench_06_luma_matte_and_gbrp_screen_matrix",
+  "file_name": "bench_06_luma_matte_and_gbrp_screen_matrix.json",
+  "relative_path": "47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/bench_06_luma_matte_and_gbrp_screen_matrix.json",
+  "category": "47_ai_end_to_end_pipeline_benchmarks",
+  "subcategory": "benchmark_matrix_specs",
+  "asset_type": "benchmark_matrix_spec",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "基准测试矩阵规格「Luma 遮罩与 gbrp Screen 合成矩阵」（12 个用例，12 个素材/配方引用全部落盘校验）：luma_matte 走 alphamerge（遮罩 format=gray 赋给 Shot B）；screen_blend 必须在 format=gbrp RGB 下 blend=all_mode=screen，禁 YUV 抬黑。",
+  "summary_en": "Benchmark matrix spec 'Luma Matte & gbrp Screen Matrix' (12 cases, 12 on-disk verified refs).",
+  "ai_director_notes_zh": "由 run_ai_editor_regression.py 及 CI 读取；suite=matte_screen，所有路径均相对素材库根目录，可直接用于自动化断言。",
+  "when_to_use_zh": "新增遮罩/光效转场或改动合成滤镜后运行该基准矩阵做回归验收。",
+  "avoid_when_zh": "不产出任何画面/音频素材，仅用于自动化验收与回归；不要当作剪辑素材检索。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "qa_benchmark",
+  "mood_tags": ["遮罩转场", "RGB合成"],
+  "scene_tags": ["luma_matte", "gbrp screen"],
+  "genre_fit": ["ai_pipeline", "qa_regression", "automation"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "manifest_recipe_json",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": 0.0,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B -c \"import json;d=json.load(open('47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/bench_06_luma_matte_and_gbrp_screen_matrix.json'));print(d['bench_id'],len(d['matrix']))\""
+  },
+  "measured_tech": {
+    "file_size_bytes": 3914,
+    "bench_id": "bench_06_luma_matte_and_gbrp_screen_matrix",
+    "suite": "matte_screen",
+    "case_count": 12,
+    "asset_refs_verified_on_disk": 12,
+    "json_valid": true
+  }
+}

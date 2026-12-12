@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "pub_profile_22_vertical_cinema_trailer_9x16_24fps",
+  "platform": "vertical_cinema",
+  "platform_zh": "竖屏电影预告（24fps）",
+  "title_zh": "竖屏电影预告片 9:16 24fps 院线质感交付档",
+  "title_en": "Vertical Cinema Trailer 9:16 24fps Theatrical-Look Delivery",
+  "use_case_zh": "AI 精品剧集预告、高奢品牌微电影竖屏宣发、影展竖屏先导片（保留原生 24fps 电影动态模糊与宽动态音轨）",
+  "use_case_en": "Theatrical-cadence 24fps vertical trailers and luxury brand micro-films with wider dynamic range",
+  "resolution": {
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16"
+  },
+  "fps": 24,
+  "fps_mode": "cfr",
+  "container": "mp4",
+  "faststart": true,
+  "codec": "h264",
+  "encoder": "libx264",
+  "codec_profile": "high",
+  "codec_level": "4.1",
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_trc": "bt709",
+  "color_range": "tv",
+  "rate_control": {
+    "mode": "crf_capped_vbv",
+    "crf": 16,
+    "preset": "slower"
+  },
+  "target_video_bitrate_kbps": 12000,
+  "maxrate_kbps": 18000,
+  "bufsize_kbps": 36000,
+  "gop": {
+    "keyint_frames": 48,
+    "min_keyint_frames": 24,
+    "keyint_sec": 2.0,
+    "closed_gop": true,
+    "bframes": 2
+  },
+  "audio_codec": "aac",
+  "audio_profile": "LC",
+  "audio_sr_hz": 48000,
+  "audio_channels": 2,
+  "audio_bitrate_kbps": 320,
+  "target_lufs": -16.0,
+  "lufs_tolerance_lu": 1.0,
+  "true_peak_dbtp": -1.5,
+  "lra_max_lu": 14,
+  "min_duration_sec": 10,
+  "max_duration_sec": 180,
+  "max_file_size_mb": 4096,
+  "active_image_bbox_px": null,
+  "ui_safe_bbox_px": [
+    72,
+    260,
+    820,
+    1200
+  ],
+  "ui_danger_zones_px": [
+    {
+      "label": "top_safe_margin",
+      "bbox": [
+        0,
+        0,
+        1080,
+        240
+      ]
+    },
+    {
+      "label": "right_action_column",
+      "bbox": [
+        892,
+        740,
+        188,
+        760
+      ]
+    },
+    {
+      "label": "bottom_overlay_margin",
+      "bbox": [
+        0,
+        1480,
+        1080,
+        440
+      ]
+    }
+  ],
+  "safezone_guide_assets": [
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_13_三分法竖屏构图参考线_RuleOfThirds_9x16.png",
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_01_抖音9比16全屏UI安全区遮罩_Douyin_9x16.png"
+  ],
+  "cover_spec": {
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "format": "jpg",
+    "max_kb": 3072,
+    "title_safe_bbox_px": [
+      72,
+      260,
+      820,
+      1200
+    ],
+    "secondary_crops": [
+      {
+        "label": "poster_3x4",
+        "bbox": [
+          0,
+          240,
+          1080,
+          1440
+        ]
+      }
+    ],
+    "frame_template_assets": [
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_31_悬疑红警胶片边框_SuspenseRedAlert_9x16.png",
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_43_纪录片哑光板岩暗角边框_DocumentaryMatteSlate_9x16.png"
+    ],
+    "min_title_px": 84
+  },
+  "subtitle_policy": {
+    "preferred": "hard_burn_ass_cinematic_minimal",
+    "font_px": 56,
+    "max_chars_per_line_zh": 12,
+    "max_lines": 2,
+    "baseline_y_px": 1240,
+    "outline_px": 2,
+    "notes_zh": "预告片采用极简衬线大字卡片穿插纯画面，静默悬停期彻底清屏，杜绝花哨弹跳综艺字幕。"
+  },
+  "title_spec": {
+    "max_chars_zh": 45,
+    "max_chars_en": 80,
+    "max_hashtags": 4,
+    "recommended_chars_zh": 18
+  },
+  "chapter_spec": {
+    "supported": false,
+    "format": null,
+    "notes_zh": "预告片采用三幕情绪推进（定场-提速-骤停落标），不拆平台章节。"
+  },
+  "qc_thresholds": {
+    "bitrate_ceiling_kbps": 24000,
+    "bitrate_floor_kbps": 4000,
+    "fps_tolerance": 0.02,
+    "max_keyint_sec": 2.15,
+    "require_faststart": true,
+    "require_bt709_tv": true,
+    "reject_full_range_yuvj": true
+  },
+  "compliance": {
+    "contains_people_allowed": false,
+    "contains_vocals_in_library_assets": false,
+    "zero_copyright_audio_required": true,
+    "no_fake_brand_or_efficacy_claims": true,
+    "ai_generated_label_required": true
+  },
+  "ffmpeg_args": [
+    "-c:v",
+    "libx264",
+    "-profile:v",
+    "high",
+    "-level:v",
+    "4.1",
+    "-preset",
+    "slower",
+    "-crf",
+    "16",
+    "-maxrate",
+    "18000k",
+    "-bufsize",
+    "36000k",
+    "-g",
+    "48",
+    "-keyint_min",
+    "24",
+    "-bf",
+    "2",
+    "-flags",
+    "+cgop",
+    "-x264-params",
+    "aq-mode=3:aq-strength=0.9:deblock=-1,-1",
+    "-pix_fmt",
+    "yuv420p",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-colorspace",
+    "bt709",
+    "-color_range",
+    "tv",
+    "-r",
+    "24",
+    "-fps_mode",
+    "cfr",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "320k",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    "-movflags",
+    "+faststart"
+  ],
+  "ffmpeg_vf_reference": "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,fps=24,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+  "ffmpeg_af_single_pass_reference": "loudnorm=I=-16.0:TP=-1.5:LRA=14,aresample=48000",
+  "ffmpeg_cmd_example": "/opt/homebrew/bin/ffmpeg -y -i trailer_24fps.mov -vf \"scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,fps=24,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709\" -af \"loudnorm=I=-16.0:TP=-1.5:LRA=14,aresample=48000\" -c:v libx264 -profile:v high -level:v 4.1 -preset slower -crf 16 -maxrate 18000k -bufsize 36000k -g 48 -keyint_min 24 -bf 2 -flags +cgop -x264-params aq-mode=3:aq-strength=0.9:deblock=-1,-1 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -r 24 -fps_mode cfr -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart out_vertical_cinema_trailer_9x16_24fps.mp4",
+  "notes_zh": "保留原生 24fps 电影节奏与宽动态响度（-16 LUFS / LRA 14），强化暗场骤停与低频铜管冲击反差；不强行拉至 30fps 产生 3:2 抖动。",
+  "notes_en": "Preserves native 24fps cinema cadence and wider trailer dynamics (-16 LUFS / LRA 14) without 3:2 judder.",
+  "disclaimer_zh": "平台规则动态调整：本档为本库内部交付基线（2026-12 复核），上传前以平台官方创作者后台实时说明为准；本文件不代表任何平台官方背书。",
+  "disclaimer_en": "House delivery baseline (reviewed 2026-12). Platform rules change; always confirm in the official creator console. Not endorsed by any platform."
+}

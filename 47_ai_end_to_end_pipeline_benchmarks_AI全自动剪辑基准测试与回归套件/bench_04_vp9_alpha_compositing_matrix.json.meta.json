@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat47_bench_04_vp9_alpha_compositing_matrix",
+  "file_name": "bench_04_vp9_alpha_compositing_matrix.json",
+  "relative_path": "47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/bench_04_vp9_alpha_compositing_matrix.json",
+  "category": "47_ai_end_to_end_pipeline_benchmarks",
+  "subcategory": "benchmark_matrix_specs",
+  "asset_type": "benchmark_matrix_spec",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "基准测试矩阵规格「VP9 真透明 Alpha 合成矩阵」（13 个用例，13 个素材/配方引用全部落盘校验）：所有 .webm 透明素材必须在 -i 前加 -c:v libvpx-vp9 解码为 yuva420p，再以 overlay 合成；禁止默认 vp9 解码器丢失 Alpha。",
+  "summary_en": "Benchmark matrix spec 'VP9 Alpha Compositing Matrix' (13 cases, 13 on-disk verified refs).",
+  "ai_director_notes_zh": "由 run_ai_editor_regression.py 及 CI 读取；suite=alpha_compositing，所有路径均相对素材库根目录，可直接用于自动化断言。",
+  "when_to_use_zh": "新增/替换 .webm 透明素材或升级 FFmpeg 后运行该基准矩阵做回归验收。",
+  "avoid_when_zh": "不产出任何画面/音频素材，仅用于自动化验收与回归；不要当作剪辑素材检索。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "qa_benchmark",
+  "mood_tags": ["真透明合成", "Alpha保真"],
+  "scene_tags": ["VP9 WebM", "yuva420p"],
+  "genre_fit": ["ai_pipeline", "qa_regression", "automation"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "manifest_recipe_json",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": 0.0,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B -c \"import json;d=json.load(open('47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/bench_04_vp9_alpha_compositing_matrix.json'));print(d['bench_id'],len(d['matrix']))\""
+  },
+  "measured_tech": {
+    "file_size_bytes": 7068,
+    "bench_id": "bench_04_vp9_alpha_compositing_matrix",
+    "suite": "alpha_compositing",
+    "case_count": 13,
+    "asset_refs_verified_on_disk": 13,
+    "json_valid": true
+  }
+}

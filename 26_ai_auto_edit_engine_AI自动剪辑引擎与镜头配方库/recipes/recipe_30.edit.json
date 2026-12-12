@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_30_minimal_gallery_aesthetic_lifestyle",
+  "title_zh": "竖屏极简艺术画廊与奶油弧墙慢生活（9:16）",
+  "title_en": "Vertical Minimalist Gallery & Cream Arch Slow-Life (9:16)",
+  "genre": "healing_lifestyle_9x16",
+  "description_zh": "19_奶油弧墙晨光、艺术画廊射灯与北欧水磨石台面，搭配20_竖屏16:9画框遮幅、23_午后百叶窗斜影、24_四星半评分贴片、30_柔光治愈尾卡与31_棱镜彩虹转场。",
+  "description_en": "Cream plaster arch, gallery spotlight dust & Nordic terrazzo plates (19_), vert 16:9 cinema window matte (20_), Venetian blind afternoon slats (23_), star-rating callout (24_), healing outro (30_), and prism rainbow AV transition (31_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_15_高调清新奶油治愈风_CreamyBrightClean.cube",
+    "intensity": 0.5
+  },
+  "shots": [
+    {
+      "id": "arch",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_13_竖屏奶油弧墙晨光柔动_CreamArchLight_9x16_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_07_棱镜彩虹折射横扫套件_PrismRainbowSweep_9x16_60fps.mp4",
+        "micro_xfade": 0.12,
+        "use_audio": true
+      }
+    },
+    {
+      "id": "gal",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_15_竖屏艺术画廊射灯微尘光_GallerySpotDust_9x16_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "flat",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_21_水磨石北欧风极简俯拍台面_NordicTerrazzoTable_9x16.png",
+      "duration": 3.6,
+      "ken_burns": "pan_left",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "out",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_12_柔和光晕治愈收尾底卡_HealingGlowOutro_9x16_4.5s.mp4",
+      "duration": 3.2
+    }
+  ],
+  "overlays": [
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_14_竖屏百叶窗午后斜影前景_VenetianSlatsVert_9x16.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 7.4,
+      "opacity": 0.55
+    },
+    {
+      "path": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_18_竖屏居中16比9宽屏视窗遮幅_Vert16x9Window_1080x1920.png",
+      "mode": "alpha_over",
+      "start": 3.8,
+      "end": 10.5,
+      "opacity": 0.9
+    },
+    {
+      "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_25_四星半竖屏口碑点亮评分_StarRatingVert_9x16_4s.mp4",
+      "mode": "screen_blend",
+      "start": 7.0,
+      "end": 10.4,
+      "opacity": 0.9
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_09_治愈自然纪录人声槽混音_HealingNatureDocVoiceBed_60s.wav",
+      "trim_start": 4.0,
+      "gain_db": -4.0
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_18_静谧茶室沸水咕嘟声_10s.wav",
+      "gain_db": -25.0,
+      "loop": true
+    },
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  }
+}

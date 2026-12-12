@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_45_anamorphicedgefalloff",
+  "file_name": "fusion_45_变形宽银幕边缘暗角光衰减_AnamorphicEdgeFalloff.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_45_变形宽银幕边缘暗角光衰减_AnamorphicEdgeFalloff.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 光学镜头宏 `AnamorphicEdgeFalloff`（「变形宽银幕边缘暗角光衰减」）：通过非对称横向椭圆甜蜜点遮罩、X/Y 不等向边缘柔焦、微幅边缘像场拉伸与自然暗角饱和度压降，精准还原复古 2x 变形电影镜头边缘光学衰减质感。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'AnamorphicEdgeFalloff' replicating vintage 2x anamorphic cinema lens optical edge falloff via an asymmetric elliptical sweet-spot matte, anisotropic X/Y edge softening, subtle corner field curvature stretch, and natural vignette saturation roll-off.",
+  "ai_director_notes_zh": "不同于生硬的纯黑径向暗角，本宏把横向模糊设为纵向的 2.6 倍（4.2 vs 1.6）并同步降低四角微饱和度与 0.62 边缘增益，同时严保画面中心甜蜜点 100% 锐利，消除 AI 生成画面的全域数码锐利感。",
+  "when_to_use_zh": "对 AI 生成空镜、38_ 年代剧景别或 2.39:1 预告片镜头进行电影镜头光学化统一处理时直接挂接。",
+  "avoid_when_zh": "画面贴近边缘放有极细小的数据报表小字时请适当调大 Sweet-Spot Width（>0.92）以防小字边缘模糊。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["变形宽银幕", "复古光学", "电影像场", "细腻衰减"],
+  "scene_tags": [
+    "镜头光学后期",
+    "建筑空镜",
+    "预告片调色",
+    "微电影润色",
+    "变形镜头边缘衰减",
+    "不等向边缘柔焦",
+    "电影光学暗角",
+    "像场弯曲",
+    "达芬奇宏",
+    "Anamorphic",
+    "anamorphic edge falloff",
+    "anisotropic edge blur",
+    "cinema lens vignette",
+    "optical roll-off",
+    "DaVinci Fusion macro"
+  ],
+  "genre_fit": ["电影预告", "年代剧", "高端广告", "科幻短片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_45_变形宽银幕边缘暗角光衰减_AnamorphicEdgeFalloff.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'AnamorphicEdgeFalloff'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3358,
+    "line_count": 80,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "AnamorphicEdgeFalloff",
+    "exposed_parameters": [
+      "Horizontal Sweet-Spot Width",
+      "Vertical Sweet-Spot Height",
+      "Optical Edge Feather",
+      "Anamorphic Horizontal Edge Softness",
+      "Corner Falloff Gain",
+      "Effect Intensity"
+    ],
+    "internal_nodes": ["InputPipe", "AnamorphicEllipseMask", "EdgeOpticalSoften", "EdgeChromaMicroShift", "EdgeVignetteGrade", "AnamorphicFalloffMix"]
+  }
+}

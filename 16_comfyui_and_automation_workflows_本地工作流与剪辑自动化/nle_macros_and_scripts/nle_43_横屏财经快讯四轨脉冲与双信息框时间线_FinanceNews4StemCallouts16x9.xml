@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080p30" frameDuration="100/3000s" width="1920" height="1080" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="bumper_22_横屏财经科普极简白金章节卡_FinanceMinimalCard_16x9_3.5s.mp4" start="0s" duration="10500/3000s" hasVideo="1" format="r1" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_22_横屏财经科普极简白金章节卡_FinanceMinimalCard_16x9_3.5s.mp4"/>
+    </asset>
+    <asset id="r3" name="broll_106_太空地球全息线框扫描_16x9_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_106_太空地球全息线框扫描_16x9_6s.mp4"/>
+    </asset>
+    <asset id="r4" name="broll_112_跨海大桥银盐黑白心电波_16x9_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_112_跨海大桥银盐黑白心电波_16x9_6s.mp4"/>
+    </asset>
+    <asset id="r5" name="broll_107_数据中枢故障扫描电弧_16x9_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_107_数据中枢故障扫描电弧_16x9_6s.mp4"/>
+    </asset>
+    <asset id="r6" name="l3rd_alpha_06_突发新闻绯红强调条_BreakingCrimsonRibbon_16x9.webm" start="0s" duration="12000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_06_突发新闻绯红强调条_BreakingCrimsonRibbon_16x9.webm"/>
+    </asset>
+    <asset id="r7" name="box_02_暗夜磨砂玻璃金句卡片_FrostedDarkGlassQuote_16x9.png" start="0s" duration="15000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_02_暗夜磨砂玻璃金句卡片_FrostedDarkGlassQuote_16x9.png"/>
+    </asset>
+    <asset id="r8" name="info_01_霓虹青蓝递增柱状图_RisingBarChart_16x9_5s.webm" start="0s" duration="15000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/22_infographic_and_data_videos_数据图表与科普动效视频/info_01_霓虹青蓝递增柱状图_RisingBarChart_16x9_5s.webm"/>
+    </asset>
+    <asset id="r9" name="score_05_financial_news_pulse_112bpm_Gm_bass.wav" start="0s" duration="90000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_05_financial_news_pulse_112bpm_Gm_bass.wav"/>
+    </asset>
+    <asset id="r10" name="score_05_financial_news_pulse_112bpm_Gm_drums.wav" start="0s" duration="90000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_05_financial_news_pulse_112bpm_Gm_drums.wav"/>
+    </asset>
+    <asset id="r11" name="score_05_financial_news_pulse_112bpm_Gm_harmony_pad.wav" start="0s" duration="90000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_05_financial_news_pulse_112bpm_Gm_harmony_pad.wav"/>
+    </asset>
+    <asset id="r12" name="score_05_financial_news_pulse_112bpm_Gm_lead_melody.wav" start="0s" duration="90000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_05_financial_news_pulse_112bpm_Gm_lead_melody.wav"/>
+    </asset>
+    <asset id="r13" name="mnemonic_06_精密数字点击转暖垫_PrecisionDigitalClickToPadResolve.wav" start="0s" duration="9600/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_06_精密数字点击转暖垫_PrecisionDigitalClickToPadResolve.wav"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="NLE_43_FinanceNews4StemCallouts16x9">
+      <project name="NLE_43_横屏财经快讯四轨脉冲与双信息框时间线_16x9">
+        <sequence format="r1" duration="90000/3000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip name="Fin00_MinimalChapterCard_3.5s" ref="r2" offset="0s" duration="10500/3000s" start="0s" role="video.bumper">
+              <marker start="0s" duration="100/3000s" value="FIN_00S_BREAKING_CHAPTER_OPEN"/>
+              <asset-clip name="FinStem_Bass_30s" ref="r9" lane="-1" offset="0s" duration="90000/3000s" start="0s" role="music.stem.bass">
+                <adjust-volume amount="-15dB"/>
+              </asset-clip>
+              <asset-clip name="FinStem_Drums_30s" ref="r10" lane="-2" offset="0s" duration="90000/3000s" start="0s" role="music.stem.drums">
+                <adjust-volume amount="-18dB"/>
+              </asset-clip>
+              <asset-clip name="FinStem_Harmony_30s" ref="r11" lane="-3" offset="0s" duration="90000/3000s" start="0s" role="music.stem.harmony">
+                <adjust-volume amount="-14dB"/>
+              </asset-clip>
+              <asset-clip name="FinStem_Lead_30s" ref="r12" lane="-4" offset="0s" duration="90000/3000s" start="0s" role="music.stem.lead">
+                <adjust-volume amount="-20dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Fin01_GlobalMacroOrbit_9.5s" ref="r3" offset="10500/3000s" duration="28500/3000s" start="0s" role="video.broll">
+              <marker start="0s" duration="100/3000s" value="FIN_03.5S_BREAKING_RIBBON_L3RD"/>
+              <asset-clip name="LowerThird_BreakingCrimson" ref="r6" lane="2" offset="1500/3000s" duration="12000/3000s" start="0s" role="titles.lowerthird"/>
+            </asset-clip>
+            <asset-clip name="Fin02_BridgePulseMacro_8.5s" ref="r4" offset="39000/3000s" duration="25500/3000s" start="0s" role="video.broll">
+              <marker start="0s" duration="100/3000s" value="FIN_13S_GLASS_QUOTE_CALLOUT"/>
+              <asset-clip name="CaptionBox_DarkGlassQuote" ref="r7" lane="2" offset="3000/3000s" duration="15000/3000s" start="0s" role="video.callout"/>
+            </asset-clip>
+            <asset-clip name="Fin03_DataCenterMetrics_8.5s" ref="r5" offset="64500/3000s" duration="25500/3000s" start="0s" role="video.broll">
+              <marker start="0s" duration="100/3000s" value="FIN_21.5S_CHART_AND_SONIC_SIGN_OFF"/>
+              <asset-clip name="Chart_RisingBars_Alpha" ref="r8" lane="2" offset="1500/3000s" duration="15000/3000s" start="0s" role="video.infographic"/>
+              <asset-clip name="SonicLogo_PrecisionClickResolve" ref="r13" lane="-5" offset="15900/3000s" duration="9600/3000s" start="0s" role="effects.sonic">
+                <adjust-volume amount="-8dB"/>
+              </asset-clip>
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

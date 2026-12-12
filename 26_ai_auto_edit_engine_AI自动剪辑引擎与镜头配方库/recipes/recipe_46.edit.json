@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_46_luxury_livestream_jade_box_9x16",
+  "title_zh": "黑金高奢直播间与碧玉秘匣商业大片（9:16）",
+  "title_en": 13.5,
+  "genre": "luxury_commercial_9x16",
+  "description_zh": "Wave 2/3 全新资产联动配方：黑金高奢直播间与碧玉秘匣商业大片（9:16），深度串联实景空镜(01_/08_)、线索特写(27_)、虚拟台面(19_)、帧级音画转场(31_)、光学取景(32_)、张力爬升与鼓组(33_)、胶片颗粒片门(34_)及动态字幕(12_)。",
+  "description_en": "Wave 2/3 showcase timeline '13.5' combining drama sets (01_/08_), clue inserts (27_), studio plates (19_), AV transitions (31_), lens FX/viewfinders (32_), tension risers/stems (33_), film grain/gates (34_), and kinetic subtitles (12_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_99_香槟鎏金高奢柔和光泽调_ChampagneLuxuryGlow.cube",
+    "intensity": 0.58
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_03_黑金机械虹膜金库解锁_GoldenVaultIris_9x16_3s.mp4",
+      "duration": 2.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_03_黑金流光脉冲重击套件_BlackGoldPulseHit_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -13.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_31_virtual_luxury_livestream_room_9x16.png",
+      "duration": 3.6,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "smoothleft",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_187_微光碧玉珍宝匣特写_9x16_6s.mp4",
+      "duration": 4.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_05_中心冲击波光环震荡套件_ShockwaveRingImpact_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -13.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_10_抖音高能关注引导暗金片尾_DouyinGoldFollowOutro_9x16_4s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_27_overhead_silk_cosmetic_vanity_9x16.png",
+      "mode": "direct_track",
+      "start": 6.5,
+      "end": 10.1,
+      "x": 64,
+      "y": 150,
+      "width": 952,
+      "height": 780,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_18_spilled_pearl_necklace_silk_9x16.png",
+      "mode": "direct_track",
+      "start": 6.5,
+      "end": 10.1,
+      "x": 64,
+      "y": 990,
+      "width": 952,
+      "height": 780,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_02_竖屏上下双拼鎏金电影框_Vert2PanelGoldSplit_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 6.5,
+      "end": 10.1,
+      "opacity": 0.96,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_15_相机闪光灯光学辉光爆发_CameraFlashBloom_9x16.mp4",
+      "mode": "auto",
+      "start": 2.7,
+      "end": 6.2,
+      "opacity": 0.48,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_19_变形宽银幕放映暖光频闪脉冲_AnamorphicProjectorFlicker_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.5,
+      "opacity": 0.36,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_07_中画幅6x7胶片黑边画框_MediumFormat6x7Rebate_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.5,
+      "opacity": 0.88,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_10_高奢商业广告人声槽混音_LuxuryCommercialVoiceBed_60s.wav",
+      "trim_start": 4.0,
+      "gain_db": -5.0,
+      "fade_in": 0.35,
+      "fade_out": 0.85,
+      "duck_windows": [
+        {
+          "start": 6.6,
+          "end": 10.4,
+          "duck_db": -3.5
+        }
+      ]
+    },
+    "sfx": [
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_17_高奢香槟微光蓄势_LuxuryShimmerBuildCutoff_120bpm_4s.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -13.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_20_电商倒计时爆点急刹_EcommerceDropBuildCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -13.0
+      }
+    ],
+    "master": {
+      "target_lufs": -15.5,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_13_抖音时尚走秀_DouyinCatwalk_120bpm_low_subkick.wav",
+      "gain_db": -18.0,
+      "loop": true,
+      "fade_in": 0.4,
+      "fade_out": 0.8
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_20_古风金墨卷轴_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 2.6,
+        "style": "Main",
+        "text": "高奢典藏 · 黑金虹膜启幕"
+      },
+      {
+        "start": 6.7,
+        "end": 10.0,
+        "style": "Accent",
+        "text": "丝绒珠光与碧玉秘匣双镜品鉴"
+      }
+    ]
+  }
+}

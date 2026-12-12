@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_18_finance_briefing",
+  "title_zh": "宏观财经K线与数据简报专栏（16:9 横屏）",
+  "title_en": "Macro Finance Briefing & Charts (16:9)",
+  "genre": "finance_briefing_16x9",
+  "description_zh": "沉稳黑金与深蓝动态背景叠加K线波动、分组柱状与突发快讯横幅，配财经脉动长配乐，适合日更商业解读。",
+  "description_en": "Executive finance briefing layering candlestick & grouped bar charts over obsidian-gold motion backdrops with financial explainer pulse music.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.35,
+    "fade_out": 0.6
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_12_鎏金黑曜石流体波纹_ObsidianGoldRipples_16x9_6s.mp4",
+      "duration": 4.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "wipeleft",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "s2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_115_双屏对比自然林海赛博都市_16x9_6s.mp4",
+      "duration": 4.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "wipeleft",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "s3",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_16_赛博紫蓝透视网格地平线_CyberVioletHorizon_16x9_6s.mp4",
+      "duration": 4.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_07_青金K线波动趋势动画_CandlestickPulse_16x9_5s.mp4",
+      "mode": "screen_blend",
+      "start": 0.5,
+      "end": 5.0,
+      "opacity": 0.9
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_03_双色对比分组柱状图_GroupedBarChart_16x9_5s.mp4",
+      "mode": "screen_blend",
+      "start": 5.2,
+      "end": 9.8,
+      "opacity": 0.9
+    },
+    {
+      "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_21_突发快讯红金空白横幅条_BreakingNewsStrip_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 9.8,
+      "end": 13.4,
+      "opacity": 0.95
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_08_财经知识深度解说_FinancialExplainerPulse_116bpm_54s.wav",
+      "trim_start": 6.0,
+      "gain_db": -16.5
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_189_轻盈弹窗滑入提示_UIPopupSlideIn.wav",
+        "at": "cut:1",
+        "align_peak": true
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  }
+}

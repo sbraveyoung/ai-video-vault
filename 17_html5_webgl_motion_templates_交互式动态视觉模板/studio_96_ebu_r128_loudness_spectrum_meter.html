@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 96 · EBU R128 响度/相位相关仪与 FFT 频谱审计台 · Loudness & Phase Meter</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060910;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#0f1625;border-bottom:1px solid #23324d;flex-wrap:wrap;gap:7px}
+header h1{font-size:14px;color:#2dd4bf}
+.bar{display:flex;gap:6px;flex-wrap:wrap}
+button,select,input{background:#172236;color:#e6eef8;border:1px solid #2b3f60;border-radius:6px;padding:5px 9px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#2dd4bf}
+button.primary{background:#0d9488;border-color:#2dd4bf;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:285px 1fr;flex:1}
+.side{padding:11px;border-right:1px solid #23324d;background:#0b101d;overflow:auto}
+.stage{padding:12px;display:flex;flex-direction:column;gap:10px}
+.drop{border:1px dashed #3b4f73;border-radius:7px;padding:9px;text-align:center;font-size:11px;color:#94a3b8;margin-bottom:9px;cursor:pointer;background:#0e1526}
+label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#94a3b8;margin-bottom:8px}
+.val{color:#5eead4;font-family:monospace;float:right}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mc{background:#10182b;border:1px solid #243451;border-radius:7px;padding:8px 9px}
+.mc .k{font-size:10px;color:#94a3b8;text-transform:uppercase}
+.mc .v{font-size:16px;font-family:monospace;color:#5eead4;margin-top:2px;font-weight:700}
+.mc.warn .v{color:#f87171}
+.viz{display:grid;grid-template-columns:260px 1fr;gap:10px}
+canvas{width:100%;background:#04070d;border:1px solid #233451;border-radius:9px}
+@media(max-width:920px){main,.viz{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 96 · EBU R128 LUFS 响度计 · 真峰值 · 立体声相位矢量仪与 FFT 频谱审计台</h1>
+  <div class="bar">
+    <button id="btnGen" class="primary">启动校准测试信号</button>
+    <button id="btnStop">停止音频</button>
+    <button id="btnReset">归零积分 LUFS</button>
+    <button id="btnJson">导出审计 JSON</button>
+    <button id="btnPng">导出仪表 PNG</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <div class="drop" id="dropZone">点击或拖拽本地 WAV / MP3 审计响度<input id="fileIn" type="file" accept="audio/*" style="display:none"></div>
+    <label>目标母带标准 Target
+      <select id="target">
+        <option value="-14">抖音 / B站 / 视频号 (-14 LUFS)</option>
+        <option value="-20">人声槽铺底混音 (-20 LUFS)</option>
+        <option value="-23">广电 EBU R128 (-23 LUFS)</option>
+      </select>
+    </label>
+    <label>内置校准参考源 Reference
+      <select id="sigType">
+        <option value="pink">粉红噪声 (频谱校准)</option>
+        <option value="chord">宽立体声合成铺底</option>
+        <option value="sine">1kHz 正弦校准音</option>
+        <option value="oop">反相测试信号 (相位告警)</option>
+      </select>
+    </label>
+    <label>参考信号电平 Gain <span class="val" id="vGain">-14 dB</span><input id="gainDb" type="range" min="-36" max="-2" step="1" value="-14"></label>
+    <div id="fileInfo" style="font-size:11px;color:#94a3b8;line-height:1.5;margin-top:6px">支持拖拽任意本地 WAV/MP3 或启动内置参考源，实时评估 K-Weighting 响度、L/R 相位与 64 段对数频谱。</div>
+  </aside>
+  <section class="stage">
+    <div class="metrics">
+      <div class="mc"><div class="k">Momentary (400ms)</div><div class="v" id="vMom">-70.0 LUFS</div></div>
+      <div class="mc"><div class="k">Short-Term (3.0s)</div><div class="v" id="vSht">-70.0 LUFS</div></div>
+      <div class="mc" id="cInt"><div class="k">Integrated LUFS</div><div class="v" id="vInt">-70.0 LUFS</div></div>
+      <div class="mc" id="cTp"><div class="k">Max True Peak</div><div class="v" id="vTp">-70.0 dBTP</div></div>
+      <div class="mc" id="cCor"><div class="k">Phase Correlation</div><div class="v" id="vCor">+1.00</div></div>
+    </div>
+    <div class="viz">
+      <canvas id="gonio" width="320" height="320"></canvas>
+      <canvas id="fftC" width="680" height="320"></canvas>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let actx=null, srcNode=null, gainNode=null, anL=null, anR=null, anK=null, anFft=null, running=false, activeName="none";
+let momR=[], shtR=[], intSum=0, intCnt=0, maxPk=1e-6;
+let stats = { momentary_lufs:-70, short_term_lufs:-70, integrated_lufs:-70, max_true_peak_dbtp:-70, phase_correlation:1 };
+
+function ensureGraph() {
+  if (actx) return;
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  gainNode = actx.createGain();
+  const split = actx.createChannelSplitter(2);
+  anL = actx.createAnalyser(); anL.fftSize = 2048; anR = actx.createAnalyser(); anR.fftSize = 2048;
+  anFft = actx.createAnalyser(); anFft.fftSize = 2048; anFft.smoothingTimeConstant = 0.78;
+  const kS = actx.createBiquadFilter(); kS.type = "highshelf"; kS.frequency.value = 1500; kS.gain.value = 4.0;
+  const kH = actx.createBiquadFilter(); kH.type = "highpass"; kH.frequency.value = 38; kH.Q.value = 0.5;
+  anK = actx.createAnalyser(); anK.fftSize = 2048;
+  gainNode.connect(split); split.connect(anL, 0); split.connect(anR, 1);
+  gainNode.connect(anFft); gainNode.connect(kS); kS.connect(kH); kH.connect(anK);
+  gainNode.connect(actx.destination);
+}
+
+function stopAudio() { if (srcNode) { try { srcNode.stop(); srcNode.disconnect(); } catch (e) {} srcNode = null; } running = false; }
+function resetMeters() { momR = []; shtR = []; intSum = 0; intCnt = 0; maxPk = 1e-6; }
+
+function startTest() {
+  ensureGraph(); if (actx.state === "suspended") actx.resume();
+  stopAudio(); resetMeters();
+  const sr = actx.sampleRate, len = sr * 4, buf = actx.createBuffer(2, len, sr);
+  const L = buf.getChannelData(0), R = buf.getChannelData(1), kind = $("sigType").value;
+  let b0=0, b1=0, b2=0, c0=0, c1=0, c2=0;
+  for (let i = 0; i < len; i++) {
+    const t = i / sr;
+    if (kind === "sine") { L[i] = R[i] = Math.sin(6283.185 * t); }
+    else if (kind === "oop") { const v = Math.sin(1382.3*t)*0.6 + Math.sin(2073.4*t)*0.35; L[i]=v; R[i]=-v*0.92; }
+    else if (kind === "chord") {
+      const base = Math.sin(821.8*t)*0.4 + Math.sin(1231.5*t)*0.3;
+      L[i] = (base + Math.sin(1648.6*t)*0.35)*0.8; R[i] = (base + Math.sin(1638.8*t)*0.35)*0.8;
+    } else {
+      const w1 = Math.random()*2-1, w2 = Math.random()*2-1;
+      b0=0.99765*b0+w1*0.099046; b1=0.963*b1+w1*0.296516; b2=0.57*b2+w1*1.05269;
+      c0=0.99765*c0+w2*0.099046; c1=0.963*c1+w2*0.296516; c2=0.57*c2+w2*1.05269;
+      const m=(b0+b1+b2+w1*0.1848)*0.16, s=(c0+c1+c2+w2*0.1848)*0.06; L[i]=m+s; R[i]=m-s;
+    }
+  }
+  const src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
+  gainNode.gain.value = Math.pow(10, +$("gainDb").value / 20);
+  src.connect(gainNode); src.start(); srcNode = src; running = true; activeName = "reference_" + kind;
+  $("fileInfo").textContent = `当前源: 内置参考 (${kind}) · ${$("gainDb").value} dB`;
+}
+
+function loadFile(f) {
+  if (!f) return; ensureGraph(); if (actx.state === "suspended") actx.resume();
+  stopAudio(); resetMeters();
+  const fr = new FileReader();
+  fr.onload = () => actx.decodeAudioData(fr.result, (dec) => {
+    const src = actx.createBufferSource(); src.buffer = dec; gainNode.gain.value = 1;
+    src.connect(gainNode); src.start(); srcNode = src; running = true; activeName = f.name;
+    $("fileInfo").textContent = `审计文件: ${f.name} (${dec.sampleRate}Hz / ${dec.numberOfChannels}ch / ${dec.duration.toFixed(1)}s)`;
+  });
+  fr.readAsArrayBuffer(f);
+}
+
+const bL = new Float32Array(2048), bR = new Float32Array(2048), bK = new Float32Array(2048), fD = new Uint8Array(1024);
+
+function drawFrame() {
+  $("vGain").textContent = $("gainDb").value + " dB";
+  if (gainNode && activeName.startsWith("reference_")) gainNode.gain.value = Math.pow(10, +$("gainDb").value / 20);
+  const gc = $("gonio"), gctx = gc.getContext("2d"), gw = gc.width, gh = gc.height;
+  gctx.fillStyle = "rgba(4,7,13,0.34)"; gctx.fillRect(0, 0, gw, gh);
+  gctx.strokeStyle = "#1a2842"; gctx.beginPath();
+  gctx.moveTo(gw/2,10); gctx.lineTo(gw/2,gh-10); gctx.moveTo(10,gh/2); gctx.lineTo(gw-10,gh/2);
+  gctx.moveTo(20,20); gctx.lineTo(gw-20,gh-20); gctx.moveTo(gw-20,20); gctx.lineTo(20,gh-20); gctx.stroke();
+
+  const fc = $("fftC"), fctx = fc.getContext("2d"), fw = fc.width, fh = fc.height;
+  fctx.fillStyle = "#04070d"; fctx.fillRect(0, 0, fw, fh);
+
+  if (running && anL && anR && anK) {
+    anL.getFloatTimeDomainData(bL); anR.getFloatTimeDomainData(bR); anK.getFloatTimeDomainData(bK); anFft.getByteFrequencyData(fD);
+    let sK=0, sLR=0, sLL=0, sRR=0;
+    for (let i = 0; i < bL.length; i++) {
+      const l=bL[i], r=bR[i], k=bK[i]; sK += k*k; sLR += l*r; sLL += l*l; sRR += r*r;
+      const pk = Math.max(Math.abs(l), Math.abs(r)); if (pk > maxPk) maxPk = pk;
+    }
+    const msK = sK / bK.length;
+    momR.push(msK); if (momR.length > 24) momR.shift();
+    shtR.push(msK); if (shtR.length > 180) shtR.shift();
+    if (msK > 1e-7) { intSum += msK; intCnt++; }
+    const toLufs = (m) => m > 1e-9 ? Math.max(-70, -0.691 + 10 * Math.log10(m)) : -70;
+    const mom = toLufs(momR.reduce((a,b)=>a+b,0)/momR.length), sht = toLufs(shtR.reduce((a,b)=>a+b,0)/shtR.length);
+    const intg = intCnt ? toLufs(intSum / intCnt) : -70, tp = 20 * Math.log10(Math.max(1e-5, maxPk));
+    const cor = sLR / Math.max(1e-9, Math.sqrt(sLL * sRR));
+    stats = { momentary_lufs:+mom.toFixed(1), short_term_lufs:+sht.toFixed(1), integrated_lufs:+intg.toFixed(1), max_true_peak_dbtp:+tp.toFixed(1), phase_correlation:+cor.toFixed(2) };
+    $("vMom").textContent = mom.toFixed(1)+" LUFS"; $("vSht").textContent = sht.toFixed(1)+" LUFS";
+    $("vInt").textContent = intg.toFixed(1)+" LUFS"; $("vTp").textContent = tp.toFixed(1)+" dBTP";
+    $("vCor").textContent = (cor>=0?"+":"") + cor.toFixed(2);
+    $("cInt").className = Math.abs(intg - +$("target").value) > 2.5 ? "mc warn" : "mc";
+    $("cTp").className = tp > -1.0 ? "mc warn" : "mc"; $("cCor").className = cor < 0 ? "mc warn" : "mc";
+
+    gctx.strokeStyle = cor < 0 ? "#fb7185" : "#2dd4bf"; gctx.lineWidth = 1.4; gctx.beginPath();
+    for (let i = 0; i < 512; i += 2) {
+      const x = gw*0.5 + (bL[i]-bR[i])*0.5*gw*0.44, y = gh*0.5 - (bL[i]+bR[i])*0.5*gh*0.44;
+      if (i === 0) gctx.moveTo(x, y); else gctx.lineTo(x, y);
+    }
+    gctx.stroke();
+
+    const bars = 64, bw = (fw - 26) / bars;
+    for (let b = 0; b < bars; b++) {
+      const v = fD[Math.min(fD.length - 1, Math.floor(Math.pow(fD.length, b / bars)))] / 255;
+      fctx.fillStyle = `hsl(${175 - v*115},85%,56%)`;
+      fctx.fillRect(13 + b*bw, fh - 24 - v*(fh-44), Math.max(2, bw-2), v*(fh-44));
+    }
+  }
+  gctx.fillStyle = "#64748b"; gctx.font = "11px monospace"; gctx.fillText("L/R GONIOMETER", 10, 17);
+  fctx.fillStyle = "#64748b"; fctx.font = "11px monospace"; fctx.fillText(`LOG FFT SPECTRUM | Target ${$("target").value} LUFS`, 13, 17);
+  requestAnimationFrame(drawFrame);
+}
+
+$("btnGen").onclick = startTest; $("btnStop").onclick = stopAudio; $("btnReset").onclick = resetMeters;
+$("dropZone").onclick = () => $("fileIn").click(); $("fileIn").onchange = (e) => loadFile(e.target.files[0]);
+$("dropZone").ondragover = (e) => e.preventDefault(); $("dropZone").ondrop = (e) => { e.preventDefault(); loadFile(e.dataTransfer.files[0]); };
+$("btnJson").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ studio:"studio_96_ebu_r128_loudness_spectrum_meter", source:activeName, target_lufs:+$("target").value, measured:stats }, null, 2)], { type:"application/json" }));
+  a.download = "studio96_loudness_audit.json"; a.click();
+};
+$("btnPng").onclick = () => {
+  const o = document.createElement("canvas"); o.width = 1020; o.height = 350; const g = o.getContext("2d");
+  g.fillStyle = "#060910"; g.fillRect(0,0,1020,350); g.drawImage($("gonio"),10,15,320,320); g.drawImage($("fftC"),340,15,670,320);
+  const a = document.createElement("a"); a.href = o.toDataURL("image/png"); a.download = "studio96_meter_snapshot.png"; a.click();
+};
+requestAnimationFrame(drawFrame);
+</script>
+</body>
+</html>

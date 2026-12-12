@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_48_json",
+  "file_name": "preset_48_播客对谈双声道区分_16x9.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_48_播客对谈双声道区分_16x9.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「播客对谈双声道区分字幕（16:9 横屏）」（slug: podcast_dual_channel_dialogue_split），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'podcast_dual_channel_dialogue_split' (Podcast Dual-Channel Dialogue Split Subtitle (16:9)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_48_播客对谈双声道区分_16x9.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "适配双人视频播客、圆桌对谈与音频电台切片 16:9 横屏，左声道 A（Main，暖琥珀白左对齐）与右声道 B（Sub，薄荷青白右对齐）双向滑入，静音浏览也能清晰分辨发言轮次。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["视频播客", "双声道区分", "温润对谈", "清晰轮次"],
+  "scene_tags": ["样式规范", "16:9", "podcast_dual_channel_dialogue_split"],
+  "genre_fit": ["视频播客", "深度对谈", "圆桌访谈", "双人电台"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_48_播客对谈双声道区分_16x9.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1847,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "播客对谈双声道区分字幕（16:9 横屏）",
+    "preset_id": "preset_48",
+    "slug": "podcast_dual_channel_dialogue_split",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "typography": {
+      "font_primary": "Hiragino Sans GB",
+      "font_fallbacks": ["STHeiti Medium", "Songti SC"],
+      "font_size_px": 44,
+      "sub_font_size_px": 44,
+      "bold": true,
+      "letter_spacing_px": 3
+    },
+    "colors": {
+      "primary_hex": "#FFE8B8",
+      "secondary_hex": "#C4F8E8",
+      "outline_hex": "#121820E1",
+      "shadow_hex": "#0C1014BF"
+    },
+    "recommended_genres": ["视频播客", "深度对谈", "圆桌访谈", "双人电台"]
+  }
+}

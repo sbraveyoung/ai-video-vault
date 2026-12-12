@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_64",
+  "file_name": "ffpreset_64_vp9_true_alpha_wipe_compositor.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_64_vp9_true_alpha_wipe_compositor.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「44_ VP9 真透明 Alpha 划像转场双镜无缝合成管线」（ffpreset_64_vp9_true_alpha_wipe_compositor.sh）：专为 44_ 真透明 yuva420p VP9 WebM 转场设计：强制在 -i 前置 -c:v libvpx-vp9 保留 Alpha 通道，自动将转场峰值秒对齐至镜头 A/B 切点无缝叠加。 用法：`./ffpreset_64_vp9_true_alpha_wipe_compositor.sh <shot_a.mp4> <shot_b.mp4> <alpha_wipe.webm> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script '44_ VP9 True-Alpha Wipe Shot A -> Shot B Compositor' (ffpreset_64_vp9_true_alpha_wipe_compositor.sh): Designed for category 44_ true-alpha yuva420p VP9 WebM transitions: enforces -c:v libvpx-vp9 before -i, aligns transition peak onto the exact Shot A->B hard cut, and outputs BT.709 TV H.264. Usage: ./ffpreset_64_vp9_true_alpha_wipe_compositor.sh <shot_a.mp4> <shot_b.mp4> <alpha_wipe.webm> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 macOS FFmpeg 9.0.1 滤镜链（scale, crop, setsar, fps, format, setpts, concat, overlay, aformat, setparams），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, FFPROBE_BIN, WIDTH, HEIGHT, FPS, PEAK_SEC, CRF），已实测通过并输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「44_ VP9 真透明 Alpha 划像转场双镜无缝合成管线」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["流畅切镜", "精准卡点", "真透明合成"],
+  "scene_tags": ["双镜转场合成", "栏目包装切场", "自动化剪辑", "VP9真透明", "Alpha划像", "切点峰值对齐", "44_转场合成", "vp9-alpha", "alpha-wipe", "cut-peak-align", "shot-compositor"],
+  "genre_fit": ["全题材剪辑", "商业宣传", "AI自动剪辑"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_64_vp9_true_alpha_wipe_compositor.sh' # ./ffpreset_64_vp9_true_alpha_wipe_compositor.sh <shot_a.mp4> <shot_b.mp4> <alpha_wipe.webm> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3414,
+    "line_count": 69,
+    "description": "44_ VP9 True-Alpha Wipe Shot A -> Shot B Compositor (44_ VP9 真透明 Alpha 划像转场双镜无缝合成管线)",
+    "cli_usage": "./ffpreset_64_vp9_true_alpha_wipe_compositor.sh <shot_a.mp4> <shot_b.mp4> <alpha_wipe.webm> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "FFPROBE_BIN", "WIDTH", "HEIGHT", "FPS", "PEAK_SEC", "CRF"],
+    "ffmpeg_filters": ["scale", "crop", "setsar", "fps", "format", "setpts", "concat", "overlay", "aformat", "setparams"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

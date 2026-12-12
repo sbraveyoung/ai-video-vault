@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_vault_json_10",
+  "file_name": "vault_json_10_period_era_24set_continuity_matrix.json",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_json_10_period_era_24set_continuity_matrix.json",
+  "category": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典",
+  "subcategory": "edit_linked_blueprint_json",
+  "asset_type": "structured_json_db",
+  "license_tier": "MIT-Code-And-Docs",
+  "title_zh": "24套年代剧与民国古风全模态连续性矩阵（38_ -> 06_/34_/36_/40_/41_/44_/45_）",
+  "title_en": "24-Set Period & Republic-Era Multimodal Continuity Matrix",
+  "summary_zh": "完整映射 38_ 全部 24 座历史/民国/古风空镜（era_01..24）及 16 条动态空镜（era_broll_01..16）至实盘核验的 06_ LUT、34_ 胶片红晕管线、36_ 空间底噪与实测 RT60 脉冲响应、40_ 全编制四轨配乐与 41_ 道具拟音。",
+  "summary_en": "Maps all 24 period/republic-era sets (era_01..24) and 16 era_broll clips in 38_ to disk-verified 06_ LUTs, 34_ film pipes, 36_ roomtones & measured RT60 IRs, 40_ 4-stem score bundles, and 41_ foley cues.",
+  "ai_director_notes_zh": "结构化机器可读数据库（24 条记录，实盘核验 496 处跨类目资产引用、覆盖 292 个独立磁盘文件，0 断链），可直接驱动 26_ 自动剪辑引擎与多模型生产管线。",
+  "when_to_use_zh": "需要程序化检索「24套年代剧与民国古风全模态连续性矩阵（38_ -> 06_/34_/36_/40_/41_/44_/45_）」并直接拼接 .edit.json 时间线、编排多模态提示词或生成 FFmpeg 滤镜图时直接按字段过滤读取。",
+  "avoid_when_zh": "结构化数据库建议通过 Python 按 ID/题材/模式条件抽取所需记录，勿一次性全文粘贴进短对话上下文。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["年代连续性", "胶片红晕", "声画锁定"],
+  "scene_tags": ["民国古风", "24景矩阵", "四轨分轨", "脉冲响应", "结构化知识库", "零断链", "disk_verified"],
+  "genre_fit": ["period_drama", "continuity_matrix", "film_emulation", "audio_visual_lock"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "manifest_recipe_json",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B -c \"import json; d=json.load(open('15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_json_10_period_era_24set_continuity_matrix.json')); print('era_sets:', len(d['era_sets']))\""
+  },
+  "measured_tech": {
+    "file_size_bytes": 110756,
+    "line_count": 971,
+    "top_level_keys": ["schema_version", "pack_name", "policy", "contains_people", "contains_vocals", "total_era_sets", "paired_era_broll_count", "era_sets"],
+    "schema_version": "2.0",
+    "pack_name": "24-Set Period & Republic-Era Audio-Visual Continuity Matrix (38_era_01..24 + 16 era_broll -> 06_lut -> 34_film -> 36_scape + ir -> 40_stems -> 41_foley)",
+    "record_list_key": "era_sets",
+    "record_count": 24,
+    "verified_disk_ref_count": 496,
+    "unique_verified_disk_ref_count": 292,
+    "broken_disk_ref_count": 0
+  }
+}

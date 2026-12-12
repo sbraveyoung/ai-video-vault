@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_13_tech_principle_teardown_16x9",
+  "title_zh": "科技硬核原理拆解与工具实操韵律参数包",
+  "title_en": "Hardcore Tech Teardown & AI Tutorial Prosody Profile (16:9)",
+  "genre_zh": "科技硬核原理拆解与AI工具流教程",
+  "genre_en": "Hardcore Tech Principle Teardown & AI Workflow Tutorial",
+  "aspect_ratio": "16:9",
+  "target_duration_sec": 180.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [230, 275],
+  "cpm_zh_target": 255,
+  "wpm_en_range": [135, 160],
+  "wpm_en_target": 150,
+  "ssml_rate": "+2%",
+  "ssml_pitch_st": 0.0,
+  "ssml_pitch_str": "+0.0st",
+  "pause_budget_ms": {
+    "comma": 170,
+    "period": 330,
+    "paragraph": 900,
+    "twist_silence": 400,
+    "term_intro_pad": 200
+  },
+  "voice_ducking_db": -12.0,
+  "sidechain_dynamics": {
+    "attack_ms": 25,
+    "release_ms": 260,
+    "bgm_bed_lufs": -22.0,
+    "tutorial_step_bgm_db": -26.0
+  },
+  "target_voice_lufs": -15.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.05,
+    "predelay_ms": 6,
+    "highpass_hz": 90
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 18,
+    "max_chars_en_per_line": 42,
+    "min_cue_sec": 1.1,
+    "max_cue_sec": 4.4,
+    "clear_during_twist_silence": false
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_13_星际宇宙科幻人声槽混音_CosmicSciFiVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_13_星际宇宙科幻成套配乐包_CosmicSciFiKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_10_tech_keynote_innovation.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_28_科技极客终端等宽_16x9.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_37_横屏九十秒三幕科技硬件评测_TechHardware3ActReview_90s_16x9.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_34_科学频道晶透泛音音阶_ScienceChannelCrystallineHarmonicLadder.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_18_hardcore_tech_principle_teardown.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_26_ai_workflow_tutorial_narration_ruler.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav' -filter_complex \"[0]highpass=f=90[dry];[dry][1]afir=dry=10:wet=2[wet];[dry][wet]amix=2:weights='1 0.05',loudnorm=I=-15:TP=-1.5:LRA=6\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_everyday_hook",
+      "start_sec": 0.0,
+      "end_sec": 7.0,
+      "section": "phenomenon_hook",
+      "cpm_zh": 270,
+      "wpm_en": 158,
+      "score_state": "intro_hook",
+      "tags": ["[EMPHASIS_UP]"],
+      "text_zh": "你每天点屏幕上千次，可屏幕怎么知道你点的是哪？",
+      "text_en": "You tap your screen thousands of times a day, yet how does it know where?",
+      "ssml_zh": "<speak><prosody rate=\"+8%\">你每天点屏幕上千次，可屏幕怎么知道你点的是哪？</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+6%\">You tap your screen thousands of times a day, yet how does it know where?</prosody></speak>"
+    },
+    {
+      "cue_id": "c02_term_introduce",
+      "start_sec": 42.0,
+      "end_sec": 50.0,
+      "section": "layer_breakdown",
+      "cpm_zh": 230,
+      "wpm_en": 135,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[TERM_INTRO]", "[ZOOM_CUE]"],
+      "text_zh": "今天的主角，就是触控层里的电容。手指靠近时会带走一点点电荷。",
+      "text_en": "Today's star is capacitance in the touch layer. Your fingertip draws away a tiny charge.",
+      "ssml_zh": "<speak><prosody rate=\"-8%\">今天的主角，就是触控层里的<break time=\"200ms\"/><emphasis>电容</emphasis>。<break time=\"200ms\"/>手指靠近时会带走一点点电荷。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-8%\">Today's star is <break time=\"200ms\"/><emphasis>capacitance</emphasis> in the touch layer.<break time=\"200ms\"/> Your fingertip draws away a tiny charge.</prosody></speak>"
+    },
+    {
+      "cue_id": "c03_aha_insight",
+      "start_sec": 95.0,
+      "end_sec": 103.0,
+      "section": "aha_moment",
+      "cpm_zh": 250,
+      "wpm_en": 146,
+      "score_state": "tension_build",
+      "tags": ["[AHA_LIFT]"],
+      "text_zh": "所以，屏幕不是在看你的手指，而是在感觉电的变化。",
+      "text_en": "So the screen does not see your finger; it feels the change in electric charge.",
+      "ssml_zh": "<speak><prosody rate=\"+0%\" pitch=\"+1.5st\">所以，屏幕不是在看你的手指，而是在<emphasis>感觉</emphasis>电的变化。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+0%\" pitch=\"+1.5st\">So the screen does not see your finger; it <emphasis>feels</emphasis> the change in electric charge.</prosody></speak>"
+    },
+    {
+      "cue_id": "c04_tutorial_step",
+      "start_sec": 120.0,
+      "end_sec": 128.0,
+      "section": "hands_on_step",
+      "cpm_zh": 205,
+      "wpm_en": 122,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[STEP_CALL]", "[CLICK_SYNC]"],
+      "text_zh": "第一步，点击左上角的新建项目，把参考图拖进画布。",
+      "text_en": "Step one: click New Project at top left, then drag the reference onto the canvas.",
+      "ssml_zh": "<speak><prosody rate=\"+0%\" pitch=\"+1st\">第一步，</prosody><break time=\"250ms\"/><prosody rate=\"-18%\">点击左上角的新建项目，<break time=\"300ms\"/>把参考图拖进画布。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+0%\" pitch=\"+1st\">Step one:</prosody><break time=\"250ms\"/><prosody rate=\"-15%\"> click New Project at top left,<break time=\"300ms\"/> then drag the reference onto the canvas.</prosody></speak>"
+    }
+  ]
+}

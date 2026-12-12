@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_05_md",
+  "file_name": "pub_guide_05_bilibili_16x9_1080p60_4k_bitrate_chapters.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_05_bilibili_16x9_1080p60_4k_bitrate_chapters.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "B 站 16:9 1080p60 / 4K60 码率与章节规范：H.264 12 Mbps 与 HEVC Main 40 Mbps hvc1、−16 LUFS、弹幕走廊避让、时长角标避让与章节规则。",
+  "summary_en": "Bilibili 16:9 1080p60/4K60 bitrate & chapter spec: H.264 12 Mbps and HEVC Main 40 Mbps hvc1, -16 LUFS, danmaku corridor, duration badge avoidance and chapters.",
+  "ai_director_notes_zh": "核心章节：1. B 站的观看环境 / Viewing Context / 2. 两档参数 / Two Profiles / 3. 安全区 / Safe Zones / 4. 章节规范 / Chapters / 5. 转码命令 / Transcode / 1080p60（素材为原生 60fps 时）。含具体编码参数表、安全区像素坐标、可直接执行的 FFmpeg/CLI 命令与验收清单，可与同目录 pub_profile_*.json 和 4 个 CLI 配套使用。",
+  "when_to_use_zh": "投稿 B 站知识区/科技区/风光 4K 长视频，配置码率、封面与视频章节时查阅。",
+  "avoid_when_zh": "本文件为发布规范手册，不含媒体素材；平台规则动态调整，上传前以官方后台实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["哔哩哔哩", "知识中视频", "4K风光"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_05_bilibili_16x9_1080p60_4k_bitrate_chapters.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5045,
+    "line_count": 107,
+    "char_count": 3465,
+    "heading_count": 13,
+    "title": "Pub Guide 05 — B 站 16:9 1080p60 / 4K 码率与章节规范",
+    "top_headings": [
+      "Pub Guide 05 — B 站 16:9 1080p60 / 4K 码率与章节规范",
+      "Bilibili 16:9 1080p60 / 4K Bitrate & Chapter Spec",
+      "1. B 站的观看环境 / Viewing Context",
+      "2. 两档参数 / Two Profiles",
+      "3. 安全区 / Safe Zones",
+      "4. 章节规范 / Chapters",
+      "5. 转码命令 / Transcode",
+      "1080p60（素材为原生 60fps 时）"
+    ],
+    "table_rows": 26,
+    "code_blocks": 3,
+    "language": "zh-Hans+en"
+  }
+}

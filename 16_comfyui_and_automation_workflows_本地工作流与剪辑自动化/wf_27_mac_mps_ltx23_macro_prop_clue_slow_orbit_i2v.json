@@ -1,0 +1,230 @@
+{
+  "last_node_id": 15,
+  "last_link_id": 21,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [40, 60],
+      "size": [370, 98],
+      "title": "LTX-2.3 Distilled FP16 (Apple Silicon MPS)",
+      "properties": {"Node name for S&R": "CheckpointLoaderSimple"},
+      "widgets_values": ["LTXV/ltx-2.3-distilled-fp16.safetensors"],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0},
+        {"name": "CLIP", "type": "CLIP", "links": [], "slot_index": 1},
+        {"name": "VAE", "type": "VAE", "links": [2, 17], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [40, 195],
+      "size": [370, 82],
+      "properties": {"Node name for S&R": "CLIPLoader"},
+      "widgets_values": ["t5xxl_fp16.safetensors", "ltxv"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [3, 4], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [40, 315],
+      "size": [340, 210],
+      "title": "27_ 短剧关键线索道具特写锚点图",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["27_story_clue_inserts_短剧关键线索道具特写/insert_01_antique_pocket_watch_velvet_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [5], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ImageScale",
+      "pos": [430, 355],
+      "size": [260, 130],
+      "title": "32 倍数竖屏微距画幅 (576x1024)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 5}],
+      "widgets_values": ["lanczos", 576, 1024, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [6], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "LTXVPreprocess",
+      "pos": [730, 355],
+      "size": [250, 82],
+      "title": "首帧轻度压缩抗微距闪烁 (img_compression=28)",
+      "properties": {"Node name for S&R": "LTXVPreprocess"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 6}],
+      "widgets_values": [28],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [430, 60],
+      "size": [440, 130],
+      "title": "正向微距道具缓慢环绕镜头提示词",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["Macro 100mm cinema lens executing a silky 15-degree slow clockwise orbital arc around the antique engraved brass pocket watch resting on dark velvet; warm tungsten specular highlights glide smoothly across the domed crystal glass and fine filigree engravings, creamy shallow depth-of-field bokeh, zero hand intrusion, strictly no people, no text."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [430, 215],
+      "size": [440, 95],
+      "title": "负向过滤（零手部/零变形）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 4}],
+      "widgets_values": ["hands, fingers, people, human, warped dial, melting metal, erratic camera jitter, fast spin, watermark, text, logo, blurry object"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "EmptyLTXVLatentVideo",
+      "pos": [730, 480],
+      "size": [280, 130],
+      "title": "97 帧 (8k+1 ≈ 4.0s @ 24fps)",
+      "properties": {"Node name for S&R": "EmptyLTXVLatentVideo"},
+      "widgets_values": [576, 1024, 97, 1],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "LTXVAddGuide",
+      "pos": [1040, 150],
+      "size": [290, 175],
+      "title": "锁定道具首帧结构 (frame_idx=0, strength=0.95)",
+      "properties": {"Node name for S&R": "LTXVAddGuide"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 8},
+        {"name": "negative", "type": "CONDITIONING", "link": 9},
+        {"name": "vae", "type": "VAE", "link": 2},
+        {"name": "latent", "type": "LATENT", "link": 10},
+        {"name": "image", "type": "IMAGE", "link": 7}
+      ],
+      "widgets_values": [0, 0.95],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [11], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [12], "slot_index": 1},
+        {"name": "latent", "type": "LATENT", "links": [13, 14], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 10,
+      "type": "LTXVConditioning",
+      "pos": [1370, 60],
+      "size": [240, 78],
+      "properties": {"Node name for S&R": "LTXVConditioning"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 11},
+        {"name": "negative", "type": "CONDITIONING", "link": 12}
+      ],
+      "widgets_values": [24.0],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [15], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [16], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 11,
+      "type": "LTXVScheduler",
+      "pos": [1370, 175],
+      "size": [250, 154],
+      "properties": {"Node name for S&R": "LTXVScheduler"},
+      "inputs": [{"name": "latent", "type": "LATENT", "link": 14}],
+      "widgets_values": [24, 2.05, 0.95, true, 0.1],
+      "outputs": [{"name": "SIGMAS", "type": "SIGMAS", "links": [18], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "KSamplerSelect",
+      "pos": [1370, 365],
+      "size": [250, 58],
+      "properties": {"Node name for S&R": "KSamplerSelect"},
+      "widgets_values": ["euler"],
+      "outputs": [{"name": "SAMPLER", "type": "SAMPLER", "links": [19], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "SamplerCustom",
+      "pos": [1670, 60],
+      "size": [320, 230],
+      "properties": {"Node name for S&R": "SamplerCustom"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 15},
+        {"name": "negative", "type": "CONDITIONING", "link": 16},
+        {"name": "sampler", "type": "SAMPLER", "link": 19},
+        {"name": "sigmas", "type": "SIGMAS", "link": 18},
+        {"name": "latent_image", "type": "LATENT", "link": 13}
+      ],
+      "widgets_values": [27401823, "randomize", 3.0],
+      "outputs": [
+        {"name": "output", "type": "LATENT", "links": [20], "slot_index": 0},
+        {"name": "denoised_output", "type": "LATENT", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 14,
+      "type": "VAEDecodeTiled",
+      "pos": [2030, 60],
+      "size": [260, 150],
+      "properties": {"Node name for S&R": "VAEDecodeTiled"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 20},
+        {"name": "vae", "type": "VAE", "link": 17}
+      ],
+      "widgets_values": [512, 64, 64, 8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [21], "slot_index": 0}]
+    },
+    {
+      "id": 15,
+      "type": "VHS_VideoCombine",
+      "pos": [2330, 60],
+      "size": [340, 260],
+      "title": "导出 H.264 道具线索微距环绕插片",
+      "properties": {"Node name for S&R": "VHS_VideoCombine"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 21}],
+      "widgets_values": [24, 0, "mac_mps_ltx23_macro_prop_slow_orbit", "video/h264-mp4", false, true, "yuv420p", 18]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 13, 0, "MODEL"],
+    [2, 1, 2, 9, 2, "VAE"],
+    [3, 2, 0, 6, 0, "CLIP"],
+    [4, 2, 0, 7, 0, "CLIP"],
+    [5, 3, 0, 4, 0, "IMAGE"],
+    [6, 4, 0, 5, 0, "IMAGE"],
+    [7, 5, 0, 9, 4, "IMAGE"],
+    [8, 6, 0, 9, 0, "CONDITIONING"],
+    [9, 7, 0, 9, 1, "CONDITIONING"],
+    [10, 8, 0, 9, 3, "LATENT"],
+    [11, 9, 0, 10, 0, "CONDITIONING"],
+    [12, 9, 1, 10, 1, "CONDITIONING"],
+    [13, 9, 2, 13, 5, "LATENT"],
+    [14, 9, 2, 11, 0, "LATENT"],
+    [15, 10, 0, 13, 1, "CONDITIONING"],
+    [16, 10, 1, 13, 2, "CONDITIONING"],
+    [17, 1, 2, 14, 1, "VAE"],
+    [18, 11, 0, 13, 4, "SIGMAS"],
+    [19, 12, 0, 13, 3, "SAMPLER"],
+    [20, 13, 0, 14, 0, "LATENT"],
+    [21, 14, 0, 15, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_27 Mac Apple Silicon (MPS) LTX-2.3 短剧线索道具微距慢速环绕 I2V 工作流 (27_锚定)",
+      "bounding": [20, 15, 2670, 620],
+      "color": "#5b3b1e"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "LTX-2.3 distilled FP16 macro prop clue slow-orbit I2V workflow anchored to category 27_ story clue inserts. Uses LTXVPreprocess(28) + 97 (8k+1) frames + VAEDecodeTiled for Apple Silicon MPS stability."
+  },
+  "version": 0.4
+}

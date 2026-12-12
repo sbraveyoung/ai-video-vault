@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_nat_87",
+  "file_name": "nat_87_雾夜中世纪哥特古堡铁门_9x16.png",
+  "relative_path": "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_87_雾夜中世纪哥特古堡铁门_9x16.png",
+  "category": "01_images_图片素材",
+  "subcategory": "nature_scenery_自然风光与通用空镜",
+  "asset_type": "image_backdrop",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "高清无人物自然与氛围空镜底图「雾夜中世纪哥特古堡铁门」（1080x1920 / 9:16），实测中性自然色调、暗调低明度（平均亮度 55.9，主色 #2D3236/#181C1D/#4A5257）。严格无人物无文字无水印高清底图。",
+  "summary_en": "Clean no-people 1080x1920 (9:16) establishing backdrop depicting gothic castle; neutral color balance, mean luma 55.9, dominant colors #2D3236/#181C1D/#4A5257.",
+  "ai_director_notes_zh": "定场空镜/I2V 首帧底图：建议以 1.0→1.10x 缓推 Ken Burns 动效生成 4–6s 动态镜头，搭配同类环境底噪与轻度 LUT 统一影调；暗调基底高对比度，非常适合直接叠加亮白或暖金字幕。",
+  "when_to_use_zh": "严格无人物无文字无水印高清底图",
+  "avoid_when_zh": "严禁直接拉伸适配16:9 横屏（需改选对应比例素材或等比中心裁切）；切勿在静止不加微动的情况下长时停留超过 3 秒以免显得呆板。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "establishing_shot",
+  "mood_tags": ["阴郁哥特", "电影氛围", "高质构图", "情绪铺垫"],
+  "scene_tags": ["悬疑古堡", "定场空镜", "9:16底图", "I2V首帧"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "kuaishou_short", "xiaohongshu_9x16"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 5 -i '01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_87_雾夜中世纪哥特古堡铁门_9x16.png' -vf \"scale=1242:2208,zoompan=z='min(zoom+0.0008,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30,format=yuv420p\" -c:v libx264 -crf 18 out_clip.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3028963,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "dominant_hex_colors": ["#2D3236", "#181C1D", "#4A5257", "#848F94"],
+    "mean_luma": 55.9,
+    "color_temp_feel": "neutral"
+  }
+}

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 73 · .edit.json 可视化多轨时间线编排器 · Timeline Composer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0f17;color:#e6edf7;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#121826;border-bottom:1px solid #243047;gap:12px;flex-wrap:wrap}
+header h1{font-size:15px;font-weight:700;letter-spacing:.3px;color:#7dd3fc}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:#1e293b;color:#94a3b8;border:1px solid #334155}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,input{background:#1a2234;color:#e6edf7;border:1px solid #2e3c56;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer;transition:.15s}
+button:hover{background:#25324a;border-color:#38bdf8}
+button.primary{background:#0284c7;border-color:#38bdf8;color:#fff;font-weight:600}
+button.primary:hover{background:#0369a1}
+button.accent{background:#0f766e;border-color:#2dd4bf;color:#fff}
+main{display:grid;grid-template-columns:310px 1fr 300px;flex:1;min-height:0}
+.panel{padding:12px;overflow:auto;border-right:1px solid #243047;background:#0f1522}
+.panel.right{border-right:none;border-left:1px solid #243047}
+.sec{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #1e293b}
+.sec h2{font-size:12px;color:#93c5fd;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:6px}
+.center{display:flex;flex-direction:column;min-width:0;background:#090d14}
+.stage-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;min-height:180px}
+canvas{border-radius:8px;border:1px solid #243047;background:#05080f;max-width:100%;max-height:100%}
+.tl-wrap{height:230px;border-top:1px solid #243047;background:#0d1320;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+#tlCanvas{width:100%;height:175px;cursor:pointer}
+.list-item{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;background:#161f30;border:1px solid #26344d;border-radius:6px;margin-bottom:6px;font-size:11px;cursor:pointer}
+.list-item.active{border-color:#38bdf8;background:#1a2b44}
+pre{background:#080c13;border:1px solid #1e293b;border-radius:6px;padding:8px;font-size:10.5px;color:#a5f3fc;overflow:auto;max-height:280px;white-space:pre-wrap;word-break:break-all}
+.status{font-size:11px;color:#34d399}
+@media(max-width:1024px){main{grid-template-columns:1fr;overflow:auto}body{height:auto;overflow:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:10px">
+    <h1>Studio 73 · .edit.json 可视化时间线编排器</h1>
+    <span class="badge">Schema 1.0 · Zero-CDN</span>
+  </div>
+  <div class="toolbar">
+    <button id="btnPresetDrama">短剧9:16预设</button>
+    <button id="btnPresetDoc">科普16:9预设</button>
+    <button id="btnPresetFast">快剪节奏预设</button>
+    <button id="btnPlay" class="accent">▶ 播放预览</button>
+    <button id="btnSnap">导出PNG快照</button>
+    <button id="btnCopy">复制JSON</button>
+    <button id="btnExport" class="primary">导出 .edit.json</button>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <div class="sec">
+      <h2>工程画布配置</h2>
+      <label>Recipe ID<input id="recipeId" value="custom_edit_01"></label>
+      <label>中文标题<input id="titleZh" value="AI多轨剪辑自定义时间线"></label>
+      <div class="row">
+        <label>画幅比例
+          <select id="aspect">
+            <option value="9:16">9:16 (1080×1920)</option>
+            <option value="16:9">16:9 (1920×1080)</option>
+            <option value="1:1">1:1 (1080×1080)</option>
+          </select>
+        </label>
+        <label>帧率 FPS
+          <select id="fps">
+            <option value="30" selected>30 fps</option>
+            <option value="60">60 fps</option>
+            <option value="24">24 fps</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>CRF 画质 (<span id="crfVal">18</span>)<input id="crf" type="range" min="14" max="26" value="18"></label>
+        <label>淡出秒数 (<span id="fadeVal">0.5</span>s)<input id="fadeOut" type="range" min="0" max="2" step="0.1" value="0.5"></label>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>镜头轨 Shots (<span id="shotCount">0</span>)</h2>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <button id="btnAddShot">+ 添加镜头</button>
+        <button id="btnDelShot">删除选中</button>
+      </div>
+      <div id="shotList"></div>
+      <label>镜头路径 (相对仓库)<input id="shotPath"></label>
+      <div class="row">
+        <label>时长 (s)<input id="shotDur" type="number" min="0.3" max="30" step="0.1" value="2.5"></label>
+        <label>Ken Burns
+          <select id="shotKb">
+            <option value="zoom_in">zoom_in</option>
+            <option value="zoom_out">zoom_out</option>
+            <option value="pan_right">pan_right</option>
+            <option value="pan_left">pan_left</option>
+            <option value="pan_up">pan_up</option>
+            <option value="static">static</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>缩放幅 (<span id="zoomVal">0.12</span>)<input id="shotZoom" type="range" min="0" max="0.35" step="0.01" value="0.12"></label>
+        <label>切出转场
+          <select id="shotTrans">
+            <option value="cut">cut (硬切)</option>
+            <option value="xfade">xfade (叠化)</option>
+            <option value="screen_overlay">screen_overlay</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="center">
+    <div class="stage-wrap">
+      <canvas id="stage" width="360" height="640"></canvas>
+    </div>
+    <div class="tl-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#94a3b8">
+        <span>时间轴视图 (点击跳转播放头 · V1 镜头 / V2 叠层 / A1 配乐 / A2 音效)</span>
+        <span id="timeReadout">0.00s / 0.00s</span>
+      </div>
+      <canvas id="tlCanvas" width="900" height="175"></canvas>
+    </div>
+  </section>
+
+  <section class="panel right">
+    <div class="sec">
+      <h2>叠层 & 音频母带</h2>
+      <label>叠层素材路径 (V2)<input id="ovPath" value="04_animations_动画特效/anim_01_暖金漂浮光尘粒子_9x16.mp4"></label>
+      <div class="row">
+        <label>混合模式
+          <select id="ovMode">
+            <option value="screen_blend">screen_blend</option>
+            <option value="alpha_over">alpha_over</option>
+            <option value="overlay_blend">overlay_blend</option>
+          </select>
+        </label>
+        <label>不透明度 (<span id="ovOpVal">0.85</span>)<input id="ovOp" type="range" min="0.1" max="1" step="0.05" value="0.85"></label>
+      </div>
+      <label>BGM / 人声槽混音 (A1)<input id="bgmPath" value="28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_01_都市悬疑人声槽混音_UrbanSuspenseVoiceBed_60s.wav"></label>
+      <div class="row">
+        <label>BGM 增益 dB<input id="bgmGain" type="number" min="-36" max="0" step="1" value="-2"></label>
+        <label>目标 LUFS<input id="lufs" type="number" min="-24" max="-10" step="0.5" value="-14"></label>
+      </div>
+      <label>导入已有 .edit.json<input id="importFile" type="file" accept=".json"></label>
+    </div>
+    <div class="sec">
+      <h2>实时 Schema 1.0 JSON</h2>
+      <div id="statusMsg" class="status">Schema Ready</div>
+      <pre id="jsonOut"></pre>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const state = {
+  playing: false,
+  playhead: 0,
+  selected: 0,
+  lastTs: 0,
+  shots: [
+    { id: "shot_01", path: "08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4", duration: 3.0, ken_burns: "zoom_in", zoom_amount: 0.12, trans: "screen_overlay" },
+    { id: "shot_02", path: "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_02_迷雾森林丁达尔晨光_9x16.png", duration: 2.5, ken_burns: "pan_right", zoom_amount: 0.10, trans: "xfade" },
+    { id: "shot_03", path: "27_story_clue_inserts_短剧关键线索道具特写/insert_01_antique_pocket_watch_velvet_9x16.png", duration: 2.5, ken_burns: "zoom_out", zoom_amount: 0.14, trans: "cut" }
+  ]
+};
+
+function getCanvasDims() {
+  const a = $("aspect").value;
+  if (a === "16:9") return { width: 1920, height: 1080, aspect_ratio: "16:9", pw: 520, ph: 292 };
+  if (a === "1:1") return { width: 1080, height: 1080, aspect_ratio: "1:1", pw: 380, ph: 380 };
+  return { width: 1080, height: 1920, aspect_ratio: "9:16", pw: 280, ph: 498 };
+}
+
+function totalDuration() {
+  return Math.max(0.5, state.shots.reduce((s, x) => s + Number(x.duration || 1), 0));
+}
+
+function buildEditJson() {
+  const dims = getCanvasDims();
+  const dur = totalDuration();
+  const shots = state.shots.map((s, i) => {
+    const o = {
+      id: s.id || ("shot_" + String(i + 1).padStart(2, "0")),
+      path: s.path,
+      duration: Number(Number(s.duration).toFixed(3)),
+      trim_start: 0.0,
+      ken_burns: s.ken_burns,
+      zoom_amount: Number(Number(s.zoom_amount).toFixed(2))
+    };
+    if (s.trans && s.trans !== "cut" && i < state.shots.length - 1) {
+      o.transition_out = s.trans === "xfade"
+        ? { type: "xfade", xfade_effect: "dissolve", duration: 0.45 }
+        : { type: "screen_overlay", path: "03_transitions_视频转场/trans_01_暖金光效极速扫屏_9x16_60fps.mp4", duration: 0.8 };
+    }
+    return o;
+  });
+  const overlays = $("ovPath").value.trim() ? [{
+    path: $("ovPath").value.trim(),
+    mode: $("ovMode").value,
+    start: 0.0,
+    duration: Number(dur.toFixed(3)),
+    opacity: Number($("ovOp").value)
+  }] : [];
+  return {
+    schema_version: "1.0",
+    recipe_id: ($("recipeId").value.trim() || "custom_edit_01").replace(/[^a-zA-Z0-9_-]/g, "_"),
+    title_zh: $("titleZh").value.trim() || "自定义AI剪辑工程",
+    title_en: "Custom AI Multi-Track Timeline",
+    genre: dims.aspect_ratio === "9:16" ? "short_drama_9x16" : "knowledge_explainer_16x9",
+    canvas: { width: dims.width, height: dims.height, fps: Number($("fps").value), aspect_ratio: dims.aspect_ratio },
+    video_master: { crf: Number($("crf").value), preset: "medium", fade_in: 0.15, fade_out: Number($("fadeOut").value) },
+    shots,
+    overlays,
+    audio: {
+      bgm: { path: $("bgmPath").value.trim(), loop: true, gain_db: Number($("bgmGain").value), fade_in: 0.3, fade_out: 0.6 },
+      sfx: shots.slice(1).map((_, i) => ({
+        path: "02_audio_音频素材/sfx_高频音效/sfx_02_快速挥动转场_FastWhoosh.wav",
+        at: "cut:" + (i + 1),
+        align_peak: true,
+        gain_db: -10.0
+      })),
+      master: { target_lufs: Number($("lufs").value), true_peak_db: -1.5, lra: 11.0 }
+    }
+  };
+}
+
+function renderShotList() {
+  $("shotCount").textContent = state.shots.length;
+  const el = $("shotList");
+  el.innerHTML = "";
+  state.shots.forEach((s, i) => {
+    const div = document.createElement("div");
+    div.className = "list-item" + (i === state.selected ? " active" : "");
+    const shortName = s.path.split("/").pop().slice(0, 22);
+    div.innerHTML = `<span>#${i + 1} ${shortName}</span><span>${Number(s.duration).toFixed(1)}s</span>`;
+    div.onclick = () => { state.selected = i; syncEditorFromSelected(); renderShotList(); };
+    el.appendChild(div);
+  });
+}
+
+function syncEditorFromSelected() {
+  const s = state.shots[state.selected];
+  if (!s) return;
+  $("shotPath").value = s.path;
+  $("shotDur").value = s.duration;
+  $("shotKb").value = s.ken_burns;
+  $("shotZoom").value = s.zoom_amount;
+  $("zoomVal").textContent = Number(s.zoom_amount).toFixed(2);
+  $("shotTrans").value = s.trans || "cut";
+}
+
+function updateJsonView() {
+  $("crfVal").textContent = $("crf").value;
+  $("fadeVal").textContent = $("fadeOut").value;
+  $("ovOpVal").textContent = $("ovOp").value;
+  $("zoomVal").textContent = Number($("shotZoom").value).toFixed(2);
+  const obj = buildEditJson();
+  $("jsonOut").textContent = JSON.stringify(obj, null, 2);
+}
+
+function drawStage() {
+  const dims = getCanvasDims();
+  const c = $("stage");
+  if (c.width !== dims.pw || c.height !== dims.ph) { c.width = dims.pw; c.height = dims.ph; }
+  const ctx = c.getContext("2d");
+  const W = c.width, H = c.height;
+  ctx.fillStyle = "#060911";
+  ctx.fillRect(0, 0, W, H);
+
+  let acc = 0, curIdx = 0, localT = 0;
+  for (let i = 0; i < state.shots.length; i++) {
+    const d = Number(state.shots[i].duration);
+    if (state.playhead <= acc + d || i === state.shots.length - 1) {
+      curIdx = i; localT = Math.min(1, Math.max(0, (state.playhead - acc) / Math.max(0.01, d)));
+      break;
+    }
+    acc += d;
+  }
+  const s = state.shots[curIdx] || { ken_burns: "zoom_in", zoom_amount: 0.1, path: "empty" };
+  const hues = [205, 168, 38, 285, 340, 145];
+  const hue = hues[curIdx % hues.length];
+  const z = s.ken_burns === "zoom_out" ? (1 + s.zoom_amount * (1 - localT)) : (1 + s.zoom_amount * localT);
+  const px = s.ken_burns === "pan_right" ? (localT - 0.5) * 34 : s.ken_burns === "pan_left" ? (0.5 - localT) * 34 : 0;
+  const py = s.ken_burns === "pan_up" ? (0.5 - localT) * 34 : 0;
+
+  ctx.save();
+  ctx.translate(W / 2 + px, H / 2 + py);
+  ctx.scale(z, z);
+  const g = ctx.createLinearGradient(-W / 2, -H / 2, W / 2, H / 2);
+  g.addColorStop(0, `hsl(${hue},48%,18%)`);
+  g.addColorStop(1, `hsl(${(hue + 40) % 360},55%,10%)`);
+  ctx.fillStyle = g;
+  ctx.fillRect(-W / 2, -H / 2, W, H);
+  ctx.strokeStyle = `hsla(${hue},80%,65%,0.22)`;
+  ctx.lineWidth = 1;
+  for (let x = -W / 2; x <= W / 2; x += 28) { ctx.beginPath(); ctx.moveTo(x, -H / 2); ctx.lineTo(x, H / 2); ctx.stroke(); }
+  for (let y = -H / 2; y <= H / 2; y += 28) { ctx.beginPath(); ctx.moveTo(-W / 2, y); ctx.lineTo(W / 2, y); ctx.stroke(); }
+  ctx.strokeStyle = `hsla(${hue},90%,70%,0.7)`;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(-W * 0.32, -H * 0.16, W * 0.64, H * 0.32);
+  ctx.restore();
+
+  ctx.fillStyle = "rgba(8,12,20,0.72)";
+  ctx.fillRect(10, 10, W - 20, 44);
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "bold 12px monospace";
+  ctx.fillText(`SHOT #${curIdx + 1} · ${s.ken_burns} · ${dims.aspect_ratio}`, 18, 29);
+  ctx.fillStyle = "#7dd3fc";
+  ctx.font = "11px monospace";
+  ctx.fillText(s.path.split("/").pop().slice(0, 32), 18, 46);
+}
+
+function drawTimeline() {
+  const c = $("tlCanvas");
+  const ctx = c.getContext("2d");
+  const W = c.width, H = c.height;
+  const dur = totalDuration();
+  ctx.fillStyle = "#080c14";
+  ctx.fillRect(0, 0, W, H);
+
+  const left = 64, trackW = W - left - 12;
+  const rows = [
+    { y: 24, h: 34, label: "V1 Shots", col: "#0284c7" },
+    { y: 66, h: 28, label: "V2 Over", col: "#7c3aed" },
+    { y: 102, h: 26, label: "A1 BGM", col: "#0d9488" },
+    { y: 136, h: 26, label: "A2 SFX", col: "#d97706" }
+  ];
+  ctx.font = "11px monospace";
+  rows.forEach((r) => {
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(left, r.y, trackW, r.h);
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillText(r.label, 8, r.y + r.h / 2 + 4);
+  });
+
+  let t = 0;
+  state.shots.forEach((s, i) => {
+    const x = left + (t / dur) * trackW;
+    const w = Math.max(8, (Number(s.duration) / dur) * trackW - 2);
+    ctx.fillStyle = i === state.selected ? "#38bdf8" : "#0369a1";
+    ctx.fillRect(x, 26, w, 30);
+    ctx.fillStyle = "#fff";
+    ctx.fillText(`S${i + 1} (${Number(s.duration).toFixed(1)}s)`, x + 6, 45);
+    if (i > 0) {
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(x - 3, 140, 12, 18);
+    }
+    t += Number(s.duration);
+  });
+
+  if ($("ovPath").value.trim()) {
+    ctx.fillStyle = "rgba(124,58,237,0.75)";
+    ctx.fillRect(left, 68, trackW, 24);
+    ctx.fillStyle = "#ede9fe";
+    ctx.fillText($("ovMode").value, left + 8, 84);
+  }
+  ctx.fillStyle = "rgba(13,148,136,0.75)";
+  ctx.fillRect(left, 104, trackW, 22);
+  ctx.fillStyle = "#ccfbf1";
+  ctx.fillText("BGM Bed (" + $("bgmGain").value + " dB)", left + 8, 119);
+
+  const px = left + (state.playhead / dur) * trackW;
+  ctx.strokeStyle = "#f43f5e";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(px, 6); ctx.lineTo(px, H - 4); ctx.stroke();
+  $("timeReadout").textContent = `${state.playhead.toFixed(2)}s / ${dur.toFixed(2)}s`;
+}
+
+function tick(ts) {
+  if (state.playing) {
+    const dt = state.lastTs ? (ts - state.lastTs) / 1000 : 0;
+    state.playhead = (state.playhead + dt) % totalDuration();
+  }
+  state.lastTs = ts;
+  drawStage();
+  drawTimeline();
+  requestAnimationFrame(tick);
+}
+
+["recipeId","titleZh","aspect","fps","crf","fadeOut","ovPath","ovMode","ovOp","bgmPath","bgmGain","lufs"].forEach((id) => {
+  $(id).addEventListener("input", updateJsonView);
+});
+["shotPath","shotDur","shotKb","shotZoom","shotTrans"].forEach((id) => {
+  $(id).addEventListener("input", () => {
+    const s = state.shots[state.selected];
+    if (!s) return;
+    s.path = $("shotPath").value.trim();
+    s.duration = Math.max(0.3, Number($("shotDur").value) || 1);
+    s.ken_burns = $("shotKb").value;
+    s.zoom_amount = Number($("shotZoom").value);
+    s.trans = $("shotTrans").value;
+    renderShotList();
+    updateJsonView();
+  });
+});
+
+$("btnAddShot").onclick = () => {
+  const n = state.shots.length + 1;
+  state.shots.push({ id: "shot_" + String(n).padStart(2, "0"), path: "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_03_蔚蓝海岸悬崖白浪俯拍_9x16.png", duration: 2.0, ken_burns: "zoom_in", zoom_amount: 0.1, trans: "cut" });
+  state.selected = state.shots.length - 1;
+  renderShotList(); syncEditorFromSelected(); updateJsonView();
+};
+$("btnDelShot").onclick = () => {
+  if (state.shots.length <= 1) return;
+  state.shots.splice(state.selected, 1);
+  state.selected = Math.max(0, state.selected - 1);
+  renderShotList(); syncEditorFromSelected(); updateJsonView();
+};
+$("btnPlay").onclick = () => {
+  state.playing = !state.playing;
+  $("btnPlay").textContent = state.playing ? "⏸ 暂停预览" : "▶ 播放预览";
+};
+$("tlCanvas").onclick = (e) => {
+  const rect = $("tlCanvas").getBoundingClientRect();
+  const x = (e.clientX - rect.left) * ($("tlCanvas").width / rect.width);
+  const ratio = Math.max(0, Math.min(1, (x - 64) / ($("tlCanvas").width - 76)));
+  state.playhead = ratio * totalDuration();
+};
+$("btnPresetDrama").onclick = () => {
+  $("aspect").value = "9:16"; $("recipeId").value = "drama_hook_9x16";
+  state.shots = [
+    { id: "s1", path: "08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4", duration: 2.4, ken_burns: "zoom_in", zoom_amount: 0.14, trans: "screen_overlay" },
+    { id: "s2", path: "27_story_clue_inserts_短剧关键线索道具特写/insert_01_antique_pocket_watch_velvet_9x16.png", duration: 2.0, ken_burns: "zoom_out", zoom_amount: 0.12, trans: "xfade" },
+    { id: "s3", path: "27_story_clue_inserts_短剧关键线索道具特写/insert_02_crimson_wax_sealed_envelope_9x16.png", duration: 2.6, ken_burns: "pan_right", zoom_amount: 0.10, trans: "cut" }
+  ];
+  state.selected = 0; renderShotList(); syncEditorFromSelected(); updateJsonView();
+};
+$("btnPresetDoc").onclick = () => {
+  $("aspect").value = "16:9"; $("recipeId").value = "knowledge_doc_16x9";
+  state.shots = [
+    { id: "s1", path: "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_51_雪山星空银河延时_16x9.png", duration: 4.0, ken_burns: "pan_right", zoom_amount: 0.08, trans: "xfade" },
+    { id: "s2", path: "27_story_clue_inserts_短剧关键线索道具特写/insert_03_shattered_wineglass_marble_16x9.png", duration: 3.5, ken_burns: "zoom_in", zoom_amount: 0.10, trans: "cut" }
+  ];
+  state.selected = 0; renderShotList(); syncEditorFromSelected(); updateJsonView();
+};
+$("btnPresetFast").onclick = () => {
+  $("aspect").value = "9:16"; $("recipeId").value = "fast_promo_128bpm";
+  state.shots = [0.94, 0.94, 0.47, 0.47, 1.88].map((d, i) => ({
+    id: "beat_" + (i + 1),
+    path: `01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_0${i + 1}_日照金山云海翻涌_9x16.png`,
+    duration: d, ken_burns: i % 2 ? "zoom_out" : "zoom_in", zoom_amount: 0.15, trans: "screen_overlay"
+  }));
+  state.selected = 0; renderShotList(); syncEditorFromSelected(); updateJsonView();
+};
+$("importFile").onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const obj = JSON.parse(await f.text());
+    if (Array.isArray(obj.shots) && obj.shots.length) {
+      $("recipeId").value = obj.recipe_id || "imported_edit";
+      $("titleZh").value = obj.title_zh || "导入工程";
+      if (obj.canvas && obj.canvas.aspect_ratio) $("aspect").value = obj.canvas.aspect_ratio;
+      state.shots = obj.shots.map((s, i) => ({
+        id: s.id || ("s" + (i + 1)), path: s.path, duration: s.duration || 2,
+        ken_burns: s.ken_burns || "zoom_in", zoom_amount: s.zoom_amount || 0.1,
+        trans: s.transition_out ? s.transition_out.type : "cut"
+      }));
+      state.selected = 0; renderShotList(); syncEditorFromSelected(); updateJsonView();
+      $("statusMsg").textContent = "已导入: " + f.name;
+    }
+  } catch (err) { $("statusMsg").textContent = "JSON解析失败: " + err.message; }
+};
+$("btnCopy").onclick = () => {
+  navigator.clipboard && navigator.clipboard.writeText($("jsonOut").textContent);
+  $("statusMsg").textContent = "已复制 .edit.json 到剪贴板";
+};
+$("btnExport").onclick = () => {
+  const obj = buildEditJson();
+  const blob = new Blob([JSON.stringify(obj, null, 2) + "\n"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = obj.recipe_id + ".edit.json";
+  a.click();
+  $("statusMsg").textContent = "已导出 " + a.download;
+};
+$("btnSnap").onclick = () => {
+  const a = document.createElement("a");
+  a.href = $("tlCanvas").toDataURL("image/png");
+  a.download = ($("recipeId").value || "timeline") + "_timeline.png";
+  a.click();
+};
+
+renderShotList(); syncEditorFromSelected(); updateJsonView(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>

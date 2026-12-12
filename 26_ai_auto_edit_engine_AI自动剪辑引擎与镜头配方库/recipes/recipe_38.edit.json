@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_38_epic_trailer_supernova_finale",
+  "title_zh": "横屏史诗大片三连重击预告与星际超新星（16:9）",
+  "title_en": "Widescreen Epic Trailer Triple-Pulse & Supernova Finale (16:9)",
+  "genre": "epic_trailer_16x9",
+  "description_zh": "30_预告黑场三连重击边框+20_2.35变形宽银幕遮幅+22_星空拓扑网与5秒数字倒计时+30_终章宿命落幕卡+28_史诗预告人声槽+02_预告重击鼓+31_史诗星芒与超新星双转场。",
+  "description_en": "Trailer triple-pulse frame & season finale outro (30_), anamorphic 2.35 matte (20_), node network & 5s countdown (22_), epic trailer voice-pocket bed (28_) + hybrid hits drums + gold starburst & supernova AV transitions (31_).",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_01_都市短剧青橙电影感_TealAndOrange.cube",
+    "intensity": 0.62
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_119_宽银幕235极光银河星云宇宙_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "micro_xfade": 0.12,
+        "use_audio": true
+      }
+    },
+    {
+      "id": "s2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_117_宽银幕235仙侠敦煌圣光史诗_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_20_横屏星云超新星震荡闪切套件_SupernovaShockCut_16x9_60fps.mp4",
+        "micro_xfade": 0.12,
+        "use_audio": true
+      }
+    },
+    {
+      "id": "s3",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_06_深空星云穿梭光速星海_DeepSpaceStarWarp_16x9_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "out",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4",
+      "duration": 3.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_16_横屏预告黑场三连重击边框_TrailerTriplePulse_16x9_4s.mp4",
+      "mode": "screen_blend",
+      "start": 0.0,
+      "end": 3.7,
+      "opacity": 0.92
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_19_星空节点拓扑网络图_NodeNetworkGraph_16x9_5s.mp4",
+      "mode": "screen_blend",
+      "start": 3.8,
+      "end": 7.5,
+      "opacity": 0.8
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_26_赛博5秒高清数字倒计时_DigitalCountdown5s_16x9_5s.mp4",
+      "mode": "screen_blend",
+      "start": 7.5,
+      "end": 10.8,
+      "opacity": 0.85
+    },
+    {
+      "path": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_04_235变形宽银幕电影遮幅_Anamorphic235_1920x1080.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 10.8,
+      "opacity": 0.95
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_16_史诗大片预告人声槽混音_EpicTrailerVoiceBed_60s.wav",
+      "trim_start": 6.0,
+      "gain_db": -4.0
+    },
+    "rhythm": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_27_预告片混合史诗重击_TrailerHybridHits_125bpm_8bar.wav",
+      "gain_db": -15.5,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_111_深沉史诗预告铜管_TrailerBraamDeep.wav",
+        "at": 0.5,
+        "align_peak": true,
+        "gain_db": -9.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  }
+}

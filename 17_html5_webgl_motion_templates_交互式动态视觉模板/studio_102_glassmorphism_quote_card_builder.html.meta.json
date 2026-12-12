@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_102",
+  "file_name": "studio_102_glassmorphism_quote_card_builder.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_102_glassmorphism_quote_card_builder.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 交互式视觉工作室《Studio 102 · 磨砂玻璃金句卡/章节卡与无品牌气泡工坊 · Glassmorphism Quote Builder》：磨砂玻璃金句卡片、电影章节过场卡与无品牌中性对话气泡流版式设计台，实时测算并可视化 text_safe_bbox_px 安全区坐标，支持透明通道 PNG/WebM 与 BBox JSON 导出。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 102 · 磨砂玻璃金句卡/章节卡与无品牌气泡工坊 · Glassmorphism Quote Builder): Interactive frosted-glass quote card, cinema chapter bumper and unbranded neutral chat-bubble layout builder with pixel-exact text_safe_bbox_px readout and transparent PNG/WebM export.",
+  "ai_director_notes_zh": "内置 10 个调参控件与 8 个操作按钮（如：磨砂金句卡, 电影章节卡, 无品牌气泡, 重播入场, 安全区线: 开, 导出 BBox JSON），支持 Transparent Alpha WebM, RGBA PNG Snapshot, Safe BBox JSON。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 102 · 磨砂玻璃金句卡/章节卡与无品牌气泡工坊 · Glassmorphism Quote Builder」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["现代极简", "磨砂质感", "零CDN离线"],
+  "scene_tags": ["金句卡片", "章节过场", "中性气泡排版"],
+  "genre_fit": ["知识口播", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_102_glassmorphism_quote_card_builder.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13699,
+    "line_count": 280,
+    "html_title": "Studio 102 · 磨砂玻璃金句卡/章节卡与无品牌气泡工坊 · Glassmorphism Quote Builder",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 8,
+    "sample_buttons": ["磨砂金句卡", "电影章节卡", "无品牌气泡", "重播入场", "安全区线: 开", "导出 BBox JSON", "导出 PNG", "录制 WebM"],
+    "export_capabilities": ["Transparent Alpha WebM", "RGBA PNG Snapshot", "Safe BBox JSON"]
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_85_courtroom_final_verdict_9x16",
+  "title_zh": "法庭终审悬念反转（9:16）",
+  "title_en": "Courtroom Final Verdict Twist (9:16)",
+  "genre": "courtroom_drama_9x16",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「法庭终审悬念反转（9:16）」（9:16，约 13.58s），联动 19 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Courtroom Final Verdict Twist (9:16)' (9:16, ~13.58s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_102_法庭红木庄重暖调_CourtroomMahoganyWarm.cube",
+    "intensity": 0.6
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_15_突发快讯几何光带横扫_FlashRibbonWipe_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_31_新闻快讯红白极速斜切条_BreakingNewsSlashBars_9x16.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_171_红木豪宅书房图书馆空镜_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_03_黑金流光脉冲重击套件_BlackGoldPulseHit_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_04_noir_interrogation_room_9x16.png",
+      "duration": 2.8,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_19_上下弹性电影宽银幕开合遮罩_ElasticCinemaBandOpen_9x16_4s.mp4",
+        "duration": 0.9
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_24_fountain_pen_blank_parchment_9x16.png",
+      "duration": 2.8,
+      "ken_burns": "pan_up",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_11_法庭冷峻悬念转场定版卡_CourtroomTensionCard_9x16_3.5s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_14_竖屏百叶窗午后斜影前景_VenetianSlatsVert_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 6.5,
+      "opacity": 0.75,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_05_突发新闻绯红强调条_BreakingCrimsonRibbon_9x16.webm",
+      "mode": "auto",
+      "start": 3.2,
+      "end": 7.2,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_15_三要点极简清单展板_ThreePointChecklistReveal_9x16.webm",
+      "mode": "auto",
+      "start": 7.0,
+      "end": 11.0,
+      "opacity": 0.95
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_09_高感电影彩色乳剂噪点颗粒_HighISOChromaGrain_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.58,
+      "opacity": 0.2,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_02_法庭庭审悬疑人声槽混音_CourtroomTensionVoiceBed_60s.wav",
+      "gain_db": -1.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav",
+      "gain_db": -7.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_28_courthouse_marble_hallway_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_06_法庭木槌双击落锤_CourtroomGavelDoubleSlam.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -8.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_06_惊悚不协和音膨胀_HorrorDissonanceSwell_2s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_05_钢笔尖纸面刮擦书写_FountainPenNibScratch.wav",
+        "at": 9.0,
+        "align_peak": false,
+        "gain_db": -10.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_04_精装硬壳书猛合_HardcoverSlamShut.wav",
+        "at": 11.2,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_40_权威新闻室低鼓与钟声标识_AuthorityNewsroomLowTomBellSignature.wav",
+        "at": 12.28,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_07_悬疑惊悚红黑冲击标题_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.32,
+        "style": "Main",
+        "text": "突发 · 终审今日开庭"
+      },
+      {
+        "start": 3.67,
+        "end": 6.59,
+        "style": "Main",
+        "text": "红木书房 · 三条疑点"
+      },
+      {
+        "start": 6.94,
+        "end": 9.86,
+        "style": "Main",
+        "text": "一纸证词 · 全盘反转"
+      },
+      {
+        "start": 10.21,
+        "end": 13.13,
+        "style": "Main",
+        "text": "判决结果 · 下集公布"
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_44_json",
+  "file_name": "preset_44_高奢珠宝香槟金极细_9x16.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_44_高奢珠宝香槟金极细_9x16.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「高奢珠宝香槟金极细字幕（9:16 竖屏）」（slug: luxury_jewelry_champagne_hairline），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'luxury_jewelry_champagne_hairline' (Luxury Jewelry Champagne-Gold Hairline Subtitle (9:16)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_44_高奢珠宝香槟金极细_9x16.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "适配高级珠宝、腕表微距与奢侈品竖屏短片，香槟金纤细宋体配 1.5px 极细描边与宽字距收束动效，呈现轻盈克制的高级感。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["高奢珠宝", "香槟金细线", "优雅极简", "精品质感"],
+  "scene_tags": ["样式规范", "9:16", "luxury_jewelry_champagne_hairline"],
+  "genre_fit": ["高奢珠宝", "腕表微距", "美妆品牌片", "精品商业TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_44_高奢珠宝香槟金极细_9x16.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1803,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "高奢珠宝香槟金极细字幕（9:16 竖屏）",
+    "preset_id": "preset_44",
+    "slug": "luxury_jewelry_champagne_hairline",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "typography": {
+      "font_primary": "Songti SC",
+      "font_fallbacks": ["Hiragino Sans GB", "STHeiti Medium"],
+      "font_size_px": 48,
+      "sub_font_size_px": 28,
+      "bold": false,
+      "letter_spacing_px": 10
+    },
+    "colors": {
+      "primary_hex": "#E5C78A",
+      "secondary_hex": "#F8F4ED",
+      "outline_hex": "#201610CC",
+      "shadow_hex": "#100B0899"
+    },
+    "recommended_genres": ["高奢珠宝", "腕表微距", "美妆品牌片", "精品商业TVC"]
+  }
+}

@@ -1,0 +1,116 @@
+{
+	Tools = ordered() {
+		Golden3sCountdownRing = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "HookBasePipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "OuterRingMask", Source = "Center", Name = "Ring Position (X,Y)" },
+				Input2 = InstanceInput { SourceOp = "OuterRingMask", Source = "Width", Name = "Ring Diameter", Default = 0.24 },
+				Input3 = InstanceInput { SourceOp = "OuterRingMask", Source = "BorderWidth", Name = "Ring Stroke Thickness", Default = 0.012 },
+				Input4 = InstanceInput { SourceOp = "GoldSweepXform", Source = "Angle", Name = "Sweep Rotation Angle", Default = 0.0 },
+				Input5 = InstanceInput { SourceOp = "GoldRingGlow", Source = "Gain", Name = "Golden Halo Glow", Default = 1.65 },
+				Input6 = InstanceInput { SourceOp = "RingFinalComp", Source = "Blend", Name = "Master Ring Opacity", Default = 0.95 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "RingFinalComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				HookBasePipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 100, 82 } },
+				},
+				TrackRingMask = EllipseMask {
+					Inputs = {
+						Center = Input { Expression = "OuterRingMask.Center" },
+						Width = Input { Expression = "OuterRingMask.Width" },
+						Height = Input { Expression = "OuterRingMask.Width * 1.7778" },
+						Solid = Input { Value = 0 },
+						BorderWidth = Input { Expression = "OuterRingMask.BorderWidth * 0.6" },
+						SoftEdge = Input { Value = 0.002 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 200 } },
+				},
+				TrackRingColor = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "TrackRingMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.25 },
+						TopLeftGreen = Input { Value = 0.20 },
+						TopLeftBlue = Input { Value = 0.12 },
+						TopLeftAlpha = Input { Value = 0.55 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 430, 200 } },
+				},
+				OuterRingMask = EllipseMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 0.24 },
+						Height = Input { Expression = "Width * 1.7778" },
+						Solid = Input { Value = 0 },
+						BorderWidth = Input { Value = 0.012 },
+						SoftEdge = Input { Value = 0.0015 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 320 } },
+				},
+				GoldArcGradient = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "OuterRingMask", Source = "Mask" },
+						Type = Input { Value = FuID { "Gradient" } },
+						GradientType = Input { Value = FuID { "Angle" } },
+						Start = Input { Expression = "OuterRingMask.Center" },
+						End = Input { Value = { 0.5, 0.85 } },
+						Gradient = Input {
+							Value = Gradient {
+								Colors = {
+									[0.0] = { 1.0, 0.88, 0.45, 1.0 },
+									[0.55] = { 0.92, 0.65, 0.16, 1.0 },
+									[1.0] = { 0.35, 0.18, 0.02, 0.0 },
+								},
+							},
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 430, 320 } },
+				},
+				GoldSweepXform = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "GoldArcGradient", Source = "Output" },
+						Pivot = Input { Expression = "OuterRingMask.Center" },
+						Angle = Input {
+							Value = 0.0,
+							Expression = "-(time * 12.0)",
+						},
+						Size = Input {
+							Value = 1.0,
+							Expression = "1.0 + 0.025*sin(time*0.21)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 610, 320 } },
+				},
+				GoldRingGlow = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "GoldSweepXform", Source = "Output" },
+						Threshold = Input { Value = 0.25 },
+						Gain = Input { Value = 1.65 },
+						XGlowSize = Input { Value = 14.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 780, 320 } },
+				},
+				TrackMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "HookBasePipe", Source = "Output" },
+						Foreground = Input { SourceOp = "TrackRingColor", Source = "Output" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 780, 82 } },
+				},
+				RingFinalComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "TrackMerge", Source = "Output" },
+						Foreground = Input { SourceOp = "GoldRingGlow", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.95 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 960, 82 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "Golden3sCountdownRing",
+}

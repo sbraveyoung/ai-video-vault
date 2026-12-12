@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_nat_33",
+  "file_name": "nat_33_赛博纯白未来实验室走廊_16x9.png",
+  "relative_path": "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_33_赛博纯白未来实验室走廊_16x9.png",
+  "category": "01_images_图片素材",
+  "subcategory": "nature_scenery_自然风光与通用空镜",
+  "asset_type": "image_backdrop",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "高清无人物自然与氛围空镜底图「赛博纯白未来实验室走廊」（1920x1080 / 16:9），实测偏冷色调、高明度通透（平均亮度 188.0，主色 #B8C7CD/#A3B5BC/#81959C）。无人空镜，适合人工智能科普、前沿科技评测横屏背景。",
+  "summary_en": "Clean no-people 1920x1080 (16:9) establishing backdrop depicting cyberpunk neon, high-tech; cool color balance, mean luma 188.0, dominant colors #B8C7CD/#A3B5BC/#81959C.",
+  "ai_director_notes_zh": "定场空镜/I2V 首帧底图：建议以 1.0→1.10x 缓推 Ken Burns 动效生成 4–6s 动态镜头，搭配同类环境底噪与轻度 LUT 统一影调；画面偏亮，叠加白色字幕前请配合暗场渐变遮罩（如 ui_14/ui_21）保证可读性。",
+  "when_to_use_zh": "无人空镜，适合人工智能科普、前沿科技评测横屏背景",
+  "avoid_when_zh": "严禁直接拉伸适配9:16 竖屏（需改选对应比例素材或等比中心裁切）；切勿在静止不加微动的情况下长时停留超过 3 秒以免显得呆板。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "establishing_shot",
+  "mood_tags": ["赛博炫酷", "专业理性", "电影氛围", "高质构图", "情绪铺垫"],
+  "scene_tags": ["未来都市", "科技视觉", "定场空镜", "16:9底图", "I2V首帧"],
+  "genre_fit": ["wechat_mid_16x9", "bilibili_16x9", "youtube_16x9", "documentary_16x9", "tech_scifi"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 5 -i '01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_33_赛博纯白未来实验室走廊_16x9.png' -vf \"scale=2208:1242,zoompan=z='min(zoom+0.0008,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1920x1080:fps=30,format=yuv420p\" -c:v libx264 -crf 18 out_clip.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1853203,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGB",
+    "dominant_hex_colors": ["#B8C7CD", "#A3B5BC", "#81959C", "#DCECF0"],
+    "mean_luma": 188.0,
+    "color_temp_feel": "cool"
+  }
+}

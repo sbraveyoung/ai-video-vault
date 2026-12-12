@@ -1,0 +1,55 @@
+# OS & editor junk
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build, render & verification scratch outputs
+*.receipt.json
+*_contact_sheet.png
+*.tmp
+*.bak
+*.log
+dist/
+build/
+shards_out/
+
+# Heavy binary media (distributed via scripts/fetch_media_shards.py & media_shards_manifest.json)
+# Keeps the Git repository compact (< 60 MB: code, engines, recipes, docs, 5,240+ .meta.json & indexes).
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.glb
+*.gltf
+*.obj
+*.mtl
+*.cube
+*.ttf
+*.otf
+*.tar.gz
+*.zip
+
+# Keep lightweight visual hub overview image tracked in Git
+!preview_hub/overview.png

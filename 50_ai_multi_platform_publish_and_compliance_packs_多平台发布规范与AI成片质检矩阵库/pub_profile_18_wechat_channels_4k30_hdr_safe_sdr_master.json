@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "pub_profile_18_wechat_channels_4k30_hdr_safe_sdr_master",
+  "platform": "wechat_channels",
+  "platform_zh": "微信视频号（4K30 SDR 安全母版）",
+  "title_zh": "微信视频号 16:9 4K30 HDR-Safe SDR 防色偏交付母版",
+  "title_en": "WeChat Video Channels 16:9 4K30 HDR-Safe SDR BT.709 Master",
+  "use_case_zh": "4K 建筑/风光/高奢精品横屏交付，强制线性光映射至 BT.709 TV Range 杜绝视频号二压发灰过曝",
+  "use_case_en": "4K30 horizontal master with strict BT.709 TV SDR hygiene preventing WeChat HDR washout",
+  "resolution": {
+    "width": 3840,
+    "height": 2160,
+    "aspect_ratio": "16:9"
+  },
+  "fps": 30,
+  "fps_mode": "cfr",
+  "container": "mp4",
+  "faststart": true,
+  "codec": "h264",
+  "encoder": "libx264",
+  "codec_profile": "high",
+  "codec_level": "5.1",
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_trc": "bt709",
+  "color_range": "tv",
+  "rate_control": {
+    "mode": "crf_capped_vbv",
+    "crf": 17,
+    "preset": "slow"
+  },
+  "target_video_bitrate_kbps": 28000,
+  "maxrate_kbps": 42000,
+  "bufsize_kbps": 84000,
+  "gop": {
+    "keyint_frames": 60,
+    "min_keyint_frames": 30,
+    "keyint_sec": 2.0,
+    "closed_gop": true,
+    "bframes": 2
+  },
+  "audio_codec": "aac",
+  "audio_profile": "LC",
+  "audio_sr_hz": 48000,
+  "audio_channels": 2,
+  "audio_bitrate_kbps": 256,
+  "target_lufs": -16.0,
+  "lufs_tolerance_lu": 1.0,
+  "true_peak_dbtp": -1.5,
+  "lra_max_lu": 12,
+  "min_duration_sec": 3,
+  "max_duration_sec": 3600,
+  "max_file_size_mb": 4096,
+  "active_image_bbox_px": null,
+  "ui_safe_bbox_px": [
+    192,
+    144,
+    3456,
+    1728
+  ],
+  "ui_danger_zones_px": [
+    {
+      "label": "bottom_player_bar",
+      "bbox": [
+        0,
+        1872,
+        3840,
+        288
+      ]
+    },
+    {
+      "label": "top_title_bar",
+      "bbox": [
+        0,
+        0,
+        3840,
+        144
+      ]
+    }
+  ],
+  "safezone_guide_assets": [
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_05_微信视频号16比9横屏安全区_WeChatChannels_16x9.png",
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_06_微信视频号4比3横屏封面裁切参考_WeChat4x3Crop_16x9.png"
+  ],
+  "cover_spec": {
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "format": "jpg",
+    "max_kb": 2048,
+    "title_safe_bbox_px": [
+      240,
+      120,
+      1440,
+      840
+    ],
+    "secondary_crops": [
+      {
+        "label": "wechat_feed_4x3",
+        "bbox": [
+          240,
+          0,
+          1440,
+          1080
+        ]
+      }
+    ],
+    "frame_template_assets": [
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_40_高奢极简白金画刊边框_LuxuryWhiteGold_16x9.png",
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_44_纪录片哑光板岩暗角边框_DocumentaryMatteSlate_16x9.png"
+    ],
+    "min_title_px": 56
+  },
+  "subtitle_policy": {
+    "preferred": "hard_burn_ass",
+    "font_px": 96,
+    "max_chars_per_line_zh": 20,
+    "max_lines": 2,
+    "baseline_y_px": 1820,
+    "outline_px": 4,
+    "notes_zh": "4K 横屏信息流需兼容公众号嵌入与朋友圈转发，硬烧清晰细衬线/无衬线字幕并确保封面居中 4:3 无裁切。"
+  },
+  "title_spec": {
+    "max_chars_zh": 1000,
+    "max_chars_en": 1000,
+    "max_hashtags": 5,
+    "recommended_chars_zh": 28
+  },
+  "chapter_spec": {
+    "supported": true,
+    "format": "MM:SS 标题",
+    "first_timestamp": "00:00",
+    "min_chapters": 2,
+    "min_chapter_sec": 10,
+    "notes_zh": "支持在视频号创作者后台添加时间分段标记。"
+  },
+  "qc_thresholds": {
+    "bitrate_ceiling_kbps": 52000,
+    "bitrate_floor_kbps": 12000,
+    "fps_tolerance": 0.02,
+    "max_keyint_sec": 2.15,
+    "require_faststart": true,
+    "require_bt709_tv": true,
+    "reject_full_range_yuvj": true
+  },
+  "compliance": {
+    "contains_people_allowed": false,
+    "contains_vocals_in_library_assets": false,
+    "zero_copyright_audio_required": true,
+    "no_fake_brand_or_efficacy_claims": true,
+    "ai_generated_label_required": true
+  },
+  "ffmpeg_args": [
+    "-c:v",
+    "libx264",
+    "-profile:v",
+    "high",
+    "-level:v",
+    "5.1",
+    "-preset",
+    "slow",
+    "-crf",
+    "17",
+    "-maxrate",
+    "42000k",
+    "-bufsize",
+    "84000k",
+    "-g",
+    "60",
+    "-keyint_min",
+    "30",
+    "-bf",
+    "2",
+    "-flags",
+    "+cgop",
+    "-pix_fmt",
+    "yuv420p",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-colorspace",
+    "bt709",
+    "-color_range",
+    "tv",
+    "-r",
+    "30",
+    "-fps_mode",
+    "cfr",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "256k",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    "-movflags",
+    "+faststart"
+  ],
+  "ffmpeg_vf_reference": "scale=3840:2160:force_original_aspect_ratio=increase:flags=lanczos,crop=3840:2160,setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+  "ffmpeg_af_single_pass_reference": "loudnorm=I=-16.0:TP=-1.5:LRA=12,aresample=48000",
+  "ffmpeg_cmd_example": "/opt/homebrew/bin/ffmpeg -y -i master_sdr.mp4 -vf \"scale=3840:2160:force_original_aspect_ratio=increase:flags=lanczos,crop=3840:2160,setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709\" -af \"loudnorm=I=-16.0:TP=-1.5:LRA=12,aresample=48000\" -c:v libx264 -profile:v high -level:v 5.1 -preset slow -crf 17 -maxrate 42000k -bufsize 84000k -g 60 -keyint_min 30 -bf 2 -flags +cgop -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -r 30 -fps_mode cfr -c:a aac -b:a 256k -ar 48000 -ac 2 -movflags +faststart out_wechat_channels_4k30_sdr_master.mp4",
+  "notes_zh": "若源片为 HLG/PQ HDR，必须先按 pub_guide_22 执行 zscale+tonemap=mobius/hable 线性色调映射后再套用本档。",
+  "notes_en": "For HLG/PQ HDR inputs, apply linear-light zscale+tonemap from pub_guide_22 before encoding to this BT.709 SDR master.",
+  "disclaimer_zh": "平台规则动态调整：本档为本库内部交付基线（2026-12 复核），上传前以平台官方创作者后台实时说明为准；本文件不代表任何平台官方背书。",
+  "disclaimer_en": "House delivery baseline (reviewed 2026-12). Platform rules change; always confirm in the official creator console. Not endorsed by any platform."
+}

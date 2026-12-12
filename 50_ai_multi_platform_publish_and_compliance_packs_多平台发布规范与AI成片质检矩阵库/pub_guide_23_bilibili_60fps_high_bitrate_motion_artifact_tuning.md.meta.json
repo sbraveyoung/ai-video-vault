@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_23_md",
+  "file_name": "pub_guide_23_bilibili_60fps_high_bitrate_motion_artifact_tuning.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_23_bilibili_60fps_high_bitrate_motion_artifact_tuning.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "B 站 60fps 高动态画面码率与压缩伪影调优手册：aq-mode=3 暗部保真、sao=0 锐度保留、10-bit 防色带与 10 秒高熵切片预检法。",
+  "summary_en": "Bilibili 60fps high-bitrate motion artifact & banding tuning guide: aq-mode=3 shadow bit allocation, sao=0 sharpness retention, 10-bit HEVC, and 10s stress-slice testing.",
+  "ai_director_notes_zh": "核心章节：1. 60fps 高动态内容为什么在 B 站容易糊 / Why High-Motion 60fps Degrades / 2. 编码器细粒度抗伪影参数矩阵 / Anti-Artifact Encoder Matrix / 3. 1080p60 源升频至 4K 拿高码率档的边界规则 / 4K Upscale Trade-Off / 4. 实战 FFmpeg 抗伪影压制命令 / Ready-to-Run Tuning Commands / 4.1 1080p60 极限运动/粒子防糊档（libx264 `aq-mode 3` + 1s GOP）。含具体参数表、可直接执行的 FFmpeg/Python CLI 命令、验收清单与排坑指引，可与同目录 pub_profile_*.json 及 4 个自动化 CLI 配套调用。",
+  "when_to_use_zh": "压制 B 站 1080p60/4K 高密度粒子、夜景渐变或 3D 渲染画面，防止二压糊屏与暗部色带时查阅。",
+  "avoid_when_zh": "本文件为发布与质检规范手册，不含媒体素材；各平台后台规则会动态调整，上传前请以官方实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["哔哩哔哩", "60fps高动态", "编码调优"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_23_bilibili_60fps_high_bitrate_motion_artifact_tuning.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6976,
+    "line_count": 97,
+    "char_count": 4796,
+    "heading_count": 13,
+    "title": "Pub Guide 23 — B 站 60fps 高动态画面码率与压缩伪影调优手册",
+    "top_headings": [
+      "Pub Guide 23 — B 站 60fps 高动态画面码率与压缩伪影调优手册",
+      "Bilibili 60fps High-Bitrate Motion Artifact & Banding Tuning Guide",
+      "1. 60fps 高动态内容为什么在 B 站容易糊 / Why High-Motion 60fps Degrades",
+      "2. 编码器细粒度抗伪影参数矩阵 / Anti-Artifact Encoder Matrix",
+      "3. 1080p60 源升频至 4K 拿高码率档的边界规则 / 4K Upscale Trade-Off",
+      "4. 实战 FFmpeg 抗伪影压制命令 / Ready-to-Run Tuning Commands",
+      "4.1 1080p60 极限运动/粒子防糊档（libx264 `aq-mode 3` + 1s GOP）",
+      "4.2 4K30 HEVC 10-bit 暗部防断层档（对应 `pub_profile_23`）"
+    ],
+    "table_rows": 9,
+    "code_blocks": 3,
+    "language": "zh-Hans+en"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_09_9x16_ass_75a2",
+  "file_name": "preset_09_极简磨砂白条_9x16.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_09_极简磨砂白条_9x16.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「极简磨砂白条」，画布 1080x1920，含 2 套样式（主字体 PingFang SC 58px）与 3 条示例对白。",
+  "summary_en": "ASS kinetic subtitle preset (preset_09_极简磨砂白条_9x16), PlayRes 1080x1920, 2 styles (PingFang SC 58px), 3 sample lines.",
+  "ai_director_notes_zh": "标题说明：Universal Kinetic Subtitle Preset: 极简磨砂白条字幕（9:16 竖屏）。支持直接替换 [Events] 对白或用 16_/tools/srt_to_ass_kinetic_upgrader.py 批量升级任意 SRT。",
+  "when_to_use_zh": "需要用 FFmpeg 硬件/软件烧录「极简磨砂白条」高辨识度描边或动态字效时直接调用。",
+  "avoid_when_zh": "烧录前确保目标视频分辨率与 PlayRes 比例一致（9:16 或 16:9），且本机已安装对应中文字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["字幕排版", "视觉强调"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"ass='12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_09_极简磨砂白条_9x16.ass'\" -c:v libx264 -pix_fmt yuv420p -c:a copy sub_burned.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1209,
+    "comment_title": "Universal Kinetic Subtitle Preset: 极简磨砂白条字幕（9:16 竖屏）",
+    "play_res_x": 1080,
+    "play_res_y": 1920,
+    "style_count": 2,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "PingFang SC",
+        "fontsize": "58",
+        "primary_colour": "&H00241E1A",
+        "outline_colour": "&H00FAF5F2",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "PingFang SC",
+        "fontsize": "46",
+        "primary_colour": "&H0056463A",
+        "outline_colour": "&H00FAF5F2",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 3
+  }
+}

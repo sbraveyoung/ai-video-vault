@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_39",
+  "file_name": "shader_39_tilt_shift_miniature_depth_blur.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_39_tilt_shift_miniature_depth_blur.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「移轴微缩景观景深模糊」（shader_39_tilt_shift_miniature_depth_blur.glsl）：可旋转沙姆定律倾斜焦平面距离场，配合 24 采样黄金角螺旋散景与微缩模型饱和度增强。 暴露 8 个 Uniform（sampler2D u_tex, vec2 u_resolution, float u_time, float u_focus_y, float u_band_width, float u_tilt_deg, float u_max_blur, float u_vibrance）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Tilt-Shift Miniature Depth Blur' (shader_39_tilt_shift_miniature_depth_blur.glsl): Rotatable Scheimpflug planar focal band driving a 24-tap Vogel golden-angle bokeh spiral with miniature diorama vibrance punch. Exposes 8 uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_focus_y, float u_band_width, float u_tilt_deg, float u_max_blur, float u_vibrance.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「移轴微缩景观景深模糊」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["微缩童话", "浅景深", "GPU着色器", "精致模型"],
+  "scene_tags": ["城市航拍", "延时街景", "微缩景观", "移轴", "微缩模型", "景深散景", "焦平面", "tilt-shift", "miniature", "bokeh", "depth-blur"],
+  "genre_fit": ["城市宣传", "延时摄影", "创意科普"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_39_tilt_shift_miniature_depth_blur.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_focus_y, float u_band_width, float u_tilt_deg, float u_max_blur, float u_vibrance"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3783,
+    "line_count": 91,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_39: Tilt-Shift Miniature Depth Blur (移轴微缩景观景深模糊) | Algorithm: Rotatable planar Scheimpflug focal band computing signed circle-",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2 u_resolution",
+      "float u_time",
+      "float u_focus_y",
+      "float u_band_width",
+      "float u_tilt_deg",
+      "float u_max_blur",
+      "float u_vibrance"
+    ],
+    "uniform_count": 8,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

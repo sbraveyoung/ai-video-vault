@@ -1,0 +1,253 @@
+{
+  "last_node_id": 17,
+  "last_link_id": 24,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 60],
+      "size": [370, 58],
+      "title": "Mac MPS 推荐：Flux.1-Dev GGUF Q6_K",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Flux/flux1-dev-Q6_K.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "DualCLIPLoader",
+      "pos": [40, 155],
+      "size": [370, 106],
+      "properties": {"Node name for S&R": "DualCLIPLoader"},
+      "widgets_values": ["clip_l.safetensors", "t5xxl_fp16.safetensors", "flux"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [2, 3], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [40, 295],
+      "size": [370, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["ae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [4, 5, 6, 19], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "ControlNetLoader",
+      "pos": [40, 390],
+      "size": [370, 58],
+      "title": "ControlNet-1: Depth 锁定建筑体块纵深",
+      "properties": {"Node name for S&R": "ControlNetLoader"},
+      "widgets_values": ["Flux/flux-depth-controlnet-v3.safetensors"],
+      "outputs": [{"name": "CONTROL_NET", "type": "CONTROL_NET", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "ControlNetLoader",
+      "pos": [40, 480],
+      "size": [370, 58],
+      "title": "ControlNet-2: Canny 锁定建筑窗框与屋脊轮廓",
+      "properties": {"Node name for S&R": "ControlNetLoader"},
+      "widgets_values": ["Flux/flux-canny-controlnet-v3.safetensors"],
+      "outputs": [{"name": "CONTROL_NET", "type": "CONTROL_NET", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "LoadImage",
+      "pos": [40, 575],
+      "size": [340, 200],
+      "title": "输入夏日建筑空镜原图 (Summer Reference)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["38_era_period_drama_sets_年代剧与民国古风实景空镜/era_06_misty_jiangnan_stone_arch_bridge_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [9], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 7,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [430, 610],
+      "size": [260, 82],
+      "title": "统一缩放至 1.0MP 保障双 ControlNet 像素对齐",
+      "properties": {"Node name for S&R": "ImageScaleToTotalPixels"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 9}],
+      "widgets_values": ["lanczos", 1.0],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [10, 11, 12], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "DepthAnythingV2Preprocessor",
+      "pos": [730, 460],
+      "size": [280, 98],
+      "properties": {"Node name for S&R": "DepthAnythingV2Preprocessor"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 10}],
+      "widgets_values": ["depth_anything_v2_vitl.pth", 1024],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "Canny",
+      "pos": [730, 595],
+      "size": [260, 82],
+      "title": "Canny 建筑边缘线提取 (low=0.14, high=0.38)",
+      "properties": {"Node name for S&R": "Canny"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 11}],
+      "widgets_values": [0.14, 0.38],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "CLIPTextEncodeFlux",
+      "pos": [450, 60],
+      "size": [440, 145],
+      "title": "正向季节转换提示词（盛夏 -> 凛冬覆雪同机位）",
+      "properties": {"Node name for S&R": "CLIPTextEncodeFlux"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 2}],
+      "widgets_values": [
+        "Same exact architecture in crisp winter snow, heavy snow blankets on tiled roofs, frozen stone steps, overcast winter blue light",
+        "Exact same architectural scene transformed from summer into silent mid-winter snowfall: thick powdery snow settled naturally on tiled eaves, stone arch balustrade, and bare willow branches, icicles hanging beneath wooden beams, cold slate-blue overcast winter atmosphere, crisp natural photography, strictly identical perspective and framing, zero people, zero footprints, zero text.",
+        3.6
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "CLIPTextEncode",
+      "pos": [450, 235],
+      "size": [440, 82],
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["green summer leaves, bright tropical sun, altered building geometry, people, animals, cars, text, watermark"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [16], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "ControlNetApplySD3",
+      "pos": [1050, 120],
+      "size": [270, 155],
+      "title": "串联 Stage 1: Depth (strength=0.65)",
+      "properties": {"Node name for S&R": "ControlNetApplySD3"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 15},
+        {"name": "negative", "type": "CONDITIONING", "link": 16},
+        {"name": "control_net", "type": "CONTROL_NET", "link": 7},
+        {"name": "vae", "type": "VAE", "link": 4},
+        {"name": "image", "type": "IMAGE", "link": 13}
+      ],
+      "widgets_values": [0.65, 0.0, 0.72],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [17], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [18], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 13,
+      "type": "ControlNetApplySD3",
+      "pos": [1360, 120],
+      "size": [270, 155],
+      "title": "串联 Stage 2: Canny (strength=0.52)",
+      "properties": {"Node name for S&R": "ControlNetApplySD3"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 17},
+        {"name": "negative", "type": "CONDITIONING", "link": 18},
+        {"name": "control_net", "type": "CONTROL_NET", "link": 8},
+        {"name": "vae", "type": "VAE", "link": 5},
+        {"name": "image", "type": "IMAGE", "link": 14}
+      ],
+      "widgets_values": [0.52, 0.0, 0.65],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [20], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [21], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 14,
+      "type": "VAEEncode",
+      "pos": [1050, 340],
+      "size": [220, 50],
+      "properties": {"Node name for S&R": "VAEEncode"},
+      "inputs": [
+        {"name": "pixels", "type": "IMAGE", "link": 12},
+        {"name": "vae", "type": "VAE", "link": 6}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [22], "slot_index": 0}]
+    },
+    {
+      "id": 15,
+      "type": "KSampler",
+      "pos": [1680, 60],
+      "size": [320, 262],
+      "title": "重绘降噪 (denoise=0.82 保留空间布局)",
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 20},
+        {"name": "negative", "type": "CONDITIONING", "link": 21},
+        {"name": "latent_image", "type": "LATENT", "link": 22}
+      ],
+      "widgets_values": [30741928, "randomize", 28, 1.0, "euler", "simple", 0.82],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [23], "slot_index": 0}]
+    },
+    {
+      "id": 16,
+      "type": "VAEDecodeTiled",
+      "pos": [2040, 60],
+      "size": [250, 150],
+      "properties": {"Node name for S&R": "VAEDecodeTiled"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 23},
+        {"name": "vae", "type": "VAE", "link": 19}
+      ],
+      "widgets_values": [512, 64, 64, 8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [24], "slot_index": 0}]
+    },
+    {
+      "id": 17,
+      "type": "SaveImage",
+      "pos": [2330, 60],
+      "size": [320, 260],
+      "title": "保存同机位冬季对照图（可直供 18_/wf_25）",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 24}],
+      "widgets_values": ["mac_mps_multicontrolnet_summer_to_winter"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 15, 0, "MODEL"],
+    [2, 2, 0, 10, 0, "CLIP"],
+    [3, 2, 0, 11, 0, "CLIP"],
+    [4, 3, 0, 12, 3, "VAE"],
+    [5, 3, 0, 13, 3, "VAE"],
+    [6, 3, 0, 14, 1, "VAE"],
+    [7, 4, 0, 12, 2, "CONTROL_NET"],
+    [8, 5, 0, 13, 2, "CONTROL_NET"],
+    [9, 6, 0, 7, 0, "IMAGE"],
+    [10, 7, 0, 8, 0, "IMAGE"],
+    [11, 7, 0, 9, 0, "IMAGE"],
+    [12, 7, 0, 14, 0, "IMAGE"],
+    [13, 8, 0, 12, 4, "IMAGE"],
+    [14, 9, 0, 13, 4, "IMAGE"],
+    [15, 10, 0, 12, 0, "CONDITIONING"],
+    [16, 11, 0, 12, 1, "CONDITIONING"],
+    [17, 12, 0, 13, 0, "CONDITIONING"],
+    [18, 12, 1, 13, 1, "CONDITIONING"],
+    [19, 3, 0, 16, 1, "VAE"],
+    [20, 13, 0, 15, 1, "CONDITIONING"],
+    [21, 13, 1, 15, 2, "CONDITIONING"],
+    [22, 14, 0, 15, 3, "LATENT"],
+    [23, 15, 0, 16, 0, "LATENT"],
+    [24, 16, 0, 17, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_30 Mac Apple Silicon (MPS) 双 ControlNet (Depth+Canny) 建筑盛夏转寒冬季节转换工作流",
+      "bounding": [20, 15, 2660, 780],
+      "color": "#2d5a7b"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Dual-stage ControlNet (Depth 0.65 + Canny 0.52) architectural Summer-to-Winter season swap workflow on Apple Silicon MPS. Preserves pixel-aligned geometry so output pairs directly with source for FL2V transitions."
+  },
+  "version": 0.4
+}

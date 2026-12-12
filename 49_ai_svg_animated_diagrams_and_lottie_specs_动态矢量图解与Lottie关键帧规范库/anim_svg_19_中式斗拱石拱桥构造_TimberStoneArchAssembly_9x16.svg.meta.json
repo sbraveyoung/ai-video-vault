@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_19_timberstonearchassembly_9x16",
+  "file_name": "anim_svg_19_中式斗拱石拱桥构造_TimberStoneArchAssembly_9x16.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_19_中式斗拱石拱桥构造_TimberStoneArchAssembly_9x16.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「中式斗拱与石拱桥装配构造图解」（9:16 竖屏，viewBox `0 0 1080 1920`），含 30 个原生 SMIL 动画节点与 27 个矢量图元。上下双区拆解中国古建力学：上部逐层落位组装朱红斗拱与飞檐屋顶，下部展示木拱架支撑下九块石拱券与鎏金拱顶石合龙全过程。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Classical Chinese Timber & Stone Arch Assembly Diagram' (9:16 vertical, viewBox '0 0 1080 1920', 30 SMIL animation elements, 27 vector primitives). Dual-section Chinese architectural diagram assembling layered timber dougong brackets and eaves above a 9-voussoir stone arch locked by a golden keystone.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1080 1920`，30 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 9:16 主轨。",
+  "when_to_use_zh": "用于中国古建科普、榫卯斗拱力学、桥梁工程史、非遗文化纪录片与东方建筑美学解说。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "animated_architecture_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "东方匠心", "古建力学", "沉稳典雅", "结构清晰"],
+  "scene_tags": ["古建科普", "工程力学", "文化纪录片", "历史遗产", "9:16 竖屏包装"],
+  "genre_fit": ["文化纪录片", "硬核科普", "国风历史", "建筑解读"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_9x16.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1080:1920[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_19.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8293,
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "animation_element_count": 30,
+    "smil_tag_breakdown": {
+      "animate": 17,
+      "animateTransform": 13,
+      "animateMotion": 0
+    },
+    "vector_element_count": 27,
+    "total_xml_nodes": 96,
+    "dominant_hex_colors": ["#44403C", "#FCD34D", "#C2410C", "#7C2D12", "#2F855A", "#1C4532"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

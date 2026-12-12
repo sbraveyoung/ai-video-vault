@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_25_export_active_comp_cutlist_to_26_edit_json",
+  "file_name": "ae_25_export_active_comp_cutlist_to_26_edit_json.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_25_export_active_comp_cutlist_to_26_edit_json.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_25_export_active_comp_cutlist_to_26_edit_json.jsx`（严格 ES3/ES5，内置零依赖 ES3 JSON 序列化器）：与 ae_20 构成完整双向闭环，扫描当前 AE 合成主镜头、Ken Burns 缩放、混合模式叠层、BGM/环境音/SFX 与文字字幕层，一键反向导出标准 26_ `.edit.json` Schema v1.0 配方。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5 with built-in ES3 JSON serializer) closing the bidirectional loop with ae_20 by scanning active comp shots, Ken Burns scale ramps, blend overlays, audio tracks, and text layers to export a compliant category 26_ .edit.json Schema v1.0 cut-list.",
+  "ai_director_notes_zh": "自带纯 ES3 编写的 stringifyEs3 序列化函数，无需旧版 ExtendScript 宿主补丁 JSON.stringify；人工剪辑师在 AE 调好爆款节奏后导出 .edit.json，即可交由 26_/ai_timeline_renderer.py 批量换料自动渲染。",
+  "when_to_use_zh": "将 AE 内手工精修完成的样板工程沉淀为可复用 26_ 声明式 .edit.json 剪辑配方供自动化批产调用时运行。",
+  "avoid_when_zh": "合成内引用的媒体文件需位于所选素材库根目录下才能自动剥离为相对路径；外部绝对路径会被原样保留。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["双向闭环", "模板沉淀", "AI人机协同", "工程规范"],
+  "scene_tags": [
+    "工程导配方",
+    "AE转FFmpeg",
+    "Schema导出",
+    "批量复刻",
+    "After Effects",
+    "ExtendScript",
+    "导出edit_json",
+    "26_双向闭环",
+    "Schema v1.0",
+    "剪辑配方沉淀",
+    "export edit.json",
+    "cutlist exporter",
+    "category 26 schema v1.0",
+    "bidirectional pipeline"
+  ],
+  "genre_fit": ["AI剪辑管线", "模板化批量生产", "影视后期", "全流程自动化"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_25_export_active_comp_cutlist_to_26_edit_json.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 9875,
+    "line_count": 279,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库",
+    "functions": ["escapeJsonString", "stringifyEs3", "normalizePath", "makeRelativePath", "detectKenBurns", "sanitizeSlug", "exportCompToEditJson"]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_16_parallaxsubtlecameradrift_setting_1848",
+  "file_name": "fusion_16_视差微距镜头漂移_ParallaxSubtleCameraDrift.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_16_视差微距镜头漂移_ParallaxSubtleCameraDrift.setting",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 节点宏 `ParallaxSubtleCameraDrift`（「视差微距镜头漂移」），开放 3 个可调参数：Overscan Scale, Micro Tilt (Deg), Enable Motion Blur。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'ParallaxSubtleCameraDrift' (Parallax Subtle Camera Drift) exposing parameters: Overscan Scale, Micro Tilt (Deg), Enable Motion Blur.",
+  "ai_director_notes_zh": "内部节点拓扑包含：DriftTransform。拖拽至 Fusion 节点图或放入 Edit/Effects 模板目录即可在剪辑页直接调参。",
+  "when_to_use_zh": "在达芬奇（DaVinci Resolve）后期调色或包装流程中快速套用「视差微距镜头漂移」效果时加载。",
+  "avoid_when_zh": "本文件为 DaVinci Resolve Fusion 专用 Lua 表格宏，不适用于 Premiere/FFmpeg 直接解析。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_16_视差微距镜头漂移_ParallaxSubtleCameraDrift.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply macro 'ParallaxSubtleCameraDrift'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1314,
+    "line_count": 38,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "ParallaxSubtleCameraDrift",
+    "exposed_parameters": ["Overscan Scale", "Micro Tilt (Deg)", "Enable Motion Blur"],
+    "internal_nodes": ["DriftTransform"]
+  }
+}

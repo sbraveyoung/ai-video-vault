@@ -1,0 +1,224 @@
+{
+  "last_node_id": 15,
+  "last_link_id": 18,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [40, 120],
+      "size": [340, 210],
+      "title": "加载 38_ 年代/古风建筑实景空镜",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["38_era_period_drama_sets_年代剧与民国古风实景空镜/era_06_misty_jiangnan_stone_arch_bridge_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1, 2, 3, 4], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [40, 390],
+      "size": [340, 200],
+      "title": "加载 10_ 宣纸纤维微尘肌理底纹",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["10_textures_and_mattes_质感底纹与遮罩/tex_03_古风宣纸天然纤维肌理底纹_AntiqueXuanPaper_16x9.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [5], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [430, 410],
+      "size": [340, 190],
+      "title": "加载 39_ 纵向景深雾气衰减遮罩",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/depthmatte_03_纵向走廊景深聚焦带遮罩_VerticalCorridorDepthBand_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [6], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ImageLuminanceThreshold",
+      "pos": [440, 40],
+      "size": [270, 98],
+      "title": "提取檐下灯笼与水面暖色点光源 (>0.74)",
+      "properties": {"Node name for S&R": "ImageLuminanceThreshold"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 1}],
+      "widgets_values": [0.74, 0.14],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "ImageBlur",
+      "pos": [750, 40],
+      "size": [250, 82],
+      "title": "纸灯笼空气散射广域柔晕 (radius=26, sigma=11.0)",
+      "properties": {"Node name for S&R": "ImageBlur"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 7}],
+      "widgets_values": [26, 11.0],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "ImageColorBalance",
+      "pos": [1040, 40],
+      "size": [280, 120],
+      "title": "2700K 烛火琥珀灯笼光染 (R=1.18, G=0.78, B=0.32)",
+      "properties": {"Node name for S&R": "ImageColorBalance"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 8}],
+      "widgets_values": [1.18, 0.78, 0.32, 1.28],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "ImageColorBalance",
+      "pos": [440, 200],
+      "size": [280, 120],
+      "title": "青黛江南烟雨空气雾基底 (Teal Mist Haze)",
+      "properties": {"Node name for S&R": "ImageColorBalance"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 2}],
+      "widgets_values": [0.84, 0.96, 1.06, 1.15],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "ImageBlur",
+      "pos": [760, 210],
+      "size": [240, 82],
+      "title": "远景水汽雾幕平滑柔化 (radius=35, sigma=16.0)",
+      "properties": {"Node name for S&R": "ImageBlur"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 10}],
+      "widgets_values": [35, 16.0],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "ImageScaleToMatch",
+      "pos": [820, 410],
+      "size": [260, 82],
+      "title": "景深雾遮罩对齐建筑画幅",
+      "properties": {"Node name for S&R": "ImageScaleToMatch"},
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 6},
+        {"name": "reference", "type": "IMAGE", "link": 3}
+      ],
+      "widgets_values": ["bicubic"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "ImageToMask",
+      "pos": [1120, 410],
+      "size": [230, 82],
+      "title": "深度梯度转为远景雾强度蒙版",
+      "properties": {"Node name for S&R": "ImageToMask"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 12}],
+      "widgets_values": ["red"],
+      "outputs": [{"name": "MASK", "type": "MASK", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "ImageCompositeMasked",
+      "pos": [1390, 210],
+      "size": [290, 140],
+      "title": "分层叠合青黛水汽雾幕至远景建筑",
+      "properties": {"Node name for S&R": "ImageCompositeMasked"},
+      "inputs": [
+        {"name": "destination", "type": "IMAGE", "link": 4},
+        {"name": "source", "type": "IMAGE", "link": 11},
+        {"name": "mask", "type": "MASK", "link": 13}
+      ],
+      "widgets_values": [0, 0, false],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "ImageBlend",
+      "pos": [1720, 120],
+      "size": [260, 106],
+      "title": "Screen 叠加 2700K 纸灯笼雾中散射 (0.42)",
+      "properties": {"Node name for S&R": "ImageBlend"},
+      "inputs": [
+        {"name": "image1", "type": "IMAGE", "link": 14},
+        {"name": "image2", "type": "IMAGE", "link": 9}
+      ],
+      "widgets_values": [0.42, "screen"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "ImageScaleToMatch",
+      "pos": [1400, 410],
+      "size": [260, 82],
+      "title": "宣纸肌理匹配画幅防拉伸",
+      "properties": {"Node name for S&R": "ImageScaleToMatch"},
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 5},
+        {"name": "reference", "type": "IMAGE", "link": 4}
+      ],
+      "widgets_values": ["lanczos"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [16], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "ImageBlend",
+      "pos": [2020, 160],
+      "size": [260, 106],
+      "title": "SoftLight 轻柔融入宣纸墨韵纹理 (0.12)",
+      "properties": {"Node name for S&R": "ImageBlend"},
+      "inputs": [
+        {"name": "image1", "type": "IMAGE", "link": 15},
+        {"name": "image2", "type": "IMAGE", "link": 16}
+      ],
+      "widgets_values": [0.12, "soft_light"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [17, 18], "slot_index": 0}]
+    },
+    {
+      "id": 15,
+      "type": "SaveImage",
+      "pos": [2320, 140],
+      "size": [310, 250],
+      "title": "导出年代古风烟雨灯笼氛围定帧",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 17}],
+      "widgets_values": ["mac_mps_38_period_mist_lantern_atmo"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 4, 0, "IMAGE"],
+    [2, 1, 0, 7, 0, "IMAGE"],
+    [3, 1, 0, 9, 1, "IMAGE"],
+    [4, 1, 0, 11, 0, "IMAGE"],
+    [5, 2, 0, 13, 0, "IMAGE"],
+    [6, 3, 0, 9, 0, "IMAGE"],
+    [7, 4, 0, 5, 0, "IMAGE"],
+    [8, 5, 0, 6, 0, "IMAGE"],
+    [9, 6, 0, 12, 1, "IMAGE"],
+    [10, 7, 0, 8, 0, "IMAGE"],
+    [11, 8, 0, 11, 1, "IMAGE"],
+    [12, 9, 0, 10, 0, "IMAGE"],
+    [13, 10, 0, 11, 2, "MASK"],
+    [14, 11, 0, 12, 0, "IMAGE"],
+    [15, 12, 0, 14, 0, "IMAGE"],
+    [16, 13, 0, 14, 1, "IMAGE"],
+    [17, 14, 0, 15, 0, "IMAGE"],
+    [18, 1, 0, 13, 1, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_39 Mac MPS 38_ 年代与古风建筑实景青黛雾气+2700K灯笼大气散射工作流",
+      "bounding": [20, 10, 2630, 600],
+      "color": "#2f574b"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Apple Silicon MPS atmospheric finishing graph for category 38_ period architecture sets: injects depth-masked cool river mist, extracts highlights for 2700K warm lantern volumetric bloom, and weaves subtle category 10_ xuan-paper organic texture without humans."
+  },
+  "version": 0.4
+}

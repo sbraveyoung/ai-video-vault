@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_128",
+  "file_name": "studio_128_film_gate_weave_35mm_projector.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_128_film_gate_weave_35mm_projector.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl2_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 35mm 胶片放映室《Studio 128 · WebGL2 35mm 胶片片门抖动 / 齿孔画框与红光晕放映室 (WebM + PNG) · Film Gate Weave 35mm Projector》：以真实 24fps 机械步进实时模拟片门微抖（Gate Weave）、快门曝光闪烁、高光红橙通道光晕（Halation）、卤化银颗粒、垂直档案划痕与动态齿孔边框，支持拖入本地静帧或切换纯黑底叠层模式，直出 24fps WebM 与 PNG。",
+  "summary_en": "Zero-CDN offline WebGL2 film projector studio (Studio 128 · Film Gate Weave 35mm Projector): Authentic 24fps-stepped GLSL ES 3.00 simulation of 35mm gate weave, shutter exposure flicker, red-orange highlight halation, silver-halide grain, archival scratches, and animated film sprockets with local image drop or pure-black screen_blend overlay export.",
+  "ai_director_notes_zh": "内置 9 个机械与光学控件及 8 个操作按钮（含 35mm 影院标准、Super16 手摇、纯黑颗粒光晕叠层、70年代档案片 4 套预设），与 34_ 胶片颗粒光晕库互补，可按需导出黑底齿孔/划痕叠层 WebM。",
+  "when_to_use_zh": "需要为复古片头、回忆闪回段落或胶片质感短片生成真实 24fps 片门抖动与红光晕测试素材，或快速导出自定义强度的黑底胶片颗粒划痕叠层时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出 WebM/PNG，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["35mm胶片", "红通道光晕", "24fps片门抖动"],
+  "scene_tags": ["电影放映机模拟", "齿孔画框叠层", "复古颗粒划痕"],
+  "genre_fit": ["年代剧", "人文纪录片", "影视预告片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_128_film_gate_weave_35mm_projector.html' locally to export 24fps 35mm gate-weave & halation WebM/PNG (supports pure-black overlay mode)."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13109,
+    "line_count": 191,
+    "html_title": "Studio 128 · WebGL2 35mm 胶片片门抖动 / 齿孔画框与红光晕放映室 (WebM + PNG) · Film Gate Weave 35mm Projector",
+    "render_engine": "WebGL2 (GLSL ES 3.00)",
+    "zero_cdn_offline": true,
+    "control_input_count": 9,
+    "button_count": 8,
+    "sample_buttons": ["⏸ 暂停放映", "⬇ 导出胶片 PNG", "● 录制 6s 24fps WebM", "↺ 重置内建测光片", "35mm 影院标准放映", "Super16 手摇强抖动"],
+    "export_capabilities": ["6.0s 24fps 35mm Gate-Weave WebM", "High-Res Film Frame / Overlay PNG"]
+  }
+}

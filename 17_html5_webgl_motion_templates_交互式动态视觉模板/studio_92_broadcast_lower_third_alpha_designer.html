@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 92 · 广播级透明通道人名条/字幕条设计台 · Broadcast Lower-Third Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070a11;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#101726;border-bottom:1px solid #23324d;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#34d399}
+.bar{display:flex;gap:7px;flex-wrap:wrap}
+button,select,input{background:#182236;color:#e6eef8;border:1px solid #2b3e5e;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#34d399}
+button.primary{background:#059669;border-color:#34d399;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:310px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #23324d;background:#0c111e;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:8px}
+.val{color:#34d399;font-family:monospace;float:right}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas{border:1px solid #263654;border-radius:8px;max-width:100%;max-height:70vh}
+canvas.checker{background:repeating-conic-gradient(#1b2436 0% 25%,#121826 0% 50%) 50%/20px 20px}
+canvas.dark{background:#05080f}
+.meta-bar{width:100%;max-width:960px;background:#0e1627;border:1px solid #23344f;border-radius:8px;padding:8px 12px;font-family:monospace;font-size:11px;color:#a7f3d0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:920px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 92 · 广播级透明通道人名条 / 信息条设计台 (Exact BBox + Alpha WebM/PNG)</h1>
+  <div class="bar">
+    <button id="btnReplay">重播入场动效</button>
+    <button id="btnGuides">安全框显示: 开</button>
+    <button id="btnJson">导出 BBox JSON</button>
+    <button id="btnPng">导出透明 PNG</button>
+    <button id="btnRec" class="primary">录制透明 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>视觉主题 Theme (6 套专业包装)
+      <select id="theme">
+        <option value="news">新闻锐角 · News Slash</option>
+        <option value="cyber">科技全息 · Cyber HUD</option>
+        <option value="cinema">电影极简 · Cinema Bar</option>
+        <option value="ink">国风朱砂 · Ink Seal</option>
+        <option value="finance">财经数据 · Ticker Pro</option>
+        <option value="docu">纪录片铭牌 · Docu Slate</option>
+      </select>
+    </label>
+    <label>画幅 Aspect
+      <select id="aspect"><option value="16:9">16:9 (1280×720)</option><option value="9:16">9:16 (720×1280)</option></select>
+    </label>
+    <label>主标题 Primary Title<input id="tMain" type="text" value="第三章 · 宏观流动性与算力周期"></label>
+    <label>副标题 Subtitle<input id="tSub" type="text" value="MACRO LIQUIDITY & COMPUTE CYCLE ANALYSIS"></label>
+    <label>角标标签 Kicker<input id="tKick" type="text" value="LIVE BRIEF"></label>
+    <div class="row2">
+      <label>主强调色 Accent<input id="cAcc" type="color" value="#10b981"></label>
+      <label>画布底板 Preview
+        <select id="bgPrev"><option value="checker">透明棋盘格</option><option value="dark">纯黑预览</option></select>
+      </label>
+    </div>
+    <label>水平位置 X% <span class="val" id="vPosX">6%</span><input id="posX" type="range" min="3" max="35" step="1" value="6"></label>
+    <label>垂直位置 Y% <span class="val" id="vPosY">78%</span><input id="posY" type="range" min="10" max="86" step="1" value="78"></label>
+    <label>整体缩放 Scale <span class="val" id="vScl">1.00</span><input id="scl" type="range" min="0.65" max="1.45" step="0.05" value="1.00"></label>
+    <div class="row2">
+      <label>入场 In (s) <span class="val" id="vIn">0.6s</span><input id="tIn" type="range" min="0.2" max="1.5" step="0.1" value="0.6"></label>
+      <label>停留 Hold (s) <span class="val" id="vHold">2.4s</span><input id="tHold" type="range" min="1.0" max="6.0" step="0.2" value="2.4"></label>
+    </div>
+    <label>退场 Out (s) <span class="val" id="vOut">0.5s</span><input id="tOut" type="range" min="0.2" max="1.5" step="0.1" value="0.5"></label>
+  </aside>
+  <section class="stage">
+    <canvas id="c" class="checker" width="1280" height="720"></canvas>
+    <div class="meta-bar">
+      <span id="bboxOut">primary_text_bbox_px: [0, 0, 0, 0]</span>
+      <span id="timeOut">Cycle: 3.5s · 60fps RGBA Alpha</span>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("c"), ctx = canvas.getContext("2d");
+let showGuides = true, cycleStart = performance.now(), rec = null, chunks = [];
+let lastBBox = [0, 0, 0, 0];
+
+const THEMES = {
+  news:    { acc: "#ef4444", bg: "rgba(12,18,32,0.92)", txt: "#ffffff", sub: "#cbd5e1", slash: 16, barW: 10 },
+  cyber:   { acc: "#22d3ee", bg: "rgba(6,18,32,0.86)",  txt: "#ecfeff", sub: "#67e8f9", slash: 10, barW: 6 },
+  cinema:  { acc: "#fbbf24", bg: "rgba(8,10,16,0.78)",  txt: "#fafaf9", sub: "#d6d3d1", slash: 0,  barW: 4 },
+  ink:     { acc: "#dc2626", bg: "rgba(24,20,18,0.90)", txt: "#fef2f2", sub: "#fca5a5", slash: 0,  barW: 12 },
+  finance: { acc: "#10b981", bg: "rgba(9,19,28,0.94)",  txt: "#ecfdf5", sub: "#6ee7b7", slash: 8,  barW: 8 },
+  docu:    { acc: "#e2e8f0", bg: "rgba(248,250,252,0.94)", txt: "#0f172a", sub: "#475569", slash: 0, barW: 8 }
+};
+
+function easeOutExpo(x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+function easeInCubic(x) { return x * x * x; }
+
+function draw(now, forceNoGuides) {
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  canvas.className = $("bgPrev").value;
+
+  const tIn = +$("tIn").value, tHold = +$("tHold").value, tOut = +$("tOut").value;
+  const total = tIn + tHold + tOut;
+  const el = ((now - cycleStart) * 0.001) % total;
+  let prog = 1, slideX = 0;
+  if (el < tIn) {
+    prog = easeOutExpo(el / tIn);
+    slideX = (1 - prog) * -70;
+  } else if (el > tIn + tHold) {
+    const outP = easeInCubic((el - tIn - tHold) / tOut);
+    prog = 1 - outP;
+    slideX = outP * -55;
+  }
+
+  $("vPosX").textContent = $("posX").value + "%";
+  $("vPosY").textContent = $("posY").value + "%";
+  $("vScl").textContent = (+$("scl").value).toFixed(2);
+  $("vIn").textContent = tIn.toFixed(1) + "s";
+  $("vHold").textContent = tHold.toFixed(1) + "s";
+  $("vOut").textContent = tOut.toFixed(1) + "s";
+  $("timeOut").textContent = `t=${el.toFixed(2)}s / ${total.toFixed(1)}s · 60fps RGBA Alpha`;
+
+  const thKey = $("theme").value, th = THEMES[thKey];
+  const acc = $("cAcc").value;
+  const s = +$("scl").value;
+  const mainTxt = $("tMain").value || "主标题";
+  const subTxt = $("tSub").value || "";
+  const kickTxt = $("tKick").value || "";
+
+  ctx.save();
+  ctx.font = `700 ${Math.round(32 * s)}px -apple-system,"PingFang SC",sans-serif`;
+  const mW = ctx.measureText(mainTxt).width;
+  ctx.font = `500 ${Math.round(16 * s)}px -apple-system,"PingFang SC",monospace`;
+  const sW = ctx.measureText(subTxt).width;
+  const padX = 28 * s, barW = th.barW * s;
+  const boxW = Math.max(mW, sW, 240 * s) + padX * 2 + barW;
+  const boxH = (subTxt ? 94 : 64) * s;
+  const x0 = Math.round((w * +$("posX").value) / 100);
+  const y0 = Math.round((h * +$("posY").value) / 100);
+
+  // Compute exact steady-state primary_text_bbox_px
+  const tx = Math.round(x0 + barW + 20 * s);
+  const ty = Math.round(y0 + 12 * s);
+  const tw = Math.round(mW + 6);
+  const thPx = Math.round(38 * s);
+  lastBBox = [tx, ty, tw, thPx];
+  $("bboxOut").textContent = `primary_text_bbox_px: [${lastBBox.join(", ")}] | ribbon: [${x0}, ${y0}, ${Math.round(boxW)}, ${Math.round(boxH)}]`;
+
+  ctx.globalAlpha = Math.max(0, Math.min(1, prog));
+  ctx.translate(slideX, 0);
+
+  // Kicker tag above ribbon
+  if (kickTxt) {
+    ctx.font = `700 ${Math.round(13 * s)}px monospace`;
+    const kw = ctx.measureText(kickTxt).width + 20 * s;
+    const kh = 24 * s;
+    ctx.fillStyle = acc;
+    ctx.fillRect(x0, y0 - kh - 4 * s, kw * prog, kh);
+    ctx.fillStyle = thKey === "docu" ? "#0f172a" : "#ffffff";
+    ctx.fillText(kickTxt, x0 + 10 * s, y0 - 11 * s);
+  }
+
+  // Main ribbon polygon (supports slash corner)
+  const sl = th.slash * s;
+  const curW = boxW * Math.min(1, prog * 1.15);
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(x0 + curW, y0);
+  ctx.lineTo(x0 + Math.max(0, curW - sl), y0 + boxH);
+  ctx.lineTo(x0, y0 + boxH);
+  ctx.closePath();
+  ctx.fillStyle = th.bg;
+  ctx.fill();
+
+  // Theme accent border/ornament
+  ctx.fillStyle = acc;
+  ctx.fillRect(x0, y0, barW, boxH);
+  if (thKey === "cyber") {
+    ctx.strokeStyle = acc; ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillRect(x0 + curW - 22 * s, y0, 22 * s, 3 * s);
+  } else if (thKey === "ink") {
+    ctx.strokeStyle = acc; ctx.lineWidth = 2;
+    ctx.strokeRect(x0 + barW + 6 * s, y0 + 6 * s, Math.max(0, curW - barW - 14 * s), boxH - 12 * s);
+  } else {
+    ctx.fillStyle = acc;
+    ctx.fillRect(x0, y0 + boxH - 3 * s, curW - sl, 3 * s);
+  }
+
+  // Clip text reveal inside animated ribbon
+  ctx.save();
+  ctx.beginPath(); ctx.rect(x0 + barW, y0, Math.max(0, curW - barW), boxH); ctx.clip();
+  ctx.fillStyle = th.txt;
+  ctx.font = `700 ${Math.round(32 * s)}px -apple-system,"PingFang SC",sans-serif`;
+  ctx.fillText(mainTxt, x0 + barW + 20 * s, y0 + 44 * s);
+  if (subTxt) {
+    ctx.fillStyle = th.sub;
+    ctx.font = `500 ${Math.round(16 * s)}px -apple-system,"PingFang SC",monospace`;
+    ctx.fillText(subTxt, x0 + barW + 20 * s, y0 + 74 * s);
+  }
+  ctx.restore();
+  ctx.restore();
+
+  // Safe-zone & primary_text_bbox_px dashed guide (hidden during export)
+  if (showGuides && !forceNoGuides) {
+    ctx.save();
+    ctx.strokeStyle = "rgba(148,163,184,0.35)"; ctx.setLineDash([6, 6]); ctx.lineWidth = 1;
+    ctx.strokeRect(w * 0.05, h * 0.05, w * 0.9, h * 0.9);
+    ctx.strokeStyle = "#34d399"; ctx.setLineDash([4, 3]);
+    ctx.strokeRect(lastBBox[0], lastBBox[1], lastBBox[2], lastBBox[3]);
+    ctx.restore();
+  }
+}
+
+function tick(now) {
+  draw(now, rec && rec.state === "recording");
+  requestAnimationFrame(tick);
+}
+
+$("theme").onchange = () => { $("cAcc").value = THEMES[$("theme").value].acc; cycleStart = performance.now(); };
+$("aspect").onchange = () => {
+  const v = $("aspect").value === "9:16";
+  canvas.width = v ? 720 : 1280; canvas.height = v ? 1280 : 720;
+};
+$("btnReplay").onclick = () => { cycleStart = performance.now(); };
+$("btnGuides").onclick = () => { showGuides = !showGuides; $("btnGuides").textContent = "安全框显示: " + (showGuides ? "开" : "关"); };
+
+$("btnPng").onclick = () => {
+  const holdMid = cycleStart + (+$("tIn").value + +$("tHold").value * 0.5) * 1000;
+  draw(holdMid, true);
+  const a = document.createElement("a");
+  a.href = canvas.toDataURL("image/png");
+  a.download = `studio92_lowerthird_${$("theme").value}.png`; a.click();
+};
+$("btnJson").onclick = () => {
+  const obj = {
+    studio: "studio_92_broadcast_lower_third_alpha_designer",
+    theme: $("theme").value, aspect: $("aspect").value,
+    resolution: [canvas.width, canvas.height],
+    primary_text_bbox_px: lastBBox,
+    timing_sec: { in: +$("tIn").value, hold: +$("tHold").value, out: +$("tOut").value },
+    copy: { kicker: $("tKick").value, title: $("tMain").value, subtitle: $("tSub").value }
+  };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" }));
+  a.download = "studio92_lowerthird_bbox.json"; a.click();
+};
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  cycleStart = performance.now();
+  const totalMs = (+$("tIn").value + +$("tHold").value + +$("tOut").value) * 1000;
+  chunks = [];
+  const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+  rec = new MediaRecorder(canvas.captureStream(60), { mimeType: mime, videoBitsPerSecond: 10000000 });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = `studio92_lowerthird_${$("theme").value}_alpha.webm`; a.click();
+    $("btnRec").textContent = "录制透明 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "自动录制周期中...";
+  setTimeout(() => { if (rec && rec.state === "recording") rec.stop(); }, totalMs + 80);
+};
+
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

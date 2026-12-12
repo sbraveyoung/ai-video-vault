@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Precision Heartbeat and Seismic Oscilloscope Pulse Trace (9x16)</title>
+  <defs>
+    <pattern id="fine" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#0E3B2C" stroke-width="1"/>
+    </pattern>
+    <pattern id="major" width="200" height="200" patternUnits="userSpaceOnUse" x="100" y="300">
+      <path d="M200 0H0V200" fill="none" stroke="#166B4F" stroke-width="2"/>
+    </pattern>
+    <filter id="ph" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2937"/><stop offset="1" stop-color="#0B0F14"/></linearGradient>
+    <path id="ecg" d="M100 700 l60 0 l10 -20 l10 20 l10 0 l8 30 l12 -160 l12 190 l10 -60 l18 0 l20 -30 l20 30 l30 0 l60 0 l10 -20 l10 20 l10 0 l8 30 l12 -160 l12 190 l10 -60 l18 0 l20 -30 l20 30 l30 0 l60 0 l10 -20 l10 20 l10 0 l8 30 l12 -160 l12 190 l10 -60 l18 0 l20 -30 l20 30 l30 0 l60 0 l10 -20 l10 20 l10 0 l8 30 l12 -160 l12 190 l10 -60 l18 0 l20 -30 l20 30 l30 0"/>
+    <path id="seis" d="M100 1150 l20 -6 l20 10 l20 -8 l20 4 l20 -3 l20 6 l20 -40 l20 80 l20 -120 l20 150 l20 -110 l20 60 l20 -30 l20 14 l20 -6 l20 2 l20 -1 l20 3 l20 -4 l20 2 l20 -2 l20 5 l20 -70 l20 130 l20 -160 l20 120 l20 -50 l20 24 l20 -10 l20 4 l20 -2 l20 3 l20 -5 l20 4 l20 -2 l20 1 l20 -3 l20 2 l20 -1 l20 3 l20 -2 l20 4 l20 0 l20 4"/>
+    <path id="resp" d="M100 1480 C210 1400 320 1400 430 1480 S650 1560 760 1480 S870 1420 980 1460"/>
+  </defs>
+
+  <rect x="60" y="240" width="960" height="1440" rx="44" fill="url(#bezel)" fill-opacity="0.9" stroke="#374151" stroke-width="4"/>
+  <rect x="100" y="300" width="880" height="1320" rx="16" fill="#03140E" fill-opacity="0.92"/>
+  <rect x="100" y="300" width="880" height="1320" fill="url(#fine)"/>
+  <rect x="100" y="300" width="880" height="1320" fill="url(#major)"/>
+  <path d="M100 950H980 M100 1320H980" stroke="#1F5F47" stroke-width="3"/>
+
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#ecg" stroke="#22C55E" stroke-width="3" opacity="0.18"/>
+    <use href="#ecg" stroke="#86EFAC" stroke-width="6" pathLength="1000" stroke-dasharray="220 1000" filter="url(#ph)">
+      <animate attributeName="stroke-dashoffset" values="220;-1000" dur="3.2s" repeatCount="indefinite"/>
+    </use>
+    <use href="#seis" stroke="#F59E0B" stroke-width="3" opacity="0.18"/>
+    <use href="#seis" stroke="#FCD34D" stroke-width="5" pathLength="1000" stroke-dasharray="300 1000" filter="url(#ph)">
+      <animate attributeName="stroke-dashoffset" values="300;-1000" dur="4.4s" repeatCount="indefinite"/>
+    </use>
+    <use href="#resp" stroke="#38BDF8" stroke-width="3" opacity="0.2"/>
+    <use href="#resp" stroke="#7DD3FC" stroke-width="6" pathLength="1000" stroke-dasharray="400 1000" filter="url(#ph)">
+      <animate attributeName="stroke-dashoffset" values="400;-1000" dur="6s" repeatCount="indefinite"/>
+    </use>
+  </g>
+
+  <g filter="url(#ph)">
+    <circle r="10" fill="#F0FDF4"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.82;1" calcMode="linear"><mpath href="#ecg"/></animateMotion></circle>
+    <circle r="9" fill="#FFFBEB"><animateMotion dur="4.4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.77;1" calcMode="linear"><mpath href="#seis"/></animateMotion></circle>
+    <circle r="9" fill="#F0F9FF"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.71;1" calcMode="linear"><mpath href="#resp"/></animateMotion></circle>
+  </g>
+
+  <g transform="translate(100 320)">
+    <rect x="20" y="10" width="200" height="120" rx="14" fill="#052E1F" stroke="#166B4F" stroke-width="2"/>
+    <circle cx="70" cy="70" r="26" fill="#22C55E">
+      <animate attributeName="r" values="18;30;20;18" keyTimes="0;0.12;0.3;1" dur="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0.5;1" dur="0.8s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="120" y="44" width="80" height="14" rx="7" fill="#86EFAC"/>
+    <rect x="120" y="76" width="56" height="14" rx="7" fill="#166B4F"/>
+  </g>
+
+  <g transform="translate(540 1740)">
+    <g fill="#111827" stroke="#4B5563" stroke-width="4">
+      <circle cx="-260" r="44"/><circle cx="-90" r="44"/><circle cx="90" r="44"/><circle cx="260" r="44"/>
+    </g>
+    <g stroke="#E5E7EB" stroke-width="6" stroke-linecap="round">
+      <path d="M-260 0 V-34"><animateTransform attributeName="transform" type="rotate" values="-40 -260 0;40 -260 0;-40 -260 0" dur="5s" repeatCount="indefinite"/></path>
+      <path d="M-90 0 V-34"><animateTransform attributeName="transform" type="rotate" values="30 -90 0;-50 -90 0;30 -90 0" dur="7s" repeatCount="indefinite"/></path>
+      <path d="M90 0 V-34" transform="rotate(-20 90 0)"/>
+      <path d="M260 0 V-34" transform="rotate(60 260 0)"/>
+    </g>
+    <circle cx="370" cy="0" r="12" fill="#EF4444"><animate attributeName="opacity" values="1;0.15;1" dur="1s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>

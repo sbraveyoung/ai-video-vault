@@ -1,0 +1,101 @@
+{
+	Tools = ordered() {
+		InkBleedAncientScrollReveal = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "BaseScenePipe", Source = "Input", Name = "Base Scene (Shot A)" },
+				MainInput2 = InstanceInput { SourceOp = "RevealScenePipe", Source = "Input", Name = "Scroll Reveal (Shot B)" },
+				Input1 = InstanceInput { SourceOp = "InkThresholdCtrl", Source = "Brightness", Name = "Ink Reveal Progress (-1..1)", Default = 0.0 },
+				Input2 = InstanceInput { SourceOp = "InkFiberNoise", Source = "Detail", Name = "Xuan Paper Fiber Detail", Default = 6.0 },
+				Input3 = InstanceInput { SourceOp = "InkFiberNoise", Source = "XScale", Name = "Ink Bleed Scale", Default = 5.5 },
+				Input4 = InstanceInput { SourceOp = "InkThresholdCtrl", Source = "Contrast", Name = "Ink Edge Crispness", Default = 2.6 },
+				Input5 = InstanceInput { SourceOp = "InkFeatherBlur", Source = "XBlurSize", Name = "Organic Edge Softness", Default = 2.5 },
+				Input6 = InstanceInput { SourceOp = "ScrollRevealMerge", Source = "Blend", Name = "Master Reveal Mix", Default = 1.0 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "ScrollRevealMerge", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				BaseScenePipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 100, 80 } },
+				},
+				RevealScenePipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 100, 180 } },
+				},
+				ScrollDirectionGrad = Background {
+					Inputs = {
+						Type = Input { Value = FuID { "Gradient" } },
+						Start = Input { Value = { 0.0, 0.5 } },
+						End = Input { Value = { 1.0, 0.5 } },
+						Gradient = Input {
+							Value = Gradient {
+								Colors = {
+									[0.0] = { 1.0, 1.0, 1.0, 1.0 },
+									[1.0] = { 0.0, 0.0, 0.0, 1.0 },
+								},
+							},
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 290 } },
+				},
+				InkFiberNoise = FastNoise {
+					Inputs = {
+						Detail = Input { Value = 6.0 },
+						Contrast = Input { Value = 1.8 },
+						Brightness = Input { Value = -0.1 },
+						XScale = Input { Value = 5.5 },
+						SeetheRate = Input { Value = 0.04 },
+						Color2Red = Input { Value = 1.0 },
+						Color2Green = Input { Value = 1.0 },
+						Color2Blue = Input { Value = 1.0 },
+						Color2Alpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 390 } },
+				},
+				InkGradMix = ChannelBooleans {
+					Inputs = {
+						Operation = Input { Value = 1 },
+						Background = Input { SourceOp = "ScrollDirectionGrad", Source = "Output" },
+						Foreground = Input { SourceOp = "InkFiberNoise", Source = "Output" },
+						ToAlpha = Input { Value = 4 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 460, 340 } },
+				},
+				InkThresholdCtrl = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "InkGradMix", Source = "Output" },
+						Contrast = Input { Value = 2.6 },
+						Brightness = Input { Value = 0.0 },
+						ClipBlack = Input { Value = 1 },
+						ClipWhite = Input { Value = 1 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 630, 340 } },
+				},
+				InkFeatherBlur = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "InkThresholdCtrl", Source = "Output" },
+						XBlurSize = Input { Value = 2.5 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 800, 340 } },
+				},
+				InkLumaMatte = Bitmap {
+					Inputs = {
+						Image = Input { SourceOp = "InkFeatherBlur", Source = "Output" },
+						Channel = Input { Value = FuID { "Luminance" } },
+					},
+					ViewInfo = OperatorInfo { Pos = { 960, 340 } },
+				},
+				ScrollRevealMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "BaseScenePipe", Source = "Output" },
+						Foreground = Input { SourceOp = "RevealScenePipe", Source = "Output" },
+						EffectMask = Input { SourceOp = "InkLumaMatte", Source = "Mask" },
+						Blend = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1120, 110 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "InkBleedAncientScrollReveal",
+}

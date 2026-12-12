@@ -1,0 +1,147 @@
+{
+  "last_node_id": 11,
+  "last_link_id": 11,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [40, 80],
+      "size": [340, 82],
+      "properties": {"Node name for S&R": "UNETLoader"},
+      "widgets_values": ["flux1-dev.safetensors", "default"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "DualCLIPLoader",
+      "pos": [40, 210],
+      "size": [340, 106],
+      "properties": {"Node name for S&R": "DualCLIPLoader"},
+      "widgets_values": ["t5xxl_fp16.safetensors", "clip_l.safetensors", "flux"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [2, 3], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [40, 360],
+      "size": [340, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["ae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [430, 80],
+      "size": [420, 160],
+      "title": "正向提示词（无人物无文字自然空镜 9:16）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 2}],
+      "widgets_values": ["Majestic misty Himalayan snow peaks glowing golden-orange at sunrise above an endless rolling sea of white clouds, dramatic volumetric light rays, shot on medium format cinema camera, ultra-detailed vertical 9:16 empty scenery, strictly no people, no humans, no faces, no text, no watermark."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [4], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "FluxGuidance",
+      "pos": [890, 80],
+      "size": [220, 58],
+      "properties": {"Node name for S&R": "FluxGuidance"},
+      "inputs": [{"name": "conditioning", "type": "CONDITIONING", "link": 4}],
+      "widgets_values": [3.5],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [430, 280],
+      "size": [420, 90],
+      "title": "负向提示词（Flux留空即可）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": [""],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [6], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "EmptySD3LatentImage",
+      "pos": [430, 410],
+      "size": [340, 106],
+      "title": "竖屏潜空间（16倍数，MPS友好）",
+      "properties": {"Node name for S&R": "EmptySD3LatentImage"},
+      "widgets_values": [896, 1536, 1],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "KSampler",
+      "pos": [1150, 80],
+      "size": [320, 262],
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 5},
+        {"name": "negative", "type": "CONDITIONING", "link": 6},
+        {"name": "latent_image", "type": "LATENT", "link": 7}
+      ],
+      "widgets_values": [42881920, "randomize", 20, 1.0, "euler", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "VAEDecode",
+      "pos": [1510, 80],
+      "size": [210, 46],
+      "properties": {"Node name for S&R": "VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 8},
+        {"name": "vae", "type": "VAE", "link": 9}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "ImageScale",
+      "pos": [1510, 170],
+      "size": [280, 130],
+      "title": "精准对齐 1080x1920 (9:16)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 10}],
+      "widgets_values": ["lanczos", 1080, 1920, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "SaveImage",
+      "pos": [1830, 80],
+      "size": [320, 270],
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 11}],
+      "widgets_values": ["mac_mps_flux_scenery_9x16"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 8, 0, "MODEL"],
+    [2, 2, 0, 4, 0, "CLIP"],
+    [3, 2, 0, 6, 0, "CLIP"],
+    [4, 4, 0, 5, 0, "CONDITIONING"],
+    [5, 5, 0, 8, 1, "CONDITIONING"],
+    [6, 6, 0, 8, 2, "CONDITIONING"],
+    [7, 7, 0, 8, 3, "LATENT"],
+    [8, 8, 0, 9, 0, "LATENT"],
+    [9, 3, 0, 9, 1, "VAE"],
+    [10, 9, 0, 10, 0, "IMAGE"],
+    [11, 10, 0, 11, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "Mac Apple Silicon (MPS) Flux 9:16 无人物空镜生成（零CUDA/零fp8陷阱）",
+      "bounding": [20, 20, 2160, 520],
+      "color": "#2a4d69"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Apple Silicon MPS-native bf16/fp16 pipeline: weight_dtype=default + t5xxl_fp16.safetensors."
+  },
+  "version": 0.4
+}

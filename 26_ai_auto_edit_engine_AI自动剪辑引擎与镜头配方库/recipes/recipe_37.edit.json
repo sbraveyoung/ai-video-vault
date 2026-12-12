@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_37_quad_cctv_drone_mystery",
+  "title_zh": "横屏四宫格监控探案与无人机遥测POV（16:9）",
+  "title_en": "Widescreen 2x2 Quad CCTV & Drone Telemetry Investigation (16:9)",
+  "genre": "mystery_investigation_16x9",
+  "description_zh": "29_2x2四屏监控多视角框实装四路场景+23_无人机遥测动态HUD与电影机取景框+30_猩红定格冲击悬念边框+28_悬疑探案人声槽+02_心跳鼓点+31_双侧能量对撞转场。",
+  "description_en": "2x2 quad CCTV grid (29_) with 4 live feeds, animated drone telemetry HUD & cinema viewfinder (23_), crimson cliffhanger border (30_), mystery voice-pocket mix (28_), heartbeat drums, and dual-curtain AV transition (31_).",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_95_卤化银经典黑白黑色电影调_SilverHalideNoir.cube",
+    "intensity": 0.45
+  },
+  "shots": [
+    {
+      "id": "d1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_107_数据中枢故障扫描电弧_16x9_6s.mp4",
+      "duration": 4.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_18_横屏双侧能量幕帘对撞套件_DualCurtainCollide_16x9_60fps.mp4",
+        "micro_xfade": 0.12,
+        "use_audio": true
+      }
+    },
+    {
+      "id": "q",
+      "path": "08_broll_videos_动态自然空镜视频/broll_106_太空地球全息线框扫描_16x9_6s.mp4",
+      "duration": 5.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_11_双向电影快门上下合拢_CinemaShutterMatte_1080p60.mp4",
+        "micro_xfade": 0.12
+      }
+    },
+    {
+      "id": "cl",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_12b_同机位客厅暗蓝雨夜氛围_16x9.png",
+      "duration": 4.4,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.1
+    }
+  ],
+  "overlays": [
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_07_无人机云台动态遥测HUD_DroneTelemetryHUD_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 4.1,
+      "opacity": 0.85,
+      "loop": true
+    },
+    {
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_12a_现代客厅晴日白纱_16x9.png",
+      "mode": "direct_track",
+      "start": 4.2,
+      "end": 9.0,
+      "x": 72,
+      "y": 54,
+      "width": 868,
+      "height": 468,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_12b_同机位客厅暗蓝雨夜氛围_16x9.png",
+      "mode": "direct_track",
+      "start": 4.2,
+      "end": 9.0,
+      "x": 980,
+      "y": 54,
+      "width": 868,
+      "height": 468,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_106_太空地球全息线框扫描_16x9_6s.mp4",
+      "mode": "direct_track",
+      "start": 4.2,
+      "end": 9.0,
+      "x": 72,
+      "y": 558,
+      "width": 868,
+      "height": 468,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_107_数据中枢故障扫描电弧_16x9_6s.mp4",
+      "mode": "direct_track",
+      "start": 4.2,
+      "end": 9.0,
+      "x": 980,
+      "y": 558,
+      "width": 868,
+      "height": 468,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_15_横屏2x2四屏监控多视角框_Horiz2x2QuadGrid_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 4.2,
+      "end": 9.0,
+      "opacity": 0.96,
+      "loop": true
+    },
+    {
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_15_横屏猩红定格冲击悬念边框_CrimsonCliffhanger_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 9.1,
+      "end": 13.3,
+      "opacity": 0.96
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_12_悬疑探案推理人声槽混音_MysteryInvestigationVoiceBed_60s.wav",
+      "trim_start": 4.0,
+      "gain_db": -4.0
+    },
+    "rhythm": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_29_悬疑心跳低频律动_SuspenseHeartbeatKit_85bpm_4bar.wav",
+      "gain_db": -16.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_113_两段式悬疑情绪拉升_MultiStageRiser_3s.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -9.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  }
+}

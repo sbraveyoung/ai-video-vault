@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_112_global_macro_finance_briefing_16x9",
+  "title_zh": "宏观财经双色数据研报简报（16:9）",
+  "title_en": "Global Macro Finance Dual-Tone Briefing (16:9)",
+  "genre": "finance_explainer_16x9",
+  "description_zh": "Wave 9 120配方里程碑全链路配方「宏观财经双色数据研报简报（16:9）」（16:9，约 14.18s），联动 21 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、新字幕预设与四轨广播音频总线。",
+  "description_en": "Wave 9 120-recipe milestone pipeline 'Global Macro Finance Dual-Tone Briefing (16:9)' (16:9, ~14.18s) combining 21 categories: sets/b-roll, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, caption boxes, new subtitle presets and 4-track audio.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.2,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_104_摩天总裁蓝金商战调_SkyscraperCEOBlueGold.cube",
+    "intensity": 0.5
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_20_财经K线飙升能量爆发_CandlestickSurge_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.5,
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_13_横屏全息激光矩阵扫描套件_HoloLaserGridImpact_16x9_60fps.mp4"
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_15_vintage_marble_bank_hall_16x9_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "luma_matte",
+        "duration": 0.9,
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_32_解说图表L型侧栏滑入遮罩_LShapedExplainerSidePanel_16x9_4s.mp4"
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_07_金融财经大屏玻璃网格律动_FinanceGlassGrid_16x9_6s.mp4",
+      "duration": 3.1,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_38_装饰艺术金蓝同心扇拱闭合_ArtDecoGoldNavyArch_16x9.webm"
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_56_暗色金融抽象矩阵脉动循环_DarkFinanceMatrix_16x9_6s.mp4",
+      "duration": 2.9,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "smoothleft",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_22_横屏财经科普极简白金章节卡_FinanceMinimalCard_16x9_3.5s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_176_高空天际线总裁董事会议室_16x9_6s.mp4",
+      "mode": "direct_track",
+      "start": 3.3,
+      "end": 6.8,
+      "opacity": 1.0,
+      "x": 1340,
+      "y": 728,
+      "width": 512,
+      "height": 288,
+      "scale_mode": "cover",
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_17_横屏右下角流光画中画框_HorizPIPBottomRight_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 3.3,
+      "end": 6.8,
+      "opacity": 0.95,
+      "loop": true
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_54_堆叠面积市场份额演进带_StackedAreaShare_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 3.5,
+      "end": 7.5,
+      "opacity": 0.78
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_12_财经深蓝鎏金行情板_FinanceNavyGoldPlate_16x9.webm",
+      "mode": "auto",
+      "start": 3.5,
+      "end": 7.5,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_14_财经核心指标滑入卡片_FinancialMetricSlideCard_16x9.webm",
+      "mode": "auto",
+      "start": 7.6,
+      "end": 11.6,
+      "opacity": 0.95
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_58_透明KPI环形进度甜甜圈_AlphaKpiDonutRing_16x9_4s.webm",
+      "mode": "auto",
+      "start": 10.2,
+      "end": 13.6,
+      "opacity": 0.92
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_12_动态横向章节进度条_DynamicChapterProgressBar_16x9.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.18,
+      "opacity": 0.85,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_05_financial_news_pulse_112bpm_Gm_harmony_pad.wav",
+      "gain_db": 1.0,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_05_financial_news_pulse_112bpm_Gm_drums.wav",
+      "gain_db": -2.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_05_executive_boardroom_30s.wav",
+      "gain_db": -9.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_05_financial_news_pulse_112bpm_Gm_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.0,
+        "duration": 14.18
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_05_financial_news_pulse_112bpm_Gm_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -1.0,
+        "duration": 14.18
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_69_机械键盘疾速敲击簇_MechanicalKeyboardRapidTyping.wav",
+        "at": 3.5,
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_70_鼠标清脆微动双击_MouseDoubleClickCrisp.wav",
+        "at": 7.5,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_18_法庭真相揭晓拉升_TruthRevealTensionCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_32_金融开市钟与暖电钢和弦_FinancialMarketBellWarmRhodesChord.wav",
+        "at": 12.93,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_36_宏观财经双色重点_16x9.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 3.43,
+        "style": "Main",
+        "text": "全球宏观 · 周期拐点"
+      },
+      {
+        "start": 3.68,
+        "end": 6.76,
+        "style": "Main",
+        "text": "银行大厅 × 资本流向"
+      },
+      {
+        "start": 7.01,
+        "end": 10.09,
+        "style": "Main",
+        "text": "核心指标 · 双色拆解"
+      },
+      {
+        "start": 10.35,
+        "end": 13.43,
+        "style": "Main",
+        "text": "季度策略 · 把握先机"
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_09_cyber_rain",
+  "title_zh": "赛博暴雨未来都市霓虹（9:16 竖屏）",
+  "title_en": "Cyberpunk Rain Metropolis (9:16)",
+  "genre": "cyberpunk_scifi_9x16",
+  "description_zh": "赛博雨夜高架轻轨与霓虹矩阵光柱三镜串联，叠加故障电子转场、合成波配乐与暴雨底噪。",
+  "description_en": "Cyberpunk rain-drenched metropolis montage with glitch flash transitions, neon LUT grade, dark synthwave score, and storm ambience.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.35,
+    "fade_out": 0.6
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_96_赛博朋克品红青蓝霓虹调_CyberpunkMagentaCyan.cube",
+    "intensity": 0.75
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_100_赛博霓虹暗巷矩阵光柱雨_9x16_6s.mp4",
+      "duration": 4.5,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_02_赛博故障RGB撕裂_CyberGlitch_1080p60.mp4",
+        "micro_xfade": 0.1
+      }
+    },
+    {
+      "id": "s2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_123_赛博霓虹粉青斜雨轻轨_9x16_6s.mp4",
+      "duration": 4.5,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_02_赛博故障RGB撕裂_CyberGlitch_1080p60.mp4",
+        "micro_xfade": 0.1
+      }
+    },
+    {
+      "id": "s3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_158_正片负冲赛博青黄雨夜轻轨霓虹_9x16_6s.mp4",
+      "duration": 4.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "04_animations_动画特效/anim_60_赛博无字霓虹光柱雨流_CyberMatrixBars_9x16_5s.mp4",
+      "mode": "screen_blend",
+      "start": 0.0,
+      "end": 13.5,
+      "opacity": 0.5,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_06_赛博暗黑合成波_CyberpunkNoirSynthwave_118bpm_60s.wav",
+      "trim_start": 4.0,
+      "gain_db": -16.5
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_30_夏夜暴雨屋檐滴水_10s.wav",
+      "gain_db": -25.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_07_数字故障电流_GlitchZap.wav",
+        "at": "cut:1",
+        "align_peak": true
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 10.0
+    }
+  }
+}

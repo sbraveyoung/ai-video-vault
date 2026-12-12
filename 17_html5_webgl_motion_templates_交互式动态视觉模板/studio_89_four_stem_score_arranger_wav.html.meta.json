@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_89",
+  "file_name": "studio_89_four_stem_score_arranger_wav.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_89_four_stem_score_arranger_wav.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebAudio + Canvas2D 交互式视觉工作室《Studio 89 · 四轨动态配乐编曲与 48kHz WAV 渲染台 · 4-Stem Score Arranger》：交互式四轨（Drums/Bass/Pad/Lead）动态电影配乐编曲台，支持 5 段落增益矩阵、Mute/Solo、人声槽 EQ 衰减与离线 48kHz 立体声 WAV 渲染导出。",
+  "summary_en": "Zero-CDN offline WebAudio + Canvas2D interactive studio (Studio 89 · 四轨动态配乐编曲与 48kHz WAV 渲染台 · 4-Stem Score Arranger): Interactive 4-stem (Drums/Bass/Pad/Lead) WebAudio dynamic film score arranger with 5-section gain matrix, mute/solo, voice-pocket EQ and procedural 48kHz stereo WAV exporter.",
+  "ai_director_notes_zh": "内置 5 个调参控件与 9 个操作按钮（如：悬疑张力, 赛博脉冲, 纪录片极简, 国风五声, 实时试听, 导出编曲 JSON），支持 48kHz Stereo WAV Export, Arrangement JSON Export, Real-Time WebAudio Preview。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 89 · 四轨动态配乐编曲与 48kHz WAV 渲染台 · 4-Stem Score Arranger」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["配乐编曲", "动态张力", "零CDN离线"],
+  "scene_tags": ["四轨编排", "人声槽配乐", "48kHz WAV生成"],
+  "genre_fit": ["AI短剧", "科普解说", "品牌TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_89_four_stem_score_arranger_wav.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 14088,
+    "line_count": 216,
+    "html_title": "Studio 89 · 四轨动态配乐编曲与 48kHz WAV 渲染台 · 4-Stem Score Arranger",
+    "render_engine": "WebAudio + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 5,
+    "button_count": 9,
+    "sample_buttons": ["悬疑张力", "赛博脉冲", "纪录片极简", "国风五声", "实时试听", "导出编曲 JSON", "渲染 48kHz WAV", "M"],
+    "export_capabilities": ["48kHz Stereo WAV Export", "Arrangement JSON Export", "Real-Time WebAudio Preview"]
+  }
+}

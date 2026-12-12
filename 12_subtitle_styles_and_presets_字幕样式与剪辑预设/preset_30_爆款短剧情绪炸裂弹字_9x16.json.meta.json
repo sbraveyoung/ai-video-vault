@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_30_json",
+  "file_name": "preset_30_爆款短剧情绪炸裂弹字_9x16.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_30_爆款短剧情绪炸裂弹字_9x16.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「爆款短剧情绪炸裂弹字字幕（9:16 竖屏）」（slug: drama_impact_burst），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'drama_impact_burst' (Viral Short-Drama Emotional Impact Burst Subtitle (9:16)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_30_爆款短剧情绪炸裂弹字_9x16.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "专为 9:16 竖屏爆款短剧高能反转与黄金三秒钩子打造，明黄粗黑重描边叠加 142%->100% 弹性爆发缩放，情绪穿透力极强。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["情绪爆裂", "高燃弹字", "明黄重描边", "短剧钩子"],
+  "scene_tags": ["样式规范", "9:16", "drama_impact_burst"],
+  "genre_fit": ["爆款短剧", "反转爽剧", "高燃预告", "抖音短视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_30_爆款短剧情绪炸裂弹字_9x16.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1623,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "爆款短剧情绪炸裂弹字字幕（9:16 竖屏）",
+    "preset_id": "preset_30",
+    "slug": "drama_impact_burst",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "typography": {
+      "font_primary": "STHeiti Medium",
+      "font_fallbacks": ["Hiragino Sans GB", "PingFang SC", "Heiti SC"],
+      "font_size_px": 72,
+      "sub_font_size_px": 46,
+      "bold": true,
+      "letter_spacing_px": 2
+    },
+    "colors": {
+      "primary_hex": "#FFDF29",
+      "secondary_hex": "#FF3636",
+      "outline_hex": "#0C0A0A",
+      "shadow_hex": "#00000055"
+    },
+    "recommended_genres": ["爆款短剧", "反转爽剧", "高燃预告", "抖音短视频"]
+  }
+}

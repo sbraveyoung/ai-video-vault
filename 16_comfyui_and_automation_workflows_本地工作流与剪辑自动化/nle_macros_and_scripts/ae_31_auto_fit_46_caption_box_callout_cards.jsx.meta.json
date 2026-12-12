@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_31_auto_fit_46_caption_box_callout_cards",
+  "file_name": "ae_31_auto_fit_46_caption_box_callout_cards.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_31_auto_fit_46_caption_box_callout_cards.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_31_auto_fit_46_caption_box_callout_cards.jsx`（严格 ES3/ES5）：导入 46_ 非人物透明信息气泡/金句框 PNG，读取侧车 text_safe_bbox_px 与推荐正文/强调色，自动装配受控空对象、强调色横条与自适应字号区域文本，并生成 0.36s 弹性微过冲弹入与 0.30s 淡出动效。",
+  "summary_en": "Adobe After Effects ExtendScript (strict ES3/ES5) auto-building category 46_ non-human RGBA caption box callout cards: parses sidecar text_safe_bbox_px and recommended text/accent hexes to assemble a controller null, accent rule bar, auto-sized bounded box text, and 0.36s overshoot pop-in animation.",
+  "ai_director_notes_zh": "底板 PNG、强调色标线与区域文本全部绑定至共享空对象 46_CardCtrl，支持弹窗自由输入 \\n 换行与停留秒数；后期只需拖拽一个空对象即可整体移动卡片位置而不会错位。",
+  "when_to_use_zh": "在财经解析、科普结论、书评摘录、历史典故引用镜头中快速弹出高质感 46_ 磨砂玻璃/复古剪报信息卡时运行。",
+  "avoid_when_zh": "超过 80 字的超长段落建议拆分为两张连续卡片，以防在 9:16 窄屏信息框内字号过小影响手机端阅读。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["金句聚焦", "弹性利落", "信息清晰", "现代排版"],
+  "scene_tags": [
+    "磨砂金句框",
+    "复古剪报摘录",
+    "要点弹窗",
+    "AE脚本",
+    "After Effects",
+    "ExtendScript",
+    "46_信息框金句卡",
+    "安全区自适应排版",
+    "弹性弹入动效",
+    "图文标注",
+    "category 46 caption boxes",
+    "auto-fit quote card",
+    "overshoot pop-in"
+  ],
+  "genre_fit": ["科普讲解", "商业书评", "财经拆解", "观点口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_31_auto_fit_46_caption_box_callout_cards.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7403,
+    "line_count": 175,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库",
+    "functions": ["parseJsonSafe", "readSidecarJson", "hexToRgb01", "autoFitCaptionBoxCard"]
+  }
+}

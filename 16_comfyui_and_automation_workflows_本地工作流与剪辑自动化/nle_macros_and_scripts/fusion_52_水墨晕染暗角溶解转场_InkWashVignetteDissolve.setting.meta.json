@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_52_inkwashvignettedissolve",
+  "file_name": "fusion_52_水墨晕染暗角溶解转场_InkWashVignetteDissolve.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_52_水墨晕染暗角溶解转场_InkWashVignetteDissolve.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 双输入国风转场宏 `InkWashVignetteDissolve`（「水墨晕染暗角溶解转场」）：以径向椭圆偏置驱动有机分形墨迹场（FastNoise + 柔水渗化 Blur）在 36 帧内将出画镜头 A 浸润溶解至入画镜头 B，并附带可调浓淡的宣纸边缘墨韵暗角。",
+  "summary_en": "DaVinci Resolve Fusion dual-input transition MacroOperator 'InkWashVignetteDissolve' dissolving Shot A into Shot B over 36 frames using a radially biased organic fractal sumi-ink spread matte with wet-paper edge blur and subtle ink-rim vignette staining.",
+  "ai_director_notes_zh": "内建 36 帧（30fps 下 1.2 秒）自然从中心向外渗开的亮度演变曲线，亦可通过 Ink Dissolve Progress 暴露参数手工关键帧精准卡点至古筝/编钟转场重音。",
+  "when_to_use_zh": "古风仙侠、历史纪录片、江南文旅、民国诗意散文镜头之间的章节换景与回忆闪回切镜时使用。",
+  "avoid_when_zh": "高能赛博快闪或 140BPM 硬核卡点片不适合偏柔和的 1.2 秒水墨晕染，建议改用短时长硬切或 44_ 实体转场。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["水墨东方", "宣纸渗染", "诗意换景", "古风雅韵"],
+  "scene_tags": [
+    "水墨转场",
+    "古风章节切换",
+    "山水空镜",
+    "回忆溶解",
+    "水墨晕染转场",
+    "国风溶解",
+    "宣纸渗墨",
+    "程序化遮罩",
+    "古装转场",
+    "达芬奇宏",
+    "ink wash vignette dissolve",
+    "sumi ink transition",
+    "procedural organic matte",
+    "Chinese historical transition",
+    "DaVinci Fusion macro"
+  ],
+  "genre_fit": ["古装权谋", "仙侠漫剧", "人文历史", "国风文旅"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_52_水墨晕染暗角溶解转场_InkWashVignetteDissolve.setting' into DaVinci Resolve Fusion Templates/Edit/Transitions/ and apply 'InkWashVignetteDissolve'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3804,
+    "line_count": 94,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "InkWashVignetteDissolve",
+    "exposed_parameters": [
+      "Outgoing Shot A",
+      "Incoming Shot B",
+      "Ink Dissolve Progress (-1 to 1)",
+      "Sumi Ink Organic Granularity",
+      "Brush Bleed Detail",
+      "Water Bleed Feather",
+      "Sumi Ink Rim Stain"
+    ],
+    "internal_nodes": ["ShotAPipe", "ShotBPipe", "RadialInkBias", "InkSpreadField", "InkEdgeSoftener", "InkLumaDissolve", "SumiVignetteFill", "InkDarkEdgeTint"]
+  }
+}

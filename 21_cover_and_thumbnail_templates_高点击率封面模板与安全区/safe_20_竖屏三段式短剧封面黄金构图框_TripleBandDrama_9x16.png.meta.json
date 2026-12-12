@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat21_safe_20_triplebanddrama_9x16_png_1513",
+  "file_name": "safe_20_竖屏三段式短剧封面黄金构图框_TripleBandDrama_9x16.png",
+  "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_20_竖屏三段式短剧封面黄金构图框_TripleBandDrama_9x16.png",
+  "category": "21_cover_and_thumbnail_templates",
+  "subcategory": "safe_zone_guide_rgba",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）RGBA 平台 UI 安全区/构图参考遮罩「竖屏三段式短剧封面黄金构图框」，安全无遮挡核心区 [52, 520, 976, 940]。",
+  "summary_en": "1080x1920 (9:16) RGBA platform UI safe-zone / composition guide (Triple Band Drama), unobstructed safe bbox [52, 520, 976, 940].",
+  "ai_director_notes_zh": "透明占比 96.0%，实测无遮挡安全视窗 transparent_viewport_bbox=[52, 520, 976, 940] (x=52, y=520, w=976, h=940)，不透明装饰区 opaque_bbox=[46, 169, 989, 1509]。 仅在排版检查阶段叠放于顶层确认标题与主体不落入平台按钮/评论区；最终导出成片前必须隐藏或移除本参考层！",
+  "when_to_use_zh": "在抖音/视频号/小红书/B站/YouTube 封面或竖屏成片排版时，临时开启「竖屏三段式短剧封面黄金构图框」避让平台 UI 控件。",
+  "avoid_when_zh": "严禁将安全区红框/参考线直接渲染进最终对外发布的视频或封面图中！",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_exceeding_safe_area"],
+  "narrative_role": "ui_safe_zone_reference",
+  "mood_tags": ["安全区质检", "高点击率", "强节奏", "醒目"],
+  "scene_tags": ["短视频封面", "信息标注", "节奏转场"],
+  "genre_fit": ["抖音短视频", "微信视频号", "知识口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i draft_frame.png -i '21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_20_竖屏三段式短剧封面黄金构图框_TripleBandDrama_9x16.png' -filter_complex \"overlay=0:0\" safezone_qa_preview.png  # QA check only; remove guide layer before final export"
+  },
+  "measured_tech": {
+    "file_size_bytes": 46978,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGBA",
+    "has_alpha": true,
+    "dominant_hex_colors": ["#085848", "#984808", "#38B8F8", "#F8B828"],
+    "mean_luma": 0.4616,
+    "transparent_ratio": 0.9603,
+    "opaque_bbox": [46, 169, 989, 1509],
+    "transparent_viewport_bbox": [52, 520, 976, 940]
+  }
+}

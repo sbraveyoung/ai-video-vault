@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_50_ass",
+  "file_name": "preset_50_小红书极简杂志留白_3x4.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_50_小红书极简杂志留白_3x4.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「小红书极简杂志留白」，画布 1080x1440（3:4），含 3 套样式（Main/Sub/Accent，主字体 Songti SC 50px 深炭墨衬线 + 轻柔落影）与 5 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'xhs_minimal_editorial_whitespace_3x4' (preset_50_小红书极简杂志留白_3x4), PlayRes 1080x1440 (3:4), 3 styles (Songti SC 50px crisp dark charcoal serif + soft drop shadow), 5 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：小红书极简杂志留白字幕（3:4 图文视频）。采用 Songti SC 衬线主字与 STHeiti Medium 辅助小字，配柔米白微描边与轻落影，适配高明度留白封面与极简家居杂志感视频，安全位于底部 13% UI 危险区之上。",
+  "when_to_use_zh": "适配小红书 3:4 极简美学、建筑空间、器物静物与杂志画册风图文视频，在高亮浅色或留白底图上呈现精致克制的编辑部排版质感。",
+  "avoid_when_zh": "画布锁定为 3:4（1080x1440），烧录前确认目标画幅匹配且本机可用 Songti SC / STHeiti Medium 字体；极暗全黑底图建议切至奶油浅字预设。",
+  "avoid_tags": ["avoid_aspect_stretch"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["极简留白", "杂志画册", "克制高级", "衬线美学"],
+  "scene_tags": ["字幕动效", "小红书3:4", "极简杂志", "xhs_minimal_editorial_whitespace_3x4"],
+  "genre_fit": ["极简美学", "杂志排版", "建筑空间", "文艺静物"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -y -i '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_50_小红书极简杂志留白_3x4.ass' -c:s copy /tmp/preset_50_sub.mkv"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1466,
+    "width": 1080,
+    "height": 1440,
+    "aspect_ratio": "3:4",
+    "comment_title": "Universal Kinetic Subtitle Preset: 小红书极简杂志留白字幕（3:4 图文视频）",
+    "slug": "xhs_minimal_editorial_whitespace_3x4",
+    "play_res_x": 1080,
+    "play_res_y": 1440,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "Songti SC",
+        "fontsize": "50",
+        "primary_colour": "&H0024201E",
+        "outline_colour": "&H14EEF4F7",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "STHeiti Medium",
+        "fontsize": "30",
+        "primary_colour": "&H005B524D",
+        "outline_colour": "&H1CEEF4F7",
+        "alignment": "2"
+      },
+      {
+        "name": "Accent",
+        "font": "Songti SC",
+        "fontsize": "56",
+        "primary_colour": "&H00385E8F",
+        "outline_colour": "&H10EEF4F7",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 5
+  }
+}

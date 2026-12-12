@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_nat_40",
+  "file_name": "nat_40_深邃星空紫蓝星云抽象背景_9x16.png",
+  "relative_path": "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_40_深邃星空紫蓝星云抽象背景_9x16.png",
+  "category": "01_images_图片素材",
+  "subcategory": "nature_scenery_自然风光与通用空镜",
+  "asset_type": "image_backdrop",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "高清无人物自然与氛围空镜底图「深邃星空紫蓝星云抽象背景」（1080x1920 / 9:16），实测中性自然色调、暗调低明度（平均亮度 59.9，主色 #191619/#383239/#5C5661）。适合 AI 科技、星座心理、哲学思辨与知识卡片竖屏背景。",
+  "summary_en": "Clean no-people 1080x1920 (9:16) establishing backdrop depicting starry night, cosmic nebula, high-tech; neutral color balance, mean luma 59.9, dominant colors #191619/#383239/#5C5661.",
+  "ai_director_notes_zh": "定场空镜/I2V 首帧底图：建议以 1.0→1.10x 缓推 Ken Burns 动效生成 4–6s 动态镜头，搭配同类环境底噪与轻度 LUT 统一影调；暗调基底高对比度，非常适合直接叠加亮白或暖金字幕。",
+  "when_to_use_zh": "适合 AI 科技、星座心理、哲学思辨与知识卡片竖屏背景",
+  "avoid_when_zh": "严禁直接拉伸适配16:9 横屏（需改选对应比例素材或等比中心裁切）；切勿在静止不加微动的情况下长时停留超过 3 秒以免显得呆板。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "establishing_shot",
+  "mood_tags": ["静谧深邃", "奇幻科幻", "专业理性", "电影氛围", "高质构图"],
+  "scene_tags": ["璀璨夜空", "深空宇宙", "科技视觉", "定场空镜", "9:16底图"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "kuaishou_short", "xiaohongshu_9x16"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 5 -i '01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_40_深邃星空紫蓝星云抽象背景_9x16.png' -vf \"scale=1242:2208,zoompan=z='min(zoom+0.0008,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30,format=yuv420p\" -c:v libx264 -crf 18 out_clip.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3258849,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "dominant_hex_colors": ["#191619", "#383239", "#5C5661", "#959397"],
+    "mean_luma": 59.9,
+    "color_temp_feel": "neutral"
+  }
+}

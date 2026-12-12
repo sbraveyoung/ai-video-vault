@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat14_svg_287",
+  "file_name": "svg_287_广播时间码精密方括号_BroadcastTimecodeBracket.svg",
+  "relative_path": "14_vector_svg_and_icons_矢量装饰与图标组件/svg_287_广播时间码精密方括号_BroadcastTimecodeBracket.svg",
+  "category": "14_vector_svg_and_icons",
+  "subcategory": "vector_svg_ornament",
+  "asset_type": "vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "透明底纯几何矢量 SVG 组件「广播时间码精密方括号」，viewBox `0 0 800 320`，含 17 个矢量图元，主色 #F59E0B, #38BDF8, #475569, #E0F2FE，可任意无损放大。",
+  "summary_en": "Transparent pure-geometric vector SVG graphic (Broadcast Timecode Precision Geometric Bracket Frame), viewBox '0 0 800 320', 17 vector primitives, dominant colors #F59E0B, #38BDF8, #475569, #E0F2FE.",
+  "ai_director_notes_zh": "原生分辨率 800x320（viewBox `0 0 800 320`），纯几何矢量零人物零文字零外链，支持直接内联 HTML5/Remotion/Canvas 或经 rsvg-convert 栅格化为任意分辨率透明 PNG 叠入 FFmpeg/NLE 轨道。",
+  "when_to_use_zh": "用于片头角饰、章节分割、科普图解徽标、专业剪辑UI或高奢封面排版中的「广播时间码精密方括号」纯矢量元素。",
+  "avoid_when_zh": "FFmpeg 原生不支持直接解码 SVG 为带滤镜视频流，送入 FFmpeg 前需先用 rsvg-convert/cairosvg 栅格化为 RGBA PNG。",
+  "avoid_tags": ["avoid_direct_ffmpeg_input"],
+  "narrative_role": "cinema_broadcast_ui_emblem",
+  "mood_tags": ["矢量无损", "透明底包装", "影视工业", "广播级UI", "专业剪辑"],
+  "scene_tags": ["片头包装", "剪辑教程", "监看HUD"],
+  "genre_fit": ["影视拉片", "剪辑教程", "科技评测"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "rsvg-convert -w 800 -h 320 '14_vector_svg_and_icons_矢量装饰与图标组件/svg_287_广播时间码精密方括号_BroadcastTimecodeBracket.svg' -o /tmp/icon_287.png && ffmpeg -i input.mp4 -i /tmp/icon_287.png -filter_complex \"[0:v][1:v]overlay=(W-w)/2:(H-h)/2:enable='between(t,0.5,4.5)'\" -c:v libx264 -pix_fmt yuv420p out_287.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2077,
+    "viewBox": "0 0 800 320",
+    "width": 800,
+    "height": 320,
+    "element_count": 17,
+    "total_xml_nodes": 26,
+    "dominant_hex_colors": ["#F59E0B", "#38BDF8", "#475569", "#E0F2FE", "#0EA5E9", "#EF4444"]
+  }
+}

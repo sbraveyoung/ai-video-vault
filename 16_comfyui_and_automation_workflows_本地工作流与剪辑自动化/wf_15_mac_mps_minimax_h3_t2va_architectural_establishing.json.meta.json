@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_wf_15_mac_mps_minimax_h3_t2va_architectural_establishing",
+  "file_name": "wf_15_mac_mps_minimax_h3_t2va_architectural_establishing.json",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_15_mac_mps_minimax_h3_t2va_architectural_establishing.json",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "comfyui_workflow_json",
+  "asset_type": "comfyui_workflow",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Apple Silicon (Mac MPS) MiniMax H3 T2VA 建筑空镜建置音画同出工作流（10 节点 / 11 连线）：严格锁定 17k+5 帧数规范（124 帧@24fps）与 32 倍数画幅（1024x576），同步输出无人物建筑空镜与 48kHz 立体声环境声场。",
+  "summary_en": "Apple Silicon MPS ComfyUI workflow (10 nodes, 11 links) for MiniMax H3 T2VA empty architectural establishing shots enforcing 17k+5 frame snap (124 frames @ 24fps) and 32-aligned 1024x576 output with synchronized 48kHz ambient stereo sound.",
+  "ai_director_notes_zh": "采用 H3 官方三段式提示词结构（integrated_multimodal_description / overall_soundscape / non_diegetic_music），禁止人声对白与人物入镜，通过 MiniMaxH3VAEDecode 分块解码保障 Mac 统一内存稳定。",
+  "when_to_use_zh": "需要一步生成自带雨声/风声同步环境音的电影级建筑空镜定场镜头时使用。",
+  "avoid_when_zh": "修改帧数或画幅时切勿偏离 17k+5 与 32 的倍数约束，否则触发 H3 张量对齐报错。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["音画同出", "古建意境", "电影建置", "自动化流水线"],
+  "scene_tags": [
+    "雨夜庭院",
+    "建筑建置镜头",
+    "声画同步",
+    "蓝调时刻",
+    "MiniMax H3",
+    "T2VA",
+    "17k+5",
+    "建筑空镜",
+    "Mac MPS",
+    "architectural establishing",
+    "multimodal audio-video",
+    "MPS"
+  ],
+  "genre_fit": ["AI短剧", "古风纪录片", "影视序幕", "高端宣传片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_15_mac_mps_minimax_h3_t2va_architectural_establishing.json' in local ComfyUI (http://127.0.0.1:8188) on Apple Silicon MPS"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6363,
+    "format": "comfyui_ui_workflow_json",
+    "backend": "apple_silicon_mps",
+    "node_count": 10,
+    "link_count": 11,
+    "frame_snap_rule": "17k+5 (124 frames @ 24fps)",
+    "node_types": [
+      "MiniMaxH3ModelLoader",
+      "MiniMaxH3TextEncoderLoader",
+      "MiniMaxH3VAELoader",
+      "MiniMaxH3PromptComposer",
+      "MiniMaxH3ConditioningEncode",
+      "CLIPTextEncode",
+      "MiniMaxH3EmptyLatentVideoAudio",
+      "MiniMaxH3Sampler",
+      "MiniMaxH3VAEDecode",
+      "VHS_VideoCombine"
+    ],
+    "referenced_models": [
+      "MiniMaxH3/minimax_h3_t2va_bf16.safetensors",
+      "MiniMaxH3/qwen3_text_encoder_fp16.safetensors",
+      "MiniMaxH3/h3_video_audio_vae_fp16.safetensors"
+    ]
+  }
+}

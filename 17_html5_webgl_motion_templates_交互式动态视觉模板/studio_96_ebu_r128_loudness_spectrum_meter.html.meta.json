@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_96",
+  "file_name": "studio_96_ebu_r128_loudness_spectrum_meter.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_96_ebu_r128_loudness_spectrum_meter.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebAudio + Canvas2D 交互式视觉工作室《Studio 96 · EBU R128 响度/相位相关仪与 FFT 频谱审计台 · Loudness & Phase Meter》：离线 WebAudio EBU R128 LUFS 响度计、真峰值 dBTP 表、立体声 L/R 相位相关矢量仪与 64 段对数 FFT 频谱审计台，支持本地 WAV/MP3 拖拽质检及内置校准参考源。",
+  "summary_en": "Zero-CDN offline WebAudio + Canvas2D interactive studio (Studio 96 · EBU R128 响度/相位相关仪与 FFT 频谱审计台 · Loudness & Phase Meter): Real-time WebAudio EBU R128 LUFS loudness estimator, max true-peak meter, stereo phase correlation goniometer and 64-band log FFT analyzer for local WAV/MP3 mastering audits.",
+  "ai_director_notes_zh": "内置 4 个调参控件与 5 个操作按钮（如：启动校准测试信号, 停止音频, 归零积分 LUFS, 导出审计 JSON, 导出仪表 PNG），支持 Loudness Audit JSON, Meter Snapshot PNG。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 96 · EBU R128 响度/相位相关仪与 FFT 频谱审计台 · Loudness & Phase Meter」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["母带质检", "工程精准", "零CDN离线"],
+  "scene_tags": ["LUFS响度审计", "相位检测", "频谱分析"],
+  "genre_fit": ["口播播客", "AI短剧", "全平台母带"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_96_ebu_r128_loudness_spectrum_meter.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12575,
+    "line_count": 212,
+    "html_title": "Studio 96 · EBU R128 响度/相位相关仪与 FFT 频谱审计台 · Loudness & Phase Meter",
+    "render_engine": "WebAudio + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 4,
+    "button_count": 5,
+    "sample_buttons": ["启动校准测试信号", "停止音频", "归零积分 LUFS", "导出审计 JSON", "导出仪表 PNG"],
+    "export_capabilities": ["Loudness Audit JSON", "Meter Snapshot PNG"]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "model_13_obj",
+  "file_name": "model_13_江南单孔石拱桥微缩_StoneArchBridge.obj",
+  "relative_path": "05_3d_models_3D模型/model_13_江南单孔石拱桥微缩_StoneArchBridge.obj",
+  "category": "05_3d_models_3D模型",
+  "subcategory": "wavefront_obj_mesh",
+  "asset_type": "model_3d_obj",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "Wavefront OBJ 网格文件「江南单孔石拱桥微缩」（隶属主包 model_13_江南单孔石拱桥微缩_StoneArchBridge.glb），实测 9,036 顶点、3,012 面片，关联材质库 model_13_江南单孔石拱桥微缩_StoneArchBridge.mtl，包围盒 2.42×1.13×1.36。",
+  "summary_en": "Wavefront OBJ geometry companion for 'Stone Arch Bridge' (9036 verts, 3012 faces, mtllib=model_13_江南单孔石拱桥微缩_StoneArchBridge.mtl; primary GLB: 05_3d_models_3D模型/model_13_江南单孔石拱桥微缩_StoneArchBridge.glb).",
+  "ai_director_notes_zh": "面向传统 DCC 软件（Maya/3ds Max/C4D/AE Element 3D）的通用 OBJ 网格，导入时须保持同目录 model_13_江南单孔石拱桥微缩_StoneArchBridge.mtl 完整；Web/现代 PBR 流程优先使用主包 05_3d_models_3D模型/model_13_江南单孔石拱桥微缩_StoneArchBridge.glb。",
+  "when_to_use_zh": "适合需要编辑拓扑或导入旧版三维插件渲染「江南单孔石拱桥微缩」模型的场景。",
+  "avoid_when_zh": "勿脱离同目录 .mtl 文件单独移动，否则材质漫反射颜色将丢失；切勿直接作为 FFmpeg 视频输入。",
+  "avoid_tags": [],
+  "narrative_role": "3d_prop_mesh_companion",
+  "mood_tags": ["通用百搭", "节奏流畅", "影视质感", "专业制作"],
+  "scene_tags": ["通用短视频", "转场衔接", "画面氛围增强"],
+  "genre_fit": ["wechat_mid_16x9", "short_drama_9x16", "universal_overlay_1x1"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "3d_scene_import",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 4 -i \"05_3d_models_3D模型/model_13_江南单孔石拱桥微缩_StoneArchBridge_preview.png\" -vf \"scale=1080:1080,zoompan=z='min(zoom+0.0012,1.15)':d=120:s=1080x1080:fps=30,format=yuv420p\" -c:v libx264 out_3d_showcase.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 793011,
+    "primary_bundle_glb": "05_3d_models_3D模型/model_13_江南单孔石拱桥微缩_StoneArchBridge.glb",
+    "obj_vertex_count": 9036,
+    "obj_normal_count": 9036,
+    "obj_uv_count": 0,
+    "obj_face_count": 3012,
+    "mtllib_ref": "model_13_江南单孔石拱桥微缩_StoneArchBridge.mtl",
+    "vertex_count": 9036,
+    "triangle_count": 3012,
+    "mesh_count": 1,
+    "material_count": 1,
+    "bbox_min": [-1.21, -0.47, -0.68],
+    "bbox_max": [1.21, 0.656, 0.68],
+    "companion_files": {
+      "glb": "05_3d_models_3D模型/model_13_江南单孔石拱桥微缩_StoneArchBridge.glb",
+      "obj": "05_3d_models_3D模型/model_13_江南单孔石拱桥微缩_StoneArchBridge.obj",
+      "mtl": "05_3d_models_3D模型/model_13_江南单孔石拱桥微缩_StoneArchBridge.mtl",
+      "preview_png": "05_3d_models_3D模型/model_13_江南单孔石拱桥微缩_StoneArchBridge_preview.png"
+    }
+  }
+}

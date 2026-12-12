@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_44_rainy_window_cozy_cafe_9x16",
+  "title_zh": "雨夜落地窗与热茶咖啡治愈微电影（9:16）",
+  "title_en": 13.7,
+  "genre": "cozy_healing_vlog_9x16",
+  "description_zh": "Wave 2/3 全新资产联动配方：雨夜落地窗与热茶咖啡治愈微电影（9:16），深度串联实景空镜(01_/08_)、线索特写(27_)、虚拟台面(19_)、帧级音画转场(31_)、光学取景(32_)、张力爬升与鼓组(33_)、胶片颗粒片门(34_)及动态字幕(12_)。",
+  "description_en": "Wave 2/3 showcase timeline '13.7' combining drama sets (01_/08_), clue inserts (27_), studio plates (19_), AV transitions (31_), lens FX/viewfinders (32_), tension risers/stems (33_), film grain/gates (34_), and kinetic subtitles (12_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_09_复古柯达2383暖调胶片_Kodak2383WarmFilm.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_168_雨夜都市落地窗卧室空镜_9x16_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.6
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_188_雨夜车镜散景水珠特写_9x16_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_10_冰晶极光柔光幕帘套件_AuroraCrystalVeil_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_189_雨窗青瓷热茶袅袅特写_9x16_6s.mp4",
+      "duration": 4.0,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_12_柔和光晕治愈收尾底卡_HealingGlowOutro_9x16_4.5s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_26_overhead_black_slate_culinary_9x16.png",
+      "mode": "direct_track",
+      "start": 7.2,
+      "end": 9.8,
+      "x": 620,
+      "y": 1080,
+      "width": 390,
+      "height": 580,
+      "scale_mode": "cover",
+      "opacity": 0.95,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_13_镜头镀膜玻璃反光扫掠_GlassReflectionSweep_9x16.mp4",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.2,
+      "opacity": 0.4,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_06_建筑黄金比例构图网格_GoldenRatioGrid_9x16.webm",
+      "mode": "auto",
+      "start": 0.6,
+      "end": 6.6,
+      "opacity": 0.65,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_01_65mm大画幅细腻电影胶片颗粒_65mmFineGrain_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.7,
+      "opacity": 0.3,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_09_拍立得宽边磨砂相纸框_InstantMatteBorder_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.7,
+      "opacity": 0.86,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_15_治愈咖啡馆Vlog人声槽混音_CozyCafeVlogVoiceBed_60s.wav",
+      "trim_start": 16.0,
+      "gain_db": -3.5,
+      "fade_in": 0.35,
+      "fade_out": 0.85,
+      "duck_windows": [
+        {
+          "start": 6.6,
+          "end": 10.4,
+          "duck_db": -3.5
+        }
+      ]
+    },
+    "sfx": [
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -10.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -10.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_23_治愈系柔光弹入_9x16.ass",
+    "lines": [
+      {
+        "start": 0.5,
+        "end": 3.2,
+        "style": "Main",
+        "text": "雨夜落窗 · 一盏青瓷热茶"
+      },
+      {
+        "start": 7.2,
+        "end": 10.4,
+        "style": "Accent",
+        "text": "慢下来，收藏城市温柔光斑"
+      }
+    ]
+  }
+}

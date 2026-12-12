@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_18_concreteplasterwall_16x9_png_8376",
+  "file_name": "tex_18_极简微水泥清水混凝土墙面底纹_ConcretePlasterWall_16x9.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_18_极简微水泥清水混凝土墙面底纹_ConcretePlasterWall_16x9.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "material_surface_texture",
+  "asset_type": "image_texture",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1920x1080（16:9）高清 PNG「极简微水泥清水混凝土墙面底纹」，推荐合成模式 multiply_blend，实测平均亮度 0.60，主色调 #989898, #B8A8A8, #888878。",
+  "summary_en": "1920x1080 (16:9) PNG texture/matte (Concrete Plaster Wall); recommended compositing mode: multiply_blend, measured mean luma 0.60.",
+  "ai_director_notes_zh": "分辨率 1920x1080（16:9），无透明通道（RGB），需通过 multiply_blend 通道混合接入时间线；无缝或静帧循环均可直接 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "适合以正片叠底（Multiply）或柔光模式为标题卡、古风画卷或图文底层增添「极简微水泥清水混凝土墙面底纹」真实纸面/石材肌理。",
+  "avoid_when_zh": "极暗夜景镜头叠加正片叠底会进一步压暗细节，夜景场景建议改用 overlay 且不透明度 <= 0.25。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "texture_overlay",
+  "mood_tags": ["质感肌理"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "multiply_blend",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -loop 1 -i '10_textures_and_mattes_质感底纹与遮罩/tex_18_极简微水泥清水混凝土墙面底纹_ConcretePlasterWall_16x9.png' -filter_complex \"[1:v]scale=iw:ih[ov];[0:v][ov]blend=all_mode=multiply:all_opacity=0.35:shortest=1\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2036137,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#989898", "#B8A8A8", "#888878", "#686868"],
+    "mean_luma": 0.6014
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_24_dual_narrator_commentator_16x9",
+  "title_zh": "双声部主旁白+评论员与年终桥接/默片节奏参数包",
+  "title_en": "Dual-Voice Narrator + Commentator & Recap/Intertitle Timing Profile (16:9)",
+  "genre_zh": "16:9 双声部主旁白+犀利评论员、年终变速桥接与默片字幕卡节奏",
+  "genre_en": "16:9 Dual-Voice Narrator + Commentator, Year-End Bridge & Intertitle Rhythm",
+  "aspect_ratio": "16:9",
+  "target_duration_sec": 90.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [238, 278],
+  "cpm_zh_target": 248,
+  "wpm_en_range": [144, 168],
+  "wpm_en_target": 150,
+  "cps_zh_target": 4.13,
+  "ssml_rate": "-5%",
+  "ssml_pitch_st": -1.5,
+  "ssml_pitch_str": "-1.5st",
+  "pause_budget_ms": {
+    "comma": 200,
+    "period": 400,
+    "guard_a_to_b": 180,
+    "resume_b_to_a": 280,
+    "montage_solo_ms": 12000,
+    "intertitle_min_hold_ms": 2000
+  },
+  "wpm_cps_curve": [
+    {"section": "narrator_setup_a", "start_sec": 0.0, "end_sec": 7.6, "cpm_zh": 238, "cps_zh": 3.97, "wpm_en": 144},
+    {"section": "commentator_quip_b", "start_sec": 7.8, "end_sec": 10.6, "cpm_zh": 278, "cps_zh": 4.63, "wpm_en": 168},
+    {"section": "deadpan_expand_a", "start_sec": 11.0, "end_sec": 33.8, "cpm_zh": 240, "cps_zh": 4.0, "wpm_en": 145},
+    {"section": "peak_rebuttal_b", "start_sec": 58.2, "end_sec": 61.5, "cpm_zh": 280, "cps_zh": 4.67, "wpm_en": 170},
+    {"section": "consensus_close_ab", "start_sec": 74.0, "end_sec": 90.0, "cpm_zh": 232, "cps_zh": 3.87, "wpm_en": 140}
+  ],
+  "dual_voice_pan": {
+    "narrator_a_pan_pct": -12,
+    "commentator_b_pan_pct": 12,
+    "anti_collision_guard_ms": 180,
+    "commentator_max_sec": 2.8,
+    "commentator_wet_mix": 0.03
+  },
+  "voice_ducking_db": -10.0,
+  "sidechain_dynamics": {
+    "attack_ms": 15,
+    "release_ms": 220,
+    "bgm_bed_lufs": -20.0,
+    "quip_sting_bgm_db": -34.0
+  },
+  "audio_bed_ducking_cues": [
+    {"start_sec": 0.0, "end_sec": 7.6, "bed_source": "28_voice_pocket_and_40_stems", "stem_state": "dialogue_voice_pocket", "duck_db": -9.5, "note": "Warm playful pizzicato under Track A straight narration"},
+    {"start_sec": 7.8, "end_sec": 10.6, "bed_source": "40_stems_strip_pad", "stem_state": "quip_sting_drop", "duck_db": -14.0, "note": "Drop pad instantly for dry Track B quip sting"},
+    {"start_sec": 58.2, "end_sec": 61.5, "bed_source": "40_stems_strip_pad", "stem_state": "peak_quip_dry", "duck_db": -16.0, "note": "Clean dry pocket for punchline quip before deadpan resume"},
+    {"start_sec": 82.2, "end_sec": 90.0, "bed_source": "45_sonic_logo", "stem_state": "finger_snap_chime_coda", "duck_db": -8.0, "note": "Hand off final quip to crisp editorial finger-snap chime"}
+  ],
+  "target_voice_lufs": -15.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.08,
+    "predelay_ms": 8,
+    "highpass_hz": 80
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 20,
+    "max_chars_en_per_line": 42,
+    "min_cue_sec": 0.9,
+    "max_cue_sec": 4.8,
+    "clear_during_twist_silence": false
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_11_轻喜剧综艺快剪人声槽混音_ComedyFastCutVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_11_轻喜剧综艺快剪成套配乐包_ComedyFastCutKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_12_lighthearted_pizzicato_explainer.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_22_retro_diner_booth_night_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_40_横屏五四拍非对称快门纪实_Asymmetric54ShutterMontage_45s_16x9.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_48_杂志大片清脆响指与钟音_EditorialMagazineCrispFingerSnapChime.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_48_dual_voice_narrator_commentator_grid.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_45_yearend_recap_montage_bridge_cadence.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_47_silent_cinema_intertitle_rhythm_guide.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i track_a_narrator.wav -i track_b_commentator.wav -filter_complex \"[0]highpass=f=80,equalizer=f=200:t=q:w=1.2:g=1.5,pan=stereo|c0=0.56*c0|c1=0.44*c0[a];[1]highpass=f=140,equalizer=f=3200:t=q:w=1.3:g=2.0,pan=stereo|c0=0.44*c0|c1=0.56*c0[b];[a][b]amix=2:normalize=0,loudnorm=I=-15.0:TP=-1.5:LRA=6\" dual_narrator_commentator.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_narrator_setup",
+      "start_sec": 0.0,
+      "end_sec": 7.6,
+      "section": "narrator_setup_a",
+      "cpm_zh": 238,
+      "wpm_en": 144,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[GUARD_180MS]"],
+      "text_zh": "这座耗资三亿的新地标，号称能抵御百年一遇的台风。",
+      "text_en": "This three-hundred-million landmark claimed to withstand a century storm.",
+      "ssml_zh": "<speak><prosody rate=\"-5%\" pitch=\"-1.5st\">这座耗资三亿的新地标，<break time=\"200ms\"/>号称能抵御百年一遇的台风。</prosody><break time=\"180ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-5%\" pitch=\"-1.5st\">This three-hundred-million landmark<break time=\"180ms\"/> claimed to withstand a century storm.</prosody><break time=\"180ms\"/></speak>"
+    },
+    {
+      "cue_id": "c02_commentator_quip_1",
+      "start_sec": 7.8,
+      "end_sec": 10.6,
+      "section": "commentator_quip_b",
+      "cpm_zh": 278,
+      "wpm_en": 168,
+      "score_state": "quip_sting_drop",
+      "tags": ["[QUIP_STING]"],
+      "text_zh": "结果剪彩当天，它先输给了一阵微风。",
+      "text_en": "Then on opening day, it lost to a light breeze.",
+      "ssml_zh": "<speak><prosody rate=\"+11%\" pitch=\"+1.5st\">结果剪彩当天，<break time=\"140ms\"/>它先输给了一阵微风。</prosody><break time=\"280ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+10%\" pitch=\"+1.5st\">Then on opening day,<break time=\"140ms\"/> it lost to a light breeze.</prosody><break time=\"280ms\"/></speak>"
+    },
+    {
+      "cue_id": "c03_deadpan_resume",
+      "start_sec": 11.0,
+      "end_sec": 20.2,
+      "section": "deadpan_expand_a",
+      "cpm_zh": 238,
+      "wpm_en": 144,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[DEADPAN_RESUME]"],
+      "text_zh": "原因并不复杂。设计团队把百分之八十的预算，都花在了外立面曲面玻璃上。",
+      "text_en": "The cause was simple: eighty percent of the budget went into curved facade glass.",
+      "ssml_zh": "<speak><prosody rate=\"-5%\" pitch=\"-1.5st\">原因并不复杂。<break time=\"360ms\"/>设计团队把百分之八十的预算，都花在了外立面曲面玻璃上。</prosody><break time=\"180ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-5%\" pitch=\"-1.5st\">The cause was simple:<break time=\"320ms\"/> eighty percent of the budget went into curved facade glass.</prosody><break time=\"180ms\"/></speak>"
+    },
+    {
+      "cue_id": "c04_commentator_quip_2",
+      "start_sec": 20.5,
+      "end_sec": 23.8,
+      "section": "commentator_quip_b",
+      "cpm_zh": 278,
+      "wpm_en": 168,
+      "score_state": "quip_sting_drop",
+      "tags": ["[QUIP_STING]"],
+      "text_zh": "翻译一下：好看排第一，排水管排最后。",
+      "text_en": "Translation: looks came first, drains came last.",
+      "ssml_zh": "<speak><prosody rate=\"+11%\" pitch=\"+1.5st\">翻译一下：<break time=\"160ms\"/>好看排第一，排水管排最后。</prosody><break time=\"280ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+10%\" pitch=\"+1.5st\">Translation:<break time=\"160ms\"/> looks came first, drains came last.</prosody><break time=\"280ms\"/></speak>"
+    },
+    {
+      "cue_id": "c05_peak_reality_quip",
+      "start_sec": 58.2,
+      "end_sec": 61.5,
+      "section": "peak_rebuttal_b",
+      "cpm_zh": 280,
+      "wpm_en": 170,
+      "score_state": "peak_quip_dry",
+      "tags": ["[QUIP_STING]"],
+      "text_zh": "唯一忘了测试的变量，叫真实世界。",
+      "text_en": "The only untested variable was called reality.",
+      "ssml_zh": "<speak><prosody rate=\"+12%\" pitch=\"+1.5st\">唯一忘了测试的变量，<break time=\"180ms\"/>叫<emphasis level=\"moderate\">真实世界</emphasis>。</prosody><break time=\"300ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+10%\" pitch=\"+1.5st\">The only untested variable<break time=\"180ms\"/> was called <emphasis level=\"moderate\">reality</emphasis>.</prosody><break time=\"300ms\"/></speak>"
+    },
+    {
+      "cue_id": "c06_consensus_outro",
+      "start_sec": 74.0,
+      "end_sec": 86.0,
+      "section": "consensus_close_ab",
+      "cpm_zh": 232,
+      "wpm_en": 140,
+      "score_state": "finger_snap_chime_coda",
+      "tags": ["[GUARD_180MS]"],
+      "text_zh": "真正经得起时间检验的好设计，从来不在效果图里，而在雨季的第三年。还有，记得给排水管留条活路。",
+      "text_en": "Design that endures never lives in renders; it lives in its third rainy season. Also, leave the drainpipes a way out.",
+      "ssml_zh": "<speak><prosody rate=\"-7%\" pitch=\"-1.5st\">真正经得起时间检验的好设计，从来不在效果图里，而在雨季的第三年。</prosody><break time=\"350ms\"/><prosody rate=\"+8%\" pitch=\"+1.2st\">还有，记得给排水管留条活路。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-7%\" pitch=\"-1.5st\">Design that endures never lives in renders; it lives in its third rainy season.</prosody><break time=\"350ms\"/><prosody rate=\"+8%\" pitch=\"+1.2st\">Also, leave the drainpipes a way out.</prosody></speak>"
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Four-Bus Audio Signal Flow and Sidechain Ducking Meter (9x16)</title>
+  <defs>
+    <linearGradient id="consoleBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#18181B" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="ledBar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="65%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <linearGradient id="faderCap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4F4F5"/>
+      <stop offset="50%" stop-color="#A1A1AA"/>
+      <stop offset="100%" stop-color="#52525B"/>
+    </linearGradient>
+    <linearGradient id="sidechainKey" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <filter id="audGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Main Vertical Mixing Console Frame -->
+  <rect x="85" y="90" width="910" height="1740" rx="40" fill="url(#consoleBody)" stroke="#3F3F46" stroke-width="4"/>
+  <rect x="112" y="116" width="856" height="1688" rx="30" fill="none" stroke="#27272A" stroke-width="2"/>
+
+  <!-- Four Color-Coded Vertical Audio Bus Channel Strips (Voice / BGM / Ambience / SFX) -->
+  <!-- Bus 1: Voice Primary Trigger Bus (Gold) -->
+  <g transform="translate(155 170)">
+    <rect x="0" y="0" width="166" height="900" rx="20" fill="#111113" stroke="#FACC15" stroke-width="3"/>
+    <circle cx="83" cy="56" r="24" fill="#FACC15" filter="url(#audGlow)">
+      <animate attributeName="opacity" values="0.35;1;1;0.25;0.25;1;0.35" keyTimes="0;0.14;0.42;0.5;0.7;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Live Meter Bar -->
+    <rect x="30" y="116" width="38" height="440" rx="8" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+    <rect x="34" y="552" width="30" height="0" rx="5" fill="url(#ledBar)" filter="url(#audGlow)">
+      <animate attributeName="height" values="90;385;340;65;50;360;90" keyTimes="0;0.16;0.42;0.52;0.7;0.84;1" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="462;167;212;487;502;192;462" keyTimes="0;0.16;0.42;0.52;0.7;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Motorized Fader Track & Cap -->
+    <rect x="110" y="130" width="14" height="420" rx="7" fill="#27272A"/>
+    <g transform="translate(86 205)">
+      <rect x="0" y="0" width="62" height="44" rx="8" fill="url(#faderCap)" stroke="#18181B" stroke-width="2"/>
+      <line x1="8" y1="22" x2="54" y2="22" stroke="#FACC15" stroke-width="4"/>
+    </g>
+    <!-- Bus Activity Waveform Strip -->
+    <path d="M22 680 Q52 620 83 680 T144 680" fill="none" stroke="#FACC15" stroke-width="5" filter="url(#audGlow)">
+      <animate attributeName="d" values="M22 680 Q52 672 83 680 T144 680;M22 680 Q52 605 83 680 T144 680;M22 680 Q52 615 83 680 T144 680;M22 680 Q52 676 83 680 T144 680;M22 680 Q52 610 83 680 T144 680;M22 680 Q52 672 83 680 T144 680" keyTimes="0;0.16;0.42;0.55;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Bus 2: BGM Music Bus (Cyan - Actively Ducked by Voice Sidechain!) -->
+  <g transform="translate(355 170)">
+    <rect x="0" y="0" width="166" height="900" rx="20" fill="#111113" stroke="#38BDF8" stroke-width="3"/>
+    <circle cx="83" cy="56" r="24" fill="#38BDF8"/>
+    <!-- Meter dips smoothly whenever Voice Bus 1 rises -->
+    <rect x="30" y="116" width="38" height="440" rx="8" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+    <rect x="34" y="552" width="30" height="0" rx="5" fill="#38BDF8" filter="url(#audGlow)">
+      <animate attributeName="height" values="340;145;155;365;375;140;340" keyTimes="0;0.16;0.42;0.54;0.72;0.84;1" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="212;407;397;187;177;412;212" keyTimes="0;0.16;0.42;0.54;0.72;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Auto-Ducking Motorized Fader Moving Down on Voice Trigger -->
+    <rect x="110" y="130" width="14" height="420" rx="7" fill="#27272A"/>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="86 215;86 355;86 345;86 205;86 205;86 360;86 215" keyTimes="0;0.16;0.42;0.54;0.7;0.84;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" repeatCount="indefinite"/>
+      <rect x="0" y="0" width="62" height="44" rx="8" fill="url(#faderCap)" stroke="#18181B" stroke-width="2"/>
+      <line x1="8" y1="22" x2="54" y2="22" stroke="#38BDF8" stroke-width="4"/>
+    </g>
+    <!-- Gain Reduction Red LED Bar -->
+    <rect x="26" y="618" width="114" height="16" rx="6" fill="#27272A"/>
+    <rect x="26" y="618" width="0" height="16" rx="6" fill="#EC4899" filter="url(#audGlow)">
+      <animate attributeName="width" values="10;106;98;8;8;108;10" keyTimes="0;0.16;0.42;0.54;0.7;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Ducked Music Wave -->
+    <path d="M22 720 Q52 668 83 720 T144 720" fill="none" stroke="#38BDF8" stroke-width="5">
+      <animate attributeName="d" values="M22 720 Q52 662 83 720 T144 720;M22 720 Q52 706 83 720 T144 720;M22 720 Q52 704 83 720 T144 720;M22 720 Q52 660 83 720 T144 720;M22 720 Q52 706 83 720 T144 720;M22 720 Q52 662 83 720 T144 720" keyTimes="0;0.16;0.42;0.56;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Bus 3: Ambience Bed Bus (Teal) -->
+  <g transform="translate(555 170)">
+    <rect x="0" y="0" width="166" height="900" rx="20" fill="#111113" stroke="#2DD4BF" stroke-width="3"/>
+    <circle cx="83" cy="56" r="24" fill="#2DD4BF" opacity="0.8"/>
+    <rect x="30" y="116" width="38" height="440" rx="8" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+    <rect x="34" y="382" width="30" height="170" rx="5" fill="#2DD4BF">
+      <animate attributeName="height" values="155;185;145;175;155" dur="4.5s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="397;367;407;377;397" dur="4.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="110" y="130" width="14" height="420" rx="7" fill="#27272A"/>
+    <g transform="translate(86 355)">
+      <rect x="0" y="0" width="62" height="44" rx="8" fill="url(#faderCap)" stroke="#18181B" stroke-width="2"/>
+      <line x1="8" y1="22" x2="54" y2="22" stroke="#2DD4BF" stroke-width="4"/>
+    </g>
+    <path d="M22 700 Q52 680 83 700 T144 700" fill="none" stroke="#2DD4BF" stroke-width="4" opacity="0.8"/>
+  </g>
+
+  <!-- Bus 4: SFX & Foley Hits Bus (Violet) -->
+  <g transform="translate(755 170)">
+    <rect x="0" y="0" width="166" height="900" rx="20" fill="#111113" stroke="#A855F7" stroke-width="3"/>
+    <circle cx="83" cy="56" r="24" fill="#A855F7" filter="url(#audGlow)">
+      <animate attributeName="opacity" values="0.2;0.2;1;0.2;0.2;1;0.2" keyTimes="0;0.34;0.39;0.46;0.74;0.79;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="30" y="116" width="38" height="440" rx="8" fill="#18181B" stroke="#27272A" stroke-width="2"/>
+    <rect x="34" y="552" width="30" height="0" rx="5" fill="#A855F7" filter="url(#audGlow)">
+      <animate attributeName="height" values="30;30;395;45;30;370;30" keyTimes="0;0.34;0.38;0.46;0.74;0.78;1" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="522;522;157;507;522;182;522" keyTimes="0;0.34;0.38;0.46;0.74;0.78;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="110" y="130" width="14" height="420" rx="7" fill="#27272A"/>
+    <g transform="translate(86 250)">
+      <rect x="0" y="0" width="62" height="44" rx="8" fill="url(#faderCap)" stroke="#18181B" stroke-width="2"/>
+      <line x1="8" y1="22" x2="54" y2="22" stroke="#A855F7" stroke-width="4"/>
+    </g>
+  </g>
+
+  <!-- Glowing Sidechain Trigger Bus Bridge (Voice Bus 1 -> BGM Bus 2 Compressor) -->
+  <path d="M238 1070 V1165 H438 V1070" fill="none" stroke="url(#sidechainKey)" stroke-width="8" stroke-dasharray="16 10" filter="url(#audGlow)">
+    <animate attributeName="stroke-dashoffset" values="104;0" dur="1.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.25;1;1;0.2;0.2;1;0.25" keyTimes="0;0.16;0.42;0.54;0.7;0.84;1" dur="6s" repeatCount="indefinite"/>
+  </path>
+  <circle r="11" fill="#FACC15" filter="url(#audGlow)">
+    <animateMotion path="M238 1070 V1165 H438 V1070" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Four-to-Master Summing Routing Wires -->
+  <g fill="none" stroke-width="5" opacity="0.85">
+    <path d="M238 1070 V1295 H540" stroke="#FACC15"/>
+    <path d="M438 1070 V1275 H540" stroke="#38BDF8"/>
+    <path d="M638 1070 V1275 H540" stroke="#2DD4BF"/>
+    <path d="M838 1070 V1295 H540" stroke="#A855F7"/>
+  </g>
+
+  <!-- Bottom Master Bus Limiter & LUFS Target Ring -->
+  <g transform="translate(540 1545)">
+    <rect x="-390" y="-210" width="780" height="420" rx="30" fill="#111113" stroke="#3F3F46" stroke-width="4"/>
+    <!-- Left Dual Stereo VU Arc Meter -->
+    <g transform="translate(-175 20)">
+      <path d="M-135 55 A135 135 0 0 1 135 55" fill="none" stroke="#27272A" stroke-width="18" stroke-linecap="round"/>
+      <path d="M-135 55 A135 135 0 0 1 85 -50" fill="none" stroke="#10B981" stroke-width="14" stroke-linecap="round"/>
+      <path d="M85 -50 A135 135 0 0 1 135 55" fill="none" stroke="#EF4444" stroke-width="14" stroke-linecap="round"/>
+      <g transform="translate(0 55)">
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="-42;24;18;-18;26;-42" keyTimes="0;0.2;0.42;0.6;0.84;1" dur="6s" repeatCount="indefinite"/>
+          <line x1="0" y1="0" x2="0" y2="-115" stroke="#FACC15" stroke-width="6" stroke-linecap="round" filter="url(#audGlow)"/>
+          <circle r="16" fill="#F4F4F5"/>
+        </g>
+      </g>
+    </g>
+    <!-- Right EBU R128 Target Ring -->
+    <g transform="translate(185 0)">
+      <circle r="126" fill="none" stroke="#27272A" stroke-width="16"/>
+      <circle r="126" fill="none" stroke="#10B981" stroke-width="16" pathLength="100" stroke-dasharray="78 22" transform="rotate(-90)" filter="url(#audGlow)">
+        <animate attributeName="stroke-dasharray" values="62 38;86 14;82 18;70 30;85 15;62 38" dur="6s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="84" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="10 10">
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="24" fill="#10B981" filter="url(#audGlow)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_tool_ai_prepublish_qc_gate",
+  "file_name": "ai_prepublish_qc_gate.py",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/ai_prepublish_qc_gate.py",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "发布前 QC 闸门 CLI：用 ffprobe + ebur128/volumedetect + ISO-BMFF 顶层 atom 解析，把任意 MP4/MOV 对照 pub_profile_*.json 逐项校验（faststart、编码/分辨率/帧率/yuv420p/BT.709 TV、码率、GOP、时长、响度/真峰值、侧车零真人），输出严格 PASS/FAIL JSON。",
+  "summary_en": "Pre-publish QC gate CLI: probes any MP4/MOV against a pub_profile JSON (faststart atom order, codec/res/fps/pix_fmt/BT.709 TV, bitrate, GOP, duration, EBU R128 loudness/true peak, zero-human sidecar) and emits a strict PASS/FAIL JSON report.",
+  "ai_director_notes_zh": "核心函数：_bin, run, top_level_atoms, probe, keyframe_intervals, loudness, head_scan, fps_of, _run_visual_inspector, evaluate, parse_args；CLI 参数：--profile, --out, --deep, --visual-inspect, --timeline, --contact-sheet-out, --report-only, --quiet。支持 --help，已在 26_/renders/ai_cut_01.mp4 与 26_/43_ 配方上实测通过。",
+  "when_to_use_zh": "任何成片上传前的最后一道自动质检；CI 中作为阻断闸门（FAIL 退出码 2）。",
+  "avoid_when_zh": "--report-only 仅审计不阻断；质检母版时请选择与母版规格一致的档案。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "发布质检"],
+  "scene_tags": ["多平台发布", "AI剪辑自动化", "成片质检"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号", "知识中视频", "YouTube"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/ai_prepublish_qc_gate.py' --help  # Key flags: --profile --out --deep --visual-inspect --timeline --contact-sheet-out --report-only --quiet"
+  },
+  "measured_tech": {
+    "file_size_bytes": 16762,
+    "line_count": 344,
+    "docstring_summary": "AI pre-publish QC gate: probe an MP4/MOV against a pub_profile_*.json and emit a strict PASS/FAIL JSON report.",
+    "cli_flags": ["--profile", "--out", "--deep", "--visual-inspect", "--timeline", "--contact-sheet-out", "--report-only", "--quiet"],
+    "top_functions": [
+      "_bin",
+      "run",
+      "top_level_atoms",
+      "probe",
+      "keyframe_intervals",
+      "loudness",
+      "head_scan",
+      "fps_of",
+      "_run_visual_inspector",
+      "evaluate",
+      "parse_args",
+      "main"
+    ],
+    "executable": true,
+    "interpreter": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python",
+    "exit_codes": {
+      "0": "success/PASS",
+      "1": "input or tool error",
+      "2": "QC FAIL"
+    }
+  }
+}

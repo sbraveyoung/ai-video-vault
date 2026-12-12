@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_44",
+  "file_name": "ffpreset_44_high_speed_action_zoom_punch_pulse.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_44_high_speed_action_zoom_punch_pulse.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「动作燃点动态冲击推镜脉冲」（ffpreset_44_high_speed_action_zoom_punch_pulse.sh）：自动探测源片分辨率与帧率，按节拍周期驱动 6 次幂锐利弹性 zoompan 推镜脉冲，辅以锐化微反差与动感暗角。 用法：`./ffpreset_44_high_speed_action_zoom_punch_pulse.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'High-Speed Action Dynamic Zoom-Punch Pulse' (ffpreset_44_high_speed_action_zoom_punch_pulse.sh): Beat-driven action zoom-punch pipeline probing native WxH/FPS to drive crisp periodic exponential zoompan pulses with snappy micro-contrast. Usage: ./ffpreset_44_high_speed_action_zoom_punch_pulse.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, setsar, format, eq, vignette, unsharp, zoompan, setparams），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, FFPROBE_BIN, ZOOM_DEPTH, PULSE_FRAMES, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「动作燃点动态冲击推镜脉冲」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["高燃动作", "强节奏感", "命令行滤镜", "视觉冲击"],
+  "scene_tags": ["卡点混剪", "预告高潮", "产品闪现", "动态推镜", "动作冲击", "卡点缩放", "节奏脉冲", "zoom-punch", "action-pulse", "zoompan", "beat-motion"],
+  "genre_fit": ["动作短剧", "音乐混剪", "短视频钩子"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_44_high_speed_action_zoom_punch_pulse.sh' input.mp4 output.mp4  # ./ffpreset_44_high_speed_action_zoom_punch_pulse.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2408,
+    "line_count": 53,
+    "description": "High-Speed Action Dynamic Zoom-Punch Pulse (动作燃点动态冲击推镜脉冲)",
+    "cli_usage": "./ffpreset_44_high_speed_action_zoom_punch_pulse.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "FFPROBE_BIN", "ZOOM_DEPTH", "PULSE_FRAMES", "CRF"],
+    "ffmpeg_filters": ["scale", "setsar", "format", "eq", "vignette", "unsharp", "zoompan", "setparams"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

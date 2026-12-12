@@ -1,0 +1,19 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 影评黑底金框章节卡字幕（16:9 横屏）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Songti SC,62,&H0076C4E7,&H00E6EFF4,&H000E1012,&H180A0C0D,-1,0,0,0,100,100,8,0,3,18,4,5,64,64,60,1
+Style: Sub,Songti SC,38,&H00E6EFF4,&H0076C4E7,&H000E1012,&H180A0C0D,0,0,0,0,100,100,7,0,3,16,4,5,64,64,60,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:03.50,Main,,0,0,0,,{\fad(240,220)\fsp14\t(0,320,\fsp8)}[字幕占位文本：第一章 · 影调与空间构图解析]
+Dialogue: 0,0:00:03.80,0:00:07.20,Sub,,0,0,0,,{\fad(240,220)\fsp14\t(0,320,\fsp8)}[字幕占位文本：第二章 · 蒙太奇节奏与声音隐喻]
+Dialogue: 0,0:00:07.50,0:00:11.00,Main,,0,0,0,,{\fad(240,220)\fsp14\t(0,320,\fsp8)}[字幕占位文本：终章 · 三幕结构与情绪闭环]

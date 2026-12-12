@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_46",
+  "file_name": "ffpreset_46_documentary_handheld_micro_breathe_drift.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_46_documentary_handheld_micro_breathe_drift.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「纪实手持微呼吸自然运镜漂移」（ffpreset_46_documentary_handheld_micro_breathe_drift.sh）：为固定机位画面注入真实手持呼吸感：8% 过扫描安全缓冲叠加多谐波微幅滚转与水平/垂直平滑漂移，零黑边露馅。 用法：`./ffpreset_46_documentary_handheld_micro_breathe_drift.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Documentary Handheld Micro-Breathe Camera Drift' (ffpreset_46_documentary_handheld_micro_breathe_drift.sh): Organic cinema-verite handheld drift using an 8% overscan safety margin, multi-harmonic micro-roll, and smooth X/Y breathing crop with zero black border. Usage: ./ffpreset_46_documentary_handheld_micro_breathe_drift.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, setsar, format, eq, rotate, crop, setparams），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, FFPROBE_BIN, DRIFT_AMP, ROLL_RAD, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「纪实手持微呼吸自然运镜漂移」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["真实纪实", "有机呼吸", "命令行滤镜", "电影运镜"],
+  "scene_tags": ["静帧活化", "空镜赋能", "采访B-Roll", "手持呼吸", "纪实运镜", "微幅漂移", "去呆板", "handheld-drift", "micro-breathe", "documentary-cam", "organic-motion"],
+  "genre_fit": ["纪录片", "Vlog随拍", "真实叙事"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_46_documentary_handheld_micro_breathe_drift.sh' input.mp4 output.mp4  # ./ffpreset_46_documentary_handheld_micro_breathe_drift.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2348,
+    "line_count": 51,
+    "description": "Documentary Handheld Micro-Breathe Camera Drift (纪实手持微呼吸自然运镜漂移)",
+    "cli_usage": "./ffpreset_46_documentary_handheld_micro_breathe_drift.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "FFPROBE_BIN", "DRIFT_AMP", "ROLL_RAD", "CRF"],
+    "ffmpeg_filters": ["scale", "setsar", "format", "eq", "rotate", "crop", "setparams"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

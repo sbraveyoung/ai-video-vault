@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 112 · 档案剪报与荧光笔高亮扫光动画器 (WebM + PNG) · Newspaper Dossier Highlight Animator</title>
+<style>
+:root{--bg:#0b0a09;--panel:#161412;--line:#2d2823;--txt:#f2ede4;--muted:#a39887;--acc:#facc15;--red:#ef4444;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Songti SC","Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(250,204,21,.16);color:var(--acc);border:1px solid rgba(250,204,21,.4)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#231f1b;color:var(--txt);border:1px solid #3c352d;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#2e2923}
+button.primary{background:linear-gradient(135deg,#ca8a04,#b91c1c);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:360px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#110f0d;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=text],input[type=range],textarea{width:100%;background:#1d1916;color:var(--txt);border:1px solid #3a332b;border-radius:6px;font-size:12px;accent-color:var(--acc)}
+select,input[type=text]{padding:5px 7px}
+textarea{padding:7px;line-height:1.5;min-height:132px;resize:vertical}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.vp{flex:1;background:#070605;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:4px;box-shadow:0 16px 40px rgba(0,0,0,.65)}
+.bar{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.bar input{flex:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 112 · 档案剪报与荧光笔高亮扫光动画器</span>
+    <span class="tag">复古报纸肌理 · Multiply 笔刷划重点 · WebM/PNG</span>
+  </div>
+  <div class="btns">
+    <button id="btnPlay" class="primary">▶ 播放划重点动画</button>
+    <button id="btnPng">⬇ 导出高清 PNG</button>
+    <button id="btnWebm" class="ok">● 录制高亮 WebM</button>
+    <button id="btnJson">⬇ 导出高亮时刻 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>档案主题预设 <span>DOSSIER PRESETS</span></h3>
+      <div class="presets">
+        <button data-p="news">调查新闻剪报</button>
+        <button data-p="dossier">解封案件卷宗</button>
+        <button data-p="audit">财报审计重点</button>
+        <button data-p="history">历史编年史摘录</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>文稿与高亮词 <span>用 ==重点词== 标记荧光笔</span></h3>
+      <div class="row"><label>报头刊名</label><input id="masthead" type="text" value="THE ARCHIVE CHRONICLE · 档案纪事报"><span>HEAD</span></div>
+      <div class="row"><label>主标题</label><input id="headline" type="text" value="关键证据链首次公开：时间线指向同一源头"><span>H1</span></div>
+      <div class="row"><label>印章文字</label><input id="stamp" type="text" value="ARCHIVE VERIFIED"><span>SEAL</span></div>
+      <textarea id="bodyTxt"></textarea>
+    </div>
+    <div class="card">
+      <h3>纸张肌理与笔刷参数 <span>OPTICS &amp; INK</span></h3>
+      <div class="row"><label>画幅比例</label><select id="aspect">
+        <option value="16:9">16:9 横屏 (1280×720)</option>
+        <option value="9:16">9:16 竖屏 (720×1280)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>纸张底色</label><select id="paper">
+        <option value="newsprint">做旧暖报纸 Newsprint</option>
+        <option value="sepia">深棕牛皮档案 Sepia</option>
+        <option value="ivory">典藏米白印刷 Ivory</option>
+        <option value="microfilm">暗房微缩胶片 Dark</option>
+      </select><span>PAPER</span></div>
+      <div class="row"><label>荧光笔色</label><select id="ink">
+        <option value="yellow">经典荧光黄 Yellow</option>
+        <option value="crimson">警示朱红 Crimson</option>
+        <option value="cyan">审计冰蓝 Cyan</option>
+        <option value="mint">核验青绿 Mint</option>
+      </select><span>INK</span></div>
+      <div class="row"><label>扫光速度</label><input id="speed" type="range" min="0.4" max="2.0" step="0.1" value="1.0"><span id="vSpd">1.0×</span></div>
+      <div class="row"><label>微推进缩放</label><input id="zoom" type="range" min="0" max="0.22" step="0.01" value="0.09"><span id="vZoom">9%</span></div>
+      <div class="row"><label>纸张颗粒度</label><input id="grain" type="range" min="0" max="1" step="0.05" value="0.55"><span id="vGrain">55%</span></div>
+      <div class="row"><label>页面微倾角</label><input id="tilt" type="range" min="-5" max="5" step="0.5" value="-1.5"><span id="vTilt">-1.5°</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv" width="1280" height="720"></canvas></div>
+    <div class="bar">
+      <span>进度控制</span>
+      <input id="scrub" type="range" min="0" max="1" step="0.002" value="1">
+      <span id="timeTxt" style="width:100px;text-align:right;font-family:monospace">4.80s / 4.80s</span>
+      <span id="statusTxt" style="color:var(--ok)">就绪 · 支持 ==高亮== 与 [[涂黑]] 语法</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const grainCv=document.createElement('canvas');grainCv.width=256;grainCv.height=256;
+{
+  const g=grainCv.getContext('2d'),im=g.createImageData(256,256),d=im.data;
+  let s=1337112;
+  for(let i=0;i<d.length;i+=4){
+    s=(s*1664525+1013904223)>>>0;
+    const v=110+((s>>>24)&63);
+    d[i]=v;d[i+1]=v-4;d[i+2]=v-10;d[i+3]=38;
+  }
+  g.putImageData(im,0,0);
+}
+const PAPERS={
+  newsprint:{bg:'#e5dcc8',ink:'#1b1916',sub:'#5a5245',rule:'#8a7f6d',fold:'rgba(60,48,30,0.14)',stamp:'rgba(185,28,28,0.68)'},
+  sepia:{bg:'#d5c19c',ink:'#241b12',sub:'#5e4c36',rule:'#7c6548',fold:'rgba(50,32,12,0.18)',stamp:'rgba(153,27,27,0.72)'},
+  ivory:{bg:'#f4f1ea',ink:'#181a1f',sub:'#525866',rule:'#9aa0ac',fold:'rgba(30,30,30,0.09)',stamp:'rgba(29,78,216,0.65)'},
+  microfilm:{bg:'#14171c',ink:'#e5e7eb',sub:'#9ca3af',rule:'#4b5563',fold:'rgba(255,255,255,0.06)',stamp:'rgba(248,113,113,0.72)'}
+};
+const INKS={
+  yellow:'rgba(250,204,21,0.72)',crimson:'rgba(244,63,94,0.52)',
+  cyan:'rgba(34,211,238,0.52)',mint:'rgba(52,211,153,0.56)'
+};
+const PRESETS={
+  news:{
+    masthead:'THE ARCHIVE CHRONICLE · 档案纪事报 · NO. 1042',
+    headline:'关键证据链首次公开：时间线指向同一源头',
+    stamp:'VERIFIED COPY',
+    body:'本报调查组历时三个月复核公开记录发现，原本分散在四份报告中的异常波动，实际上在 ==21:14 分整点== 出现了完全同步的跃迁。\n\n技术附录指出，相关原始日志在 [[涉密编号409]] 归档前曾经历一次未备案的重置操作，而 ==双路传感器的时间差不足 40 毫秒==，排除了偶发噪声的可能。\n\n进一步比对历史基线后，审计小组确认 ==三项核心参数高度吻合==，完整图表与溯源索引已随本期特刊同步封存。'
+  },
+  dossier:{
+    masthead:'CONFIDENTIAL DOSSIER · 内部复盘卷宗 #77-B',
+    headline:'零失误流水线架构复核报告（节选）',
+    stamp:'DECLASSIFIED',
+    body:'经独立测试环境核验，当工程侧车严格执行 ==1:1 元数据对齐规范== 时，自动化剪辑检索延迟稳定维持在 ==50 毫秒以内==。\n\n针对早期偶发黑屏问题，复盘组已定位到 [[旧版管线模块]] 色彩空间未锁定的缺陷，现已强制切换为 ==BT.709 TV Range 全链路母带== 交付标准。'
+  },
+  audit:{
+    masthead:'QUARTERLY FINANCIAL LEDGER · 季度财报摘录',
+    headline:'研发效率提升驱动毛利率连续三季扩张',
+    stamp:'AUDITED',
+    body:'报告期内，自动化工具链全面投产使单集后期制作成本 ==同比下降 62.4%==，交付周期由 72 小时压缩至 ==不足 6 小时==。\n\n管理层在附注中特别强调，核心资产库的复用率已突破 ==84.5% 关键阈值==，预计下一财季将继续释放规模效应。'
+  },
+  history:{
+    masthead:'CHRONICLE OF INNOVATION · 科技史料馆藏',
+    headline:'从胶片剪辑台到声明式时间线引擎的演进',
+    stamp:'ARCHIVE 1926-2026',
+    body:'百年来影像叙事的语法从未改变，改变的只是创作者驾驭时间的方式。自 ==非线性剪辑系统普及== 以来，剪辑师首次能够以毫秒精度重构视听节奏。\n\n而如今，结合 ==语义检索与声明式配方引擎== 的新一代工作台，正让创意构想到成片母带的转化成为一气呵成的体验。'
+  }
+};
+
+let totalDur=5,curT=5,playing=false,lastTs=0,hlCues=[];
+
+function parseTokens(text){
+  const tokens=[];
+  const re=/(==[^=]+==|\[\[[^\]]+\]\]|\n)/g;
+  let last=0,m,hlIdx=0;
+  while((m=re.exec(text))!==null){
+    if(m.index>last)tokens.push({t:'txt',v:text.slice(last,m.index)});
+    const s=m[0];
+    if(s==='\n')tokens.push({t:'br'});
+    else if(s.startsWith('=='))tokens.push({t:'hl',v:s.slice(2,-2),id:hlIdx++});
+    else tokens.push({t:'red',v:s.slice(2,-2)});
+    last=re.lastIndex;
+  }
+  if(last<text.length)tokens.push({t:'txt',v:text.slice(last)});
+  return {tokens,hlCount:hlIdx};
+}
+
+function layoutAndRender(tSec){
+  const aspect=$('aspect').value;
+  const W=aspect==='16:9'?1280:720,H=aspect==='16:9'?720:1280;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const pal=PAPERS[$('paper').value],inkCol=INKS[$('ink').value];
+  const spd=+$('speed').value,zm=+$('zoom').value,gr=+$('grain').value,tilt=(+$('tilt').value)*Math.PI/180;
+  const {tokens,hlCount}=parseTokens($('bodyTxt').value);
+  const segDur=0.95/spd,gapDur=0.35/spd,lead=0.4;
+  totalDur=Math.max(2.2,lead+hlCount*(segDur+gapDur)+0.8);
+  const progNorm=Math.min(1,tSec/totalDur);
+  const camScale=1+zm*progNorm;
+
+  ctx.save();
+  ctx.fillStyle='#0c0b0a';ctx.fillRect(0,0,W,H);
+  ctx.translate(W/2,H/2);ctx.scale(camScale,camScale);ctx.rotate(tilt*(1-progNorm*0.35));ctx.translate(-W/2,-H/2);
+
+  // Paper sheet
+  const mX=aspect==='16:9'?74:38,mY=aspect==='16:9'?42:56;
+  const pW=W-mX*2,pH=H-mY*2;
+  ctx.fillStyle=pal.bg;ctx.fillRect(mX,mY,pW,pH);
+  ctx.strokeStyle=pal.rule;ctx.lineWidth=2;ctx.strokeRect(mX+10,mY+10,pW-20,pH-20);
+
+  // Fold crease & paper grain
+  const fGrd=ctx.createLinearGradient(mX,mY+pH*0.48,mX,mY+pH*0.52);
+  fGrd.addColorStop(0,'rgba(0,0,0,0)');fGrd.addColorStop(0.5,pal.fold);fGrd.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=fGrd;ctx.fillRect(mX,mY+pH*0.47,pW,pH*0.06);
+
+  // Masthead
+  ctx.fillStyle=pal.sub;ctx.font='700 15px monospace';ctx.textAlign='center';
+  ctx.fillText($('masthead').value,W/2,mY+42);
+  ctx.strokeStyle=pal.ink;ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(mX+26,mY+54);ctx.lineTo(W-mX-26,mY+54);ctx.stroke();
+  ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(mX+26,mY+60);ctx.lineTo(W-mX-26,mY+60);ctx.stroke();
+
+  // Headline
+  const hSize=aspect==='16:9'?34:30;
+  ctx.fillStyle=pal.ink;ctx.font=`800 ${hSize}px "Songti SC","Hiragino Sans GB",serif`;
+  ctx.textAlign='left';
+  const bx=mX+34,by0=mY+106,maxW=pW-68;
+  // Wrap headline
+  let hLine='',hy=by0;
+  for(const ch of $('headline').value){
+    if(ctx.measureText(hLine+ch).width>maxW){ctx.fillText(hLine,bx,hy);hLine=ch;hy+=hSize*1.28;}
+    else hLine+=ch;
+  }
+  if(hLine)ctx.fillText(hLine,bx,hy);
+  hy+=18;
+  ctx.strokeStyle=pal.rule;ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(bx,hy);ctx.lineTo(bx+maxW,hy);ctx.stroke();
+
+  // Body layout into character runs so highlights wrap seamlessly across lines
+  const fz=aspect==='16:9'?23:25,lh=fz*1.78;
+  ctx.font=`500 ${fz}px "Songti SC","Hiragino Sans GB",serif`;
+  let cx=bx,cy=hy+44;
+  const drawRuns=[];hlCues=[];
+  const hlStartMap={};
+  for(let i=0;i<hlCount;i++){
+    const st=lead+i*(segDur+gapDur);
+    hlStartMap[i]={start:st,end:st+segDur};
+    hlCues.push({index:i,start_sec:+st.toFixed(3),end_sec:+(st+segDur).toFixed(3)});
+  }
+
+  for(const tk of tokens){
+    if(tk.t==='br'){cx=bx;cy+=lh*0.85;continue;}
+    let segStartX=cx,segY=cy,segTxt='';
+    const flush=()=>{
+      if(!segTxt)return;
+      const w=ctx.measureText(segTxt).width;
+      drawRuns.push({t:tk.t,id:tk.id,x:segStartX,y:segY,w,txt:segTxt});
+      segTxt='';
+    };
+    for(const ch of tk.v){
+      const cw=ctx.measureText(ch).width;
+      if(cx+cw>bx+maxW&&cx>bx){flush();cx=bx;cy+=lh;segStartX=cx;segY=cy;}
+      segTxt+=ch;cx+=cw;
+    }
+    flush();
+  }
+
+  // Pass 1: Highlighter brush strokes underneath text (multiply on light, screen on dark)
+  const isDark=$('paper').value==='microfilm';
+  ctx.save();
+  ctx.globalCompositeOperation=isDark?'lighter':'multiply';
+  const grouped={};
+  drawRuns.filter(r=>r.t==='hl').forEach(r=>{(grouped[r.id]=grouped[r.id]||[]).push(r);});
+  Object.keys(grouped).forEach(id=>{
+    const runs=grouped[id],timing=hlStartMap[id];
+    const totalW=runs.reduce((a,r)=>a+r.w,0);
+    const p=Math.max(0,Math.min(1,(tSec-timing.start)/(timing.end-timing.start)));
+    const ep=1-Math.pow(1-p,3);
+    let rem=totalW*ep;
+    runs.forEach((r,ri)=>{
+      if(rem<=0)return;
+      const sw=Math.min(r.w,rem);rem-=sw;
+      ctx.fillStyle=inkCol;
+      const jit=Math.sin(r.x*0.07+ri)*1.6;
+      ctx.beginPath();
+      ctx.moveTo(r.x-4,r.y-fz*0.82+jit);
+      ctx.lineTo(r.x+sw+5,r.y-fz*0.85-jit);
+      ctx.lineTo(r.x+sw+2,r.y+fz*0.24+jit);
+      ctx.lineTo(r.x-6,r.y+fz*0.22-jit);
+      ctx.closePath();ctx.fill();
+    });
+  });
+  ctx.restore();
+
+  // Pass 2: Crisp body text & redacted blocks
+  drawRuns.forEach(r=>{
+    if(r.t==='red'){
+      ctx.fillStyle=pal.ink;ctx.fillRect(r.x-2,r.y-fz*0.85,r.w+4,fz*1.08);
+    }else{
+      ctx.fillStyle=pal.ink;ctx.fillText(r.txt,r.x,r.y);
+    }
+  });
+
+  // Archival Rubber Stamp
+  const stTxt=$('stamp').value.trim();
+  if(stTxt){
+    ctx.save();
+    ctx.translate(W-mX-130,H-mY-74);ctx.rotate(-0.18);
+    ctx.strokeStyle=pal.stamp;ctx.fillStyle=pal.stamp;ctx.lineWidth=3;
+    ctx.strokeRect(-98,-24,196,48);ctx.lineWidth=1;ctx.strokeRect(-93,-19,186,38);
+    ctx.font='800 16px monospace';ctx.textAlign='center';ctx.fillText(stTxt,0,6);
+    ctx.restore();
+  }
+
+  // Paper grain overlay
+  if(gr>0){
+    ctx.save();ctx.globalAlpha=gr*0.55;
+    ctx.fillStyle=ctx.createPattern(grainCv,'repeat');
+    ctx.fillRect(mX,mY,pW,pH);ctx.restore();
+  }
+  ctx.restore();
+
+  // Outer vignette
+  const vig=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.35,W/2,H/2,Math.hypot(W,H)*0.56);
+  vig.addColorStop(0,'rgba(0,0,0,0)');vig.addColorStop(1,'rgba(0,0,0,0.48)');
+  ctx.fillStyle=vig;ctx.fillRect(0,0,W,H);
+  $('timeTxt').textContent=`${tSec.toFixed(2)}s / ${totalDur.toFixed(2)}s`;
+}
+
+function syncUI(){
+  $('vSpd').textContent=(+$('speed').value).toFixed(1)+'×';
+  $('vZoom').textContent=Math.round((+$('zoom').value)*100)+'%';
+  $('vGrain').textContent=Math.round((+$('grain').value)*100)+'%';
+  $('vTilt').textContent=(+$('tilt').value).toFixed(1)+'°';
+}
+function tick(ts){
+  if(!playing)return;
+  if(!lastTs)lastTs=ts;
+  curT+=(ts-lastTs)/1000;lastTs=ts;
+  if(curT>totalDur)curT=0;
+  $('scrub').value=curT/totalDur;layoutAndRender(curT);
+  requestAnimationFrame(tick);
+}
+function dl(b,n){const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+
+$('btnPlay').onclick=()=>{
+  playing=!playing;lastTs=0;
+  if(playing&&curT>=totalDur-0.05)curT=0;
+  $('btnPlay').textContent=playing?'⏸ 暂停':'▶ 播放划重点动画';
+  if(playing)requestAnimationFrame(tick);
+};
+$('scrub').oninput=e=>{playing=false;$('btnPlay').textContent='▶ 播放划重点动画';curT=(+e.target.value)*totalDur;layoutAndRender(curT);};
+$('btnPng').onclick=()=>cv.toBlob(b=>dl(b,`dossier_highlight_${$('aspect').value.replace(':','x')}.png`),'image/png');
+$('btnJson').onclick=()=>dl(new Blob([JSON.stringify({studio:'studio_112_newspaper_dossier_highlight_animator',duration_sec:+totalDur.toFixed(2),highlights:hlCues},null,2)],{type:'application/json'}),'dossier_highlights.json');
+$('btnWebm').onclick=()=>{
+  playing=false;
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:8000000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{dl(new Blob(ch,{type:'video/webm'}),`dossier_highlight_${$('aspect').value.replace(':','x')}.webm`);$('statusTxt').textContent='高亮动画 WebM 已导出';layoutAndRender(curT);};
+  $('statusTxt').textContent='正在录制 30fps 剪报高亮动画...';rec.start();
+  const t0=performance.now();
+  const step=now=>{
+    const s=(now-t0)/1000;
+    layoutAndRender(Math.min(totalDur,s));
+    if(s<totalDur)requestAnimationFrame(step);
+    else setTimeout(()=>rec.stop(),80);
+  };
+  requestAnimationFrame(step);
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];
+  $('masthead').value=p.masthead;$('headline').value=p.headline;$('stamp').value=p.stamp;$('bodyTxt').value=p.body;
+  curT=totalDur;layoutAndRender(curT);$('scrub').value=1;
+});
+document.querySelectorAll('select,input:not(#scrub),textarea').forEach(el=>el.addEventListener('input',()=>{syncUI();layoutAndRender(curT);}));
+$('bodyTxt').value=PRESETS.news.body;syncUI();layoutAndRender(99);curT=totalDur;$('scrub').value=1;layoutAndRender(curT);
+</script>
+</body>
+</html>

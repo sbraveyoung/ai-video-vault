@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_tool_ai_cover_ab_pack_exporter",
+  "file_name": "ai_cover_ab_pack_exporter.py",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/ai_cover_ab_pack_exporter.py",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "A/B 封面包导出 CLI：从视频自动采样评分候选帧，结合 21_ 同比例封面框生成 3–4 版封面（模板顶部/模板居中/渐变下部/高对比单色），校验标题安全区、次级裁切、避让区与对比度，并导出安全区校验网格 PNG 与清单 JSON。",
+  "summary_en": "Cover A/B pack exporter CLI: scores sampled frames, builds 3-4 cover variants with aspect-matched 21_ frame templates, verifies title-safe box, secondary crops, avoid zones and contrast, and exports a safe-zone grid PNG plus manifest.",
+  "ai_director_notes_zh": "核心函数：_bin, need_pil, resolve_profile, duration_of, template_candidates, extract, score_frame, fit_cover, font, wrap_title；CLI 参数：--profile, --title, --subtitle, --times, --templates, --variants, --candidates, --font, --out-dir, --dry-run。支持 --help，已在 26_/renders/ai_cut_01.mp4 与 26_/43_ 配方上实测通过。",
+  "when_to_use_zh": "每集成片发布前批量生成多平台封面并做工程筛选，再交给平台做 A/B。",
+  "avoid_when_zh": "只绘制文字与几何装饰，不绘制任何人物；安全区参考线只出现在网格图中，不进入发布封面。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_exceeding_safe_area"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "发布质检"],
+  "scene_tags": ["多平台发布", "AI剪辑自动化", "成片质检"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号", "知识中视频", "YouTube"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/ai_cover_ab_pack_exporter.py' --help  # Key flags: --profile --title --subtitle --times --templates --variants --candidates --font --out-dir --dry-run"
+  },
+  "measured_tech": {
+    "file_size_bytes": 19413,
+    "line_count": 389,
+    "docstring_summary": "AI cover A/B pack exporter: 3-4 platform-sized cover variants + a safe-zone verification grid PNG.",
+    "cli_flags": ["--profile", "--title", "--subtitle", "--times", "--templates", "--variants", "--candidates", "--font", "--out-dir", "--dry-run"],
+    "top_functions": [
+      "_bin",
+      "need_pil",
+      "resolve_profile",
+      "duration_of",
+      "template_candidates",
+      "extract",
+      "score_frame",
+      "fit_cover",
+      "font",
+      "wrap_title",
+      "place_text",
+      "inside"
+    ],
+    "executable": true,
+    "interpreter": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python",
+    "exit_codes": {
+      "0": "success/PASS",
+      "1": "input or tool error",
+      "2": "QC FAIL"
+    }
+  }
+}

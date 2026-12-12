@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 悬疑微光倒计时强调字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,STHeiti Medium,54,&H00DCE2EA,&H00485CF4,&H14120D0A,&H55080605,-1,0,0,0,100,100,5,0,1,3.5,4,2,80,80,348,1
+Style: Sub,Hiragino Sans GB,32,&H009AA4B2,&H00DCE2EA,&H22120D0A,&H66080605,0,0,0,0,100,100,6,0,1,2.5,3,2,80,80,278,1
+Style: Accent,STHeiti Medium,62,&H00485CF4,&H00DCE2EA,&H10120D0A,&H44080605,-1,0,0,0,100,100,7,0,1,4.5,5,2,80,80,352,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:03.10,Accent,,0,0,0,,{\fad(90,110)\move(540,1582,540,1568,0,160)\bord7\t(0,180,\bord4.5)\shad7\t(0,180,\shad5)}[ T-MINUS 00:03:00 ]  距离系统自锁仅剩最后三分钟
+Dialogue: 0,0:00:03.35,0:00:06.55,Main,,0,0,0,,{\fad(120,120)\bord5\t(0,220,\bord3.5)\shad6\t(0,220,\shad4)}监控回放的第十七秒里，走廊尽头的指示灯熄灭了半拍
+Dialogue: 0,0:00:06.80,0:00:09.75,Sub,,0,0,0,,{\fad(110,120)\bord3.5\t(0,180,\bord2.5)}SIGNAL ANOMALY DETECTED  ·  CORRIDOR CAM 09  ·  02:14:17
+Dialogue: 0,0:00:10.00,0:00:13.10,Main,,0,0,0,,{\fad(120,120)\bord5\t(0,220,\bord3.5)\shad6\t(0,220,\shad4)}所有看似巧合的时间差，都指向同一把失踪的密钥
+Dialogue: 0,0:00:13.35,0:00:15.00,Accent,,0,0,0,,{\fad(80,180)\bord7\t(0,160,\bord4.5)\shad7\t(0,160,\shad5)}倒计时归零 · 真相浮出水面

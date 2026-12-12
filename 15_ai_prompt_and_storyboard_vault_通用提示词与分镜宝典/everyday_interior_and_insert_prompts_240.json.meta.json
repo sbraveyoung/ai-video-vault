@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_everyday_interior_and_insert_prompts_240_json_079a",
+  "file_name": "everyday_interior_and_insert_prompts_240.json",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/everyday_interior_and_insert_prompts_240.json",
+  "category": "15_ai_prompt_and_storyboard_vault",
+  "subcategory": "prompt_bank_json",
+  "asset_type": "structured_json_db",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "结构化 AI 分镜/提示词数据库「Everyday Unoccupied Interior & Story-Clue Macro Insert Prompt Bank (240 Prompts)」，共收录 240 条可检索记录（列表键 `prompts`，单条字段 id, scene_code, engine, mode, domain_zh）。",
+  "summary_en": "Structured JSON AI prompt/storyboard database (Everyday Unoccupied Interior & Story-Clue Macro Insert Prompt Bank (240 Prompts)) containing 240 queryable records under 'prompts'.",
+  "ai_director_notes_zh": "AI 编导 Agent 可直接按题材/引擎/镜头类型检索本库 240 条结构化记录，驱动生图/生视频/拟音批量生产，全程严禁硬编码虚构字段。",
+  "when_to_use_zh": "需要自动化批量抽取「Everyday Unoccupied Interior & Story-Clue Macro Insert Prompt Bank (240 Prompts)」分镜蓝图、提示词或拟音 Cue 表时直接程序读取。",
+  "avoid_when_zh": "大体积 JSON 建议按索引或条件过滤读取，避免一次性全文塞入上下文窗口。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["结构化知识库", "批量检索"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 -c \"import json; d=json.load(open('15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/everyday_interior_and_insert_prompts_240.json')); print(len(d['prompts']))\""
+  },
+  "measured_tech": {
+    "file_size_bytes": 961836,
+    "top_level_keys": ["schema_version", "title", "policy", "total_prompts", "engine_breakdown", "domain_breakdown", "prompts"],
+    "schema_version": "v11.0-suite4",
+    "title": "Everyday Unoccupied Interior & Story-Clue Macro Insert Prompt Bank (240 Prompts)",
+    "total_prompts": 240,
+    "record_list_key": "prompts",
+    "record_count": 240,
+    "record_sample_keys": ["id", "scene_code", "engine", "mode", "domain_zh", "domain_en", "title_zh", "title_en", "aspect_ratios", "lens_en"],
+    "engine_breakdown": {
+      "Nano Banana Pro / Flux": 48,
+      "Veo 3.1": 48,
+      "Seedance 2.0": 48,
+      "MiniMax H3": 48,
+      "LTX-Video 2.3 / 2.5": 48
+    },
+    "domain_breakdown": {
+      "Hospital Wards, Corridors & Monitors": 30,
+      "Courtrooms, Gavel & Evidence Tables": 30,
+      "Modern Apartments, Balconies & Kitchens": 30,
+      "Corporate Offices, Boardrooms & Server Rooms": 30,
+      "Zen Tea Rooms & Wooden Studies": 30,
+      "High-Speed Trains, Subways & Night Streets": 30,
+      "Private Jet Cabins, Runways & Lounges": 30,
+      "Story Clue Macro Inserts & Tabletop Still-Lifes": 30
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_78",
+  "file_name": "shader_78_silver_halide_micro_contrast_clarity.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_78_silver_halide_micro_contrast_clarity.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「卤化银微反差通透锐化」（shader_78_silver_halide_micro_contrast_clarity.glsl）：基于亮度/色度分离的双频段卤化银边缘锐化：1.4px 邻接效应精细锐度 + 6.5px 边保双边局部微反差，搭配中灰钟形保护与防白边限幅。 暴露 7 个 Uniform（sampler2D u_tex, vec2  u_resolution, float u_time, float u_acutance, float u_clarity, float u_halo_guard, float u_grain_touch）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Silver-Halide Micro-Contrast Clarity Unsharp' (shader_78_silver_halide_micro_contrast_clarity.glsl): Dual-band luminance-protected silver-halide acutance combining fine adjacency sharpening and edge-preserving bilateral clarity with midtone bell protection and halo suppression. Exposes 7 uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_acutance, float u_clarity, float u_halo_guard, float u_grain_touch.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「卤化银微反差通透锐化」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["通透锐利", "胶片质感", "GPU着色器", "精密细节"],
+  "scene_tags": ["建筑纹理", "静物微距", "自然风光", "卤化银锐化", "局部微反差", "双边通透", "无白边锐化", "silver-halide", "micro-contrast", "clarity-unsharp", "halo-free"],
+  "genre_fit": ["纪录片", "产品广告", "建筑摄影"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_78_silver_halide_micro_contrast_clarity.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_acutance, float u_clarity, float u_halo_guard, float u_grain_touch"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5515,
+    "line_count": 125,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_78: Silver-Halide Micro-Contrast Clarity Unsharp (卤化银微反差通透锐化)",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2  u_resolution",
+      "float u_time",
+      "float u_acutance",
+      "float u_clarity",
+      "float u_halo_guard",
+      "float u_grain_touch"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

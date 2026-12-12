@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Precision Tri-Axis Gimbal Gyroscope Rings Emblem</title>
+  <defs>
+    <linearGradient id="gy276a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="gy276b" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#A5F3FC"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Pitch Gimbal Ring -->
+  <circle cx="256" cy="256" r="218" stroke="url(#gy276a)" stroke-width="10"/>
+  <circle cx="256" cy="256" r="200" stroke="#FEF3C7" stroke-width="2.5" stroke-dasharray="10 10" opacity="0.7"/>
+  <!-- Outer Pivot Bearings -->
+  <g fill="#F59E0B" stroke="#FEF3C7" stroke-width="3">
+    <circle cx="256" cy="38" r="10"/><circle cx="256" cy="474" r="10"/>
+    <circle cx="38" cy="256" r="10"/><circle cx="474" cy="256" r="10"/>
+  </g>
+  <!-- Tilted Roll & Yaw Elliptical Gimbal Rings -->
+  <ellipse cx="256" cy="256" rx="186" ry="86" transform="rotate(-35 256 256)" stroke="url(#gy276b)" stroke-width="8"/>
+  <ellipse cx="256" cy="256" rx="186" ry="86" transform="rotate(35 256 256)" stroke="url(#gy276a)" stroke-width="7"/>
+  <ellipse cx="256" cy="256" rx="134" ry="48" transform="rotate(90 256 256)" stroke="#7DD3FC" stroke-width="4.5" stroke-dasharray="12 8"/>
+  <!-- Spin Axis Spindle & Flywheel Core -->
+  <line x1="126" y1="126" x2="386" y2="386" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="256" cy="256" rx="74" ry="26" transform="rotate(-45 256 256)" fill="#F59E0B" fill-opacity="0.25" stroke="#FEF3C7" stroke-width="5"/>
+  <circle cx="256" cy="256" r="20" fill="url(#gy276a)" stroke="#FEF3C7" stroke-width="4"/>
+  <circle cx="256" cy="256" r="7" fill="#0F172A"/>
+</svg>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 78 · 多屏分镜与画中画槽位设计器 · PiP Layout Architect</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090d16;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#121928;border-bottom:1px solid #26344d;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#a78bfa}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{background:#1b2438;color:#e6eef8;border:1px solid #324262;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#a78bfa}
+button.primary{background:#6d28d9;border-color:#a78bfa;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:300px 1fr 290px;flex:1}
+.side{padding:12px;border-right:1px solid #26344d;background:#0e1422;overflow:auto}
+.side.right{border-right:none;border-left:1px solid #26344d}
+.stage{display:flex;align-items:center;justify-content:center;padding:14px;background:#070a12}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slot-item{display:flex;justify-content:space-between;padding:6px 8px;background:#151f32;border:1px solid #273652;border-radius:6px;margin-bottom:6px;font-size:11px;cursor:pointer}
+.slot-item.active{border-color:#a78bfa;background:#211d3a}
+canvas{border:1px solid #2c3c5a;border-radius:8px;max-height:76vh;max-width:100%;cursor:crosshair}
+pre{background:#060911;border:1px solid #223048;border-radius:6px;padding:8px;font-size:10.5px;color:#ddd6fe;max-height:420px;overflow:auto}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 78 · 多屏分镜 & 画中画 PiP 槽位构架师 (slot_bboxes_px + RGBA 遮罩)</h1>
+  <div class="bar">
+    <button id="p2v">上下双拼</button>
+    <button id="p2h">左右双拼</button>
+    <button id="p3col">三栏对比</button>
+    <button id="p4grid">四宫格</button>
+    <button id="pPip">画中画 PiP</button>
+    <button id="btnJson" class="primary">导出 slot_bboxes JSON</button>
+    <button id="btnMask">导出全分辨率 RGBA PNG 遮罩</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>画幅规格
+      <select id="aspect">
+        <option value="9:16">9:16 竖屏 (1080×1920)</option>
+        <option value="16:9">16:9 横屏 (1920×1080)</option>
+      </select>
+    </label>
+    <div class="row">
+      <label>网格吸附 px<input id="snap" type="number" min="4" max="60" step="4" value="20"></label>
+      <label>圆角 Radius<input id="rad" type="number" min="0" max="80" step="4" value="24"></label>
+    </div>
+    <div class="row">
+      <label>边框线宽<input id="bw" type="number" min="0" max="24" value="6"></label>
+      <label>边框颜色<input id="bcol" type="color" value="#a78bfa"></label>
+    </div>
+    <label>底框背景色<input id="bgcol" type="color" value="#0c111d"></label>
+    <div style="display:flex;gap:6px;margin:8px 0">
+      <button id="btnAdd">+ 新增槽位</button>
+      <button id="btnDel">删除选中</button>
+    </div>
+    <div id="slotList"></div>
+    <div class="row">
+      <label>X (px)<input id="sx" type="number" step="10"></label>
+      <label>Y (px)<input id="sy" type="number" step="10"></label>
+    </div>
+    <div class="row">
+      <label>W (px)<input id="sw" type="number" step="10"></label>
+      <label>H (px)<input id="sh" type="number" step="10"></label>
+    </div>
+  </aside>
+  <section class="stage">
+    <canvas id="cv" width="360" height="640"></canvas>
+  </section>
+  <aside class="side right">
+    <div style="font-size:12px;color:#c4b5fd;margin-bottom:8px;font-weight:600">slot_bboxes_px 侧车坐标输出</div>
+    <pre id="jsonOut"></pre>
+  </aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let slots = [], sel = 0;
+
+function dims() {
+  return $("aspect").value === "16:9" ? { W: 1920, H: 1080, pw: 640, ph: 360 } : { W: 1080, H: 1920, pw: 360, ph: 640 };
+}
+function snapVal(v) { const g = Math.max(1, Number($("snap").value) || 20); return Math.round(v / g) * g; }
+function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+
+function applyPreset(kind) {
+  const { W, H } = dims(), m = 40, gap = 24;
+  if (kind === "2v") {
+    const h = Math.floor((H - m * 2 - gap) / 2);
+    slots = [{ slot: "slot_1", x: m, y: m, w: W - m * 2, h }, { slot: "slot_2", x: m, y: m + h + gap, w: W - m * 2, h }];
+  } else if (kind === "2h") {
+    const w = Math.floor((W - m * 2 - gap) / 2);
+    slots = [{ slot: "slot_1", x: m, y: m, w, h: H - m * 2 }, { slot: "slot_2", x: m + w + gap, y: m, w, h: H - m * 2 }];
+  } else if (kind === "3col") {
+    const w = Math.floor((W - m * 2 - gap * 2) / 3);
+    slots = [0, 1, 2].map((i) => ({ slot: "slot_" + (i + 1), x: m + i * (w + gap), y: m, w, h: H - m * 2 }));
+  } else if (kind === "4grid") {
+    const w = Math.floor((W - m * 2 - gap) / 2), h = Math.floor((H - m * 2 - gap) / 2);
+    slots = [
+      { slot: "slot_1", x: m, y: m, w, h }, { slot: "slot_2", x: m + w + gap, y: m, w, h },
+      { slot: "slot_3", x: m, y: m + h + gap, w, h }, { slot: "slot_4", x: m + w + gap, y: m + h + gap, w, h }
+    ];
+  } else {
+    const pw = Math.round(W * 0.34), ph = Math.round(H * 0.28);
+    slots = [
+      { slot: "main", x: m, y: m, w: W - m * 2, h: H - m * 2 },
+      { slot: "pip_1", x: W - pw - m - 24, y: H - ph - m - 24, w: pw, h: ph }
+    ];
+  }
+  sel = 0; syncUI();
+}
+
+function buildJson() {
+  const { W, H } = dims();
+  const list = slots.map((s) => {
+    const g = gcd(Math.max(1, Math.round(s.w)), Math.max(1, Math.round(s.h)));
+    return { slot: s.slot, x: Math.round(s.x), y: Math.round(s.y), w: Math.round(s.w), h: Math.round(s.h), aspect: `${Math.round(s.w / g)}:${Math.round(s.h / g)}` };
+  });
+  return { canvas: { width: W, height: H, aspect_ratio: $("aspect").value }, corner_radius_px: Number($("rad").value), slot_bboxes_px: list };
+}
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
+function drawPreview() {
+  const { W, H, pw, ph } = dims();
+  const cv = $("cv"); if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+  const ctx = cv.getContext("2d"), sx = pw / W, sy = ph / H;
+  ctx.fillStyle = $("bgcol").value; ctx.fillRect(0, 0, pw, ph);
+  ctx.strokeStyle = "rgba(148,163,184,0.12)"; ctx.lineWidth = 1;
+  const g = Math.max(20, Number($("snap").value) * 3);
+  for (let x = 0; x < W; x += g) { ctx.beginPath(); ctx.moveTo(x * sx, 0); ctx.lineTo(x * sx, ph); ctx.stroke(); }
+  for (let y = 0; y < H; y += g) { ctx.beginPath(); ctx.moveTo(0, y * sy); ctx.lineTo(pw, y * sy); ctx.stroke(); }
+
+  const rad = Number($("rad").value) * sx, bw = Number($("bw").value) * sx;
+  slots.forEach((s, i) => {
+    const x = s.x * sx, y = s.y * sy, w = s.w * sx, h = s.h * sy;
+    roundRectPath(ctx, x, y, w, h, rad);
+    ctx.fillStyle = i === sel ? "rgba(167,139,250,0.22)" : "rgba(30,41,59,0.75)";
+    ctx.fill();
+    ctx.strokeStyle = i === sel ? "#38bdf8" : $("bcol").value;
+    ctx.lineWidth = Math.max(1.5, bw);
+    ctx.stroke();
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 12px monospace";
+    ctx.fillText(s.slot, x + 8, y + 20);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "10px monospace";
+    ctx.fillText(`${s.w}×${s.h} @ (${s.x},${s.y})`, x + 8, y + 36);
+  });
+  $("jsonOut").textContent = JSON.stringify(buildJson(), null, 2);
+}
+
+function syncUI() {
+  const el = $("slotList"); el.innerHTML = "";
+  slots.forEach((s, i) => {
+    const d = document.createElement("div");
+    d.className = "slot-item" + (i === sel ? " active" : "");
+    d.innerHTML = `<span>${s.slot}</span><span>${s.w}×${s.h}</span>`;
+    d.onclick = () => { sel = i; syncUI(); };
+    el.appendChild(d);
+  });
+  const cur = slots[sel];
+  if (cur) { $("sx").value = cur.x; $("sy").value = cur.y; $("sw").value = cur.w; $("sh").value = cur.h; }
+  drawPreview();
+}
+
+["sx","sy","sw","sh"].forEach((id) => $(id).addEventListener("input", () => {
+  const cur = slots[sel]; if (!cur) return;
+  cur.x = Math.max(0, snapVal(Number($("sx").value) || 0));
+  cur.y = Math.max(0, snapVal(Number($("sy").value) || 0));
+  cur.w = Math.max(100, snapVal(Number($("sw").value) || 100));
+  cur.h = Math.max(100, snapVal(Number($("sh").value) || 100));
+  drawPreview();
+}));
+["snap","rad","bw","bcol","bgcol"].forEach((id) => $(id).addEventListener("input", drawPreview));
+$("aspect").onchange = () => applyPreset("2v");
+$("p2v").onclick = () => applyPreset("2v");
+$("p2h").onclick = () => applyPreset("2h");
+$("p3col").onclick = () => applyPreset("3col");
+$("p4grid").onclick = () => applyPreset("4grid");
+$("pPip").onclick = () => applyPreset("pip");
+$("btnAdd").onclick = () => {
+  const { W, H } = dims();
+  slots.push({ slot: "slot_" + (slots.length + 1), x: 80, y: 80, w: Math.round(W * 0.4), h: Math.round(H * 0.25) });
+  sel = slots.length - 1; syncUI();
+};
+$("btnDel").onclick = () => { if (slots.length <= 1) return; slots.splice(sel, 1); sel = Math.max(0, sel - 1); syncUI(); };
+
+$("btnJson").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(buildJson(), null, 2) + "\n"], { type: "application/json" }));
+  a.download = `pip_layout_${$("aspect").value.replace(":", "x")}.json`; a.click();
+};
+$("btnMask").onclick = () => {
+  const { W, H } = dims();
+  const oc = document.createElement("canvas"); oc.width = W; oc.height = H;
+  const ctx = oc.getContext("2d");
+  ctx.fillStyle = $("bgcol").value; ctx.fillRect(0, 0, W, H);
+  const rad = Number($("rad").value), bw = Number($("bw").value);
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-out";
+  slots.forEach((s) => { roundRectPath(ctx, s.x, s.y, s.w, s.h, rad); ctx.fill(); });
+  ctx.restore();
+  if (bw > 0) {
+    ctx.strokeStyle = $("bcol").value; ctx.lineWidth = bw;
+    slots.forEach((s) => { roundRectPath(ctx, s.x, s.y, s.w, s.h, rad); ctx.stroke(); });
+  }
+  const a = document.createElement("a"); a.href = oc.toDataURL("image/png");
+  a.download = `pip_mask_${W}x${H}_rgba.png`; a.click();
+};
+applyPreset("2v");
+</script>
+</body>
+</html>

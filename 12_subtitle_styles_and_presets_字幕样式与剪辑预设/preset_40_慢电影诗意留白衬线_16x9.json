@@ -1,0 +1,57 @@
+{
+  "preset_id": "preset_40",
+  "slug": "slow_cinema_poetic_serif",
+  "title": "慢电影诗意留白衬线字幕（16:9 横屏）",
+  "title_en": "Slow-Cinema Poetic Whitespace Serif Subtitle (16:9)",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "typography": {
+    "font_primary": "Songti SC",
+    "font_fallbacks": [
+      "STSong",
+      "Hiragino Sans GB",
+      "Georgia"
+    ],
+    "font_size_px": 42,
+    "sub_font_size_px": 28,
+    "bold": false,
+    "letter_spacing_px": 9
+  },
+  "colors": {
+    "primary_hex": "#EFECE4",
+    "secondary_hex": "#C6C1B5",
+    "outline_hex": "#181A18A8",
+    "shadow_hex": "#0D0F0E70"
+  },
+  "layout": {
+    "border_style": "stroke_and_shadow",
+    "outline_px": 2,
+    "shadow_px": 3,
+    "ass_alignment": 2,
+    "safe_margins_px": {
+      "left": 160,
+      "right": 160,
+      "bottom": 86,
+      "sub_bottom": 36
+    }
+  },
+  "animation_tags": [
+    "\\fad(460,440)",
+    "\\blur1.4->0.3",
+    "slow_cinema_poetic_breathing"
+  ],
+  "kinetic_ass_override": "{\\fad(460,440)\\blur1.4\\t(0,520,\\blur0.3)}",
+  "recommended_genres": [
+    "文艺慢电影",
+    "影展短片",
+    "散文影像",
+    "东方意境"
+  ],
+  "companion_files": {
+    "ass": "preset_40_慢电影诗意留白衬线_16x9.ass"
+  },
+  "usage_zh": "适配文艺长镜头、影展美学与东方诗意散文影像 16:9 横屏，宣纸米白细宋体配 160px 大留白边距与 460ms 呼吸式慢融淡入。",
+  "usage_en": "Festival-grade 16:9 slow-cinema serif preset combining warm rice-paper Songti SC, generous 160px horizontal breathing margins, and unhurried 460ms poetic blur-dissolves."
+}

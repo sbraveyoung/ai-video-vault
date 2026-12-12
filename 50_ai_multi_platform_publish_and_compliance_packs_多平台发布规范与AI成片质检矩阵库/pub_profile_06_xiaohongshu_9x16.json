@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "pub_profile_06_xiaohongshu_9x16",
+  "platform": "xiaohongshu",
+  "platform_zh": "小红书",
+  "title_zh": "小红书 9:16 全屏视频笔记交付档",
+  "title_en": "Xiaohongshu 9:16 Full-Screen Video Note Delivery",
+  "use_case_zh": "沉浸式 vlog 空镜、氛围短片、竖屏叙事",
+  "use_case_en": "Immersive scenery vlogs and vertical narratives",
+  "resolution": {
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16"
+  },
+  "fps": 30,
+  "fps_mode": "cfr",
+  "container": "mp4",
+  "faststart": true,
+  "codec": "h264",
+  "encoder": "libx264",
+  "codec_profile": "high",
+  "codec_level": "4.1",
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_trc": "bt709",
+  "color_range": "tv",
+  "rate_control": {
+    "mode": "crf_capped_vbv",
+    "crf": 19,
+    "preset": "slow"
+  },
+  "target_video_bitrate_kbps": 7000,
+  "maxrate_kbps": 10000,
+  "bufsize_kbps": 20000,
+  "gop": {
+    "keyint_frames": 60,
+    "min_keyint_frames": 30,
+    "keyint_sec": 2.0,
+    "closed_gop": true,
+    "bframes": 2
+  },
+  "audio_codec": "aac",
+  "audio_profile": "LC",
+  "audio_sr_hz": 48000,
+  "audio_channels": 2,
+  "audio_bitrate_kbps": 192,
+  "target_lufs": -14.0,
+  "lufs_tolerance_lu": 1.0,
+  "true_peak_dbtp": -1.5,
+  "lra_max_lu": 11,
+  "min_duration_sec": 3,
+  "max_duration_sec": 900,
+  "max_file_size_mb": 2048,
+  "active_image_bbox_px": null,
+  "ui_safe_bbox_px": [
+    60,
+    300,
+    896,
+    1252
+  ],
+  "ui_danger_zones_px": [
+    {
+      "label": "top_bar",
+      "bbox": [
+        0,
+        0,
+        1080,
+        260
+      ]
+    },
+    {
+      "label": "bottom_note_text",
+      "bbox": [
+        0,
+        1560,
+        1080,
+        360
+      ]
+    }
+  ],
+  "safezone_guide_assets": [
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_08_小红书9比16全屏笔记安全区_Xiaohongshu_9x16.png"
+  ],
+  "cover_spec": {
+    "width": 1080,
+    "height": 1440,
+    "aspect_ratio": "3:4",
+    "format": "jpg",
+    "max_kb": 2048,
+    "title_safe_bbox_px": [
+      60,
+      188,
+      964,
+      1040
+    ],
+    "secondary_crops": [],
+    "frame_template_assets": [
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_11_干货清单小红书高点击3比4框_XHSTipsFrame_3x4.png",
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_13_法式极简白边杂志3比4封面框_EditorialWhiteFrame_3x4.png",
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_25_暖杏奶油治愈系圆角3比4框_WarmCreamHealing_3x4.png"
+    ],
+    "min_title_px": 64
+  },
+  "subtitle_policy": {
+    "preferred": "hard_burn_ass",
+    "font_px": 64,
+    "max_chars_per_line_zh": 14,
+    "max_lines": 2,
+    "baseline_y_px": 1180,
+    "outline_px": 4,
+    "notes_zh": "竖屏信息流默认静音起播，关键台词硬烧 ASS；字幕基线必须在 ui_safe_bbox 内、底部 UI 之上。"
+  },
+  "title_spec": {
+    "max_chars_zh": 20,
+    "max_chars_en": 60,
+    "max_hashtags": 10,
+    "recommended_chars_zh": 18
+  },
+  "chapter_spec": {
+    "supported": false,
+    "format": null,
+    "notes_zh": "短视频信息流不展示章节，用简介时间轴代替。"
+  },
+  "qc_thresholds": {
+    "bitrate_ceiling_kbps": 13500,
+    "bitrate_floor_kbps": 1750,
+    "fps_tolerance": 0.02,
+    "max_keyint_sec": 2.15,
+    "require_faststart": true,
+    "require_bt709_tv": true,
+    "reject_full_range_yuvj": true
+  },
+  "compliance": {
+    "contains_people_allowed": false,
+    "contains_vocals_in_library_assets": false,
+    "zero_copyright_audio_required": true,
+    "no_fake_brand_or_efficacy_claims": true,
+    "ai_generated_label_required": true
+  },
+  "ffmpeg_args": [
+    "-c:v",
+    "libx264",
+    "-profile:v",
+    "high",
+    "-level:v",
+    "4.1",
+    "-preset",
+    "slow",
+    "-crf",
+    "19",
+    "-maxrate",
+    "10000k",
+    "-bufsize",
+    "20000k",
+    "-g",
+    "60",
+    "-keyint_min",
+    "30",
+    "-bf",
+    "2",
+    "-flags",
+    "+cgop",
+    "-pix_fmt",
+    "yuv420p",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-colorspace",
+    "bt709",
+    "-color_range",
+    "tv",
+    "-r",
+    "30",
+    "-fps_mode",
+    "cfr",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    "-movflags",
+    "+faststart"
+  ],
+  "ffmpeg_vf_reference": "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+  "ffmpeg_af_single_pass_reference": "loudnorm=I=-14.0:TP=-1.5:LRA=11,aresample=48000",
+  "ffmpeg_cmd_example": "/opt/homebrew/bin/ffmpeg -y -i master.mp4 -vf \"scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709\" -af \"loudnorm=I=-14.0:TP=-1.5:LRA=11,aresample=48000\" -c:v libx264 -profile:v high -level:v 4.1 -preset slow -crf 19 -maxrate 10000k -bufsize 20000k -g 60 -keyint_min 30 -bf 2 -flags +cgop -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -r 30 -fps_mode cfr -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart out_xiaohongshu_9x16.mp4",
+  "notes_zh": "视频为 9:16，但瀑布流封面按 3:4 展示，必须单独上传 1080x1440 封面而不是用首帧。",
+  "notes_en": "Video is 9:16 but feed covers display 3:4 - upload a dedicated 1080x1440 cover.",
+  "disclaimer_zh": "平台规则动态调整：本档为本库内部交付基线（2026-12 复核），上传前以平台官方创作者后台实时说明为准；本文件不代表任何平台官方背书。",
+  "disclaimer_en": "House delivery baseline (reviewed 2026-12). Platform rules change; always confirm in the official creator console. Not endorsed by any platform."
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_26_bamboo_seasons_scroll_split",
+  "title_zh": "竖屏竹海夏冬交替与古风双窗画卷（9:16）",
+  "title_en": "Vertical Summer-to-Winter Bamboo Ancient Scroll Dual Split (9:16)",
+  "genre": "guofeng_seasons_9x16",
+  "description_zh": "18_竹海盛夏晴雾与凛冬覆雪对照，中段接入29_古风卷轴双画窗同屏呈现夏冬双季，配23_竹叶/冬松虚化前景、30_水墨朱印叠层与28_古风人声槽配乐。",
+  "description_en": "Summer-to-winter bamboo pair (18_), ancient scroll dual-window split (29_) displaying both seasons simultaneously, bamboo & frost pine bokeh (23_), ink seal overlay (30_), and palace voice-pocket bed (28_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_98_烟雨翠竹新中式水墨影调_MistyBambooInk.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "sum",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_05a_盛夏翡翠竹海晴雾_9x16.png",
+      "duration": 4.4,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "03_transitions_视频转场/trans_74_水墨泼洒竖向擦除遮罩_InkSplashVertWipe_LumaMatte_9x16_60fps.mp4",
+        "duration": 1.1
+      }
+    },
+    {
+      "id": "win",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_05b_同机位竹海凛冬覆雪寒岚_9x16.png",
+      "duration": 5.2,
+      "ken_burns": "zoom_out",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.8
+      }
+    },
+    {
+      "id": "dual",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_11_水墨丹青宣纸墨晕流动_InkDanqingWash_9x16_6s.mp4",
+      "duration": 4.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_01_虚化竹叶四角前景遮挡_BokehBambooCorners_9x16.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 4.2,
+      "opacity": 0.72
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_05_霜雪冬松枝角虚化前景_WinterPineFrost_9x16.png",
+      "mode": "alpha_over",
+      "start": 4.0,
+      "end": 8.5,
+      "opacity": 0.72
+    },
+    {
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_05a_盛夏翡翠竹海晴雾_9x16.png",
+      "mode": "direct_track",
+      "start": 8.2,
+      "end": 12.6,
+      "x": 84,
+      "y": 180,
+      "width": 912,
+      "height": 740,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_05b_同机位竹海凛冬覆雪寒岚_9x16.png",
+      "mode": "direct_track",
+      "start": 8.2,
+      "end": 12.6,
+      "x": 84,
+      "y": 1000,
+      "width": 912,
+      "height": 740,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_09_竖屏古风卷轴双画窗框_VertAncientScrollDual_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 8.2,
+      "end": 12.6,
+      "opacity": 0.96,
+      "loop": true
+    },
+    {
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.webm",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 3.5,
+      "opacity": 0.9
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_04_古风宫廷权谋人声槽混音_AncientPalaceVoiceBed_60s.wav",
+      "trim_start": 0.0,
+      "gain_db": -4.0
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_09_竹林沙沙微风吹叶_10s.wav",
+      "gain_db": -25.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_104_玉玺印章盖章重落_InkStampThud.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  }
+}

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 114 · 电影感章节过场卡与标题编舞台 (8大主题 + BBox + WebM) · Kinetic Chapter Bumper Studio</title>
+<style>
+:root{--bg:#090b10;--panel:#121621;--line:#242d40;--txt:#e6edf7;--muted:#8a98b3;--acc:#fbbf24;--cyan:#22d3ee;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(251,191,36,.16);color:var(--acc);border:1px solid rgba(251,191,36,.4)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#1b2234;color:var(--txt);border:1px solid #2e3b54;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#252f46}
+button.primary{background:linear-gradient(135deg,#d97706,#db2777);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:345px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0d111a;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:98px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=text],input[type=range]{width:100%;background:#161e2e;color:var(--txt);border:1px solid #2b374e;border-radius:6px;font-size:12px;accent-color:var(--acc)}
+select,input[type=text]{padding:5px 7px}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.themes button{font-size:11px;padding:6px;text-align:left}
+.themes button.active{border-color:var(--acc);background:rgba(251,191,36,.16);color:var(--acc)}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+.st .k{font-size:11px;color:var(--muted)}
+.st .v{font-size:13px;font-weight:700;font-family:monospace;color:var(--cyan);margin-top:2px}
+.vp{flex:1;background:#05070c;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:5px}
+.bar{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.bar input{flex:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 114 · 电影感章节过场卡与标题编舞台</span>
+    <span class="tag">8 大影视主题 · 光学饰条 · text_safe_bbox_px + WebM</span>
+  </div>
+  <div class="btns">
+    <button id="btnPlay" class="primary">▶ 播放过场动画</button>
+    <button id="btnPng">⬇ 导出定格 PNG</button>
+    <button id="btnWebm" class="ok">● 录制过场 WebM</button>
+    <button id="btnJson">⬇ 导出 BBox 元数据 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>8 大影视主题 <span>CINEMA THEMES</span></h3>
+      <div class="themes" id="themeGrid">
+        <button data-t="noir" class="active">01 黑金院线 Noir</button>
+        <button data-t="cyber">02 赛博光棱 Cyber</button>
+        <button data-t="ink">03 国风玄墨 Ink</button>
+        <button data-t="swiss">04 瑞士网格 Swiss</button>
+        <button data-t="news">05 栏目快讯 News</button>
+        <button data-t="scifi">06 科幻遥测 HUD</button>
+        <button data-t="docu">07 暖金纪录 Docu</button>
+        <button data-t="ivory">08 极简象牙 Ivory</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>章节文案配置 <span>TYPOGRAPHY</span></h3>
+      <div class="row"><label>章节编号</label><input id="chapNum" type="text" value="CHAPTER 02 · PART II"><span>INDEX</span></div>
+      <div class="row"><label>主标题</label><input id="mainTitle" type="text" value="重构视觉节奏的底层逻辑"><span>TITLE</span></div>
+      <div class="row"><label>副标题</label><input id="subTitle" type="text" value="REBUILDING THE ARCHITECTURE OF MOTION"><span>SUB</span></div>
+      <div class="row"><label>角标元数据</label><input id="metaTag" type="text" value="EP.04 · 24FPS · REC.709"><span>META</span></div>
+    </div>
+    <div class="card">
+      <h3>版式与光学饰条 <span>LAYOUT &amp; MOTION</span></h3>
+      <div class="row"><label>画幅比例</label><select id="aspect">
+        <option value="16:9">16:9 横屏 (1280×720)</option>
+        <option value="9:16">9:16 竖屏 (720×1280)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>背景通道</label><select id="bgMode">
+        <option value="opaque">全屏主题实底 (direct_track)</option>
+        <option value="alpha">透明叠加层 (alpha_over)</option>
+        <option value="checker">透明棋盘格预览</option>
+      </select><span>MODE</span></div>
+      <div class="row"><label>光学饰条</label><select id="barStyle">
+        <option value="split">居中展开光束 Center Split</option>
+        <option value="pillar">左侧竖梁推入 Left Pillar</option>
+        <option value="frame">电影画框四角 Frame Corners</option>
+        <option value="slash">斜切光刃扫过 Diagonal Slash</option>
+      </select><span>BAR</span></div>
+      <div class="row"><label>过场总时长</label><input id="dur" type="range" min="2.0" max="5.0" step="0.2" value="3.2"><span id="vDur">3.2s</span></div>
+      <div class="row"><label>字号缩放</label><input id="fontScale" type="range" min="0.7" max="1.35" step="0.05" value="1.0"><span id="vFs">100%</span></div>
+      <div class="row"><label>安全区标尺</label><select id="showBox">
+        <option value="1">显示 text_safe_bbox 线框</option>
+        <option value="0">隐藏辅助线框</option>
+      </select><span>HUD</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="hud">
+      <div class="st"><div class="k">text_safe_bbox_px [x, y, w, h]</div><div class="v" id="outBox">[140, 210, 1000, 300]</div></div>
+      <div class="st"><div class="k">主标题完全定格时刻 (peak_sec)</div><div class="v" id="outPeak" style="color:var(--acc)">1.60s</div></div>
+      <div class="st"><div class="k">合成通道模式</div><div class="v" id="outMode" style="color:var(--ok)">direct_track</div></div>
+    </div>
+    <div class="vp"><canvas id="cv" width="1280" height="720"></canvas></div>
+    <div class="bar">
+      <span>播放头</span>
+      <input id="scrub" type="range" min="0" max="1" step="0.002" value="0.5">
+      <span id="timeTxt" style="width:105px;text-align:right;font-family:monospace">1.60s / 3.20s</span>
+      <span id="statusTxt" style="color:var(--ok)">就绪</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const THEMES={
+  noir:{bg0:'#08080b',bg1:'#1a140a',acc:'#eab308',txt:'#f8fafc',sub:'#cbd5e1',font:'"Songti SC","Hiragino Sans GB",serif'},
+  cyber:{bg0:'#050816',bg1:'#170c2e',acc:'#22d3ee',txt:'#ecfeff',sub:'#a5b4fc',font:'-apple-system,"Hiragino Sans GB",sans-serif'},
+  ink:{bg0:'#141311',bg1:'#242019',acc:'#d97706',txt:'#f5efe2',sub:'#b8ad98',font:'"Songti SC",serif'},
+  swiss:{bg0:'#111318',bg1:'#1e2430',acc:'#ef4444',txt:'#ffffff',sub:'#9ca3af',font:'-apple-system,"Helvetica Neue",sans-serif'},
+  news:{bg0:'#091833',bg1:'#152e5c',acc:'#38bdf8',txt:'#ffffff',sub:'#bae6fd',font:'-apple-system,"PingFang SC",sans-serif'},
+  scifi:{bg0:'#041214',bg1:'#0a252a',acc:'#34d399',txt:'#e6fffa',sub:'#6ee7b7',font:'ui-monospace,Menlo,monospace'},
+  docu:{bg0:'#140f0a',bg1:'#2b1e12',acc:'#f59e0b',txt:'#fef3c7',sub:'#d6bfa3',font:'"Songti SC","Hiragino Sans GB",serif'},
+  ivory:{bg0:'#f3efe6',bg1:'#e4dccb',acc:'#b91c1c',txt:'#18181b',sub:'#52525b',font:'"Songti SC","Hiragino Sans GB",serif'}
+};
+let curTheme='noir',uNorm=0.5,playing=false,lastTs=0,safeBox=[120,200,1040,320];
+
+function easeOutExpo(x){return x>=1?1:1-Math.pow(2,-10*Math.max(0,x));}
+function easeInOutCubic(x){x=Math.max(0,Math.min(1,x));return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+function drawChecker(g,W,H){
+  const s=24;for(let y=0;y<H;y+=s)for(let x=0;x<W;x+=s){g.fillStyle=((x/s+y/s)&1)?'#161b26':'#202736';g.fillRect(x,y,s,s);}
+}
+
+function render(u,forExport){
+  const aspect=$('aspect').value,W=aspect==='16:9'?1280:720,H=aspect==='16:9'?720:1280;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const th=THEMES[curTheme],bgMode=$('bgMode').value,barStyle=$('barStyle').value;
+  const dur=+$('dur').value,fs=+$('fontScale').value;
+
+  // Envelope: 0..0.28 in, 0.28..0.78 hold, 0.78..1.0 out
+  const inP=easeOutExpo(Math.min(1,u/0.28));
+  const outP=u>0.78?easeInOutCubic((u-0.78)/0.22):0;
+  const vis=inP*(1-outP);
+
+  ctx.clearRect(0,0,W,H);
+  if(bgMode==='opaque'){
+    const g=ctx.createRadialGradient(W*0.5,H*0.46,40,W*0.5,H*0.5,Math.hypot(W,H)*0.65);
+    g.addColorStop(0,th.bg1);g.addColorStop(1,th.bg0);
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    // Subtle optical flare sweep across background
+    const fx=W*(u*1.4-0.2);
+    const lg=ctx.createLinearGradient(fx-220,0,fx+220,H);
+    lg.addColorStop(0,'rgba(255,255,255,0)');
+    lg.addColorStop(0.5,curTheme==='ivory'?'rgba(185,28,28,0.06)':'rgba(255,255,255,0.055)');
+    lg.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);
+    // Architectural thin grid ticks
+    ctx.strokeStyle=curTheme==='ivory'?'rgba(0,0,0,0.06)':'rgba(255,255,255,0.05)';
+    ctx.lineWidth=1;
+    ctx.strokeRect(44,44,W-88,H-88);
+  }else if(!forExport&&bgMode==='checker'){
+    drawChecker(ctx,W,H);
+  }
+
+  // Compute text safe bbox
+  const bw=Math.round(W*(aspect==='16:9'?0.76:0.84));
+  const bh=Math.round(H*(aspect==='16:9'?0.42:0.28));
+  const bx=Math.round((W-bw)/2),by=Math.round((H-bh)/2);
+  safeBox=[bx,by,bw,bh];
+
+  ctx.save();
+  ctx.globalAlpha=Math.max(0,Math.min(1,vis));
+
+  // Optical Accent Bars
+  ctx.fillStyle=th.acc;ctx.strokeStyle=th.acc;
+  if(barStyle==='split'){
+    const lw=(bw*0.56)*inP*(1-outP);
+    ctx.fillRect(W/2-lw/2,by+bh*0.62,lw,4);
+    ctx.globalAlpha=vis*0.45;
+    ctx.fillRect(W/2-lw*0.7,by+12,lw*1.4,1.5);
+    ctx.globalAlpha=vis;
+  }else if(barStyle==='pillar'){
+    const ph=bh*0.86*vis;
+    ctx.fillRect(bx+8,by+(bh-ph)/2,7,ph);
+  }else if(barStyle==='frame'){
+    const cl=42*vis;ctx.lineWidth=3;
+    const corners=[[bx,by,1,1],[bx+bw,by,-1,1],[bx,by+bh,1,-1],[bx+bw,by+bh,-1,-1]];
+    corners.forEach(([x,y,dx,dy])=>{
+      ctx.beginPath();ctx.moveTo(x+dx*cl,y);ctx.lineTo(x,y);ctx.lineTo(x,y+dy*cl);ctx.stroke();
+    });
+  }else{
+    ctx.save();ctx.beginPath();ctx.rect(bx,by,bw,bh);ctx.clip();
+    const sx=bx+(u*1.3-0.15)*bw;
+    ctx.globalAlpha=vis*0.28;
+    ctx.beginPath();ctx.moveTo(sx-45,by);ctx.lineTo(sx+18,by);ctx.lineTo(sx-42,by+bh);ctx.lineTo(sx-105,by+bh);ctx.closePath();ctx.fill();
+    ctx.restore();
+    ctx.fillRect(bx+bw*0.15,by+bh*0.62,bw*0.7*vis,3);
+  }
+
+  // Clipped reveal typography
+  const isLeft=barStyle==='pillar';
+  const tx=isLeft?(bx+38):(W/2);
+  ctx.textAlign=isLeft?'left':'center';
+
+  // Chapter index pill
+  const chSize=Math.round((aspect==='16:9'?19:20)*fs);
+  ctx.font=`700 ${chSize}px ui-monospace,Menlo,monospace`;
+  ctx.fillStyle=th.acc;
+  const slideY=(1-inP)*24-outP*18;
+  ctx.fillText($('chapNum').value,tx,by+bh*0.26+slideY);
+
+  // Main title with mask reveal
+  const mainSz=Math.round((aspect==='16:9'?56:44)*fs);
+  ctx.save();
+  ctx.beginPath();ctx.rect(bx,by+bh*0.28,bw,bh*0.36);ctx.clip();
+  ctx.font=`800 ${mainSz}px ${th.font}`;
+  ctx.fillStyle=th.txt;
+  ctx.fillText($('mainTitle').value,tx,by+bh*0.52+(1-inP)*58-outP*40);
+  ctx.restore();
+
+  // Subtitle
+  const subSz=Math.round((aspect==='16:9'?18:16)*fs);
+  ctx.font=`500 ${subSz}px ui-monospace,Menlo,sans-serif`;
+  ctx.fillStyle=th.sub;
+  ctx.fillText($('subTitle').value,tx,by+bh*0.78+(1-inP)*18);
+
+  // Corner running metadata
+  ctx.textAlign='right';ctx.font='600 13px monospace';ctx.fillStyle=th.sub;
+  ctx.globalAlpha=vis*0.7;
+  ctx.fillText($('metaTag').value,W-62,H-58);
+  ctx.restore();
+
+  if(!forExport&&$('showBox').value==='1'){
+    ctx.save();
+    ctx.strokeStyle='rgba(34,211,238,0.85)';ctx.setLineDash([6,5]);ctx.lineWidth=2;
+    ctx.strokeRect(bx,by,bw,bh);
+    ctx.fillStyle='#22d3ee';ctx.font='bold 13px monospace';ctx.textAlign='left';
+    ctx.fillText(`text_safe_bbox_px: [${safeBox.join(', ')}]`,bx+6,by-8);
+    ctx.restore();
+  }
+  $('outBox').textContent='['+safeBox.join(', ')+']';
+  $('outPeak').textContent=(dur*0.5).toFixed(2)+'s';
+  $('outMode').textContent=bgMode==='opaque'?'direct_track':'alpha_over';
+  $('timeTxt').textContent=`${(u*dur).toFixed(2)}s / ${dur.toFixed(2)}s`;
+}
+
+function syncUI(){
+  $('vDur').textContent=(+$('dur').value).toFixed(1)+'s';
+  $('vFs').textContent=Math.round((+$('fontScale').value)*100)+'%';
+}
+function tick(ts){
+  if(!playing)return;
+  if(!lastTs)lastTs=ts;
+  const dt=(ts-lastTs)/1000;lastTs=ts;
+  uNorm=(uNorm+dt/(+$('dur').value))%1;
+  $('scrub').value=uNorm;render(uNorm,false);
+  requestAnimationFrame(tick);
+}
+function dl(b,n){const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+
+$('themeGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  curTheme=b.dataset.t;
+  $('themeGrid').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.t===curTheme));
+  render(uNorm,false);
+});
+$('btnPlay').onclick=()=>{playing=!playing;lastTs=0;$('btnPlay').textContent=playing?'⏸ 暂停':'▶ 播放过场动画';if(playing)requestAnimationFrame(tick);};
+$('scrub').oninput=e=>{playing=false;$('btnPlay').textContent='▶ 播放过场动画';uNorm=+e.target.value;render(uNorm,false);};
+$('btnPng').onclick=()=>{
+  render(uNorm,true);
+  cv.toBlob(b=>{dl(b,`chapter_bumper_${curTheme}_${$('aspect').value.replace(':','x')}.png`);render(uNorm,false);},'image/png');
+};
+$('btnJson').onclick=()=>{
+  const dur=+$('dur').value;
+  const out={studio:'studio_114_kinetic_chapter_bumper_studio',theme:curTheme,compositing_mode:$('bgMode').value==='opaque'?'direct_track':'alpha_over',resolution:[cv.width,cv.height],duration_sec:dur,text_safe_bbox_px:safeBox,title:$('mainTitle').value,chapter:$('chapNum').value};
+  dl(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),`chapter_bumper_${curTheme}.json`);
+};
+$('btnWebm').onclick=()=>{
+  playing=false;const dur=+$('dur').value;
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(60),{mimeType:mime,videoBitsPerSecond:9500000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{dl(new Blob(ch,{type:'video/webm'}),`chapter_bumper_${curTheme}_${$('aspect').value.replace(':','x')}.webm`);$('statusTxt').textContent='过场卡 WebM 已导出';render(uNorm,false);};
+  $('statusTxt').textContent='正在录制 60fps 章节过场 WebM...';rec.start();
+  const t0=performance.now();
+  const step=now=>{
+    const u=Math.min(1,(now-t0)/(dur*1000));
+    render(u,true);
+    if(u<1)requestAnimationFrame(step);
+    else setTimeout(()=>rec.stop(),80);
+  };
+  requestAnimationFrame(step);
+};
+document.querySelectorAll('select,input:not(#scrub)').forEach(el=>el.addEventListener('input',()=>{syncUI();render(uNorm,false);}));
+syncUI();render(uNorm,false);
+</script>
+</body>
+</html>

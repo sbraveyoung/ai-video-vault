@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_105",
+  "file_name": "studio_105_sonic_logo_mnemonic_synth_wav.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_105_sonic_logo_mnemonic_synth_wav.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebAudio 交互式声标合成工作室《Studio 105 · 音频标识与频道声标合成器 (48kHz WAV) · Sonic Logo Mnemonic Synth》：内置 Bell/Harp/Guzheng/Rhodes/Braaam 五套程序化声学引擎、6 种和弦排列、音乐厅卷积混响与峰值示波器，离线直出 48kHz 16-bit 立体声 WAV 声标与音色配方 JSON。",
+  "summary_en": "Zero-CDN offline WebAudio interactive studio (Studio 105 · 音频标识与频道声标合成器 (48kHz WAV) · Sonic Logo Mnemonic Synth): Procedural sonic-logo and channel mnemonic synthesizer with Bell, Harp, Guzheng, Rhodes, and Braaam engines, chord voicings, algorithmic hall reverb, waveform scope, and 48kHz stereo WAV export.",
+  "ai_director_notes_zh": "内置 13 个调参控件与 10 个操作按钮（如：▶ 试听声标 (Play)、⬇ 导出 48kHz WAV、极光频道钟声、国风古筝印记），自动测算 sync_peak_sec 主能量峰值时刻与 Peak/RMS 电平，支持导出 48kHz Stereo WAV 与音色配方 JSON 回流剪辑音轨。",
+  "when_to_use_zh": "需要在本地浏览器零依赖定制频道片头声标、播客尾标、转场短和弦标识并导出 48kHz 立体声 WAV 时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["频道标识", "声学合成", "零CDN离线"],
+  "scene_tags": ["片头声标", "古筝钟声和弦", "48kHz WAV导出"],
+  "genre_fit": ["知识科普", "播客专栏", "品牌片头"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -10,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_105_sonic_logo_mnemonic_synth_wav.html' locally in Chrome/Safari to synthesize & export 48kHz Stereo WAV sonic logos and preset JSON for FFmpeg or NLE timelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 23420,
+    "line_count": 429,
+    "html_title": "Studio 105 · 音频标识与频道声标合成器 (48kHz WAV) · Sonic Logo Mnemonic Synth",
+    "render_engine": "WebAudio + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 13,
+    "button_count": 10,
+    "sample_buttons": ["▶ 试听声标 (Play)", "↻ 渲染波形预览", "⬇ 导出 48kHz WAV", "⬇ 导出音色配方 JSON", "极光频道钟声", "国风古筝印记"],
+    "export_capabilities": ["48kHz 16-bit Stereo WAV", "Sonic Logo Preset & Peak JSON"]
+  }
+}

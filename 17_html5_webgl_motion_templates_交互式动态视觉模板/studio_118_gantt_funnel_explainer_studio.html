@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 118 · 甘特里程碑与五级转化漏斗动态信息图工作室 (JSON + WebM) · Gantt & Funnel Explainer Studio</title>
+<style>
+:root{--bg:#090c12;--panel:#121723;--line:#232e44;--txt:#e6edf7;--muted:#8a99b5;--acc:#38bdf8;--ok:#34d399;--warn:#f59e0b;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.16);color:var(--acc);border:1px solid rgba(56,189,248,.38)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#1b2335;color:var(--txt);border:1px solid #2e3b55;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#243047}
+button.primary{background:linear-gradient(135deg,#0284c7,#10b981);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:365px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0d121c;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:98px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=text],input[type=range],textarea{width:100%;background:#161e2e;color:var(--txt);border:1px solid #2b374e;border-radius:6px;font-size:12px;accent-color:var(--acc)}
+select,input[type=text]{padding:5px 7px}
+textarea{padding:7px;font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.4;min-height:190px;resize:vertical}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.vp{flex:1;background:#05080d;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:5px}
+.bar{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.bar input{flex:1}
+#errBox{font-size:11px;color:var(--ok)}
+#errBox.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 118 · 甘特里程碑与五级转化漏斗动态信息图工作室</span>
+    <span class="tag">实时 JSON 数据驱动 · 双联看板 · WebM / PNG</span>
+  </div>
+  <div class="btns">
+    <button id="btnPlay" class="primary">▶ 播放数据动效</button>
+    <button id="btnPng">⬇ 导出高清 PNG</button>
+    <button id="btnWebm" class="ok">● 录制解说 WebM</button>
+    <button id="btnJson">⬇ 导出数据 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>业务场景模板 <span>PRESETS</span></h3>
+      <div class="presets">
+        <button data-p="saas">SaaS 增长转化漏斗</button>
+        <button data-p="pipeline">AI 视频产线甘特图</button>
+        <button data-p="launch">新品上线双联看板</button>
+        <button data-p="rd">研发里程碑排期</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>版式与视觉配置 <span>LAYOUT</span></h3>
+      <div class="row"><label>图表视图</label><select id="viewMode">
+        <option value="split">双联看板 (左漏斗 + 右甘特)</option>
+        <option value="funnel">五级转化漏斗大图</option>
+        <option value="gantt">甘特里程碑排期大图</option>
+      </select><span>VIEW</span></div>
+      <div class="row"><label>画幅规格</label><select id="aspect">
+        <option value="16:9">16:9 横屏 (1280×720)</option>
+        <option value="9:16">9:16 竖屏 (720×1280)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>主题配色</label><select id="theme">
+        <option value="obsidian">深蓝科技 Obsidian</option>
+        <option value="emerald">金融翡翠 Emerald</option>
+        <option value="amber">商业黑金 Amber</option>
+        <option value="light">白底汇报 Editorial</option>
+      </select><span>THEME</span></div>
+      <div class="row"><label>背景输出</label><select id="bgMode">
+        <option value="opaque">主题实底</option>
+        <option value="alpha">纯透明叠加 (alpha_over)</option>
+      </select><span>BG</span></div>
+      <div class="row"><label>动画总时长</label><input id="dur" type="range" min="2.5" max="7.0" step="0.5" value="4.5"><span id="vDur">4.5s</span></div>
+    </div>
+    <div class="card">
+      <h3>实时 JSON 数据编辑器 <span id="errBox">✓ JSON 合法</span></h3>
+      <textarea id="jsonEdit"></textarea>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv" width="1280" height="720"></canvas></div>
+    <div class="bar">
+      <span>时间轴</span>
+      <input id="scrub" type="range" min="0" max="1" step="0.002" value="1">
+      <span id="timeTxt" style="width:105px;text-align:right;font-family:monospace">4.50s / 4.50s</span>
+      <span id="statusTxt" style="color:var(--ok)">就绪 · 编辑左侧 JSON 实时刷新图表</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const THEMES={
+  obsidian:{bg:'#090e18',card:'#111a2c',txt:'#f1f5f9',sub:'#94a3b8',grid:'rgba(148,163,184,0.14)',cols:['#38bdf8','#6366f1','#8b5cf6','#14b8a6','#34d399']},
+  emerald:{bg:'#061210',card:'#0d211d',txt:'#ecfdf5',sub:'#6ee7b7',grid:'rgba(110,231,183,0.14)',cols:['#10b981','#14b8a6','#06b6d4','#34d399','#a3e635']},
+  amber:{bg:'#0f0c08',card:'#1c160e',txt:'#fef3c7',sub:'#d6bfa3',grid:'rgba(251,191,36,0.14)',cols:['#f59e0b','#ea580c','#eab308','#fb923c','#fde047']},
+  light:{bg:'#f8fafc',card:'#ffffff',txt:'#0f172a',sub:'#475569',grid:'rgba(15,23,42,0.1)',cols:['#0284c7','#4f46e5','#7c3aed','#0d9488','#059669']}
+};
+const PRESETS={
+  saas:{
+    view:'funnel',
+    data:{
+      title:'2026 Q2 增长转化五级漏斗分析',subtitle:'月度全链路留存与转化率实时监测',
+      funnel:[
+        {label:'曝光触达 Impressions',value:120000},{label:'详情点击 Clicks',value:54000},
+        {label:'注册体验 Signups',value:24800},{label:'核心激活 Activated',value:11900},
+        {label:'付费转化 Paid',value:4680}
+      ],
+      ganttUnits:['W1','W2','W3','W4','W5','W6','W7','W8'],
+      gantt:[
+        {task:'需求调研与指标定义',start:0,span:2,milestone:2},{task:'漏斗埋点与归因上线',start:1.5,span:2.5,milestone:4},
+        {task:'落地页 A/B 实验',start:3,span:2.5,milestone:5.5},{task:'引导流程弹性优化',start:4.5,span:2.2,milestone:6.7},
+        {task:'全量灰度与复盘',start:6.2,span:1.8,milestone:8}
+      ]
+    }
+  },
+  pipeline:{
+    view:'gantt',
+    data:{
+      title:'AI 短剧自动化生产排期甘特图',subtitle:'6 阶段本机 MPS + 宣言式时间线流水线',
+      funnel:[
+        {label:'剧本初稿',value:100},{label:'分镜定稿',value:88},{label:'关键帧过审',value:76},
+        {label:'视频渲染通过',value:64},{label:'母带成片交付',value:60}
+      ],
+      ganttUnits:['D1','D2','D3','D4','D5','D6','D7','D8'],
+      gantt:[
+        {task:'01 剧本分场与音轨规划',start:0,span:1.6,milestone:1.6},
+        {task:'02 场景锚点与风格定调',start:1.2,span:2.0,milestone:3.2},
+        {task:'03 本机 MPS 批量视频渲染',start:2.6,span:2.8,milestone:5.4},
+        {task:'04 四轨配乐与人声槽混音',start:4.4,span:2.0,milestone:6.4},
+        {task:'05 动效字幕与 BT.709 母带',start:5.8,span:2.2,milestone:8}
+      ]
+    }
+  },
+  launch:{
+    view:'split',
+    data:{
+      title:'新品发布：转化目标与排期双联看板',subtitle:'转化漏斗拆解 × 8 周交付里程碑',
+      funnel:[
+        {label:'预约曝光',value:500000},{label:'活动页访问',value:210000},
+        {label:'预约登记',value:84000},{label:'首日下单',value:31500},{label:'复购留存',value:14200}
+      ],
+      ganttUnits:['W1','W2','W3','W4','W5','W6','W7','W8'],
+      gantt:[
+        {task:'视觉素材与预热片',start:0,span:2.4,milestone:2.4},
+        {task:'渠道预售页面联调',start:1.8,span:2.2,milestone:4.0},
+        {task:'达人矩阵内容投放',start:3.4,span:2.6,milestone:6.0},
+        {task:'首发大促与实时监控',start:5.5,span:1.5,milestone:7.0},
+        {task:'留存复盘与迭代',start:6.6,span:1.4,milestone:8.0}
+      ]
+    }
+  },
+  rd:{
+    view:'split',
+    data:{
+      title:'Q3 引擎研发里程碑与质量漏斗',subtitle:'自动化验证收敛 × 核心模块交付',
+      funnel:[
+        {label:'用例覆盖',value:1200},{label:'集成通过',value:1140},
+        {label:'性能达标',value:1060},{label:'灰度稳定',value:1020},{label:'正式发版',value:1000}
+      ],
+      ganttUnits:['M1','M2','M3','M4','M5','M6'],
+      gantt:[
+        {task:'WebGL2 着色器内核',start:0,span:2.2,milestone:2.2},
+        {task:'WebAudio 离线母带引擎',start:1.4,span:2.4,milestone:3.8},
+        {task:'FCPXML / NLE 导出器',start:2.8,span:1.8,milestone:4.6},
+        {task:'全量 Strict 侧车校验',start:4.2,span:1.8,milestone:6.0}
+      ]
+    }
+  }
+};
+
+let parsed=PRESETS.launch.data,uNorm=1,playing=false,lastTs=0;
+function easeOut(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3);}
+
+function drawFunnel(g,x,y,w,h,items,th,p){
+  const n=Math.max(1,items.length);
+  const maxVal=Math.max(1,items[0]?.value||1);
+  const rowH=(h-32)/n;
+  g.fillStyle=th.sub;g.font='700 13px monospace';g.textAlign='left';
+  g.fillText('CONVERSION FUNNEL · 五级转化漏斗',x,y+14);
+  const topY=y+28;
+  items.forEach((it,i)=>{
+    const sp=easeOut((p*1.35)-i*0.12);
+    if(sp<=0.01)return;
+    const ratio=Math.max(0.18,it.value/maxVal);
+    const nextRatio=i+1<n?Math.max(0.15,items[i+1].value/maxVal):ratio*0.78;
+    const maxBarW=w*0.64;
+    const wTop=maxBarW*ratio*sp,wBot=maxBarW*nextRatio*sp;
+    const cx=x+maxBarW*0.52,ry=topY+i*rowH,rh=rowH-10;
+    const col=th.cols[i%th.cols.length];
+
+    g.fillStyle=col;g.globalAlpha=0.88;
+    g.beginPath();
+    g.moveTo(cx-wTop/2,ry);g.lineTo(cx+wTop/2,ry);
+    g.lineTo(cx+wBot/2,ry+rh);g.lineTo(cx-wBot/2,ry+rh);
+    g.closePath();g.fill();g.globalAlpha=1;
+
+    // Label inside or aligned right
+    g.fillStyle='#ffffff';g.font='700 15px sans-serif';g.textAlign='center';
+    g.fillText(it.label,cx,ry+rh*0.55);
+
+    // Metric & Step conversion rate on right
+    const rx=x+maxBarW+22;
+    const pct=(it.value/maxVal*100).toFixed(1)+'%';
+    const stepPct=i===0?'基准 100%':`步进 ${(it.value/Math.max(1,items[i-1].value)*100).toFixed(1)}%`;
+    g.textAlign='left';g.fillStyle=th.txt;g.font='800 17px monospace';
+    g.fillText(Math.round(it.value*sp).toLocaleString(),rx,ry+rh*0.44);
+    g.fillStyle=col;g.font='600 12px monospace';
+    g.fillText(`${pct} · ${stepPct}`,rx,ry+rh*0.76);
+  });
+}
+
+function drawGantt(g,x,y,w,h,units,tasks,th,p){
+  const nU=Math.max(2,units.length),nT=Math.max(1,tasks.length);
+  const lblW=Math.min(200,w*0.32),chartX=x+lblW,chartW=w-lblW-12;
+  const topY=y+46,chartH=h-56,rowH=chartH/nT;
+  g.fillStyle=th.sub;g.font='700 13px monospace';g.textAlign='left';
+  g.fillText('MILESTONE GANTT TIMELINE · 项目里程碑排期',x,y+14);
+
+  // Grid columns
+  for(let i=0;i<=nU;i++){
+    const gx=chartX+(i/nU)*chartW;
+    g.strokeStyle=th.grid;g.lineWidth=1;
+    g.beginPath();g.moveTo(gx,topY-16);g.lineTo(gx,topY+chartH);g.stroke();
+    if(i<nU){
+      g.fillStyle=th.sub;g.font='600 12px monospace';g.textAlign='center';
+      g.fillText(units[i],gx+chartW/(nU*2),topY-20);
+    }
+  }
+  // Task rows
+  tasks.forEach((tk,i)=>{
+    const sp=easeOut((p*1.35)-i*0.1);
+    const ry=topY+i*rowH,bh=Math.min(32,rowH*0.56),by=ry+(rowH-bh)/2;
+    g.fillStyle=th.txt;g.font='600 14px sans-serif';g.textAlign='left';
+    g.fillText(tk.task,x,by+bh*0.66);
+
+    const bx=chartX+(tk.start/nU)*chartW;
+    const bw=Math.max(8,(tk.span/nU)*chartW*sp);
+    const col=th.cols[i%th.cols.length];
+    g.fillStyle=col;g.globalAlpha=0.88;
+    g.beginPath();g.roundRect(bx,by,bw,bh,7);g.fill();g.globalAlpha=1;
+
+    // Milestone diamond
+    if(tk.milestone!==undefined&&sp>0.82){
+      const mx=chartX+(tk.milestone/nU)*chartW,my=by+bh/2;
+      g.fillStyle='#facc15';
+      g.beginPath();g.moveTo(mx,my-9);g.lineTo(mx+9,my);g.lineTo(mx,my+9);g.lineTo(mx-9,my);g.closePath();g.fill();
+    }
+  });
+  // Sweeping Playhead line
+  const px=chartX+chartW*easeOut(p);
+  g.strokeStyle='#f59e0b';g.setLineDash([5,4]);g.lineWidth=2;
+  g.beginPath();g.moveTo(px,topY-16);g.lineTo(px,topY+chartH);g.stroke();g.setLineDash([]);
+}
+
+function render(u,forExport){
+  const aspect=$('aspect').value,W=aspect==='16:9'?1280:720,H=aspect==='16:9'?720:1280;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const th=THEMES[$('theme').value],mode=$('viewMode').value,bg=$('bgMode').value;
+  ctx.clearRect(0,0,W,H);
+  if(bg==='opaque'){ctx.fillStyle=th.bg;ctx.fillRect(0,0,W,H);}
+
+  // Header title block
+  const pad=aspect==='16:9'?46:34;
+  ctx.fillStyle=th.txt;ctx.font=`800 ${aspect==='16:9'?32:28}px sans-serif`;ctx.textAlign='left';
+  ctx.fillText(parsed.title||'数据动态信息图',pad,pad+26);
+  ctx.fillStyle=th.sub;ctx.font='500 15px sans-serif';
+  ctx.fillText(parsed.subtitle||'',pad,pad+52);
+
+  const bodyY=pad+76,bodyH=H-bodyY-pad,bodyW=W-pad*2;
+  const drawCard=(x,y,w,h)=>{
+    if(bg==='opaque'){
+      ctx.fillStyle=th.card;ctx.strokeStyle=th.grid;ctx.lineWidth=1.5;
+      ctx.beginPath();ctx.roundRect(x,y,w,h,14);ctx.fill();ctx.stroke();
+    }
+  };
+
+  if(mode==='funnel'){
+    drawCard(pad,bodyY,bodyW,bodyH);
+    drawFunnel(ctx,pad+26,bodyY+20,bodyW-52,bodyH-40,parsed.funnel||[],th,u);
+  }else if(mode==='gantt'){
+    drawCard(pad,bodyY,bodyW,bodyH);
+    drawGantt(ctx,pad+26,bodyY+20,bodyW-52,bodyH-40,parsed.ganttUnits||['W1','W2','W3','W4'],parsed.gantt||[],th,u);
+  }else if(aspect==='16:9'){
+    const w1=bodyW*0.47,w2=bodyW*0.50,gap=bodyW*0.03;
+    drawCard(pad,bodyY,w1,bodyH);drawCard(pad+w1+gap,bodyY,w2,bodyH);
+    drawFunnel(ctx,pad+20,bodyY+18,w1-40,bodyH-36,parsed.funnel||[],th,u);
+    drawGantt(ctx,pad+w1+gap+20,bodyY+18,w2-40,bodyH-36,parsed.ganttUnits||['W1','W2','W3','W4'],parsed.gantt||[],th,u);
+  }else{
+    const h1=bodyH*0.48,h2=bodyH*0.48,gap=bodyH*0.04;
+    drawCard(pad,bodyY,bodyW,h1);drawCard(pad,bodyY+h1+gap,bodyW,h2);
+    drawFunnel(ctx,pad+20,bodyY+18,bodyW-40,h1-36,parsed.funnel||[],th,u);
+    drawGantt(ctx,pad+20,bodyY+h1+gap+18,bodyW-40,h2-36,parsed.ganttUnits||['W1','W2','W3','W4'],parsed.gantt||[],th,u);
+  }
+  const dur=+$('dur').value;
+  $('timeTxt').textContent=`${(u*dur).toFixed(2)}s / ${dur.toFixed(2)}s`;
+}
+
+function parseEditor(){
+  try{
+    parsed=JSON.parse($('jsonEdit').value);
+    $('errBox').textContent='✓ JSON 合法';$('errBox').className='';
+    render(uNorm,false);
+  }catch(e){
+    $('errBox').textContent='✕ 语法错误';$('errBox').className='bad';
+  }
+}
+function tick(ts){
+  if(!playing)return;
+  if(!lastTs)lastTs=ts;
+  const dt=(ts-lastTs)/1000;lastTs=ts;
+  uNorm+=dt/(+$('dur').value);
+  if(uNorm>=1){uNorm=1;playing=false;$('btnPlay').textContent='▶ 播放数据动效';}
+  $('scrub').value=uNorm;render(uNorm,false);
+  if(playing)requestAnimationFrame(tick);
+}
+function dl(b,n){const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];
+  $('viewMode').value=p.view;$('jsonEdit').value=JSON.stringify(p.data,null,2);
+  parseEditor();uNorm=0;playing=true;lastTs=0;$('btnPlay').textContent='⏸ 暂停';requestAnimationFrame(tick);
+});
+$('btnPlay').onclick=()=>{
+  playing=!playing;lastTs=0;if(playing&&uNorm>=0.98)uNorm=0;
+  $('btnPlay').textContent=playing?'⏸ 暂停':'▶ 播放数据动效';
+  if(playing)requestAnimationFrame(tick);
+};
+$('scrub').oninput=e=>{playing=false;$('btnPlay').textContent='▶ 播放数据动效';uNorm=+e.target.value;render(uNorm,false);};
+$('btnPng').onclick=()=>cv.toBlob(b=>dl(b,`gantt_funnel_${$('viewMode').value}.png`),'image/png');
+$('btnJson').onclick=()=>dl(new Blob([JSON.stringify(parsed,null,2)],{type:'application/json'}),'gantt_funnel_data.json');
+$('btnWebm').onclick=()=>{
+  playing=false;const dur=+$('dur').value;
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(60),{mimeType:mime,videoBitsPerSecond:9000000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{dl(new Blob(ch,{type:'video/webm'}),`explainer_${$('viewMode').value}_${$('aspect').value.replace(':','x')}.webm`);$('statusTxt').textContent='动态信息图 WebM 已导出';render(uNorm,false);};
+  $('statusTxt').textContent='正在录制 60fps 信息图解说 WebM...';rec.start();
+  const t0=performance.now();
+  const step=now=>{
+    const p=Math.min(1,(now-t0)/(dur*1000));
+    render(p,true);
+    if(p<1)requestAnimationFrame(step);
+    else setTimeout(()=>rec.stop(),80);
+  };
+  requestAnimationFrame(step);
+};
+$('jsonEdit').oninput=parseEditor;
+document.querySelectorAll('select,input:not(#scrub)').forEach(el=>el.addEventListener('input',()=>{$('vDur').textContent=(+$('dur').value).toFixed(1)+'s';render(uNorm,false);}));
+$('jsonEdit').value=JSON.stringify(PRESETS.launch.data,null,2);parseEditor();
+</script>
+</body>
+</html>

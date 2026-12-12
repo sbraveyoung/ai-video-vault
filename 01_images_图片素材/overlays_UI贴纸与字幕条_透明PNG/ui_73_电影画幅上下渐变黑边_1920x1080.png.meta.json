@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_ui_73",
+  "file_name": "ui_73_电影画幅上下渐变黑边_1920x1080.png",
+  "relative_path": "01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_73_电影画幅上下渐变黑边_1920x1080.png",
+  "category": "01_images_图片素材",
+  "subcategory": "overlays_UI贴纸与字幕条_透明PNG",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "原生 RGBA 透明通道 UI 叠加层「电影画幅上下渐变黑边」（1920x1080 / 16:9），透明区域占比 61.9%，实测有效实体位于 [0, 0, 1920, 1080]，最大纯净透明视窗为 [0,200,1920,664]，图形呈中性自然色调、暗调低明度（平均亮度 6.5，主色 #06060A/#050709/#060609）。",
+  "summary_en": "Transparent RGBA PNG overlay (1920x1080, 16:9, 61.9% transparent) featuring transparent UI overlay graphic; primary transparent viewport [0,200,1920,664], dominant tones #06060A/#050709/#060609.",
+  "ai_director_notes_zh": "全画幅透明叠加包装（1920x1080），按 1:1 像素对齐直接 overlay=0:0 置于主画面上层；人物主体与核心字幕请优先排布在实测最大透明视窗 [0,200,1920,664] 内部以避免与边框/暗角冲突。",
+  "when_to_use_zh": "适用于 16:9 画幅的电影画幅上下渐变黑边场景包装、画幅氛围修饰、分屏结构化展示或底部字幕防撞压暗。",
+  "avoid_when_zh": "切勿将 16:9 全画幅边框直接非等比拉伸到反向画幅（9:16），以免边缘变形或遮挡主体；避免与同位置重型文字/贴纸二次叠压。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_occluding_subject_or_text"],
+  "narrative_role": "overlay_ui",
+  "mood_tags": ["清晰包装", "透明叠加", "信息增强"],
+  "scene_tags": ["UI贴片", "16:9包装", "后期合成"],
+  "genre_fit": ["wechat_mid_16x9", "bilibili_16x9", "youtube_16x9", "documentary_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i input.mp4 -i '01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_73_电影画幅上下渐变黑边_1920x1080.png' -filter_complex \"[0:v][1:v]overlay=0:0:shortest=1\" -c:v libx264 -pix_fmt yuv420p -c:a copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 10774,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGBA",
+    "dominant_hex_colors": ["#06060A", "#050709", "#060609", "#070707"],
+    "mean_luma": 6.5,
+    "color_temp_feel": "neutral",
+    "transparent_ratio": 0.6185,
+    "opaque_bbox": [0, 0, 1920, 1080],
+    "transparent_viewport_bbox": [0, 200, 1920, 664],
+    "is_reference_guide": false
+  }
+}

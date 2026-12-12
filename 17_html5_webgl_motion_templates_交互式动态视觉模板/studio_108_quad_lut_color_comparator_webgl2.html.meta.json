@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_108",
+  "file_name": "studio_108_quad_lut_color_comparator_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_108_quad_lut_color_comparator_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 调色工作室《Studio 108 · WebGL2 四联屏调色与 LUT 实时对比器 (.cube + PNG) · Quad LUT Color Comparator》：支持拖入任意本地视频静帧或切换 4 套程序化标准色卡，在 WebGL2 2×2 可拖拽十字分屏中实时同屏对比 4 套独立调色参数与 RGB 示波直方图，并导出标准 17³ .cube 3D LUT 与对比 PNG。",
+  "summary_en": "Zero-CDN offline WebGL2 interactive studio (Studio 108 · WebGL2 四联屏调色与 LUT 实时对比器 (.cube + PNG) · Quad LUT Color Comparator): Real-time WebGL2 2x2 split-screen multi-look color grading comparator with draggable crosshair wipe, built-in Macbeth/sunset/neon test charts, live RGB histogram, and downloadable 17x17x17 .cube 3D LUT and PNG export.",
+  "ai_director_notes_zh": "内置 13 个调参控件与 8 个操作按钮（如：⊞ 居中十字、⬇ 导出四联对比 PNG、⬇ 导出当前象限 .cube、Q1–Q4 象限独立编辑），可将任意象限微调好的风格直出为 FFmpeg lut3d 可用的标准 .cube 文件。",
+  "when_to_use_zh": "需要在定调阶段同屏对比四种电影调色风格、校验肤色外广色域直方图或快速生成可复用 .cube 3D LUT 时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["电影调色", "四联对比", "零CDN离线"],
+  "scene_tags": ["2x2十字擦除对比", "3D LUT生成", "RGB亮度示波"],
+  "genre_fit": ["影视后期", "调色定调", "商业大片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_108_quad_lut_color_comparator_webgl2.html' locally in Chrome/Safari to compare 4 WebGL2 grades live and export .cube 3D LUTs for FFmpeg lut3d filter."
+  },
+  "measured_tech": {
+    "file_size_bytes": 20347,
+    "line_count": 369,
+    "html_title": "Studio 108 · WebGL2 四联屏调色与 LUT 实时对比器 (.cube + PNG) · Quad LUT Color Comparator",
+    "render_engine": "WebGL2",
+    "zero_cdn_offline": true,
+    "control_input_count": 13,
+    "button_count": 8,
+    "sample_buttons": ["⊞ 居中十字", "⬇ 导出四联对比 PNG", "⬇ 导出当前象限 .cube", "⬇ 导出调色 JSON", "Q1 左上", "Q2 右上"],
+    "export_capabilities": ["17x17x17 .cube 3D LUT", "Quad Split Comparison PNG", "Quad Grade Preset JSON"]
+  }
+}

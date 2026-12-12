@@ -1,0 +1,65 @@
+{
+	Tools = ordered() {
+		FilmGrainVignette35mm = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "FilmGrain35",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "FilmGrain35",
+					Source = "MasterStrength",
+					Name = "35mm Grain Strength",
+					Default = 0.18,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "FilmGrain35",
+					Source = "MasterSize",
+					Name = "Grain Size",
+					Default = 1.35,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "VignetteGrade",
+					Source = "Gain",
+					Name = "Vignette Edge Darkening",
+					Default = 0.58,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "VignetteGrade",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				FilmGrain35 = FilmGrain {
+					Inputs = {
+						MasterStrength = Input { Value = 0.18 },
+						MasterSize = Input { Value = 1.35 },
+						MasterSoftness = Input { Value = 0.25 },
+						Monochrome = Input { Value = 0 },
+					},
+				},
+				VignetteEllipse = EllipseMask {
+					Inputs = {
+						Invert = Input { Value = 1 },
+						Width = Input { Value = 0.92 },
+						Height = Input { Value = 0.88 },
+						SoftEdge = Input { Value = 0.28 },
+						BorderWidth = Input { Value = 0.0 },
+					},
+				},
+				VignetteGrade = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "FilmGrain35", Source = "Output" },
+						EffectMask = Input { SourceOp = "VignetteEllipse", Source = "Mask" },
+						Gain = Input { Value = 0.58 },
+						Gamma = Input { Value = 0.88 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "FilmGrainVignette35mm",
+}

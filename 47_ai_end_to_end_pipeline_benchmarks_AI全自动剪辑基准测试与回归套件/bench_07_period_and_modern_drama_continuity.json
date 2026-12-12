@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "bench_id": "bench_07_period_and_modern_drama_continuity",
+  "title_zh": "年代剧与现代剧场景连续性基准",
+  "title_en": "Period & Modern Drama Continuity",
+  "suite": "continuity",
+  "description_zh": "同一场戏内年代实景（38_）与现代/特写空镜（01_/08_）必须共用同一 LUT、匹配空间底噪（36_）与道具拟音（41_），保证色调与声场连续。",
+  "runner": {
+    "regression_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --quick",
+    "full_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --full --json"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "rules": {
+    "same_lut_within_scene": true,
+    "matched_roomtone": true,
+    "foley_align_peak": true,
+    "no_people": true
+  },
+  "reference_recipes": [
+    "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_61.edit.json",
+    "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_77.edit.json",
+    "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_78.edit.json",
+    "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_84.edit.json",
+    "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_87.edit.json",
+    "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_89.edit.json",
+    "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_91.edit.json",
+    "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_93.edit.json",
+    "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_97.edit.json",
+    "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_99.edit.json"
+  ],
+  "matrix": [
+    {
+      "case_id": "cont_01",
+      "period_shot": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_04_1920s_gramophone_salon_9x16_6s.mp4",
+      "modern_or_insert_shot": "08_broll_videos_动态自然空镜视频/broll_186_绯红火漆密信封特写_9x16_6s.mp4",
+      "shared_lut": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_122_古董旧书店琥珀暖影调_AntiqueBookstoreAmber.cube",
+      "roomtone": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_24_vintage_bookstore_aisle_30s.wav",
+      "foley": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_01_火漆封蜡脆裂开启_WaxSealCrackOpen.wav"
+    },
+    {
+      "case_id": "cont_02",
+      "period_shot": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_22_moongate_snowy_plum_garden_9x16.png",
+      "modern_or_insert_shot": "08_broll_videos_动态自然空镜视频/broll_192_朱砂印泥传国玉玺印章特写_9x16_6s.mp4",
+      "shared_lut": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_115_朱红丝绸宫廷夜宴调_CrimsonSilkPalaceNight.cube",
+      "roomtone": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+      "foley": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_19_瓷印章重按落印_PorcelainSealStampPress.wav"
+    },
+    {
+      "case_id": "cont_03",
+      "period_shot": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_09_vintage_sleeper_train_16x9_6s.mp4",
+      "modern_or_insert_shot": "08_broll_videos_动态自然空镜视频/broll_194_黑色电影黄铜拨盘电话特写_16x9_6s.mp4",
+      "shared_lut": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_122_古董旧书店琥珀暖影调_AntiqueBookstoreAmber.cube",
+      "roomtone": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_09_highspeed_train_cabin_30s.wav",
+      "foley": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_64_老式拨盘电话回转咔哒_AntiqueRotaryPhoneDialSpin.wav"
+    },
+    {
+      "case_id": "cont_04",
+      "period_shot": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_15_vintage_marble_bank_hall_16x9_6s.mp4",
+      "modern_or_insert_shot": "08_broll_videos_动态自然空镜视频/broll_181_重型精钢银行金库大门空镜_16x9_6s.mp4",
+      "shared_lut": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_116_银行金库冷钢硬核调_BankVaultColdSteel.cube",
+      "roomtone": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_18_bank_vault_steel_door_30s.wav",
+      "foley": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_79_银行金库液压锁解锁_BankVaultHydraulicDisengage.wav"
+    },
+    {
+      "case_id": "cont_05",
+      "period_shot": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_21_victorian_walnut_apothecary_room_16x9.png",
+      "modern_or_insert_shot": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+      "shared_lut": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_126_传统本草药房怀旧褐调_TraditionalApothecarySepia.cube",
+      "roomtone": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_30_traditional_apothecary_hall_30s.wav",
+      "foley": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_39_玻璃烧瓶轻碰脆响_GlassLabFlaskClink.wav"
+    },
+    {
+      "case_id": "cont_06",
+      "period_shot": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_05_snowy_northern_cabin_9x16_6s.mp4",
+      "modern_or_insert_shot": "08_broll_videos_动态自然空镜视频/broll_172_深夜大雪火车站台空镜_9x16_6s.mp4",
+      "shared_lut": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_117_冬雪站台冷冽冰蓝调_SnowyWinterPlatformIce.cube",
+      "roomtone": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_19_snowy_train_platform_night_30s.wav",
+      "foley": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_52_初冬新雪嘎吱踩踏_FootstepsFreshWinterSnow.wav"
+    }
+  ],
+  "asset_refs_verified_on_disk": 39
+}

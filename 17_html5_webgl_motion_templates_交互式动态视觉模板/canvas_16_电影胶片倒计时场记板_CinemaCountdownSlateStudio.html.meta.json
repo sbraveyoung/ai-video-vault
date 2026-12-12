@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_canvas_16_cinemacountdownslatestudio_html_3e25",
+  "file_name": "canvas_16_电影胶片倒计时场记板_CinemaCountdownSlateStudio.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/canvas_16_电影胶片倒计时场记板_CinemaCountdownSlateStudio.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D 交互式视觉工作室《电影胶片倒计时场记板 · Canvas2D 动态视觉工作台》，内置 1 个调参控件与 12 个操作按钮，支持 WebM Video (MediaRecorder), PNG Snapshot, Alpha / Transparent Background。",
+  "summary_en": "Zero-CDN offline Canvas 2D interactive motion studio (Cinema Countdown Slate Studio: 电影胶片倒计时场记板 · Canvas2D 动态视觉工作台), 1 parameter controls, 12 buttons, exports: WebM Video (MediaRecorder), PNG Snapshot, Alpha / Transparent Background.",
+  "ai_director_notes_zh": "按钮交互包括：9:16 竖屏 (1080x1920), 16:9 横屏 (1920x1080), 导入本地 WAV / MP3, 播放 / 暂停音频, 切回内置合成节拍预览, 录制导出 WebM 视频。可直接通过预览网关或本地浏览器打开实时修改文案/配色/速度并录制 WebM/PNG 资产回流剪辑时间线。",
+  "when_to_use_zh": "需要在线自定义文字、颜色、节奏并即时生成「电影胶片倒计时场记板」专属动态包装或转场视频时打开使用。",
+  "avoid_when_zh": "HTML5 交互模板需在浏览器（或无头 Playwright）渲染录制后导出视频/图片，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["交互实时渲染", "零CDN离线", "电影感", "复古胶片", "叙事张力", "高点击率"],
+  "scene_tags": ["院线片头", "回忆闪回", "情绪空镜", "短视频封面", "信息标注", "节奏转场"],
+  "genre_fit": ["影视混剪", "微电影", "文艺Vlog", "抖音短视频", "微信视频号", "知识口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/canvas_16_电影胶片倒计时场记板_CinemaCountdownSlateStudio.html' in Chrome/Safari to configure & export WebM/PNG, then transcode/overlay:\nffmpeg -i main.mp4 -c:v libvpx-vp9 -i exported_studio.webm -filter_complex \"[0:v][1:v]overlay=0:0\" -c:v libx264 -pix_fmt yuv420p final_out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 38320,
+    "line_count": 905,
+    "html_title": "电影胶片倒计时场记板 · Canvas2D 动态视觉工作台",
+    "render_engine": "Canvas 2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 1,
+    "button_count": 12,
+    "sample_buttons": [
+      "9:16 竖屏 (1080x1920)",
+      "16:9 横屏 (1920x1080)",
+      "导入本地 WAV / MP3",
+      "播放 / 暂停音频",
+      "切回内置合成节拍预览",
+      "录制导出 WebM 视频",
+      "重播动画 (E)",
+      "隐藏面板 (H)",
+      "保存当前帧 PNG",
+      "暂停/继续 (Space)"
+    ],
+    "export_capabilities": ["WebM Video (MediaRecorder)", "PNG Snapshot", "Alpha / Transparent Background"]
+  }
+}

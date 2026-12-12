@@ -1,0 +1,57 @@
+{
+  "preset_id": "preset_21",
+  "slug": "finance_ticker_bar",
+  "title": "财经彭博数据条字幕（16:9 横屏）",
+  "title_en": "Finance Bloomberg Ticker Bar Subtitle (16:9)",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "typography": {
+    "font_primary": "Hiragino Sans GB",
+    "font_fallbacks": [
+      "STHeiti Medium",
+      "PingFang SC",
+      "Helvetica Neue"
+    ],
+    "font_size_px": 46,
+    "sub_font_size_px": 34,
+    "bold": true,
+    "letter_spacing_px": 2
+  },
+  "colors": {
+    "primary_hex": "#F4F7FB",
+    "secondary_hex": "#FFB020",
+    "outline_hex": "#0B1324",
+    "shadow_hex": "#0B1324D8"
+  },
+  "layout": {
+    "border_style": "opaque_box",
+    "outline_px": 14,
+    "shadow_px": 0,
+    "ass_alignment": 2,
+    "safe_margins_px": {
+      "left": 96,
+      "right": 96,
+      "bottom": 78,
+      "sub_bottom": 78
+    }
+  },
+  "animation_tags": [
+    "\\fad(100,100)",
+    "\\fscx98->100",
+    "BorderStyle=3"
+  ],
+  "kinetic_ass_override": "{\\fad(100,100)\\fscx98\\t(0,120,\\fscx100)}",
+  "recommended_genres": [
+    "财经深度",
+    "商业复盘",
+    "宏观洞察",
+    "行业研报"
+  ],
+  "companion_files": {
+    "ass": "preset_21_财经彭博数据条_16x9.ass"
+  },
+  "usage_zh": "适配财经科普、宏观复盘与商业访谈 16:9 横屏，深海蓝黑不透明数据底条配彭博琥珀金关键数字高亮。",
+  "usage_en": "Tailored for 16:9 finance explainers and market briefings with dark terminal bar, crisp white copy, and Bloomberg amber metrics."
+}

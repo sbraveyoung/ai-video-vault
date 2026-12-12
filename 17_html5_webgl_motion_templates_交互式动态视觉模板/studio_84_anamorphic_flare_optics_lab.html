@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 84 · WebGL2 变形宽银幕眩光光学实验室 · Anamorphic Flare Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06080f;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#101624;border-bottom:1px solid #24334b;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#67e8f9}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{background:#182235;color:#e6eef8;border:1px solid #2d3f5e;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#67e8f9}
+button.primary{background:#0891b2;border-color:#67e8f9;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:290px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #24334b;background:#0c111e;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:8px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:9px}
+.val{color:#67e8f9;font-family:monospace;float:right}
+canvas{border:1px solid #253652;border-radius:8px;max-width:100%;max-height:76vh;cursor:crosshair;background:#000}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 84 · WebGL2 变形宽银幕拉丝眩光 · 色散光斑光学实验室 (黑底滤色直出)</h1>
+  <div class="bar">
+    <button id="pCyan">科幻青蓝拉丝</button>
+    <button id="pAmber">电影琥珀暖光</button>
+    <button id="pViolet">霓虹紫红棱镜</button>
+    <button id="btnAuto">自动扫光: 开</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnRec" class="primary">录制黑底 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>画幅比例
+      <select id="aspect"><option value="16:9">16:9 (960×540)</option><option value="9:16">9:16 (540×960)</option></select>
+    </label>
+    <label>主光源亮度 Intensity <span class="val" id="vInt">1.15</span><input id="inten" type="range" min="0.2" max="2.2" step="0.05" value="1.15"></label>
+    <label>水平拉丝长度 Streak <span class="val" id="vStr">1.35</span><input id="streak" type="range" min="0.2" max="2.5" step="0.05" value="1.35"></label>
+    <label>棱镜色散 Dispersion <span class="val" id="vDisp">0.45</span><input id="disp" type="range" min="0" max="1.2" step="0.02" value="0.45"></label>
+    <label>光圈散景数量 Bokeh <span class="val" id="vBok">0.75</span><input id="bok" type="range" min="0" max="1.5" step="0.05" value="0.75"></label>
+    <label>扫光速度 Speed <span class="val" id="vSpd">0.70</span><input id="spd" type="range" min="0.1" max="2.5" step="0.05" value="0.70"></label>
+    <label>主光晕色 Tint<input id="tint" type="color" value="#38bdf8"></label>
+    <div id="info" style="font-size:11px;color:#94a3b8;line-height:1.6">在画布上移动鼠标可手动定位主光源；导出的纯黑底 WebM 可直接通过 FFmpeg `blend=all_mode=screen` 叠加至主轨。</div>
+  </aside>
+  <section class="stage">
+    <canvas id="glc" width="960" height="540"></canvas>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("glc");
+const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true });
+let prog = null, autoSweep = true, mx = 0.35, my = 0.52, startT = performance.now(), rec = null, chunks = [];
+
+const VS = `#version 300 es
+in vec2 aPos; out vec2 vUv;
+void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 outColor;
+uniform vec2 uRes, uLight;
+uniform vec3 uTint;
+uniform float uInt, uStr, uDisp, uBok;
+
+float hexDist(vec2 p){
+  p = abs(p);
+  return max(dot(p, normalize(vec2(1.0, 1.732))), p.x);
+}
+
+vec3 flareCore(vec2 uv, vec2 pos, float aspect){
+  vec2 d = (uv - pos) * vec2(aspect, 1.0);
+  float r = length(d);
+  float core = 0.018 / (r * r + 0.0025);
+  float halo = exp(-r * 3.8) * 0.65;
+  float hStreak = exp(-abs(d.y) * 46.0) * exp(-abs(d.x) * (1.8 / max(0.2, uStr))) * 1.45;
+  float hStreakWide = exp(-abs(d.y) * 14.0) * exp(-abs(d.x) * (1.1 / max(0.2, uStr))) * 0.42;
+  vec3 c = vec3(1.0, 0.98, 0.95) * core * 0.25 + uTint * (halo + hStreak + hStreakWide);
+  // Chromatic dispersion side wings
+  float rWing = exp(-abs(d.y) * 32.0) * exp(-abs(d.x - 0.14 * uDisp) * 4.5);
+  float bWing = exp(-abs(d.y) * 32.0) * exp(-abs(d.x + 0.14 * uDisp) * 4.5);
+  c += vec3(1.0, 0.25, 0.1) * rWing * uDisp * 0.55 + vec3(0.15, 0.55, 1.0) * bWing * uDisp * 0.55;
+  return c;
+}
+
+void main(){
+  float aspect = uRes.x / uRes.y;
+  vec3 col = flareCore(vUv, uLight, aspect);
+  // Lens axis ghost bokeh discs (hexagonal aperture)
+  vec2 axis = vec2(0.5) - uLight;
+  float offsets[5] = float[5](-0.65, 0.45, 0.92, 1.45, 1.95);
+  float sizes[5]   = float[5](0.045, 0.075, 0.032, 0.11, 0.055);
+  for(int i=0;i<5;i++){
+    vec2 gp = uLight + axis * offsets[i];
+    vec2 gd = (vUv - gp) * vec2(aspect, 1.0);
+    float hd = hexDist(gd);
+    float disc = smoothstep(sizes[i], sizes[i] * 0.82, hd);
+    float ring = smoothstep(sizes[i] * 0.98, sizes[i] * 0.90, hd) - smoothstep(sizes[i] * 0.84, sizes[i] * 0.78, hd);
+    vec3 gCol = mix(uTint, vec3(1.0, 0.65, 0.35), float(i) * 0.22);
+    col += gCol * (disc * 0.12 + ring * 0.26) * uBok;
+  }
+  col *= uInt;
+  col = 1.0 - exp(-col);
+  outColor = vec4(col, 1.0);
+}`;
+
+function hexToRgb01(h) {
+  const s = h.replace("#", "");
+  return [parseInt(s.slice(0,2),16)/255, parseInt(s.slice(2,4),16)/255, parseInt(s.slice(4,6),16)/255];
+}
+
+function initGL() {
+  if (!gl) return;
+  const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
+  prog = gl.createProgram();
+  gl.attachShader(prog, mk(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "aPos");
+  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+}
+
+function render(now) {
+  $("vInt").textContent = $("inten").value;
+  $("vStr").textContent = $("streak").value;
+  $("vDisp").textContent = $("disp").value;
+  $("vBok").textContent = $("bok").value;
+  $("vSpd").textContent = $("spd").value;
+  const is916 = $("aspect").value === "9:16";
+  const w = is916 ? 540 : 960, h = is916 ? 960 : 540;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  if (gl && prog) {
+    const t = ((now - startT) / 1000) * Number($("spd").value);
+    const lx = autoSweep ? 0.5 + 0.36 * Math.sin(t) : mx;
+    const ly = autoSweep ? 0.5 + 0.14 * Math.cos(t * 0.7) : my;
+    const [tr, tg, tb] = hexToRgb01($("tint").value);
+    gl.viewport(0, 0, w, h); gl.useProgram(prog);
+    gl.uniform2f(gl.getUniformLocation(prog, "uRes"), w, h);
+    gl.uniform2f(gl.getUniformLocation(prog, "uLight"), lx, ly);
+    gl.uniform3f(gl.getUniformLocation(prog, "uTint"), tr, tg, tb);
+    gl.uniform1f(gl.getUniformLocation(prog, "uInt"), Number($("inten").value));
+    gl.uniform1f(gl.getUniformLocation(prog, "uStr"), Number($("streak").value));
+    gl.uniform1f(gl.getUniformLocation(prog, "uDisp"), Number($("disp").value));
+    gl.uniform1f(gl.getUniformLocation(prog, "uBok"), Number($("bok").value));
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  }
+  requestAnimationFrame(render);
+}
+
+canvas.onmousemove = (e) => {
+  if (autoSweep) return;
+  const r = canvas.getBoundingClientRect();
+  mx = (e.clientX - r.left) / r.width;
+  my = 1 - (e.clientY - r.top) / r.height;
+};
+$("btnAuto").onclick = () => { autoSweep = !autoSweep; $("btnAuto").textContent = "自动扫光: " + (autoSweep ? "开" : "关 (鼠标跟随)"); };
+$("pCyan").onclick = () => { $("tint").value = "#38bdf8"; $("streak").value = 1.5; $("disp").value = 0.55; $("bok").value = 0.8; };
+$("pAmber").onclick = () => { $("tint").value = "#f59e0b"; $("streak").value = 1.25; $("disp").value = 0.35; $("bok").value = 0.95; };
+$("pViolet").onclick = () => { $("tint").value = "#c084fc"; $("streak").value = 1.65; $("disp").value = 0.95; $("bok").value = 1.05; };
+$("btnPng").onclick = () => { const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = "anamorphic_flare.png"; a.click(); };
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  if (!window.MediaRecorder) return;
+  chunks = []; rec = new MediaRecorder(canvas.captureStream(60), { mimeType: "video/webm" });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = "anamorphic_flare_screen.webm"; a.click(); $("btnRec").textContent = "录制黑底 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "⏹ 停止录制";
+};
+initGL(); requestAnimationFrame(render);
+</script>
+</body>
+</html>

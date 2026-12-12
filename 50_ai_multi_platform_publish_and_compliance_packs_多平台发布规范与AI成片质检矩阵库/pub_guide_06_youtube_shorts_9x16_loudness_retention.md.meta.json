@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_06_md",
+  "file_name": "pub_guide_06_youtube_shorts_9x16_loudness_retention.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_06_youtube_shorts_9x16_loudness_retention.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "YouTube Shorts 9:16 响度与留存规范：≤180 秒、1080p30 ≈8 Mbps、−14 LUFS、首尾无缝循环 SSIM 检查、保守安全区与故障排查表。",
+  "summary_en": "YouTube Shorts 9:16 loudness & retention spec: <=180 s, 1080p30 ~8 Mbps, -14 LUFS, seamless-loop SSIM check, conservative safe area and troubleshooting.",
+  "ai_director_notes_zh": "核心章节：1. Shorts 关键约束 / Key Constraints / 2. 编码参数 / Encoding / 3. 保守安全区 / Conservative Safe Area（1080×1920） / 4. 留存设计 / Retention Design / 无缝循环检查命令 / 导出首帧与末帧，人工或用 SSIM 比较衔接度。含具体编码参数表、安全区像素坐标、可直接执行的 FFmpeg/CLI 命令与验收清单，可与同目录 pub_profile_*.json 和 4 个 CLI 配套使用。",
+  "when_to_use_zh": "海外竖屏短内容与长视频引流切片发布到 Shorts 时查阅。",
+  "avoid_when_zh": "本文件为发布规范手册，不含媒体素材；平台规则动态调整，上传前以官方后台实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["YouTube Shorts", "海外短视频", "引流切片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_06_youtube_shorts_9x16_loudness_retention.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5714,
+    "line_count": 108,
+    "char_count": 3740,
+    "heading_count": 14,
+    "title": "Pub Guide 06 — YouTube Shorts 9:16 响度与留存规范",
+    "top_headings": [
+      "Pub Guide 06 — YouTube Shorts 9:16 响度与留存规范",
+      "YouTube Shorts 9:16 Loudness & Retention Spec",
+      "1. Shorts 关键约束 / Key Constraints",
+      "2. 编码参数 / Encoding",
+      "3. 保守安全区 / Conservative Safe Area（1080×1920）",
+      "4. 留存设计 / Retention Design",
+      "无缝循环检查命令",
+      "导出首帧与末帧，人工或用 SSIM 比较衔接度"
+    ],
+    "table_rows": 30,
+    "code_blocks": 2,
+    "language": "zh-Hans+en"
+  }
+}

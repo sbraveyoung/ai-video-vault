@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_153",
+  "file_name": "studio_153_four_stem_ducking_pocket_mixer_webaudio.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_153_four_stem_ducking_pocket_mixer_webaudio.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webaudio_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线四轨分轨配乐侧链闪避与人声槽 EQ 混音试听台《Studio 153 · 四轨分轨配乐侧链闪避与人声槽 EQ 混音试听台》：面向 40_ 四轨分轨体系，提供纯器乐主奏键控/和声铺底/节奏鼓组/空间底噪四总线独立推子与静音，实时调节 1000–3500Hz 人声槽挖空 EQ 与侧链闪避释放曲线，离线渲染 48kHz 立体声 WAV 并导出 FFmpeg 四轨混音脚本。",
+  "summary_en": "Zero-CDN offline 4-stem WebAudio ducking and 1000-3500Hz voice-pocket EQ mixer auditioner (Studio 153): zero-vocal procedural 4-stem bus faders, mute toggles, real-time peaking voice-pocket curve, sidechain gain-reduction meter, live FFT spectrum, 48kHz stereo WAV export, and FFmpeg 4-bus mix shell recipe.",
+  "ai_director_notes_zh": "内置纪录片通透留槽、悬疑低频压迫、科技评测轻律动与纯铺底人声槽 4 套混音模板，直观验证 -3.6dB 中频留槽与闪避释放时间对清晰度的改善。",
+  "when_to_use_zh": "编排 40_ 四轨配乐与 28_ 人声槽铺底配乐前，快速试听推子比例、侧链闪避深度并导出对应 48kHz WAV 样带或 FFmpeg 混音命令时使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出对应媒体/规范文件，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["广播清晰", "混音工程", "律动克制"],
+  "scene_tags": ["四轨分轨混音", "人声槽EQ调试", "侧链闪避试听"],
+  "genre_fit": ["口播科普", "纪录片后期", "短剧配乐母带"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_153_four_stem_ducking_pocket_mixer_webaudio.html' locally to audition 4-stem pocket EQ & ducking and export 48kHz WAV + FFmpeg mix script."
+  },
+  "measured_tech": {
+    "file_size_bytes": 14117,
+    "line_count": 144,
+    "html_title": "Studio 153 · 四轨分轨配乐侧链闪避与人声槽 EQ 混音试听台 (48kHz WAV) · 4-Stem Ducking & EQ Pocket Mixer WebAudio",
+    "render_engine": "WebAudio API + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 11,
+    "sample_buttons": ["▶ 试听混音", "⬇ 8s 48k WAV", "⬇ FFmpeg 脚本", "纪录片通透留槽", "悬疑低频压迫", "科技评测轻律动"],
+    "export_capabilities": ["8s 48kHz 16-bit Stereo Mix WAV", "FFmpeg 4-Stem Sidechain Mix SH"]
+  }
+}

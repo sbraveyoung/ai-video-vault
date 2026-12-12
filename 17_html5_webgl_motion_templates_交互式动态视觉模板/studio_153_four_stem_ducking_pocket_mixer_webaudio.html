@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 153 · 四轨分轨配乐侧链闪避与人声槽 EQ 混音试听台 (48kHz WAV) · 4-Stem Ducking &amp; EQ Pocket Mixer WebAudio</title>
+<style>
+:root{--bg:#060911;--pn:#0f1424;--cd:#0b0f1c;--ln:#212c47;--tx:#eef3fc;--mt:#8b99bb;--ac:#38bdf8;--p2:#a78bfa;--ok:#34d399;--gd:#fbbf24;--ht:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:46px;padding:0 12px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.4)}
+.btns{display:flex;gap:5px}
+button{background:#172137;color:var(--tx);border:1px solid #2d3c61;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:600;cursor:pointer}
+button.pri{background:linear-gradient(135deg,#0284c7,#7c3aed);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+button.on{background:rgba(251,191,36,.2);border-color:var(--gd);color:var(--gd)}
+main{flex:1;display:grid;grid-template-columns:334px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:7px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.card h3{font-size:11px;color:var(--ac);display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pre button{font-size:11px;padding:4px}
+.stem{display:grid;grid-template-columns:76px 1fr 36px 24px;align-items:center;gap:4px;font-size:12px}
+.stem span,.row span{text-align:right;font-size:11px;font-family:monospace;color:var(--mt)}
+.stem button{padding:2px 0;font-size:10px}
+.row{display:grid;grid-template-columns:88px 1fr 46px;align-items:center;gap:5px;font-size:12px}
+.row label{color:var(--mt)}input{width:100%;accent-color:var(--ac)}
+.stage{display:flex;flex-direction:column;padding:8px;gap:7px;min-width:0;min-height:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kb{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:6px 8px}
+.kb .k{font-size:10px;color:var(--mt)}.kb .v{font-size:14px;font-weight:700;font-family:monospace;color:var(--ac)}
+.vp{flex:1;background:#050810;border:1px solid var(--ln);border-radius:9px;padding:6px;display:flex;min-height:0}
+#cv{width:100%;height:100%;border-radius:4px}
+.bar{display:flex;justify-content:space-between;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:11px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 153 · 四轨分轨配乐侧链闪避与人声槽 EQ 混音试听台</span><span class="tag">40_ 4-Stem · 1–3.5kHz Pocket EQ · 48k WAV</span></div>
+  <div class="btns">
+    <button id="btnPlay" class="pri">▶ 试听混音</button>
+    <button id="btnWav" class="ok">⬇ 8s 48k WAV</button>
+    <button id="btnSh">⬇ FFmpeg 脚本</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>混音风格模板 <span>PRESETS</span></h3><div class="pre">
+      <button data-p="docu">纪录片通透留槽</button><button data-p="suspense">悬疑低频压迫</button>
+      <button data-p="tech">科技评测轻律动</button><button data-p="bedOnly">纯铺底人声槽</button>
+    </div></div>
+    <div class="card"><h3>四轨独立推子 <span>4-STEM (ZERO VOCALS)</span></h3>
+      <div class="stem"><label style="color:var(--gd)">1.主奏键控</label><input id="g1" type="range" min="-24" max="0" step=".5" value="-4"><span id="vG1">-4.0</span><button id="m1">M</button></div>
+      <div class="stem"><label style="color:var(--ac)">2.和声铺底</label><input id="g2" type="range" min="-30" max="0" step=".5" value="-10"><span id="vG2">-10.0</span><button id="m2">M</button></div>
+      <div class="stem"><label style="color:var(--p2)">3.节奏鼓组</label><input id="g3" type="range" min="-30" max="0" step=".5" value="-12"><span id="vG3">-12.0</span><button id="m3">M</button></div>
+      <div class="stem"><label style="color:var(--ok)">4.空间底噪</label><input id="g4" type="range" min="-36" max="-6" step=".5" value="-22"><span id="vG4">-22.0</span><button id="m4">M</button></div>
+    </div>
+    <div class="card"><h3>人声槽 EQ 与侧链 <span>POCKET &amp; DUCK</span></h3>
+      <div class="row"><label>槽心频率</label><input id="pkFreq" type="range" min="1200" max="3200" step="50" value="2200"><span id="vPf">2200Hz</span></div>
+      <div class="row"><label>挖槽衰减</label><input id="pkDb" type="range" min="-10" max="0" step=".2" value="-3.6"><span id="vPd">-3.6dB</span></div>
+      <div class="row"><label>槽宽 Q 值</label><input id="pkQ" type="range" min=".5" max="2.5" step=".05" value=".95"><span id="vPq">0.95</span></div>
+      <div class="row"><label>闪避深度</label><input id="duckDb" type="range" min="0" max="12" step=".5" value="5.5"><span id="vDk">-5.5dB</span></div>
+      <div class="row"><label>闪避释放</label><input id="duckRel" type="range" min="80" max="600" step="20" value="240"><span id="vDr">240ms</span></div>
+      <div class="row"><label>速度 BPM</label><input id="bpm" type="range" min="72" max="140" step="2" value="104"><span id="vBpm">104</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="kpis">
+      <div class="kb"><div class="k">Pocket</div><div id="kDip" class="v" style="color:var(--gd)">-3.6 dB</div></div>
+      <div class="kb"><div class="k">Duck GR</div><div id="kGr" class="v" style="color:var(--ht)">0.0 dB</div></div>
+      <div class="kb"><div class="k">Target</div><div class="v" style="color:var(--ok)">-20 LUFS</div></div>
+      <div class="kb"><div class="k">Format</div><div class="v" style="color:var(--p2);font-size:13px">48k Stereo</div></div>
+    </div>
+    <div class="vp"><canvas id="cv" width="1200" height="440"></canvas></div>
+    <div class="bar"><span style="color:var(--ac)">FFT + 1–3.5kHz VOICE POCKET EQ + SIDECHAIN GR</span><span id="st" style="color:var(--ok)">IDLE</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),db2g=d=>Math.pow(10,d/20),mt=[0,0,0,0];
+const PRE={docu:{g1:-4,g2:-10,g3:-14,g4:-22,pkFreq:2200,pkDb:-3.6,pkQ:.95,duckDb:5.5,duckRel:240,bpm:96},suspense:{g1:-6,g2:-8,g3:-10,g4:-18,pkFreq:1950,pkDb:-4.4,pkQ:.85,duckDb:7.5,duckRel:340,bpm:86},tech:{g1:-3.5,g2:-11,g3:-9,g4:-24,pkFreq:2450,pkDb:-3.2,pkQ:1.1,duckDb:4.5,duckRel:160,bpm:120},bedOnly:{g1:-24,g2:-11,g3:-15,g4:-21,pkFreq:2250,pkDb:-3.8,pkQ:.9,duckDb:0,duckRel:240,bpm:102}};
+let ac=null,an=null,pl=false,tm=null,si=0,lv=null,gr=0;
+const R=(id,v)=>($(id).textContent=v);
+function sync(){
+  for(let i=1;i<=4;i++)R('vG'+i,(+$('g'+i).value).toFixed(1));
+  R('vPf',$('pkFreq').value+'Hz');R('vPd',(+$('pkDb').value).toFixed(1)+'dB');R('vPq',(+$('pkQ').value).toFixed(2));
+  R('vDk','-'+(+$('duckDb').value).toFixed(1)+'dB');R('vDr',$('duckRel').value+'ms');R('vBpm',$('bpm').value);R('kDip',(+$('pkDb').value).toFixed(1)+' dB');
+  if(lv&&ac){const t=ac.currentTime,s=(p,v)=>p.setTargetAtTime(v,t,.02);lv.gs.forEach((g,i)=>s(g.gain,mt[i]?0:db2g(+$('g'+(i+1)).value)));s(lv.eq.frequency,+$('pkFreq').value);s(lv.eq.gain,+$('pkDb').value);s(lv.eq.Q,+$('pkQ').value);}
+}
+function trig(c,t,s,ds,dkN){
+  const bt=60/(+$('bpm').value),lf=[440,0,523.25,493.88,0,392,440,0][s%8];
+  if(lf&&!mt[0]){
+    const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='triangle';o.frequency.value=lf;f.type='bandpass';f.frequency.value=1800;f.Q.value=.9;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.32,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+bt*.85);
+    o.connect(f);f.connect(g);g.connect(ds[0]);o.start(t);o.stop(t+bt*.9);
+    const dk=+$('duckDb').value,rel=+$('duckRel').value/1000;
+    if(dk>.1&&dkN){dkN.gain.cancelScheduledValues(t);dkN.gain.setValueAtTime(dkN.gain.value,t);dkN.gain.linearRampToValueAtTime(db2g(-dk),t+.02);dkN.gain.linearRampToValueAtTime(1,t+.02+rel);gr=dk;}
+  }
+  if(s%4===0)[[110,165,220,262],[98,147,196,247]][(s>>2)%2].forEach(hz=>{
+    const o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=hz;lp.type='lowpass';lp.frequency.value=1650;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.09,t+.1);g.gain.exponentialRampToValueAtTime(.001,t+bt*3.8);o.connect(lp);lp.connect(g);g.connect(ds[1]);o.start(t);o.stop(t+bt*3.9);
+  });
+  if(s%2===0){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(118,t);o.frequency.exponentialRampToValueAtTime(42,t+.11);g.gain.setValueAtTime(.45,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(ds[2]);o.start(t);o.stop(t+.18);}
+  const nb=c.createBuffer(1,Math.ceil(c.sampleRate*bt),c.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.22;
+  const ns=c.createBufferSource(),bp=c.createBiquadFilter();ns.buffer=nb;bp.type='bandpass';bp.frequency.value=540;ns.connect(bp);bp.connect(ds[3]);ns.start(t);
+}
+function mkG(c){
+  const gs=[0,1,2,3].map(i=>{const g=c.createGain();g.gain.value=mt[i]?0:db2g(+$('g'+(i+1)).value);return g;});
+  const eq=c.createBiquadFilter(),dk=c.createGain(),ms=c.createGain();
+  eq.type='peaking';eq.frequency.value=+$('pkFreq').value;eq.gain.value=+$('pkDb').value;eq.Q.value=+$('pkQ').value;ms.gain.value=.88;
+  gs[0].connect(ms);gs[1].connect(eq);eq.connect(dk);dk.connect(ms);gs[2].connect(dk);gs[3].connect(ms);return{gs,eq,dk,ms};
+}
+function toggle(){
+  if(pl){clearInterval(tm);pl=false;$('btnPlay').textContent='▶ 试听混音';$('st').textContent='STOPPED';return;}
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  an=ac.createAnalyser();an.fftSize=1024;lv=mkG(ac);lv.ms.connect(an);an.connect(ac.destination);
+  pl=true;si=0;$('btnPlay').textContent='⏹ 停止';$('st').textContent='● LIVE 4-STEM';
+  const tk=()=>trig(ac,ac.currentTime+.02,si++,lv.gs,lv.dk);tk();tm=setInterval(tk,30000/(+$('bpm').value));
+}
+async function expWav(){
+  const sr=48000,n=sr*8,off=new OfflineAudioContext(2,n,sr),nd=mkG(off),ss=30/(+$('bpm').value);
+  nd.ms.connect(off.destination);for(let s=0;s*ss<7.9;s++)trig(off,s*ss,s,nd.gs,nd.dk);
+  const b=await off.startRendering(),by=n*4,ab=new ArrayBuffer(44+by),v=new DataView(ab),ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,'RIFF');v.setUint32(4,36+by,true);ws(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,by,true);
+  const L=b.getChannelData(0),R=b.getChannelData(1);let p=44;for(let i=0;i<n;i++){v.setInt16(p,Math.max(-1,Math.min(1,L[i]))*32767,true);p+=2;v.setInt16(p,Math.max(-1,Math.min(1,R[i]))*32767,true);p+=2;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ab],{type:'audio/wav'}));a.download='studio_153_4stem_48k.wav';a.click();$('st').textContent='✓ 48k WAV';
+}
+function draw(){
+  const W=cv.width,H=cv.height,fx=f=>W*(Math.log10(f/40)/2.602);ctx.fillStyle='#050810';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(251,191,36,.08)';ctx.fillRect(fx(1000),18,fx(3500)-fx(1000),H-42);ctx.strokeStyle='#17223a';ctx.fillStyle='#64748b';ctx.font='11px monospace';
+  [100,250,500,1000,2200,3500,8000].forEach(f=>{const x=fx(f);ctx.beginPath();ctx.moveTo(x,18);ctx.lineTo(x,H-24);ctx.stroke();ctx.fillText(f>=1000?(f/1000)+'k':f,x-10,H-8);});
+  if(an&&pl){const a=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(a);ctx.fillStyle='rgba(56,189,248,.42)';for(let i=2;i<a.length;i++){const fr=i*(ac.sampleRate/(2*a.length));if(fr<40||fr>16000)continue;const bh=(a[i]/255)*(H-54);ctx.fillRect(fx(fr),H-24-bh,3,bh);}}
+  const pf=+$('pkFreq').value,pd=+$('pkDb').value,pq=+$('pkQ').value;ctx.strokeStyle='#fbbf24';ctx.lineWidth=2.4;ctx.beginPath();
+  for(let x=0;x<W;x+=3){const f=40*Math.pow(400,x/W),y=H*.38-pd*Math.exp(-Math.pow(Math.log2(f/pf)*pq*1.8,2))*14;x?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+  gr=Math.max(0,gr*.92);R('kGr','-'+gr.toFixed(1)+' dB');ctx.fillStyle='rgba(251,113,133,.85)';ctx.fillRect(W-160,20,(gr/12)*140,14);ctx.strokeStyle='#334155';ctx.strokeRect(W-160,20,140,14);ctx.fillStyle='#f8fafc';ctx.fillText('GR -'+gr.toFixed(1)+'dB',W-158,48);requestAnimationFrame(draw);
+}
+for(let i=1;i<=4;i++)$('m'+i).onclick=()=>{mt[i-1]=!mt[i-1];$('m'+i).classList.toggle('on',mt[i-1]);sync();};
+$('btnPlay').onclick=toggle;$('btnWav').onclick=expWav;
+$('btnSh').onclick=()=>{const sh=`#!/usr/bin/env bash\n/opt/homebrew/bin/ffmpeg -y -i s1.wav -i s2.wav -i s3.wav -i s4.wav -filter_complex "[1:a]equalizer=f=${$('pkFreq').value}:t=h:w=2200:g=${$('pkDb').value},volume=${$('g2').value}dB[b];[b][0:a]sidechaincompress=threshold=.05:ratio=4:attack=18:release=${$('duckRel').value}[d];[0:a]volume=${$('g1').value}dB[s1];[2:a]volume=${$('g3').value}dB[s3];[3:a]volume=${$('g4').value}dB[s4];[s1][d][s3][s4]amix=inputs=4:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]" -map "[a]" -ar 48000 -ac 2 s153.wav\n`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sh],{type:'text/plain'}));a.download='s153.sh';a.click();};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{Object.entries(PRE[b.dataset.p]).forEach(([k,v])=>$(k).value=v);sync();});
+['g1','g2','g3','g4','pkFreq','pkDb','pkQ','duckDb','duckRel','bpm'].forEach(id=>$(id).addEventListener('input',sync));
+sync();requestAnimationFrame(draw);
+</script>
+</body>
+</html>

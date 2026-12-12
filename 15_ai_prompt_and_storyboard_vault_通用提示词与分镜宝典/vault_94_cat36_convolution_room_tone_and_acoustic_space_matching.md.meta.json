@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_vault_94",
+  "file_name": "vault_94_cat36_convolution_room_tone_and_acoustic_space_matching.md",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_94_cat36_convolution_room_tone_and_acoustic_space_matching.md",
+  "category": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典",
+  "subcategory": "prompt_vault_md",
+  "asset_type": "prompt_vault_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "title_zh": "Vault 94 — `36_` 真实空间卷积混响（IR）与多维环境底噪（Room Tone）声场匹配手册",
+  "title_en": "Category 36 Convolution Room-Tone & Acoustic Space Matching",
+  "summary_zh": "AI 视频工业化实战大师手册《Vault 94 — `36_` 真实空间卷积混响（IR）与多维环境底噪（Room Tone）声场匹配手册》，含 7 个章节、54 行、5 条量化对照表项、1 组实测工程命令与 22 处磁盘实盘核验路径，严格零人物/零人声合规。",
+  "summary_en": "Bilingual production-grade AI video masterclass handbook (Category 36 Convolution Room-Tone & Acoustic Space Matching): 7 headings, 54 lines, 5 quantitative reference rows, 1 verified CLI/code pipelines, and 22 disk-verified asset references (zero-people/zero-vocals).",
+  "ai_director_notes_zh": "核心章节：Vault 94 — `36_` 真实空间卷积混响（IR）与多维环境底噪（Room Tone）声场匹配手册 / Category 36 Convolution Room-Tone & Acoustic Space Matching / 一、RT60 混响时长、预延迟与干湿比物理选型矩阵（`ir_01..16`） / 二、Room Tone“防真空断层”连续铺底规范 / 三、实测 CLI：使用 `16_` 卷积器自动水合侧车参数并叠合 Room Tone / 1. 自动调用 16_ 空间卷积工具（--dry-run 检查完整 FFmpeg afir 命令，不修改原文件）。内含实盘路径对照矩阵、定量声画参数标定与可直接执行的 FFmpeg/Python/ComfyUI 合成管线，严格零人物/零人声合规。",
+  "when_to_use_zh": "执行「Vault 94 — `36_` 真实空间卷积混响（IR）与多维环境底噪（Room Tone）声场匹配手册」对应的声音设计、调色连续性、透明合成、矢量编舞、多平台发布、跨NLE往返或回归基准调优任务时作为权威大师级工程手册查阅。",
+  "avoid_when_zh": "本文件为工程操作与导演工艺规范手册，非直接可播放媒体轨；运行内置 CLI 命令前请确认工作目录为素材库根目录。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["空间卷积IR", "环境底噪", "声学匹配"],
+  "scene_tags": ["RT60混响", "RoomTone防断层", "干湿声粘合", "大师手册", "实盘核验", "零人物合规", "masterclass_handbook", "ffmpeg_workflow"],
+  "genre_fit": ["convolution_reverb", "room_tone", "acoustic_matching"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Masterclass playbook (15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_94_cat36_convolution_room_tone_and_acoustic_space_matching.md); inspect outline via: grep '^#' '15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_94_cat36_convolution_room_tone_and_acoustic_space_matching.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7013,
+    "line_count": 54,
+    "char_count": 4798,
+    "heading_count": 7,
+    "title": "Vault 94 — `36_` 真实空间卷积混响（IR）与多维环境底噪（Room Tone）声场匹配手册",
+    "top_headings": [
+      "Vault 94 — `36_` 真实空间卷积混响（IR）与多维环境底噪（Room Tone）声场匹配手册",
+      "Category 36 Convolution Room-Tone & Acoustic Space Matching",
+      "一、RT60 混响时长、预延迟与干湿比物理选型矩阵（`ir_01..16`）",
+      "二、Room Tone“防真空断层”连续铺底规范",
+      "三、实测 CLI：使用 `16_` 卷积器自动水合侧车参数并叠合 Room Tone",
+      "1. 自动调用 16_ 空间卷积工具（--dry-run 检查完整 FFmpeg afir 命令，不修改原文件）",
+      "2. 查看内置全部 16 支 IR 的 RT60 与推荐湿声侧车参数"
+    ],
+    "table_rows": 5,
+    "code_blocks": 1,
+    "verified_disk_ref_count": 22
+  }
+}

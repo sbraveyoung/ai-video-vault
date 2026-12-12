@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "26_recipe_15_edit",
+  "file_name": "recipe_15.edit.json",
+  "relative_path": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_15.edit.json",
+  "category": "26_ai_auto_edit_engine",
+  "subcategory": "declarative_edit_recipes",
+  "asset_type": "edit_timeline_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可一键渲染 AI 剪辑配方「电影级宽银幕史诗预告片（16:9 横屏）」（16:9，4 镜 / 1 叠层，约 15.2s）：四镜渐快预告片剪辑结构，配院线遮幅、胶片烧灼闪白转场、大提琴/史诗管弦与震撼低音冲击。",
+  "summary_en": "Ready-to-render AI edit recipe 'Epic Cinema Trailer Cut (16:9)' (16:9, 4 shots, 1 overlays, ~15.2s): Four-shot theatrical trailer ramp with aspect matte, film-burn flash cuts, epic orchestral/percussion score, and sub-bass braaams.",
+  "ai_director_notes_zh": "可直接交给 ai_timeline_renderer.py 渲染，或替换 shots 中的镜头素材路径复用其转场节奏、LUT 与 4 轨混音架构（适配 16:9）。",
+  "when_to_use_zh": "制作 cinema_trailer_16x9 / 16:9 成品短视频、片头或分镜样片时一键套用。",
+  "avoid_when_zh": "画幅锁定为 16:9，若目标画幅不同请同步替换对应画幅素材并更新 canvas。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["一键出片", "声明式配方", "cinema_trailer_16x9"],
+  "scene_tags": ["16:9", "镜头配方", "多轨混音", "自动剪辑"],
+  "genre_fit": ["cinema_trailer_16x9", "wechat_mid_16x9", "ai_pipeline"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -14.0,
+    "ffmpeg_snippet": "python 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_15.edit.json --out /tmp/recipe_15_cinema_trailer.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3107,
+    "recipe_id": "recipe_15_cinema_trailer",
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "fps": 30,
+    "duration_sec": 15.2,
+    "shot_count": 4,
+    "overlay_count": 1,
+    "sfx_count": 2,
+    "has_global_lut": true,
+    "has_subtitles": false
+  }
+}

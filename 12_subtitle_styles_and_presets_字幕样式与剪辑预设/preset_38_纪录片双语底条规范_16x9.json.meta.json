@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_38_json",
+  "file_name": "preset_38_纪录片双语底条规范_16x9.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_38_纪录片双语底条规范_16x9.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「纪录片双语底条规范字幕（16:9 横屏）」（slug: documentary_bilingual_lowerbar），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'documentary_bilingual_lowerbar' (Broadcast Documentary Bilingual Lower-Bar Subtitle (16:9)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_38_纪录片双语底条规范_16x9.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "严格遵循广播级 16:9 国际发片规范，上行雪白中文正文 + 下行银灰英文同步译文，配低干扰半透炭灰底条与 180ms 匀速淡入。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["广播规范", "双语严谨", "低干扰美", "纪实沉稳"],
+  "scene_tags": ["样式规范", "16:9", "documentary_bilingual_lowerbar"],
+  "genre_fit": ["自然纪录片", "人文地理", "国际发行", "深度专题片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_38_纪录片双语底条规范_16x9.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1643,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "纪录片双语底条规范字幕（16:9 横屏）",
+    "preset_id": "preset_38",
+    "slug": "documentary_bilingual_lowerbar",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "typography": {
+      "font_primary": "Hiragino Sans GB",
+      "font_fallbacks": ["PingFang SC", "STHeiti Medium", "Helvetica Neue"],
+      "font_size_px": 44,
+      "sub_font_size_px": 28,
+      "bold": false,
+      "letter_spacing_px": 2
+    },
+    "colors": {
+      "primary_hex": "#F5F7F9",
+      "secondary_hex": "#CBD5E1",
+      "outline_hex": "#10141AD1",
+      "shadow_hex": "#10141AD1"
+    },
+    "recommended_genres": ["自然纪录片", "人文地理", "国际发行", "深度专题片"]
+  }
+}

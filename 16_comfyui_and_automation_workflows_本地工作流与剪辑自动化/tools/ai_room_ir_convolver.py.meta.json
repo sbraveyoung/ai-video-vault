@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_tool_ai_room_ir_convolver",
+  "file_name": "ai_room_ir_convolver.py",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/ai_room_ir_convolver.py",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Python AI 剪辑自动化 CLI 工具 `ai_room_ir_convolver.py`：通过 FFmpeg afir 对干声对白/拟音施加任意 36_ ir_01..16_*.wav 真实立体声卷积混响，支持 --wet/--dry/--pre-delay-ms 及可选 36_ scape_*.wav 空间底噪铺底。",
+  "summary_en": "Python AI-editing automation CLI (ai_room_ir_convolver.py): Apply any 36_ ir_01..16_*.wav stereo convolution reverb via FFmpeg afir with wet/dry/pre-delay controls and optional 36_ scape_*.wav roomtone underlay.",
+  "ai_director_notes_zh": "核心函数：load_ir_defaults, build_convolve_cmd, parse_args, main；CLI 参数：--input, --ir, --output, --wet, --dry, --pre-delay-ms, --roomtone, --roomtone-db, --ir-norm, --ffmpeg, --dry-run。支持 --help 与 --dry-run，可直接由 AI Agent 命令行批量调度。",
+  "when_to_use_zh": "需要让棚录/TTS 干声快速融入具体场景声学空间并同步叠加无缝环境底噪时调用。",
+  "avoid_when_zh": "执行批量写入前建议先加 `--dry-run` 预检参数与路径，避免覆盖原始母带文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "AI剪辑自动化", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号", "知识中视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/ai_room_ir_convolver.py' --help  # Key flags: --input --ir --output --wet --dry --pre-delay-ms"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6436,
+    "line_count": 159,
+    "docstring_summary": "Apply 36_ convolution reverb IRs via FFmpeg afir with pre-delay and optional 36_ roomtone underlay.",
+    "cli_flags": ["--input", "--ir", "--output", "--wet", "--dry", "--pre-delay-ms", "--roomtone", "--roomtone-db", "--ir-norm", "--ffmpeg", "--dry-run"],
+    "top_functions": ["load_ir_defaults", "build_convolve_cmd", "parse_args", "main"]
+  }
+}

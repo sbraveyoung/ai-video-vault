@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>高点击率封面排版与平台安全区导出器 · Cover Safe-Zone Studio</title>
+<style>
+  :root{--bg:#07090e;--panel:rgba(12,16,26,.84);--border:rgba(255,255,255,.14);--text:#eef3fb;--muted:#93a2b8;--accent:#38bdf8;--ok:#34d399;--warn:#f43f5e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;user-select:none}
+  .stage{position:fixed;inset:0;right:356px;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 45% 45%,#131a2c 0%,#05070b 100%);transition:right .22s ease}
+  .stage.full{right:0}
+  #stageCanvas{display:block;max-width:100%;max-height:100%;background:#000;border-radius:6px;box-shadow:0 24px 80px rgba(0,0,0,.78),0 0 0 1px rgba(255,255,255,.1)}
+  .panel{position:fixed;top:14px;right:14px;width:342px;max-height:calc(100vh - 28px);overflow-y:auto;padding:14px 15px;border-radius:16px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.58);transition:opacity .2s,transform .2s;z-index:10}
+  .panel.hidden{opacity:0;pointer-events:none;transform:translateX(24px)}
+  .panel::-webkit-scrollbar{width:5px}
+  .panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .title{font-size:14.5px;font-weight:700;letter-spacing:.2px}
+  .sub{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35);white-space:nowrap}
+  .sec{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08)}
+  .lrow{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:5px;color:#dbe7f5}
+  .val{color:#7dd3fc;font-variant-numeric:tabular-nums;font-size:11px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+  .btn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:9px;padding:6px 7px;font-size:11px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,transform .1s;text-align:center}
+  .btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3)}
+  .btn:active{transform:scale(.98)}
+  .btn.active{background:rgba(56,189,248,.24);border-color:var(--accent);color:#e0f2fe}
+  .btn-pri{background:linear-gradient(135deg,#0284c7 0%,#7c3aed 100%);border-color:rgba(255,255,255,.25);padding:9px 10px;font-size:12px}
+  .btn-ok{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.4);color:#a7f3d0;padding:8px 10px}
+  .txt,textarea{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(5,8,15,.75);color:var(--text);padding:6px 8px;font-size:12px;outline:none;user-select:text;font-family:inherit}
+  textarea{resize:vertical;min-height:48px;line-height:1.35}
+  .txt:focus,textarea:focus{border-color:var(--accent)}
+  .field{margin-bottom:6px}
+  .field label{display:block;font-size:10.5px;color:var(--muted);margin-bottom:3px}
+  .srow{margin-bottom:6px}
+  input[type="range"]{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.14);outline:none;-webkit-appearance:none}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#38bdf8;border:2px solid #fff;cursor:pointer;box-shadow:0 0 8px rgba(56,189,248,.7)}
+  .crow{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:4px}
+  .citem{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted)}
+  input[type="color"]{width:100%;height:26px;border:1px solid var(--border);border-radius:6px;background:transparent;cursor:pointer;padding:1px}
+  .file-row{display:flex;gap:5px;margin-top:6px}
+  .file-row .btn{flex:1}
+  .hint{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.35}
+  .restore{position:fixed;bottom:14px;right:14px;z-index:9;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(12,16,26,.78);color:#e2e8f0;border:1px solid var(--border);cursor:pointer;display:none}
+  .restore.show{display:block}
+  @media(max-width:860px){.stage{right:0;bottom:48vh}.panel{top:auto;bottom:10px;left:10px;right:10px;width:auto;max-height:45vh}}
+</style>
+</head>
+<body>
+<div id="stage" class="stage">
+  <canvas id="stageCanvas" width="1080" height="1920"></canvas>
+</div>
+<button id="restoreBtn" class="restore" type="button">展开控制面板 (H)</button>
+
+<aside id="panel" class="panel">
+  <div class="head">
+    <div>
+      <div class="title">高点击率封面与安全区导出器</div>
+      <div class="sub">Cover Safe-Zone Studio · 多描边排版 / 平台避障线</div>
+    </div>
+    <span class="badge" id="dimBadge">1080×1920</span>
+  </div>
+
+  <div class="sec">
+    <div class="lrow"><span>画幅比例</span><span class="val" id="aspVal">9:16 竖屏</span></div>
+    <div class="g4" id="aspBtns">
+      <button class="btn active" data-asp="9:16" type="button">9:16</button>
+      <button class="btn" data-asp="3:4" type="button">3:4</button>
+      <button class="btn" data-asp="4:3" type="button">4:3</button>
+      <button class="btn" data-asp="16:9" type="button">16:9</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="lrow"><span>背景底图</span><span class="val" id="bgVal">黑金流光</span></div>
+    <div class="g4" id="bgBtns">
+      <button class="btn active" data-bg="obsidian" type="button">黑金流光</button>
+      <button class="btn" data-bg="ink" type="button">水墨云山</button>
+      <button class="btn" data-bg="cyber" type="button">赛博霓虹</button>
+      <button class="btn" data-bg="amber" type="button">破晓琥珀</button>
+    </div>
+    <div class="file-row">
+      <label class="btn" style="display:block">导入本地图片<input id="imgFile" type="file" accept="image/*" hidden></label>
+      <button id="clearImg" class="btn" type="button">恢复程序背景</button>
+    </div>
+    <div class="srow" style="margin-top:6px">
+      <div class="lrow"><span>底图暗化压暗</span><span class="val" id="dimVal">28%</span></div>
+      <input id="imgDim" type="range" min="0" max="80" value="28">
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="field"><label>主标题（支持回车换行）</label><textarea id="mainTitle">电影感暗调构图
+三步拉满高级质感</textarea></div>
+    <div class="g2">
+      <div class="field"><label>副标题</label><input id="subTitle" class="txt" value="4K 实战调色与构图法则"></div>
+      <div class="field"><label>角标标签</label><input id="badgeTxt" class="txt" value="高赞干货"></div>
+    </div>
+    <div class="srow">
+      <div class="lrow"><span>主标题字号</span><span class="val" id="fsVal">102 px</span></div>
+      <input id="fontSize" type="range" min="48" max="168" value="102">
+    </div>
+    <div class="srow">
+      <div class="lrow"><span>垂直位置 Y</span><span class="val" id="pyVal">52%</span></div>
+      <input id="posY" type="range" min="18" max="84" value="52">
+    </div>
+    <div class="g2">
+      <div class="srow">
+        <div class="lrow"><span>双层描边宽度</span><span class="val" id="swVal">14 px</span></div>
+        <input id="strokeW" type="range" min="0" max="28" value="14">
+      </div>
+      <div class="srow">
+        <div class="lrow"><span>外发光强度</span><span class="val" id="glVal">22 px</span></div>
+        <input id="glowW" type="range" min="0" max="48" value="22">
+      </div>
+    </div>
+    <div class="crow">
+      <div class="citem"><input id="cFill" type="color" value="#ffffff"><span>字色</span></div>
+      <div class="citem"><input id="cStroke1" type="color" value="#090d16"><span>内描边</span></div>
+      <div class="citem"><input id="cStroke2" type="color" value="#f59e0b"><span>外描边</span></div>
+      <div class="citem"><input id="cGlow" type="color" value="#38bdf8"><span>光晕</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="lrow"><span>平台安全区参考线</span><button id="toggleGuide" class="btn active" style="padding:3px 8px;font-size:10px" type="button">显示中</button></div>
+    <div class="g3" id="guideBtns">
+      <button class="btn active" data-g="dy916" type="button">抖音 9:16</button>
+      <button class="btn" data-g="dy34" type="button">抖音 3:4</button>
+      <button class="btn" data-g="wx169" type="button">视频号 16:9</button>
+      <button class="btn" data-g="wx43" type="button">视频号 4:3</button>
+      <button class="btn" data-g="xhs34" type="button">小红书 3:4</button>
+      <button class="btn" data-g="bili169" type="button">B站 16:9</button>
+    </div>
+    <div class="hint">红区为平台按钮/标题遮挡区，绿框为高安全阅读区；导出干净 PNG 自动隐藏辅助线。</div>
+  </div>
+
+  <div class="sec">
+    <div class="g2">
+      <button id="expClean" class="btn btn-pri" style="grid-column:1/-1" type="button">导出干净封面 PNG（无参考线）</button>
+      <button id="expGuide" class="btn btn-ok" type="button">导出含参考线 PNG</button>
+      <button id="hideBtn" class="btn" type="button">隐藏面板 (H)</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+(() => {
+  const cv = document.getElementById('stageCanvas');
+  const ctx = cv.getContext('2d');
+  const DIMS = {'9:16':[1080,1920],'3:4':[1080,1440],'4:3':[1440,1080],'16:9':[1920,1080]};
+  const BG_NAME = {obsidian:'黑金流光',ink:'水墨云山',cyber:'赛博霓虹',amber:'破晓琥珀'};
+  const GUIDES = {
+    dy916:{name:'抖音 9:16',asp:'9:16',safe:[.06,.14,.74,.58],masks:[
+      [0,0,1,.12,'顶部搜索与频道栏'],[.82,.42,.18,.34,'右侧互动按钮列'],[0,.75,1,.25,'底部文案 / 话题 / 音乐栏']
+    ]},
+    dy34:{name:'抖音 3:4',asp:'3:4',safe:[.08,.12,.84,.72],masks:[
+      [0,0,1,.09,'顶部裁切缓冲'],[0,.86,1,.14,'底部信息与进度条']
+    ]},
+    wx169:{name:'视频号 16:9',asp:'16:9',safe:[.29,.12,.42,.74],crop:[.281,0,.438,1,'朋友圈 / 信息流 3:4 居中裁切线'],masks:[
+      [0,0,1,.08,'顶部返回与状态区'],[0,.84,1,.16,'底部标题与播放条']
+    ]},
+    wx43:{name:'视频号 4:3',asp:'4:3',safe:[.09,.12,.82,.72],masks:[
+      [0,0,1,.09,'顶部留白区'],[0,.85,1,.15,'底部信息遮挡区'],[.82,.04,.15,.08,'角标区']
+    ]},
+    xhs34:{name:'小红书 3:4',asp:'3:4',safe:[.08,.13,.84,.72],masks:[
+      [0,0,1,.10,'顶部状态与导航栏'],[0,.87,1,.13,'底部标题与点赞栏']
+    ]},
+    bili169:{name:'B站 16:9',asp:'16:9',safe:[.07,.11,.86,.72],masks:[
+      [.83,.83,.15,.12,'右下时长角标'],[.02,.83,.34,.12,'左下播放量与弹幕标'],[.78,.04,.19,.09,'右上标签区']
+    ]}
+  };
+
+  const S = {
+    aspect:'9:16', bg:'obsidian', userImg:null, imgDim:0.28,
+    title:'电影感暗调构图\n三步拉满高级质感', subtitle:'4K 实战调色与构图法则', badge:'高赞干货',
+    fontSize:102, posY:52, strokeW:14, glowW:22,
+    cFill:'#ffffff', cStroke1:'#090d16', cStroke2:'#f59e0b', cGlow:'#38bdf8',
+    guide:'dy916', showGuide:true
+  };
+
+  function setCanvasSize() {
+    const [w,h] = DIMS[S.aspect];
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    document.getElementById('dimBadge').textContent = w + '×' + h;
+    document.getElementById('aspVal').textContent = S.aspect + (h>w?' 竖屏':' 横屏');
+  }
+
+  function drawProceduralBg(w, h) {
+    if (S.bg === 'obsidian') {
+      const g = ctx.createRadialGradient(w*.5, h*.36, w*.06, w*.5, h*.5, Math.max(w,h)*.85);
+      g.addColorStop(0,'#2b2214'); g.addColorStop(.45,'#11131a'); g.addColorStop(1,'#050609');
+      ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+      ctx.save(); ctx.globalCompositeOperation = 'screen';
+      for (let i=0;i<6;i++) {
+        const lg = ctx.createLinearGradient(w*(.1+i*.16),0,w*(.35+i*.12),h);
+        lg.addColorStop(0,'rgba(245,188,78,0)'); lg.addColorStop(.5,'rgba(245,188,78,0.12)'); lg.addColorStop(1,'rgba(245,188,78,0)');
+        ctx.fillStyle = lg;
+        ctx.beginPath(); ctx.moveTo(w*(.05+i*.17),0); ctx.lineTo(w*(.14+i*.17),0); ctx.lineTo(w*(.45+i*.15),h); ctx.lineTo(w*(.32+i*.15),h); ctx.closePath(); ctx.fill();
+      }
+      for (let i=0;i<26;i++) {
+        const x = ((i*197)%100)/100*w, y = ((i*313)%100)/100*h, r = (i%5+2)*(w/420);
+        const rg = ctx.createRadialGradient(x,y,0,x,y,r*5);
+        rg.addColorStop(0,'rgba(253,224,132,0.55)'); rg.addColorStop(1,'rgba(253,224,132,0)');
+        ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(x,y,r*5,0,Math.PI*2); ctx.fill();
+      }
+      ctx.restore();
+    } else if (S.bg === 'ink') {
+      const g = ctx.createLinearGradient(0,0,0,h);
+      g.addColorStop(0,'#1c2530'); g.addColorStop(.45,'#2e3c48'); g.addColorStop(1,'#0c1117');
+      ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+      const sun = ctx.createRadialGradient(w*.72,h*.24,w*.02,w*.72,h*.24,w*.32);
+      sun.addColorStop(0,'rgba(248,244,232,0.34)'); sun.addColorStop(1,'rgba(248,244,232,0)');
+      ctx.fillStyle = sun; ctx.fillRect(0,0,w,h);
+      const layers = [{y:.62,a:.35,c:'#18222d',amp:.08},{y:.72,a:.55,c:'#101720',amp:.06},{y:.83,a:.88,c:'#080c12',amp:.05}];
+      layers.forEach((L, idx) => {
+        ctx.fillStyle = L.c; ctx.beginPath(); ctx.moveTo(0,h);
+        for (let x=0;x<=w;x+=w/40) {
+          const t = x/w;
+          const y = h*(L.y + Math.sin(t*4.5+idx*1.8)*L.amp + Math.cos(t*9.2+idx)*L.amp*.45);
+          ctx.lineTo(x,y);
+        }
+        ctx.lineTo(w,h); ctx.closePath(); ctx.fill();
+      });
+    } else if (S.bg === 'cyber') {
+      const g = ctx.createLinearGradient(0,0,w,h);
+      g.addColorStop(0,'#09051a'); g.addColorStop(.5,'#160b2e'); g.addColorStop(1,'#061829');
+      ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+      ctx.save(); ctx.strokeStyle = 'rgba(56,189,248,0.22)'; ctx.lineWidth = Math.max(1.5,w/720);
+      const hy = h*.62;
+      for (let i=-8;i<=8;i++) { ctx.beginPath(); ctx.moveTo(w*.5+i*w*.045,hy); ctx.lineTo(w*.5+i*w*.26,h); ctx.stroke(); }
+      for (let j=1;j<=8;j++) { const y = hy + (h-hy)*Math.pow(j/8,1.7); ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+      const r1 = ctx.createRadialGradient(w*.5,h*.42,0,w*.5,h*.42,w*.48);
+      r1.addColorStop(0,'rgba(236,72,153,0.34)'); r1.addColorStop(.6,'rgba(56,189,248,0.12)'); r1.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle = r1; ctx.fillRect(0,0,w,h);
+      ctx.strokeStyle = 'rgba(244,114,182,0.45)'; ctx.lineWidth = Math.max(2,w/400);
+      ctx.beginPath(); ctx.arc(w*.5,h*.42,Math.min(w,h)*.24,0,Math.PI*2); ctx.stroke();
+      ctx.restore();
+    } else {
+      const g = ctx.createLinearGradient(0,0,0,h);
+      g.addColorStop(0,'#120e1c'); g.addColorStop(.42,'#5e241b'); g.addColorStop(.68,'#d97706'); g.addColorStop(1,'#140c0a');
+      ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+      const glow = ctx.createRadialGradient(w*.5,h*.64,0,w*.5,h*.64,w*.55);
+      glow.addColorStop(0,'rgba(254,240,138,0.55)'); glow.addColorStop(.5,'rgba(249,115,22,0.22)'); glow.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle = glow; ctx.fillRect(0,0,w,h);
+      ctx.fillStyle = '#0e090a'; ctx.beginPath(); ctx.moveTo(0,h);
+      for (let x=0;x<=w;x+=w/30) {
+        const y = h*(.76 + Math.sin(x/w*6.2)*.035 - Math.cos(x/w*3.1)*.025);
+        ctx.lineTo(x,y);
+      }
+      ctx.lineTo(w,h); ctx.closePath(); ctx.fill();
+    }
+  }
+
+  function drawCoverImg(w, h) {
+    const img = S.userImg;
+    const ir = img.naturalWidth / img.naturalHeight, cr = w / h;
+    let dw = w, dh = h, dx = 0, dy = 0;
+    if (ir > cr) { dh = h; dw = h * ir; dx = (w - dw) / 2; }
+    else { dw = w; dh = w / ir; dy = (h - dh) / 2; }
+    ctx.drawImage(img, dx, dy, dw, dh);
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
+  }
+
+  function drawTypography(w, h) {
+    const unit = Math.min(w, h) / 1080;
+    if (S.badge.trim()) {
+      ctx.save();
+      const bFs = Math.round(34 * unit);
+      ctx.font = `800 ${bFs}px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif`;
+      const tw = ctx.measureText(S.badge.trim()).width;
+      const bw = tw + 46 * unit, bh = bFs + 28 * unit;
+      const bx = w * 0.085, by = h * 0.145;
+      const bg = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+      bg.addColorStop(0, S.cStroke2); bg.addColorStop(1, '#ef4444');
+      ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 18 * unit;
+      ctx.fillStyle = bg; roundRect(bx, by, bw, bh, bh / 2); ctx.fill();
+      ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 2 * unit; ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+      ctx.fillText(S.badge.trim(), bx + bw / 2, by + bh / 2 + 1 * unit);
+      ctx.restore();
+    }
+
+    const lines = S.title.split('\n').map(s => s.trim()).filter(Boolean);
+    const fs = Math.round(S.fontSize * unit);
+    const lh = fs * 1.24;
+    const cy = h * (S.posY / 100);
+    const startY = cy - ((lines.length - 1) * lh) / 2;
+
+    ctx.save();
+    ctx.font = `900 ${fs}px -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.miterLimit = 2;
+
+    lines.forEach((line, idx) => {
+      const y = startY + idx * lh;
+      if (S.strokeW > 0) {
+        ctx.save();
+        ctx.strokeStyle = S.cStroke2;
+        ctx.lineWidth = S.strokeW * 1.85 * unit;
+        if (S.glowW > 0) { ctx.shadowColor = S.cGlow; ctx.shadowBlur = S.glowW * 1.6 * unit; }
+        ctx.strokeText(line, w / 2, y);
+        ctx.restore();
+
+        ctx.save();
+        ctx.strokeStyle = S.cStroke1;
+        ctx.lineWidth = S.strokeW * 0.95 * unit;
+        ctx.strokeText(line, w / 2, y);
+        ctx.restore();
+      } else if (S.glowW > 0) {
+        ctx.shadowColor = S.cGlow; ctx.shadowBlur = S.glowW * 1.5 * unit;
+      }
+      ctx.fillStyle = S.cFill;
+      ctx.fillText(line, w / 2, y);
+    });
+    ctx.restore();
+
+    if (S.subtitle.trim()) {
+      ctx.save();
+      const sFs = Math.round(Math.max(26, S.fontSize * 0.36) * unit);
+      ctx.font = `700 ${sFs}px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif`;
+      const stw = ctx.measureText(S.subtitle.trim()).width;
+      const pw = stw + 54 * unit, ph = sFs + 28 * unit;
+      const py = startY + lines.length * lh + 12 * unit;
+      ctx.fillStyle = 'rgba(7,10,18,0.72)';
+      roundRect(w / 2 - pw / 2, py - ph / 2, pw, ph, 14 * unit); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 2 * unit; ctx.stroke();
+      ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(S.subtitle.trim(), w / 2, py + 1 * unit);
+      ctx.restore();
+    }
+  }
+
+  function drawSafeZone(w, h) {
+    const g = GUIDES[S.guide];
+    if (!g) return;
+    const unit = Math.min(w, h) / 1080;
+    ctx.save();
+    g.masks.forEach(([mx, my, mw, mh, lbl]) => {
+      const rx = mx*w, ry = my*h, rw = mw*w, rh = mh*h;
+      ctx.fillStyle = 'rgba(244,63,94,0.26)';
+      ctx.fillRect(rx, ry, rw, rh);
+      ctx.strokeStyle = 'rgba(251,113,133,0.85)';
+      ctx.lineWidth = 2.5 * unit; ctx.setLineDash([12*unit, 8*unit]);
+      ctx.strokeRect(rx + 1, ry + 1, rw - 2, rh - 2);
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#ffe4e6';
+      ctx.font = `700 ${Math.round(24*unit)}px -apple-system,"PingFang SC",sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(lbl, rx + rw/2, ry + rh/2);
+    });
+    if (g.crop) {
+      const [cx,cy,cw,ch,clbl] = g.crop;
+      ctx.strokeStyle = 'rgba(250,204,21,0.92)'; ctx.lineWidth = 3 * unit; ctx.setLineDash([16*unit, 10*unit]);
+      ctx.strokeRect(cx*w, cy*h, cw*w, ch*h); ctx.setLineDash([]);
+      ctx.fillStyle = '#fef08a'; ctx.font = `700 ${Math.round(22*unit)}px -apple-system,"PingFang SC",sans-serif`;
+      ctx.textAlign = 'center'; ctx.fillText(clbl, (cx+cw/2)*w, cy*h + 36*unit);
+    }
+    const [sx, sy, sw, sh] = g.safe;
+    ctx.strokeStyle = 'rgba(52,211,153,0.95)'; ctx.lineWidth = 3.5 * unit; ctx.setLineDash([14*unit, 8*unit]);
+    ctx.strokeRect(sx*w, sy*h, sw*w, sh*h); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(16,185,129,0.88)';
+    const tagW = 310 * unit, tagH = 38 * unit;
+    roundRect(sx*w + 10*unit, sy*h + 10*unit, tagW, tagH, 8*unit); ctx.fill();
+    ctx.fillStyle = '#042f2e'; ctx.font = `800 ${Math.round(21*unit)}px -apple-system,"PingFang SC",sans-serif`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(`安全核心区 · ${g.name}`, sx*w + 22*unit, sy*h + 10*unit + tagH/2);
+    ctx.restore();
+  }
+
+  function render(includeGuide = S.showGuide) {
+    setCanvasSize();
+    const w = cv.width, h = cv.height;
+    ctx.clearRect(0, 0, w, h);
+    if (S.userImg) drawCoverImg(w, h); else drawProceduralBg(w, h);
+    if (S.imgDim > 0) {
+      const vig = ctx.createRadialGradient(w/2, h/2, Math.min(w,h)*.15, w/2, h/2, Math.max(w,h)*.72);
+      vig.addColorStop(0, `rgba(4,7,14,${(S.imgDim*0.55).toFixed(3)})`);
+      vig.addColorStop(1, `rgba(4,7,14,${Math.min(0.92, S.imgDim*1.25).toFixed(3)})`);
+      ctx.fillStyle = vig; ctx.fillRect(0, 0, w, h);
+    }
+    drawTypography(w, h);
+    if (includeGuide) drawSafeZone(w, h);
+  }
+
+  function syncAspectBtns() {
+    document.querySelectorAll('#aspBtns .btn').forEach(b => b.classList.toggle('active', b.dataset.asp === S.aspect));
+  }
+
+  document.getElementById('aspBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-asp]'); if (!b) return;
+    S.aspect = b.dataset.asp; syncAspectBtns(); render();
+  });
+  document.getElementById('bgBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-bg]'); if (!b) return;
+    S.bg = b.dataset.bg; S.userImg = null;
+    document.getElementById('bgVal').textContent = BG_NAME[S.bg];
+    document.querySelectorAll('#bgBtns .btn').forEach(x => x.classList.toggle('active', x === b));
+    render();
+  });
+  document.getElementById('imgFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    const url = URL.createObjectURL(f);
+    const im = new Image();
+    im.onload = () => { S.userImg = im; document.getElementById('bgVal').textContent = f.name.slice(0,14); render(); URL.revokeObjectURL(url); };
+    im.src = url;
+  });
+  document.getElementById('clearImg').addEventListener('click', () => {
+    S.userImg = null; document.getElementById('imgFile').value = '';
+    document.getElementById('bgVal').textContent = BG_NAME[S.bg]; render();
+  });
+  document.getElementById('guideBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-g]'); if (!b) return;
+    S.guide = b.dataset.g; S.showGuide = true;
+    const g = GUIDES[S.guide];
+    if (g && g.asp) { S.aspect = g.asp; syncAspectBtns(); }
+    document.querySelectorAll('#guideBtns .btn').forEach(x => x.classList.toggle('active', x === b));
+    const tg = document.getElementById('toggleGuide'); tg.classList.add('active'); tg.textContent = '显示中';
+    render();
+  });
+  document.getElementById('toggleGuide').addEventListener('click', e => {
+    S.showGuide = !S.showGuide;
+    e.target.classList.toggle('active', S.showGuide);
+    e.target.textContent = S.showGuide ? '显示中' : '已隐藏';
+    render();
+  });
+
+  const bindVal = (id, key, fn) => document.getElementById(id).addEventListener('input', e => {
+    S[key] = fn ? fn(e.target.value) : e.target.value; render();
+  });
+  bindVal('mainTitle', 'title');
+  bindVal('subTitle', 'subtitle');
+  bindVal('badgeTxt', 'badge');
+  bindVal('imgDim', 'imgDim', v => { document.getElementById('dimVal').textContent = v + '%'; return Number(v)/100; });
+  bindVal('fontSize', 'fontSize', v => { document.getElementById('fsVal').textContent = v + ' px'; return Number(v); });
+  bindVal('posY', 'posY', v => { document.getElementById('pyVal').textContent = v + '%'; return Number(v); });
+  bindVal('strokeW', 'strokeW', v => { document.getElementById('swVal').textContent = v + ' px'; return Number(v); });
+  bindVal('glowW', 'glowW', v => { document.getElementById('glVal').textContent = v + ' px'; return Number(v); });
+  bindVal('cFill', 'cFill'); bindVal('cStroke1', 'cStroke1'); bindVal('cStroke2', 'cStroke2'); bindVal('cGlow', 'cGlow');
+
+  function exportPNG(withGuide) {
+    render(withGuide);
+    const a = document.createElement('a');
+    a.download = `cover_${withGuide ? 'guide' : 'clean'}_${S.aspect.replace(':','x')}_${Date.now()}.png`;
+    a.href = cv.toDataURL('image/png');
+    a.click();
+    render(S.showGuide);
+  }
+  document.getElementById('expClean').addEventListener('click', () => exportPNG(false));
+  document.getElementById('expGuide').addEventListener('click', () => exportPNG(true));
+
+  function togglePanel() {
+    const p = document.getElementById('panel'), st = document.getElementById('stage'), r = document.getElementById('restoreBtn');
+    const hid = p.classList.toggle('hidden');
+    st.classList.toggle('full', hid); r.classList.toggle('show', hid);
+  }
+  document.getElementById('hideBtn').addEventListener('click', togglePanel);
+  document.getElementById('restoreBtn').addEventListener('click', togglePanel);
+  window.addEventListener('keydown', e => {
+    if ((e.key === 'h' || e.key === 'H') && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) togglePanel();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_11_16x9_ass_1dff",
+  "file_name": "preset_11_财经蓝金高亮_16x9.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_11_财经蓝金高亮_16x9.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「财经蓝金高亮」，画布 1920x1080，含 2 套样式（主字体 PingFang SC 54px）与 3 条示例对白。",
+  "summary_en": "ASS kinetic subtitle preset (preset_11_财经蓝金高亮_16x9), PlayRes 1920x1080, 2 styles (PingFang SC 54px), 3 sample lines.",
+  "ai_director_notes_zh": "标题说明：Universal Kinetic Subtitle Preset: 财经蓝金高亮字幕（16:9 横屏）。支持直接替换 [Events] 对白或用 16_/tools/srt_to_ass_kinetic_upgrader.py 批量升级任意 SRT。",
+  "when_to_use_zh": "需要用 FFmpeg 硬件/软件烧录「财经蓝金高亮」高辨识度描边或动态字效时直接调用。",
+  "avoid_when_zh": "烧录前确保目标视频分辨率与 PlayRes 比例一致（9:16 或 16:9），且本机已安装对应中文字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["字幕排版", "视觉强调", "专业", "清晰", "信息密度高"],
+  "scene_tags": ["知识科普", "财经分析", "访谈演播"],
+  "genre_fit": ["财经解说", "知识中视频", "行业报告"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"ass='12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_11_财经蓝金高亮_16x9.ass'\" -c:v libx264 -pix_fmt yuv420p -c:a copy sub_burned.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1252,
+    "comment_title": "Universal Kinetic Subtitle Preset: 财经蓝金高亮字幕（16:9 横屏）",
+    "play_res_x": 1920,
+    "play_res_y": 1080,
+    "style_count": 2,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "PingFang SC",
+        "fontsize": "54",
+        "primary_colour": "&H006BD0F5",
+        "outline_colour": "&H00361B0B",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "PingFang SC",
+        "fontsize": "44",
+        "primary_colour": "&H00FFFFFF",
+        "outline_colour": "&H00361B0B",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 3
+  }
+}

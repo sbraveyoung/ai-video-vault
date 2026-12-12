@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_73",
+  "file_name": "studio_73_edit_json_visual_timeline_composer.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_73_edit_json_visual_timeline_composer.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D 交互式视觉工作室《Studio 73 · .edit.json 可视化多轨时间线编排器 · Timeline Composer》：可视化多轨 .edit.json 时间线编排器，兼容 26_ timeline_edit_schema.json，支持镜头/叠层/音频参数实时编辑与导出。",
+  "summary_en": "Zero-CDN offline Canvas 2D interactive studio (Studio 73 · .edit.json 可视化多轨时间线编排器 · Timeline Composer): Interactive multi-track .edit.json timeline composer compatible with 26_ timeline_edit_schema.json with live preview and JSON/PNG export.",
+  "ai_director_notes_zh": "内置 18 个调参控件与 9 个操作按钮（如：短剧9:16预设, 科普16:9预设, 快剪节奏预设, ▶ 播放预览, 导出PNG快照, 复制JSON），支持 JSON Timeline (.edit.json), PNG Snapshot。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 73 · .edit.json 可视化多轨时间线编排器 · Timeline Composer」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["工程提效", "交互实时渲染", "零CDN离线"],
+  "scene_tags": ["时间线编排", "多轨剪辑", "AI自动剪辑"],
+  "genre_fit": ["AI短剧", "抖音短视频", "知识中视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_73_edit_json_visual_timeline_composer.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 22501,
+    "line_count": 491,
+    "html_title": "Studio 73 · .edit.json 可视化多轨时间线编排器 · Timeline Composer",
+    "render_engine": "Canvas 2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 18,
+    "button_count": 9,
+    "sample_buttons": ["短剧9:16预设", "科普16:9预设", "快剪节奏预设", "▶ 播放预览", "导出PNG快照", "复制JSON", "导出 .edit.json", "+ 添加镜头", "删除选中"],
+    "export_capabilities": ["JSON Timeline (.edit.json)", "PNG Snapshot"]
+  }
+}

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Gilded Classical Caisson Ceiling Dome Geometric Grid</title>
+  <defs>
+    <linearGradient id="ca270" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <radialGradient id="dome270" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#0F766E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.04"/>
+    </radialGradient>
+  </defs>
+  <!-- Outer Square Frame of Caisson Well -->
+  <rect x="32" y="32" width="448" height="448" fill="url(#dome270)" stroke="url(#ca270)" stroke-width="10"/>
+  <rect x="54" y="54" width="404" height="404" stroke="#FEF3C7" stroke-width="3"/>
+  <!-- Rotated 45-Degree Inscribed Square Tier -->
+  <polygon points="256,54 458,256 256,458 54,256" stroke="url(#ca270)" stroke-width="6"/>
+  <!-- Nested Inner Square Tier -->
+  <rect x="114" y="114" width="284" height="284" stroke="#14B8A6" stroke-width="4.5"/>
+  <!-- Inner Octagonal Coffer Well -->
+  <polygon points="256,114 356,156 398,256 356,356 256,398 156,356 114,256 156,156" stroke="url(#ca270)" stroke-width="5.5"/>
+  <!-- Radial Coffer Ceiling Ribs -->
+  <g stroke="url(#ca270)" stroke-width="3">
+    <line x1="256" y1="54" x2="256" y2="458"/>
+    <line x1="54" y1="256" x2="458" y2="256"/>
+    <line x1="114" y1="114" x2="398" y2="398"/>
+    <line x1="398" y1="114" x2="114" y2="398"/>
+  </g>
+  <!-- Central Circular Dome Boss (TianJing) -->
+  <circle cx="256" cy="256" r="88" stroke="#FEF3C7" stroke-width="5"/>
+  <circle cx="256" cy="256" r="62" stroke="#14B8A6" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <circle cx="256" cy="256" r="32" fill="url(#ca270)" fill-opacity="0.35" stroke="#FEF3C7" stroke-width="4"/>
+  <circle cx="256" cy="256" r="10" fill="#FEF3C7"/>
+</svg>

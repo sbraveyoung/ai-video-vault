@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_90",
+  "file_name": "shader_90_organic_film_scratch_dust_hair_overlay.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_90_organic_film_scratch_dust_hair_overlay.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「有机胶片划痕微尘与片门纤维叠加」（shader_90_organic_film_scratch_dust_hair_overlay.glsl）：纯程序化 16mm/35mm 放映机 24fps 胶片磨损叠加引擎：三条游走明暗纵向导轨划痕、单帧闪现不规则微尘斑点、片门边缘微震曲线纤维与放映灯泡微闪。 暴露 7 个 Uniform（sampler2D u_tex, vec2  u_resolution, float u_time, float u_scratch_amt, float u_dust_density, float u_hair_enable, float u_flicker_amt）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Organic Film Scratch, Dust & Hair Procedural Overlay' (shader_90_organic_film_scratch_dust_hair_overlay.glsl): Fully procedural 24fps 16mm/35mm celluloid gate wear engine synthesizing wandering vertical emulsion scratches, single-frame dust specks, vibrating gate hair, and shutter flicker. Exposes 7 uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_scratch_amt, float u_dust_density, float u_hair_enable, float u_flicker_amt.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「有机胶片划痕微尘与片门纤维叠加」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["岁月斑驳", "胶片档案", "GPU着色器", "复古放映"],
+  "scene_tags": ["档案影像", "年代转场", "胶片片头", "胶片划痕", "微尘纤维", "放映机质感", "复古磨损", "film-scratch", "dust-hair-overlay", "celluloid-wear", "vintage-projector"],
+  "genre_fit": ["历史纪录片", "复古MV", "悬疑回忆"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_90_organic_film_scratch_dust_hair_overlay.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_scratch_amt, float u_dust_density, float u_hair_enable, float u_flicker_amt"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5498,
+    "line_count": 113,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_90: Organic Film Scratch, Dust & Hair Procedural Overlay (有机胶片划痕微尘与片门纤维叠加)",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2  u_resolution",
+      "float u_time",
+      "float u_scratch_amt",
+      "float u_dust_density",
+      "float u_hair_enable",
+      "float u_flicker_amt"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

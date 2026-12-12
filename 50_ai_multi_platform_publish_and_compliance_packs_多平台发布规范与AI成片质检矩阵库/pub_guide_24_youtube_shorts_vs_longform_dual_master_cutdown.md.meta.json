@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_24_md",
+  "file_name": "pub_guide_24_youtube_shorts_vs_longform_dual_master_cutdown.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_24_youtube_shorts_vs_longform_dual_master_cutdown.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "YouTube Shorts 与长视频双母版联动剪辑及引流矩阵：4K 母版原生无损裁 9:16、三种构图重构法、差异化 LRA 响度与 Related Video 排期。",
+  "summary_en": "YouTube Shorts vs Longform dual-master cutdown SOP: lossless 9:16 crops from 4K masters, three reframing modes, tightened LRA, and Related Video funnel cadence.",
+  "ai_director_notes_zh": "核心章节：1. 双母版技术规格对照 / Dual-Master Spec Comparison / 2. 从 16:9 长片拆出 3 条 9:16 Shorts 的选段矩阵 / Cutdown Selection Matrix / 3. 16:9 → 9:16 无损构图重构三种模式 / Three Reframing Modes / 4. 一键双母版转码与质检命令 / Dual-Master Transcode & QC Commands / ① 长片 16:9 母版交付 + QC + 章节简介包。含具体参数表、可直接执行的 FFmpeg/Python CLI 命令、验收清单与排坑指引，可与同目录 pub_profile_*.json 及 4 个自动化 CLI 配套调用。",
+  "when_to_use_zh": "需要把一条 16:9 深度长片高效拆成 3–4 条高完播 9:16 Shorts 并反向导流长片时查阅。",
+  "avoid_when_zh": "本文件为发布与质检规范手册，不含媒体素材；各平台后台规则会动态调整，上传前请以官方实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["YouTube长视频", "YouTube Shorts", "双母版剪辑"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_24_youtube_shorts_vs_longform_dual_master_cutdown.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6959,
+    "line_count": 84,
+    "char_count": 4150,
+    "heading_count": 12,
+    "title": "Pub Guide 24 — YouTube Shorts 与长视频双母版联动剪辑及引流矩阵",
+    "top_headings": [
+      "Pub Guide 24 — YouTube Shorts 与长视频双母版联动剪辑及引流矩阵",
+      "YouTube Shorts vs Longform Dual-Master Cutdown & Funnel SOP",
+      "1. 双母版技术规格对照 / Dual-Master Spec Comparison",
+      "2. 从 16:9 长片拆出 3 条 9:16 Shorts 的选段矩阵 / Cutdown Selection Matrix",
+      "3. 16:9 → 9:16 无损构图重构三种模式 / Three Reframing Modes",
+      "4. 一键双母版转码与质检命令 / Dual-Master Transcode & QC Commands",
+      "① 长片 16:9 母版交付 + QC + 章节简介包",
+      "② 从 4K 长片直接截取 02:15 起 38 秒高能段，原生无损裁出 9:16 Shorts + QC"
+    ],
+    "table_rows": 16,
+    "code_blocks": 1,
+    "language": "zh-Hans+en"
+  }
+}

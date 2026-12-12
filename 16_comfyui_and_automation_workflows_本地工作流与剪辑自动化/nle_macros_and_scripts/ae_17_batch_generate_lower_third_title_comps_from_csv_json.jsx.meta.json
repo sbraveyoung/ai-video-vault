@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_17_batch_generate_lower_third_title_comps_from_csv_json",
+  "file_name": "ae_17_batch_generate_lower_third_title_comps_from_csv_json.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_17_batch_generate_lower_third_title_comps_from_csv_json.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_17_batch_generate_lower_third_title_comps_from_csv_json.jsx`（严格 ES3/ES5）：批量读取 CSV 或 JSON 标题清单（支持 42_ 标题数据表规范），一键生成带 sourceRectAtTime 自适应宽度圆角底板、十六进制强调色竖条与淡入淡出关键帧的下三分之一标题合成群。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) batch-generating modular Lower-Third title compositions from CSV or JSON manifests (42_ pattern) with sourceRectAtTime auto-sizing glass plates, hex accent bars, and opacity/scale animation.",
+  "ai_director_notes_zh": "CSV 支持列头 id,title,subtitle,accent_hex,duration_sec；底板通过 sourceRectAtTime 表达式实时匹配中英双语主副标题宽度，同时支持 9:16 与 16:9 双画幅自动切分字号。",
+  "when_to_use_zh": "长视频科普、访谈播客或系列课程需要一次生成几十条统一样式的人名条、术语卡片与章节小标题时运行。",
+  "avoid_when_zh": "CSV 单元格文案若包含英文半角逗号请改用 JSON 格式输入，以免拆分列错位。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["数据驱动", "广电包装", "批量生产", "工程提效"],
+  "scene_tags": [
+    "标题条量产",
+    "自适应底板",
+    "采访人名条",
+    "知识卡片",
+    "After Effects",
+    "ExtendScript",
+    "批量标题条",
+    "Lower Third",
+    "CSV/JSON驱动",
+    "sourceRectAtTime",
+    "lower-third batch",
+    "CSV JSON data-driven",
+    "42_ pattern"
+  ],
+  "genre_fit": ["商业科普", "教育课程", "视频播客", "纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_17_batch_generate_lower_third_title_comps_from_csv_json.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8458,
+    "line_count": 174,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "supported_inputs": ["CSV (id,title,subtitle,accent_hex,duration_sec)", "JSON array/manifest"],
+    "functions": ["parseJsonSafe", "hexToRgbNorm", "parseCsvRows", "createLowerThirdComp", "runBatchLowerThirds"]
+  }
+}

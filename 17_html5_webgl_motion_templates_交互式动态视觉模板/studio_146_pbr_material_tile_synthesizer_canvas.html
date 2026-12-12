@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 146 · 无缝平铺 PBR 材质纹理合成台 (宣纸/洞石/拉丝金属/板岩/织锦 · Albedo + Normal PNG) · PBR Material Tile Synthesizer</title>
+<style>
+:root{--bg:#06080e;--pn:#101420;--cd:#0b0e18;--ln:#232b40;--tx:#eef1f9;--mt:#8d98b5;--ac:#f59e0b;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.45)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#182034;color:var(--tx);border:1px solid #2e3b5c;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ac);background:#232e4a}
+button.pri{background:linear-gradient(135deg,#d97706,#ea580c);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:335px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:11px;color:var(--ac);letter-spacing:.6px;display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pre button{font-size:11px;padding:5px}
+.row{display:grid;grid-template-columns:98px 1fr 46px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input{width:100%;accent-color:var(--ac)}
+select{background:#151c2e;color:var(--tx);border:1px solid #2c3858;border-radius:5px;padding:4px 6px;font-size:12px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.vp{flex:1;background:#05070d;border:1px solid var(--ln);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.bar{display:flex;justify-content:space-between;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 146 · 无缝平铺 PBR 材质纹理合成台</span><span class="tag">Toroidal Seamless · Albedo · Normal · Bump</span></div>
+  <div class="btns">
+    <button id="btnAlb" class="pri">⬇ Albedo PNG</button>
+    <button id="btnNorm" class="ok">⬇ Normal PNG</button>
+    <button id="btnBump">⬇ Bump PNG</button>
+    <button id="btnSeed">🎲 新种子</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>五大影棚材质预设 <span>MATERIALS</span></h3><div class="pre">
+      <button data-m="xuan">古风宣纸纤维</button><button data-m="travertine">建筑洞石孔隙</button>
+      <button data-m="metal">拉丝钛金金属</button><button data-m="slate">暗灰板岩层理</button>
+      <button data-m="silk" style="grid-column:span 2">丝绸织锦菱格暗纹 (Woven Silk)</button>
+    </div></div>
+    <div class="card"><h3>贴图通道与验缝 <span>MAPS</span></h3>
+      <div class="row"><label>显示通道</label><select id="chan"><option value="lit">3D 实时光照 (Lit)</option><option value="albedo">反照率 (Albedo)</option><option value="normal">切线法线 (Normal)</option><option value="bump">高度凹凸 (Bump)</option><option value="quad">四通道同屏 (2×2)</option></select><span>MAP</span></div>
+      <div class="row"><label>无缝平铺</label><select id="tileMode"><option value="1">1×1 单张</option><option value="2" selected>2×2 无缝验缝</option></select><span>TILE</span></div>
+      <div class="row"><label>输出尺寸</label><select id="res"><option value="512" selected>512×512 实时</option><option value="1024">1024×1024 高清</option></select><span>RES</span></div>
+    </div>
+    <div class="card"><h3>程序化微结构 <span>MICRO</span></h3>
+      <div class="row"><label>材质主色</label><input id="col1" type="color" value="#e8dec8"><span>BASE</span></div>
+      <div class="row"><label>纹理脉络</label><input id="col2" type="color" value="#b9a787"><span>VEIN</span></div>
+      <div class="row"><label>周期频率</label><input id="scale" type="range" min="2" max="16" step="1" value="6"><span id="vSc">6</span></div>
+      <div class="row"><label>法线深度</label><input id="depth" type="range" min="0.4" max="6.0" step="0.2" value="2.4"><span id="vDep">2.4</span></div>
+      <div class="row"><label>微噪粗糙</label><input id="grain" type="range" min="0.1" max="1.0" step="0.05" value="0.55"><span id="vGrn">0.55</span></div>
+      <div class="row"><label>光源方位</label><input id="lAng" type="range" min="0" max="360" step="5" value="42"><span id="vAng">42°</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv" width="512" height="512"></canvas></div>
+    <div class="bar"><span style="color:var(--ac)">PERIODIC WRAP-AROUND NOISE · ZERO TILE SEAMS</span><span id="st" style="color:var(--ok)">READY · XUAN PAPER</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+const MATS={
+  xuan:{nm:'XUAN PAPER',c1:'#ebe2cf',c2:'#c4b292',sc:6,dp:2,gr:.65},
+  travertine:{nm:'TRAVERTINE',c1:'#d8ccb8',c2:'#8f816e',sc:5,dp:3.8,gr:.75},
+  metal:{nm:'BRUSHED TITANIUM',c1:'#a6b0bf',c2:'#556070',sc:10,dp:1.6,gr:.45},
+  slate:{nm:'SLATE STONE',c1:'#39414f',c2:'#1b2029',sc:4,dp:4.6,gr:.7},
+  silk:{nm:'WOVEN SILK',c1:'#7f1d1d',c2:'#d4a348',sc:8,dp:2.8,gr:.35}
+};
+let curMat='xuan',seed=137,maps={alb:null,bump:null,norm:null,sz:512};
+const h2=(x,y,p,s)=>{const n=Math.sin((((x%p)+p)%p)*127.1+(((y%p)+p)%p)*311.7+s*74.7)*43758.5453;return n-Math.floor(n);};
+function pN(u,v,p,s){const x=u*p,y=v*p,ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy),a=h2(ix,iy,p,s),b=h2(ix+1,iy,p,s),c=h2(ix,iy+1,p,s),d=h2(ix+1,iy+1,p,s);return (a+(b-a)*sx)*(1-sy)+(c+(d-c)*sx)*sy;}
+function pFbm(u,v,bp,s){let r=0,a=.5,p=bp;for(let o=0;o<4;o++){r+=a*pN(u,v,p,s+o*19);p*=2;a*=.5;}return r;}
+const hRgb=h=>{const n=parseInt(h.slice(1),16);return [n>>16&255,n>>8&255,n&255];};
+function synth(){
+  const sz=+$('res').value,sc=+$('scale').value,dp=+$('depth').value,gr=+$('grain').value,c1=hRgb($('col1').value),c2=hRgb($('col2').value);
+  $('vSc').textContent=sc;$('vDep').textContent=dp.toFixed(1);$('vGrn').textContent=gr.toFixed(2);
+  const ht=new Float32Array(sz*sz),alb=new ImageData(sz,sz),bmp=new ImageData(sz,sz),nrm=new ImageData(sz,sz);
+  for(let y=0;y<sz;y++){const v=y/sz;for(let x=0;x<sz;x++){
+    const u=x/sz;let h=.5,mt=.5;
+    if(curMat==='xuan'){const b=pFbm(u,v,sc,seed),f=(pN(u,v*.25,sc*4,seed+5)+pN(u*.25,v,sc*4,seed+9))*.5,sp=pN(u,v,sc*8,seed+31)>.86?.24:0;h=b*.55+f*.35-sp*gr;mt=Math.max(0,Math.min(1,(1-h)*1.25));}
+    else if(curMat==='travertine'){const b=pFbm(u,v,sc,seed),st=Math.sin((v*sc+b*.65)*Math.PI*2)*.5+.5,pt=pN(u,v,sc*4,seed+17)*pN(u,v*.5,sc*2,seed+23)<.16*gr?.12:1;h=(st*.5+b*.5)*pt;mt=1-h;}
+    else if(curMat==='metal'){h=(pN(u,v,sc*2,seed)*.3+pN(u,v*16,sc*4,seed+11)*.7)*.7+pN(u,v*32,sc*4,seed+41)*.3*gr;mt=Math.abs(h-.5)*2;}
+    else if(curMat==='slate'){const n1=pFbm(u,v,sc,seed),n2=pFbm(u+n1*.18,v+n1*.12,sc*2,seed+13);h=(Math.floor(n2*5)/5*.45+n2*.55)*(1-gr*.25)+pN(u,v,sc*8,seed+7)*gr*.25;mt=1-h;}
+    else{const wp=Math.sin(u*sc*16*Math.PI*2)*.5+.5,wf=Math.sin(v*sc*16*Math.PI*2)*.5+.5,dm=Math.cos((u+v)*sc*Math.PI*2)*Math.cos((u-v)*sc*Math.PI*2)*.5+.5;h=(wp*.45+wf*.45)*.45+dm*.55;mt=dm;}
+    h=Math.max(0,Math.min(1,h));ht[y*sz+x]=h;const i=(y*sz+x)*4,t=Math.max(0,Math.min(1,mt)),bv=Math.round(h*255);
+    alb.data[i]=c1[0]+(c2[0]-c1[0])*t;alb.data[i+1]=c1[1]+(c2[1]-c1[1])*t;alb.data[i+2]=c1[2]+(c2[2]-c1[2])*t;alb.data[i+3]=255;
+    bmp.data[i]=bmp.data[i+1]=bmp.data[i+2]=bv;bmp.data[i+3]=255;
+  }}
+  const at=(x,y)=>ht[((y+sz)%sz)*sz+((x+sz)%sz)];
+  for(let y=0;y<sz;y++)for(let x=0;x<sz;x++){
+    const gx=(at(x+1,y-1)+2*at(x+1,y)+at(x+1,y+1))-(at(x-1,y-1)+2*at(x-1,y)+at(x-1,y+1));
+    const gy=(at(x-1,y+1)+2*at(x,y+1)+at(x+1,y+1))-(at(x-1,y-1)+2*at(x,y-1)+at(x+1,y-1));
+    let nx=-gx*dp,ny=-gy*dp,nz=1,l=Math.hypot(nx,ny,nz);const i=(y*sz+x)*4;
+    nrm.data[i]=Math.round((nx/l*.5+.5)*255);nrm.data[i+1]=Math.round((ny/l*.5+.5)*255);nrm.data[i+2]=Math.round((nz/l*.5+.5)*255);nrm.data[i+3]=255;
+  }
+  maps={alb,bump:bmp,norm:nrm,sz};view();
+}
+const toCv=im=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;c.getContext('2d').putImageData(im,0,0);return c;};
+function view(){
+  const sz=maps.sz,ch=$('chan').value,tl=+$('tileMode').value;$('vAng').textContent=$('lAng').value+'°';cv.width=sz;cv.height=sz;
+  if(ch==='quad'){
+    const h=sz/2,rIm=new ImageData(sz,sz);for(let i=0;i<maps.bump.data.length;i+=4){const v=255-maps.bump.data[i];rIm.data[i]=rIm.data[i+1]=rIm.data[i+2]=v;rIm.data[i+3]=255;}
+    ctx.drawImage(toCv(maps.alb),0,0,h,h);ctx.drawImage(toCv(maps.norm),h,0,h,h);ctx.drawImage(toCv(maps.bump),0,h,h,h);ctx.drawImage(toCv(rIm),h,h,h,h);
+    ctx.strokeStyle='#f59e0b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(h,0);ctx.lineTo(h,sz);ctx.moveTo(0,h);ctx.lineTo(sz,h);ctx.stroke();return;
+  }
+  let src=ch==='albedo'?toCv(maps.alb):(ch==='normal'?toCv(maps.norm):(ch==='bump'?toCv(maps.bump):null));
+  if(!src){
+    const lit=new ImageData(sz,sz),a=(+$('lAng').value)*Math.PI/180,lx=Math.cos(a)*.68,ly=Math.sin(a)*.68,aD=maps.alb.data,nD=maps.norm.data;
+    for(let i=0;i<aD.length;i+=4){
+      const nx=nD[i]/127.5-1,ny=nD[i+1]/127.5-1,nz=nD[i+2]/127.5-1,df=Math.max(.18,nx*lx+ny*ly+nz*.72);
+      const sp=Math.pow(Math.max(0,nx*lx*.5+ny*ly*.5+nz*.86),curMat==='metal'||curMat==='silk'?28:8)*(curMat==='metal'?.48:.16)*255;
+      lit.data[i]=Math.min(255,aD[i]*df+sp);lit.data[i+1]=Math.min(255,aD[i+1]*df+sp);lit.data[i+2]=Math.min(255,aD[i+2]*df+sp);lit.data[i+3]=255;
+    }
+    src=toCv(lit);
+  }
+  const st=sz/tl;for(let ty=0;ty<tl;ty++)for(let tx=0;tx<tl;tx++)ctx.drawImage(src,tx*st,ty*st,st,st);
+}
+const dl=(im,s)=>toCv(im).toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`studio_146_${curMat}_${maps.sz}_${s}.png`;a.click();$('st').textContent=`✓ EXPORTED ${s.toUpperCase()}`;});
+$('btnAlb').onclick=()=>dl(maps.alb,'albedo');$('btnNorm').onclick=()=>dl(maps.norm,'normal');$('btnBump').onclick=()=>dl(maps.bump,'bump');
+$('btnSeed').onclick=()=>{seed=Math.floor(Math.random()*9999);synth();};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{curMat=b.dataset.m;const m=MATS[curMat];$('col1').value=m.c1;$('col2').value=m.c2;$('scale').value=m.sc;$('depth').value=m.dp;$('grain').value=m.gr;$('st').textContent='MATERIAL: '+m.nm;synth();});
+['res','col1','col2','scale','depth','grain'].forEach(id=>$(id).addEventListener('change',synth));
+['chan','tileMode','lAng'].forEach(id=>$(id).addEventListener('input',view));
+synth();
+</script>
+</body>
+</html>

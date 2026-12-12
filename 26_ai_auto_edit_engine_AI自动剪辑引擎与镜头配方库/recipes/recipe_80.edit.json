@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_80_obsidian_jewelry_launch_9x16",
+  "title_zh": "黑曜石高定珠宝发布（9:16）",
+  "title_en": "Obsidian Haute Jewelry Launch (9:16)",
+  "genre": "luxury_commerce_9x16",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「黑曜石高定珠宝发布（9:16）」（9:16，约 13.88s），联动 19 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Obsidian Haute Jewelry Launch (9:16)' (9:16, ~13.88s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_114_水晶宴会厅香槟流光调_CrystalBallroomChampagne.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_13_黑曜石聚光灯高奢升台_ObsidianSpotlightPodium_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_29_鎏金虹膜金库锁合闪切套件_GoldIrisVaultLock_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_152_竖屏高定祖母绿绒面珠宝俯拍扫光_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_23_奢华香槟大理石斜切合拢_ChampagneMarblePanels_9x16.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_14_竖屏黑曜石奢华金光舞台_ObsidianGoldStage_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_17_旋转菱形光圈展开遮罩_RotatingDiamondAperture_9x16_4s.mp4",
+        "duration": 0.9
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_36_奢华香槟微粒螺旋循环_ChampagneSpiralDust_9x16_6s.mp4",
+      "duration": 2.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_02_黑金流光高奢章节卡_BlackGoldChapter_9x16_4s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_19_奢华钻芒舞台底板_LuxuryDiamondGlint_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.3,
+      "end": 3.6,
+      "opacity": 0.75
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+      "mode": "auto",
+      "start": 3.2,
+      "end": 7.2,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_11_鎏金编辑分割线金句显影_GoldEditorialDividerReveal_9x16.webm",
+      "mode": "auto",
+      "start": 7.4,
+      "end": 11.4,
+      "opacity": 0.95
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_15_暖金六角变形散景漂移_GoldenHexAnamorphicBokeh_9x16_4s.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.88,
+      "opacity": 0.7,
+      "loop": true
+    },
+    {
+      "path": "10_textures_and_mattes_质感底纹与遮罩/tex_06_奢华香槟金箔锤纹质感底纹_ChampagneGoldFoil_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.88,
+      "opacity": 0.22,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_17_luxury_walkin_closet_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 13.88
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 13.88
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_32_香槟木塞砰然开启_ChampagneCorkPop.wav",
+        "at": 3.0,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_18_黄铜天平砝码轻碰_BrassBalanceScaleClink.wav",
+        "at": 6.2,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_17_高奢香槟微光蓄势_LuxuryShimmerBuildCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_41_香槟钢片琴奢华星光绽放_ChampagneCelestaSparklingLuxuryBloom.wav",
+        "at": 12.58,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_09_极简磨砂白条_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.4,
+        "style": "Main",
+        "text": "聚光升台 · 高定首发"
+      },
+      {
+        "start": 3.75,
+        "end": 6.74,
+        "style": "Main",
+        "text": "祖母绿绒面 · 珠光流转"
+      },
+      {
+        "start": 7.09,
+        "end": 10.09,
+        "style": "Main",
+        "text": "黑曜石舞台 · 钻芒绽放"
+      },
+      {
+        "start": 10.44,
+        "end": 13.43,
+        "style": "Main",
+        "text": "限量预约 · 即刻开启"
+      }
+    ]
+  }
+}

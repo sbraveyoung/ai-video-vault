@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 100 · WebGL2 赛博全息声呐雷达与多环瞄准 HUD · Cyber Radar Reticle HUD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#04070e;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#0d1524;border-bottom:1px solid #1f3250;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#22d3ee}
+.bar{display:flex;gap:7px;flex-wrap:wrap}
+button,select,input{background:#152136;color:#e6eef8;border:1px solid #284066;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#22d3ee}
+button.primary{background:#0891b2;border-color:#22d3ee;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:295px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #1f3250;background:#0a101d;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:8px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:9px}
+.val{color:#67e8f9;font-family:monospace;float:right}
+canvas{border:1px solid #233859;border-radius:10px;max-width:100%;max-height:76vh;cursor:crosshair}
+canvas.black{background:#000}
+canvas.checker{background:repeating-conic-gradient(#1a2436 0% 25%,#111827 0% 50%) 50%/20px 20px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 100 · WebGL2 赛博全息声呐雷达与战术多环准星 HUD (Screen / Alpha WebM)</h1>
+  <div class="bar">
+    <button id="pCyan">赛博青蓝侦察</button>
+    <button id="pAmber">战术琥珀雷达</button>
+    <button id="pAlert">红警锁定模式</button>
+    <button id="pGreen">幽灵翡翠声呐</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnRec" class="primary">录制 HUD WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>画幅比例 Aspect
+      <select id="aspect"><option value="16:9">16:9 (960×540)</option><option value="9:16">9:16 (540×960)</option><option value="1:1">1:1 (720×720)</option></select>
+    </label>
+    <label>背景导出模式 Output Mode
+      <select id="bgMode">
+        <option value="black">纯黑底 (Screen Blend 发光叠加)</option>
+        <option value="alpha">透明通道 (RGBA Alpha 直叠)</option>
+      </select>
+    </label>
+    <label>扫描速率 Sweep Speed <span class="val" id="vSpd">1.20</span><input id="spd" type="range" min="0.1" max="3.5" step="0.05" value="1.20"></label>
+    <label>星环层级 Ring Complexity <span class="val" id="vRng">1.00</span><input id="rng" type="range" min="0.3" max="1.6" step="0.05" value="1.00"></label>
+    <label>信号目标点 Blips <span class="val" id="vBlp">8</span><input id="blp" type="range" min="2" max="14" step="1" value="8"></label>
+    <label>发光辉度 Glow Intensity <span class="val" id="vGlw">1.30</span><input id="glw" type="range" min="0.5" max="2.4" step="0.05" value="1.30"></label>
+    <label>扫描线纹 Scanlines <span class="val" id="vScn">0.35</span><input id="scn" type="range" min="0" max="0.8" step="0.05" value="0.35"></label>
+    <label>主视觉色 Primary Color<input id="cMain" type="color" value="#22d3ee"></label>
+    <label>高亮告警色 Accent Color<input id="cAcc" type="color" value="#f43f5e"></label>
+    <div style="font-size:11px;color:#94a3b8;line-height:1.55">移动鼠标可驱动副锁定准星实时追踪坐标；支持切换纯黑底 Screen 发光或 RGBA 透明通道输出 60fps WebM。</div>
+  </aside>
+  <section class="stage">
+    <canvas id="glc" class="black" width="960" height="540"></canvas>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("glc");
+const gl = canvas.getContext("webgl2", { alpha: true, preserveDrawingBuffer: true, premultipliedAlpha: false });
+
+const VS = `#version 300 es
+in vec2 aPos; out vec2 vUv;
+void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 outColor;
+uniform vec2 uRes, uMouse;
+uniform vec3 uMain, uAcc;
+uniform float uTime, uRng, uGlw, uScn;
+uniform int uBlips, uAlpha;
+
+const float PI = 3.14159265;
+float ring(float r, float rad, float w){ return smoothstep(w, 0.0, abs(r - rad)); }
+float hash1(float n){ return fract(sin(n * 127.1) * 43758.5453); }
+
+void main(){
+  float asp = uRes.x / uRes.y;
+  vec2 p = (vUv - 0.5) * vec2(asp, 1.0) * 2.15;
+  float r = length(p);
+  float a = atan(p.y, p.x);
+
+  vec3 col = vec3(0.0);
+  float mask = 0.0;
+
+  // Background polar & cartesian subtle tech grid
+  vec2 gp = abs(fract(p * 4.0) - 0.5);
+  float cGrid = smoothstep(0.49, 0.46, max(gp.x, gp.y)) * 0.09 * smoothstep(1.15, 0.2, r);
+  col += uMain * cGrid;
+
+  // Concentric radar circles
+  float c1 = ring(r, 0.88, 0.008);
+  float c2 = ring(r, 0.64, 0.005) * 0.75;
+  float c3 = ring(r, 0.40, 0.005) * 0.65;
+  float c4 = ring(r, 0.16, 0.006) * 0.9;
+
+  // Segmented rotating HUD arcs
+  float seg1 = step(0.18, sin(a * 6.0 + uTime * 0.9)) * ring(r, 0.76, 0.015 * uRng);
+  float seg2 = step(0.42, sin(a * 12.0 - uTime * 1.4)) * ring(r, 0.52, 0.012 * uRng);
+  float ticks = step(0.86, cos(a * 36.0)) * smoothstep(0.95, 0.94, r) * smoothstep(0.89, 0.90, r);
+
+  // Axis crosshairs with center gap
+  float crossX = smoothstep(0.004, 0.0, abs(p.y)) * step(0.08, abs(p.x)) * step(r, 0.96);
+  float crossY = smoothstep(0.004, 0.0, abs(p.x)) * step(0.08, abs(p.y)) * step(r, 0.96);
+
+  // Rotating sonar sweep sector
+  float sweepAng = mod(-uTime * 1.65, 2.0 * PI) - PI;
+  float dAng = mod(a - sweepAng + 2.0 * PI, 2.0 * PI);
+  float trail = exp(-dAng * 2.6) * step(r, 0.88) * 0.65;
+  float beam = smoothstep(0.025, 0.0, dAng) * step(r, 0.88) * 1.35;
+
+  float hudVal = c1 + c2 + c3 + c4 + seg1 * 0.85 + seg2 * 0.75 + ticks * 0.9 + (crossX + crossY) * 0.55 + trail + beam;
+  col += uMain * hudVal;
+
+  // Synthetic radar target blips synchronized with sonar sweep
+  for(int i = 0; i < 14; i++){
+    if(i >= uBlips) break;
+    float fi = float(i) + 1.0;
+    float ba = hash1(fi * 3.1) * 2.0 * PI - PI + sin(uTime * 0.25 + fi) * 0.08;
+    float br = 0.22 + hash1(fi * 7.7) * 0.58;
+    vec2 bp = vec2(cos(ba), sin(ba)) * br;
+    float bd = length(p - bp);
+    float bDelta = mod(ba - sweepAng + 2.0 * PI, 2.0 * PI);
+    float ping = exp(-bDelta * 1.15);
+    float dotGlow = (0.0012 / (bd * bd + 0.00025)) * (0.25 + ping * 1.25);
+    float pingRing = ring(bd, 0.018 + (1.0 - ping) * 0.065, 0.004) * ping;
+    vec3 bCol = (i % 3 == 0) ? uAcc : uMain;
+    col += bCol * (dotGlow * 0.28 + pingRing * 1.1);
+  }
+
+  // Interactive mouse-tracked target lock reticle
+  vec2 mp = (uMouse - 0.5) * vec2(asp, 1.0) * 2.15;
+  float md = length(p - mp);
+  float mRing = ring(md, 0.095, 0.005) * step(0.15, abs(sin(atan(p.y-mp.y, p.x-mp.x) * 2.0 + uTime * 2.2)));
+  float mDot = smoothstep(0.012, 0.004, md);
+  col += uAcc * (mRing * 1.15 + mDot * 1.3);
+
+  // Subtle CRT scanlines
+  float scan = 1.0 - uScn * (0.5 + 0.5 * sin(vUv.y * uRes.y * 1.35));
+  col *= uGlw * scan;
+  col = 1.0 - exp(-col);
+  mask = clamp(max(col.r, max(col.g, col.b)) * 1.45, 0.0, 1.0);
+  outColor = vec4(col, uAlpha == 1 ? mask : 1.0);
+}`;
+
+let prog = null, loc = {}, mx = 0.62, my = 0.58, tAcc = 0, lastT = performance.now(), rec = null, chunks = [];
+
+function hexRgb(h) {
+  const s = h.replace("#", "");
+  return [parseInt(s.slice(0,2),16)/255, parseInt(s.slice(2,4),16)/255, parseInt(s.slice(4,6),16)/255];
+}
+
+function initGL() {
+  if (!gl) return;
+  const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
+  prog = gl.createProgram();
+  gl.attachShader(prog, mk(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, "aPos");
+  gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+  ["uRes","uMouse","uMain","uAcc","uTime","uRng","uGlw","uScn","uBlips","uAlpha"].forEach(n => loc[n] = gl.getUniformLocation(prog, n));
+}
+
+function render(now) {
+  const dt = Math.min(0.05, (now - lastT) * 0.001); lastT = now;
+  tAcc += dt * +$("spd").value;
+  $("vSpd").textContent = (+$("spd").value).toFixed(2);
+  $("vRng").textContent = (+$("rng").value).toFixed(2);
+  $("vBlp").textContent = $("blp").value;
+  $("vGlw").textContent = (+$("glw").value).toFixed(2);
+  $("vScn").textContent = (+$("scn").value).toFixed(2);
+
+  const isAlpha = $("bgMode").value === "alpha";
+  canvas.className = isAlpha ? "checker" : "black";
+  if (gl && prog) {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, isAlpha ? 0 : 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(prog);
+    gl.uniform2f(loc.uRes, canvas.width, canvas.height);
+    gl.uniform2f(loc.uMouse, mx, my);
+    gl.uniform3fv(loc.uMain, hexRgb($("cMain").value));
+    gl.uniform3fv(loc.uAcc, hexRgb($("cAcc").value));
+    gl.uniform1f(loc.uTime, tAcc);
+    gl.uniform1f(loc.uRng, +$("rng").value);
+    gl.uniform1f(loc.uGlw, +$("glw").value);
+    gl.uniform1f(loc.uScn, +$("scn").value);
+    gl.uniform1i(loc.uBlips, +$("blp").value);
+    gl.uniform1i(loc.uAlpha, isAlpha ? 1 : 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  }
+  requestAnimationFrame(render);
+}
+
+canvas.onpointermove = (e) => {
+  const r = canvas.getBoundingClientRect();
+  mx = (e.clientX - r.left) / r.width;
+  my = 1.0 - (e.clientY - r.top) / r.height;
+};
+$("aspect").onchange = () => {
+  const v = $("aspect").value;
+  canvas.width = v === "9:16" ? 540 : v === "1:1" ? 720 : 960;
+  canvas.height = v === "9:16" ? 960 : v === "1:1" ? 720 : 540;
+};
+$("pCyan").onclick  = () => { $("cMain").value="#22d3ee"; $("cAcc").value="#f43f5e"; $("spd").value=1.2; $("glw").value=1.35; };
+$("pAmber").onclick = () => { $("cMain").value="#f59e0b"; $("cAcc").value="#fef08a"; $("spd").value=0.95; $("glw").value=1.25; };
+$("pAlert").onclick = () => { $("cMain").value="#ef4444"; $("cAcc").value="#ffffff"; $("spd").value=2.1; $("glw").value=1.55; };
+$("pGreen").onclick = () => { $("cMain").value="#10b981"; $("cAcc").value="#a7f3d0"; $("spd").value=0.85; $("glw").value=1.3; };
+
+$("btnPng").onclick = () => {
+  const a = document.createElement("a");
+  a.href = canvas.toDataURL("image/png");
+  a.download = `studio100_radar_hud_${$("bgMode").value}.png`; a.click();
+};
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  chunks = [];
+  const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+  rec = new MediaRecorder(canvas.captureStream(60), { mimeType: mime, videoBitsPerSecond: 10000000 });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = `studio100_radar_hud_${$("bgMode").value}.webm`; a.click();
+    $("btnRec").textContent = "录制 HUD WebM";
+  };
+  rec.start(); $("btnRec").textContent = "停止录制 WebM";
+};
+
+initGL(); requestAnimationFrame(render);
+</script>
+</body>
+</html>

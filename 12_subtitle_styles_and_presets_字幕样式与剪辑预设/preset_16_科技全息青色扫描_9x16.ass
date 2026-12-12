@@ -1,0 +1,19 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 科技全息青色扫描字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,PingFang SC,60,&H00FFF258,&H00FFFBD8,&H004A3A0A,&H40201604,-1,0,0,0,100,100,4,0,3,10,2,2,64,64,415,1
+Style: Sub,PingFang SC,46,&H00FFFBD8,&H00FFF258,&H004A3A0A,&H40201604,0,0,0,0,100,100,3,0,3,8,2,2,64,64,415,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:02.80,Main,,0,0,0,,{\fad(120,100)\blur0.8\fsp10\t(0,200,\fsp4)}[字幕占位文本：核心硬件架构全息扫描启动]
+Dialogue: 0,0:00:03.00,0:00:06.00,Sub,,0,0,0,,{\fad(120,100)\blur0.8\fsp10\t(0,200,\fsp4)}[字幕占位文本：微米级光学模组实测功耗曲线]
+Dialogue: 0,0:00:06.20,0:00:09.40,Main,,0,0,0,,{\fad(120,100)\blur0.8\fsp10\t(0,200,\fsp4)}[字幕占位文本：下一代算力终端评测结论]

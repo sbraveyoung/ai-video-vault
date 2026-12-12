@@ -1,0 +1,198 @@
+{
+  "last_node_id": 14,
+  "last_link_id": 17,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [40, 110],
+      "size": [340, 210],
+      "title": "加载 27_ 关键线索道具微距静帧",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["27_story_clue_inserts_短剧关键线索道具特写/insert_01_antique_pocket_watch_velvet_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1, 2, 3, 4], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [40, 380],
+      "size": [340, 210],
+      "title": "加载 39_ 电影椭圆聚光暗角遮罩",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/depthmatte_05_电影级椭圆柔光暗角遮罩_EllipticalSpotlightVignette_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [5], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 3,
+      "type": "ImageScaleToMatch",
+      "pos": [430, 410],
+      "size": [260, 82],
+      "title": "聚光遮罩精确匹配道具图画幅",
+      "properties": {"Node name for S&R": "ImageScaleToMatch"},
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 5},
+        {"name": "reference", "type": "IMAGE", "link": 1}
+      ],
+      "widgets_values": ["bicubic"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [6], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "ImageColorBalance",
+      "pos": [430, 80],
+      "size": [280, 120],
+      "title": "暗部冷青深压 (Noir Shadow Undertone)",
+      "properties": {"Node name for S&R": "ImageColorBalance"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 2}],
+      "widgets_values": [0.74, 0.82, 0.94, 0.72],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "ImageColorBalance",
+      "pos": [430, 230],
+      "size": [280, 120],
+      "title": "主光源钨丝暖金提亮 (Key Prop Rim Lift)",
+      "properties": {"Node name for S&R": "ImageColorBalance"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 3}],
+      "widgets_values": [1.14, 1.03, 0.86, 1.18],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "ImageToMask",
+      "pos": [740, 410],
+      "size": [240, 82],
+      "title": "亮度通道转为聚光渐变蒙版",
+      "properties": {"Node name for S&R": "ImageToMask"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 6}],
+      "widgets_values": ["red"],
+      "outputs": [{"name": "MASK", "type": "MASK", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "ImageCompositeMasked",
+      "pos": [1030, 140],
+      "size": [290, 140],
+      "title": "按聚光遮罩混合冷暗底与暖金主光",
+      "properties": {"Node name for S&R": "ImageCompositeMasked"},
+      "inputs": [
+        {"name": "destination", "type": "IMAGE", "link": 7},
+        {"name": "source", "type": "IMAGE", "link": 8},
+        {"name": "mask", "type": "MASK", "link": 9}
+      ],
+      "widgets_values": [0, 0, false],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "ImageLuminanceThreshold",
+      "pos": [760, 20],
+      "size": [270, 98],
+      "title": "提取黄铜/玻璃微距金属镜面高光 (>0.80)",
+      "properties": {"Node name for S&R": "ImageLuminanceThreshold"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 4}],
+      "widgets_values": [0.80, 0.10],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "ImageBlur",
+      "pos": [1070, 20],
+      "size": [240, 82],
+      "title": "微距星芒镜面微晕扩散 (radius=11, sigma=4.8)",
+      "properties": {"Node name for S&R": "ImageBlur"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 11}],
+      "widgets_values": [11, 4.8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "ImageBlend",
+      "pos": [1370, 120],
+      "size": [260, 106],
+      "title": "Screen 叠加金属轮廓光辉 (blend=0.34)",
+      "properties": {"Node name for S&R": "ImageBlend"},
+      "inputs": [
+        {"name": "image1", "type": "IMAGE", "link": 10},
+        {"name": "image2", "type": "IMAGE", "link": 12}
+      ],
+      "widgets_values": [0.34, "screen"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "ImageSharpen",
+      "pos": [1680, 120],
+      "size": [250, 106],
+      "title": "微距纹理局部锐化 (刻痕/绒布肌理)",
+      "properties": {"Node name for S&R": "ImageSharpen"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 13}],
+      "widgets_values": [1, 1.0, 0.45],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [14, 15], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "SaveImage",
+      "pos": [1990, 80],
+      "size": [310, 250],
+      "title": "导出影棚聚光重光照线索道具图",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 14}],
+      "widgets_values": ["mac_mps_27_macro_clue_prop_relight"]
+    },
+    {
+      "id": 13,
+      "type": "PreviewImage",
+      "pos": [1990, 360],
+      "size": [290, 200],
+      "title": "明暗反差与焦点轮廓质检预览",
+      "properties": {"Node name for S&R": "PreviewImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 15}]
+    },
+    {
+      "id": 14,
+      "type": "Note",
+      "pos": [1370, 280],
+      "size": [270, 140],
+      "title": "Mac MPS 零权重布光提示",
+      "properties": {"text": ""},
+      "widgets_values": ["Pure Apple Silicon MPS tensor relight pass for 27_ prop clue inserts. Swap insert_01..32 in LoadImage to standardize dark-spotlight drama look without changing geometry."]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 3, 1, "IMAGE"],
+    [2, 1, 0, 4, 0, "IMAGE"],
+    [3, 1, 0, 5, 0, "IMAGE"],
+    [4, 1, 0, 8, 0, "IMAGE"],
+    [5, 2, 0, 3, 0, "IMAGE"],
+    [6, 3, 0, 6, 0, "IMAGE"],
+    [7, 4, 0, 7, 0, "IMAGE"],
+    [8, 5, 0, 7, 1, "IMAGE"],
+    [9, 6, 0, 7, 2, "MASK"],
+    [10, 7, 0, 10, 0, "IMAGE"],
+    [11, 8, 0, 9, 0, "IMAGE"],
+    [12, 9, 0, 10, 1, "IMAGE"],
+    [13, 10, 0, 11, 0, "IMAGE"],
+    [14, 11, 0, 12, 0, "IMAGE"],
+    [15, 11, 0, 13, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_38 Mac MPS 27_ 短剧微距线索道具影棚聚光与金属轮廓光重光照工作流",
+      "bounding": [20, 10, 2300, 590],
+      "color": "#5c3d2e"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Zero-checkpoint Apple Silicon MPS chiaroscuro spotlight relighting workflow for category 27_ story-clue prop inserts: separates cool noir shadow surround from warm tungsten key light via category 39_ elliptical spotlight matte and amplifies micro metallic specular glints."
+  },
+  "version": 0.4
+}

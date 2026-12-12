@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "model_60_obj",
+  "file_name": "model_60_科幻发光能量隧道_SciFiGlowingTunnel.obj",
+  "relative_path": "05_3d_models_3D模型/model_60_科幻发光能量隧道_SciFiGlowingTunnel.obj",
+  "category": "05_3d_models_3D模型",
+  "subcategory": "wavefront_obj_mesh",
+  "asset_type": "model_3d_obj",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "Wavefront OBJ 网格文件「科幻发光能量隧道」（隶属主包 model_60_科幻发光能量隧道_SciFiGlowingTunnel.glb），实测 3,708 顶点、1,236 面片，关联材质库 model_60_科幻发光能量隧道_SciFiGlowingTunnel.mtl，包围盒 2.40×2.40×2.68。",
+  "summary_en": "Wavefront OBJ geometry companion for 'Sci Fi Glowing Tunnel' (3708 verts, 1236 faces, mtllib=model_60_科幻发光能量隧道_SciFiGlowingTunnel.mtl; primary GLB: 05_3d_models_3D模型/model_60_科幻发光能量隧道_SciFiGlowingTunnel.glb).",
+  "ai_director_notes_zh": "面向传统 DCC 软件（Maya/3ds Max/C4D/AE Element 3D）的通用 OBJ 网格，导入时须保持同目录 model_60_科幻发光能量隧道_SciFiGlowingTunnel.mtl 完整；Web/现代 PBR 流程优先使用主包 05_3d_models_3D模型/model_60_科幻发光能量隧道_SciFiGlowingTunnel.glb。",
+  "when_to_use_zh": "适合需要编辑拓扑或导入旧版三维插件渲染「科幻发光能量隧道」模型的场景。",
+  "avoid_when_zh": "勿脱离同目录 .mtl 文件单独移动，否则材质漫反射颜色将丢失；切勿直接作为 FFmpeg 视频输入。",
+  "avoid_tags": [],
+  "narrative_role": "3d_prop_mesh_companion",
+  "mood_tags": ["高能爆发", "冲突激烈", "燃向热血", "强冲击力"],
+  "scene_tags": ["高潮反转", "动作对决", "情绪爆发", "预告片剪辑"],
+  "genre_fit": ["wechat_mid_16x9", "universal_overlay_1x1", "short_drama_9x16", "action_trailer", "douyin_short", "gaming_montage"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "3d_scene_import",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i base.mp4 -stream_loop -1 -i \"13_3d_turntables_3D模型动态旋转视频/turn_28_科幻能量隧道穿梭漫游_1080x1080.mp4\" -filter_complex \"[1:v]scale=540:540,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:black[p];[0:v][p]blend=all_mode=screen:shortest=1[v]\" -map \"[v]\" -c:v libx264 -pix_fmt yuv420p out_3d_prop.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 324883,
+    "primary_bundle_glb": "05_3d_models_3D模型/model_60_科幻发光能量隧道_SciFiGlowingTunnel.glb",
+    "obj_vertex_count": 3708,
+    "obj_normal_count": 3708,
+    "obj_uv_count": 0,
+    "obj_face_count": 1236,
+    "mtllib_ref": "model_60_科幻发光能量隧道_SciFiGlowingTunnel.mtl",
+    "vertex_count": 3708,
+    "triangle_count": 1236,
+    "mesh_count": 1,
+    "material_count": 1,
+    "bbox_min": [-1.2009, -1.2009, -1.34],
+    "bbox_max": [1.2009, 1.2009, 1.34],
+    "companion_files": {
+      "glb": "05_3d_models_3D模型/model_60_科幻发光能量隧道_SciFiGlowingTunnel.glb",
+      "obj": "05_3d_models_3D模型/model_60_科幻发光能量隧道_SciFiGlowingTunnel.obj",
+      "mtl": "05_3d_models_3D模型/model_60_科幻发光能量隧道_SciFiGlowingTunnel.mtl",
+      "preview_png": "05_3d_models_3D模型/model_60_科幻发光能量隧道_SciFiGlowingTunnel_preview.png",
+      "turntable_mp4": "13_3d_turntables_3D模型动态旋转视频/turn_28_科幻能量隧道穿梭漫游_1080x1080.mp4"
+    }
+  }
+}

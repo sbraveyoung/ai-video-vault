@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_23_luxury_studio_data_promo",
+  "title_zh": "竖屏演播厅高奢电商数据种草（9:16）",
+  "title_en": "Vertical Virtual Studio Luxury E-Commerce & Data Callout (9:16)",
+  "genre": "luxury_ecommerce_9x16",
+  "description_zh": "19_黑曜石金光虚拟舞台+暗绿绒面与香槟钛金俯拍台面，叠加22_鎏金阶梯柱状图与满格能量环、24_鎏金标注锚点与三连互动贴片、30_暗金关注片尾与28_高奢人声槽配乐。",
+  "description_en": "Obsidian gold stage & flatlay plates (19_) layered with alpha gold step-bar & 100% ring gauge (22_), gold callout pin & heart/star/bookmark micro-badges (24_), gold follow outro (30_), luxury voice-pocket bed (28_), and AV transition (31_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_99_香槟鎏金高奢柔和光泽调_ChampagneLuxuryGlow.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "stage",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_14_竖屏黑曜石奢华金光舞台_ObsidianGoldStage_9x16_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_03_黑金流光脉冲重击套件_BlackGoldPulseHit_9x16_60fps.mp4",
+        "micro_xfade": 0.12,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "velvet",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_17_高定暗绿绒面珠宝俯拍展盘_EmeraldVelvetFlatlay_9x16.png",
+      "duration": 3.8,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.1,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_45_竖屏鎏金粒子星尘横扫_GoldDustSweep_9x16_60fps.mp4",
+        "micro_xfade": 0.12
+      }
+    },
+    {
+      "id": "titan",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_20_拉丝香槟钛金轻奢陈列台面_BrushedTitaniumCounter_9x16.png",
+      "duration": 3.8,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "outro",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_10_抖音高能关注引导暗金片尾_DouyinGoldFollowOutro_9x16_4s.mp4",
+      "duration": 3.4
+    }
+  ],
+  "overlays": [
+    {
+      "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_17_鎏金双段信息标注锚点_CalloutPinGold_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 0.4,
+      "end": 3.6,
+      "opacity": 0.96
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_02_鎏金阶梯递增柱状图_GoldStepBars_9x16_5s.webm",
+      "mode": "alpha_over",
+      "start": 3.8,
+      "end": 7.4,
+      "opacity": 0.95
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_12_100满格能量环形仪表盘_RingGauge100_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 7.4,
+      "end": 10.8,
+      "opacity": 0.95
+    },
+    {
+      "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_26_爱心星星收藏三连无字微标_HeartStarBookmark_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 10.8,
+      "end": 14.0,
+      "opacity": 0.95
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_10_高奢商业广告人声槽混音_LuxuryCommercialVoiceBed_60s.wav",
+      "trim_start": 6.0,
+      "gain_db": -4.0,
+      "duck_windows": [
+        {
+          "start": 0.5,
+          "end": 3.4,
+          "duck_db": -3.5
+        },
+        {
+          "start": 4.2,
+          "end": 7.2,
+          "duck_db": -3.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_40_时尚走秀低音弹跳_RunwayBounceKit_122bpm_8bar.wav",
+      "gain_db": -16.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_08_相机快门闪光_CameraShutter.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_06_综艺叮咚提示_BrightDing.wav",
+        "at": 11.2,
+        "align_peak": true,
+        "gain_db": -10.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_13_电商红金促销角标_9x16.ass",
+    "lines": [
+      {
+        "start": 0.5,
+        "end": 3.4,
+        "style": "Main",
+        "text": "高定陈列 · 质感实测"
+      },
+      {
+        "start": 4.0,
+        "end": 7.2,
+        "style": "Main",
+        "text": "口碑跃升 · 满格指标"
+      }
+    ]
+  }
+}

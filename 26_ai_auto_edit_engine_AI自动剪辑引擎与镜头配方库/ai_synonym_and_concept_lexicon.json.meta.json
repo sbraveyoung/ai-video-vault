@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat26_synonym_concept_lexicon",
+  "file_name": "ai_synonym_and_concept_lexicon.json",
+  "relative_path": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_synonym_and_concept_lexicon.json",
+  "category": "26_ai_auto_edit_engine",
+  "subcategory": "engine_lexicons",
+  "asset_type": "concept_synonym_lexicon_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "中英双语 AI 视频剪辑概念同义词图谱与避坑标签规则库（238 组语义等价簇、2,968 个跨题材双语词条及 16 条 avoid_when_zh 归一化规则），供语义索引构建与混合检索引擎自动扩展导演口语查询并识别避坑禁忌。",
+  "summary_en": "Bilingual ZH+EN video-production concept & synonym graph (238 equivalence clusters, 2,968 terms, 16 avoid_tag normalization rules) powering hybrid semantic search and negative constraint extraction.",
+  "ai_director_notes_zh": "被 build_ai_catalog_index.py、build_semantic_search_index.py 与 ai_asset_retriever.py 共同加载，将『古风酒楼』『打雷』『高奢珠宝』『财经数据』等自然剪辑表达精准桥接至 50 大类素材词表。",
+  "when_to_use_zh": "在构建根目录检索索引、128 维离线 SVD 语义向量库及执行混合语义素材检索时自动加载。",
+  "avoid_when_zh": "不可作为媒体素材直接渲染或直接传入 FFmpeg；修改后须同步重算 file_size_bytes 并重跑语义索引构建。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["工程工具", "语义检索", "结构清晰"],
+  "scene_tags": ["AI剪辑管线", "同义词图谱", "自动检索"],
+  "genre_fit": ["ai_pipeline", "short_drama_9x16", "wechat_mid_16x9", "douyin_short"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "manifest_recipe_json",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python -m json.tool 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_synonym_and_concept_lexicon.json > /dev/null"
+  },
+  "measured_tech": {
+    "file_size_bytes": 57982,
+    "cluster_count": 238,
+    "unique_term_count": 2968,
+    "avoid_tag_rule_count": 16
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat29_rig_19_horizphonebezeloverlay_16x9_4s_mp4_8d58",
+  "file_name": "rig_19_横屏嵌入竖版手机机身框_HorizPhoneBezelOverlay_16x9_4s.mp4",
+  "relative_path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_19_横屏嵌入竖版手机机身框_HorizPhoneBezelOverlay_16x9_4s.mp4",
+  "category": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板",
+  "subcategory": "multiscreen_rig_screen_mp4",
+  "asset_type": "video_multiscreen_rig",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "16:9 (1920×1080) 60fps 4.0s 动态多屏/画中画模板「横屏居中钛金属竖版手机机身框」（纯黑底滤色叠加版），内置 1 个像素级精确槽位坐标 slot_bboxes_px。",
+  "summary_en": "16:9 60fps 4.0s animated multi-screen/PIP rig 'rig Horiz Phone Bezel Overlay' (screen_blend, 1 exact pixel slots in slot_bboxes_px).",
+  "ai_director_notes_zh": "严格按 measured_tech.slot_bboxes_px 对多路输入视频执行等比裁剪并 overlay 铺底，再将本模板置于顶层（使用 blend=all_mode=screen 去纯黑底叠加，槽位内部纯黑零变色）。",
+  "when_to_use_zh": "适合 16:9 画面同屏对比、多机位监控叙事、手机录屏嵌入、画中画解说与漫画分镜展示。",
+  "avoid_when_zh": "禁止将 16:9 容器拉伸至相反画幅；裁剪输入视频时务必使用 increase+crop 填满 slot_bboxes_px 防止黑边。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_yuv_screen_blend", "avoid_bright_white_bg"],
+  "narrative_role": "multiscreen_pip_container",
+  "mood_tags": ["多屏分镜", "结构容器"],
+  "scene_tags": ["多机位对比", "画中画包装"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "screen_blend",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i clip1.mp4 -i '29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_19_横屏嵌入竖版手机机身框_HorizPhoneBezelOverlay_16x9_4s.mp4' -filter_complex \"color=c=black:s=1920x1080:d=4[b0];[0:v]scale=504:928:force_original_aspect_ratio=increase,crop=504:928[s0];[b0][s0]overlay=708:76[b1];[b1][1:v]blend=all_mode=screen:shortest=1[v]\" -map '[v]' -c:v libx264 -pix_fmt yuv420p out_rig.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 100264,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "fps": 60.0,
+    "duration_sec": 4.0,
+    "video_codec": "h264",
+    "pix_fmt": "yuv420p",
+    "has_alpha": false,
+    "has_audio": false,
+    "audio_codec": null,
+    "audio_sample_rate": null,
+    "color_range": "tv",
+    "color_space": "bt709",
+    "dominant_hex_colors": ["#080808", "#282828", "#787878", "#989898"],
+    "mean_luma": 0.0122,
+    "slot_count": 1,
+    "pip_mode": false,
+    "rig_style": "phone",
+    "slot_bboxes_px": [
+      {
+        "slot": 1,
+        "x": 708,
+        "y": 76,
+        "w": 504,
+        "h": 928,
+        "aspect": "9:16"
+      }
+    ],
+    "companion_file_path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_19_横屏嵌入竖版手机机身框_HorizPhoneBezelOverlay_16x9_4s.webm"
+  }
+}

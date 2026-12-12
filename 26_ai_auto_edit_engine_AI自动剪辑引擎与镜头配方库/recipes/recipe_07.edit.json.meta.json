@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "26_recipe_07_edit",
+  "file_name": "recipe_07.edit.json",
+  "relative_path": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_07.edit.json",
+  "category": "26_ai_auto_edit_engine",
+  "subcategory": "declarative_edit_recipes",
+  "asset_type": "edit_timeline_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可一键渲染 AI 剪辑配方「暗黑黑色电影悬案氛围（9:16 竖屏）」（9:16，3 镜 / 1 叠层，约 14.0s）：低明度暗夜街角与雨雾光影，搭配黑白/冷蓝黑色电影LUT、雨夜爵士或悬疑配乐与胶片噪点叠加。",
+  "summary_en": "Ready-to-render AI edit recipe 'Noir Mystery Vertical Atmosphere (9:16)' (9:16, 3 shots, 1 overlays, ~14.0s): Low-key vertical film noir atmosphere combining rain-soaked midnight alleys, monochrome/cold LUT grading, and moody jazz-noir scoring.",
+  "ai_director_notes_zh": "可直接交给 ai_timeline_renderer.py 渲染，或替换 shots 中的镜头素材路径复用其转场节奏、LUT 与 4 轨混音架构（适配 9:16）。",
+  "when_to_use_zh": "制作 mystery_noir_9x16 / 9:16 成品短视频、片头或分镜样片时一键套用。",
+  "avoid_when_zh": "画幅锁定为 9:16，若目标画幅不同请同步替换对应画幅素材并更新 canvas。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["一键出片", "声明式配方", "mystery_noir_9x16"],
+  "scene_tags": ["9:16", "镜头配方", "多轨混音", "自动剪辑"],
+  "genre_fit": ["mystery_noir_9x16", "short_drama_9x16", "ai_pipeline"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -14.0,
+    "ffmpeg_snippet": "python 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_07.edit.json --out /tmp/recipe_07_noir_mystery.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2729,
+    "recipe_id": "recipe_07_noir_mystery",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "duration_sec": 14.0,
+    "shot_count": 3,
+    "overlay_count": 1,
+    "sfx_count": 1,
+    "has_global_lut": true,
+    "has_subtitles": false
+  }
+}

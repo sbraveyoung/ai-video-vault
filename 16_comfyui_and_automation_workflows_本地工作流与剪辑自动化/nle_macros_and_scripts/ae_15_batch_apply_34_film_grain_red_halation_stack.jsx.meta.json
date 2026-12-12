@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_15_batch_apply_34_film_grain_red_halation_stack",
+  "file_name": "ae_15_batch_apply_34_film_grain_red_halation_stack.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_15_batch_apply_34_film_grain_red_halation_stack.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_15_batch_apply_34_film_grain_red_halation_stack.jsx`（严格 ES3/ES5）：批量为选定多个合成挂接 34_ 胶片颗粒循环叠层（Overlay）及内置红通道光化学光晕调整层（Shift Channels + Levels + Gaussian Blur + Tint + 强度滑块）。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) batch-applying a 35mm cinema finishing stack across selected comps: a Red-Channel Photochemical Halation Adjustment Layer with master slider plus an optional looped category 34_ film grain overlay.",
+  "ai_director_notes_zh": "全部效果使用 AE 原生内置滤镜 MatchName（ADBE Shift Channels / ADBE Easy Levels2 / ADBE Gaussian Blur 2 / ADBE Tint），零第三方插件依赖；若取消选择外部 34_ MP4 则自动回退程序化 35mm 单色颗粒层。",
+  "when_to_use_zh": "整集多镜短剧或年代剧合成出片前需要一键统一胶片颗粒与红晕质感时批量运行。",
+  "avoid_when_zh": "严禁在已叠加过颗粒的成品视频上重复执行，以免产生二次高频噪点压坏 H.264 码率。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["35mm胶片", "批量精修", "光化学红晕", "工程提效"],
+  "scene_tags": [
+    "统一影调",
+    "胶片叠层",
+    "短剧精修",
+    "零插件堆栈",
+    "After Effects",
+    "ExtendScript",
+    "34_胶片颗粒",
+    "红通道光晕",
+    "调整层堆栈",
+    "film grain",
+    "red halation",
+    "adjustment stack",
+    "34_ companion"
+  ],
+  "genre_fit": ["AI短剧", "年代剧", "微电影", "文艺Vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_15_batch_apply_34_film_grain_red_halation_stack.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5660,
+    "line_count": 126,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库",
+    "functions": ["collectTargetComps", "addHalationAdjustmentLayer", "addGrainOverlayLayer", "runBatchFilmStack"]
+  }
+}

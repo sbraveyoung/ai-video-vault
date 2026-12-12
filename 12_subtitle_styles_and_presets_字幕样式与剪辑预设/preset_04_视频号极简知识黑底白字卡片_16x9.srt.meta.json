@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_04_16x9_srt_a224",
+  "file_name": "preset_04_视频号极简知识黑底白字卡片_16x9.srt",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_04_视频号极简知识黑底白字卡片_16x9.srt",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "srt_subtitle_sample",
+  "asset_type": "subtitle_srt",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "SRT 配套标准时间轴字幕样本「视频号极简知识黑底白字卡片」，含 3 条时间码条目（00:00:00,250 至 00:00:11,200）。",
+  "summary_en": "Companion SRT timed subtitle template (preset_04_视频号极简知识黑底白字卡片_16x9) with 3 cues (00:00:00,250 -> 00:00:11,200).",
+  "ai_director_notes_zh": "示例首句：[视频号知识科普核心论点占位]; [清晰克制黑底白字讲解字幕占位文本]。可直接导入剪映/PR/达芬奇或与同前缀 .ass/.json 样式联用。",
+  "when_to_use_zh": "作为「视频号极简知识黑底白字卡片」时间轴字幕测试样本或批量替换为实际台词的 SRT 模板。",
+  "avoid_when_zh": "纯 SRT 不保留复杂 ASS 卡拉OK动效与双层描边，精细动画请优先使用同名前缀 `.ass` 文件。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["字幕排版", "视觉强调", "高点击率", "强节奏", "醒目"],
+  "scene_tags": ["短视频封面", "信息标注", "节奏转场"],
+  "genre_fit": ["抖音短视频", "微信视频号", "知识口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"subtitles='12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_04_视频号极简知识黑底白字卡片_16x9.srt':force_style='FontName=PingFang SC,FontSize=24'\" -c:v libx264 -pix_fmt yuv420p -c:a copy srt_burned.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 236,
+    "cue_count": 3,
+    "first_timecode": "00:00:00,250",
+    "last_end_timecode": "00:00:11,200",
+    "sample_text": ["[视频号知识科普核心论点占位]", "[清晰克制黑底白字讲解字幕占位文本]"]
+  }
+}

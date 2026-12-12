@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 民国报纸雕版复古字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Songti SC,56,&H00CEE2EE,&H002935A8,&H00121821,&H550E131A,-1,0,0,0,100,100,6,0,1,3.5,3,2,82,82,330,1
+Style: Sub,Songti SC,36,&H00A7BFD0,&H00CEE2EE,&H00121821,&H660E131A,0,0,0,0,100,100,5,0,1,2.5,2,2,82,82,262,1
+Style: Accent,Songti SC,62,&H002E38B8,&H00CEE2EE,&H00DCE8F0,&H440E131A,-1,0,0,0,100,100,7,0,1,4,3,2,82,82,334,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:03.20,Accent,,0,0,0,,{\fad(160,150)\move(540,1602,540,1586,0,220)\bord6\t(0,220,\bord4)\shad5\t(0,220,\shad3)}【号外】  民国二十三年秋 · 沪上铅字馆纪事
+Dialogue: 0,0:00:03.45,0:00:06.65,Main,,0,0,0,,{\fad(160,150)\bord5\t(0,200,\bord3.5)\shad4\t(0,200,\shad3)}油墨未干的头版铜模，在滚筒轻震间压出清晰纹路
+Dialogue: 0,0:00:06.90,0:00:09.90,Sub,,0,0,0,,{\fad(140,140)\bord3.5\t(0,180,\bord2.5)}ARCHIVE EDITION  ·  WOODBLOCK & LETTERPRESS  ·  VOL. 41
+Dialogue: 0,0:00:10.15,0:00:13.20,Main,,0,0,0,,{\fad(160,150)\bord5\t(0,200,\bord3.5)\shad4\t(0,200,\shad3)}泛黄新闻纸上的雕版花边，定格了一整座码头的晨钟暮鼓
+Dialogue: 0,0:00:13.45,0:00:15.00,Accent,,0,0,0,,{\fad(140,200)\bord5.5\t(0,200,\bord4)\shad4\t(0,200,\shad3)}旧报拾遗 · 纸上百年风云

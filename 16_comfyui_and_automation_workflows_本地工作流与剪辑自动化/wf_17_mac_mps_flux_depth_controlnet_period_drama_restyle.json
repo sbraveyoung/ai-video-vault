@@ -1,0 +1,218 @@
+{
+  "last_node_id": 16,
+  "last_link_id": 17,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 80],
+      "size": [360, 58],
+      "title": "Mac MPS 推荐：Flux.1-dev GGUF Q8_0",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Flux/flux1-dev-Q8_0.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "DualCLIPLoader",
+      "pos": [40, 180],
+      "size": [360, 106],
+      "properties": {"Node name for S&R": "DualCLIPLoader"},
+      "widgets_values": ["clip_l.safetensors", "t5xxl_fp16.safetensors", "flux"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [2, 3], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [40, 325],
+      "size": [360, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["ae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "ControlNetLoader",
+      "pos": [40, 420],
+      "size": [360, 58],
+      "title": "Flux Depth ControlNet FP16",
+      "properties": {"Node name for S&R": "ControlNetLoader"},
+      "widgets_values": ["Flux/flux-depth-controlnet-fp16.safetensors"],
+      "outputs": [{"name": "CONTROL_NET", "type": "CONTROL_NET", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": [40, 520],
+      "size": [340, 220],
+      "title": "加载待改建年代剧实景底图（保持空间透视）",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["modern_empty_street_architecture_16x9.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [6], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 6,
+      "type": "ImageScale",
+      "pos": [440, 520],
+      "size": [250, 130],
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 6}],
+      "widgets_values": ["lanczos", 1344, 768, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "DepthAnythingV2Preprocessor",
+      "pos": [730, 520],
+      "size": [290, 98],
+      "title": "DepthAnythingV2 提取建筑深度结构图",
+      "properties": {"Node name for S&R": "DepthAnythingV2Preprocessor"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 7}],
+      "widgets_values": ["depth_anything_v2_vitl.pth", 1024],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [8, 9], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncodeFlux",
+      "pos": [440, 80],
+      "size": [430, 165],
+      "title": "正向年代剧建筑风格迁移（民国石库门/古建）",
+      "properties": {"Node name for S&R": "CLIPTextEncodeFlux"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 2}],
+      "widgets_values": [
+        "1930s Republican Shanghai Shikumen carved grey brick archway and wet cobblestone lane in light autumn mist, weathered timber doors, warm vintage wrought-iron gas streetlamps, cinematic 35mm Kodak 500T film color science, strictly no people, no pedestrians, no modern cars, no text.",
+        "1930s Republican Shanghai historic brick lane, carved stone portal, damp cobblestone reflections, golden amber vintage streetlamps, cinematic film grain, empty architectural establishing shot, zero people.",
+        3.5
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncode",
+      "pos": [440, 280],
+      "size": [430, 90],
+      "title": "负向过滤（移除现代元素与人物）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["people, human, crowd, face, modern skyscrapers, neon LED signs, cars, asphalt road markings, text, watermark, logo, cartoon"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "FluxGuidance",
+      "pos": [910, 80],
+      "size": [220, 58],
+      "properties": {"Node name for S&R": "FluxGuidance"},
+      "inputs": [{"name": "conditioning", "type": "CONDITIONING", "link": 10}],
+      "widgets_values": [3.5],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "ControlNetApplyAdvanced",
+      "pos": [1170, 140],
+      "size": [300, 175],
+      "title": "Depth 结构锁控（强度 0.82, 0.0 -> 0.85）",
+      "properties": {"Node name for S&R": "ControlNetApplyAdvanced"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 12},
+        {"name": "negative", "type": "CONDITIONING", "link": 11},
+        {"name": "control_net", "type": "CONTROL_NET", "link": 5},
+        {"name": "image", "type": "IMAGE", "link": 8}
+      ],
+      "widgets_values": [0.82, 0.0, 0.85],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [13], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [14], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 12,
+      "type": "EmptySD3LatentImage",
+      "pos": [1170, 360],
+      "size": [280, 106],
+      "properties": {"Node name for S&R": "EmptySD3LatentImage"},
+      "widgets_values": [1344, 768, 1],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "KSampler",
+      "pos": [1520, 80],
+      "size": [320, 262],
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 13},
+        {"name": "negative", "type": "CONDITIONING", "link": 14},
+        {"name": "latent_image", "type": "LATENT", "link": 15}
+      ],
+      "widgets_values": [78412095, "randomize", 24, 1.0, "euler", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [16], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "VAEDecode",
+      "pos": [1880, 80],
+      "size": [210, 46],
+      "properties": {"Node name for S&R": "VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 16},
+        {"name": "vae", "type": "VAE", "link": 4}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [17], "slot_index": 0}]
+    },
+    {
+      "id": 15,
+      "type": "SaveImage",
+      "pos": [2130, 80],
+      "size": [310, 260],
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 17}],
+      "widgets_values": ["mac_mps_flux_depth_period_drama_restyle"]
+    },
+    {
+      "id": 16,
+      "type": "PreviewImage",
+      "pos": [1080, 520],
+      "size": [260, 220],
+      "title": "Depth 深度图预检",
+      "properties": {"Node name for S&R": "PreviewImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 9}]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 13, 0, "MODEL"],
+    [2, 2, 0, 8, 0, "CLIP"],
+    [3, 2, 0, 9, 0, "CLIP"],
+    [4, 3, 0, 14, 1, "VAE"],
+    [5, 4, 0, 11, 2, "CONTROL_NET"],
+    [6, 5, 0, 6, 0, "IMAGE"],
+    [7, 6, 0, 7, 0, "IMAGE"],
+    [8, 7, 0, 11, 3, "IMAGE"],
+    [9, 7, 0, 16, 0, "IMAGE"],
+    [10, 8, 0, 10, 0, "CONDITIONING"],
+    [11, 9, 0, 11, 1, "CONDITIONING"],
+    [12, 10, 0, 11, 0, "CONDITIONING"],
+    [13, 11, 0, 13, 1, "CONDITIONING"],
+    [14, 11, 1, 13, 2, "CONDITIONING"],
+    [15, 12, 0, 13, 3, "LATENT"],
+    [16, 13, 0, 14, 0, "LATENT"],
+    [17, 14, 0, 15, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_17 Mac Apple Silicon (MPS) Flux Depth-ControlNet 年代剧/民国古建空镜风格重构工作流",
+      "bounding": [20, 20, 2440, 750],
+      "color": "#5e4b3c"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Preserves exact architectural vanishing lines using DepthAnythingV2 + Flux Depth ControlNet FP16 on Apple Silicon MPS to restyle modern plates into period-drama sets (38_ companion)."
+  },
+  "version": 0.4
+}

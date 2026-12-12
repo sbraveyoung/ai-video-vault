@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_43_hospital_night_candle_drama_9x16",
+  "title_zh": "深夜医院走廊与红蜡泪痕悬疑剧（9:16）",
+  "title_en": 13.9,
+  "genre": "truecrime_emotional_drama_9x16",
+  "description_zh": "Wave 2/3 全新资产联动配方：深夜医院走廊与红蜡泪痕悬疑剧（9:16），深度串联实景空镜(01_/08_)、线索特写(27_)、虚拟台面(19_)、帧级音画转场(31_)、光学取景(32_)、张力爬升与鼓组(33_)、胶片颗粒片门(34_)及动态字幕(12_)。",
+  "description_en": "Wave 2/3 showcase timeline '13.9' combining drama sets (01_/08_), clue inserts (27_), studio plates (19_), AV transitions (31_), lens FX/viewfinders (32_), tension risers/stems (33_), film grain/gates (34_), and kinetic subtitles (12_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_01_都市短剧青橙电影感_TealAndOrange.cube",
+    "intensity": 0.58
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_165_VIP高端病房清晨空镜_9x16_6s.mp4",
+      "duration": 3.5,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_04_胶片过曝灼烧闪切套件_FilmBurnFlashCut_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_166_深夜医院冷光走廊空镜_9x16_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_190_暗夜滴泪红蜡烛光特写_9x16_6s.mp4",
+      "duration": 4.1,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_10_冰晶极光柔光幕帘套件_AuroraCrystalVeil_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_04_暗金宿命反转定格边框_GoldTwistCliffhanger_9x16_4.5s.mp4",
+      "duration": 3.4
+    }
+  ],
+  "overlays": [
+    {
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_25_broken_wristwatch_midnight_9x16.png",
+      "mode": "direct_track",
+      "start": 6.8,
+      "end": 10.4,
+      "x": 676,
+      "y": 160,
+      "width": 344,
+      "height": 540,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_05_竖屏右上角流光画中画框_VertPIPTopRightGlow_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 6.8,
+      "end": 10.4,
+      "opacity": 0.96,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_09_移轴变焦散景光斑扫掠_RackFocusBokehSweep_9x16.mp4",
+      "mode": "auto",
+      "start": 3.2,
+      "end": 6.8,
+      "opacity": 0.45,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_07_微距对焦峰值四角取景框_MacroFocusPeakingBrackets_9x16.webm",
+      "mode": "auto",
+      "start": 6.6,
+      "end": 10.8,
+      "opacity": 0.82,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.9,
+      "opacity": 0.34,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_03_16mm圆角投影片门遮幅_16mmRoundedGate_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.9,
+      "opacity": 0.85,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_03_医院情感催泪人声槽混音_HospitalEmotionalVoiceBed_60s.wav",
+      "trim_start": 12.0,
+      "gain_db": -3.5,
+      "fade_in": 0.35,
+      "fade_out": 0.85,
+      "duck_windows": [
+        {
+          "start": 6.6,
+          "end": 10.4,
+          "duck_db": -3.5
+        }
+      ]
+    },
+    "sfx": [
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -10.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_13_暗夜心跳高压攀升_DarkHeartbeatTensionCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -8.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_10_悬疑心跳追逐_SuspenseHeartbeat_118bpm_low_subkick.wav",
+      "gain_db": -14.5,
+      "loop": true,
+      "fade_in": 0.4,
+      "fade_out": 0.8
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_22_纪实罪案涂黑高亮_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.0,
+        "style": "Accent",
+        "text": "【证物 02】零点病房熄灯记录"
+      },
+      {
+        "start": 7.0,
+        "end": 10.2,
+        "style": "Main",
+        "text": "碎裂腕表定格 02:14 · 迷雾重重"
+      }
+    ]
+  }
+}

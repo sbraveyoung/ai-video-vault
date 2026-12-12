@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_41_json",
+  "file_name": "preset_41_民国报纸雕版复古_9x16.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_41_民国报纸雕版复古_9x16.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「民国报纸雕版复古字幕（9:16 竖屏）」（slug: republic_gazette_woodblock_retro），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'republic_gazette_woodblock_retro' (Republic Gazette Woodblock Retro Subtitle (9:16)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_41_民国报纸雕版复古_9x16.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "适配民国报刊文献解读、近代城市档案与复古悬疑 9:16 竖屏，宣纸旧报米黄宋体配雕版松烟墨边与朱红印章强调，以压印收边动效呈现铅字落纸质感。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["民国旧报", "雕版复古", "铅字墨韵", "历史档案"],
+  "scene_tags": ["样式规范", "9:16", "republic_gazette_woodblock_retro"],
+  "genre_fit": ["历史档案", "民国悬疑", "城市旧闻", "人文纪录"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_41_民国报纸雕版复古_9x16.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1748,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "民国报纸雕版复古字幕（9:16 竖屏）",
+    "preset_id": "preset_41",
+    "slug": "republic_gazette_woodblock_retro",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "typography": {
+      "font_primary": "Songti SC",
+      "font_fallbacks": ["STHeiti Medium", "Hiragino Sans GB"],
+      "font_size_px": 56,
+      "sub_font_size_px": 36,
+      "bold": true,
+      "letter_spacing_px": 6
+    },
+    "colors": {
+      "primary_hex": "#EEE2CE",
+      "secondary_hex": "#B8382E",
+      "outline_hex": "#211812",
+      "shadow_hex": "#1A130EAA"
+    },
+    "recommended_genres": ["历史档案", "民国悬疑", "城市旧闻", "人文纪录"]
+  }
+}

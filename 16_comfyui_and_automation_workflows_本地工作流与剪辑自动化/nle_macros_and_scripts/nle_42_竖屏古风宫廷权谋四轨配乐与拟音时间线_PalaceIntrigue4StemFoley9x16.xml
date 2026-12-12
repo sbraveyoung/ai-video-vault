@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080x1920p30" frameDuration="100/3000s" width="1080" height="1920" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="era_06_misty_jiangnan_stone_arch_bridge_9x16.png" start="0s" duration="24000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/38_era_period_drama_sets_年代剧与民国古风实景空镜/era_06_misty_jiangnan_stone_arch_bridge_9x16.png"/>
+    </asset>
+    <asset id="r3" name="broll_103_古风仙山青烟水墨晕染_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_103_古风仙山青烟水墨晕染_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r4" name="insert_04_glowing_jade_treasure_box_9x16.png" start="0s" duration="24000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/27_story_clue_inserts_短剧关键线索道具特写/insert_04_glowing_jade_treasure_box_9x16.png"/>
+    </asset>
+    <asset id="r5" name="insert_02_crimson_wax_sealed_envelope_9x16.png" start="0s" duration="24000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/27_story_clue_inserts_短剧关键线索道具特写/insert_02_crimson_wax_sealed_envelope_9x16.png"/>
+    </asset>
+    <asset id="r6" name="alpha_trans_01_中式雕花宫门对开_ChinesePalaceDoors_9x16.webm" start="0s" duration="4200/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_01_中式雕花宫门对开_ChinesePalaceDoors_9x16.webm"/>
+    </asset>
+    <asset id="r7" name="score_02_historical_palace_drama_80bpm_Am_bass.wav" start="0s" duration="90000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_bass.wav"/>
+    </asset>
+    <asset id="r8" name="score_02_historical_palace_drama_80bpm_Am_drums.wav" start="0s" duration="90000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav"/>
+    </asset>
+    <asset id="r9" name="score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav" start="0s" duration="90000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav"/>
+    </asset>
+    <asset id="r10" name="score_02_historical_palace_drama_80bpm_Am_lead_melody.wav" start="0s" duration="90000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_lead_melody.wav"/>
+    </asset>
+    <asset id="r11" name="foley_21_热茶注入青瓷杯_HotTeaPourCeladonCup.wav" start="0s" duration="8400/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_21_热茶注入青瓷杯_HotTeaPourCeladonCup.wav"/>
+    </asset>
+    <asset id="r12" name="foley_22_青花瓷茶杯轻落杯碟_PorcelainTeacupOnSaucer.wav" start="0s" duration="2700/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_22_青花瓷茶杯轻落杯碟_PorcelainTeacupOnSaucer.wav"/>
+    </asset>
+    <asset id="r13" name="foley_19_瓷印章重按落印_PorcelainSealStampPress.wav" start="0s" duration="2850/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_19_瓷印章重按落印_PorcelainSealStampPress.wav"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="NLE_42_PalaceIntrigue4StemFoley9x16">
+      <project name="NLE_42_竖屏古风宫廷权谋四轨配乐与拟音时间线_9x16">
+        <sequence format="r1" duration="84000/3000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip name="Palace01_MistyArchBridge_7s" ref="r2" offset="0s" duration="21000/3000s" start="0s" role="video.establish">
+              <marker start="0s" duration="100/3000s" value="ACT01_PALACE_MIST_ESTABLISH"/>
+              <asset-clip name="PalaceStem_Bass_28s" ref="r7" lane="-1" offset="0s" duration="84000/3000s" start="0s" role="music.stem.bass">
+                <adjust-volume amount="-16dB"/>
+              </asset-clip>
+              <asset-clip name="PalaceStem_Drums_28s" ref="r8" lane="-2" offset="0s" duration="84000/3000s" start="0s" role="music.stem.drums">
+                <adjust-volume amount="-20dB"/>
+              </asset-clip>
+              <asset-clip name="PalaceStem_Harmony_28s" ref="r9" lane="-3" offset="0s" duration="84000/3000s" start="0s" role="music.stem.harmony">
+                <adjust-volume amount="-14dB"/>
+              </asset-clip>
+              <asset-clip name="PalaceStem_Lead_28s" ref="r10" lane="-4" offset="0s" duration="84000/3000s" start="0s" role="music.stem.lead">
+                <adjust-volume amount="-18dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Palace02_InkMountainDrift_7s" ref="r3" offset="21000/3000s" duration="21000/3000s" start="0s" role="video.broll">
+              <marker start="0s" duration="100/3000s" value="WIPE_07S_PALACE_DOORS_OPEN"/>
+              <asset-clip name="AlphaWipe_ChinesePalaceDoors" ref="r6" lane="2" offset="-2000/3000s" duration="4200/3000s" start="0s" role="video.transition"/>
+              <asset-clip name="Foley_HotTeaPourCeladon" ref="r11" lane="-5" offset="6000/3000s" duration="8400/3000s" start="0s" role="effects.foley">
+                <adjust-volume amount="-10dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Palace03_JadeTreasureBox_7s" ref="r4" offset="42000/3000s" duration="21000/3000s" start="0s" role="video.clue">
+              <marker start="0s" duration="100/3000s" value="CLUE_14S_JADE_BOX_REVEAL"/>
+              <asset-clip name="Foley_TeacupOnSaucer" ref="r12" lane="-5" offset="3600/3000s" duration="2700/3000s" start="0s" role="effects.foley">
+                <adjust-volume amount="-8dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Palace04_CrimsonSealDecree_7s" ref="r5" offset="63000/3000s" duration="21000/3000s" start="0s" role="video.clue">
+              <marker start="0s" duration="100/3000s" value="CLUE_21S_IMPERIAL_SEAL_STAMP"/>
+              <asset-clip name="Foley_PorcelainSealStamp" ref="r13" lane="-5" offset="4500/3000s" duration="2850/3000s" start="0s" role="effects.foley">
+                <adjust-volume amount="-7dB"/>
+              </asset-clip>
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_nat_91",
+  "file_name": "nat_91_白玉大理石树影光斑展台_9x16.png",
+  "relative_path": "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_91_白玉大理石树影光斑展台_9x16.png",
+  "category": "01_images_图片素材",
+  "subcategory": "nature_scenery_自然风光与通用空镜",
+  "asset_type": "image_backdrop",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "高清无人物自然与氛围空镜底图「白玉大理石树影光斑展台」（1080x1920 / 9:16），实测偏暖色调、高明度通透（平均亮度 189.3，主色 #E0DACE/#AFA69A/#CAC2B5）。严格无人物无文字无水印高清底图。",
+  "summary_en": "Clean no-people 1080x1920 (9:16) establishing backdrop depicting minimalist product podium, marble texture; warm color balance, mean luma 189.3, dominant colors #E0DACE/#AFA69A/#CAC2B5.",
+  "ai_director_notes_zh": "定场空镜/I2V 首帧底图：建议以 1.0→1.10x 缓推 Ken Burns 动效生成 4–6s 动态镜头，搭配同类环境底噪与轻度 LUT 统一影调；画面偏亮，叠加白色字幕前请配合暗场渐变遮罩（如 ui_14/ui_21）保证可读性。",
+  "when_to_use_zh": "严格无人物无文字无水印高清底图",
+  "avoid_when_zh": "严禁直接拉伸适配16:9 横屏（需改选对应比例素材或等比中心裁切）；切勿在静止不加微动的情况下长时停留超过 3 秒以免显得呆板。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "establishing_shot",
+  "mood_tags": ["高端商业", "轻奢高级", "电影氛围", "高质构图", "情绪铺垫"],
+  "scene_tags": ["产品展示", "质感底纹", "定场空镜", "9:16底图", "I2V首帧"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "kuaishou_short", "xiaohongshu_9x16", "ecommerce_promo"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 5 -i '01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_91_白玉大理石树影光斑展台_9x16.png' -vf \"scale=1242:2208,zoompan=z='min(zoom+0.0008,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30,format=yuv420p\" -c:v libx264 -crf 18 out_clip.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1870230,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "dominant_hex_colors": ["#E0DACE", "#AFA69A", "#CAC2B5", "#8F7E69"],
+    "mean_luma": 189.3,
+    "color_temp_feel": "warm"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_tool_ai_batch_cover_generator",
+  "file_name": "ai_batch_cover_generator.py",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/ai_batch_cover_generator.py",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Python AI 剪辑自动化 CLI 工具 `ai_batch_cover_generator.py`：基于 CSV/JSON 标题清单批量生成多平台安全区封面（9:16/16:9/3:4），自动调用 01_/27_ 底图、21_ 封面框与 macOS 中文字体渲染排版。",
+  "summary_en": "Python AI-editing automation CLI (ai_batch_cover_generator.py): Batch generate platform-safe 9:16, 16:9 and 3:4 covers from a CSV/JSON title list using 01_/27_ stills, 21_ frames and macOS Chinese fonts.",
+  "ai_director_notes_zh": "核心函数：load_font, parse_hex_rgb, fit_cover, wrap_text, load_items, pick_pool, resolve_asset, render_cover, parse_args, main；CLI 参数：--input, --out-dir, --platform, --bg-dir, --frame-dir, --use-frames, --font, --show-safezone, --root, --dry-run。支持 --help 与 --dry-run，可直接由 AI Agent 命令行批量调度。",
+  "when_to_use_zh": "需要为系列短剧或科普专栏一次性批量生成符合抖音/视频号/小红书/B站安全区规范的封面图时调用。",
+  "avoid_when_zh": "执行批量写入前建议先加 `--dry-run` 预检参数与路径，避免覆盖原始母带文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "AI剪辑自动化", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号", "知识中视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/ai_batch_cover_generator.py' --help  # Key flags: --input --out-dir --platform --bg-dir --frame-dir --use-frames"
+  },
+  "measured_tech": {
+    "file_size_bytes": 10783,
+    "line_count": 261,
+    "docstring_summary": "Batch generate platform-safe 9:16, 16:9, or 3:4 covers from CSV/JSON lists using library stills, frames, and macOS fonts.",
+    "cli_flags": ["--input", "--out-dir", "--platform", "--bg-dir", "--frame-dir", "--use-frames", "--font", "--show-safezone", "--root", "--dry-run"],
+    "top_functions": ["load_font", "parse_hex_rgb", "fit_cover", "wrap_text", "load_items", "pick_pool", "resolve_asset", "render_cover", "parse_args", "main"]
+  }
+}

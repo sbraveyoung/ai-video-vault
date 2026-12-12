@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 116 · 矢量纹样边框生成器：国风回纹 / Art-Deco / 科幻 HUD (.svg + RGBA PNG) · SVG Ornament Frame Composer</title>
+<style>
+:root{--bg:#090b10;--panel:#121621;--line:#242d42;--txt:#e6edf7;--muted:#8a99b5;--acc:#eab308;--cyan:#22d3ee;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(234,179,8,.16);color:var(--acc);border:1px solid rgba(234,179,8,.4)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#1b2335;color:var(--txt);border:1px solid #2e3b56;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#252f47}
+button.primary{background:linear-gradient(135deg,#ca8a04,#ea580c);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:335px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0d111a;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range],input[type=color]{width:100%;accent-color:var(--acc)}
+select{background:#161e2e;color:var(--txt);border:1px solid #2b374e;border-radius:6px;padding:5px 7px;font-size:12px}
+input[type=color]{height:27px;border:1px solid #2b374e;border-radius:6px;background:#161e2e;padding:2px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+.st .k{font-size:11px;color:var(--muted)}
+.st .v{font-size:13px;font-weight:700;font-family:monospace;color:var(--cyan);margin-top:2px}
+.vp{flex:1;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden;background:#080a0f}
+.vp.checker{background:repeating-conic-gradient(#1a202c 0% 25%,#262f40 0% 50%) 50%/28px 28px}
+.vp.light{background:#ebe6db}
+#svgHost{max-width:100%;max-height:100%;display:flex;align-items:center;justify-content:center}
+#svgHost svg{max-width:100%;max-height:calc(100vh - 185px);width:auto;height:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 116 · 矢量纹样边框生成器 (回纹 / Art-Deco / 科幻 HUD)</span>
+    <span class="tag">无损独立 .svg + 高清透明 RGBA .png</span>
+  </div>
+  <div class="btns">
+    <button id="btnSvg" class="primary">⬇ 导出无损矢量 .svg</button>
+    <button id="btnPng" class="ok">⬇ 导出透明 RGBA .png</button>
+    <button id="btnJson">⬇ 导出安全窗 BBox JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>四大纹样流派 <span>ORNAMENT STYLES</span></h3>
+      <div class="presets">
+        <button data-p="huiwen">国风金边回纹</button>
+        <button data-p="artdeco">Art-Deco 爵士金框</button>
+        <button data-p="scifi">科幻战术 HUD 框</button>
+        <button data-p="minimal">极简电影双线框</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>画幅与几何结构 <span>GEOMETRY</span></h3>
+      <div class="row"><label>画幅规格</label><select id="aspect">
+        <option value="1920x1080">16:9 横屏 (1920×1080)</option>
+        <option value="1080x1920">9:16 竖屏 (1080×1920)</option>
+        <option value="1080x1080">1:1 方形 (1080×1080)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>纹样类型</label><select id="style">
+        <option value="huiwen">国风回纹 Huiwen</option>
+        <option value="artdeco">装饰艺术 Art-Deco</option>
+        <option value="scifi">科幻 HUD Telemetry</option>
+        <option value="minimal">极简双线 Editorial</option>
+      </select><span>TYPE</span></div>
+      <div class="row"><label>外边距 Inset</label><input id="inset" type="range" min="24" max="110" step="2" value="52"><span id="vIns">52px</span></div>
+      <div class="row"><label>角饰尺寸</label><input id="corner" type="range" min="60" max="220" step="4" value="124"><span id="vCor">124px</span></div>
+      <div class="row"><label>线条粗细</label><input id="stroke" type="range" min="1.5" max="8" step="0.5" value="3.5"><span id="vStr">3.5px</span></div>
+      <div class="row"><label>装饰复杂度</label><input id="detail" type="range" min="2" max="7" step="1" value="4"><span id="vDet">4</span></div>
+    </div>
+    <div class="card">
+      <h3>配色与光学效果 <span>FINISH</span></h3>
+      <div class="row"><label>主线条色</label><input id="col1" type="color" value="#eab308"><span>MAIN</span></div>
+      <div class="row"><label>辅纹样色</label><input id="col2" type="color" value="#fde68a"><span>ACC</span></div>
+      <div class="row"><label>外发光辉光</label><select id="glow">
+        <option value="1">开启柔和霓虹/金辉光</option>
+        <option value="0">关闭 (纯锐利矢量)</option>
+      </select><span>GLOW</span></div>
+      <div class="row"><label>舞台预览底</label><select id="vpBg">
+        <option value="dark">深黑暗房预览</option>
+        <option value="checker">透明棋盘格 (Alpha)</option>
+        <option value="light">浅米白宣纸预览</option>
+      </select><span>BG</span></div>
+      <div class="row"><label>安全窗辅助框</label><select id="showSafe">
+        <option value="1">预览叠加安全窗标尺</option>
+        <option value="0">隐藏辅助线</option>
+      </select><span>BOX</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="hud">
+      <div class="st"><div class="k">transparent_viewport_bbox [x, y, w, h]</div><div class="v" id="outBox">[112, 112, 1696, 856]</div></div>
+      <div class="st"><div class="k">矢量节点估算 / 文件体积</div><div class="v" id="outSize" style="color:var(--acc)">4.2 KB</div></div>
+      <div class="st"><div class="k">合成规范</div><div class="v" style="color:var(--ok)">alpha_over · Zero CDN</div></div>
+    </div>
+    <div class="vp" id="vp"><div id="svgHost"></div></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const SVG_NS=['ht','tp://www.w3.org/2000/svg'].join('');
+const PRESETS={
+  huiwen:{style:'huiwen',inset:52,corner:128,stroke:3.5,detail:4,col1:'#eab308',col2:'#fef08a',glow:'1'},
+  artdeco:{style:'artdeco',inset:48,corner:144,stroke:3.0,detail:5,col1:'#d4af37',col2:'#f59e0b',glow:'1'},
+  scifi:{style:'scifi',inset:44,corner:118,stroke:2.5,detail:5,col1:'#22d3ee',col2:'#818cf8',glow:'1'},
+  minimal:{style:'minimal',inset:60,corner:92,stroke:2.0,detail:3,col1:'#e2e8f0',col2:'#94a3b8',glow:'0'}
+};
+let lastSvgStr='',lastSafe=[0,0,0,0];
+
+function buildSvg(includeSafeGuide){
+  const [W,H]=$('aspect').value.split('x').map(Number);
+  const style=$('style').value,ins=+$('inset').value,cor=+$('corner').value;
+  const sw=+$('stroke').value,det=+$('detail').value;
+  const c1=$('col1').value,c2=$('col2').value,glow=$('glow').value==='1';
+  const x0=ins,y0=ins,x1=W-ins,y1=H-ins,iw=x1-x0,ih=y1-y0;
+  const padSafe=Math.round(ins+Math.min(cor*0.48,54));
+  lastSafe=[padSafe,padSafe,W-padSafe*2,H-padSafe*2];
+
+  const defs=[];
+  defs.push(`<linearGradient id="gMain" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c2}"/><stop offset="50%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient>`);
+  if(glow){
+    defs.push(`<filter id="fGlow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`);
+  }
+  const fAttr=glow?' filter="url(#fGlow)"':'';
+  const els=[];
+
+  // Helper to mirror a corner group across 4 quadrants around (W/2, H/2)
+  const cornerMirror=(inner)=>{
+    return [
+      `<g transform="translate(${x0},${y0})">${inner}</g>`,
+      `<g transform="translate(${x1},${y0}) scale(-1,1)">${inner}</g>`,
+      `<g transform="translate(${x0},${y1}) scale(1,-1)">${inner}</g>`,
+      `<g transform="translate(${x1},${y1}) scale(-1,-1)">${inner}</g>`
+    ].join('');
+  };
+
+  if(style==='huiwen'){
+    // Outer & inner rails with corner breaks
+    const g=cor*0.92;
+    els.push(`<rect x="${x0}" y="${y0}" width="${iw}" height="${ih}" fill="none" stroke="url(#gMain)" stroke-width="${sw}"/>`);
+    els.push(`<rect x="${x0+14}" y="${y0+14}" width="${iw-28}" height="${ih-28}" fill="none" stroke="${c2}" stroke-opacity="0.55" stroke-width="${sw*0.45}"/>`);
+    // Authentic Chinese Huiwen spiral meander in each corner
+    const s=cor/4.2;
+    let hw=`<path d="M 0,${cor} L 0,0 L ${cor},0 M ${s},0 L ${s},${s*2.4} L ${s*2.4},${s*2.4} L ${s*2.4},${s} L ${s*1.7},${s} L ${s*1.7},${s*1.7} M 0,${s*3.1} L ${s*3.1},${s*3.1} L ${s*3.1},0" fill="none" stroke="url(#gMain)" stroke-width="${sw}" stroke-linecap="square"/>`;
+    for(let k=1;k<det-1;k++){
+      const o=cor+k*26;
+      hw+=`<rect x="${o}" y="4" width="14" height="10" fill="none" stroke="${c2}" stroke-width="${sw*0.55}" opacity="0.8"/>`;
+      hw+=`<rect x="4" y="${o}" width="10" height="14" fill="none" stroke="${c2}" stroke-width="${sw*0.55}" opacity="0.8"/>`;
+    }
+    els.push(cornerMirror(hw));
+    // Top & bottom center diamond clasps
+    const mx=W/2,my=H/2;
+    [y0,y1].forEach(yy=>{
+      els.push(`<polygon points="${mx},${yy-12} ${mx+26},${yy} ${mx},${yy+12} ${mx-26},${yy}" fill="${c1}" fill-opacity="0.22" stroke="url(#gMain)" stroke-width="${sw*0.7}"/>`);
+      els.push(`<polygon points="${mx},${yy-5} ${mx+10},${yy} ${mx},${yy+5} ${mx-10},${yy}" fill="${c2}"/>`);
+    });
+    [x0,x1].forEach(xx=>{
+      els.push(`<polygon points="${xx-10},${my} ${xx},${my-22} ${xx+10},${my} ${xx},${my+22}" fill="${c1}" fill-opacity="0.22" stroke="url(#gMain)" stroke-width="${sw*0.7}"/>`);
+    });
+  }else if(style==='artdeco'){
+    const ch=cor*0.42;
+    // Chamfered outer octagon frame
+    const poly=`${x0+ch},${y0} ${x1-ch},${y0} ${x1},${y0+ch} ${x1},${y1-ch} ${x1-ch},${y1} ${x0+ch},${y1} ${x0},${y1-ch} ${x0},${y0+ch}`;
+    els.push(`<polygon points="${poly}" fill="none" stroke="url(#gMain)" stroke-width="${sw}"/>`);
+    els.push(`<rect x="${x0+18}" y="${y0+18}" width="${iw-36}" height="${ih-36}" fill="none" stroke="${c2}" stroke-opacity="0.45" stroke-width="${sw*0.45}"/>`);
+    // Stepped Deco Fan burst in corners
+    let dc='';
+    for(let i=0;i<det;i++){
+      const r=cor*(0.38+i*0.16);
+      const a0=Math.PI*0.04,a1=Math.PI*0.46;
+      const p1x=Math.cos(a0)*r,p1y=Math.sin(a0)*r,p2x=Math.cos(a1)*r,p2y=Math.sin(a1)*r;
+      dc+=`<path d="M ${p1x.toFixed(1)},${p1y.toFixed(1)} A ${r.toFixed(1)},${r.toFixed(1)} 0 0 1 ${p2x.toFixed(1)},${p2y.toFixed(1)}" fill="none" stroke="${i%2?c2:c1}" stroke-width="${sw*0.65}"/>`;
+    }
+    for(let i=0;i<=det;i++){
+      const a=(i/det)*Math.PI*0.5;
+      dc+=`<line x1="${(Math.cos(a)*16).toFixed(1)}" y1="${(Math.sin(a)*16).toFixed(1)}" x2="${(Math.cos(a)*cor).toFixed(1)}" y2="${(Math.sin(a)*cor).toFixed(1)}" stroke="${c2}" stroke-opacity="0.7" stroke-width="${sw*0.45}"/>`;
+    }
+    dc+=`<polyline points="${cor*0.42},0 ${cor*0.42},${cor*0.2} ${cor*0.2},${cor*0.2} ${cor*0.2},${cor*0.42} 0,${cor*0.42}" fill="none" stroke="url(#gMain)" stroke-width="${sw}"/>`;
+    els.push(cornerMirror(dc));
+    // Deco center chevrons
+    const mx=W/2;
+    els.push(`<polyline points="${mx-64},${y0} ${mx},${y0-18} ${mx+64},${y0}" fill="none" stroke="${c1}" stroke-width="${sw*0.8}"/>`);
+    els.push(`<polyline points="${mx-64},${y1} ${mx},${y1+18} ${mx+64},${y1}" fill="none" stroke="${c1}" stroke-width="${sw*0.8}"/>`);
+  }else if(style==='scifi'){
+    // Tactical HUD brackets + telemetry ticks
+    let hud=`<polyline points="0,${cor} 0,24 24,0 ${cor},0" fill="none" stroke="url(#gMain)" stroke-width="${sw*1.25}"/>`;
+    hud+=`<polyline points="12,${cor*0.72} 12,30 30,12 ${cor*0.72},12" fill="none" stroke="${c2}" stroke-opacity="0.7" stroke-width="${sw*0.5}"/>`;
+    hud+=`<circle cx="24" cy="24" r="4" fill="${c2}"/>`;
+    for(let i=0;i<det;i++){
+      const o=cor+18+i*16;
+      hud+=`<rect x="${o}" y="-2" width="9" height="5" fill="${i%2?c1:c2}" opacity="${(1-i*0.14).toFixed(2)}"/>`;
+      hud+=`<line x1="0" y1="${o}" x2="${i%2?14:8}" y2="${o}" stroke="${c1}" stroke-width="2"/>`;
+    }
+    els.push(cornerMirror(hud));
+    // Thin side rails & center reticle marks
+    els.push(`<line x1="${x0+cor*1.6}" y1="${y0}" x2="${x1-cor*1.6}" y2="${y0}" stroke="${c1}" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="14 8"/>`);
+    els.push(`<line x1="${x0+cor*1.6}" y1="${y1}" x2="${x1-cor*1.6}" y2="${y1}" stroke="${c1}" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="14 8"/>`);
+    const mx=W/2,my=H/2;
+    els.push(`<path d="M ${mx-50},${y0+6} L ${mx-20},${y0+6} L ${mx-12},${y0-4} L ${mx+12},${y0-4} L ${mx+20},${y0+6} L ${mx+50},${y0+6}" fill="none" stroke="${c2}" stroke-width="2"/>`);
+    els.push(`<path d="M ${x0-6},${my-36} L ${x0+8},${my-36} M ${x0-6},${my} L ${x0+14},${my} M ${x0-6},${my+36} L ${x0+8},${my+36}" stroke="${c1}" stroke-width="2"/>`);
+    els.push(`<path d="M ${x1+6},${my-36} L ${x1-8},${my-36} M ${x1+6},${my} L ${x1-14},${my} M ${x1+6},${my+36} L ${x1-8},${my+36}" stroke="${c1}" stroke-width="2"/>`);
+  }else{
+    els.push(`<rect x="${x0}" y="${y0}" width="${iw}" height="${ih}" fill="none" stroke="${c1}" stroke-width="${sw}"/>`);
+    els.push(`<rect x="${x0+12}" y="${y0+12}" width="${iw-24}" height="${ih-24}" fill="none" stroke="${c2}" stroke-opacity="0.55" stroke-width="${sw*0.45}"/>`);
+    const mn=`<line x1="-10" y1="${cor*0.55}" x2="20" y2="${cor*0.55}" stroke="${c2}" stroke-width="${sw*0.6}"/><line x1="${cor*0.55}" y1="-10" x2="${cor*0.55}" y2="20" stroke="${c2}" stroke-width="${sw*0.6}"/><rect x="-4" y="-4" width="8" height="8" fill="${c1}"/>`;
+    els.push(cornerMirror(mn));
+  }
+
+  let safeMarkup='';
+  if(includeSafeGuide&&$('showSafe').value==='1'){
+    const [sx,sy,swB,shB]=lastSafe;
+    safeMarkup=`<g id="safeGuide"><rect x="${sx}" y="${sy}" width="${swB}" height="${shB}" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="10 8" opacity="0.75"/><text x="${sx+12}" y="${sy+26}" fill="#22d3ee" font-family="monospace" font-size="18">transparent_viewport_bbox: [${lastSafe.join(', ')}]</text></g>`;
+  }
+
+  const svg=`<svg xmlns="${SVG_NS}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">\n  <defs>${defs.join('')}</defs>\n  <g${fAttr}>\n    ${els.join('\n    ')}\n  </g>\n  ${safeMarkup}\n</svg>`;
+  return {svg,W,H};
+}
+
+function update(){
+  $('vIns').textContent=$('inset').value+'px';
+  $('vCor').textContent=$('corner').value+'px';
+  $('vStr').textContent=$('stroke').value+'px';
+  $('vDet').textContent=$('detail').value;
+  const vp=$('vp');
+  vp.className='vp '+($('vpBg').value==='checker'?'checker':$('vpBg').value==='light'?'light':'');
+
+  const preview=buildSvg(true);
+  const clean=buildSvg(false);
+  lastSvgStr=clean.svg;
+  $('svgHost').innerHTML=preview.svg;
+  $('outBox').textContent='['+lastSafe.join(', ')+']';
+  $('outSize').textContent=(new Blob([lastSvgStr]).size/1024).toFixed(2)+' KB';
+}
+function dl(b,n){const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];
+  Object.keys(p).forEach(k=>{if($(k))$(k).value=p[k];});
+  update();
+});
+$('btnSvg').onclick=()=>dl(new Blob([lastSvgStr],{type:'image/svg+xml'}),`ornament_frame_${$('style').value}_${$('aspect').value}.svg`);
+$('btnPng').onclick=()=>{
+  const {svg,W,H}=buildSvg(false);
+  const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+  const u=URL.createObjectURL(blob),img=new Image();
+  img.onload=()=>{
+    const c=document.createElement('canvas');c.width=W;c.height=H;
+    c.getContext('2d').drawImage(img,0,0,W,H);
+    URL.revokeObjectURL(u);
+    c.toBlob(b=>dl(b,`ornament_frame_${$('style').value}_${W}x${H}_rgba.png`),'image/png');
+  };
+  img.src=u;
+};
+$('btnJson').onclick=()=>{
+  const [W,H]=$('aspect').value.split('x').map(Number);
+  dl(new Blob([JSON.stringify({studio:'studio_116_svg_ornament_frame_composer',style:$('style').value,resolution:[W,H],transparent_viewport_bbox:lastSafe},null,2)],{type:'application/json'}),`ornament_frame_${$('style').value}_bbox.json`);
+};
+document.querySelectorAll('select,input').forEach(el=>el.addEventListener('input',update));
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "preset_id": "preset_38",
+  "slug": "documentary_bilingual_lowerbar",
+  "title": "纪录片双语底条规范字幕（16:9 横屏）",
+  "title_en": "Broadcast Documentary Bilingual Lower-Bar Subtitle (16:9)",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "typography": {
+    "font_primary": "Hiragino Sans GB",
+    "font_fallbacks": [
+      "PingFang SC",
+      "STHeiti Medium",
+      "Helvetica Neue"
+    ],
+    "font_size_px": 44,
+    "sub_font_size_px": 28,
+    "bold": false,
+    "letter_spacing_px": 2
+  },
+  "colors": {
+    "primary_hex": "#F5F7F9",
+    "secondary_hex": "#CBD5E1",
+    "outline_hex": "#10141AD1",
+    "shadow_hex": "#10141AD1"
+  },
+  "layout": {
+    "border_style": "opaque_box",
+    "outline_px": 9,
+    "shadow_px": 0,
+    "ass_alignment": 2,
+    "safe_margins_px": {
+      "left": 130,
+      "right": 130,
+      "bottom": 82,
+      "sub_bottom": 36
+    }
+  },
+  "animation_tags": [
+    "\\fad(180,180)",
+    "broadcast_bilingual_cn_en_stack",
+    "translucent_charcoal_bar"
+  ],
+  "kinetic_ass_override": "{\\fad(180,180)}",
+  "recommended_genres": [
+    "自然纪录片",
+    "人文地理",
+    "国际发行",
+    "深度专题片"
+  ],
+  "companion_files": {
+    "ass": "preset_38_纪录片双语底条规范_16x9.ass"
+  },
+  "usage_zh": "严格遵循广播级 16:9 国际发片规范，上行雪白中文正文 + 下行银灰英文同步译文，配低干扰半透炭灰底条与 180ms 匀速淡入。",
+  "usage_en": "Broadcast-grade 16:9 bilingual documentary standard stacking crisp white Chinese primary lines over cool mist English translation on translucent charcoal lower bars."
+}

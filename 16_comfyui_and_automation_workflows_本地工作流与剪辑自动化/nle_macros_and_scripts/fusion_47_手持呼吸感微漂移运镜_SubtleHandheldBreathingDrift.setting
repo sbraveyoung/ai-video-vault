@@ -1,0 +1,64 @@
+{
+	Tools = ordered() {
+		SubtleHandheldBreathingDrift = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "CameraSourcePipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "OverscanSafetyScale", Source = "Size", Name = "Edge Safety Overscan", Default = 1.035 },
+				Input2 = InstanceInput { SourceOp = "HandheldMicroDrift", Source = "Angle", Name = "Base Horizon Offset", Default = 0.0 },
+				Input3 = InstanceInput { SourceOp = "HandheldMicroDrift", Source = "MotionBlur", Name = "Optical Motion Blur", Default = 1 },
+				Input4 = InstanceInput { SourceOp = "HandheldMicroDrift", Source = "ShutterAngle", Name = "Shutter Angle (Deg)", Default = 180.0 },
+				Input5 = InstanceInput { SourceOp = "FinalBreathMix", Source = "Blend", Name = "Handheld Intensity", Default = 1.0 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FinalBreathMix", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				CameraSourcePipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 60, 120 } },
+				},
+				OverscanSafetyScale = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "CameraSourcePipe", Source = "Output" },
+						Size = Input { Value = 1.035 },
+						Edges = Input { Value = 3 },
+						FilterMethod = Input { Value = 6 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 280, 120 } },
+				},
+				HandheldMicroDrift = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "OverscanSafetyScale", Source = "Output" },
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(0.5 + 0.0042 * sin(time * 0.055) + 0.0021 * sin(time * 0.137 + 1.1), 0.5 + 0.0056 * sin(time * 0.043 + 0.6) + 0.0018 * cos(time * 0.119))",
+						},
+						Angle = Input {
+							Value = 0.0,
+							Expression = "0.28 * sin(time * 0.049 + 0.4) + 0.11 * sin(time * 0.123)",
+						},
+						Size = Input {
+							Value = 1.0,
+							Expression = "1.0 + 0.0045 * sin(time * 0.038)",
+						},
+						Edges = Input { Value = 3 },
+						MotionBlur = Input { Value = 1 },
+						Quality = Input { Value = 4 },
+						ShutterAngle = Input { Value = 180.0 },
+						FilterMethod = Input { Value = 6 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 540, 120 } },
+				},
+				FinalBreathMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "CameraSourcePipe", Source = "Output" },
+						Foreground = Input { SourceOp = "HandheldMicroDrift", Source = "Output" },
+						Blend = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 800, 120 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "SubtleHandheldBreathingDrift",
+}

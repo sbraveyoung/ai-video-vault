@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 160 · 广电技术场记板、SMPTE 彩条与 2-Pop 倒计时同步生成台 (WebM/WAV/PNG) · Broadcast SMPTE Slate &amp; 2-Pop Studio</title>
+<style>
+:root{--bg:#06070a;--pn:#11141c;--cd:#0b0e14;--ln:#262d3d;--tx:#f1f5f9;--mt:#8b96ab;--ac:#38bdf8;--gd:#facc15;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:48px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(250,204,21,.16);color:#fde047;border:1px solid rgba(250,204,21,.42)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#1a2030;color:var(--tx);border:1px solid #323e57;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ac);background:#242d42}
+button.pri{background:linear-gradient(135deg,#0284c7,#d97706);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:335px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:11px;color:var(--gd);letter-spacing:.5px;display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pre button{font-size:11px;padding:5px}
+.row{display:grid;grid-template-columns:88px 1fr 42px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px;font-family:monospace}
+select,input{width:100%;accent-color:var(--gd)}
+select,input[type=text]{background:#151a26;color:var(--tx);border:1px solid #2e3950;border-radius:5px;padding:4px 6px;font-size:12px;font-family:monospace}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.vp{flex:1;background:#000;border:1px solid var(--ln);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:4px}
+.bar{display:flex;justify-content:space-between;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 160 · 广电技术场记板、SMPTE 彩条与 2-Pop 倒计时同步生成台</span><span class="tag">SMPTE RP219 · PLUGE · 5-4-3-2-1 · 1kHz 2-Pop WAV</span></div>
+  <div class="btns">
+    <button id="btnRun" class="pri">▶ 运行 6s 倒计时</button>
+    <button id="btnPng">⬇ PNG</button>
+    <button id="btnWav">⬇ 2-Pop WAV</button>
+    <button id="btnWebm" class="ok">● 录制 WebM</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>广电母带模式 <span>PRESETS</span></h3><div class="pre">
+      <button data-p="countdown">5-4-3-2 场记倒计时</button><button data-p="smpte">SMPTE RP219 彩条</button>
+      <button data-p="slate">母带技术信息板</button><button data-p="vert">9:16 竖屏播控板</button>
+    </div></div>
+    <div class="card"><h3>显示模式与画幅 <span>SIGNAL</span></h3>
+      <div class="row"><label>输出画幅</label><select id="aspect"><option value="1280x720" selected>16:9 HD (1280×720)</option><option value="720x1280">9:16 竖屏 (720×1280)</option></select><span>RES</span></div>
+      <div class="row"><label>画面模式</label><select id="mode"><option value="countdown" selected>雷达倒计时 + 2-Pop</option><option value="smpte">SMPTE + PLUGE 彩条</option><option value="slate">全屏母带技术板</option></select><span>SIG</span></div>
+      <div class="row"><label>帧率基准</label><select id="fps"><option value="24">24 fps Cinema</option><option value="25">25 fps EBU</option><option value="30" selected>30 fps HD</option></select><span>FPS</span></div>
+    </div>
+    <div class="card"><h3>场记元数据 <span>METADATA</span></h3>
+      <div class="row"><label>项目代号</label><input id="proj" type="text" value="EP01_AI_MASTER"><span>ID</span></div>
+      <div class="row"><label>场次镜号</label><input id="scene" type="text" value="SC-04 / TK-02"><span>TK</span></div>
+      <div class="row"><label>色彩响度</label><input id="spec" type="text" value="BT.709 TV | -14 LUFS"><span>STD</span></div>
+      <div class="row"><label>2-Pop电平</label><input id="toneDb" type="range" min="-24" max="-12" step="1" value="-20"><span id="vTd">-20dB</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv" width="1280" height="720"></canvas></div>
+    <div class="bar"><span id="tcTxt" style="color:var(--gd)">TC 00:59:55:00 · 1kHz 1-FRAME 2-POP AT 00:59:58:00 · FFOA 01:00:00:00</span><span id="st" style="color:var(--ok)">READY</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),p2=n=>String(Math.floor(n)).padStart(2,'0');
+const PRE={
+  countdown:{aspect:'1280x720',mode:'countdown',fps:'30',proj:'EP01_AI_MASTER',scene:'SC-04 / TK-02',spec:'BT.709 TV | -14 LUFS'},
+  smpte:{aspect:'1280x720',mode:'smpte',fps:'25',proj:'SMPTE_RP219_CAL',scene:'BARS+PLUGE',spec:'Rec.709 Limited 16-235'},
+  slate:{aspect:'1280x720',mode:'slate',fps:'24',proj:'FEATURE_REEL_01',scene:'FINAL_DELIVERY',spec:'24fps | 48kHz Stereo'},
+  vert:{aspect:'720x1280',mode:'countdown',fps:'30',proj:'SHORT_9x16_MASTER',scene:'EP08 / V3',spec:'BT.709 TV | -14 LUFS'}
+};
+let ac=null,run=false,runT=0,lastTs=0,popped=false;
+function drawSmpte(W,H){
+  const tH=Math.round(H*.66),mH=Math.round(H*.09),bH=H-tH-mH,bw=W/7;
+  ['#c0c0c0','#c0c000','#00c0c0','#00c000','#c000c0','#c00000','#0000c0'].forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(i*bw,0,bw+1,tH);});
+  ['#0000c0','#131313','#c000c0','#131313','#00c0c0','#131313','#c0c0c0'].forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(i*bw,tH,bw+1,mH);});
+  [[0,.18,'#00214c'],[.18,.18,'#fff'],[.36,.18,'#32006a'],[.54,.17,'#101010'],[.71,.04,'#070707'],[.75,.04,'#101010'],[.79,.04,'#1a1a1a'],[.83,.17,'#101010']].forEach(([x,w,c])=>{ctx.fillStyle=c;ctx.fillRect(x*W,tH+mH,w*W+1,bH);});
+  ctx.fillStyle='rgba(0,0,0,.68)';ctx.fillRect(W*.26,H*.42,W*.48,60);ctx.strokeStyle='#facc15';ctx.strokeRect(W*.26,H*.42,W*.48,60);
+  ctx.fillStyle='#f8fafc';ctx.textAlign='center';ctx.font='bold 19px monospace';ctx.fillText(`${$('proj').value} · ${$('spec').value}`,W*.5,H*.42+36);ctx.textAlign='left';
+}
+function drawSlate(W,H,tc){
+  ctx.fillStyle='#0a0d14';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#f8fafc';ctx.fillRect(0,0,W,42);ctx.fillStyle='#0a0d14';
+  for(let x=-40;x<W+40;x+=64){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+32,0);ctx.lineTo(x+12,42);ctx.lineTo(x-20,42);ctx.closePath();ctx.fill();}
+  ctx.strokeStyle='#334155';ctx.lineWidth=2;ctx.strokeRect(34,72,W-68,H-106);
+  ctx.fillStyle='#38bdf8';ctx.font='bold 15px monospace';ctx.fillText('BROADCAST TECHNICAL SLATE // STUDIO 160',56,112);
+  [['PROJECT',$('proj').value],['SCENE / TAKE',$('scene').value],['DELIVERY SPEC',$('spec').value],['TIMEBASE',$('fps').value+' fps · 48kHz Stereo'],['TIMECODE',tc],['2-POP SYNC','1000 Hz · 1 Frame @ -2.00s ('+$('toneDb').value+' dBFS)']].forEach(([k,v],i)=>{
+    const y=164+i*64;ctx.strokeStyle='#1e293b';ctx.beginPath();ctx.moveTo(56,y+16);ctx.lineTo(W-56,y+16);ctx.stroke();
+    ctx.fillStyle='#94a3b8';ctx.font='13px monospace';ctx.fillText(k,60,y);
+    ctx.fillStyle=i===4?'#facc15':'#f8fafc';ctx.font='bold 21px monospace';ctx.fillText(v,W>800?265:60,W>800?y:y+26);
+  });
+}
+function drawCd(W,H,t){
+  const cx=W/2,cy=H/2,R=Math.min(W,H)*.34,rem=Math.max(0,5-t),sn=Math.ceil(rem),fr=1-(rem-Math.floor(rem)),pop=(t>=3&&t<3.06);
+  if(t>=5){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.fillStyle='#34d399';ctx.font='bold 24px monospace';ctx.textAlign='center';ctx.fillText('FFOA · 01:00:00:00',cx,cy);ctx.textAlign='left';return;}
+  ctx.fillStyle=pop?'#e2e8f0':'#282c34';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=pop?'#facc15':'#1b1f27';ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R*1.85,-Math.PI/2,-Math.PI/2+fr*6.28318);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=pop?'#0f172a':'rgba(241,245,249,.55)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+  [R,R*.86].forEach(r=>{ctx.beginPath();ctx.arc(cx,cy,r,0,6.28318);ctx.stroke();});
+  const a=-Math.PI/2+fr*6.28318;ctx.strokeStyle='#facc15';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*R,cy+Math.sin(a)*R);ctx.stroke();
+  ctx.fillStyle=pop?'#0f172a':'#f8fafc';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`800 ${Math.round(R*1.05)}px -apple-system,monospace`;ctx.fillText(String(Math.max(1,sn)),cx,cy+6);
+  ctx.textBaseline='alphabetic';ctx.font='bold 14px monospace';ctx.fillStyle=pop?'#b91c1c':'#94a3b8';
+  ctx.fillText(pop?'★ 2-POP 1kHz SYNC FLASH ★':`${$('proj').value} · ${$('scene').value} · ${$('spec').value}`,cx,H-26);ctx.textAlign='left';
+}
+function play2Pop(){
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=1000;g.gain.value=Math.pow(10,(+$('toneDb').value)/20);
+  o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+1/(+$('fps').value));
+}
+function expWav(){
+  const sr=48000,n=sr*6,fps=+$('fps').value,ps=sr*3,pl=Math.round(sr/fps),amp=Math.pow(10,(+$('toneDb').value)/20),by=n*4,ab=new ArrayBuffer(44+by),v=new DataView(ab),ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,'RIFF');v.setUint32(4,36+by,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,by,true);
+  let p=44;for(let i=0;i<n;i++){const s=(i>=ps&&i<ps+pl)?Math.sin(6.2831853*1000*(i-ps)/sr)*amp:0,iv=Math.round(s*32767);v.setInt16(p,iv,true);p+=2;v.setInt16(p,iv,true);p+=2;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ab],{type:'audio/wav'}));a.download=`studio_160_2pop_${fps}fps_48k.wav`;a.click();$('st').textContent='✓ 2-POP WAV EXPORTED';
+}
+function render(ts){
+  if(!lastTs)lastTs=ts;const dt=Math.min(.05,(ts-lastTs)/1000);lastTs=ts;
+  if(run){runT+=dt;if(!popped&&runT>=3){popped=true;play2Pop();}if(runT>=6){run=false;$('st').textContent='✓ COMPLETE';}}
+  const fps=+$('fps').value,tot=55+Math.min(5,runT),sc=Math.floor(tot),fr=Math.floor((tot-sc)*fps),tc=tot>=60?'01:00:00:00':`00:59:${p2(sc)}:${p2(fr)}`;
+  $('tcTxt').textContent=`TC ${tc} · 1kHz 1-FRAME 2-POP @ 00:59:58:00 · ${$('toneDb').value} dBFS`;
+  const m=$('mode').value;if(m==='smpte')drawSmpte(cv.width,cv.height);else if(m==='slate')drawSlate(cv.width,cv.height,tc);else drawCd(cv.width,cv.height,runT);
+  requestAnimationFrame(render);
+}
+function sync(){$('vTd').textContent=$('toneDb').value+'dB';}
+$('aspect').onchange=()=>{const[w,h]=$('aspect').value.split('x').map(Number);cv.width=w;cv.height=h;};
+$('btnRun').onclick=()=>{runT=0;popped=false;run=true;$('mode').value='countdown';$('st').textContent='● PLAYING 5-4-3-2-1 + 2-POP';};
+$('btnWav').onclick=expWav;
+$('btnPng').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`studio_160_${$('mode').value}.png`;a.click();$('st').textContent='✓ PNG EXPORTED';});
+$('btnWebm').onclick=()=>{
+  runT=0;popped=false;run=true;const m=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(+$('fps').value),{mimeType:m,videoBitsPerSecond:8000000}),ch=[];
+  rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:m}));a.download='studio_160_leader_6s.webm';a.click();$('st').textContent='✓ 6S WEBM EXPORTED';};
+  $('st').textContent='● RECORDING 6.0s...';rec.start();setTimeout(()=>rec.stop(),6050);
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);const[w,h]=$('aspect').value.split('x').map(Number);cv.width=w;cv.height=h;runT=0;popped=false;});
+$('toneDb').addEventListener('input',sync);sync();requestAnimationFrame(render);
+</script>
+</body>
+</html>

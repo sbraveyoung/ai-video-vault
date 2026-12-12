@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Letterless Precision Barometric Pressure Dial Emblem</title>
+  <defs>
+    <linearGradient id="brass280" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="arc280" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Heavy Machined Brass Bezel -->
+  <circle cx="256" cy="256" r="224" stroke="url(#brass280)" stroke-width="14"/>
+  <circle cx="256" cy="256" r="204" stroke="#FEF3C7" stroke-width="2.5"/>
+  <!-- Pressure Band Color Arc (Low-Storm to High-Fair) -->
+  <path d="M114 358 A174 174 0 1 1 398 358" stroke="url(#arc280)" stroke-width="14" stroke-linecap="round"/>
+  <!-- Fine Radial Pressure Tick Marks (Pure Geometric, Zero Text) -->
+  <circle cx="256" cy="256" r="154" stroke="#E2E8F0" stroke-width="12" stroke-dasharray="3 17.5" opacity="0.8"/>
+  <circle cx="256" cy="256" r="120" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8 8"/>
+  <!-- Secondary Reference Set-Hand (Gold Outline) -->
+  <path d="M256 256 L176 164" stroke="#F59E0B" stroke-width="4" stroke-linecap="round" stroke-dasharray="10 6"/>
+  <!-- Primary Aneroid Barometer Indicator Needle -->
+  <polygon points="256,256 368,144 268,268 244,244" fill="#EF4444" stroke="#FEE2E2" stroke-width="2.5"/>
+  <line x1="256" y1="256" x2="196" y2="316" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="192" cy="320" r="11" stroke="#EF4444" stroke-width="4"/>
+  <!-- Center Pivot Cap & Bottom Sub-Dial Gauge -->
+  <circle cx="256" cy="256" r="22" fill="url(#brass280)" stroke="#FEF3C7" stroke-width="4"/>
+  <circle cx="256" cy="256" r="8" fill="#0F172A"/>
+  <path d="M214 388 A52 52 0 0 1 298 388" stroke="#FEF3C7" stroke-width="4" stroke-linecap="round"/>
+  <line x1="256" y1="406" x2="274" y2="374" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+</svg>

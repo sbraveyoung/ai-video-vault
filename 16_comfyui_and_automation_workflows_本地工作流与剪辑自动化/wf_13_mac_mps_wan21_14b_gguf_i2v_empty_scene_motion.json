@@ -1,0 +1,193 @@
+{
+  "last_node_id": 13,
+  "last_link_id": 17,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 80],
+      "size": [370, 58],
+      "title": "Mac MPS 统一内存推荐：Wan2.1 14B I2V GGUF Q6_K",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Wan2.1/wan2.1-i2v-14b-720p-Q6_K.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "ModelSamplingSD3",
+      "pos": [450, 80],
+      "size": [250, 58],
+      "title": "Wan2.1 720p 流匹配 Shift=5.0",
+      "properties": {"Node name for S&R": "ModelSamplingSD3"},
+      "inputs": [{"name": "model", "type": "MODEL", "link": 1}],
+      "widgets_values": [5.0],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [40, 185],
+      "size": [370, 82],
+      "properties": {"Node name for S&R": "CLIPLoader"},
+      "widgets_values": ["umt5_xxl_fp16.safetensors", "wan"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [3, 4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "CLIPVisionLoader",
+      "pos": [40, 310],
+      "size": [370, 58],
+      "properties": {"Node name for S&R": "CLIPVisionLoader"},
+      "widgets_values": ["clip_vision_h.safetensors"],
+      "outputs": [{"name": "CLIP_VISION", "type": "CLIP_VISION", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [40, 410],
+      "size": [370, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["wan_2.1_vae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [6, 14], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "LoadImage",
+      "pos": [40, 510],
+      "size": [350, 220],
+      "title": "输入静态空镜首帧（严禁人物/标志）",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_03_蔚蓝海岸悬崖白浪空镜_16x9.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [7, 8], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 7,
+      "type": "CLIPVisionEncode",
+      "pos": [450, 410],
+      "size": [270, 78],
+      "title": "首帧视觉语义锚定",
+      "properties": {"Node name for S&R": "CLIPVisionEncode"},
+      "inputs": [
+        {"name": "clip_vision", "type": "CLIP_VISION", "link": 5},
+        {"name": "image", "type": "IMAGE", "link": 7}
+      ],
+      "widgets_values": ["none"],
+      "outputs": [{"name": "CLIP_VISION_OUTPUT", "type": "CLIP_VISION_OUTPUT", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncode",
+      "pos": [450, 175],
+      "size": [410, 110],
+      "title": "正向空镜微动态描述",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["Slow cinematic drone push-in over windswept coastal basalt cliffs, turquoise waves surging smoothly into white sea foam, golden afternoon clouds drifting gently across horizon, steady gimbal optics, strictly no people, no birds, no boats, no text."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncode",
+      "pos": [450, 305],
+      "size": [410, 82],
+      "title": "负向过滤（零人物/零畸变）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 4}],
+      "widgets_values": ["people, humans, faces, hands, animals, cartoon, text, watermark, logo, flickering, abrupt camera whip, distorted geometry"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "WanImageToVideo",
+      "pos": [910, 175],
+      "size": [330, 210],
+      "title": "Wan2.1 图生空镜视频（81帧≈5s@16fps）",
+      "properties": {"Node name for S&R": "WanImageToVideo"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 10},
+        {"name": "negative", "type": "CONDITIONING", "link": 11},
+        {"name": "vae", "type": "VAE", "link": 6},
+        {"name": "clip_vision_output", "type": "CLIP_VISION_OUTPUT", "link": 9},
+        {"name": "start_image", "type": "IMAGE", "link": 8}
+      ],
+      "widgets_values": [832, 480, 81, 1],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [12], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [13], "slot_index": 1},
+        {"name": "latent", "type": "LATENT", "links": [15], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 11,
+      "type": "KSampler",
+      "pos": [1290, 80],
+      "size": [320, 262],
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 2},
+        {"name": "positive", "type": "CONDITIONING", "link": 12},
+        {"name": "negative", "type": "CONDITIONING", "link": 13},
+        {"name": "latent_image", "type": "LATENT", "link": 15}
+      ],
+      "widgets_values": [48291033, "randomize", 24, 5.5, "uni_pc_bh2", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [16], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "VAEDecodeTiled",
+      "pos": [1650, 80],
+      "size": [260, 150],
+      "title": "分块解码防 Apple Silicon 统一内存峰值 OOM",
+      "properties": {"Node name for S&R": "VAEDecodeTiled"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 16},
+        {"name": "vae", "type": "VAE", "link": 14}
+      ],
+      "widgets_values": [512, 64, 64, 8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [17], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "VHS_VideoCombine",
+      "pos": [1950, 80],
+      "size": [340, 260],
+      "properties": {"Node name for S&R": "VHS_VideoCombine"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 17}],
+      "widgets_values": [16, 0, "mac_mps_wan21_14b_gguf_i2v_empty_scene", "video/h264-mp4", false, true, "yuv420p", 18]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"],
+    [2, 2, 0, 11, 0, "MODEL"],
+    [3, 3, 0, 8, 0, "CLIP"],
+    [4, 3, 0, 9, 0, "CLIP"],
+    [5, 4, 0, 7, 0, "CLIP_VISION"],
+    [6, 5, 0, 10, 2, "VAE"],
+    [7, 6, 0, 7, 1, "IMAGE"],
+    [8, 6, 0, 10, 4, "IMAGE"],
+    [9, 7, 0, 10, 3, "CLIP_VISION_OUTPUT"],
+    [10, 8, 0, 10, 0, "CONDITIONING"],
+    [11, 9, 0, 10, 1, "CONDITIONING"],
+    [12, 10, 0, 11, 1, "CONDITIONING"],
+    [13, 10, 1, 11, 2, "CONDITIONING"],
+    [14, 5, 0, 12, 1, "VAE"],
+    [15, 10, 2, 11, 3, "LATENT"],
+    [16, 11, 0, 12, 0, "LATENT"],
+    [17, 12, 0, 13, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_13 Mac Apple Silicon (MPS) Wan2.1 14B-GGUF 空镜图生视频动态化工作流",
+      "bounding": [20, 20, 2290, 730],
+      "color": "#2b4c7e"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Apple Silicon MPS-ready Wan2.1 14B I2V using GGUF Q6_K + VAEDecodeTiled to fit cleanly inside 24GB-36GB unified memory with zero CUDA-only attention kernels."
+  },
+  "version": 0.4
+}

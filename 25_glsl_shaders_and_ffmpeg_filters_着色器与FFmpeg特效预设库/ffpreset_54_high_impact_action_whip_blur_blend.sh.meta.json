@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_54",
+  "file_name": "ffpreset_54_high_impact_action_whip_blur_blend.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_54_high_impact_action_whip_blur_blend.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「高燃动作甩镜残影融合」（ffpreset_54_high_impact_action_whip_blur_blend.sh）：高能动作与卡点剪辑动态残影管线：双支路组合 tblend 多帧时间拖影与横向各向异性高速甩镜拉丝光晕，并回补锐利前景轮廓反差。 用法：`./ffpreset_54_high_impact_action_whip_blur_blend.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'High-Impact Action Whip-Blur Frame Blend' (ffpreset_54_high_impact_action_whip_blur_blend.sh): Kinetic action whip-blur compositor fusing multi-frame tblend temporal echoes with horizontal anisotropic whip streaks and crisp foreground unsharp impact. Usage: ./ffpreset_54_high_impact_action_whip_blur_blend.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, setsar, format, split, curves, eq, unsharp, vignette, gblur, blend, tblend, setparams），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, WHIP_SIGMA, ECHO_OPACITY, STREAK_MIX, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「高燃动作甩镜残影融合」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["高燃速度", "动作冲击", "命令行滤镜", "强节奏感"],
+  "scene_tags": ["燃剪转场", "极速运动", "音乐卡点", "动作甩镜", "帧间残影", "运动模糊", "高燃卡点", "whip-blur", "action-frame-blend", "tblend-echo", "kinetic-motion"],
+  "genre_fit": ["动作混剪", "汽车广告", "电子MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_54_high_impact_action_whip_blur_blend.sh' input.mp4 output.mp4  # ./ffpreset_54_high_impact_action_whip_blur_blend.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2222,
+    "line_count": 47,
+    "description": "High-Impact Action Whip-Blur Frame Blend (高燃动作甩镜残影融合)",
+    "cli_usage": "./ffpreset_54_high_impact_action_whip_blur_blend.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "WHIP_SIGMA", "ECHO_OPACITY", "STREAK_MIX", "CRF"],
+    "ffmpeg_filters": ["scale", "setsar", "format", "split", "curves", "eq", "unsharp", "vignette", "gblur", "blend", "tblend", "setparams"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

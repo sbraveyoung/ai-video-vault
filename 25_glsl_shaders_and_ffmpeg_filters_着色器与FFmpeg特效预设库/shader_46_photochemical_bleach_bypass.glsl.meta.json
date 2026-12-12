@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_46",
+  "file_name": "shader_46_photochemical_bleach_bypass.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_46_photochemical_bleach_bypass.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「胶片留银冲洗滤镜」（shader_46_photochemical_bleach_bypass.glsl）：还原电影洗印 ENR 留银工艺：正片叠加/柔光保留金属银密度、压低染料饱和度并塑造冷钢暗部反差。 暴露 7 个 Uniform（sampler2D u_tex, vec2 u_resolution, float u_time, float u_silver_amount, float u_desat, float u_contrast, float u_cool_shadow）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Photochemical Bleach-Bypass Silver Retention' (shader_46_photochemical_bleach_bypass.glsl): Photochemical ENR skip-bleach model combining overlay/soft-light silver density retention, reduced dye saturation, and cool steel shadows. Exposes 7 uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_silver_amount, float u_desat, float u_contrast, float u_cool_shadow.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「胶片留银冲洗滤镜」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["硬朗冷峻", "悬疑张力", "GPU着色器", "胶片质感"],
+  "scene_tags": ["悬疑推理", "战争动作", "工业纪实", "留银冲洗", "银盐反差", "胶片洗印", "低饱和", "bleach-bypass", "silver-retention", "photochemical", "enr"],
+  "genre_fit": ["悬疑短剧", "犯罪电影", "硬派混剪"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_46_photochemical_bleach_bypass.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_silver_amount, float u_desat, float u_contrast, float u_cool_shadow"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3704,
+    "line_count": 84,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_46: Photochemical Bleach-Bypass Silver Retention (胶片留银冲洗滤镜) | Algorithm: Models ENR / Skip-Bleach photochemical lab process where metallic",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2 u_resolution",
+      "float u_time",
+      "float u_silver_amount",
+      "float u_desat",
+      "float u_contrast",
+      "float u_cool_shadow"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

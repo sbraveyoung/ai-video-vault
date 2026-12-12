@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_60",
+  "file_name": "shader_60_film_gate_weave_exposure_flicker.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_60_film_gate_weave_exposure_flicker.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「35mm片门抖动与曝光闪烁」（shader_60_film_gate_weave_exposure_flicker.glsl）：真实还原 24fps 35mm 放映机机械片门亚像素漂移、旋转快门钨丝曝光微闪、三角分布银盐颗粒与片门暗角。 暴露 7 个 Uniform（sampler2D u_tex, vec2 u_resolution, float u_time, float u_weave_px, float u_flicker, float u_grain, float u_fps）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Film Print Gate-Weave & Subtle Exposure Flicker' (shader_60_film_gate_weave_exposure_flicker.glsl): Authentic 24fps 35mm theatrical projector gate-weave, organic shutter exposure flicker, midtone-weighted emulsion grain, and gate aperture vignette. Exposes 7 uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_weave_px, float u_flicker, float u_grain, float u_fps.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「35mm片门抖动与曝光闪烁」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["影院胶片", "真实复古", "GPU着色器", "有机呼吸感"],
+  "scene_tags": ["院线片头", "历史回忆", "胶片质感统一", "片门抖动", "曝光闪烁", "35mm放映", "胶片颗粒", "gate-weave", "exposure-flicker", "35mm-film", "projector"],
+  "genre_fit": ["微电影", "纪录片", "复古Vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_60_film_gate_weave_exposure_flicker.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_weave_px, float u_flicker, float u_grain, float u_fps"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4652,
+    "line_count": 105,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_60: Film Print Gate-Weave & Subtle Exposure Flicker (35mm片门抖动闪烁) | Algorithm: Authentic mechanical 35mm theatrical projection gate instability:",
+    "uniforms": ["sampler2D u_tex", "vec2 u_resolution", "float u_time", "float u_weave_px", "float u_flicker", "float u_grain", "float u_fps"],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "last_node_id": 15,
+  "last_link_id": 19,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [40, 120],
+      "size": [340, 210],
+      "title": "加载 38_ 待胶片化 16:9 实景底图",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["38_era_period_drama_sets_年代剧与民国古风实景空镜/era_04_antique_brass_clockmaker_workshop_16x9.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1, 2, 3, 4], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [40, 380],
+      "size": [340, 190],
+      "title": "加载 10_ 35mm 电影银盐颗粒底纹",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["10_textures_and_mattes_质感底纹与遮罩/tex_01_35mm细腻电影胶片颗粒叠层_35mmFilmGrain_16x9.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [5], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [40, 610],
+      "size": [340, 190],
+      "title": "加载 20_ 2.39:1 宽银幕影院片门遮幅",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_01_239宽银幕电影纯黑遮幅_CinemaScope239_1920x1080.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [6], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [7], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ImageLuminanceThreshold",
+      "pos": [440, 30],
+      "size": [270, 98],
+      "title": "提取乳剂高光溢出区 (>0.74 Luma)",
+      "properties": {"Node name for S&R": "ImageLuminanceThreshold"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 1}],
+      "widgets_values": [0.74, 0.13],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [8, 9], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "ImageBlur",
+      "pos": [760, 20],
+      "size": [250, 82],
+      "title": "内层橙红防光晕散射 (radius=10, sigma=4.5)",
+      "properties": {"Node name for S&R": "ImageBlur"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 8}],
+      "widgets_values": [10, 4.5],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "ImageBlur",
+      "pos": [760, 140],
+      "size": [250, 82],
+      "title": "外层深绯红广域乳剂散射 (radius=28, sigma=12.5)",
+      "properties": {"Node name for S&R": "ImageBlur"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 9}],
+      "widgets_values": [28, 12.5],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "ImageColorBalance",
+      "pos": [1060, 20],
+      "size": [270, 110],
+      "title": "内层琥珀橙染 (R=1.0, G=0.36, B=0.06)",
+      "properties": {"Node name for S&R": "ImageColorBalance"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 10}],
+      "widgets_values": [1.0, 0.36, 0.06, 1.25],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "ImageColorBalance",
+      "pos": [1060, 155],
+      "size": [270, 110],
+      "title": "外层暗红乳剂染 (R=1.0, G=0.12, B=0.03)",
+      "properties": {"Node name for S&R": "ImageColorBalance"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 11}],
+      "widgets_values": [1.0, 0.12, 0.03, 1.4],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "ImageBlend",
+      "pos": [1380, 90],
+      "size": [250, 106],
+      "title": "合并双频带 Halation 光晕 (Screen 0.55)",
+      "properties": {"Node name for S&R": "ImageBlend"},
+      "inputs": [
+        {"name": "image1", "type": "IMAGE", "link": 12},
+        {"name": "image2", "type": "IMAGE", "link": 13}
+      ],
+      "widgets_values": [0.55, "screen"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "ImageBlend",
+      "pos": [1680, 150],
+      "size": [260, 106],
+      "title": "叠合双频带 35mm 胶片红晕 (Screen 0.36)",
+      "properties": {"Node name for S&R": "ImageBlend"},
+      "inputs": [
+        {"name": "image1", "type": "IMAGE", "link": 2},
+        {"name": "image2", "type": "IMAGE", "link": 14}
+      ],
+      "widgets_values": [0.36, "screen"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "ImageScaleToMatch",
+      "pos": [440, 390],
+      "size": [260, 82],
+      "title": "银盐颗粒图匹配目标尺寸",
+      "properties": {"Node name for S&R": "ImageScaleToMatch"},
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 5},
+        {"name": "reference", "type": "IMAGE", "link": 3}
+      ],
+      "widgets_values": ["lanczos"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [16], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "ImageBlend",
+      "pos": [1990, 220],
+      "size": [260, 106],
+      "title": "Overlay 压合 35mm 银盐颗粒纹理 (0.20)",
+      "properties": {"Node name for S&R": "ImageBlend"},
+      "inputs": [
+        {"name": "image1", "type": "IMAGE", "link": 15},
+        {"name": "image2", "type": "IMAGE", "link": 16}
+      ],
+      "widgets_values": [0.20, "overlay"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [17], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "ImageScaleToMatch",
+      "pos": [440, 620],
+      "size": [260, 82],
+      "title": "2.39 片门遮幅匹配母版画幅",
+      "properties": {"Node name for S&R": "ImageScaleToMatch"},
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 6},
+        {"name": "reference", "type": "IMAGE", "link": 4}
+      ],
+      "widgets_values": ["nearest-exact"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [19], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "ImageCompositeMasked",
+      "pos": [2300, 220],
+      "size": [290, 140],
+      "title": "套入 2.39:1 宽银幕放映片门边框",
+      "properties": {"Node name for S&R": "ImageCompositeMasked"},
+      "inputs": [
+        {"name": "destination", "type": "IMAGE", "link": 17},
+        {"name": "source", "type": "IMAGE", "link": 19},
+        {"name": "mask", "type": "MASK", "link": 7}
+      ],
+      "widgets_values": [0, 0, false],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [18], "slot_index": 0}]
+    },
+    {
+      "id": 15,
+      "type": "SaveImage",
+      "pos": [2640, 200],
+      "size": [310, 250],
+      "title": "导出 34_ 双频带 35mm 红晕+片门成图",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 18}],
+      "widgets_values": ["mac_mps_34_analog_35mm_halation_gate"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 4, 0, "IMAGE"],
+    [2, 1, 0, 10, 0, "IMAGE"],
+    [3, 1, 0, 11, 1, "IMAGE"],
+    [4, 1, 0, 13, 1, "IMAGE"],
+    [5, 2, 0, 11, 0, "IMAGE"],
+    [6, 3, 0, 13, 0, "IMAGE"],
+    [7, 3, 1, 14, 2, "MASK"],
+    [8, 4, 0, 5, 0, "IMAGE"],
+    [9, 4, 0, 6, 0, "IMAGE"],
+    [10, 5, 0, 7, 0, "IMAGE"],
+    [11, 6, 0, 8, 0, "IMAGE"],
+    [12, 7, 0, 9, 0, "IMAGE"],
+    [13, 8, 0, 9, 1, "IMAGE"],
+    [14, 9, 0, 10, 1, "IMAGE"],
+    [15, 10, 0, 12, 0, "IMAGE"],
+    [16, 11, 0, 12, 1, "IMAGE"],
+    [17, 12, 0, 14, 0, "IMAGE"],
+    [18, 14, 0, 15, 0, "IMAGE"],
+    [19, 13, 0, 14, 1, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_41 Mac MPS 34_ 双频带 35mm 乳剂红晕 + 银盐颗粒 + 2.39:1 放映片门光学后处理工作流",
+      "bounding": [20, 10, 2950, 810],
+      "color": "#6b2d2c"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Pure tensor Apple Silicon MPS dual-band 35mm halation pass paired with category 34_ film grain workflows: separates tight amber inner glow (radius=10) and wide crimson emulsion scatter (radius=28), overlays 10_/tex_01 grain, and composites 20_/matte_01 2.39:1 theatrical gate framing."
+  },
+  "version": 0.4
+}

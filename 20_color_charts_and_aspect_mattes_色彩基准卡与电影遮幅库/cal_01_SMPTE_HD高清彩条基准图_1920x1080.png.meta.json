@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat20_cal_01_smpte_hd_1920x1080_png_9933",
+  "file_name": "cal_01_SMPTE_HD高清彩条基准图_1920x1080.png",
+  "relative_path": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/cal_01_SMPTE_HD高清彩条基准图_1920x1080.png",
+  "category": "20_color_charts_and_aspect_mattes",
+  "subcategory": "calibration_chart_still",
+  "asset_type": "calibration_chart",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1920x1080 广播级色彩/灰阶/分辨率校准基准图「HD高清彩条基准图」，用于示波器校色、LUT 验证与缩放锐度检测。",
+  "summary_en": "1920x1080 broadcast color/exposure/sharpness calibration chart (SMPTE) for LUT verification and scope checks.",
+  "ai_director_notes_zh": "标准校准参考图，实测主色 #686868, #181818, #B8B8B8, #383838，平均亮度 0.40。可在套用 06_ LUT 或 25_ 着色器前后做 A/B 波形对比。",
+  "when_to_use_zh": "用于校验 LUT 偏色、灰阶动态范围裁切、视频编码器色彩矩阵（Rec.709）或显示器还原准确度。",
+  "avoid_when_zh": "仅作工程校色与片头测试卡使用，切勿误留于正式剧情正片之中。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_leaving_in_final_cut"],
+  "narrative_role": "technical_calibration",
+  "mood_tags": ["工程校准", "色彩基准", "客观测试"],
+  "scene_tags": ["示波器校准", "LUT验证", "编码测试"],
+  "genre_fit": ["影视后期", "调色工程", "质检流水线"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -loop 1 -t 3 -i '20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/cal_01_SMPTE_HD高清彩条基准图_1920x1080.png' -vf \"lut3d=file='grade.cube'\" -frames:v 1 lut_calibration_check.png"
+  },
+  "measured_tech": {
+    "file_size_bytes": 19209,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#686868", "#181818", "#B8B8B8", "#383838"],
+    "mean_luma": 0.4001
+  }
+}

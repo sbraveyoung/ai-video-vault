@@ -1,0 +1,423 @@
+{
+  "schema_version": "1.0",
+  "grid_id": "beatgrid_14_commercial135whip",
+  "title_zh": "商业快剪135BPM甩镜硬核卡点（135 BPM · 15s · 16:9）",
+  "title_en": "Commercial135Whip Beat-Sync Cut Grid (135 BPM, 15s, 16:9)",
+  "platform_profile": "wechat_bilibili_16x9",
+  "aspect_ratio": "16:9",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "bpm": 135,
+  "time_signature": "4/4",
+  "sec_per_beat": 0.444444,
+  "sec_per_bar": 1.777778,
+  "target_duration_sec": 15,
+  "actual_grid_duration_sec": 15.111,
+  "pacing_curve": "hook_drop_rapid",
+  "contains_people": false,
+  "contains_vocals": false,
+  "audio_backbone": {
+    "drum_loop": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_02_暗黑808重击卡点_DarkTrap808Bounce_135bpm_8bar.wav",
+      "bpm": 135,
+      "duration_sec": 14.222,
+      "sync_peak_sec": 6.465,
+      "loop": true,
+      "recommended_gain_db": -14.0
+    },
+    "voice_pocket_submix_60s": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_10_高奢商业广告人声槽混音_LuxuryCommercialVoiceBed_60s.wav",
+      "bpm": 122,
+      "measured_lufs": -20.0,
+      "recommended_gain_db": -2.0
+    }
+  },
+  "hero_presynced_av_transition": {
+    "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_14_横屏极速甩镜光流模糊套件_WhipPanLightStreak_16x9_60fps.mp4",
+    "visual_cut_peak_sec": 0.567,
+    "sync_peak_sec": 0.568,
+    "av_sync_offset_ms": 1.0,
+    "mode": "screen_blend"
+  },
+  "cuts": [
+    {
+      "cut_index": 0,
+      "bar": 1,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 0.0,
+      "time_sec": 0.0,
+      "frame_30fps": 0,
+      "frame_60fps": 0,
+      "shot_duration_sec": 1.7778,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "hook",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": null,
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 1,
+      "bar": 2,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 4.0,
+      "time_sec": 1.7778,
+      "frame_30fps": 53,
+      "frame_60fps": 107,
+      "shot_duration_sec": 1.7778,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "build",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_04_斜向极速光刃擦除_DiagonalWhipSlash_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 1.2778,
+        "overlay_start_frame_30fps": 38,
+        "overlay_start_frame_60fps": 77,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_122_干脆重拳闷击卡点_PunchyThudHit.wav",
+        "sync_peak_sec": 0.045,
+        "trigger_start_sec": 1.7328,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 2,
+      "bar": 3,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 8.0,
+      "time_sec": 3.5556,
+      "frame_30fps": 107,
+      "frame_60fps": 213,
+      "shot_duration_sec": 0.8889,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "drop",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_14_横屏极速甩镜光流模糊套件_WhipPanLightStreak_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.567,
+        "overlay_start_sec": 2.9886,
+        "overlay_start_frame_30fps": 90,
+        "overlay_start_frame_60fps": 179,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 3,
+      "bar": 3,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 10.0,
+      "time_sec": 4.4445,
+      "frame_30fps": 133,
+      "frame_60fps": 267,
+      "shot_duration_sec": 0.8889,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_08_极速水平甩镜模糊光流_WhipPanBlur_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.467,
+        "overlay_start_sec": 3.9775,
+        "overlay_start_frame_30fps": 119,
+        "overlay_start_frame_60fps": 239,
+        "duration_sec": 0.9
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_02_快速挥动转场_FastWhoosh.wav",
+        "sync_peak_sec": 0.48,
+        "trigger_start_sec": 3.9645,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 4,
+      "bar": 4,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 12.0,
+      "time_sec": 5.3334,
+      "frame_30fps": 160,
+      "frame_60fps": 320,
+      "shot_duration_sec": 0.4444,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_04_斜向极速光刃擦除_DiagonalWhipSlash_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 4.8334,
+        "overlay_start_frame_30fps": 145,
+        "overlay_start_frame_60fps": 290,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_125_极速甩镜鞭响转场_WhipPanWhoosh.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 5.0684,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 5,
+      "bar": 4,
+      "beat_in_bar": 2.0,
+      "cumulative_beat": 13.0,
+      "time_sec": 5.7778,
+      "frame_30fps": 173,
+      "frame_60fps": 347,
+      "shot_duration_sec": 0.4444,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_27_极速中心缩放眩光_ZoomFlare_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 5.2778,
+        "overlay_start_frame_30fps": 158,
+        "overlay_start_frame_60fps": 317,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_122_干脆重拳闷击卡点_PunchyThudHit.wav",
+        "sync_peak_sec": 0.045,
+        "trigger_start_sec": 5.7328,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 6,
+      "bar": 4,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 14.0,
+      "time_sec": 6.2222,
+      "frame_30fps": 187,
+      "frame_60fps": 373,
+      "shot_duration_sec": 0.8889,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_14_横屏极速甩镜光流模糊套件_WhipPanLightStreak_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.567,
+        "overlay_start_sec": 5.6552,
+        "overlay_start_frame_30fps": 170,
+        "overlay_start_frame_60fps": 339,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 7,
+      "bar": 5,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 16.0,
+      "time_sec": 7.1111,
+      "frame_30fps": 213,
+      "frame_60fps": 427,
+      "shot_duration_sec": 1.7778,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "breather",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_04_斜向极速光刃擦除_DiagonalWhipSlash_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 6.6111,
+        "overlay_start_frame_30fps": 198,
+        "overlay_start_frame_60fps": 397,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_02_快速挥动转场_FastWhoosh.wav",
+        "sync_peak_sec": 0.48,
+        "trigger_start_sec": 6.6311,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 8,
+      "bar": 6,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 20.0,
+      "time_sec": 8.8889,
+      "frame_30fps": 267,
+      "frame_60fps": 533,
+      "shot_duration_sec": 1.7778,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "hook",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_27_极速中心缩放眩光_ZoomFlare_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 8.3889,
+        "overlay_start_frame_30fps": 252,
+        "overlay_start_frame_60fps": 503,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_125_极速甩镜鞭响转场_WhipPanWhoosh.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 8.6239,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 9,
+      "bar": 7,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 24.0,
+      "time_sec": 10.6667,
+      "frame_30fps": 320,
+      "frame_60fps": 640,
+      "shot_duration_sec": 1.7778,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "build",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_08_极速水平甩镜模糊光流_WhipPanBlur_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.467,
+        "overlay_start_sec": 10.1997,
+        "overlay_start_frame_30fps": 306,
+        "overlay_start_frame_60fps": 612,
+        "duration_sec": 0.9
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_122_干脆重拳闷击卡点_PunchyThudHit.wav",
+        "sync_peak_sec": 0.045,
+        "trigger_start_sec": 10.6217,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 10,
+      "bar": 8,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 28.0,
+      "time_sec": 12.4445,
+      "frame_30fps": 373,
+      "frame_60fps": 747,
+      "shot_duration_sec": 0.8889,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "drop",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_14_横屏极速甩镜光流模糊套件_WhipPanLightStreak_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.567,
+        "overlay_start_sec": 11.8775,
+        "overlay_start_frame_30fps": 356,
+        "overlay_start_frame_60fps": 713,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 11,
+      "bar": 8,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 30.0,
+      "time_sec": 13.3334,
+      "frame_30fps": 400,
+      "frame_60fps": 800,
+      "shot_duration_sec": 0.8889,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_27_极速中心缩放眩光_ZoomFlare_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 12.8334,
+        "overlay_start_frame_30fps": 385,
+        "overlay_start_frame_60fps": 770,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_02_快速挥动转场_FastWhoosh.wav",
+        "sync_peak_sec": 0.48,
+        "trigger_start_sec": 12.8534,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 12,
+      "bar": 9,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 32.0,
+      "time_sec": 14.2223,
+      "frame_30fps": 427,
+      "frame_60fps": 853,
+      "shot_duration_sec": 0.4444,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_08_极速水平甩镜模糊光流_WhipPanBlur_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.467,
+        "overlay_start_sec": 13.7553,
+        "overlay_start_frame_30fps": 413,
+        "overlay_start_frame_60fps": 825,
+        "duration_sec": 0.9
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_125_极速甩镜鞭响转场_WhipPanWhoosh.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 13.9573,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 13,
+      "bar": 9,
+      "beat_in_bar": 2.0,
+      "cumulative_beat": 33.0,
+      "time_sec": 14.6667,
+      "frame_30fps": 440,
+      "frame_60fps": 880,
+      "shot_duration_sec": 0.4444,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_04_斜向极速光刃擦除_DiagonalWhipSlash_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 14.1667,
+        "overlay_start_frame_30fps": 425,
+        "overlay_start_frame_60fps": 850,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_122_干脆重拳闷击卡点_PunchyThudHit.wav",
+        "sync_peak_sec": 0.045,
+        "trigger_start_sec": 14.6217,
+        "gain_db": -10.0
+      }
+    }
+  ]
+}

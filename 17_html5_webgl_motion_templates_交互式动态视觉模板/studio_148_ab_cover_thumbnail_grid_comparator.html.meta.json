@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_148",
+  "file_name": "studio_148_ab_cover_thumbnail_grid_comparator.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_148_ab_cover_thumbnail_grid_comparator.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线四方案 A/B 封面对比与手机信息流可读性模拟台《Studio 148 · 四方案 A/B 封面构图与手机信息流缩略图可读性模拟台 (PNG) · A/B Cover Thumbnail Grid Comparator》：严格零平台 Logo、零人物，同步并列编辑对比 A/B/C/D 四套封面标题/板式/配色方案，一键切换 9:16 竖屏双列流、9:16 卡片流、16:9 首页流与 160px 极小缩略图压力测试，实时量化计算 WCAG 亮度对比度与可读性评级，支持导出 2×2 对比表 PNG 或胜出方案高清单图 PNG。",
+  "summary_en": "Zero-CDN offline 4-variant A/B cover & mobile feed legibility simulator (Studio 148 · A/B Cover Thumbnail Grid Comparator): Logo-free neutral feed simulator (9:16 2-column, 9:16 card, 16:9 home grid, and 160px micro-thumbnail stress test) with per-variant layout/palette editor, automated WCAG luminance contrast & legibility grading, and 2x2 comparison sheet or full-res winner PNG export.",
+  "ai_director_notes_zh": "内置 10 个排版对比控件及 10 个操作按钮（含黑金财经四套、高对比科技、红黑情绪短剧、极简科普流 4 套行业方案），与 21_ 高点击率封面模板库及 50_ 多平台发布矩阵高效协同，大幅提升缩略图首屏点击率。",
+  "when_to_use_zh": "视频发布前需要并列测试 4 套封面文案/构图/配色在手机小屏信息流中的辨识度与对比度，选出最优方案导出高清封面或发团队评审对比图时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 PNG 封面，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["封面AB对比", "手机信息流模拟", "WCAG对比度评分"],
+  "scene_tags": ["21类目封面协同", "缩略图可读性", "零Logo合规模拟"],
+  "genre_fit": ["自媒体高点击封面", "财经科技中视频", "竖屏短剧宣发"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_148_ab_cover_thumbnail_grid_comparator.html' locally to compare A/B/C/D cover legibility in mobile feeds and export 2x2 sheet or winner PNG."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13872,
+    "line_count": 145,
+    "html_title": "Studio 148 · 四方案 A/B 封面构图与手机信息流缩略图可读性模拟台 (PNG) · A/B Cover Thumbnail Grid Comparator",
+    "render_engine": "HTML5 Canvas2D + WCAG Contrast Auditor",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 10,
+    "sample_buttons": ["⬇ 导出 2×2 对比图", "⬇ 导出选中高清单图", "黑金财经四套", "高对比科技", "红黑情绪短剧", "极简科普流"],
+    "export_capabilities": ["2x2 A/B/C/D Feed Comparison Sheet PNG", "Full-Resolution Winning Variant Cover PNG (1080x1920 / 1920x1080)"]
+  }
+}

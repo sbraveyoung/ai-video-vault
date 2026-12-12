@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0",
+  "grid_id": "beatgrid_03_luxury122promosnap",
+  "title_zh": "高奢黑金122BPM商业带货节奏（122 BPM · 15s · 9:16）",
+  "title_en": "Luxury122PromoSnap Beat-Sync Cut Grid (122 BPM, 15s, 9:16)",
+  "platform_profile": "douyin_9x16",
+  "aspect_ratio": "9:16",
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "bpm": 122,
+  "time_signature": "4/4",
+  "sec_per_beat": 0.491803,
+  "sec_per_bar": 1.967213,
+  "target_duration_sec": 15,
+  "actual_grid_duration_sec": 15.0,
+  "pacing_curve": "ecommerce_hero_snap",
+  "contains_people": false,
+  "contains_vocals": false,
+  "audio_backbone": {
+    "drum_loop": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_40_时尚走秀低音弹跳_RunwayBounceKit_122bpm_8bar.wav",
+      "bpm": 122,
+      "duration_sec": 15.738,
+      "sync_peak_sec": 3.955,
+      "loop": true,
+      "recommended_gain_db": -14.0
+    },
+    "voice_pocket_submix_60s": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_10_高奢商业广告人声槽混音_LuxuryCommercialVoiceBed_60s.wav",
+      "bpm": 122,
+      "measured_lufs": -20.0,
+      "recommended_gain_db": -2.0
+    }
+  },
+  "hero_presynced_av_transition": {
+    "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_03_黑金流光脉冲重击套件_BlackGoldPulseHit_9x16_60fps.mp4",
+    "visual_cut_peak_sec": 0.683,
+    "sync_peak_sec": 0.677,
+    "av_sync_offset_ms": -6.0,
+    "mode": "screen_blend"
+  },
+  "cuts": [
+    {
+      "cut_index": 0,
+      "bar": 1,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 0.0,
+      "time_sec": 0.0,
+      "frame_30fps": 0,
+      "frame_60fps": 0,
+      "shot_duration_sec": 0.9836,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "hook",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": null,
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 1,
+      "bar": 1,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 2.0,
+      "time_sec": 0.9836,
+      "frame_30fps": 30,
+      "frame_60fps": 59,
+      "shot_duration_sec": 1.9672,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "feature",
+      "camera_motion_hint": "pan_left",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_65_金色散景光斑幕帘横扫_GoldBokehCurtain_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 0.3336,
+        "overlay_start_frame_30fps": 10,
+        "overlay_start_frame_60fps": 20,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_02_快速挥动转场_FastWhoosh.wav",
+        "sync_peak_sec": 0.48,
+        "trigger_start_sec": 0.5036,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 2,
+      "bar": 2,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 6.0,
+      "time_sec": 2.9508,
+      "frame_30fps": 89,
+      "frame_60fps": 177,
+      "shot_duration_sec": 0.9836,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "drop",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_03_黑金流光脉冲重击套件_BlackGoldPulseHit_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.683,
+        "overlay_start_sec": 2.2678,
+        "overlay_start_frame_30fps": 68,
+        "overlay_start_frame_60fps": 136,
+        "duration_sec": 1.4
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 3,
+      "bar": 3,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 8.0,
+      "time_sec": 3.9344,
+      "frame_30fps": 118,
+      "frame_60fps": 236,
+      "shot_duration_sec": 0.9836,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "detail_flash",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_45_竖屏鎏金粒子星尘横扫_GoldDustSweep_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 3.2844,
+        "overlay_start_frame_30fps": 99,
+        "overlay_start_frame_60fps": 197,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_06_综艺叮咚提示_BrightDing.wav",
+        "sync_peak_sec": 0.13,
+        "trigger_start_sec": 3.8044,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 4,
+      "bar": 3,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 10.0,
+      "time_sec": 4.918,
+      "frame_30fps": 148,
+      "frame_60fps": 295,
+      "shot_duration_sec": 0.9836,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "detail_flash",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_65_金色散景光斑幕帘横扫_GoldBokehCurtain_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 4.268,
+        "overlay_start_frame_30fps": 128,
+        "overlay_start_frame_60fps": 256,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_08_相机快门闪光_CameraShutter.wav",
+        "sync_peak_sec": 0.13,
+        "trigger_start_sec": 4.788,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 5,
+      "bar": 4,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 12.0,
+      "time_sec": 5.9016,
+      "frame_30fps": 177,
+      "frame_60fps": 354,
+      "shot_duration_sec": 1.9672,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "cta_hold",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_90_奢华黑金菱形光门转场_BlackGoldDiamondGate_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.6,
+        "overlay_start_sec": 5.3016,
+        "overlay_start_frame_30fps": 159,
+        "overlay_start_frame_60fps": 318,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_02_快速挥动转场_FastWhoosh.wav",
+        "sync_peak_sec": 0.48,
+        "trigger_start_sec": 5.4216,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 6,
+      "bar": 5,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 16.0,
+      "time_sec": 7.8688,
+      "frame_30fps": 236,
+      "frame_60fps": 472,
+      "shot_duration_sec": 0.9836,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "hook",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_45_竖屏鎏金粒子星尘横扫_GoldDustSweep_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 7.2188,
+        "overlay_start_frame_30fps": 217,
+        "overlay_start_frame_60fps": 433,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_124_电影转场重低音落地_CinemaDropBoom.wav",
+        "sync_peak_sec": 0.26,
+        "trigger_start_sec": 7.6088,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 7,
+      "bar": 5,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 18.0,
+      "time_sec": 8.8524,
+      "frame_30fps": 266,
+      "frame_60fps": 531,
+      "shot_duration_sec": 1.9672,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "feature",
+      "camera_motion_hint": "pan_left",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_65_金色散景光斑幕帘横扫_GoldBokehCurtain_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 8.2024,
+        "overlay_start_frame_30fps": 246,
+        "overlay_start_frame_60fps": 492,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_06_综艺叮咚提示_BrightDing.wav",
+        "sync_peak_sec": 0.13,
+        "trigger_start_sec": 8.7224,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 8,
+      "bar": 6,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 22.0,
+      "time_sec": 10.8196,
+      "frame_30fps": 325,
+      "frame_60fps": 649,
+      "shot_duration_sec": 0.9836,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "drop",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_03_黑金流光脉冲重击套件_BlackGoldPulseHit_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.683,
+        "overlay_start_sec": 10.1366,
+        "overlay_start_frame_30fps": 304,
+        "overlay_start_frame_60fps": 608,
+        "duration_sec": 1.4
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 9,
+      "bar": 7,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 24.0,
+      "time_sec": 11.8032,
+      "frame_30fps": 354,
+      "frame_60fps": 708,
+      "shot_duration_sec": 0.9836,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "detail_flash",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_45_竖屏鎏金粒子星尘横扫_GoldDustSweep_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 11.1532,
+        "overlay_start_frame_30fps": 335,
+        "overlay_start_frame_60fps": 669,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_02_快速挥动转场_FastWhoosh.wav",
+        "sync_peak_sec": 0.48,
+        "trigger_start_sec": 11.3232,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 10,
+      "bar": 7,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 26.0,
+      "time_sec": 12.7868,
+      "frame_30fps": 384,
+      "frame_60fps": 767,
+      "shot_duration_sec": 0.9836,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "detail_flash",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_65_金色散景光斑幕帘横扫_GoldBokehCurtain_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 12.1368,
+        "overlay_start_frame_30fps": 364,
+        "overlay_start_frame_60fps": 728,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_124_电影转场重低音落地_CinemaDropBoom.wav",
+        "sync_peak_sec": 0.26,
+        "trigger_start_sec": 12.5268,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 11,
+      "bar": 8,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 28.0,
+      "time_sec": 13.7704,
+      "frame_30fps": 413,
+      "frame_60fps": 826,
+      "shot_duration_sec": 1.2295,
+      "shot_duration_beats": 2.5,
+      "shot_energy": "cta_hold",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_90_奢华黑金菱形光门转场_BlackGoldDiamondGate_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.6,
+        "overlay_start_sec": 13.1704,
+        "overlay_start_frame_30fps": 395,
+        "overlay_start_frame_60fps": 790,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_06_综艺叮咚提示_BrightDing.wav",
+        "sync_peak_sec": 0.13,
+        "trigger_start_sec": 13.6404,
+        "gain_db": -10.0
+      }
+    }
+  ]
+}

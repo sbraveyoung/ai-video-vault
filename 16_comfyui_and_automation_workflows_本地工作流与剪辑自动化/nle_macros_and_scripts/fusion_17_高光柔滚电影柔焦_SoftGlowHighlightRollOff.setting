@@ -1,0 +1,48 @@
+{
+	Tools = ordered() {
+		SoftGlowHighlightRollOff = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "RollOffPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "ProMistGlow", Source = "Threshold", Name = "Diffusion Threshold", Default = 0.58 },
+				Input2 = InstanceInput { SourceOp = "ProMistGlow", Source = "XGlowSize", Name = "Soft Diffusion Radius", Default = 22.0 },
+				Input3 = InstanceInput { SourceOp = "HighlightCompress", Source = "Gain", Name = "Highlight Ceiling", Default = 0.94 },
+				Input4 = InstanceInput { SourceOp = "RollOffMix", Source = "Blend", Name = "Black Pro-Mist Blend", Default = 0.42 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "RollOffMix", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				RollOffPipe = PipeRouter {},
+				HighlightCompress = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "RollOffPipe", Source = "Output" },
+						Gain = Input { Value = 0.94 },
+						Lift = Input { Value = 0.012 },
+						Gamma = Input { Value = 1.04 },
+					},
+				},
+				ProMistGlow = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "HighlightCompress", Source = "Output" },
+						Threshold = Input { Value = 0.58 },
+						Gain = Input { Value = 0.92 },
+						XGlowSize = Input { Value = 22.0 },
+						RedScale = Input { Value = 1.04 },
+						GreenScale = Input { Value = 1.00 },
+						BlueScale = Input { Value = 0.94 },
+					},
+				},
+				RollOffMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "HighlightCompress", Source = "Output" },
+						Foreground = Input { SourceOp = "ProMistGlow", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.42 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "SoftGlowHighlightRollOff",
+}

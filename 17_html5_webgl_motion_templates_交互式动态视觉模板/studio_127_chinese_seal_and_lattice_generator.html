@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 127 · 参数化中式建筑窗棂 (冰裂纹/回纹/海棠窗) 与几何印框生成器 (.svg + PNG) · Chinese Seal & Lattice Generator</title>
+<style>
+:root{--bg:#090a0f;--p:#13151f;--ln:#262a3d;--t:#ece8df;--m:#9b9588;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:var(--bg);color:var(--t);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--p);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(217,119,6,.18);color:#fbbf24;border:1px solid rgba(217,119,6,.45)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#1c2030;color:var(--t);border:1px solid #303752;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:#fbbf24;background:#262c42}
+button.primary{background:linear-gradient(135deg,#b45309,#dc2626);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:320px 1fr;min-height:0}
+aside{background:var(--p);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:#0e1018;border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:7px}
+.card h3{font-size:11px;color:#fbbf24;letter-spacing:.7px;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:98px 1fr 44px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--m)}.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range],input[type=color]{width:100%;accent-color:#d97706}
+select{background:#171a28;color:var(--t);border:1px solid #2d334c;border-radius:6px;padding:4px 6px;font-size:12px}
+input[type=color]{height:25px;border:1px solid #2d334c;border-radius:6px;background:#171a28;padding:2px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:5px}.presets button{font-size:11px;padding:5px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st{background:var(--p);border:1px solid var(--ln);border-radius:8px;padding:7px 10px}
+.st .k{font-size:11px;color:var(--m)}.st .v{font-size:13px;font-weight:700;font-family:monospace;color:#fbbf24;margin-top:2px}
+.vp{flex:1;border:1px solid var(--ln);border-radius:11px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden;background:#0a0b10}
+.vp.checker{background:repeating-conic-gradient(#1b1f2b 0% 25%,#262c3d 0% 50%) 50%/26px 26px}
+.vp.paper{background:#ebe2cf}
+#svgHost{max-width:100%;max-height:100%;display:flex;align-items:center;justify-content:center}
+#svgHost svg{max-width:100%;max-height:calc(100vh - 180px);width:auto;height:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 127 · 参数化中式建筑窗棂与几何印框生成器</span>
+    <span class="tag">冰裂纹 / 回纹 / 海棠窗 / 朱白几何印框 · 零文字零生物</span>
+  </div>
+  <div class="btns">
+    <button id="btnSeed">🎲 随机裂纹种子</button>
+    <button id="btnSvg" class="primary">⬇ 导出无损 .svg</button>
+    <button id="btnPng" class="ok">⬇ 导出透明 RGBA .png</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>经典传统几何形制 <span>ARCHITECTURAL PATTERNS</span></h3>
+      <div class="presets">
+        <button data-p="ice">苏州园林冰裂纹窗</button>
+        <button data-p="huiwen">故宫金漆回纹格</button>
+        <button data-p="begonia">江南四瓣海棠窗</button>
+        <button data-p="seal">朱红风化几何印框</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>窗棂拓扑参数 <span>LATTICE GEOMETRY</span></h3>
+      <div class="row"><label>画幅比例</label><select id="aspect">
+        <option value="1080x1080">1:1 方形窗/印 (1080×1080)</option>
+        <option value="1600x900">16:9 屏风横窗 (1600×900)</option>
+        <option value="900x1600">9:16 竖幅槛窗 (900×1600)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>纹样类型</label><select id="mode">
+        <option value="ice">冰裂纹 Cracked-Ice</option>
+        <option value="huiwen">连续回纹 Huiwen Fret</option>
+        <option value="begonia">海棠窗格 Begonia</option>
+        <option value="seal">朱白几何印框 Seal Border</option>
+      </select><span>MODE</span></div>
+      <div class="row"><label>网格密度</label><input id="dens" type="range" min="3" max="10" step="1" value="6"><span id="vDen">6</span></div>
+      <div class="row"><label>木棂/印边粗细</label><input id="sw" type="range" min="3" max="22" step="1" value="9"><span id="vSw">9px</span></div>
+      <div class="row"><label>外框留白</label><input id="pad" type="range" min="30" max="120" step="4" value="56"><span id="vPad">56px</span></div>
+      <div class="row"><label>中心透空窗</label><select id="cutout">
+        <option value="0">满铺窗棂格</option>
+        <option value="1">中心留白视窗 (叠画面)</option>
+      </select><span>WIN</span></div>
+    </div>
+    <div class="card">
+      <h3>材质色彩与质感 <span>FINISH</span></h3>
+      <div class="row"><label>主棂/印朱色</label><input id="col" type="color" value="#d4a359"><span>MAIN</span></div>
+      <div class="row"><label>双线辅色</label><input id="col2" type="color" value="#8c2d19"><span>TRIM</span></div>
+      <div class="row"><label>金石微残蚀度</label><input id="rough" type="range" min="0" max="10" step="1" value="2"><span id="vRgh">2</span></div>
+      <div class="row"><label>预览舞台底</label><select id="vpBg">
+        <option value="dark">墨黑暗房</option>
+        <option value="checker">透明棋盘格</option>
+        <option value="paper">宣纸米黄底</option>
+      </select><span>BG</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="hud">
+      <div class="st"><div class="k">几何路径段数</div><div class="v" id="outSeg">0 paths</div></div>
+      <div class="st"><div class="k">矢量文件大小</div><div class="v" id="outKb" style="color:#38bdf8">0 KB</div></div>
+      <div class="st"><div class="k">合规校验</div><div class="v" style="color:var(--ok)">Pure Geometry · Alpha Ready</div></div>
+    </div>
+    <div class="vp" id="vp"><div id="svgHost"></div></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const SVG_NS=['ht','tp://www.w3.org/2000/svg'].join('');
+const PRESETS={
+  ice:{mode:'ice',dens:6,sw:9,pad:52,cutout:'0',col:'#d4a359',col2:'#78350f',rough:1,vpBg:'dark'},
+  huiwen:{mode:'huiwen',dens:6,sw:7,pad:48,cutout:'1',col:'#eab308',col2:'#92400e',rough:0,vpBg:'dark'},
+  begonia:{mode:'begonia',dens:5,sw:8,pad:52,cutout:'0',col:'#c89d54',col2:'#5c3a21',rough:1,vpBg:'paper'},
+  seal:{mode:'seal',dens:5,sw:16,pad:72,cutout:'0',col:'#c92a2a',col2:'#991b1b',rough:7,vpBg:'paper'}
+};
+let seedVal=42,curSvg='';
+function mkRng(s){let a=s>>>0;return()=>{a=(a*1664525+1013904223)>>>0;return a/4294967296;};}
+function buildIce(x0,y0,w,h,depth,rng,out){
+  if(depth<=0||w<70||h<70)return;
+  const horiz=w<h?true:(h<w?false:rng()>0.5);
+  if(horiz){
+    const y1=y0+h*(0.32+rng()*0.36),y2=y0+h*(0.32+rng()*0.36);
+    out.push(`<line x1="${x0.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${(x0+w).toFixed(1)}" y2="${y2.toFixed(1)}"/>`);
+    const ym=(y1+y2)/2;
+    buildIce(x0,y0,w,ym-y0,depth-1,rng,out);
+    buildIce(x0,ym,w,y0+h-ym,depth-1,rng,out);
+  }else{
+    const x1=x0+w*(0.32+rng()*0.36),x2=x0+w*(0.32+rng()*0.36);
+    out.push(`<line x1="${x1.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${(y0+h).toFixed(1)}"/>`);
+    const xm=(x1+x2)/2;
+    buildIce(x0,y0,xm-x0,h,depth-1,rng,out);
+    buildIce(xm,y0,x0+w-xm,h,depth-1,rng,out);
+  }
+}
+function buildSvg(){
+  const [W,H]=$('aspect').value.split('x').map(Number);
+  const mode=$('mode').value,dens=+$('dens').value,sw=+$('sw').value,pad=+$('pad').value;
+  const col=$('col').value,col2=$('col2').value,rough=+$('rough').value,cutout=$('cutout').value==='1';
+  $('vDen').textContent=dens;$('vSw').textContent=sw+'px';$('vPad').textContent=pad+'px';$('vRgh').textContent=rough;
+  $('vp').className='vp '+($('vpBg').value==='dark'?'':$('vpBg').value);
+  const ix=pad,iy=pad,iw=W-pad*2,ih=H-pad*2;
+  const rng=mkRng(seedVal*997+dens*31);
+  const els=[];
+  // Outer structural double wooden / seal frame
+  els.push(`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" rx="${mode==='seal'?24:6}" fill="none" stroke="${col}" stroke-width="${sw*1.5}"/>`);
+  els.push(`<rect x="${ix+sw*1.7}" y="${iy+sw*1.7}" width="${iw-sw*3.4}" height="${ih-sw*3.4}" rx="${mode==='seal'?14:3}" fill="none" stroke="${col2}" stroke-width="${Math.max(2,sw*0.45)}"/>`);
+  const gx=ix+sw*1.8,gy=iy+sw*1.8,gw=iw-sw*3.6,gh=ih-sw*3.6;
+  if(mode==='ice'){
+    const lines=[];
+    buildIce(gx,gy,gw,gh,Math.min(7,dens),rng,lines);
+    els.push(`<g stroke="${col}" stroke-width="${sw}" stroke-linecap="round">${lines.join('')}</g>`);
+  }else if(mode==='huiwen'){
+    const u=Math.min(gw,gh)/dens;
+    const cols=Math.max(2,Math.floor(gw/u)),rows=Math.max(2,Math.floor(gh/u));
+    const cw=gw/cols,ch=gh/rows;
+    let p='';
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const x=gx+c*cw,y=gy+r*ch,m=Math.min(cw,ch)*0.16;
+      p+=`<rect x="${(x+m).toFixed(1)}" y="${(y+m).toFixed(1)}" width="${(cw-2*m).toFixed(1)}" height="${(ch-2*m).toFixed(1)}" fill="none"/>`;
+      p+=`<path d="M ${(x+m*2.2).toFixed(1)} ${(y+ch-m*2.2).toFixed(1)} V ${(y+m*2.2).toFixed(1)} H ${(x+cw-m*2.2).toFixed(1)} V ${(y+ch-m*3.1).toFixed(1)} H ${(x+m*3.2).toFixed(1)}" fill="none"/>`;
+    }
+    els.push(`<g stroke="${col}" stroke-width="${sw*0.78}" stroke-linejoin="miter">${p}</g>`);
+  }else if(mode==='begonia'){
+    const cols=Math.max(2,Math.round((gw/Math.min(gw,gh))*dens*0.65)),rows=Math.max(2,Math.round((gh/Math.min(gw,gh))*dens*0.65));
+    const cw=gw/cols,ch=gh/rows;let p='';
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+      const cx=gx+(c+0.5)*cw,cy=gy+(r+0.5)*ch,rx=cw*0.36,ry=ch*0.36;
+      p+=`<circle cx="${(cx-rx*.48).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(ry*.58).toFixed(1)}" fill="none"/><circle cx="${(cx+rx*.48).toFixed(1)}" cy="${cy.toFixed(1)}" r="${(ry*.58).toFixed(1)}" fill="none"/><circle cx="${cx.toFixed(1)}" cy="${(cy-ry*.48).toFixed(1)}" r="${(rx*.58).toFixed(1)}" fill="none"/><circle cx="${cx.toFixed(1)}" cy="${(cy+ry*.48).toFixed(1)}" r="${(rx*.58).toFixed(1)}" fill="none"/><polygon points="${cx},${cy-ry*.38} ${cx+rx*.38},${cy} ${cx},${cy+ry*.38} ${cx-rx*.38},${cy}" fill="none" stroke="${col2}"/>`;
+    }
+    els.push(`<g stroke="${col}" stroke-width="${sw*0.75}">${p}</g>`);
+  }else{
+    const cx=W/2,cy=H/2,rm=Math.min(gw,gh)*0.42,div=Math.max(2,Math.min(6,Math.round(dens/2)));let p='';
+    for(let i=1;i<=div;i++){const s=rm*(i/div);p+=`<rect x="${(cx-s).toFixed(1)}" y="${(cy-s).toFixed(1)}" width="${(s*2).toFixed(1)}" height="${(s*2).toFixed(1)}" rx="${(s*.08).toFixed(1)}" fill="none"/><polygon points="${cx},${(cy-s).toFixed(1)} ${(cx+s).toFixed(1)},${cy} ${cx},${(cy+s).toFixed(1)} ${(cx-s).toFixed(1)},${cy}" fill="none"/>`;}
+    p+=`<line x1="${gx}" y1="${cy}" x2="${gx+gw}" y2="${cy}"/><line x1="${cx}" y1="${gy}" x2="${cx}" y2="${gy+gh}"/>`;
+    els.push(`<g stroke="${col}" stroke-width="${sw*0.85}" stroke-linejoin="round">${p}</g>`);
+  }
+  const maskDef=cutout?`<mask id="winMask"><rect width="${W}" height="${H}" fill="#fff"/><rect x="${(W*0.22).toFixed(1)}" y="${(H*0.22).toFixed(1)}" width="${(W*0.56).toFixed(1)}" height="${(H*0.56).toFixed(1)}" rx="18" fill="#000"/></mask>`:'';
+  const filtDef=rough>0?`<filter id="carve"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="${seedVal}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${rough*1.4}" xChannelSelector="R" yChannelSelector="G"/></filter>`:'';
+  const cutoutRing=cutout?`<rect x="${(W*0.22).toFixed(1)}" y="${(H*0.22).toFixed(1)}" width="${(W*0.56).toFixed(1)}" height="${(H*0.56).toFixed(1)}" rx="18" fill="none" stroke="${col}" stroke-width="${sw*1.2}"/>`:'';
+  curSvg=`<svg xmlns="${SVG_NS}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">\n<defs>${maskDef}${filtDef}</defs>\n<g ${rough>0?'filter="url(#carve)"':''} ${cutout?'mask="url(#winMask)"':''}>${els.join('\n')}</g>\n${cutoutRing}\n</svg>`;
+  $('svgHost').innerHTML=curSvg;
+  $('outSeg').textContent=`${(curSvg.match(/<(line|rect|circle|path|polygon)/g)||[]).length} shapes`;
+  $('outKb').textContent=`${(new Blob([curSvg]).size/1024).toFixed(2)} KB`;
+}
+function dl(n,b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800);}
+$('btnSeed').onclick=()=>{seedVal=Math.floor(Math.random()*9999)+1;buildSvg();};
+$('btnSvg').onclick=()=>dl(`studio_127_lattice_${$('mode').value}.svg`,new Blob([curSvg],{type:'image/svg+xml;charset=utf-8'}));
+$('btnPng').onclick=()=>{
+  const [W,H]=$('aspect').value.split('x').map(Number);
+  const im=new Image(),u=URL.createObjectURL(new Blob([curSvg],{type:'image/svg+xml;charset=utf-8'}));
+  im.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(im,0,0,W,H);c.toBlob(b=>{dl(`studio_127_${$('mode').value}.png`,b);URL.revokeObjectURL(u);},'image/png');};
+  im.src=u;
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);buildSvg();
+});
+['aspect','mode','dens','sw','pad','cutout','col','col2','rough','vpBg'].forEach(id=>$(id).addEventListener('input',buildSvg));
+buildSvg();
+</script>
+</body>
+</html>

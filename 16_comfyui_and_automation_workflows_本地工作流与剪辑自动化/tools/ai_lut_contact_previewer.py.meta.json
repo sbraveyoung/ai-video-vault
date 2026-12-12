@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_tool_ai_lut_contact_previewer",
+  "file_name": "ai_lut_contact_previewer.py",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/ai_lut_contact_previewer.py",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Python AI 剪辑自动化 CLI 工具 `ai_lut_contact_previewer.py`：利用 FFmpeg lut3d 与 Pillow 网格将任意图片或视频帧批量套用多款 06_ .cube 3D LUT，输出带标签的 3x3 / 4x4 调色对比联系表。",
+  "summary_en": "Python AI-editing automation CLI (ai_lut_contact_previewer.py): Render a labeled 3x3 or 4x4 contact sheet comparing multiple 06_ .cube 3D LUTs on any image or video frame via FFmpeg lut3d and Pillow.",
+  "ai_director_notes_zh": "核心函数：load_font, parse_grid, extract_base_frame, apply_lut, discover_luts, build_contact_sheet, parse_args, main；CLI 参数：--input, --output, --lut-dir, --luts, --pattern, --grid, --tile-width, --intensity, --timestamp, --no-raw, --ffmpeg, --dry-run。支持 --help 与 --dry-run，可直接由 AI Agent 命令行批量调度。",
+  "when_to_use_zh": "开片定调阶段需要横向直观对比多款电影感 .cube 3D LUT 在实际画面上的色彩表现时调用。",
+  "avoid_when_zh": "执行批量写入前建议先加 `--dry-run` 预检参数与路径，避免覆盖原始母带文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "AI剪辑自动化", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号", "知识中视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/ai_lut_contact_previewer.py' --help  # Key flags: --input --output --lut-dir --luts --pattern --grid"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8226,
+    "line_count": 212,
+    "docstring_summary": "Render a 3x3 or 4x4 labeled contact sheet comparing multiple 06_ .cube 3D LUTs via FFmpeg lut3d + PIL.",
+    "cli_flags": [
+      "--input",
+      "--output",
+      "--lut-dir",
+      "--luts",
+      "--pattern",
+      "--grid",
+      "--tile-width",
+      "--intensity",
+      "--timestamp",
+      "--no-raw",
+      "--ffmpeg",
+      "--dry-run"
+    ],
+    "top_functions": ["load_font", "parse_grid", "extract_base_frame", "apply_lut", "discover_luts", "build_contact_sheet", "parse_args", "main"]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_68",
+  "file_name": "ffpreset_68_multi_aspect_batch_delivery_encoder.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_68_multi_aspect_batch_delivery_encoder.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「全平台多画幅 16:9 / 9:16 / 1:1 单遍并行母带分发管线」（ffpreset_68_multi_aspect_batch_delivery_encoder.sh）：单次解码经 split=3 并行渲染输出 16:9 (1920×1080)、9:16 (1080×1920，支持居中裁切或柔焦铺底) 与 1:1 (1080×1080) 三规格全平台母带，统一 BT.709 TV +faststart。 用法：`./ffpreset_68_multi_aspect_batch_delivery_encoder.sh <input.mp4> <output_dir> [base_name]`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Multi-Aspect 16:9 -> 16:9 + 9:16 + 1:1 Batch Delivery Encoder' (ffpreset_68_multi_aspect_batch_delivery_encoder.sh): Single-decode split=3 batch encoder simultaneously delivering 16:9 (1920x1080), 9:16 (1080x1920, crop or blurpad), and 1:1 (1080x1080) BT.709 TV H.264 High +faststart masters. Usage: ./ffpreset_68_multi_aspect_batch_delivery_encoder.sh <input.mp4> <output_dir> [base_name].",
+  "ai_director_notes_zh": "纯内置 macOS FFmpeg 9.0.1 滤镜链（split, scale, crop, gblur, eq, overlay, setsar, setparams, format），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, VERT_MODE, CRF, PRESET），已实测通过并输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「全平台多画幅 16:9 / 9:16 / 1:1 单遍并行母带分发管线」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["高效批量", "全平台合规", "一源三出"],
+  "scene_tags": [
+    "B站抖音小红书同步分发",
+    "成片终极打包",
+    "自动化发布流水线",
+    "多画幅分发",
+    "单遍并行编码",
+    "全平台母带",
+    "16:9转9:16与1:1",
+    "multi-aspect",
+    "batch-delivery",
+    "split-encode",
+    "cross-platform"
+  ],
+  "genre_fit": ["全平台发布", "商业投放", "批量成片交付"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_68_multi_aspect_batch_delivery_encoder.sh' # ./ffpreset_68_multi_aspect_batch_delivery_encoder.sh <input.mp4> <output_dir> [base_name]"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2785,
+    "line_count": 55,
+    "description": "Multi-Aspect 16:9 -> 16:9 + 9:16 + 1:1 Batch Delivery Encoder (全平台多画幅 16:9 / 9:16 / 1:1 单遍并行母带分发管线)",
+    "cli_usage": "./ffpreset_68_multi_aspect_batch_delivery_encoder.sh <input.mp4> <output_dir> [base_name]",
+    "env_overrides": ["FFMPEG_BIN", "VERT_MODE", "CRF", "PRESET"],
+    "ffmpeg_filters": ["split", "scale", "crop", "gblur", "eq", "overlay", "setsar", "setparams", "format"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

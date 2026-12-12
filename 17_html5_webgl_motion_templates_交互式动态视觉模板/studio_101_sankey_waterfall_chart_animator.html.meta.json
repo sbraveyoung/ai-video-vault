@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_101",
+  "file_name": "studio_101_sankey_waterfall_chart_animator.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_101_sankey_waterfall_chart_animator.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 交互式视觉工作室《Studio 101 · 财经瀑布图与桑基流向动效生成台 · Waterfall & Sankey Animator》：财经瀑布利润桥（Waterfall Bridge）与多列桑基资金流（Sankey Flow）动效图表动画台，支持实时编辑 JSON 数据、深海暗底与透明通道双模式及 60fps WebM/PNG 导出。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 101 · 财经瀑布图与桑基流向动效生成台 · Waterfall & Sankey Animator): Interactive financial waterfall profit-bridge and 3-column Sankey flow explainer chart animator with live editable JSON data, dark or transparent alpha modes and 60fps WebM/PNG export.",
+  "ai_director_notes_zh": "内置 6 个调参控件与 8 个操作按钮（如：利润桥瀑布图, 营收拆解桑基流, 流量转化桑基流, 重播动画, 导出 JSON, 导出 PNG），支持 Animated 60fps WebM, Chart PNG Snapshot, Chart Data JSON。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 101 · 财经瀑布图与桑基流向动效生成台 · Waterfall & Sankey Animator」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["数据可视化", "专业财经", "零CDN离线"],
+  "scene_tags": ["利润桥拆解", "资金流桑基图", "科普信息图"],
+  "genre_fit": ["财经解说", "商业分析", "知识科普"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_101_sankey_waterfall_chart_animator.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13707,
+    "line_count": 210,
+    "html_title": "Studio 101 · 财经瀑布图与桑基流向动效生成台 · Waterfall & Sankey Animator",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 6,
+    "button_count": 8,
+    "sample_buttons": ["利润桥瀑布图", "营收拆解桑基流", "流量转化桑基流", "重播动画", "导出 JSON", "导出 PNG", "录制 WebM", "应用数据并重播"],
+    "export_capabilities": ["Animated 60fps WebM", "Chart PNG Snapshot", "Chart Data JSON"]
+  }
+}

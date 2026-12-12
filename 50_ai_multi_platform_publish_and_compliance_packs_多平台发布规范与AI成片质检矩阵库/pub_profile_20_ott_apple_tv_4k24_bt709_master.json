@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "pub_profile_20_ott_apple_tv_4k24_bt709_master",
+  "platform": "ott_apple_tv",
+  "platform_zh": "Apple TV / OTT 4K24 母版",
+  "title_zh": "Apple TV / 商业 OTT 4K24 10-bit BT.709 广电响度母版",
+  "title_en": "Apple TV & Commercial OTT 4K24 10-bit BT.709 Broadcast Master",
+  "use_case_zh": "Apple TV、海外 OTT、客厅大屏纪录片与品牌微电影 4K24 10-bit HEVC 交付",
+  "use_case_en": "4K24 10-bit HEVC living-room OTT delivery compliant with ATSC A/85 (-24 LKFS / -2 dBTP)",
+  "resolution": {
+    "width": 3840,
+    "height": 2160,
+    "aspect_ratio": "16:9"
+  },
+  "fps": 24,
+  "fps_mode": "cfr",
+  "container": "mp4",
+  "faststart": true,
+  "codec": "hevc",
+  "encoder": "libx265",
+  "codec_profile": "main10",
+  "codec_level": "5.1",
+  "pix_fmt": "yuv420p10le",
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_trc": "bt709",
+  "color_range": "tv",
+  "rate_control": {
+    "mode": "crf_capped_vbv",
+    "crf": 16,
+    "preset": "medium"
+  },
+  "target_video_bitrate_kbps": 35000,
+  "maxrate_kbps": 50000,
+  "bufsize_kbps": 100000,
+  "gop": {
+    "keyint_frames": 48,
+    "min_keyint_frames": 24,
+    "keyint_sec": 2.0,
+    "closed_gop": true,
+    "bframes": 4
+  },
+  "audio_codec": "aac",
+  "audio_profile": "LC",
+  "audio_sr_hz": 48000,
+  "audio_channels": 2,
+  "audio_bitrate_kbps": 320,
+  "target_lufs": -24.0,
+  "lufs_tolerance_lu": 0.5,
+  "true_peak_dbtp": -2.0,
+  "lra_max_lu": 15,
+  "min_duration_sec": 10,
+  "max_duration_sec": 14400,
+  "max_file_size_mb": 65536,
+  "active_image_bbox_px": null,
+  "ui_safe_bbox_px": [
+    192,
+    108,
+    3456,
+    1944
+  ],
+  "ui_danger_zones_px": [
+    {
+      "label": "tv_overscan_title_margin",
+      "bbox": [
+        0,
+        0,
+        3840,
+        108
+      ]
+    },
+    {
+      "label": "tv_bottom_overscan_margin",
+      "bbox": [
+        0,
+        2052,
+        3840,
+        108
+      ]
+    }
+  ],
+  "safezone_guide_assets": [
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_11_电视广电16比9动作与字幕安全框_BroadcastTitleActionSafe_16x9.png"
+  ],
+  "cover_spec": {
+    "width": 3840,
+    "height": 2160,
+    "aspect_ratio": "16:9",
+    "format": "jpg",
+    "max_kb": 8192,
+    "title_safe_bbox_px": [
+      384,
+      216,
+      3072,
+      1728
+    ],
+    "secondary_crops": [],
+    "frame_template_assets": [
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_15_院线电影宽银幕双黑边质感框_CinemaLetterbox_16x9.png",
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_44_纪录片哑光板岩暗角边框_DocumentaryMatteSlate_16x9.png"
+    ],
+    "min_title_px": 96
+  },
+  "subtitle_policy": {
+    "preferred": "soft_webvtt_or_ttml_textless_master",
+    "font_px": 84,
+    "max_chars_per_line_zh": 20,
+    "max_lines": 2,
+    "baseline_y_px": 1944,
+    "outline_px": 3,
+    "notes_zh": "OTT 母版画面保持无字洁净（Textless），多语种字幕通过独立 WebVTT/TTML/SRT 侧车交付。"
+  },
+  "title_spec": {
+    "max_chars_zh": 60,
+    "max_chars_en": 100,
+    "max_hashtags": 0,
+    "recommended_chars_zh": 20
+  },
+  "chapter_spec": {
+    "supported": true,
+    "format": "HH:MM:SS.mmm Title",
+    "first_timestamp": "00:00:00.000",
+    "min_chapters": 2,
+    "min_chapter_sec": 30,
+    "notes_zh": "支持 MP4 章节元数据轨与外部章节清单，首章从 00:00:00.000 开始。"
+  },
+  "qc_thresholds": {
+    "bitrate_ceiling_kbps": 65000,
+    "bitrate_floor_kbps": 14000,
+    "fps_tolerance": 0.02,
+    "max_keyint_sec": 2.15,
+    "require_faststart": true,
+    "require_bt709_tv": true,
+    "reject_full_range_yuvj": true
+  },
+  "compliance": {
+    "contains_people_allowed": false,
+    "contains_vocals_in_library_assets": false,
+    "zero_copyright_audio_required": true,
+    "no_fake_brand_or_efficacy_claims": true,
+    "ai_generated_label_required": false
+  },
+  "ffmpeg_args": [
+    "-c:v",
+    "libx265",
+    "-profile:v",
+    "main10",
+    "-preset",
+    "medium",
+    "-crf",
+    "16",
+    "-maxrate",
+    "50000k",
+    "-bufsize",
+    "100000k",
+    "-x265-params",
+    "keyint=48:min-keyint=24:bframes=4:aq-mode=3:sao=0:colorprim=bt709:transfer=bt709:colormatrix=bt709:range=limited:log-level=error",
+    "-tag:v",
+    "hvc1",
+    "-pix_fmt",
+    "yuv420p10le",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-colorspace",
+    "bt709",
+    "-color_range",
+    "tv",
+    "-r",
+    "24",
+    "-fps_mode",
+    "cfr",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "320k",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    "-movflags",
+    "+faststart"
+  ],
+  "ffmpeg_vf_reference": "scale=3840:2160:force_original_aspect_ratio=increase:flags=lanczos,crop=3840:2160,setsar=1,fps=24,format=yuv420p10le,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+  "ffmpeg_af_single_pass_reference": "loudnorm=I=-24.0:TP=-2.0:LRA=15,aresample=48000",
+  "ffmpeg_cmd_example": "/opt/homebrew/bin/ffmpeg -y -i master_4k24.mov -vf \"scale=3840:2160:force_original_aspect_ratio=increase:flags=lanczos,crop=3840:2160,setsar=1,fps=24,format=yuv420p10le,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709\" -af \"loudnorm=I=-24.0:TP=-2.0:LRA=15,aresample=48000\" -c:v libx265 -profile:v main10 -preset medium -crf 16 -maxrate 50000k -bufsize 100000k -x265-params keyint=48:min-keyint=24:bframes=4:aq-mode=3:sao=0:colorprim=bt709:transfer=bt709:colormatrix=bt709:range=limited:log-level=error -tag:v hvc1 -pix_fmt yuv420p10le -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -r 24 -fps_mode cfr -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart out_ott_apple_tv_4k24_bt709_master.mp4",
+  "notes_zh": "严格对齐 ATSC A/85 与 ITU-R BS.1770-4（-24.0 ±0.5 LKFS / <= -2.0 dBTP）；hvc1 标签确保 Apple 生态硬件直解。",
+  "notes_en": "Strictly aligned to ATSC A/85 & BS.1770-4 (-24.0 +/-0.5 LKFS, <= -2.0 dBTP) with hvc1 tag for Apple hardware decode.",
+  "disclaimer_zh": "平台规则动态调整：本档为本库内部交付基线（2026-12 复核），上传前以平台官方交付规范实时说明为准；本文件不代表任何平台官方背书。",
+  "disclaimer_en": "House delivery baseline (reviewed 2026-12). Platform specs change; always confirm against official OTT delivery specs. Not endorsed by any platform."
+}

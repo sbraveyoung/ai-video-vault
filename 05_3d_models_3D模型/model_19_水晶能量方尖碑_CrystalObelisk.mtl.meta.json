@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "model_19_mtl",
+  "file_name": "model_19_水晶能量方尖碑_CrystalObelisk.mtl",
+  "relative_path": "05_3d_models_3D模型/model_19_水晶能量方尖碑_CrystalObelisk.mtl",
+  "category": "05_3d_models_3D模型",
+  "subcategory": "wavefront_mtl_material",
+  "asset_type": "model_3d_mtl",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "Wavefront MTL 材质定义文件「水晶能量方尖碑」（隶属主包 model_19_水晶能量方尖碑_CrystalObelisk.glb），内含 1 个材质槽（漫反射主色 #E0D9CC），供同目录 OBJ 网格加载。",
+  "summary_en": "Wavefront MTL material library for 'Crystal Obelisk' (1 materials; paired with model_19_水晶能量方尖碑_CrystalObelisk.obj and primary GLB 05_3d_models_3D模型/model_19_水晶能量方尖碑_CrystalObelisk.glb).",
+  "ai_director_notes_zh": "作为 model_19_水晶能量方尖碑_CrystalObelisk.obj 的配套材质说明文件，须与 OBJ 保持同级相对路径；若只需单文件即插即用请直接使用 05_3d_models_3D模型/model_19_水晶能量方尖碑_CrystalObelisk.glb。",
+  "when_to_use_zh": "导入 model_19_水晶能量方尖碑_CrystalObelisk.obj 到 Blender/C4D/Maya 时自动随同加载以还原「水晶能量方尖碑」表面配色与高光参数。",
+  "avoid_when_zh": "不可独立渲染，也不应重命名（需与 OBJ 内 mtllib 字段严格一致）。",
+  "avoid_tags": [],
+  "narrative_role": "3d_material_companion",
+  "mood_tags": ["高能爆发", "冲突激烈", "燃向热血", "强冲击力"],
+  "scene_tags": ["高潮反转", "动作对决", "情绪爆发", "预告片剪辑"],
+  "genre_fit": ["wechat_mid_16x9", "universal_overlay_1x1", "short_drama_9x16", "action_trailer", "douyin_short", "gaming_montage"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "3d_scene_import",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 4 -i \"05_3d_models_3D模型/model_19_水晶能量方尖碑_CrystalObelisk_preview.png\" -vf \"scale=1080:1080,zoompan=z='min(zoom+0.0012,1.15)':d=120:s=1080x1080:fps=30,format=yuv420p\" -c:v libx264 out_3d_showcase.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 125,
+    "primary_bundle_glb": "05_3d_models_3D模型/model_19_水晶能量方尖碑_CrystalObelisk.glb",
+    "mtl_material_count": 1,
+    "mtl_material_names": ["model_19_水晶能量方尖碑_CrystalObelisk_mat"],
+    "mtl_diffuse_hex_colors": ["#E0D9CC"],
+    "vertex_count": 1984,
+    "triangle_count": 2128,
+    "mesh_count": 1,
+    "material_count": 1,
+    "bbox_min": [-0.96, -0.92, -0.96],
+    "bbox_max": [0.96, 1.32, 0.96],
+    "companion_files": {
+      "glb": "05_3d_models_3D模型/model_19_水晶能量方尖碑_CrystalObelisk.glb",
+      "obj": "05_3d_models_3D模型/model_19_水晶能量方尖碑_CrystalObelisk.obj",
+      "mtl": "05_3d_models_3D模型/model_19_水晶能量方尖碑_CrystalObelisk.mtl",
+      "preview_png": "05_3d_models_3D模型/model_19_水晶能量方尖碑_CrystalObelisk_preview.png"
+    }
+  }
+}

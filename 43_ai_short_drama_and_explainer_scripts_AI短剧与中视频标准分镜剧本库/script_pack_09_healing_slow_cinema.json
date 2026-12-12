@@ -1,0 +1,3242 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "script_pack_09_healing_slow_cinema",
+  "category": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库",
+  "genre_slug": "healing_slow_cinema_essay",
+  "genre_zh": "治愈系视觉散文与慢电影",
+  "genre_en": "Healing Visual Essays & Slow Cinema",
+  "aspect_ratio": "16:9",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "compiler_compatibility": {
+    "timeline_renderer": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py",
+    "timeline_schema": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/schemas/timeline_edit_schema.json",
+    "schema_version": "1.0"
+  },
+  "default_score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+  "episode_count": 4,
+  "total_shot_count": 40,
+  "total_duration_sec": 360.0,
+  "episodes": [
+    {
+      "episode_id": "script_33",
+      "script_number": 33,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_33_healing_essay_letters_never_sent_autumn_rain.md",
+      "title_en": "Letters Never Sent in Autumn Rain",
+      "title_zh": "秋雨中未寄出的信",
+      "logline_zh": "献给成年人的一封秋日视觉散文——我们这一生写过许多话，有些郑重封进信封却终究留在抽屉里，有些在秋雨落满枫叶谷的傍晚才真正与自己和解。全片坚持 `8–10 秒` 长镜头留白、零急促转场与零喧哗音效，以焦糖暖棕胶片调色与轻柔钢琴弦乐，营造可反复循环聆听的治愈慢电影质感。",
+      "logline_en": "A slow-cinema autumn meditation on unspoken words—the letters folded neatly yet never mailed, softened over time by rain, maple valleys, and evening wetlands. Built around unhurried `8–10s` breathing holds, gentle 35mm daylight grain, and muted-drum piano stems that let silence speak between voiceover stanzas.",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "total_duration_sec": 88.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_13_秋日暖棕焦糖胶片_AutumnCaramel.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_16_日系富士清新胶片_FujiPro400H.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4",
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_12_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_16x9_4s.mp4"
+        ],
+        "film_gate_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_12_院线239圆角放映机遮幅_Cinema239RoundedMask_16x9.png"
+        ],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_14_浪漫旅拍柔光手写风_16x9.ass",
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+        "score_suite_id": "score_04_emotional_piano_strings",
+        "bpm": 75,
+        "musical_key": "C",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_31_sunlit_art_loft_studio_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 9.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 9.0,
+            "end_sec": 18.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 18.0,
+            "end_sec": 27.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 27.0,
+            "end_sec": 36.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 36.0,
+            "end_sec": 45.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 45.0,
+            "end_sec": 54.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 54.0,
+            "end_sec": 63.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 63.0,
+            "end_sec": 73.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 73.0,
+            "end_sec": 81.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 81.5,
+            "end_sec": 88.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 1.8,
+          "end_sec": 8.0,
+          "direction": "Soft, unhurried essay voice",
+          "script_line_zh": "每年第一场秋雨落下来的时候，总会想起抽屉最深处那几封贴好邮票、却一直没有投进邮筒的信。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 10.2,
+          "end_sec": 17.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "年轻时以为，所有告别都必须有一个郑重其事的句号，于是反复修改开头，却越写越不知如何落款。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 19.2,
+          "end_sec": 25.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "后来才慢慢明白，很多情绪在落笔的那一刻就已经完成了它的使命，并不一定需要另一个人的回音。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 28.0,
+          "end_sec": 33.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "它们像一只只折好的纸船，顺着细雨飘向记不清名字的远方。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 37.2,
+          "end_sec": 43.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "那些当年急着想解释清楚的误会，隔着几场春夏秋冬回头再看，竟轻得像水面上一层薄雾。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 46.2,
+          "end_sec": 52.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "雨停后的房间格外明亮。你拉开窗帘，发现风已经替你把潮湿的旧纸吹干了。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 55.2,
+          "end_sec": 61.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "未曾寄出的信并没有白写——它们安静地替你保存着那个曾经认真爱过、认真犹豫过的自己。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 64.2,
+          "end_sec": 71.6,
+          "direction": "Warm emotional release",
+          "script_line_zh": "成长也许就是学会与未完成的遗憾温柔并肩，不必把每一段路都走回起点，也能安心走向下一个晴天。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 74.2,
+          "end_sec": 80.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "愿你今秋所遇的每一阵风，都有恰到好处的暖意。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 9.0,
+          "duration_sec": 9.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_10_秋日红叶山谷晨光溪流_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Unhurried loop over autumn red leaves & gentle morning creek",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_20_暖调生活奶油圆角标_WarmCreamRoundedBadge_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 1.8,
+            "end_sec": 8.0,
+            "direction": "Soft, unhurried essay voice",
+            "script_line_zh": "每年第一场秋雨落下来的时候，总会想起抽屉最深处那几封贴好邮票、却一直没有投进邮筒的信。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 9.0,
+          "end_sec": 18.0,
+          "duration_sec": 9.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_111_秋日红叶丁达尔微尘光柱_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+          "framing_notes": "Loop sunbeams slicing through crimson autumn foliage & drifting dust motes",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 10.2,
+            "end_sec": 17.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "年轻时以为，所有告别都必须有一个郑重其事的句号，于是反复修改开头，却越写越不知如何落款。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 18.0,
+          "end_sec": 27.0,
+          "duration_sec": 9.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_09_江南烟雨石桥流云细雨_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Loop mist drifting slowly over wet stone arch bridge",
+          "transition_path": "03_transitions_视频转场/trans_110_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_16x9.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 19.2,
+            "end_sec": 25.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "后来才慢慢明白，很多情绪在落笔的那一刻就已经完成了它的使命，并不一定需要另一个人的回音。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 27.0,
+          "end_sec": 36.0,
+          "duration_sec": 9.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_30_folded_paper_boat_dark_water_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Meditative float above small paper boat resting on quiet dark rain water",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 28.0,
+            "end_sec": 33.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "它们像一只只折好的纸船，顺着细雨飘向记不清名字的远方。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 36.0,
+          "end_sec": 45.0,
+          "duration_sec": 9.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_66_江南烟雨石桥水墨飞白_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+          "framing_notes": "Loop monochrome ink-wash rain stillness",
+          "transition_path": "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 37.2,
+            "end_sec": 43.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "那些当年急着想解释清楚的误会，隔着几场春夏秋冬回头再看，竟轻得像水面上一层薄雾。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 45.0,
+          "end_sec": 54.0,
+          "duration_sec": 9.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_31_sunlit_art_loft_studio_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Sunbeams breaking softly across quiet empty loft studio after rain",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 46.2,
+            "end_sec": 52.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "雨停后的房间格外明亮。你拉开窗帘，发现风已经替你把潮湿的旧纸吹干了。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 54.0,
+          "end_sec": 63.0,
+          "duration_sec": 9.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_18_阳光白纱客厅柔光粒子_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Loop white linen curtains billowing softly with floating dust motes",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 55.2,
+            "end_sec": 61.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "未曾寄出的信并没有白写——它们安静地替你保存着那个曾经认真爱过、认真犹豫过的自己。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 63.0,
+          "end_sec": 73.0,
+          "duration_sec": 10.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_50_黄昏雨后湿地金色光束_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Loop golden post-rain sun rays piercing wetland mist",
+          "transition_path": null,
+          "overlay_paths": [
+            "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_12_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 64.2,
+            "end_sec": 71.6,
+            "direction": "Warm emotional release",
+            "script_line_zh": "成长也许就是学会与未完成的遗憾温柔并肩，不必把每一段路都走回起点，也能安心走向下一个晴天。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 73.0,
+          "end_sec": 81.5,
+          "duration_sec": 8.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_48_金色麦浪田野清晨微尘_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Slow pull-out over sunlit golden autumn field",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 74.2,
+            "end_sec": 80.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "愿你今秋所遇的每一阵风，都有恰到好处的暖意。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 81.5,
+          "end_sec": 88.0,
+          "duration_sec": 6.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Minimalist slow-cinema closing slate (gentle fade to black)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 81.5,
+            "end_sec": 88.0,
+            "direction": "Silent breathing hold — no voiceover",
+            "script_line_zh": ""
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_33",
+        "title_zh": "秋雨中未寄出的信",
+        "title_en": "Letters Never Sent in Autumn Rain",
+        "genre": "healing_slow_cinema_essay",
+        "description_zh": "献给成年人的一封秋日视觉散文——我们这一生写过许多话，有些郑重封进信封却终究留在抽屉里，有些在秋雨落满枫叶谷的傍晚才真正与自己和解。全片坚持 `8–10 秒` 长镜头留白、零急促转场与零喧哗音效，以焦糖暖棕胶片调色与轻柔钢琴弦乐，营造可反复循环聆听的治愈慢电影质感。",
+        "description_en": "A slow-cinema autumn meditation on unspoken words—the letters folded neatly yet never mailed, softened over time by rain, maple valleys, and evening wetlands. Built around unhurried `8–10s` breathing holds, gentle 35mm daylight grain, and muted-drum piano stems that let silence speak between voiceover stanzas.",
+        "canvas": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "aspect_ratio": "16:9"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_13_秋日暖棕焦糖胶片_AutumnCaramel.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "08_broll_videos_动态自然空镜视频/broll_10_秋日红叶山谷晨光溪流_16x9_6s.mp4",
+            "duration": 9.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Unhurried loop over autumn red leaves & gentle morning creek"
+          },
+          {
+            "id": "S02",
+            "path": "08_broll_videos_动态自然空镜视频/broll_111_秋日红叶丁达尔微尘光柱_16x9_6s.mp4",
+            "duration": 9.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop sunbeams slicing through crimson autumn foliage & drifting dust motes",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_110_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_16x9.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S03",
+            "path": "08_broll_videos_动态自然空镜视频/broll_09_江南烟雨石桥流云细雨_16x9_6s.mp4",
+            "duration": 9.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop mist drifting slowly over wet stone arch bridge"
+          },
+          {
+            "id": "S04",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_30_folded_paper_boat_dark_water_16x9.png",
+            "duration": 9.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Meditative float above small paper boat resting on quiet dark rain water",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S05",
+            "path": "08_broll_videos_动态自然空镜视频/broll_66_江南烟雨石桥水墨飞白_16x9_6s.mp4",
+            "duration": 9.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop monochrome ink-wash rain stillness"
+          },
+          {
+            "id": "S06",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_31_sunlit_art_loft_studio_16x9.png",
+            "duration": 9.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Sunbeams breaking softly across quiet empty loft studio after rain"
+          },
+          {
+            "id": "S07",
+            "path": "08_broll_videos_动态自然空镜视频/broll_18_阳光白纱客厅柔光粒子_16x9_6s.mp4",
+            "duration": 9.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop white linen curtains billowing softly with floating dust motes"
+          },
+          {
+            "id": "S08",
+            "path": "08_broll_videos_动态自然空镜视频/broll_50_黄昏雨后湿地金色光束_16x9_6s.mp4",
+            "duration": 10.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop golden post-rain sun rays piercing wetland mist"
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_48_金色麦浪田野清晨微尘_16x9_6s.mp4",
+            "duration": 8.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Slow pull-out over sunlit golden autumn field"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4",
+            "duration": 6.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Minimalist slow-cinema closing slate (gentle fade to black)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_20_暖调生活奶油圆角标_WarmCreamRoundedBadge_16x9.webm",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_12_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 63.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 1.8,
+                "end": 8.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 10.2,
+                "end": 17.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 19.2,
+                "end": 25.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 28.0,
+                "end": 33.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 37.2,
+                "end": 43.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 46.2,
+                "end": 52.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 55.2,
+                "end": 61.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 64.2,
+                "end": 71.6,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 54.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_14_浪漫旅拍柔光手写风_16x9.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 1.8,
+              "end": 8.0,
+              "text": "每年第一场秋雨落下来的时候，总会想起抽屉最深处那几封贴好邮票、却一直没有投进邮筒的信。",
+              "style": "Main"
+            },
+            {
+              "start": 10.2,
+              "end": 17.0,
+              "text": "年轻时以为，所有告别都必须有一个郑重其事的句号，于是反复修改开头，却越写越不知如何落款。",
+              "style": "Main"
+            },
+            {
+              "start": 19.2,
+              "end": 25.8,
+              "text": "后来才慢慢明白，很多情绪在落笔的那一刻就已经完成了它的使命，并不一定需要另一个人的回音。",
+              "style": "Main"
+            },
+            {
+              "start": 28.0,
+              "end": 33.5,
+              "text": "它们像一只只折好的纸船，顺着细雨飘向记不清名字的远方。",
+              "style": "Main"
+            },
+            {
+              "start": 37.2,
+              "end": 43.8,
+              "text": "那些当年急着想解释清楚的误会，隔着几场春夏秋冬回头再看，竟轻得像水面上一层薄雾。",
+              "style": "Main"
+            },
+            {
+              "start": 46.2,
+              "end": 52.8,
+              "text": "雨停后的房间格外明亮。你拉开窗帘，发现风已经替你把潮湿的旧纸吹干了。",
+              "style": "Main"
+            },
+            {
+              "start": 55.2,
+              "end": 61.8,
+              "text": "未曾寄出的信并没有白写——它们安静地替你保存着那个曾经认真爱过、认真犹豫过的自己。",
+              "style": "Main"
+            },
+            {
+              "start": 64.2,
+              "end": 71.6,
+              "text": "成长也许就是学会与未完成的遗憾温柔并肩，不必把每一段路都走回起点，也能安心走向下一个晴天。",
+              "style": "Main"
+            },
+            {
+              "start": 74.2,
+              "end": 80.2,
+              "text": "愿你今秋所遇的每一阵风，都有恰到好处的暖意。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_13_秋日暖棕焦糖胶片_AutumnCaramel.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_16_日系富士清新胶片_FujiPro400H.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_12_院线239圆角放映机遮幅_Cinema239RoundedMask_16x9.png",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_14_浪漫旅拍柔光手写风_16x9.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_31_sunlit_art_loft_studio_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_10_秋日红叶山谷晨光溪流_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_20_暖调生活奶油圆角标_WarmCreamRoundedBadge_16x9.webm",
+        "08_broll_videos_动态自然空镜视频/broll_111_秋日红叶丁达尔微尘光柱_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+        "08_broll_videos_动态自然空镜视频/broll_09_江南烟雨石桥流云细雨_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "03_transitions_视频转场/trans_110_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_16x9.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_30_folded_paper_boat_dark_water_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "08_broll_videos_动态自然空镜视频/broll_66_江南烟雨石桥水墨飞白_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+        "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_31_sunlit_art_loft_studio_16x9.png",
+        "08_broll_videos_动态自然空镜视频/broll_18_阳光白纱客厅柔光粒子_16x9_6s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_50_黄昏雨后湿地金色光束_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_12_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_16x9_4s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_48_金色麦浪田野清晨微尘_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_34",
+      "script_number": 34,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_34_healing_essay_sound_of_boiling_tea_dawn.md",
+      "title_en": "The Sound of Boiling Tea at Dawn",
+      "title_zh": "拂晓煮茶声",
+      "logline_zh": "城市还未醒来的清晨五点半，一壶山泉在炭炉上经历“蟹眼、鱼眼、松风阵阵”三沸。本片以极致克制的听觉留白与东方侘寂美学，串联高山云雾茶园、竹影清晨茶室与水墨山水倒影，把现代人丢失的“清晨二十分钟专注力”重新还给画面与呼吸。",
+      "logline_en": "At 05:30 AM before the city stirs, spring water moves through the classic three boils over charcoal embers. Weaving high-mountain tea terraces, bamboo-shadowed tatami rooms, and ink-mist river reflections with minimalist acoustic stems, this 84-second visual essay restores quiet morning presence.",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "total_duration_sec": 84.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_16_日系富士清新胶片_FujiPro400H.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4"
+        ],
+        "film_gate_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_08_中画幅6x7胶片黑边画框_MediumFormat6x7Rebate_16x9.png"
+        ],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_06_cozy_acoustic_healing.json",
+        "score_suite_id": "score_06_cozy_acoustic_healing",
+        "bpm": 90,
+        "musical_key": "G",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_07_bamboo_tea_pavilion_1.10s.wav"
+        ],
+        "pacing_reference_paths": [
+          "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_09_治愈自然纪录成套配乐包_HealingNatureDocKit.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 9.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 9.0,
+            "end_sec": 18.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 18.0,
+            "end_sec": 26.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 26.5,
+            "end_sec": 35.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 35.0,
+            "end_sec": 43.5,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 43.5,
+            "end_sec": 52.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 52.0,
+            "end_sec": 60.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 60.5,
+            "end_sec": 70.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 70.0,
+            "end_sec": 78.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 78.0,
+            "end_sec": 84.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 1.6,
+          "end_sec": 7.8,
+          "direction": "Calm, intimate voice",
+          "script_line_zh": "每天最安静的二十分钟，不是深夜，而是太阳还没完全跃出山脊的拂晓五点半。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 10.0,
+          "end_sec": 16.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "手机屏幕还暗着，世界尚未开始催促。此时在竹帘边生起一炉微炭，时间便立刻慢了半拍。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 19.0,
+          "end_sec": 25.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "古人煮水听三沸：一沸如鱼目微动，二沸似连珠涌泉，三沸则是松风入耳的温柔哗响。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 27.5,
+          "end_sec": 33.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "盯着细小气泡从壶底一颗颗浮起，比任何冥想指南都更容易把杂念安放回原处。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 36.2,
+          "end_sec": 41.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "滚水冲入素瓷，干卷的茶叶在热气里缓缓舒展成山野原本的模样。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 44.5,
+          "end_sec": 50.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "第一泡去尘，第二泡清香四溢——不必懂得晦涩茶经，只要掌心捧住温热，这一天就已经有了一个稳妥的开头。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 53.0,
+          "end_sec": 59.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "我们总忙着追赶效率，却常常忘记，一壶水急火煮沸反而苦涩，日子也是如此。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 61.6,
+          "end_sec": 68.8,
+          "direction": "Luminous warm resolve",
+          "script_line_zh": "在喧闹扑面而来之前，先为自己煮一盏清茶——把心气沉下来，才能接住整日的晴雨。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 71.0,
+          "end_sec": 77.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "早安。愿今天的一切，都如这杯晨茶般清澈回甘。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 9.0,
+          "duration_sec": 9.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_47_高山茶园云雾缭绕晨风_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+          "framing_notes": "Loop mist curling over emerald high-mountain tea terraces at sunrise",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_20_暖调生活奶油圆角标_WarmCreamRoundedBadge_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 1.6,
+            "end_sec": 7.8,
+            "direction": "Calm, intimate voice",
+            "script_line_zh": "每天最安静的二十分钟，不是深夜，而是太阳还没完全跃出山脊的拂晓五点半。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 9.0,
+          "end_sec": 18.0,
+          "duration_sec": 9.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_17_侘寂茶室竹影温暖晨光_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Loop pale dawn sunlight swaying through bamboo silhouettes across empty wabi-sabi tea room",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 10.0,
+            "end_sec": 16.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "手机屏幕还暗着，世界尚未开始催促。此时在竹帘边生起一炉微炭，时间便立刻慢了半拍。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 18.0,
+          "end_sec": 26.5,
+          "duration_sec": 8.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Warm orange embers breathing quietly beneath dark iron kettle",
+          "transition_path": null,
+          "overlay_paths": [
+            "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_08_中画幅6x7胶片黑边画框_MediumFormat6x7Rebate_16x9.png"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 19.0,
+            "end_sec": 25.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "古人煮水听三沸：一沸如鱼目微动，二沸似连珠涌泉，三沸则是松风入耳的温柔哗响。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 26.5,
+          "end_sec": 35.0,
+          "duration_sec": 8.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_127_深海水下通透上升气泡奇观_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Poetic macro metaphor of crystalline rising bubbles catching morning light",
+          "transition_path": "03_transitions_视频转场/trans_110_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_16x9.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 27.5,
+            "end_sec": 33.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "盯着细小气泡从壶底一颗颗浮起，比任何冥想指南都更容易把杂念安放回原处。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 35.0,
+          "end_sec": 43.5,
+          "duration_sec": 8.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_75_桂林喀斯特山水晨雾倒影_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Loop serene mountain mirror reflections bathed in mist",
+          "transition_path": "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 36.2,
+            "end_sec": 41.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "滚水冲入素瓷，干卷的茶叶在热气里缓缓舒展成山野原本的模样。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 43.5,
+          "end_sec": 52.0,
+          "duration_sec": 8.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_49_水墨青绿淡雾晕染意境_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+          "framing_notes": "Loop soft celadon ink mist evoking tea aroma unfolding in cool air",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 44.5,
+            "end_sec": 50.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "第一泡去尘，第二泡清香四溢——不必懂得晦涩茶经，只要掌心捧住温热，这一天就已经有了一个稳妥的开头。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 52.0,
+          "end_sec": 60.5,
+          "duration_sec": 8.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_17_侘寂茶室竹影温暖晨光_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Return to brighter sunlit bamboo shadows stretching across floor",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 53.0,
+            "end_sec": 59.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "我们总忙着追赶效率，却常常忘记，一壶水急火煮沸反而苦涩，日子也是如此。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 60.5,
+          "end_sec": 70.0,
+          "duration_sec": 9.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_28_梯田云雾日出流云航拍_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Loop golden dawn spilling across cloud-wrapped terraced hills",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 61.6,
+            "end_sec": 68.8,
+            "direction": "Luminous warm resolve",
+            "script_line_zh": "在喧闹扑面而来之前，先为自己煮一盏清茶——把心气沉下来，才能接住整日的晴雨。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 70.0,
+          "end_sec": 78.0,
+          "duration_sec": 8.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_26_川西雪山草甸溪流清风_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Loop crisp alpine brook glistening in morning sun",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 71.0,
+            "end_sec": 77.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "早安。愿今天的一切，都如这杯晨茶般清澈回甘。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 78.0,
+          "end_sec": 84.0,
+          "duration_sec": 6.0,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Clean minimalist outro card (warm fade)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 78.0,
+            "end_sec": 84.0,
+            "direction": "Silent breathing hold — no voiceover",
+            "script_line_zh": ""
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_34",
+        "title_zh": "拂晓煮茶声",
+        "title_en": "The Sound of Boiling Tea at Dawn",
+        "genre": "healing_slow_cinema_essay",
+        "description_zh": "城市还未醒来的清晨五点半，一壶山泉在炭炉上经历“蟹眼、鱼眼、松风阵阵”三沸。本片以极致克制的听觉留白与东方侘寂美学，串联高山云雾茶园、竹影清晨茶室与水墨山水倒影，把现代人丢失的“清晨二十分钟专注力”重新还给画面与呼吸。",
+        "description_en": "At 05:30 AM before the city stirs, spring water moves through the classic three boils over charcoal embers. Weaving high-mountain tea terraces, bamboo-shadowed tatami rooms, and ink-mist river reflections with minimalist acoustic stems, this 84-second visual essay restores quiet morning presence.",
+        "canvas": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "aspect_ratio": "16:9"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_16_日系富士清新胶片_FujiPro400H.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "08_broll_videos_动态自然空镜视频/broll_47_高山茶园云雾缭绕晨风_16x9_6s.mp4",
+            "duration": 9.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop mist curling over emerald high-mountain tea terraces at sunrise"
+          },
+          {
+            "id": "S02",
+            "path": "08_broll_videos_动态自然空镜视频/broll_17_侘寂茶室竹影温暖晨光_16x9_6s.mp4",
+            "duration": 9.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop pale dawn sunlight swaying through bamboo silhouettes across empty wabi-sabi tea room"
+          },
+          {
+            "id": "S03",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+            "duration": 8.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Warm orange embers breathing quietly beneath dark iron kettle",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_110_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_16x9.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S04",
+            "path": "08_broll_videos_动态自然空镜视频/broll_127_深海水下通透上升气泡奇观_16x9_6s.mp4",
+            "duration": 8.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Poetic macro metaphor of crystalline rising bubbles catching morning light",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S05",
+            "path": "08_broll_videos_动态自然空镜视频/broll_75_桂林喀斯特山水晨雾倒影_16x9_6s.mp4",
+            "duration": 8.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop serene mountain mirror reflections bathed in mist"
+          },
+          {
+            "id": "S06",
+            "path": "08_broll_videos_动态自然空镜视频/broll_49_水墨青绿淡雾晕染意境_16x9_6s.mp4",
+            "duration": 8.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop soft celadon ink mist evoking tea aroma unfolding in cool air"
+          },
+          {
+            "id": "S07",
+            "path": "08_broll_videos_动态自然空镜视频/broll_17_侘寂茶室竹影温暖晨光_16x9_6s.mp4",
+            "duration": 8.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Return to brighter sunlit bamboo shadows stretching across floor"
+          },
+          {
+            "id": "S08",
+            "path": "08_broll_videos_动态自然空镜视频/broll_28_梯田云雾日出流云航拍_16x9_6s.mp4",
+            "duration": 9.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop golden dawn spilling across cloud-wrapped terraced hills"
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_26_川西雪山草甸溪流清风_16x9_6s.mp4",
+            "duration": 8.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop crisp alpine brook glistening in morning sun"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4",
+            "duration": 6.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Clean minimalist outro card (warm fade)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_20_暖调生活奶油圆角标_WarmCreamRoundedBadge_16x9.webm",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_08_中画幅6x7胶片黑边画框_MediumFormat6x7Rebate_16x9.png",
+            "mode": "auto",
+            "start": 18.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 1.6,
+                "end": 7.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 10.0,
+                "end": 16.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 19.0,
+                "end": 25.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 27.5,
+                "end": 33.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 36.2,
+                "end": 41.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 44.5,
+                "end": 50.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 53.0,
+                "end": 59.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 61.6,
+                "end": 68.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 52.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 1.6,
+              "end": 7.8,
+              "text": "每天最安静的二十分钟，不是深夜，而是太阳还没完全跃出山脊的拂晓五点半。",
+              "style": "Main"
+            },
+            {
+              "start": 10.0,
+              "end": 16.8,
+              "text": "手机屏幕还暗着，世界尚未开始催促。此时在竹帘边生起一炉微炭，时间便立刻慢了半拍。",
+              "style": "Main"
+            },
+            {
+              "start": 19.0,
+              "end": 25.2,
+              "text": "古人煮水听三沸：一沸如鱼目微动，二沸似连珠涌泉，三沸则是松风入耳的温柔哗响。",
+              "style": "Main"
+            },
+            {
+              "start": 27.5,
+              "end": 33.8,
+              "text": "盯着细小气泡从壶底一颗颗浮起，比任何冥想指南都更容易把杂念安放回原处。",
+              "style": "Main"
+            },
+            {
+              "start": 36.2,
+              "end": 41.5,
+              "text": "滚水冲入素瓷，干卷的茶叶在热气里缓缓舒展成山野原本的模样。",
+              "style": "Main"
+            },
+            {
+              "start": 44.5,
+              "end": 50.8,
+              "text": "第一泡去尘，第二泡清香四溢——不必懂得晦涩茶经，只要掌心捧住温热，这一天就已经有了一个稳妥的开头。",
+              "style": "Main"
+            },
+            {
+              "start": 53.0,
+              "end": 59.2,
+              "text": "我们总忙着追赶效率，却常常忘记，一壶水急火煮沸反而苦涩，日子也是如此。",
+              "style": "Main"
+            },
+            {
+              "start": 61.6,
+              "end": 68.8,
+              "text": "在喧闹扑面而来之前，先为自己煮一盏清茶——把心气沉下来，才能接住整日的晴雨。",
+              "style": "Main"
+            },
+            {
+              "start": 71.0,
+              "end": 77.0,
+              "text": "早安。愿今天的一切，都如这杯晨茶般清澈回甘。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_09_治愈自然纪录成套配乐包_HealingNatureDocKit.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_16_日系富士清新胶片_FujiPro400H.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_08_中画幅6x7胶片黑边画框_MediumFormat6x7Rebate_16x9.png",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_06_cozy_acoustic_healing.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_07_bamboo_tea_pavilion_1.10s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_47_高山茶园云雾缭绕晨风_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_20_暖调生活奶油圆角标_WarmCreamRoundedBadge_16x9.webm",
+        "08_broll_videos_动态自然空镜视频/broll_17_侘寂茶室竹影温暖晨光_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "08_broll_videos_动态自然空镜视频/broll_127_深海水下通透上升气泡奇观_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "03_transitions_视频转场/trans_110_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_16x9.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_75_桂林喀斯特山水晨雾倒影_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_49_水墨青绿淡雾晕染意境_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_28_梯田云雾日出流云航拍_16x9_6s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_26_川西雪山草甸溪流清风_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_35",
+      "script_number": 35,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_35_healing_essay_winter_snow_empty_platform.md",
+      "title_en": "Winter Snow on an Empty Platform",
+      "title_zh": "无人站台的冬雪",
+      "logline_zh": "一列冬季慢车穿过暴风雪与冰湖松林，在无人的小站短暂停留三分钟。窗外是零下十五度的冰蓝寒风，车厢与木屋壁炉内却是橘红色的温暖炭火。这支九十二秒慢电影通过冷暖极致的色彩呼吸，抚慰岁末疲惫的旅人：世界很冷，但总有一盏为你亮着的炉火与一趟不赶时间的慢车。",
+      "logline_en": "A winter sleeper train glides past snowbound fjords and frozen pine lakes, pausing three quiet minutes at a deserted station. Contrasting crisp glacial blues outside with amber cabin lamps and fireplace embers inside, this 92-second visual essay offers end-of-year solace through slow cinema stillness.",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "total_duration_sec": 92.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_117_冬雪站台冷冽冰蓝调_SnowyWinterPlatformIce.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_09_复古柯达2383暖调胶片_Kodak2383WarmFilm.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_06_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_16x9_4s.mp4",
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_12_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_16x9_4s.mp4"
+        ],
+        "film_gate_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_12_院线239圆角放映机遮幅_Cinema239RoundedMask_16x9.png"
+        ],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+        "score_suite_id": "score_04_emotional_piano_strings",
+        "bpm": 75,
+        "musical_key": "C",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_19_snowy_train_platform_night_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_09_highspeed_train_cabin_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 9.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 9.5,
+            "end_sec": 19.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 19.0,
+            "end_sec": 28.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 28.5,
+            "end_sec": 38.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 38.0,
+            "end_sec": 47.5,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 47.5,
+            "end_sec": 57.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 57.0,
+            "end_sec": 66.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 66.5,
+            "end_sec": 77.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 77.0,
+            "end_sec": 85.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 85.5,
+            "end_sec": 92.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 1.8,
+          "end_sec": 8.5,
+          "direction": "Gentle, comforting voice",
+          "script_line_zh": "大雪下起来的时候，整座世界像是突然被按下了静音键，连远处的铁轨声都变得柔软起来。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 10.6,
+          "end_sec": 17.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "这一年你或许赶过太多早班车，答过太多催促的讯息，却很少允许自己在一个陌生的冬日小站停下来发三分钟呆。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 20.2,
+          "end_sec": 26.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "其实雪从来不急着去往哪里——它只是慢慢落下，把崎岖不平的道路暂时盖平。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 29.6,
+          "end_sec": 36.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "推开温暖的木质车厢门，玻璃窗凝着细碎水雾，外面零下十五度的风雪瞬间成了无声的默片。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 39.2,
+          "end_sec": 46.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "没有人问你下一站要交什么答卷，只需要听着车轮有节奏地轻叩铁轨，让紧绷了一年的肩膀慢慢沉下来。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 48.6,
+          "end_sec": 55.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "人生大概总有几段特别寒冷的季节，可也正因为外面的夜色够深，屋里的一点炉火才显得格外珍贵。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 58.2,
+          "end_sec": 65.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "不必强迫自己在冬天开花。种子在厚雪底下安静休眠，并不是停滞，而是在积攒开春破土的力气。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 67.8,
+          "end_sec": 75.8,
+          "direction": "Hopeful, deeply soothing",
+          "script_line_zh": "等这趟慢车穿过最长的隧道，天际线总会亮起一抹温柔的微光——你已经走过最冷的那段路了。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 78.2,
+          "end_sec": 84.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "晚安，愿你在漫长冬夜里，总有热茶与暖灯相伴。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 9.5,
+          "duration_sec": 9.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_67_挪威峡湾极地暴风急雪_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Loop swirling winter snowflakes drifting across dark fjord waters",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_20_暖调生活奶油圆角标_WarmCreamRoundedBadge_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 1.8,
+            "end_sec": 8.5,
+            "direction": "Gentle, comforting voice",
+            "script_line_zh": "大雪下起来的时候，整座世界像是突然被按下了静音键，连远处的铁轨声都变得柔软起来。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 9.5,
+          "end_sec": 19.0,
+          "duration_sec": 9.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_51_碧蓝冰湖松林极地寒霜_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+          "framing_notes": "Loop pale glacial lake framed by frost-dusted evergreens",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 10.6,
+            "end_sec": 17.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "这一年你或许赶过太多早班车，答过太多催促的讯息，却很少允许自己在一个陌生的冬日小站停下来发三分钟呆。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 19.0,
+          "end_sec": 28.5,
+          "duration_sec": 9.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_30_挪威峡湾静水白雾黎明_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Loop silver winter dawn mist hovering over mirror-still water",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 20.2,
+            "end_sec": 26.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "其实雪从来不急着去往哪里——它只是慢慢落下，把崎岖不平的道路暂时盖平。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 28.5,
+          "end_sec": 38.0,
+          "duration_sec": 9.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_09_vintage_sleeper_train_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_18_train_rail_cadence_bob.json",
+          "framing_notes": "Loop warm mahogany sleeper cabin glowing softly against snowy window",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 29.6,
+            "end_sec": 36.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "推开温暖的木质车厢门，玻璃窗凝着细碎水雾，外面零下十五度的风雪瞬间成了无声的默片。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 38.0,
+          "end_sec": 47.5,
+          "duration_sec": 9.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_02_vintage_sleeper_train_compartment_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Slow drift past brass reading lamp & quiet cushioned window seat",
+          "transition_path": null,
+          "overlay_paths": [
+            "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_12_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 39.2,
+            "end_sec": 46.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "没有人问你下一站要交什么答卷，只需要听着车轮有节奏地轻叩铁轨，让紧绷了一年的肩膀慢慢沉下来。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 47.5,
+          "end_sec": 57.0,
+          "duration_sec": 9.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_44_雪夜木屋壁炉火星暖火_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Loop crackling cabin hearth sparks illuminating snowy dusk window",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 48.6,
+            "end_sec": 55.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "人生大概总有几段特别寒冷的季节，可也正因为外面的夜色够深，屋里的一点炉火才显得格外珍贵。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 57.0,
+          "end_sec": 66.5,
+          "duration_sec": 9.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Gentle macro breathing pulse over amber glowing hearth embers",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 58.2,
+            "end_sec": 65.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "不必强迫自己在冬天开花。种子在厚雪底下安静休眠，并不是停滞，而是在积攒开春破土的力气。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 66.5,
+          "end_sec": 77.0,
+          "duration_sec": 10.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_52_云海日落金色天际极光_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Loop luminous golden twilight & aurora shimmering above endless winter clouds",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 67.8,
+            "end_sec": 75.8,
+            "direction": "Hopeful, deeply soothing",
+            "script_line_zh": "等这趟慢车穿过最长的隧道，天际线总会亮起一抹温柔的微光——你已经走过最冷的那段路了。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 77.0,
+          "end_sec": 85.5,
+          "duration_sec": 8.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_51_碧蓝冰湖松林极地寒霜_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Pull back across peaceful snowbound pine horizon",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 78.2,
+            "end_sec": 84.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "晚安，愿你在漫长冬夜里，总有热茶与暖灯相伴。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 85.5,
+          "end_sec": 92.0,
+          "duration_sec": 6.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Minimalist slow-cinema slate (gentle fade)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 85.5,
+            "end_sec": 92.0,
+            "direction": "Silent breathing hold — no voiceover",
+            "script_line_zh": ""
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_35",
+        "title_zh": "无人站台的冬雪",
+        "title_en": "Winter Snow on an Empty Platform",
+        "genre": "healing_slow_cinema_essay",
+        "description_zh": "一列冬季慢车穿过暴风雪与冰湖松林，在无人的小站短暂停留三分钟。窗外是零下十五度的冰蓝寒风，车厢与木屋壁炉内却是橘红色的温暖炭火。这支九十二秒慢电影通过冷暖极致的色彩呼吸，抚慰岁末疲惫的旅人：世界很冷，但总有一盏为你亮着的炉火与一趟不赶时间的慢车。",
+        "description_en": "A winter sleeper train glides past snowbound fjords and frozen pine lakes, pausing three quiet minutes at a deserted station. Contrasting crisp glacial blues outside with amber cabin lamps and fireplace embers inside, this 92-second visual essay offers end-of-year solace through slow cinema stillness.",
+        "canvas": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "aspect_ratio": "16:9"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_117_冬雪站台冷冽冰蓝调_SnowyWinterPlatformIce.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "08_broll_videos_动态自然空镜视频/broll_67_挪威峡湾极地暴风急雪_16x9_6s.mp4",
+            "duration": 9.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop swirling winter snowflakes drifting across dark fjord waters"
+          },
+          {
+            "id": "S02",
+            "path": "08_broll_videos_动态自然空镜视频/broll_51_碧蓝冰湖松林极地寒霜_16x9_6s.mp4",
+            "duration": 9.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop pale glacial lake framed by frost-dusted evergreens"
+          },
+          {
+            "id": "S03",
+            "path": "08_broll_videos_动态自然空镜视频/broll_30_挪威峡湾静水白雾黎明_16x9_6s.mp4",
+            "duration": 9.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop silver winter dawn mist hovering over mirror-still water"
+          },
+          {
+            "id": "S04",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_09_vintage_sleeper_train_16x9_6s.mp4",
+            "duration": 9.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop warm mahogany sleeper cabin glowing softly against snowy window"
+          },
+          {
+            "id": "S05",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_02_vintage_sleeper_train_compartment_16x9.png",
+            "duration": 9.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Slow drift past brass reading lamp & quiet cushioned window seat"
+          },
+          {
+            "id": "S06",
+            "path": "08_broll_videos_动态自然空镜视频/broll_44_雪夜木屋壁炉火星暖火_16x9_6s.mp4",
+            "duration": 9.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop crackling cabin hearth sparks illuminating snowy dusk window"
+          },
+          {
+            "id": "S07",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+            "duration": 9.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Gentle macro breathing pulse over amber glowing hearth embers",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S08",
+            "path": "08_broll_videos_动态自然空镜视频/broll_52_云海日落金色天际极光_16x9_6s.mp4",
+            "duration": 10.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop luminous golden twilight & aurora shimmering above endless winter clouds"
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_51_碧蓝冰湖松林极地寒霜_16x9_6s.mp4",
+            "duration": 8.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Pull back across peaceful snowbound pine horizon"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4",
+            "duration": 6.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Minimalist slow-cinema slate (gentle fade)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_20_暖调生活奶油圆角标_WarmCreamRoundedBadge_16x9.webm",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_12_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 38.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 1.8,
+                "end": 8.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 10.6,
+                "end": 17.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 20.2,
+                "end": 26.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 29.6,
+                "end": 36.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 39.2,
+                "end": 46.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 48.6,
+                "end": 55.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 58.2,
+                "end": 65.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 67.8,
+                "end": 75.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_19_snowy_train_platform_night_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 57.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 1.8,
+              "end": 8.5,
+              "text": "大雪下起来的时候，整座世界像是突然被按下了静音键，连远处的铁轨声都变得柔软起来。",
+              "style": "Main"
+            },
+            {
+              "start": 10.6,
+              "end": 17.8,
+              "text": "这一年你或许赶过太多早班车，答过太多催促的讯息，却很少允许自己在一个陌生的冬日小站停下来发三分钟呆。",
+              "style": "Main"
+            },
+            {
+              "start": 20.2,
+              "end": 26.2,
+              "text": "其实雪从来不急着去往哪里——它只是慢慢落下，把崎岖不平的道路暂时盖平。",
+              "style": "Main"
+            },
+            {
+              "start": 29.6,
+              "end": 36.8,
+              "text": "推开温暖的木质车厢门，玻璃窗凝着细碎水雾，外面零下十五度的风雪瞬间成了无声的默片。",
+              "style": "Main"
+            },
+            {
+              "start": 39.2,
+              "end": 46.2,
+              "text": "没有人问你下一站要交什么答卷，只需要听着车轮有节奏地轻叩铁轨，让紧绷了一年的肩膀慢慢沉下来。",
+              "style": "Main"
+            },
+            {
+              "start": 48.6,
+              "end": 55.8,
+              "text": "人生大概总有几段特别寒冷的季节，可也正因为外面的夜色够深，屋里的一点炉火才显得格外珍贵。",
+              "style": "Main"
+            },
+            {
+              "start": 58.2,
+              "end": 65.0,
+              "text": "不必强迫自己在冬天开花。种子在厚雪底下安静休眠，并不是停滞，而是在积攒开春破土的力气。",
+              "style": "Main"
+            },
+            {
+              "start": 67.8,
+              "end": 75.8,
+              "text": "等这趟慢车穿过最长的隧道，天际线总会亮起一抹温柔的微光——你已经走过最冷的那段路了。",
+              "style": "Main"
+            },
+            {
+              "start": 78.2,
+              "end": 84.2,
+              "text": "晚安，愿你在漫长冬夜里，总有热茶与暖灯相伴。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_117_冬雪站台冷冽冰蓝调_SnowyWinterPlatformIce.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_09_复古柯达2383暖调胶片_Kodak2383WarmFilm.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_06_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_16x9_4s.mp4",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_12_院线239圆角放映机遮幅_Cinema239RoundedMask_16x9.png",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_19_snowy_train_platform_night_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_09_highspeed_train_cabin_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_67_挪威峡湾极地暴风急雪_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_20_暖调生活奶油圆角标_WarmCreamRoundedBadge_16x9.webm",
+        "08_broll_videos_动态自然空镜视频/broll_51_碧蓝冰湖松林极地寒霜_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+        "08_broll_videos_动态自然空镜视频/broll_30_挪威峡湾静水白雾黎明_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_09_vintage_sleeper_train_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_18_train_rail_cadence_bob.json",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_02_vintage_sleeper_train_compartment_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_12_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_16x9_4s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_44_雪夜木屋壁炉火星暖火_16x9_6s.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_52_云海日落金色天际极光_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_36",
+      "script_number": 36,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_36_healing_essay_kintsugi_beauty_of_gold_seams.md",
+      "title_en": "Kintsugi — The Beauty of Gold Seams",
+      "title_zh": "金缮：裂痕里的光",
+      "logline_zh": "当一件心爱的器物意外摔碎，我们第一反应往往是丢弃或竭力遮掩裂缝。可古老的东方金缮工艺却反其道而行——用天然生漆一点点黏合碎片，在等待数周阴干之后，亲手撒上纯金粉，让伤痕成为整件作品最耀眼的纹路。这支九十六秒视觉散文，以器喻人，献给每一个正在修复裂痕的灵魂。",
+      "logline_en": "When a cherished vessel shatters, our instinct is to discard it or hide the fracture. The ancient craft of kintsugi does the opposite—joining shards with natural lacquer and dusting every fault line in pure gold so breakage becomes luminous history. This 96-second slow-cinema essay turns ceramic repair into a tender philosophy of resilience.",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "total_duration_sec": 96.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_127_工业艺术阁楼粉彩轻调_IndustrialArtLoftPastel.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4"
+        ],
+        "film_gate_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_08_中画幅6x7胶片黑边画框_MediumFormat6x7Rebate_16x9.png"
+        ],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+        "score_suite_id": "score_04_emotional_piano_strings",
+        "bpm": 75,
+        "musical_key": "C",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_31_sunlit_art_loft_studio_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 9.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 9.5,
+            "end_sec": 19.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 19.0,
+            "end_sec": 29.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 29.0,
+            "end_sec": 39.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 39.0,
+            "end_sec": 49.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 49.0,
+            "end_sec": 59.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 59.5,
+            "end_sec": 70.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 70.0,
+            "end_sec": 80.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 80.0,
+            "end_sec": 89.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 89.5,
+            "end_sec": 96.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 1.6,
+          "end_sec": 8.4,
+          "direction": "Calm, resonant essayist",
+          "script_line_zh": "我们从小被教导要追求完美无瑕——一旦器物跌落碎裂，似乎就意味着价值的终结。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 10.6,
+          "end_sec": 17.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "可若仔细端详每一道裂口，会发现破碎本身并不是失败的证明，它只是说明这件器物曾经真实地被使用、被握在掌心。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 20.2,
+          "end_sec": 27.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "几百年前的东方匠人发明了‘金缮’：不拿廉价胶水仓促粘合，也不试图抹平痕迹，而是把修复当成一场全新的创作。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 30.2,
+          "end_sec": 37.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "天然生漆混入瓦灰，一层层填进缝隙，放进荫室静候数周自然干燥——时间是修复里最急不得的一味药。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 40.2,
+          "end_sec": 46.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "接着用最细的碳块反复打磨至与瓷面齐平，直到指尖抚过裂痕，只感到温润而非尖锐。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 50.2,
+          "end_sec": 58.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "最后一步，用毛笔蘸取纯金粉轻轻点扫在生漆将干未干的细线上——原本最脆弱的伤口，此刻化作整只瓷瓶独一无二的金色山河。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 60.8,
+          "end_sec": 68.8,
+          "direction": "Moving philosophical heart",
+          "script_line_zh": "器物如此，人心亦然。真正让人变得深邃宽厚的，从来不是一路顺遂的空白，而是你亲手把自己从碎片里重新拼好的那段岁月。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 71.2,
+          "end_sec": 78.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "不必急着向世界隐瞒走过的弯路，那些结痂后的裂纹，恰恰是光能够照进来的地方。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 81.2,
+          "end_sec": 88.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "愿我们都能带着金色缝隙，更加笃定而温柔地盛住往后的每一个清晨。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 9.5,
+          "duration_sec": 9.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_18_traditional_porcelain_kiln_courtyard_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Quiet morning light over weathered brick porcelain kiln courtyard",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_16_奢华香槟金细线底板_LuxuryChampagnePlate_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 1.6,
+            "end_sec": 8.4,
+            "direction": "Calm, resonant essayist",
+            "script_line_zh": "我们从小被教导要追求完美无瑕——一旦器物跌落碎裂，似乎就意味着价值的终结。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 9.5,
+          "end_sec": 19.0,
+          "duration_sec": 9.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_03_shattered_wineglass_marble_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Still meditative focus over fractured crystal shards resting on pale stone",
+          "transition_path": "03_transitions_视频转场/trans_104_碎裂玻璃晶格遮罩_VoronoiGlassShard_LumaMatte_16x9.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 10.6,
+            "end_sec": 17.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "可若仔细端详每一道裂口，会发现破碎本身并不是失败的证明，它只是说明这件器物曾经真实地被使用、被握在掌心。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 19.0,
+          "end_sec": 29.0,
+          "duration_sec": 10.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_31_sunlit_art_loft_studio_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+          "framing_notes": "Quiet daylight studio workbench bathed in warm slant light",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 20.2,
+            "end_sec": 27.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "几百年前的东方匠人发明了‘金缮’：不拿廉价胶水仓促粘合，也不试图抹平痕迹，而是把修复当成一场全新的创作。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 29.0,
+          "end_sec": 39.0,
+          "duration_sec": 10.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_45_黑金大理石微距柔光光斑_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Loop organic veins of radiant gold meandering across dark stone texture",
+          "transition_path": "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 30.2,
+            "end_sec": 37.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "天然生漆混入瓦灰，一层层填进缝隙，放进荫室静候数周自然干燥——时间是修复里最急不得的一味药。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 39.0,
+          "end_sec": 49.0,
+          "duration_sec": 10.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_62_极简美术馆白墙胶片质感_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Loop soft gallery plaster shadows emphasizing wabi-sabi restraint",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 40.2,
+            "end_sec": 46.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "接着用最细的碳块反复打磨至与瓷面齐平，直到指尖抚过裂痕，只感到温润而非尖锐。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 49.0,
+          "end_sec": 59.5,
+          "duration_sec": 10.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_21_kintsugi_gold_porcelain_vase_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Framed as a centered art-print plate inside black rebate over soft blurred",
+          "transition_path": null,
+          "overlay_paths": [
+            "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_08_中画幅6x7胶片黑边画框_MediumFormat6x7Rebate_16x9.png"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 50.2,
+            "end_sec": 58.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "最后一步，用毛笔蘸取纯金粉轻轻点扫在生漆将干未干的细线上——原本最脆弱的伤口，此刻化作整只瓷瓶独一无二的金色山河。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 59.5,
+          "end_sec": 70.0,
+          "duration_sec": 10.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_17_侘寂茶室竹影温暖晨光_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Loop sunlit tatami room glowing with morning bamboo shadows",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 60.8,
+            "end_sec": 68.8,
+            "direction": "Moving philosophical heart",
+            "script_line_zh": "器物如此，人心亦然。真正让人变得深邃宽厚的，从来不是一路顺遂的空白，而是你亲手把自己从碎片里重新拼好的那段岁月。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 70.0,
+          "end_sec": 80.0,
+          "duration_sec": 10.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_80_荷塘月色古典水榭萤火_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Loop tranquil evening lotus pavilion with golden firefly sparks",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 71.2,
+            "end_sec": 78.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "不必急着向世界隐瞒走过的弯路，那些结痂后的裂纹，恰恰是光能够照进来的地方。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 80.0,
+          "end_sec": 89.5,
+          "duration_sec": 9.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_18_阳光白纱客厅柔光粒子_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Slow pull-out through radiant sunlit curtains & floating golden dust",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 81.2,
+            "end_sec": 88.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "愿我们都能带着金色缝隙，更加笃定而温柔地盛住往后的每一个清晨。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 89.5,
+          "end_sec": 96.0,
+          "duration_sec": 6.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Minimalist slow-cinema outro (smooth fade)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 89.5,
+            "end_sec": 96.0,
+            "direction": "Silent breathing hold — no voiceover",
+            "script_line_zh": ""
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_36",
+        "title_zh": "金缮：裂痕里的光",
+        "title_en": "Kintsugi — The Beauty of Gold Seams",
+        "genre": "healing_slow_cinema_essay",
+        "description_zh": "当一件心爱的器物意外摔碎，我们第一反应往往是丢弃或竭力遮掩裂缝。可古老的东方金缮工艺却反其道而行——用天然生漆一点点黏合碎片，在等待数周阴干之后，亲手撒上纯金粉，让伤痕成为整件作品最耀眼的纹路。这支九十六秒视觉散文，以器喻人，献给每一个正在修复裂痕的灵魂。",
+        "description_en": "When a cherished vessel shatters, our instinct is to discard it or hide the fracture. The ancient craft of kintsugi does the opposite—joining shards with natural lacquer and dusting every fault line in pure gold so breakage becomes luminous history. This 96-second slow-cinema essay turns ceramic repair into a tender philosophy of resilience.",
+        "canvas": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "aspect_ratio": "16:9"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_18_traditional_porcelain_kiln_courtyard_16x9.png",
+            "duration": 9.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Quiet morning light over weathered brick porcelain kiln courtyard",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_104_碎裂玻璃晶格遮罩_VoronoiGlassShard_LumaMatte_16x9.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S02",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_03_shattered_wineglass_marble_16x9.png",
+            "duration": 9.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Still meditative focus over fractured crystal shards resting on pale stone"
+          },
+          {
+            "id": "S03",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_31_sunlit_art_loft_studio_16x9.png",
+            "duration": 10.0,
+            "loop": false,
+            "ken_burns": "pan_right",
+            "zoom_amount": 0.1,
+            "notes": "Quiet daylight studio workbench bathed in warm slant light",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S04",
+            "path": "08_broll_videos_动态自然空镜视频/broll_45_黑金大理石微距柔光光斑_16x9_6s.mp4",
+            "duration": 10.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop organic veins of radiant gold meandering across dark stone texture"
+          },
+          {
+            "id": "S05",
+            "path": "08_broll_videos_动态自然空镜视频/broll_62_极简美术馆白墙胶片质感_16x9_6s.mp4",
+            "duration": 10.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop soft gallery plaster shadows emphasizing wabi-sabi restraint"
+          },
+          {
+            "id": "S06",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_21_kintsugi_gold_porcelain_vase_9x16.png",
+            "duration": 10.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Framed as a centered art-print plate inside black rebate over soft blurred",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S07",
+            "path": "08_broll_videos_动态自然空镜视频/broll_17_侘寂茶室竹影温暖晨光_16x9_6s.mp4",
+            "duration": 10.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop sunlit tatami room glowing with morning bamboo shadows"
+          },
+          {
+            "id": "S08",
+            "path": "08_broll_videos_动态自然空镜视频/broll_80_荷塘月色古典水榭萤火_16x9_6s.mp4",
+            "duration": 10.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop tranquil evening lotus pavilion with golden firefly sparks"
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_18_阳光白纱客厅柔光粒子_16x9_6s.mp4",
+            "duration": 9.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Slow pull-out through radiant sunlit curtains & floating golden dust"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4",
+            "duration": 6.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Minimalist slow-cinema outro (smooth fade)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_16_奢华香槟金细线底板_LuxuryChampagnePlate_16x9.webm",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_08_中画幅6x7胶片黑边画框_MediumFormat6x7Rebate_16x9.png",
+            "mode": "auto",
+            "start": 49.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 1.6,
+                "end": 8.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 10.6,
+                "end": 17.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 20.2,
+                "end": 27.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 30.2,
+                "end": 37.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 40.2,
+                "end": 46.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 50.2,
+                "end": 58.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 60.8,
+                "end": 68.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 71.2,
+                "end": 78.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_31_sunlit_art_loft_studio_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 49.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 1.6,
+              "end": 8.4,
+              "text": "我们从小被教导要追求完美无瑕——一旦器物跌落碎裂，似乎就意味着价值的终结。",
+              "style": "Main"
+            },
+            {
+              "start": 10.6,
+              "end": 17.8,
+              "text": "可若仔细端详每一道裂口，会发现破碎本身并不是失败的证明，它只是说明这件器物曾经真实地被使用、被握在掌心。",
+              "style": "Main"
+            },
+            {
+              "start": 20.2,
+              "end": 27.8,
+              "text": "几百年前的东方匠人发明了‘金缮’：不拿廉价胶水仓促粘合，也不试图抹平痕迹，而是把修复当成一场全新的创作。",
+              "style": "Main"
+            },
+            {
+              "start": 30.2,
+              "end": 37.8,
+              "text": "天然生漆混入瓦灰，一层层填进缝隙，放进荫室静候数周自然干燥——时间是修复里最急不得的一味药。",
+              "style": "Main"
+            },
+            {
+              "start": 40.2,
+              "end": 46.8,
+              "text": "接着用最细的碳块反复打磨至与瓷面齐平，直到指尖抚过裂痕，只感到温润而非尖锐。",
+              "style": "Main"
+            },
+            {
+              "start": 50.2,
+              "end": 58.2,
+              "text": "最后一步，用毛笔蘸取纯金粉轻轻点扫在生漆将干未干的细线上——原本最脆弱的伤口，此刻化作整只瓷瓶独一无二的金色山河。",
+              "style": "Main"
+            },
+            {
+              "start": 60.8,
+              "end": 68.8,
+              "text": "器物如此，人心亦然。真正让人变得深邃宽厚的，从来不是一路顺遂的空白，而是你亲手把自己从碎片里重新拼好的那段岁月。",
+              "style": "Main"
+            },
+            {
+              "start": 71.2,
+              "end": 78.8,
+              "text": "不必急着向世界隐瞒走过的弯路，那些结痂后的裂纹，恰恰是光能够照进来的地方。",
+              "style": "Main"
+            },
+            {
+              "start": 81.2,
+              "end": 88.2,
+              "text": "愿我们都能带着金色缝隙，更加笃定而温柔地盛住往后的每一个清晨。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_127_工业艺术阁楼粉彩轻调_IndustrialArtLoftPastel.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_08_中画幅6x7胶片黑边画框_MediumFormat6x7Rebate_16x9.png",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_31_sunlit_art_loft_studio_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_18_traditional_porcelain_kiln_courtyard_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_16_奢华香槟金细线底板_LuxuryChampagnePlate_16x9.webm",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_03_shattered_wineglass_marble_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "03_transitions_视频转场/trans_104_碎裂玻璃晶格遮罩_VoronoiGlassShard_LumaMatte_16x9.mp4",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_31_sunlit_art_loft_studio_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+        "08_broll_videos_动态自然空镜视频/broll_45_黑金大理石微距柔光光斑_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_62_极简美术馆白墙胶片质感_16x9_6s.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_21_kintsugi_gold_porcelain_vase_9x16.png",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_17_侘寂茶室竹影温暖晨光_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_80_荷塘月色古典水榭萤火_16x9_6s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_18_阳光白纱客厅柔光粒子_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4"
+      ]
+    }
+  ]
+}

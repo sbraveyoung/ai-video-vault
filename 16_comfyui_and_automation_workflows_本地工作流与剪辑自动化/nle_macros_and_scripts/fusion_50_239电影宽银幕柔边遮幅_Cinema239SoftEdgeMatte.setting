@@ -1,0 +1,83 @@
+{
+	Tools = ordered() {
+		Cinema239SoftEdgeMatte = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "MatteBgPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "ScopeApertureMask", Source = "Height", Name = "Active 2.39 Aperture Height", Default = 0.743 },
+				Input2 = InstanceInput { SourceOp = "ScopeApertureMask", Source = "SoftEdge", Name = "Optical Gate Edge Feather", Default = 0.0022 },
+				Input3 = InstanceInput { SourceOp = "ScopeApertureMask", Source = "CornerRadius", Name = "Projector Gate Corner Radius", Default = 0.006 },
+				Input4 = InstanceInput { SourceOp = "LetterboxBlackFill", Source = "TopLeftRed", Name = "Matte Black Lift Red", Default = 0.006 },
+				Input5 = InstanceInput { SourceOp = "GoldenHairlineMask", Source = "BorderWidth", Name = "Optional Accent Hairline", Default = 0.0008 },
+				Input6 = InstanceInput { SourceOp = "HairlineAccentMerge", Source = "Blend", Name = "Accent Hairline Opacity", Default = 0.35 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "HairlineAccentMerge", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				MatteBgPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 60, 120 } },
+				},
+				ScopeApertureMask = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 1.02 },
+						Height = Input { Value = 0.743 },
+						CornerRadius = Input { Value = 0.006 },
+						SoftEdge = Input { Value = 0.0022 },
+						Invert = Input { Value = 1 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 280, 300 } },
+				},
+				LetterboxBlackFill = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "ScopeApertureMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.006 },
+						TopLeftGreen = Input { Value = 0.006 },
+						TopLeftBlue = Input { Value = 0.008 },
+						TopLeftAlpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 500, 300 } },
+				},
+				ScopeLetterboxMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "MatteBgPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "LetterboxBlackFill", Source = "Output" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 740, 120 } },
+				},
+				GoldenHairlineMask = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 1.02 },
+						Height = Input { Expression = "ScopeApertureMask.Height" },
+						Solid = Input { Value = 0 },
+						BorderWidth = Input { Value = 0.0008 },
+						SoftEdge = Input { Value = 0.0004 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 500, 440 } },
+				},
+				HairlineTintFill = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "GoldenHairlineMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.86 },
+						TopLeftGreen = Input { Value = 0.74 },
+						TopLeftBlue = Input { Value = 0.48 },
+						TopLeftAlpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 740, 440 } },
+				},
+				HairlineAccentMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "ScopeLetterboxMerge", Source = "Output" },
+						Foreground = Input { SourceOp = "HairlineTintFill", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.35 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1000, 120 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "Cinema239SoftEdgeMatte",
+}

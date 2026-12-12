@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Suzhou Garden Hexagonal Lattice Window Ornament</title>
+  <defs>
+    <linearGradient id="hex266" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="bg266" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#042F2E" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <polygon points="256,30 452,143 452,369 256,482 60,369 60,143" fill="url(#bg266)" stroke="url(#hex266)" stroke-width="11" stroke-linejoin="miter"/>
+  <polygon points="256,56 429,156 429,356 256,456 83,356 83,156" stroke="#FEF3C7" stroke-width="3.5"/>
+  <!-- Nested Interlocking Hexagonal Star & Diamond Muntins -->
+  <g stroke="url(#hex266)" stroke-width="4">
+    <polygon points="256,92 398,174 398,338 256,420 114,338 114,174"/>
+    <polygon points="256,92 398,338 114,338"/>
+    <polygon points="256,420 398,174 114,174"/>
+    <line x1="256" y1="56" x2="256" y2="456"/>
+    <line x1="83" y1="156" x2="429" y2="356"/>
+    <line x1="429" y1="156" x2="83" y2="356"/>
+  </g>
+  <!-- Center Six-Petal Geometric Rosette -->
+  <polygon points="256,196 308,226 308,286 256,316 204,286 204,226" fill="url(#hex266)" fill-opacity="0.24" stroke="#FEF3C7" stroke-width="4"/>
+  <circle cx="256" cy="256" r="24" stroke="#FEF3C7" stroke-width="4"/>
+  <circle cx="256" cy="256" r="9" fill="#FEF3C7"/>
+</svg>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Classical Eastern Octagon Medallion with Fretwork Ring</title>
+  <defs>
+    <linearGradient id="g261" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="48%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <radialGradient id="c261" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#78350F" stop-opacity="0.06"/>
+    </radialGradient>
+  </defs>
+  <polygon points="256,28 417,95 484,256 417,417 256,484 95,417 28,256 95,95" fill="url(#c261)" stroke="url(#g261)" stroke-width="10" stroke-linejoin="miter"/>
+  <polygon points="256,56 397,115 456,256 397,397 256,456 115,397 56,256 115,115" stroke="#FEF3C7" stroke-width="3.5"/>
+  <circle cx="256" cy="256" r="168" stroke="url(#g261)" stroke-width="6"/>
+  <circle cx="256" cy="256" r="142" stroke="#F59E0B" stroke-width="3" stroke-dasharray="14 8"/>
+  <g stroke="url(#g261)" stroke-width="4.5" stroke-linejoin="miter">
+    <rect x="160" y="160" width="192" height="192"/>
+    <rect x="160" y="160" width="192" height="192" transform="rotate(45 256 256)"/>
+    <path d="M256 116 V152 M256 360 V396 M116 256 H152 M360 256 H396"/>
+    <path d="M157 157 L184 184 M328 328 L355 355 M355 157 L328 184 M184 328 L157 355"/>
+  </g>
+  <polygon points="256,184 307,205 328,256 307,307 256,328 205,307 184,256 205,205" fill="url(#g261)" fill-opacity="0.22" stroke="#FEF3C7" stroke-width="4"/>
+  <rect x="232" y="232" width="48" height="48" transform="rotate(45 256 256)" fill="url(#g261)"/>
+  <circle cx="256" cy="256" r="12" fill="#FEF3C7"/>
+</svg>

@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat29_rig_03_vert3panelcomicstrip_9x16_4s_webm_7602",
+  "file_name": "rig_03_竖屏三格漫画分镜展开框_Vert3PanelComicStrip_9x16_4s.webm",
+  "relative_path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_03_竖屏三格漫画分镜展开框_Vert3PanelComicStrip_9x16_4s.webm",
+  "category": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板",
+  "subcategory": "multiscreen_rig_alpha_webm",
+  "asset_type": "video_multiscreen_rig_alpha",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "9:16 (1080×1920) 60fps 4.0s 动态多屏/画中画模板「三格漫画逐格展开分镜框」（VP9 透明通道直叠版），内置 3 个像素级精确槽位坐标 slot_bboxes_px。",
+  "summary_en": "9:16 60fps 4.0s animated multi-screen/PIP rig 'rig Vert3Panel Comic Strip' (alpha_over, 3 exact pixel slots in slot_bboxes_px).",
+  "ai_director_notes_zh": "严格按 measured_tech.slot_bboxes_px 对多路输入视频执行等比裁剪并 overlay 铺底，再将本模板置于顶层（FFmpeg 读取前必加 -c:v libvpx-vp9 保留透明通道，槽位内部 alpha=0 零遮挡）。",
+  "when_to_use_zh": "适合 9:16 画面同屏对比、多机位监控叙事、手机录屏嵌入、画中画解说与漫画分镜展示。",
+  "avoid_when_zh": "禁止将 9:16 容器拉伸至相反画幅；裁剪输入视频时务必使用 increase+crop 填满 slot_bboxes_px 防止黑边。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_missing_libvpx_vp9_decoder"],
+  "narrative_role": "multiscreen_pip_container",
+  "mood_tags": ["多屏分镜", "结构容器"],
+  "scene_tags": ["多机位对比", "画中画包装"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i clip1.mp4 -i clip2.mp4 -i clip3.mp4 -c:v libvpx-vp9 -i '29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_03_竖屏三格漫画分镜展开框_Vert3PanelComicStrip_9x16_4s.webm' -filter_complex \"color=c=black:s=1080x1920:d=4[b0];[0:v]scale=952:520:force_original_aspect_ratio=increase,crop=952:520[s0];[b0][s0]overlay=64:120[b1];[1:v]scale=952:520:force_original_aspect_ratio=increase,crop=952:520[s1];[b1][s1]overlay=64:700[b2];[2:v]scale=952:520:force_original_aspect_ratio=increase,crop=952:520[s2];[b2][s2]overlay=64:1280[b3];[b3][3:v]overlay=0:0:shortest=1:format=auto[v]\" -map '[v]' -c:v libx264 -pix_fmt yuv420p out_rig.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1348907,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "fps": 60.0,
+    "duration_sec": 4.0,
+    "video_codec": "vp9",
+    "pix_fmt": "yuva420p",
+    "has_alpha": true,
+    "has_audio": false,
+    "audio_codec": null,
+    "audio_sample_rate": null,
+    "color_range": "tv",
+    "color_space": null,
+    "dominant_hex_colors": ["#282818", "#787868", "#A8A8A8", "#D8D8C8"],
+    "mean_luma": 0.4749,
+    "slot_count": 3,
+    "pip_mode": false,
+    "rig_style": "comic",
+    "slot_bboxes_px": [
+      {
+        "slot": 1,
+        "x": 64,
+        "y": 120,
+        "w": 952,
+        "h": 520,
+        "aspect": "119:65"
+      },
+      {
+        "slot": 2,
+        "x": 64,
+        "y": 700,
+        "w": 952,
+        "h": 520,
+        "aspect": "119:65"
+      },
+      {
+        "slot": 3,
+        "x": 64,
+        "y": 1280,
+        "w": 952,
+        "h": 520,
+        "aspect": "119:65"
+      }
+    ],
+    "companion_file_path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_03_竖屏三格漫画分镜展开框_Vert3PanelComicStrip_9x16_4s.mp4"
+  }
+}

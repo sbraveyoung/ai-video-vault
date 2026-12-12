@@ -1,0 +1,210 @@
+{
+  "last_node_id": 14,
+  "last_link_id": 21,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [40, 80],
+      "size": [360, 82],
+      "title": "Mac MPS 原生推荐：bf16 精度 + default 权重类型",
+      "properties": {"Node name for S&R": "UNETLoader"},
+      "widgets_values": ["Wan2.1/wan2.1_flf2v_720p_14B_bf16.safetensors", "default"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "ModelSamplingSD3",
+      "pos": [440, 80],
+      "size": [240, 58],
+      "properties": {"Node name for S&R": "ModelSamplingSD3"},
+      "inputs": [{"name": "model", "type": "MODEL", "link": 1}],
+      "widgets_values": [8.0],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [40, 200],
+      "size": [360, 82],
+      "properties": {"Node name for S&R": "CLIPLoader"},
+      "widgets_values": ["umt5_xxl_fp16.safetensors", "wan"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [3, 4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "CLIPVisionLoader",
+      "pos": [40, 320],
+      "size": [360, 58],
+      "properties": {"Node name for S&R": "CLIPVisionLoader"},
+      "widgets_values": ["open_clip_xlm_roberta_large_vit_huge_14.pth"],
+      "outputs": [{"name": "CLIP_VISION", "type": "CLIP_VISION", "links": [5, 6], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [40, 420],
+      "size": [360, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["wan2.1_vae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [7, 16], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "LoadImage",
+      "pos": [40, 520],
+      "size": [340, 180],
+      "title": "首尾帧同图实现100%无缝循环（亦支持不同首尾帧过渡）",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["nat_07_江南烟雨石桥水巷空镜_16x9.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [8, 9, 10, 11], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": null, "slot_index": 1}
+      ]
+    },
+    {
+      "id": 7,
+      "type": "CLIPVisionEncode",
+      "pos": [440, 360],
+      "size": [260, 78],
+      "title": "首帧视觉编码",
+      "properties": {"Node name for S&R": "CLIPVisionEncode"},
+      "inputs": [
+        {"name": "clip_vision", "type": "CLIP_VISION", "link": 5},
+        {"name": "image", "type": "IMAGE", "link": 8}
+      ],
+      "widgets_values": ["none"],
+      "outputs": [{"name": "CLIP_VISION_OUTPUT", "type": "CLIP_VISION_OUTPUT", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "CLIPVisionEncode",
+      "pos": [440, 470],
+      "size": [260, 78],
+      "title": "尾帧视觉编码（同首帧=无缝循环）",
+      "properties": {"Node name for S&R": "CLIPVisionEncode"},
+      "inputs": [
+        {"name": "clip_vision", "type": "CLIP_VISION", "link": 6},
+        {"name": "image", "type": "IMAGE", "link": 9}
+      ],
+      "widgets_values": ["none"],
+      "outputs": [{"name": "CLIP_VISION_OUTPUT", "type": "CLIP_VISION_OUTPUT", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncode",
+      "pos": [440, 170],
+      "size": [380, 90],
+      "title": "正向循环动态提示词",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["Seamless looping gentle misty rain ripples on calm jade canal water, willow branches swaying softly in light breeze, tranquil classical water town, locked cinema tripod, no people, no text."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "CLIPTextEncode",
+      "pos": [440, 275],
+      "size": [380, 70],
+      "title": "负向提示词",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 4}],
+      "widgets_values": ["camera shake, sudden jump, people, boats, text, watermark, artifacts"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "WanFirstLastFrameToVideo",
+      "pos": [870, 170],
+      "size": [340, 240],
+      "title": "首尾帧无缝循环（81帧≈5s@16fps）",
+      "properties": {"Node name for S&R": "WanFirstLastFrameToVideo"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 14},
+        {"name": "negative", "type": "CONDITIONING", "link": 15},
+        {"name": "vae", "type": "VAE", "link": 7},
+        {"name": "clip_vision_start_image", "type": "CLIP_VISION_OUTPUT", "link": 12},
+        {"name": "clip_vision_end_image", "type": "CLIP_VISION_OUTPUT", "link": 13},
+        {"name": "start_image", "type": "IMAGE", "link": 10},
+        {"name": "end_image", "type": "IMAGE", "link": 11}
+      ],
+      "widgets_values": [832, 480, 81, 1],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [17], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [18], "slot_index": 1},
+        {"name": "latent", "type": "LATENT", "links": [19], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 12,
+      "type": "KSampler",
+      "pos": [1260, 80],
+      "size": [320, 262],
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 2},
+        {"name": "positive", "type": "CONDITIONING", "link": 17},
+        {"name": "negative", "type": "CONDITIONING", "link": 18},
+        {"name": "latent_image", "type": "LATENT", "link": 19}
+      ],
+      "widgets_values": [33901842, "randomize", 20, 5.0, "uni_pc_bh2", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [20], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "VAEDecode",
+      "pos": [1620, 80],
+      "size": [210, 46],
+      "properties": {"Node name for S&R": "VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 20},
+        {"name": "vae", "type": "VAE", "link": 16}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [21], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "VHS_VideoCombine",
+      "pos": [1870, 80],
+      "size": [340, 260],
+      "properties": {"Node name for S&R": "VHS_VideoCombine"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 21}],
+      "widgets_values": [16, 0, "mac_mps_wan21_seamless_loop", "video/h264-mp4", false, true, "yuv420p", 18]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"],
+    [2, 2, 0, 12, 0, "MODEL"],
+    [3, 3, 0, 9, 0, "CLIP"],
+    [4, 3, 0, 10, 0, "CLIP"],
+    [5, 4, 0, 7, 0, "CLIP_VISION"],
+    [6, 4, 0, 8, 0, "CLIP_VISION"],
+    [7, 5, 0, 11, 2, "VAE"],
+    [8, 6, 0, 7, 1, "IMAGE"],
+    [9, 6, 0, 8, 1, "IMAGE"],
+    [10, 6, 0, 11, 5, "IMAGE"],
+    [11, 6, 0, 11, 6, "IMAGE"],
+    [12, 7, 0, 11, 3, "CLIP_VISION_OUTPUT"],
+    [13, 8, 0, 11, 4, "CLIP_VISION_OUTPUT"],
+    [14, 9, 0, 11, 0, "CONDITIONING"],
+    [15, 10, 0, 11, 1, "CONDITIONING"],
+    [16, 5, 0, 13, 1, "VAE"],
+    [17, 11, 0, 12, 1, "CONDITIONING"],
+    [18, 11, 1, 12, 2, "CONDITIONING"],
+    [19, 11, 2, 12, 3, "LATENT"],
+    [20, 12, 0, 13, 0, "LATENT"],
+    [21, 13, 0, 14, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "Mac Apple Silicon (MPS) Wan2.1 首尾帧无缝循环自然空镜工作流（原生 bf16/fp16）",
+      "bounding": [20, 20, 2220, 700],
+      "color": "#5c3d6e"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Uses bf16 Wan2.1 FLF2V + umt5_xxl_fp16.safetensors; connect same still to start & end for seamless infinite loop. Recommended >=36GB unified memory (or use GGUF Q6/Q8 on 24GB Mac)."
+  },
+  "version": 0.4
+}

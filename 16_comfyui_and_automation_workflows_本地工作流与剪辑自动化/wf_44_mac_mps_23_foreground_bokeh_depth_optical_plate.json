@@ -1,0 +1,220 @@
+{
+  "last_node_id": 15,
+  "last_link_id": 19,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [40, 90],
+      "size": [340, 200],
+      "title": "加载 38_ 中景建筑实景底板 (Brick Courtyard)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["38_era_period_drama_sets_年代剧与民国古风实景空镜/era_03_1980s_sunlit_brick_courtyard_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1, 2, 3, 4], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "LoadImage",
+      "pos": [40, 330],
+      "size": [340, 200],
+      "title": "加载 23_ 透明通道前景虚化竹叶层 (RGBA Bokeh)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_01_虚化竹叶四角前景遮挡_BokehBambooCorners_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [5], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [6], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [40, 570],
+      "size": [340, 190],
+      "title": "加载 39_ 水平微缩移轴景深聚焦带遮罩",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/depthmatte_01_水平微缩移轴焦点带遮罩_HorizontalTiltShiftFocusBand_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [7], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ImageBlur",
+      "pos": [440, 70],
+      "size": [250, 82],
+      "title": "远景焦外光学柔和散景 (f/1.8 浅景深模拟)",
+      "properties": {"Node name for S&R": "ImageBlur"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 1}],
+      "widgets_values": [14, 6.2],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "ImageScaleToMatch",
+      "pos": [440, 580],
+      "size": [260, 82],
+      "title": "聚焦带深度遮罩对齐底图画幅",
+      "properties": {"Node name for S&R": "ImageScaleToMatch"},
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 7},
+        {"name": "reference", "type": "IMAGE", "link": 2}
+      ],
+      "widgets_values": ["bicubic"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "ImageToMask",
+      "pos": [740, 580],
+      "size": [230, 82],
+      "title": "景深焦平面转为锐度保护蒙版",
+      "properties": {"Node name for S&R": "ImageToMask"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 9}],
+      "widgets_values": ["red"],
+      "outputs": [{"name": "MASK", "type": "MASK", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "ImageCompositeMasked",
+      "pos": [1020, 120],
+      "size": [290, 140],
+      "title": "合焦中景清晰建筑与焦外远景自然过渡",
+      "properties": {"Node name for S&R": "ImageCompositeMasked"},
+      "inputs": [
+        {"name": "destination", "type": "IMAGE", "link": 8},
+        {"name": "source", "type": "IMAGE", "link": 3},
+        {"name": "mask", "type": "MASK", "link": 10}
+      ],
+      "widgets_values": [0, 0, false],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "ImageScaleToMatch",
+      "pos": [440, 330],
+      "size": [260, 82],
+      "title": "前景虚化竹叶图匹配 9:16 尺寸",
+      "properties": {"Node name for S&R": "ImageScaleToMatch"},
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 5},
+        {"name": "reference", "type": "IMAGE", "link": 4}
+      ],
+      "widgets_values": ["lanczos"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "ImageColorBalance",
+      "pos": [740, 330],
+      "size": [270, 110],
+      "title": "前景叶面匹配庭院暖阳色温 (防贴图割裂)",
+      "properties": {"Node name for S&R": "ImageColorBalance"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 12}],
+      "widgets_values": [1.06, 1.02, 0.90, 0.94],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "ImageBlur",
+      "pos": [1050, 330],
+      "size": [240, 82],
+      "title": "近镜前景大光圈二次微虚化 (radius=6)",
+      "properties": {"Node name for S&R": "ImageBlur"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 13}],
+      "widgets_values": [6, 2.8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "InvertMask",
+      "pos": [740, 470],
+      "size": [210, 58],
+      "title": "反转 PNG Alpha 为前景色遮罩",
+      "properties": {"Node name for S&R": "InvertMask"},
+      "inputs": [{"name": "mask", "type": "MASK", "link": 6}],
+      "widgets_values": [],
+      "outputs": [{"name": "MASK", "type": "MASK", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "FeatherMask",
+      "pos": [1050, 470],
+      "size": [240, 106],
+      "title": "前景虚化边缘微羽化 (消除黑边)",
+      "properties": {"Node name for S&R": "FeatherMask"},
+      "inputs": [{"name": "mask", "type": "MASK", "link": 15}],
+      "widgets_values": [4, 4, 4, 4],
+      "outputs": [{"name": "MASK", "type": "MASK", "links": [16], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "ImageCompositeMasked",
+      "pos": [1370, 210],
+      "size": [290, 140],
+      "title": "三层纵深合图：焦外远景 + 清晰中景 + 虚化前景",
+      "properties": {"Node name for S&R": "ImageCompositeMasked"},
+      "inputs": [
+        {"name": "destination", "type": "IMAGE", "link": 11},
+        {"name": "source", "type": "IMAGE", "link": 14},
+        {"name": "mask", "type": "MASK", "link": 16}
+      ],
+      "widgets_values": [0, 0, false],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [17, 18], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "SaveImage",
+      "pos": [1710, 150],
+      "size": [310, 240],
+      "title": "导出三平面浅景深光学前景合成底板",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 17}],
+      "widgets_values": ["mac_mps_23_depth_bokeh_plate"]
+    },
+    {
+      "id": 15,
+      "type": "PreviewImage",
+      "pos": [1710, 420],
+      "size": [290, 200],
+      "title": "三层空间纵深感与安全视野检查",
+      "properties": {"Node name for S&R": "PreviewImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 18}]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 4, 0, "IMAGE"],
+    [2, 1, 0, 5, 1, "IMAGE"],
+    [3, 1, 0, 7, 1, "IMAGE"],
+    [4, 1, 0, 8, 1, "IMAGE"],
+    [5, 2, 0, 8, 0, "IMAGE"],
+    [6, 2, 1, 11, 0, "MASK"],
+    [7, 3, 0, 5, 0, "IMAGE"],
+    [8, 4, 0, 7, 0, "IMAGE"],
+    [9, 5, 0, 6, 0, "IMAGE"],
+    [10, 6, 0, 7, 2, "MASK"],
+    [11, 7, 0, 13, 0, "IMAGE"],
+    [12, 8, 0, 9, 0, "IMAGE"],
+    [13, 9, 0, 10, 0, "IMAGE"],
+    [14, 10, 0, 13, 1, "IMAGE"],
+    [15, 11, 0, 12, 0, "MASK"],
+    [16, 12, 0, 13, 2, "MASK"],
+    [17, 13, 0, 14, 0, "IMAGE"],
+    [18, 13, 0, 15, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_44 Mac MPS 23_ 三平面景深分离与前景虚化植物光学叠层合成工作流",
+      "bounding": [20, 20, 2020, 750],
+      "color": "#2b593f"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Pure tensor Apple Silicon MPS three-plane optical depth compositing graph combining category 38_ architectural plate, category 39_ tilt-shift focus band matte, and category 23_ RGBA foreground botanical bokeh with color-temperature matching."
+  },
+  "version": 0.4
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_episode_blueprints_100_json_a524",
+  "file_name": "episode_blueprints_100.json",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/episode_blueprints_100.json",
+  "category": "15_ai_prompt_and_storyboard_vault",
+  "subcategory": "prompt_bank_json",
+  "asset_type": "structured_json_db",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "结构化 AI 分镜/提示词数据库「Universal Empty-Set Multi-Episode Production Blueprints (100 Templates)」，共收录 100 条可检索记录（列表键 `episodes`，单条字段 episode_id, genre_id, genre_zh, genre_en, episode_index_in_genre）。",
+  "summary_en": "Structured JSON AI prompt/storyboard database (Universal Empty-Set Multi-Episode Production Blueprints (100 Templates)) containing 100 queryable records under 'episodes'.",
+  "ai_director_notes_zh": "AI 编导 Agent 可直接按题材/引擎/镜头类型检索本库 100 条结构化记录，驱动生图/生视频/拟音批量生产，全程严禁硬编码虚构字段。",
+  "when_to_use_zh": "需要自动化批量抽取「Universal Empty-Set Multi-Episode Production Blueprints (100 Templates)」分镜蓝图、提示词或拟音 Cue 表时直接程序读取。",
+  "avoid_when_zh": "大体积 JSON 建议按索引或条件过滤读取，避免一次性全文塞入上下文窗口。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["结构化知识库", "批量检索", "高奢", "精致", "商业质感"],
+  "scene_tags": ["产品展示", "品牌片头", "直播包装"],
+  "genre_fit": ["电商带货", "美妆种草", "品牌TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 -c \"import json; d=json.load(open('15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/episode_blueprints_100.json')); print(len(d['episodes']))\""
+  },
+  "measured_tech": {
+    "file_size_bytes": 1783498,
+    "top_level_keys": ["schema_version", "pack_name", "policy", "total_episodes", "total_genres", "episodes_per_genre", "total_shots", "episodes"],
+    "schema_version": "1.0",
+    "pack_name": "Universal Empty-Set Multi-Episode Production Blueprints (100 Templates)",
+    "total_episodes": 100,
+    "total_genres": 10,
+    "total_shots": 820,
+    "record_list_key": "episodes",
+    "record_count": 100,
+    "record_sample_keys": [
+      "episode_id",
+      "genre_id",
+      "genre_zh",
+      "genre_en",
+      "episode_index_in_genre",
+      "title_zh",
+      "title_en",
+      "aspect_ratio",
+      "target_fps",
+      "shot_count"
+    ]
+  }
+}

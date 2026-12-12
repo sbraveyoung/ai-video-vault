@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_119",
+  "file_name": "studio_119_anamorphic_bokeh_foreground_lab.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_119_anamorphic_bokeh_foreground_lab.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 光学前景工作室《Studio 119 · 前景虚化遮挡与六边形呼吸散景透明层工作室 (WebM + RGBA PNG) · Anamorphic Bokeh Foreground Lab》：程序化生成竹叶虚化枝影、变形宽银幕棱镜漏光、边缘雨滴光斑与暮色花瓣 4 套电影纵深前景层，严格避让中心通透视窗（实时输出 transparent_viewport_bbox），支持 6.0s 无缝呼吸透明 WebM 与 RGBA PNG 导出。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 119 · 前景虚化遮挡与六边形呼吸散景透明层工作室 (WebM + RGBA PNG) · Anamorphic Bokeh Foreground Lab): Out-of-focus foreground framing and hexagonal breathing bokeh alpha-layer studio featuring blurred bamboo fronds, anamorphic prism leaks, edge raindrops, clear center transparent_viewport_bbox readout, and 6.0s seamless loop WebM/PNG export.",
+  "ai_director_notes_zh": "内置 12 个调参控件与 8 个操作按钮（如：⬇ 导出透明 RGBA PNG、● 录制 6s 透明 WebM、竹叶暖金散景、变形宽银幕蓝棱镜），可自由调节中心通透视野占比与 6/8 叶片光圈形态，叠在平淡空镜上立刻增强镜头前后景纵深感。",
+  "when_to_use_zh": "需要为主画面补充电影感边缘虚化前景（竹叶/棱镜/水珠/散景光斑）且确保绝对不遮挡中心主体区域时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["电影纵深前景", "六边形呼吸散景", "零CDN离线"],
+  "scene_tags": ["竹叶虚化边框", "宽银幕拉丝光斑", "中心通透安全窗"],
+  "genre_fit": ["国风意境", "旅拍氛围", "影视包装"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_119_anamorphic_bokeh_foreground_lab.html' locally in Chrome/Safari to export 6.0s seamless alpha_over or screen_blend foreground bokeh WebM & RGBA PNG layers."
+  },
+  "measured_tech": {
+    "file_size_bytes": 17102,
+    "line_count": 325,
+    "html_title": "Studio 119 · 前景虚化遮挡与六边形呼吸散景透明层工作室 (WebM + RGBA PNG) · Anamorphic Bokeh Foreground Lab",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 12,
+    "button_count": 8,
+    "sample_buttons": ["⏸ 暂停呼吸", "⬇ 导出透明 RGBA PNG", "● 录制 6s 透明 WebM", "⬇ 导出通透视窗 JSON", "竹叶暖金散景", "变形宽银幕蓝棱镜"],
+    "export_capabilities": ["6.0s Seamless Breathing Alpha WebM", "High-Res Foreground RGBA PNG", "transparent_viewport_bbox JSON"]
+  }
+}

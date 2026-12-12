@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LUT 实时调色双画面对比实验室 · 3D-LUT Grader Studio</title>
+<style>
+  :root{--bg:#07090e;--panel:rgba(12,16,26,.85);--border:rgba(255,255,255,.14);--text:#eef3fb;--muted:#93a2b8;--accent:#38bdf8;--ok:#34d399}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;user-select:none}
+  .stage{position:fixed;inset:0;right:352px;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 45% 45%,#131a2c 0%,#05070b 100%)}
+  #viewCanvas{display:block;max-width:100%;max-height:100%;border-radius:8px;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.78),0 0 0 1px rgba(255,255,255,.1);cursor:ew-resize;touch-action:none}
+  .panel{position:fixed;top:14px;right:14px;width:338px;max-height:calc(100vh - 28px);overflow-y:auto;padding:14px 15px;border-radius:16px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.58);z-index:10}
+  .panel::-webkit-scrollbar{width:5px}
+  .panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+  .title{font-size:14.5px;font-weight:700}
+  .sub{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35);white-space:nowrap}
+  .sec{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08)}
+  .lrow{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:5px;color:#dbe7f5}
+  .val{color:#7dd3fc;font-variant-numeric:tabular-nums;font-size:11px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .btn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:9px;padding:6px 8px;font-size:11px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s;text-align:center}
+  .btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+  .btn.active{background:rgba(56,189,248,.24);border-color:var(--accent);color:#e0f2fe}
+  .btn-pri{background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:rgba(255,255,255,.25);padding:9px 10px;font-size:12px;width:100%}
+  .btn-ok{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.4);color:#a7f3d0}
+  input[type="range"]{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.15);outline:none;-webkit-appearance:none}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#38bdf8;border:2px solid #fff;cursor:pointer}
+  .meta{font-size:10.5px;color:#a7f3d0;margin-top:6px;line-height:1.4;word-break:break-all}
+  .hint{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.4}
+  @media(max-width:860px){.stage{right:0;bottom:48vh}.panel{top:auto;bottom:10px;left:10px;right:10px;width:auto;max-height:45vh}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <canvas id="viewCanvas" width="1280" height="720"></canvas>
+</div>
+
+<aside class="panel">
+  <div class="head">
+    <div>
+      <div class="title">LUT 实时调色双画面对比实验室</div>
+      <div class="sub">Cube 3D-LUT Grader · 真三线性插值 / A-B 擦除对比</div>
+    </div>
+    <span class="badge" id="lutBadge">17³ LUT</span>
+  </div>
+
+  <div class="sec">
+    <div class="lrow"><span>内置电影 3D-LUT 预设</span><span class="val" id="lutName">青橙电影</span></div>
+    <div class="g2" id="lutBtns">
+      <button class="btn active" data-lut="tealOrange" type="button">青橙电影 Teal&amp;Orange</button>
+      <button class="btn" data-lut="kodak2383" type="button">柯达胶片 Kodak 2383</button>
+      <button class="btn" data-lut="coldNoir" type="button">冷峻暗调 Cold Noir</button>
+      <button class="btn" data-lut="inkWash" type="button">水墨低饱 Ink Wash</button>
+      <button class="btn" data-lut="goldenSunset" type="button">落日熔金 Sunset</button>
+      <button class="btn" data-lut="cyberNeon" type="button">赛博霓虹 Cyber</button>
+    </div>
+    <div style="margin-top:6px">
+      <label class="btn btn-ok" style="display:block">导入自定义 .cube 3D-LUT 文件<input id="cubeFile" type="file" accept=".cube,.txt" hidden></label>
+    </div>
+    <div class="meta" id="lutMeta">当前引擎：三线性插值 3D-LUT（DOMAIN 0.0–1.0）</div>
+  </div>
+
+  <div class="sec">
+    <div class="lrow"><span>LUT 混合强度</span><span class="val" id="intVal">100%</span></div>
+    <input id="intensity" type="range" min="0" max="100" value="100">
+    <div class="lrow" style="margin-top:8px"><span>对比视图模式</span><span class="val" id="splitVal">50%</span></div>
+    <div class="g3" id="viewBtns">
+      <button class="btn active" data-vm="wipe" type="button">A/B 擦除</button>
+      <button class="btn" data-vm="side" type="button">左右并排</button>
+      <button class="btn" data-vm="full" type="button">全屏成片</button>
+    </div>
+    <div class="hint">在画布上左右拖动鼠标或手指，实时对比原片与调色效果。</div>
+  </div>
+
+  <div class="sec">
+    <div class="lrow"><span>测试画面 / 本地素材</span><span class="val" id="srcVal">海岸日出</span></div>
+    <div class="g3" id="sceneBtns">
+      <button class="btn active" data-sc="coast" type="button">海岸日出</button>
+      <button class="btn" data-sc="arch" type="button">霓虹建筑</button>
+      <button class="btn" data-sc="chart" type="button">24色卡灰阶</button>
+    </div>
+    <div class="g2" style="margin-top:6px">
+      <label class="btn">载入图片 / 视频<input id="mediaFile" type="file" accept="image/*,video/*" hidden></label>
+      <button id="vidToggle" class="btn" type="button" disabled>视频：播放/暂停</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <button id="expPng" class="btn btn-pri" type="button">导出全幅调色成品 PNG（无分割线）</button>
+  </div>
+</aside>
+
+<script>
+(() => {
+  const viewCv = document.getElementById('viewCanvas');
+  const vctx = viewCv.getContext('2d');
+  const srcCv = document.createElement('canvas');
+  const sctx = srcCv.getContext('2d', {willReadFrequently: true});
+  const grdCv = document.createElement('canvas');
+  const gctx = grdCv.getContext('2d', {willReadFrequently: true});
+
+  const clamp01 = x => x < 0 ? 0 : (x > 1 ? 1 : x);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const sCurve = (x, k) => clamp01(0.5 + Math.atan((x - 0.5) * k) / (2 * Math.atan(0.5 * k)));
+
+  const LUT_TRANSFORMS = {
+    tealOrange: {name:'青橙电影 Teal & Orange', fn:(r,g,b) => {
+      const l = 0.299*r + 0.587*g + 0.114*b;
+      const sh = Math.pow(1 - l, 1.8), hi = Math.pow(l, 1.4);
+      let nr = sCurve(r, 2.3) + hi*0.14 - sh*0.10;
+      let ng = sCurve(g, 2.1) + hi*0.03 + sh*0.03;
+      let nb = sCurve(b, 2.3) - hi*0.14 + sh*0.14;
+      const m = 0.299*nr + 0.587*ng + 0.114*nb;
+      return [lerp(m, nr, 1.18), lerp(m, ng, 1.12), lerp(m, nb, 1.18)];
+    }},
+    kodak2383: {name:'柯达胶片 Kodak 2383', fn:(r,g,b) => {
+      const l = 0.299*r + 0.587*g + 0.114*b;
+      const toe = 0.025 + 0.955 * sCurve(l, 2.6);
+      const ratio = l > 1e-4 ? toe / l : 1;
+      let nr = r * ratio * 1.06 + (1-l)*0.01;
+      let ng = g * ratio * 1.01 + l*0.015;
+      let nb = b * ratio * 0.91 + Math.pow(1-l,2)*0.04;
+      return [nr, ng, nb];
+    }},
+    coldNoir: {name:'冷峻暗调 Cold Noir', fn:(r,g,b) => {
+      const l = 0.299*r + 0.587*g + 0.114*b;
+      const c = sCurve(l, 3.0);
+      return [lerp(c, r, 0.32) * 0.91, lerp(c, g, 0.35) * 0.97, lerp(c, b, 0.42) * 1.10 + (1-l)*0.04];
+    }},
+    inkWash: {name:'水墨低饱 Ink Wash', fn:(r,g,b) => {
+      const l = 0.299*r + 0.587*g + 0.114*b;
+      const matte = 0.06 + 0.86 * Math.pow(l, 0.92);
+      return [lerp(matte, r, 0.28) * 0.97, lerp(matte, g, 0.34) * 1.01, lerp(matte, b, 0.32) * 1.02];
+    }},
+    goldenSunset: {name:'落日熔金 Golden Sunset', fn:(r,g,b) => {
+      const l = 0.299*r + 0.587*g + 0.114*b;
+      const nr = sCurve(r, 2.0) * 1.14 + Math.pow(l, 1.2) * 0.11;
+      const ng = sCurve(g, 2.0) * 1.01 + l * 0.04;
+      const nb = sCurve(b, 2.1) * 0.80 + Math.pow(1-l, 2.2) * 0.12;
+      return [nr, ng, nb];
+    }},
+    cyberNeon: {name:'赛博霓虹 Cyber Neon', fn:(r,g,b) => {
+      const l = 0.299*r + 0.587*g + 0.114*b;
+      let nr = sCurve(r, 2.8) + Math.pow(l, 1.6)*0.16;
+      let ng = sCurve(g, 2.4) * 0.92 + Math.pow(1-l, 1.8)*0.08;
+      let nb = sCurve(b, 2.6) * 1.16 + Math.pow(1-l, 1.5)*0.12;
+      const m = 0.299*nr + 0.587*ng + 0.114*nb;
+      return [lerp(m, nr, 1.32), lerp(m, ng, 1.22), lerp(m, nb, 1.35)];
+    }}
+  };
+
+  function buildPresetLUT(key, size = 17) {
+    const t = LUT_TRANSFORMS[key];
+    const data = new Float32Array(size * size * size * 3);
+    let p = 0;
+    for (let b = 0; b < size; b++) {
+      const bf = b / (size - 1);
+      for (let g = 0; g < size; g++) {
+        const gf = g / (size - 1);
+        for (let r = 0; r < size; r++) {
+          const rf = r / (size - 1);
+          const [or, og, ob] = t.fn(rf, gf, bf);
+          data[p++] = clamp01(or); data[p++] = clamp01(og); data[p++] = clamp01(ob);
+        }
+      }
+    }
+    return {title: t.name, size, min:[0,0,0], max:[1,1,1], data};
+  }
+
+  function parseCubeLUT(text) {
+    let title = '自定义 .cube LUT', size = 0;
+    let min = [0,0,0], max = [1,1,1];
+    const vals = [];
+    const lines = text.split(/\r?\n/);
+    for (const raw of lines) {
+      const line = raw.split('#')[0].trim();
+      if (!line) continue;
+      if (line.startsWith('TITLE')) { title = line.replace(/^TITLE\s+/, '').replace(/^"|"$/g, '') || title; continue; }
+      if (line.startsWith('LUT_3D_SIZE')) { size = parseInt(line.split(/\s+/)[1], 10); continue; }
+      if (line.startsWith('DOMAIN_MIN')) { const p = line.split(/\s+/).slice(1).map(Number); if (p.length===3) min = p; continue; }
+      if (line.startsWith('DOMAIN_MAX')) { const p = line.split(/\s+/).slice(1).map(Number); if (p.length===3) max = p; continue; }
+      if (/^[A-Za-z_]/.test(line)) continue;
+      const parts = line.split(/\s+/);
+      if (parts.length >= 3) {
+        const r = parseFloat(parts[0]), g = parseFloat(parts[1]), b = parseFloat(parts[2]);
+        if (!Number.isNaN(r) && !Number.isNaN(g) && !Number.isNaN(b)) { vals.push(r, g, b); }
+      }
+    }
+    const need = size * size * size * 3;
+    if (size < 2 || size > 65 || vals.length < need) throw new Error(`无效 3D-LUT：size=${size}，数据点数=${vals.length/3}`);
+    return {title, size, min, max, data: new Float32Array(vals.slice(0, need))};
+  }
+
+  function applyLUTToCanvas(lut, intensity) {
+    const w = srcCv.width, h = srcCv.height;
+    if (grdCv.width !== w || grdCv.height !== h) { grdCv.width = w; grdCv.height = h; }
+    const src = sctx.getImageData(0, 0, w, h);
+    const dst = gctx.createImageData(w, h);
+    const sd = src.data, dd = dst.data;
+    const N = lut.size, N2 = N * N, nm1 = N - 1, tbl = lut.data;
+    const [mnR, mnG, mnB] = lut.min;
+    const invR = 1 / Math.max(1e-6, lut.max[0] - mnR);
+    const invG = 1 / Math.max(1e-6, lut.max[1] - mnG);
+    const invB = 1 / Math.max(1e-6, lut.max[2] - mnB);
+
+    for (let i = 0; i < sd.length; i += 4) {
+      const r0f = sd[i] / 255, g0f = sd[i+1] / 255, b0f = sd[i+2] / 255;
+      const rn = clamp01((r0f - mnR) * invR) * nm1;
+      const gn = clamp01((g0f - mnG) * invG) * nm1;
+      const bn = clamp01((b0f - mnB) * invB) * nm1;
+      const r0 = rn | 0, g0 = gn | 0, b0 = bn | 0;
+      const r1 = r0 < nm1 ? r0 + 1 : nm1, g1 = g0 < nm1 ? g0 + 1 : nm1, b1 = b0 < nm1 ? b0 + 1 : nm1;
+      const fr = rn - r0, fg = gn - g0, fb = bn - b0;
+
+      const i000 = (b0*N2 + g0*N + r0) * 3, i100 = (b0*N2 + g0*N + r1) * 3;
+      const i010 = (b0*N2 + g1*N + r0) * 3, i110 = (b0*N2 + g1*N + r1) * 3;
+      const i001 = (b1*N2 + g0*N + r0) * 3, i101 = (b1*N2 + g0*N + r1) * 3;
+      const i011 = (b1*N2 + g1*N + r0) * 3, i111 = (b1*N2 + g1*N + r1) * 3;
+
+      for (let c = 0; c < 3; c++) {
+        const c00 = tbl[i000+c] + (tbl[i100+c] - tbl[i000+c]) * fr;
+        const c10 = tbl[i010+c] + (tbl[i110+c] - tbl[i010+c]) * fr;
+        const c01 = tbl[i001+c] + (tbl[i101+c] - tbl[i001+c]) * fr;
+        const c11 = tbl[i011+c] + (tbl[i111+c] - tbl[i011+c]) * fr;
+        const c0 = c00 + (c10 - c00) * fg;
+        const c1 = c01 + (c11 - c01) * fg;
+        const out = c0 + (c1 - c0) * fb;
+        const orig = c === 0 ? r0f : (c === 1 ? g0f : b0f);
+        dd[i + c] = Math.round(clamp01(orig + (out - orig) * intensity) * 255);
+      }
+      dd[i + 3] = sd[i + 3];
+    }
+    gctx.putImageData(dst, 0, 0);
+  }
+
+  function drawTestScene(scene) {
+    const w = 1280, h = 720;
+    srcCv.width = w; srcCv.height = h;
+    if (scene === 'coast') {
+      const sky = sctx.createLinearGradient(0, 0, 0, h * 0.62);
+      sky.addColorStop(0, '#172554'); sky.addColorStop(0.55, '#3b82f6'); sky.addColorStop(0.85, '#f59e0b'); sky.addColorStop(1, '#fef08a');
+      sctx.fillStyle = sky; sctx.fillRect(0, 0, w, h * 0.62);
+      const sun = sctx.createRadialGradient(w*0.64, h*0.52, 8, w*0.64, h*0.52, 220);
+      sun.addColorStop(0, '#fffbeb'); sun.addColorStop(0.25, 'rgba(253,224,71,0.7)'); sun.addColorStop(1, 'rgba(249,115,22,0)');
+      sctx.fillStyle = sun; sctx.fillRect(0, 0, w, h);
+      const sea = sctx.createLinearGradient(0, h*0.62, 0, h);
+      sea.addColorStop(0, '#1e3a5f'); sea.addColorStop(1, '#08111f');
+      sctx.fillStyle = sea; sctx.fillRect(0, h*0.62, w, h*0.38);
+      // Mountains & lighthouse
+      sctx.fillStyle = '#1f2937'; sctx.beginPath(); sctx.moveTo(0, h*0.62);
+      for (let x = 0; x <= w; x += 40) sctx.lineTo(x, h*(0.52 - Math.sin(x/180)*0.09 - Math.cos(x/95)*0.04));
+      sctx.lineTo(w, h*0.62); sctx.closePath(); sctx.fill();
+      sctx.fillStyle = '#f8fafc'; sctx.fillRect(w*0.24, h*0.37, 26, h*0.25);
+      sctx.fillStyle = '#ef4444'; sctx.fillRect(w*0.24, h*0.43, 26, 22); sctx.fillRect(w*0.24, h*0.51, 26, 22);
+      for (let i = 0; i < 16; i++) {
+        sctx.fillStyle = `rgba(253,224,71,${0.32 - i*0.018})`;
+        sctx.fillRect(w*0.64 - 80 + i*4, h*0.63 + i*14, 160 - i*8, 4);
+      }
+    } else if (scene === 'arch') {
+      const bg = sctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#090d1a'); bg.addColorStop(0.5, '#1e1b4b'); bg.addColorStop(1, '#0f172a');
+      sctx.fillStyle = bg; sctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 6; i++) {
+        const bx = 120 + i * 190, bw = 110, bh = 280 + (i % 3) * 110;
+        const g = sctx.createLinearGradient(bx, h-bh, bx+bw, h);
+        g.addColorStop(0, i%2 ? '#0ea5e9' : '#f97316'); g.addColorStop(1, '#0f172a');
+        sctx.fillStyle = g; sctx.fillRect(bx, h - bh, bw, bh);
+        sctx.strokeStyle = 'rgba(255,255,255,0.45)'; sctx.lineWidth = 3; sctx.strokeRect(bx, h - bh, bw, bh);
+      }
+      const orb = sctx.createRadialGradient(w*0.5, h*0.28, 12, w*0.5, h*0.28, 180);
+      orb.addColorStop(0, '#f472b6'); orb.addColorStop(0.5, 'rgba(56,189,248,0.45)'); orb.addColorStop(1, 'rgba(0,0,0,0)');
+      sctx.fillStyle = orb; sctx.fillRect(0, 0, w, h);
+    } else {
+      sctx.fillStyle = '#18181b'; sctx.fillRect(0, 0, w, h);
+      const patches = [
+        '#735244','#c29682','#627a9d','#576c43','#8580b1','#67bdaa',
+        '#d67e2c','#505ba6','#c15a63','#5e3c6c','#9dbc40','#e0a32e',
+        '#383d96','#469449','#af363c','#e7c71f','#bb5695','#0885a1',
+        '#f3f3f2','#c8c8c8','#a0a0a0','#7a7a79','#555555','#343434'
+      ];
+      patches.forEach((c, idx) => {
+        const col = idx % 6, row = Math.floor(idx / 6);
+        sctx.fillStyle = c;
+        sctx.fillRect(70 + col * 192, 48 + row * 124, 172, 106);
+      });
+      for (let i = 0; i < 11; i++) {
+        const v = Math.round(i * 25.5);
+        sctx.fillStyle = `rgb(${v},${v},${v})`;
+        sctx.fillRect(70 + i * 103.6, 560, 96, 52);
+      }
+      const rg = sctx.createLinearGradient(70, 0, 1210, 0);
+      rg.addColorStop(0,'#ff0000'); rg.addColorStop(0.2,'#ffff00'); rg.addColorStop(0.4,'#00ff00');
+      rg.addColorStop(0.6,'#00ffff'); rg.addColorStop(0.8,'#0000ff'); rg.addColorStop(1,'#ff00ff');
+      sctx.fillStyle = rg; sctx.fillRect(70, 630, 1140, 44);
+    }
+  }
+
+  let curLUT = buildPresetLUT('tealOrange');
+  let intensity = 1.0, split = 0.5, viewMode = 'wipe', dragging = false;
+  let videoEl = null, vidRaf = 0;
+
+  function drawView() {
+    const w = srcCv.width, h = srcCv.height;
+    if (viewCv.width !== w || viewCv.height !== h) { viewCv.width = w; viewCv.height = h; }
+    vctx.clearRect(0, 0, w, h);
+
+    if (viewMode === 'full') {
+      vctx.drawImage(grdCv, 0, 0);
+      return;
+    }
+    if (viewMode === 'side') {
+      const hw = w / 2;
+      vctx.drawImage(srcCv, 0, 0, hw, h, 0, 0, hw, h);
+      vctx.drawImage(grdCv, hw, 0, hw, h, hw, 0, hw, h);
+      drawDivider(hw, w, h);
+      return;
+    }
+    const sx = Math.round(w * split);
+    vctx.drawImage(grdCv, 0, 0);
+    vctx.save();
+    vctx.beginPath(); vctx.rect(0, 0, sx, h); vctx.clip();
+    vctx.drawImage(srcCv, 0, 0);
+    vctx.restore();
+    drawDivider(sx, w, h);
+  }
+
+  function drawDivider(sx, w, h) {
+    vctx.save();
+    vctx.strokeStyle = 'rgba(255,255,255,0.92)'; vctx.lineWidth = Math.max(2, w / 480);
+    vctx.beginPath(); vctx.moveTo(sx, 0); vctx.lineTo(sx, h); vctx.stroke();
+    const r = Math.max(18, w / 52);
+    vctx.fillStyle = 'rgba(12,16,26,0.88)';
+    vctx.beginPath(); vctx.arc(sx, h/2, r, 0, Math.PI*2); vctx.fill();
+    vctx.strokeStyle = '#38bdf8'; vctx.lineWidth = 2.5; vctx.stroke();
+    vctx.fillStyle = '#fff'; vctx.font = `700 ${Math.round(r*0.75)}px -apple-system,sans-serif`;
+    vctx.textAlign = 'center'; vctx.textBaseline = 'middle';
+    vctx.fillText('◀ ▶', sx, h/2 + 1);
+
+    const tag = (txt, x, align) => {
+      vctx.font = `700 ${Math.round(Math.max(14, w/68))}px -apple-system,"PingFang SC",sans-serif`;
+      const tw = vctx.measureText(txt).width + 20, th = Math.max(28, w/38);
+      const bx = align === 'left' ? x : x - tw;
+      vctx.fillStyle = 'rgba(7,10,18,0.72)';
+      vctx.beginPath(); vctx.roundRect(bx, 18, tw, th, 8); vctx.fill();
+      vctx.fillStyle = '#e2e8f0'; vctx.textAlign = 'center'; vctx.textBaseline = 'middle';
+      vctx.fillText(txt, bx + tw/2, 18 + th/2);
+    };
+    tag('原片 ORIGINAL', 18, 'left');
+    tag(`调色 ${curLUT.title.slice(0, 14)}`, w - 18, 'right');
+    vctx.restore();
+  }
+
+  function regrade() {
+    applyLUTToCanvas(curLUT, intensity);
+    drawView();
+  }
+
+  function stopVideo() {
+    if (vidRaf) { cancelAnimationFrame(vidRaf); vidRaf = 0; }
+    if (videoEl) { videoEl.pause(); videoEl = null; }
+    document.getElementById('vidToggle').disabled = true;
+  }
+
+  function videoLoop() {
+    if (!videoEl || videoEl.paused || videoEl.ended) { vidRaf = 0; return; }
+    sctx.drawImage(videoEl, 0, 0, srcCv.width, srcCv.height);
+    regrade();
+    vidRaf = requestAnimationFrame(videoLoop);
+  }
+
+  document.getElementById('lutBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-lut]'); if (!b) return;
+    curLUT = buildPresetLUT(b.dataset.lut);
+    document.querySelectorAll('#lutBtns .btn').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('lutName').textContent = curLUT.title.split(' ')[0];
+    document.getElementById('lutBadge').textContent = `${curLUT.size}³ LUT`;
+    document.getElementById('lutMeta').textContent = `内置 3D-LUT：${curLUT.title}（${curLUT.size}×${curLUT.size}×${curLUT.size}）`;
+    regrade();
+  });
+
+  document.getElementById('cubeFile').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const txt = await f.text();
+      curLUT = parseCubeLUT(txt);
+      document.querySelectorAll('#lutBtns .btn').forEach(x => x.classList.remove('active'));
+      document.getElementById('lutName').textContent = curLUT.title.slice(0, 12);
+      document.getElementById('lutBadge').textContent = `${curLUT.size}³ CUBE`;
+      document.getElementById('lutMeta').textContent = `已解析 .cube：${curLUT.title}（${curLUT.size}³，域 ${curLUT.min.join(',')} → ${curLUT.max.join(',')}）`;
+      regrade();
+    } catch (err) {
+      document.getElementById('lutMeta').textContent = '解析失败：' + err.message;
+    }
+  });
+
+  document.getElementById('intensity').addEventListener('input', e => {
+    intensity = Number(e.target.value) / 100;
+    document.getElementById('intVal').textContent = e.target.value + '%';
+    regrade();
+  });
+
+  document.getElementById('viewBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-vm]'); if (!b) return;
+    viewMode = b.dataset.vm;
+    document.querySelectorAll('#viewBtns .btn').forEach(x => x.classList.toggle('active', x === b));
+    drawView();
+  });
+
+  document.getElementById('sceneBtns').addEventListener('click', e => {
+    const b = e.target.closest('[data-sc]'); if (!b) return;
+    stopVideo();
+    drawTestScene(b.dataset.sc);
+    document.querySelectorAll('#sceneBtns .btn').forEach(x => x.classList.toggle('active', x === b));
+    document.getElementById('srcVal').textContent = b.textContent;
+    regrade();
+  });
+
+  document.getElementById('mediaFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    stopVideo();
+    const url = URL.createObjectURL(f);
+    if (f.type.startsWith('video/')) {
+      const v = document.createElement('video');
+      v.src = url; v.muted = true; v.loop = true; v.playsInline = true;
+      v.onloadeddata = () => {
+        const sc = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
+        srcCv.width = Math.max(320, Math.round(v.videoWidth * sc));
+        srcCv.height = Math.max(180, Math.round(v.videoHeight * sc));
+        videoEl = v;
+        document.getElementById('vidToggle').disabled = false;
+        document.getElementById('srcVal').textContent = f.name.slice(0, 12);
+        sctx.drawImage(v, 0, 0, srcCv.width, srcCv.height);
+        regrade();
+      };
+    } else {
+      const img = new Image();
+      img.onload = () => {
+        const sc = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        srcCv.width = Math.max(200, Math.round(img.naturalWidth * sc));
+        srcCv.height = Math.max(200, Math.round(img.naturalHeight * sc));
+        sctx.drawImage(img, 0, 0, srcCv.width, srcCv.height);
+        document.getElementById('srcVal').textContent = f.name.slice(0, 12);
+        regrade();
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    }
+  });
+
+  document.getElementById('vidToggle').addEventListener('click', () => {
+    if (!videoEl) return;
+    if (videoEl.paused) { videoEl.play(); videoLoop(); } else { videoEl.pause(); }
+  });
+
+  function updateSplit(clientX) {
+    const rect = viewCv.getBoundingClientRect();
+    split = Math.max(0.02, Math.min(0.98, (clientX - rect.left) / rect.width));
+    document.getElementById('splitVal').textContent = Math.round(split * 100) + '%';
+    if (viewMode !== 'wipe') {
+      viewMode = 'wipe';
+      document.querySelectorAll('#viewBtns .btn').forEach(x => x.classList.toggle('active', x.dataset.vm === 'wipe'));
+    }
+    drawView();
+  }
+  viewCv.addEventListener('pointerdown', e => { dragging = true; viewCv.setPointerCapture(e.pointerId); updateSplit(e.clientX); });
+  viewCv.addEventListener('pointermove', e => { if (dragging) updateSplit(e.clientX); });
+  viewCv.addEventListener('pointerup', () => { dragging = false; });
+
+  document.getElementById('expPng').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = `lut_graded_${Date.now()}.png`;
+    a.href = grdCv.toDataURL('image/png');
+    a.click();
+  });
+
+  drawTestScene('coast');
+  regrade();
+})();
+</script>
+</body>
+</html>

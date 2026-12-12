@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>9:16 vs 16:9 Safe-Zone Adaptive Morph Grid (16x9)</title>
+  <defs>
+    <linearGradient id="gridBg64" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A101F" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="safeGlow64" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Translucent Cinema Framing Reference Field -->
+  <rect x="30" y="30" width="1860" height="1020" rx="22" fill="url(#gridBg64)" stroke="#334155" stroke-width="3"/>
+
+  <!-- 16:9 Full-Frame Action-Safe (90%) & Title-Safe (80%) Reference Boxes -->
+  <rect x="96" y="54" width="1728" height="972" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="16 12" opacity="0.72"/>
+  <rect x="192" y="108" width="1536" height="864" fill="none" stroke="#67E8F9" stroke-width="2" stroke-dasharray="8 10" opacity="0.55"/>
+
+  <!-- 1:1 Square Center Reference Reticle -->
+  <rect x="420" y="54" width="1080" height="972" fill="none" stroke="#818CF8" stroke-width="2" stroke-dasharray="10 10" opacity="0.45"/>
+
+  <!-- 9:16 Vertical Social Center Crop Zone (546x972 Scaled Inside 1080p Height) -->
+  <rect x="687" y="54" width="546" height="972" fill="#F59E0B" fill-opacity="0.06" stroke="#F59E0B" stroke-width="3" stroke-dasharray="14 8" opacity="0.85"/>
+  <!-- 9:16 Bottom Social UI Keep-Out Shading -->
+  <rect x="687" y="810" width="546" height="216" fill="#EF4444" fill-opacity="0.16" stroke="#EF4444" stroke-width="2"/>
+  <!-- 9:16 Right Social Icon Keep-Out Column -->
+  <rect x="1145" y="450" width="88" height="360" fill="#EF4444" fill-opacity="0.16" stroke="#EF4444" stroke-width="2"/>
+
+  <!-- Rule-of-Thirds & Optical Center Crosshair -->
+  <g stroke="#475569" stroke-width="1.5" opacity="0.7">
+    <path d="M96 378 H1824 M96 702 H1824 M672 54 V1026 M1248 54 V1026"/>
+    <path d="M920 540 H1000 M960 500 V580" stroke="#F8FAFC" stroke-width="2.5"/>
+    <circle cx="960" cy="540" r="18" fill="none" stroke="#F8FAFC" stroke-width="2"/>
+  </g>
+
+  <!-- Active Morphing Safe-Zone Frame (Smoothly Morphs 16:9 -> 1:1 -> 9:16 -> 16:9) -->
+  <rect x="96" y="54" width="1728" height="972" rx="12" fill="none" stroke="#22D3EE" stroke-width="6" filter="url(#safeGlow64)">
+    <animate attributeName="x" values="96;420;687;687;96" keyTimes="0;0.32;0.58;0.78;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.5 0 0.5 1;0.4 0 0.2 1" dur="7s" repeatCount="indefinite"/>
+    <animate attributeName="width" values="1728;1080;546;546;1728" keyTimes="0;0.32;0.58;0.78;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.5 0 0.5 1;0.4 0 0.2 1" dur="7s" repeatCount="indefinite"/>
+    <animate attributeName="stroke" values="#22D3EE;#A855F7;#F59E0B;#F59E0B;#22D3EE" keyTimes="0;0.32;0.58;0.78;1" dur="7s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Inner Morphing Title-Safe Sub-Box -->
+  <rect x="192" y="108" width="1536" height="864" rx="8" fill="none" stroke="#F8FAFC" stroke-width="3" opacity="0.88">
+    <animate attributeName="x" values="192;474;725;725;192" keyTimes="0;0.32;0.58;0.78;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.5 0 0.5 1;0.4 0 0.2 1" dur="7s" repeatCount="indefinite"/>
+    <animate attributeName="width" values="1536;972;470;470;1536" keyTimes="0;0.32;0.58;0.78;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.5 0 0.5 1;0.4 0 0.2 1" dur="7s" repeatCount="indefinite"/>
+    <animate attributeName="height" values="864;864;680;680;864" keyTimes="0;0.32;0.58;0.78;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.5 0 0.5 1;0.4 0 0.2 1" dur="7s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Synchronized Left & Right Sliding Aspect Crop Brackets -->
+  <g stroke="#F8FAFC" stroke-width="7" stroke-linecap="round" fill="none" filter="url(#safeGlow64)">
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;324,0;591,0;591,0;0,0" keyTimes="0;0.32;0.58;0.78;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.5 0 0.5 1;0.4 0 0.2 1" dur="7s" repeatCount="indefinite"/>
+      <path d="M96 118 V54 H160 M96 962 V1026 H160"/>
+    </g>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;-324,0;-591,0;-591,0;0,0" keyTimes="0;0.32;0.58;0.78;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.5 0 0.5 1;0.4 0 0.2 1" dur="7s" repeatCount="indefinite"/>
+      <path d="M1824 118 V54 H1760 M1824 962 V1026 H1760"/>
+    </g>
+  </g>
+</svg>

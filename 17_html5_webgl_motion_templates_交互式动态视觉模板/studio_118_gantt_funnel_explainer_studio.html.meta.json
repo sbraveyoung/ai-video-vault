@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_118",
+  "file_name": "studio_118_gantt_funnel_explainer_studio.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_118_gantt_funnel_explainer_studio.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 数据信息图工作室《Studio 118 · 甘特里程碑与五级转化漏斗动态信息图工作室 (JSON + WebM) · Gantt & Funnel Explainer Studio》：支持实时编辑 JSON 数据驱动五级转化漏斗、多轨项目里程碑甘特图以及左漏斗右甘特双联看板，内置 4 套业务模板与透明/实底双模式，一键导出 60fps 动态解说 WebM、PNG 与数据 JSON。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 118 · 甘特里程碑与五级转化漏斗动态信息图工作室 (JSON + WebM) · Gantt & Funnel Explainer Studio): Live JSON-driven 5-stage conversion funnel, multi-track Gantt milestone timeline, and split dashboard explainer video generator with 4 themes, opaque/alpha modes, and 60fps WebM/PNG export.",
+  "ai_director_notes_zh": "内置 7 个调参控件与 8 个操作按钮（如：▶ 播放数据动效、● 录制解说 WebM、SaaS 增长转化漏斗、AI 视频产线甘特图），自动计算各层级相对转化率与步进留存率并同步渲染扫过进度指针，大幅降低商业科普图表动画门槛。",
+  "when_to_use_zh": "需要为商业分析、增长复盘、产品发布会或科普解说视频快速生成自定义数据的漏斗转化或项目排期甘特动效插片时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["数据可视化", "商业信息图", "零CDN离线"],
+  "scene_tags": ["五级转化漏斗", "项目甘特里程碑", "JSON实时驱动图表"],
+  "genre_fit": ["财经商业", "科技科普", "产品汇报"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_118_gantt_funnel_explainer_studio.html' locally in Chrome/Safari to author JSON-driven Gantt & funnel explainer WebM/PNG animations."
+  },
+  "measured_tech": {
+    "file_size_bytes": 18384,
+    "line_count": 365,
+    "html_title": "Studio 118 · 甘特里程碑与五级转化漏斗动态信息图工作室 (JSON + WebM) · Gantt & Funnel Explainer Studio",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 7,
+    "button_count": 8,
+    "sample_buttons": ["▶ 播放数据动效", "⬇ 导出高清 PNG", "● 录制解说 WebM", "⬇ 导出数据 JSON", "SaaS 增长转化漏斗", "AI 视频产线甘特图"],
+    "export_capabilities": ["60fps Data Explainer WebM", "High-Res Infographic PNG", "Chart Dataset JSON"]
+  }
+}

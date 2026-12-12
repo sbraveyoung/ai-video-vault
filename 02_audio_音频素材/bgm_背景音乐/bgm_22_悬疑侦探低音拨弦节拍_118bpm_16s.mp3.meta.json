@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "02_bgm_22_mp3",
+  "file_name": "bgm_22_悬疑侦探低音拨弦节拍_118bpm_16s.mp3",
+  "relative_path": "02_audio_音频素材/bgm_背景音乐/bgm_22_悬疑侦探低音拨弦节拍_118bpm_16s.mp3",
+  "category": "02_audio_音频素材",
+  "subcategory": "bgm_背景音乐",
+  "asset_type": "audio_bgm_loop",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "可无缝循环背景配乐「悬疑侦探低音拨弦节拍」（轻量分发 MP3，16.0s，118 BPM，每小节 2.0339s），实测 RMS -12.19 dBFS / 峰值 -1.76 dBFS（峰值点 2.055s），纯音乐无人声。",
+  "summary_en": "Loopable instrumental BGM (suspenseful thriller, MP3, 16.0s, 118 BPM, bar 2.0339s); measured RMS -12.19 dBFS, peak -1.76 dBFS, no vocals.",
+  "ai_director_notes_zh": "作为情绪底轨以 -20.0 dB 铺入并按 2.0339s 小节网格卡点切镜；支持 -stream_loop -1 长时循环，接缝处加 0.15s 交叉淡化，口播/对白轨进入时自动 ducking 至 -24 dB。",
+  "when_to_use_zh": "48kHz 立体声原创纯音乐（附无损 WAV）",
+  "avoid_when_zh": "切勿与另一条带强旋律线的 BGM 叠加以免和声打架；请勿在无闪避处理下以 0 dB 覆盖人声对白。",
+  "avoid_tags": [],
+  "narrative_role": "ducked_bgm",
+  "mood_tags": ["紧张悬疑", "音画同步", "四轨标准", "即插即用"],
+  "scene_tags": ["悬疑剧情", "bgm", "后期混音", "情绪渲染"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "audio_bus",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": -20.0,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i video.mp4 -stream_loop -1 -i '02_audio_音频素材/bgm_背景音乐/bgm_22_悬疑侦探低音拨弦节拍_118bpm_16s.mp3' -filter_complex \"[1:a]volume=-20.0dB,afade=t=in:st=0:d=0.3[bed];[0:a][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map 0:v -map '[aout]' -c:v copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 385388,
+    "duration_sec": 16.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "audio_codec": "mp3",
+    "rms_db": -12.19,
+    "peak_db": -1.76,
+    "sync_peak_sec": 2.055,
+    "bpm": 118,
+    "bar_duration_sec": 2.0339,
+    "section_cues_sec": null,
+    "companion_audio_path": "02_audio_音频素材/bgm_背景音乐/bgm_22_悬疑侦探低音拨弦节拍_118bpm_16s.wav"
+  }
+}

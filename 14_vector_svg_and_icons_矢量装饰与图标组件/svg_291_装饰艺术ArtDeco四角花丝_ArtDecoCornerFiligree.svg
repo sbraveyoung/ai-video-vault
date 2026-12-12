@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Art-Deco Geometric Sunburst Corner Filigree Frame</title>
+  <defs>
+    <linearGradient id="ad291" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Double Hairline Border -->
+  <rect x="30" y="30" width="452" height="452" stroke="url(#ad291)" stroke-width="6"/>
+  <rect x="48" y="48" width="416" height="416" stroke="#FEF3C7" stroke-width="2.5"/>
+  <!-- Four Art-Deco Stepped Fan Corner Filigrees -->
+  <g stroke="url(#ad291)" stroke-width="4" stroke-linejoin="miter">
+    <!-- Top-Left Fan -->
+    <path d="M48 164 H104 V104 H164 V48 M48 134 H78 V78 H134 V48"/>
+    <path d="M48 48 L128 128 M48 48 L152 96 M48 48 L96 152"/>
+    <polygon points="104,104 126,104 104,126" fill="url(#ad291)"/>
+    <!-- Top-Right Fan -->
+    <path d="M464 164 H408 V104 H348 V48 M464 134 H434 V78 H378 V48"/>
+    <path d="M464 48 L384 128 M464 48 L360 96 M464 48 L416 152"/>
+    <polygon points="408,104 386,104 408,126" fill="url(#ad291)"/>
+    <!-- Bottom-Left Fan -->
+    <path d="M48 348 H104 V408 H164 V464 M48 378 H78 V434 H134 V464"/>
+    <path d="M48 464 L128 384 M48 464 L152 416 M48 464 L96 360"/>
+    <polygon points="104,408 126,408 104,386" fill="url(#ad291)"/>
+    <!-- Bottom-Right Fan -->
+    <path d="M464 348 H408 V408 H348 V464 M464 378 H434 V434 H378 V464"/>
+    <path d="M464 464 L384 384 M464 464 L360 416 M464 464 L416 360"/>
+    <polygon points="408,408 386,408 408,386" fill="url(#ad291)"/>
+  </g>
+  <!-- Cardinal Midpoint Diamond Keystones -->
+  <g fill="#FEF3C7" stroke="url(#ad291)" stroke-width="3">
+    <polygon points="256,18 272,39 256,60 240,39"/>
+    <polygon points="256,452 272,473 256,494 240,473"/>
+    <polygon points="18,256 39,240 60,256 39,272"/>
+    <polygon points="452,256 473,240 494,256 473,272"/>
+  </g>
+</svg>

@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0",
+  "bench_id": "bench_02_vertical_9x16_douyin_pipeline",
+  "title_zh": "竖屏 9:16 抖音全链路出片基准",
+  "title_en": "Vertical 9:16 Douyin Pipeline",
+  "suite": "pipeline_9x16",
+  "description_zh": "recipe_77..88 竖屏配方 dry-run 全通过；recipe_77..84 已端到端实渲染为 ai_cut_25..32 并通过 ffprobe/faststart/volumedetect 验收。",
+  "runner": {
+    "regression_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --quick",
+    "full_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --full --json"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "tools": [
+    "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py"
+  ],
+  "acceptance": {
+    "video_codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "color_range": "tv",
+    "faststart_moov_before_mdat": true,
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "volumedetect_mean_db": [
+      -17.0,
+      -12.5
+    ],
+    "volumedetect_max_db_le": -0.1,
+    "width": 1080,
+    "height": 1920,
+    "duration_range_sec": [
+      12.5,
+      15.0
+    ]
+  },
+  "matrix": [
+    {
+      "case_id": "recipe_77",
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_77.edit.json",
+      "recipe_id": "recipe_77_republic_jazz_salon_letter_9x16",
+      "expected_canvas": [
+        1080,
+        1920
+      ],
+      "expected_duration_sec": 14.18,
+      "categories_leveraged": [
+        "06",
+        "08",
+        "12",
+        "23",
+        "27",
+        "30",
+        "31",
+        "33",
+        "34",
+        "35",
+        "36",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "44",
+        "45",
+        "46"
+      ],
+      "dry_run_cmd": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_77.edit.json --out /tmp/dry.mp4 --dry-run",
+      "rendered_proof": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/renders/ai_cut_25.mp4"
+    },
+    {
+      "case_id": "recipe_78",
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_78.edit.json",
+      "recipe_id": "recipe_78_palace_jade_seal_decree_9x16",
+      "expected_canvas": [
+        1080,
+        1920
+      ],
+      "expected_duration_sec": 13.98,
+      "categories_leveraged": [
+        "06",
+        "08",
+        "10",
+        "12",
+        "23",
+        "27",
+        "30",
+        "31",
+        "33",
+        "35",
+        "36",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "44",
+        "45",
+        "46"
+      ],
+      "dry_run_cmd": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_78.edit.json --out /tmp/dry.mp4 --dry-run",
+      "rendered_proof": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/renders/ai_cut_26.mp4"
+    },
+    {
+      "case_id": "recipe_79",
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_79.edit.json",
+      "recipe_id": "recipe_79_cyber_neon_rail_pursuit_9x16",
+      "expected_canvas": [
+        1080,
+        1920
+      ],
+      "expected_duration_sec": 13.98,
+      "categories_leveraged": [
+        "06",
+        "08",
+        "12",
+        "19",
+        "22",
+        "30",
+        "31",
+        "32",
+        "33",
+        "35",
+        "36",
+        "37",
+        "39",
+        "40",
+        "41",
+        "42",
+        "44",
+        "45",
+        "46"
+      ],
+      "dry_run_cmd": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_79.edit.json --out /tmp/dry.mp4 --dry-run",
+      "rendered_proof": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/renders/ai_cut_27.mp4"
+    },
+    {
+      "case_id": "recipe_80",
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_80.edit.json",
+      "recipe_id": "recipe_80_obsidian_jewelry_launch_9x16",
+      "expected_canvas": [
+        1080,
+        1920
+      ],
+      "expected_duration_sec": 13.88,
+      "categories_leveraged": [
+        "06",
+        "08",
+        "09",
+        "10",
+        "12",
+        "19",
+        "23",
+        "30",
+        "31",
+        "33",
+        "35",
+        "36",
+        "39",
+        "40",
+        "41",
+        "42",
+        "44",
+        "45",
+        "46"
+      ],
+      "dry_run_cmd": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_80.edit.json --out /tmp/dry.mp4 --dry-run",
+      "rendered_proof": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/renders/ai_cut_28.mp4"
+    },
+    {
+      "case_id": "recipe_81",
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_81.edit.json",
+      "recipe_id": "recipe_81_jiangnan_tea_dock_healing_9x16",
+      "expected_canvas": [
+        1080,
+        1920
+      ],
+      "expected_duration_sec": 14.13,
+      "categories_leveraged": [
+        "01",
+        "06",
+        "08",
+        "10",
+        "12",
+        "23",
+        "30",
+        "31",
+        "36",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "44",
+        "45",
+        "46"
+      ],
+      "dry_run_cmd": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_81.edit.json --out /tmp/dry.mp4 --dry-run",
+      "rendered_proof": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/renders/ai_cut_29.mp4"
+    },
+    {
+      "case_id": "recipe_82",
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_82.edit.json",
+      "recipe_id": "recipe_82_morning_cafe_vlog_9x16",
+      "expected_canvas": [
+        1080,
+        1920
+      ],
+      "expected_duration_sec": 14.08,
+      "categories_leveraged": [
+        "01",
+        "06",
+        "08",
+        "12",
+        "19",
+        "23",
+        "28",
+        "29",
+        "30",
+        "31",
+        "33",
+        "36",
+        "39",
+        "41",
+        "42",
+        "44",
+        "45",
+        "46"
+      ],
+      "dry_run_cmd": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_82.edit.json --out /tmp/dry.mp4 --dry-run",
+      "rendered_proof": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/renders/ai_cut_30.mp4"
+    },
+    {
+      "case_id": "recipe_83",
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_83.edit.json",
+      "recipe_id": "recipe_83_crime_red_thread_board_9x16",
+      "expected_canvas": [
+        1080,
+        1920
+      ],
+      "expected_duration_sec": 13.88,
+      "categories_leveraged": [
+        "06",
+        "08",
+        "12",
+        "22",
+        "27",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "39",
+        "40",
+        "41",
+        "44",
+        "45",
+        "46"
+      ],
+      "dry_run_cmd": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_83.edit.json --out /tmp/dry.mp4 --dry-run",
+      "rendered_proof": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/renders/ai_cut_31.mp4"
+    },
+    {
+      "case_id": "recipe_84",
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_84.edit.json",
+      "recipe_id": "recipe_84_wuxia_bamboo_cliff_sword_9x16",
+      "expected_canvas": [
+        1080,
+        1920
+      ],
+      "expected_duration_sec": 14.38,
+      "categories_leveraged": [
+        "06",
+        "08",
+        "12",
+        "23",
+        "30",
+        "31",
+        "33",
+        "34",
+        "35",
+        "36",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "44",
+        "45"
+      ],
+      "dry_run_cmd": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_84.edit.json --out /tmp/dry.mp4 --dry-run",
+      "rendered_proof": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/renders/ai_cut_32.mp4"
+    },
+    {
+      "case_id": "recipe_85",
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_85.edit.json",
+      "recipe_id": "recipe_85_courtroom_final_verdict_9x16",
+      "expected_canvas": [
+        1080,
+        1920
+      ],
+      "expected_duration_sec": 13.58,
+      "categories_leveraged": [
+        "01",
+        "06",
+        "08",
+        "12",
+        "23",
+        "27",
+        "28",
+        "30",
+        "31",
+        "33",
+        "34",
+        "35",
+        "36",
+        "39",
+        "41",
+        "42",
+        "44",
+        "45",
+        "46"
+      ],
+      "dry_run_cmd": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_85.edit.json --out /tmp/dry.mp4 --dry-run"
+    },
+    {
+      "case_id": "recipe_86",
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_86.edit.json",
+      "recipe_id": "recipe_86_market_pulse_flash_review_9x16",
+      "expected_canvas": [
+        1080,
+        1920
+      ],
+      "expected_duration_sec": 13.88,
+      "categories_leveraged": [
+        "06",
+        "08",
+        "09",
+        "12",
+        "19",
+        "22",
+        "30",
+        "31",
+        "33",
+        "35",
+        "36",
+        "37",
+        "39",
+        "40",
+        "41",
+        "42",
+        "44",
+        "45",
+        "46"
+      ],
+      "dry_run_cmd": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_86.edit.json --out /tmp/dry.mp4 --dry-run"
+    },
+    {
+      "case_id": "recipe_87",
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_87.edit.json",
+      "recipe_id": "recipe_87_northern_snow_era_memory_9x16",
+      "expected_canvas": [
+        1080,
+        1920
+      ],
+      "expected_duration_sec": 14.23,
+      "categories_leveraged": [
+        "06",
+        "08",
+        "12",
+        "23",
+        "30",
+        "31",
+        "34",
+        "36",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "44",
+        "45",
+        "46"
+      ],
+      "dry_run_cmd": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_87.edit.json --out /tmp/dry.mp4 --dry-run"
+    },
+    {
+      "case_id": "recipe_88",
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_88.edit.json",
+      "recipe_id": "recipe_88_full_46cat_vertical_milestone_9x16",
+      "expected_canvas": [
+        1080,
+        1920
+      ],
+      "expected_duration_sec": 14.86,
+      "categories_leveraged": [
+        "06",
+        "08",
+        "09",
+        "10",
+        "12",
+        "19",
+        "22",
+        "27",
+        "29",
+        "30",
+        "31",
+        "33",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "44",
+        "45",
+        "46"
+      ],
+      "dry_run_cmd": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_88.edit.json --out /tmp/dry.mp4 --dry-run"
+    }
+  ],
+  "asset_refs_verified_on_disk": 21
+}

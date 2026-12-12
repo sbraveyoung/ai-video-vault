@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "pub_profile_19_douyin_9x16_1080p60_high_motion_sport_fx",
+  "platform": "douyin",
+  "platform_zh": "抖音（高动态 60fps 专项）",
+  "title_zh": "抖音 9:16 1080p60 极限高动态/特效短 GOP 专项交付档",
+  "title_en": "Douyin 9:16 1080p60 High-Motion & VFX Short-GOP Delivery",
+  "use_case_zh": "60fps 高速甩镜、粒子雨雪特效、3D 渲染快剪与赛博动作类高熵竖屏",
+  "use_case_en": "Native 60fps fast whip-pans, dense VFX particles, and high-entropy 3D motion verticals",
+  "resolution": {
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16"
+  },
+  "fps": 60,
+  "fps_mode": "cfr",
+  "container": "mp4",
+  "faststart": true,
+  "codec": "h264",
+  "encoder": "libx264",
+  "codec_profile": "high",
+  "codec_level": "4.2",
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_trc": "bt709",
+  "color_range": "tv",
+  "rate_control": {
+    "mode": "crf_capped_vbv",
+    "crf": 17,
+    "preset": "slow"
+  },
+  "target_video_bitrate_kbps": 15000,
+  "maxrate_kbps": 22000,
+  "bufsize_kbps": 44000,
+  "gop": {
+    "keyint_frames": 60,
+    "min_keyint_frames": 30,
+    "keyint_sec": 1.0,
+    "closed_gop": true,
+    "bframes": 2
+  },
+  "audio_codec": "aac",
+  "audio_profile": "LC",
+  "audio_sr_hz": 48000,
+  "audio_channels": 2,
+  "audio_bitrate_kbps": 256,
+  "target_lufs": -14.0,
+  "lufs_tolerance_lu": 0.8,
+  "true_peak_dbtp": -1.5,
+  "lra_max_lu": 9,
+  "min_duration_sec": 3,
+  "max_duration_sec": 300,
+  "max_file_size_mb": 4096,
+  "active_image_bbox_px": null,
+  "ui_safe_bbox_px": [
+    60,
+    252,
+    820,
+    1220
+  ],
+  "ui_danger_zones_px": [
+    {
+      "label": "top_status_and_tabs",
+      "bbox": [
+        0,
+        0,
+        1080,
+        220
+      ]
+    },
+    {
+      "label": "right_action_column",
+      "bbox": [
+        900,
+        760,
+        180,
+        740
+      ]
+    },
+    {
+      "label": "bottom_caption_and_music_bar",
+      "bbox": [
+        0,
+        1500,
+        1080,
+        420
+      ]
+    }
+  ],
+  "safezone_guide_assets": [
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_01_抖音9比16全屏UI安全区遮罩_Douyin_9x16.png",
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_02_抖音个人主页3比4封面居中裁切框_DouyinProfileCrop_9x16.png"
+  ],
+  "cover_spec": {
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "format": "jpg",
+    "max_kb": 2048,
+    "title_safe_bbox_px": [
+      60,
+      252,
+      820,
+      1220
+    ],
+    "secondary_crops": [
+      {
+        "label": "profile_grid_3x4",
+        "bbox": [
+          0,
+          240,
+          1080,
+          1440
+        ]
+      }
+    ],
+    "frame_template_assets": [
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_35_科技霓虹青赛博角标边框_TechNeonCyanCyber_9x16.png",
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_30_热辣燃向红金斜纹高点击竖框_CrimsonGoldImpact_9x16.png"
+    ],
+    "min_title_px": 86
+  },
+  "subtitle_policy": {
+    "preferred": "hard_burn_ass",
+    "font_px": 66,
+    "max_chars_per_line_zh": 12,
+    "max_lines": 2,
+    "baseline_y_px": 1160,
+    "outline_px": 4,
+    "notes_zh": "高动态快切下字幕单条停留 >= 0.75s，加粗 4px 黑边防粒子穿插遮字。"
+  },
+  "title_spec": {
+    "max_chars_zh": 55,
+    "max_chars_en": 100,
+    "max_hashtags": 5,
+    "recommended_chars_zh": 20
+  },
+  "chapter_spec": {
+    "supported": false,
+    "format": null,
+    "notes_zh": "高燃 60fps 短片无平台章节，依赖前 2 秒瞬切抓人。"
+  },
+  "qc_thresholds": {
+    "bitrate_ceiling_kbps": 28000,
+    "bitrate_floor_kbps": 5000,
+    "fps_tolerance": 0.02,
+    "max_keyint_sec": 1.15,
+    "require_faststart": true,
+    "require_bt709_tv": true,
+    "reject_full_range_yuvj": true
+  },
+  "compliance": {
+    "contains_people_allowed": false,
+    "contains_vocals_in_library_assets": false,
+    "zero_copyright_audio_required": true,
+    "no_fake_brand_or_efficacy_claims": true,
+    "ai_generated_label_required": true
+  },
+  "ffmpeg_args": [
+    "-c:v",
+    "libx264",
+    "-profile:v",
+    "high",
+    "-level:v",
+    "4.2",
+    "-preset",
+    "slow",
+    "-crf",
+    "17",
+    "-maxrate",
+    "22000k",
+    "-bufsize",
+    "44000k",
+    "-g",
+    "60",
+    "-keyint_min",
+    "30",
+    "-bf",
+    "2",
+    "-flags",
+    "+cgop",
+    "-x264-params",
+    "aq-mode=3:aq-strength=0.85:deblock=-1,-1:psy-rd=1.0,0.15",
+    "-pix_fmt",
+    "yuv420p",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-colorspace",
+    "bt709",
+    "-color_range",
+    "tv",
+    "-r",
+    "60",
+    "-fps_mode",
+    "cfr",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "256k",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    "-movflags",
+    "+faststart"
+  ],
+  "ffmpeg_vf_reference": "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,fps=60,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+  "ffmpeg_af_single_pass_reference": "loudnorm=I=-14.0:TP=-1.5:LRA=9,aresample=48000",
+  "ffmpeg_cmd_example": "/opt/homebrew/bin/ffmpeg -y -i master_60fps.mp4 -vf \"scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,fps=60,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709\" -af \"loudnorm=I=-14.0:TP=-1.5:LRA=9,aresample=48000\" -c:v libx264 -profile:v high -level:v 4.2 -preset slow -crf 17 -maxrate 22000k -bufsize 44000k -g 60 -keyint_min 30 -bf 2 -flags +cgop -x264-params aq-mode=3:aq-strength=0.85:deblock=-1,-1:psy-rd=1.0,0.15 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -r 60 -fps_mode cfr -c:a aac -b:a 256k -ar 48000 -ac 2 -movflags +faststart out_douyin_9x16_1080p60_high_motion.mp4",
+  "notes_zh": "区别于标准 02 档（2s GOP / 18M 封顶）：采用 1.0s 短闭合 GOP + aq-mode=3 + 22M VBV，专治高速转场与全屏粒子糊屏；仅限原生 60fps 源片。",
+  "notes_en": "Specializes profile 02 with 1.0s closed GOP, aq-mode=3, and 22 Mbps VBV cap for native 60fps high-entropy VFX.",
+  "disclaimer_zh": "平台规则动态调整：本档为本库内部交付基线（2026-12 复核），上传前以平台官方创作者后台实时说明为准；本文件不代表任何平台官方背书。",
+  "disclaimer_en": "House delivery baseline (reviewed 2026-12). Platform rules change; always confirm in the official creator console. Not endorsed by any platform."
+}

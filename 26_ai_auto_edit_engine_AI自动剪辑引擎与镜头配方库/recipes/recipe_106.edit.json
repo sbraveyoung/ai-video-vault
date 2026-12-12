@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_106_midnight_subway_noir_chase_9x16",
+  "title_zh": "午夜无人地铁站悬疑追踪（9:16）",
+  "title_en": "Midnight Empty Subway Noir Pursuit (9:16)",
+  "genre": "urban_suspense_9x16",
+  "description_zh": "Wave 9 120配方里程碑全链路配方「午夜无人地铁站悬疑追踪（9:16）」（9:16，约 13.83s），联动 18 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、新字幕预设与四轨广播音频总线。",
+  "description_en": "Wave 9 120-recipe milestone pipeline 'Midnight Empty Subway Noir Pursuit (9:16)' (9:16, ~13.83s) combining 18 categories: sets/b-roll, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, caption boxes, new subtitle presets and 4-track audio.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.2,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_124_午夜地铁钠灯黄绿影调_MidnightSubwaySodiumVapor.cube",
+    "intensity": 0.54
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_05_赛博霓虹矩阵光速隧道_CyberMatrixTunnel_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.5,
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_33_霓虹矩阵撕裂超低坠落套件_CyberMatrixSubDrop_9x16_60fps.mp4"
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_174_深夜无人地铁站台空镜_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_35_极速动感黑曜石竖条扫屏_MotionBlurObsidianBars_9x16.webm"
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_87_悬疑雾夜暗黑地下车库_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "luma_matte",
+        "duration": 0.85,
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/depthmatte_01_水平微缩移轴焦点带遮罩_HorizontalTiltShiftFocusBand_9x16.png"
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_05_raindrop_car_mirror_bokeh_9x16.png",
+      "duration": 2.7,
+      "ken_burns": "zoom_out",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_01_暗夜磨砂玻璃章节开场卡_DarkGlassChapter_9x16_4s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_09_卫星轨道坐标锁定扫描_OrbitalGpsCrosshairSweep_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.4,
+      "end": 4.4,
+      "opacity": 0.72
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_05_突发新闻绯红强调条_BreakingCrimsonRibbon_9x16.webm",
+      "mode": "auto",
+      "start": 3.3,
+      "end": 7.3,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_03_双气泡极简对话连弹框_UnbrandedDualChatPop_9x16.webm",
+      "mode": "auto",
+      "start": 7.3,
+      "end": 11.2,
+      "opacity": 0.95
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_05_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.83,
+      "opacity": 0.22,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_01_都市悬疑人声槽混音_UrbanSuspenseVoiceBed_60s.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_10_悬疑心跳追逐_SuspenseHeartbeat_118bpm_low_subkick.wav",
+      "gain_db": -6.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_26_subway_platform_night_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_68_地铁车门气动嘶鸣提示_SubwayPneumaticDoorHissChime.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_53_水泥长廊空旷回响步_FootstepsConcreteCorridorEcho.wav",
+        "at": 6.0,
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_11_极速悬念截断爬升_SuspenseRazorCutoffRiser_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_14_倒计时滴答转超低重击_TickingClockToSubImpactSignature.wav",
+        "at": 12.58,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_33_刑侦卷宗打字高亮_9x16.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 3.35,
+        "style": "Main",
+        "text": "末班车后 · 无人站台"
+      },
+      {
+        "start": 3.6,
+        "end": 6.6,
+        "style": "Main",
+        "text": "地下车库 · 监控死角"
+      },
+      {
+        "start": 6.84,
+        "end": 9.84,
+        "style": "Main",
+        "text": "后视镜雨珠 · 神秘信号"
+      },
+      {
+        "start": 10.08,
+        "end": 13.07,
+        "style": "Main",
+        "text": "倒数三秒 · 危机逼近"
+      }
+    ]
+  }
+}

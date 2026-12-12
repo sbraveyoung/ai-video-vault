@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_01_short_drama_opener",
+  "title_zh": "都市悬疑短剧黄金开场（9:16 竖屏）",
+  "title_en": "Urban Suspense Short-Drama Golden Opener (9:16)",
+  "genre": "short_drama_9x16",
+  "description_zh": "3镜黄金节奏（动态雨夜霓虹空镜+Ken Burns微距推镜+高楼氛围镜），叠加胶片漏光闪白峰值对齐转场、青橙短剧LUT、雨夜散景前景与4轨自动闪避混音。",
+  "description_en": "Three-shot vertical short-drama opener with peak-aligned light-leak flash transitions, teal-and-orange LUT, raindrop optical foreground, ASS kinetic opener captions, and 4-track ducked score.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.35,
+    "fade_out": 0.6
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_01_都市短剧青橙电影感_TealAndOrange.cube",
+    "intensity": 0.72
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_158_正片负冲赛博青黄雨夜轻轨霓虹_9x16_6s.mp4",
+      "duration": 4.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_01_胶片漏光烧灼闪白_LightLeakBurn_1080p60.mp4",
+        "micro_xfade": 0.12
+      }
+    },
+    {
+      "id": "s2",
+      "path": "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_13_雨夜车窗霓虹散景微距_9x16.png",
+      "duration": 4.4,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.12,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_02_赛博故障RGB撕裂_CyberGlitch_1080p60.mp4",
+        "micro_xfade": 0.12
+      }
+    },
+    {
+      "id": "s3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_84_赛博雨夜高架轻轨霓虹_9x16_6s.mp4",
+      "duration": 5.0
+    }
+  ],
+  "overlays": [
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_09_雨滴窗台玻璃边缘前景_RainyWindowSill_9x16.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 14.0,
+      "opacity": 0.65
+    },
+    {
+      "path": "04_animations_动画特效/anim_03_赛博数字雨霓虹光斑_CyberMatrixHud_9x16_5s.mp4",
+      "mode": "screen_blend",
+      "start": 0.5,
+      "end": 9.5,
+      "opacity": 0.45,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_01_都市悬疑剧情张力_UrbanDramaTension_112bpm_56s.wav",
+      "trim_start": 4.0,
+      "gain_db": -16.0,
+      "duck_windows": [
+        {
+          "start": 1.0,
+          "end": 4.2,
+          "duck_db": -5.5
+        },
+        {
+          "start": 6.0,
+          "end": 9.5,
+          "duck_db": -5.5
+        }
+      ]
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_02_温柔细雨淅沥环境音_10s.wav",
+      "gain_db": -25.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_01_重低音卡点冲击_CinematicBoom.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_01_集尾悬念深渊重击_CliffhangerSubBoom_4s.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -9.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_01_抖音高能爆款黄白粗体描边_9x16.ass",
+    "lines": [
+      {
+        "start": 0.9,
+        "end": 4.1,
+        "style": "Main",
+        "text": "午夜十二点 · 雨落霓虹城"
+      },
+      {
+        "start": 5.8,
+        "end": 9.4,
+        "style": "Sub",
+        "text": "真相藏在最后一道光影背后"
+      }
+    ]
+  }
+}

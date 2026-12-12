@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_100_full_46cat_widescreen_milestone_16x9",
+  "title_zh": "全46类目横屏百配方里程碑总览（16:9）",
+  "title_en": "Full 46-Category Widescreen 100-Recipe Milestone (16:9)",
+  "genre": "annual_showreel_16x9",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「全46类目横屏百配方里程碑总览（16:9）」（16:9，约 15.26s），联动 24 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Full 46-Category Widescreen 100-Recipe Milestone (16:9)' (16:9, ~15.26s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_130_超清商业广告Rec709增强调_HyperCrispCommercialRec709Boost.cube",
+    "intensity": 0.48
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_02_棱镜碎裂传送门爆发_GlassPrismBurst_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_24_横屏晶格棱镜碎裂闪爆套件_CrystalPrismShatter_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_10_antique_clockmaker_workshop_16x9_6s.mp4",
+      "duration": 2.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_10_液态拉丝鎏金缎带_LiquidGoldRibbonSweep_16x9.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_06_新中式雕花格栅禅光流动_ChineseLatticeGlow_16x9_6s.mp4",
+      "duration": 2.6,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_08_三格斜切漫画分镜遮罩_SlantedMangaThreePanel_16x9_4s.mp4",
+        "duration": 0.8
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_22_optical_prism_rainbow_beam_16x9.png",
+      "duration": 2.4,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_18_包豪斯三原色极简色块_BauhausTriColorBlocks_16x9.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_52_虹彩磨砂玻璃棱镜焦散循环_FrostedPrismShimmer_16x9_6s.mp4",
+      "duration": 2.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_19_横屏B站微信双推荐窗暗调片尾_DualEndcardDark_16x9_5s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_02_金辉横扫光刃底板_GoldenLightBlade_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 0.3,
+      "end": 3.2,
+      "opacity": 0.75
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_232_复古35毫米电影胶片卷轴特写_16x9_6s.mp4",
+      "mode": "direct_track",
+      "start": 3.4,
+      "end": 6.6,
+      "opacity": 1.0,
+      "x": 1340,
+      "y": 728,
+      "width": 512,
+      "height": 288,
+      "scale_mode": "cover",
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_17_横屏右下角流光画中画框_HorizPIPBottomRight_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 3.4,
+      "end": 6.6,
+      "opacity": 0.95,
+      "loop": true
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_16_横向里程碑发光时间轴_HorizontalTimeline_16x9_5s.webm",
+      "mode": "auto",
+      "start": 6.8,
+      "end": 10.4,
+      "opacity": 0.9
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_04_双气泡极简对话连弹框_UnbrandedDualChatPop_16x9.webm",
+      "mode": "auto",
+      "start": 10.4,
+      "end": 13.8,
+      "opacity": 0.95
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_16_顶部航向罗盘标尺条_CompassHeadingTapeHud_16x9.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 15.26,
+      "opacity": 0.85,
+      "loop": true
+    },
+    {
+      "path": "10_textures_and_mattes_质感底纹与遮罩/tex_33_复古胶片彩虹漏光烧灼叠加_VintageRainbowLightLeak_16x9.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 15.26,
+      "opacity": 0.2,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_16_横屏摄影棚闪光光学辉光_OpticalStrobeBloom_16x9.mp4",
+      "mode": "auto",
+      "start": 13.0,
+      "end": 15.0,
+      "opacity": 0.5
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_10_tech_keynote_innovation_116bpm_D_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_10_tech_keynote_innovation_116bpm_D_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_25_grand_hotel_lobby_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_10_tech_keynote_innovation_116bpm_D_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 15.26
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_10_tech_keynote_innovation_116bpm_D_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 15.26
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_63_复古35毫米胶片机启动_Vintage35mmFilmProjectorStart.wav",
+        "at": 3.2,
+        "align_peak": false,
+        "gain_db": -10.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_25_终极对决倒数脉冲_FinalShowdownPulseRiser_120bpm_8s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_76_复古收音机静电调频扫频_RetroRadioStaticTuningSweep.wav",
+        "at": 9.0,
+        "align_peak": false,
+        "gain_db": -10.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav",
+        "at": "cut:5",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_07_洁净航天暖五度推升_CleanAerospaceWarmFifthSwell.wav",
+        "at": 13.96,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_04_视频号极简知识黑底白字卡片_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.74,
+        "style": "Main",
+        "text": "第 100 号配方 · 横屏收官"
+      },
+      {
+        "start": 4.09,
+        "end": 7.43,
+        "style": "Main",
+        "text": "钟表工坊 × 新中式演播"
+      },
+      {
+        "start": 7.78,
+        "end": 11.12,
+        "style": "Main",
+        "text": "棱镜特写 × 里程碑时间轴"
+      },
+      {
+        "start": 11.47,
+        "end": 14.81,
+        "style": "Main",
+        "text": "46 类目 · 百配方齐备"
+      }
+    ]
+  }
+}

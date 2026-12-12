@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_47_agedxuanpaperfibers_9x16_png_9477",
+  "file_name": "tex_47_陈年宣纸天然细纤底纹_AgedXuanPaperFibers_9x16.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_47_陈年宣纸天然细纤底纹_AgedXuanPaperFibers_9x16.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "material_surface_texture",
+  "asset_type": "image_texture",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）无缝高清 PNG「陈年宣纸天然细纤底纹」，推荐合成模式 multiply_blend，实测平均亮度 0.89，主色调 #F8E8D8, #D8C8B8, #C8B898。",
+  "summary_en": "1080x1920 (9:16) seamless PNG texture/matte (Aged Xuan Paper Fibers); recommended compositing mode: multiply_blend, measured mean luma 0.89.",
+  "ai_director_notes_zh": "分辨率 1080x1920（9:16），无透明通道（RGB），通过 multiply_blend 混合接入时间线；支持 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "适合以正片叠底（Multiply）模式为标题卡、画卷或主体镜头叠加「陈年宣纸天然细纤底纹」真实纸面/染洗肌理。",
+  "avoid_when_zh": "极暗夜景镜头叠加正片叠底会进一步压暗暗部，建议夜景改用 overlay 且不透明度 <= 0.25。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "texture_overlay",
+  "mood_tags": ["质感肌理", "国风", "雅致", "古韵"],
+  "scene_tags": ["古风场景", "传统文化", "书画卷轴"],
+  "genre_fit": ["古风仙侠", "文化纪录片", "国潮短剧"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "multiply_blend",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -loop 1 -i '10_textures_and_mattes_质感底纹与遮罩/tex_47_陈年宣纸天然细纤底纹_AgedXuanPaperFibers_9x16.png' -filter_complex \"[1:v]scale=iw:ih[ov];[0:v][ov]blend=all_mode=multiply:all_opacity=0.35:shortest=1\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2757241,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#F8E8D8", "#D8C8B8", "#C8B898"],
+    "mean_luma": 0.8935
+  }
+}

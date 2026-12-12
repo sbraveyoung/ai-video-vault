@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_73_retro_1970s_radio_mystery_16x9",
+  "title_zh": "1970s复古模拟广播悬案纪实配方（16:9）",
+  "title_en": "1970s Analog Radio Broadcast Cold-Case Mystery (16:9)",
+  "genre": "retro_mystery_16x9",
+  "description_zh": "Wave 2-7 全链路长片展示配方「1970s复古广播悬案」（16:9，约 22.65s），联动年代/日常实景、微距线索、黄金三秒片头、帧级音画转场、动态分屏遮罩、HUD/栏目包装、四轨分轨配乐、匹配空间底噪与道具拟音。",
+  "description_en": "Wave 2-7 long-form showcase recipe '1970s Analog Radio Broadcast Cold-Case Mystery (16:9)' (16:9, ~22.65s) combining drama sets, macro clue inserts, 3s hook openers, AV transitions, animated luma mattes, broadcast lower-thirds, 4-stem score/voice-pocket mixes, matched roomtones, and prop foley.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_122_古董旧书店琥珀暖影调_AntiqueBookstoreAmber.cube",
+    "intensity": 0.65
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_09_vintage_sleeper_train_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_11_1970s_analog_radio_broadcast_booth_16x9.png",
+      "duration": 3.6,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_16_复古拱门钥匙孔虹膜揭幕遮罩_AntiqueKeyholeArchIris_16x9_4s.mp4",
+        "duration": 1.1
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_194_黑色电影黄铜拨盘电话特写_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_231_复古黑胶唱片唱针微距特写_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_10_antique_clockmaker_workshop_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "08_broll_videos_动态自然空镜视频/broll_175_庄严空镜大法庭庭审大厅_16x9_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_7",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_08_复古VHS极简取景框_VintageVHSViewfinder_16x9.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 18.8,
+      "opacity": 0.85,
+      "loop": true
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_06_双声道VU音频电平轨_DualStereoVuMeter_16x9.webm",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 12.8,
+      "opacity": 0.92,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_14_黑色纪录片石板竖标_NoirDocSlateStrip_16x9.webm",
+      "mode": "auto",
+      "start": 4.0,
+      "end": 8.2,
+      "opacity": 0.94
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_04_电影快门琥珀漏光带_CinemaShutterLeak_16x9.mp4",
+      "mode": "auto",
+      "start": 9.0,
+      "end": 14.5,
+      "opacity": 0.4,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_16_复古VHS水平追踪扫描飘移_VHSTrackingShimmer_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 22.5,
+      "opacity": 0.28,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_04_16mm圆角投影片门遮幅_16mmRoundedGate_16x9.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 22.5,
+      "opacity": 0.82,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_14_复古港风霓虹人声槽混音_RetroHongKongVoiceBed_60s.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 4.0,
+          "end": 8.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav",
+      "gain_db": -11.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_14_mahogany_study_library_30s.wav",
+      "gain_db": -10.0,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_76_复古收音机静电调频扫频_RetroRadioStaticTuningSweep.wav",
+        "at": 1.2,
+        "align_peak": false,
+        "gain_db": -8.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_64_老式拨盘电话回转咔哒_AntiqueRotaryPhoneDialSpin.wav",
+        "at": 6.4,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_65_复古双铃金属电话铃声_RetroTwinBellTelephoneRing.wav",
+        "at": 8.4,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_74_黑胶唱机落针噼啪起声_VinylTurntableNeedleDrop.wav",
+        "at": 10.6,
+        "align_peak": false,
+        "gain_db": -8.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_10_黑胶加速旋起膨胀_VinylSpinUpSwell_2s.wav",
+        "at": "cut:4",
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_06_惊悚不协和音膨胀_HorrorDissonanceSwell_2s.wav",
+        "at": "cut:6",
+        "align_peak": true,
+        "gain_db": -8.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_17_影评黑底金框章节卡_16x9.ass",
+    "lines": [
+      {
+        "start": 0.6,
+        "end": 3.6,
+        "style": "Main",
+        "text": "1974 年冬 · 午夜卧铺列车失踪信号"
+      },
+      {
+        "start": 4.0,
+        "end": 7.6,
+        "style": "Main",
+        "text": "调频 98.4 · 模拟广播室最后一段录音"
+      },
+      {
+        "start": 8.4,
+        "end": 12.2,
+        "style": "Main",
+        "text": "黄铜拨盘骤响 · 黑胶唱针卡在第三轨"
+      },
+      {
+        "start": 13.2,
+        "end": 17.8,
+        "style": "Main",
+        "text": "钟表匠工坊与庄严法庭 · 半世纪回溯"
+      },
+      {
+        "start": 19.0,
+        "end": 22.0,
+        "style": "Main",
+        "text": "未结卷宗 · 听见尘封的电波"
+      }
+    ]
+  }
+}

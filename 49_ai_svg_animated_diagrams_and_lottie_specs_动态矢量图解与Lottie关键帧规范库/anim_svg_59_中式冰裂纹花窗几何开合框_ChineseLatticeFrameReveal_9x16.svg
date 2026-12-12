@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Chinese Lattice-Window Geometric Frame Reveal (9x16)</title>
+  <defs>
+    <linearGradient id="lacquerFrame59" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B1D14" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#24110B" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#170A06" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="goldInlay59" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <radialGradient id="lanternGlow59" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.38"/>
+      <stop offset="65%" stop-color="#D97706" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#170A06" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="warmGlow59" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer Lacquer Architectural Frame (Transparent Center Aperture) -->
+  <path d="M55 75 H1025 V1845 H55 Z M155 195 V1725 H925 V195 Z" fill="url(#lacquerFrame59)" fill-rule="evenodd" stroke="url(#goldInlay59)" stroke-width="5"/>
+
+  <!-- Warm Courtyard Lantern Ambient Breath Behind Lattice -->
+  <ellipse cx="540" cy="960" rx="410" ry="620" fill="url(#lanternGlow59)">
+    <animate attributeName="opacity" values="0.45;0.95;0.45" dur="5s" repeatCount="indefinite"/>
+  </ellipse>
+
+  <!-- Corner Geometric Fretwork Brackets (Hui-Wen Traditional Motifs) -->
+  <g fill="none" stroke="url(#goldInlay59)" stroke-width="4.5" stroke-linejoin="miter">
+    <!-- Top-Left -->
+    <path d="M95 115 H235 V155 H135 V260 H95 Z"/>
+    <path d="M120 140 H205 V172 H152 V232 H120 Z" opacity="0.7"/>
+    <!-- Top-Right -->
+    <path d="M985 115 H845 V155 H945 V260 H985 Z"/>
+    <path d="M960 140 H875 V172 H928 V232 H960 Z" opacity="0.7"/>
+    <!-- Bottom-Left -->
+    <path d="M95 1805 H235 V1765 H135 V1660 H95 Z"/>
+    <path d="M120 1780 H205 V1748 H152 V1688 H120 Z" opacity="0.7"/>
+    <!-- Bottom-Right -->
+    <path d="M985 1805 H845 V1765 H945 V1660 H985 Z"/>
+    <path d="M960 1780 H875 V1748 H928 V1688 H960 Z" opacity="0.7"/>
+  </g>
+
+  <!-- Left Sliding Ice-Crack Geometric Lattice Shutter Panel -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0;-310,0;-310,0;0,0" keyTimes="0;0.32;0.74;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.5 0 0.5 1;0.4 0 0.2 1" dur="7s" repeatCount="indefinite"/>
+    <rect x="155" y="195" width="385" height="1530" fill="#1F0E09" fill-opacity="0.72" stroke="#D97706" stroke-width="4"/>
+    <!-- Ice-Crack Polygon Mullions (Pure Architectural Geometry) -->
+    <g fill="none" stroke="#F59E0B" stroke-width="4" stroke-linejoin="round" opacity="0.9">
+      <path d="M155 410 L350 320 L540 460 M350 320 L315 195 M350 320 L460 195"/>
+      <path d="M155 690 L380 590 L540 730 M380 590 L350 320 M240 650 L155 920"/>
+      <path d="M155 1020 L410 925 L540 1085 M410 925 L380 590 M410 925 L265 1290"/>
+      <path d="M155 1380 L360 1265 L540 1420 M360 1265 L445 1595 L540 1725 M360 1265 L155 1615"/>
+    </g>
+    <!-- Center Brass Pull Ring Half -->
+    <path d="M530 910 A50 50 0 0 0 530 1010" fill="none" stroke="#FDE68A" stroke-width="6" filter="url(#warmGlow59)"/>
+  </g>
+
+  <!-- Right Sliding Ice-Crack Geometric Lattice Shutter Panel -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0,0;310,0;310,0;0,0" keyTimes="0;0.32;0.74;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.5 0 0.5 1;0.4 0 0.2 1" dur="7s" repeatCount="indefinite"/>
+    <rect x="540" y="195" width="385" height="1530" fill="#1F0E09" fill-opacity="0.72" stroke="#D97706" stroke-width="4"/>
+    <g fill="none" stroke="#F59E0B" stroke-width="4" stroke-linejoin="round" opacity="0.9">
+      <path d="M925 410 L730 320 L540 460 M730 320 L765 195 M730 320 L620 195"/>
+      <path d="M925 690 L700 590 L540 730 M700 590 L730 320 M840 650 L925 920"/>
+      <path d="M925 1020 L670 925 L540 1085 M670 925 L700 590 M670 925 L815 1290"/>
+      <path d="M925 1380 L720 1265 L540 1420 M720 1265 L635 1595 L540 1725 M720 1265 L925 1615"/>
+    </g>
+    <path d="M550 910 A50 50 0 0 1 550 1010" fill="none" stroke="#FDE68A" stroke-width="6" filter="url(#warmGlow59)"/>
+  </g>
+
+  <!-- Central Octagonal Moon-Window Inlay Border Revealed Inside -->
+  <g transform="translate(540 960)" fill="none">
+    <polygon points="0,-390 276,-276 390,0 276,276 0,390 -276,276 -390,0 -276,-276" stroke="url(#goldInlay59)" stroke-width="5" filter="url(#warmGlow59)">
+      <animate attributeName="opacity" values="0.15;0.95;0.95;0.15" keyTimes="0;0.34;0.74;1" dur="7s" repeatCount="indefinite"/>
+    </polygon>
+    <polygon points="0,-355 251,-251 355,0 251,251 0,355 -251,251 -355,0 -251,-251" stroke="#FDE68A" stroke-width="2" stroke-dasharray="18 12">
+      <animate attributeName="opacity" values="0.1;0.75;0.75;0.1" keyTimes="0;0.34;0.74;1" dur="7s" repeatCount="indefinite"/>
+    </polygon>
+  </g>
+</svg>

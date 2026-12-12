@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_23_batch_place_44_alpha_opaque_wipes_on_cuts",
+  "file_name": "ae_23_batch_place_44_alpha_opaque_wipes_on_cuts.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_23_batch_place_44_alpha_opaque_wipes_on_cuts.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_23_batch_place_44_alpha_opaque_wipes_on_cuts.jsx`（严格 ES3/ES5）：自动探测活动合成主轨镜头的所有相邻硬切点，按当前画幅（9x16/16x9）筛选 44_ 真透明全遮挡转场，读取侧车全遮挡峰值时刻并精准骑跨在每处硬切之上。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) detecting sequential editorial cut points in the active comp, filtering matching-aspect category 44_ true-alpha opaque wipes, hydrating their sidecar opaque peak timestamps, and centering every wipe cleanly over each cut.",
+  "ai_director_notes_zh": "严格保持 Normal (alpha_over) 混合模式而非 Screen，让 44_ 实体门板、金库快门或丝绒幕布完整遮蔽底层 A→B 硬切；自动按最大边 cover 缩放并附带 100%_OPAQUE_CUT_PEAK 核验标记。",
+  "when_to_use_zh": "完成多段镜头粗剪拼接后，需要一键在所有硬切点铺上 44_ 真透明实体扫屏转场并精确对齐峰值帧时运行。",
+  "avoid_when_zh": "若未安装 AE WebM 透明解码插件，建议先将 44_ .webm 转为带 Alpha 的 ProRes 4444 .mov 置于同一目录并保留 .meta.json。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["精准跨切", "实体遮挡", "快剪提效", "自动化流水线"],
+  "scene_tags": [
+    "转场自动铺设",
+    "蒙太奇切点",
+    "VP9真透明",
+    "AE批量操作",
+    "After Effects",
+    "ExtendScript",
+    "44_真透明转场",
+    "自动识别切点",
+    "全遮挡峰值",
+    "Alpha-Over",
+    "alpha opaque wipes",
+    "auto cut detection",
+    "category 44 transitions",
+    "alpha_over"
+  ],
+  "genre_fit": ["快剪蒙太奇", "AI短剧", "商业片花", "短视频包装"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_23_batch_place_44_alpha_opaque_wipes_on_cuts.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6369,
+    "line_count": 171,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库",
+    "functions": ["parseJsonSafe", "readTextFile", "readOpaquePeakSec", "detectCutPoints", "scaleLayerCover", "runAlphaWipePlacer"]
+  }
+}

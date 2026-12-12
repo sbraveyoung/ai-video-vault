@@ -1,0 +1,60 @@
+{
+	Tools = ordered() {
+		AnamorphicBloomGlow = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "HighlightBloom",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "HighlightBloom",
+					Source = "Threshold",
+					Name = "Highlight Threshold",
+					Default = 0.62,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "HighlightBloom",
+					Source = "Gain",
+					Name = "Bloom Gain",
+					Default = 1.45,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "HighlightBloom",
+					Source = "XGlowSize",
+					Name = "Horizontal Glow Spread",
+					Default = 28.0,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "HighlightBloom",
+					Source = "YGlowSize",
+					Name = "Vertical Glow Spread",
+					Default = 14.0,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "HighlightBloom",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				HighlightBloom = SoftGlow {
+					Inputs = {
+						Filter = Input { Value = FuID { "Gaussian" } },
+						LockXY = Input { Value = 0 },
+						XGlowSize = Input { Value = 28.0 },
+						YGlowSize = Input { Value = 14.0 },
+						Threshold = Input { Value = 0.62 },
+						Gain = Input { Value = 1.45 },
+						RedScale = Input { Value = 1.08 },
+						GreenScale = Input { Value = 0.96 },
+						BlueScale = Input { Value = 0.85 },
+						Blend = Input { Value = 0.75 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "AnamorphicBloomGlow",
+}

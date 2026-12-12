@@ -1,0 +1,19 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 财经蓝金高亮字幕（16:9 横屏）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,PingFang SC,54,&H006BD0F5,&H00FFFFFF,&H00361B0B,&H302B1408,-1,0,0,0,100,100,2,0,3,12,2,2,64,64,64,1
+Style: Sub,PingFang SC,44,&H00FFFFFF,&H006BD0F5,&H00361B0B,&H302B1408,0,0,0,0,100,100,1,0,3,10,2,2,64,64,64,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:03.20,Main,,0,0,0,,{\fad(100,100)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}[字幕占位文本：核心宏观指标同比跃升 18.4%]
+Dialogue: 0,0:00:03.40,0:00:06.80,Sub,,0,0,0,,{\fad(100,100)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}[字幕占位文本：深度拆解行业估值与周期拐点]
+Dialogue: 0,0:00:07.00,0:00:10.50,Main,,0,0,0,,{\fad(100,100)\fscx96\fscy96\t(0,120,\fscx100\fscy100)}[字幕占位文本：本节核心结论与数据复盘]

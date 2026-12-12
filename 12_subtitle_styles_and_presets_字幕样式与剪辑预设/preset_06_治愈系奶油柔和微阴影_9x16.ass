@@ -1,0 +1,19 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 治愈系奶油柔和微阴影（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,PingFang SC,56,&H00ECF8FF,&H00D6E8F8,&H503A4452,&H70282C34,0,0,0,0,100,100,5,0,1,2,3,2,64,64,370,1
+Style: Sub,PingFang SC,48,&H00D6E8F8,&H00ECF8FF,&H503A4452,&H70282C34,0,0,0,0,100,100,4,0,1,2,3,2,64,64,370,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.40,0:00:03.80,Main,,0,0,0,,{\fad(300,260)\blur0.5}[治愈生活温柔开场占位文本]
+Dialogue: 0,0:00:04.00,0:00:07.60,Sub,,0,0,0,,{\fad(260,260)\blur0.4}[温暖自然慢节奏轻字幕占位文本]
+Dialogue: 0,0:00:07.80,0:00:11.40,Main,,0,0,0,,{\fad(260,320)\blur0.5}[细腻生活感悟收尾占位文本]

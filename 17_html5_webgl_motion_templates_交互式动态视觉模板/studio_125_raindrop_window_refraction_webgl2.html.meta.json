@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_125",
+  "file_name": "studio_125_raindrop_window_refraction_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_125_raindrop_window_refraction_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl2_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 雨窗玻璃折射实验室《Studio 125 · WebGL2 玻璃雨滴折射与霓虹散景着色器实验室 (本地换图 / WebM) · Raindrop Window Refraction WebGL2》：基于 GLSL ES 3.00 实时计算多层动态滑落雨滴拖尾、静态凝结微水珠、雾窗柔焦与法线折射畸变，支持直接拖入本地空镜静帧替换内置程序霓虹夜景，导出 16:9 / 9:16 高清 PNG 与 6 秒 WebM 动态视频。",
+  "summary_en": "Zero-CDN offline WebGL2 shader studio (Studio 125 · Raindrop Window Refraction WebGL2): Real-time GLSL ES 3.00 rain-on-glass simulation with multi-layer running droplets, condensation trails, frosted glass blur, UV refraction over either a procedural city-bokeh nightscape or drag-and-drop local images, exporting 6s WebM & PNG.",
+  "ai_director_notes_zh": "内置 9 个光学与雨幕控件及 8 个操作按钮（含赛博霓虹雨夜、暖橘咖啡馆窗景、凌晨青蓝高速、寒夜孤灯厚雾窗四大预设），把任意静态夜景空镜一键升级为极具情绪感染力的动态雨窗 B-Roll。",
+  "when_to_use_zh": "需要为悬疑短剧、深夜电台、治愈系独白或情绪转场快速生成逼真的雨滴滑窗折射空镜，或给自有静态照片添加实时雨窗镜头质感时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出 WebM/PNG，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["雨夜窗景", "玻璃折射", "霓虹散景"],
+  "scene_tags": ["WebGL2实时着色器", "本地空镜拖入", "情绪雨幕B-Roll"],
+  "genre_fit": ["悬疑短剧", "情感治愈", "深夜独白"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_125_raindrop_window_refraction_webgl2.html' locally to render 6s rain-on-glass WebM or PNG (supports local photo drag-and-drop)."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13889,
+    "line_count": 221,
+    "html_title": "Studio 125 · WebGL2 玻璃雨滴折射与霓虹散景着色器实验室 (本地换图 / WebM) · Raindrop Window Refraction WebGL2",
+    "render_engine": "WebGL2 (GLSL ES 3.00)",
+    "zero_cdn_offline": true,
+    "control_input_count": 9,
+    "button_count": 8,
+    "sample_buttons": ["⏸ 暂停雨幕", "⬇ 导出高清 PNG", "● 录制 6s 雨窗 WebM", "↺ 恢复程序霓虹夜景", "赛博霓虹雨夜", "暖橘咖啡馆窗景"],
+    "export_capabilities": ["6.0s Real-Time WebGL2 WebM Video", "High-Res Rain Refraction PNG"]
+  }
+}

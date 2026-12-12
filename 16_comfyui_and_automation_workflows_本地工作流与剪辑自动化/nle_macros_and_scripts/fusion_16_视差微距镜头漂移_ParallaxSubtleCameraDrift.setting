@@ -1,0 +1,38 @@
+{
+	Tools = ordered() {
+		ParallaxSubtleCameraDrift = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "DriftTransform", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "DriftTransform", Source = "Size", Name = "Overscan Scale", Default = 1.08 },
+				Input2 = InstanceInput { SourceOp = "DriftTransform", Source = "Angle", Name = "Micro Tilt (Deg)", Default = 0.0 },
+				Input3 = InstanceInput { SourceOp = "DriftTransform", Source = "MotionBlur", Name = "Enable Motion Blur", Default = 1 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "DriftTransform", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				DriftTransform = Transform {
+					Inputs = {
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(0.5 + 0.012 * sin(time * 0.045), 0.5 + 0.008 * cos(time * 0.032))",
+						},
+						Size = Input {
+							Value = 1.08,
+							Expression = "1.06 + 0.025 * sin(time * 0.02)",
+						},
+						Angle = Input {
+							Value = 0.0,
+							Expression = "0.45 * sin(time * 0.038)",
+						},
+						Edges = Input { Value = 3 },
+						MotionBlur = Input { Value = 1 },
+						Quality = Input { Value = 4 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "ParallaxSubtleCameraDrift",
+}

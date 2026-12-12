@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_58_ebur128loudnessgauge_9x16",
+  "file_name": "anim_svg_58_响度标准EBU_R128指针表盘_EbuR128LoudnessGauge_9x16.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_58_响度标准EBU_R128指针表盘_EbuR128LoudnessGauge_9x16.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「响度标准EBU_R128指针表盘」（9:16 竖屏，viewBox `0 0 1080 1920`），含 11 个原生 SMIL 动画节点与 25 个矢量图元。9:16 广播级母带响度表盘：上方 LUFS 弧形表盘标注绿区与 -14 LUFS 黄金区间及峰值红区并驱动指针摆动，下方双声道电平柱与峰值保持线实时跃动。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'EBU R128 Loudness Target Gauge Sweep' (9:16, viewBox '0 0 1080 1920', 11 SMIL animation elements, 25 vector primitives). Portrait EBU R128 broadcast loudness gauge combining a sweeping LUFS needle dial with -14 LUFS sweet-spot highlight, true-peak ceiling lamp, and dual L/R segmented LED bar towers.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1080 1920`，11 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 9:16 主轨。",
+  "when_to_use_zh": "用于音频混音母带教程、短视频响度合规科普、播客设备评测与后期工程可视化。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "animated_audio_meter_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "广电仪器", "精准电平", "专业工程"],
+  "scene_tags": ["EBU R128", "响度表盘", "混音母带", "9:16 竖屏包装"],
+  "genre_fit": ["音频教程", "影视后期", "数码评测", "硬核科普"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_9x16.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1080:1920[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_58.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5791,
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "animation_element_count": 11,
+    "smil_tag_breakdown": {
+      "animate": 10,
+      "animateTransform": 1
+    },
+    "element_count": 25,
+    "vector_element_count": 25,
+    "total_xml_nodes": 57,
+    "dominant_hex_colors": ["#10B981", "#F59E0B", "#334155", "#38BDF8", "#1E293B", "#F8FAFC"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

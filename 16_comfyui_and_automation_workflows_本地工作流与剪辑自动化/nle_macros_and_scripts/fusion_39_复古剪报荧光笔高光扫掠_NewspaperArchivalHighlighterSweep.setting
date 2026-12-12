@@ -1,0 +1,121 @@
+{
+	Tools = ordered() {
+		NewspaperArchivalHighlighterSweep = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "ArchivalPlatePipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "SweepMaskBox", Source = "Center", Name = "Highlight Line Position", DefaultX = 0.5, DefaultY = 0.52 },
+				Input2 = InstanceInput { SourceOp = "SweepMaskBox", Source = "Width", Name = "Max Highlight Width", Default = 0.62 },
+				Input3 = InstanceInput { SourceOp = "SweepMaskBox", Source = "Height", Name = "Brush Stroke Height", Default = 0.055 },
+				Input4 = InstanceInput { SourceOp = "HighlighterInkFill", Source = "TopLeftRed", Name = "Marker Color Red", Default = 0.98 },
+				Input5 = InstanceInput { SourceOp = "HighlighterInkFill", Source = "TopLeftGreen", Name = "Marker Color Green", Default = 0.86 },
+				Input6 = InstanceInput { SourceOp = "HighlighterInkFill", Source = "TopLeftBlue", Name = "Marker Color Blue", Default = 0.16 },
+				Input7 = InstanceInput { SourceOp = "FinalArchivalMarkerComp", Source = "Blend", Name = "Ink Multiply Saturation", Default = 0.78 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FinalArchivalMarkerComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				ArchivalPlatePipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 100 } },
+				},
+				SweepMaskBox = RectangleMask {
+					Inputs = {
+						Center = Input {
+							Value = { 0.5, 0.52 },
+							Expression = "Point(0.5 - 0.31*(1 - min(1, time/24)), 0.52)",
+						},
+						Width = Input {
+							Value = 0.62,
+							Expression = "0.62 * min(1, max(0, time/24))",
+						},
+						Height = Input { Value = 0.055 },
+						Angle = Input { Value = -1.2 },
+						SoftEdge = Input { Value = 0.004 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 290 } },
+				},
+				BrushBristleNoise = FastNoise {
+					Inputs = {
+						Detail = Input { Value = 6.5 },
+						Contrast = Input { Value = 2.8 },
+						LockXY = Input { Value = 0 },
+						XScale = Input { Value = 4.5 },
+						YScale = Input { Value = 38.0 },
+						Color1Red = Input { Value = 0.68 },
+						Color1Green = Input { Value = 0.68 },
+						Color1Blue = Input { Value = 0.68 },
+						Color1Alpha = Input { Value = 0.75 },
+						Color2Red = Input { Value = 1.0 },
+						Color2Green = Input { Value = 1.0 },
+						Color2Blue = Input { Value = 1.0 },
+						Color2Alpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 440 } },
+				},
+				HighlighterInkFill = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "SweepMaskBox", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.98 },
+						TopLeftGreen = Input { Value = 0.86 },
+						TopLeftBlue = Input { Value = 0.16 },
+						TopLeftAlpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 490, 290 } },
+				},
+				EdgeRoughDisplace = Displace {
+					Inputs = {
+						Input = Input { SourceOp = "HighlighterInkFill", Source = "Output" },
+						Foreground = Input { SourceOp = "BrushBristleNoise", Source = "Output" },
+						RefractionStrength = Input { Value = 0.012 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 710, 290 } },
+				},
+				BristleTextureMod = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "EdgeRoughDisplace", Source = "Output" },
+						Foreground = Input { SourceOp = "BrushBristleNoise", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Multiply" } },
+						Blend = Input { Value = 0.45 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 920, 290 } },
+				},
+				NewsprintPaperGrain = FastNoise {
+					Inputs = {
+						Detail = Input { Value = 10.0 },
+						Contrast = Input { Value = 1.5 },
+						Scale = Input { Value = 95.0 },
+						Color1Red = Input { Value = 0.86 },
+						Color1Green = Input { Value = 0.82 },
+						Color1Blue = Input { Value = 0.74 },
+						Color1Alpha = Input { Value = 0.14 },
+						Color2Red = Input { Value = 0.98 },
+						Color2Green = Input { Value = 0.95 },
+						Color2Blue = Input { Value = 0.88 },
+						Color2Alpha = Input { Value = 0.18 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 920, 440 } },
+				},
+				PaperTintOverlay = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "ArchivalPlatePipe", Source = "Output" },
+						Foreground = Input { SourceOp = "NewsprintPaperGrain", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Multiply" } },
+						Blend = Input { Value = 0.35 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1120, 100 } },
+				},
+				FinalArchivalMarkerComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PaperTintOverlay", Source = "Output" },
+						Foreground = Input { SourceOp = "BristleTextureMod", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Multiply" } },
+						Blend = Input { Value = 0.78 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1330, 100 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "NewspaperArchivalHighlighterSweep",
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat21_safe_02_3_4_douyinprofilecrop_9x16_png_bba7",
+  "file_name": "safe_02_抖音个人主页3比4封面居中裁切框_DouyinProfileCrop_9x16.png",
+  "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_02_抖音个人主页3比4封面居中裁切框_DouyinProfileCrop_9x16.png",
+  "category": "21_cover_and_thumbnail_templates",
+  "subcategory": "safe_zone_guide_rgba",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）RGBA 平台 UI 安全区/构图参考遮罩「抖音个人主页3比4封面居中裁切框」，安全无遮挡核心区 [44, 480, 992, 1016]。",
+  "summary_en": "1080x1920 (9:16) RGBA platform UI safe-zone / composition guide (Douyin Profile Crop), unobstructed safe bbox [44, 480, 992, 1016].",
+  "ai_director_notes_zh": "透明占比 72.4%，实测无遮挡安全视窗 transparent_viewport_bbox=[44, 480, 992, 1016] (x=44, y=480, w=992, h=1016)，不透明装饰区 opaque_bbox=[0, 0, 1080, 1920]。 仅在排版检查阶段叠放于顶层确认标题与主体不落入平台按钮/评论区；最终导出成片前必须隐藏或移除本参考层！",
+  "when_to_use_zh": "在抖音/视频号/小红书/B站/YouTube 封面或竖屏成片排版时，临时开启「抖音个人主页3比4封面居中裁切框」避让平台 UI 控件。",
+  "avoid_when_zh": "严禁将安全区红框/参考线直接渲染进最终对外发布的视频或封面图中！",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_exceeding_safe_area"],
+  "narrative_role": "ui_safe_zone_reference",
+  "mood_tags": ["安全区质检", "高点击率", "强节奏", "醒目"],
+  "scene_tags": ["短视频封面", "信息标注", "节奏转场"],
+  "genre_fit": ["抖音短视频", "微信视频号", "知识口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i draft_frame.png -i '21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_02_抖音个人主页3比4封面居中裁切框_DouyinProfileCrop_9x16.png' -filter_complex \"overlay=0:0\" safezone_qa_preview.png  # QA check only; remove guide layer before final export"
+  },
+  "measured_tech": {
+    "file_size_bytes": 31901,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGBA",
+    "has_alpha": true,
+    "dominant_hex_colors": ["#081828", "#38B8F8", "#084868", "#984808"],
+    "mean_luma": 0.1292,
+    "transparent_ratio": 0.7242,
+    "opaque_bbox": [0, 0, 1080, 1920],
+    "transparent_viewport_bbox": [44, 480, 992, 1016]
+  }
+}

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 107 · 无头像多气泡对话动画工作室 (Spring + BBox + WebM) · Unbranded Chat Bubble Animator</title>
+<style>
+:root{--bg:#090c12;--panel:#121722;--line:#232d42;--txt:#e6edf7;--muted:#8b99b5;--acc:#34d399;--acc2:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(52,211,153,.14);color:var(--acc);border:1px solid rgba(52,211,153,.35)}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#1b2334;color:var(--txt);border:1px solid #2e3b55;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#232f45}
+button.primary{background:linear-gradient(135deg,#059669,#0284c7);border:none;color:#fff}
+main{flex:1;display:grid;grid-template-columns:360px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0d121c;border:1px solid var(--line);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range],textarea{width:100%;background:#161e2e;color:var(--txt);border:1px solid #2b374e;border-radius:6px;font-size:12px;accent-color:var(--acc)}
+select{padding:5px 7px}
+textarea{padding:7px;font-family:monospace;line-height:1.45;resize:vertical;min-height:155px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.stage{display:flex;flex-direction:column;padding:14px;gap:10px;min-width:0;min-height:0}
+.canvas-box{flex:1;background:#070a0f;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:6px}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+.stat .k{font-size:11px;color:var(--muted)}
+.stat .v{font-size:13px;font-weight:700;font-family:monospace;color:var(--acc2);margin-top:2px}
+.bar{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.bar input{flex:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <span>STUDIO 107 · 无头像多气泡对话动画工作室</span>
+    <span class="badge">零头像/零品牌 · Spring 弹性 + text_safe_bbox_px</span>
+  </div>
+  <div class="actions">
+    <button id="btnPlay" class="primary">▶ 播放序列</button>
+    <button id="btnPng">⬇ 导出透明 PNG</button>
+    <button id="btnWebm">● 录制透明 WebM</button>
+    <button id="btnBbox">⬇ 导出 BBox JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>台词预设 <span>ZERO-AVATAR PRESETS</span></h3>
+      <div class="presets">
+        <button data-p="tech">科普问答快剪</button>
+        <button data-p="case">档案线索核验</button>
+        <button data-p="quote">极简金句接力</button>
+        <button data-p="flash">热点快讯速报</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>气泡脚本编辑器 <span>每行: 侧边|标签|正文|停顿s</span></h3>
+      <textarea id="scriptBox"></textarea>
+      <div style="font-size:11px;color:var(--muted)">侧边支持 L (左气泡) / R (右气泡) / C (居中引文卡)</div>
+    </div>
+    <div class="card">
+      <h3>视觉风格与安全区 <span>STYLE &amp; SPRING</span></h3>
+      <div class="row"><label>画幅比例</label><select id="aspect">
+        <option value="9:16">9:16 竖屏 (720×1280)</option>
+        <option value="16:9">16:9 横屏 (1280×720)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>视觉主题</label><select id="theme">
+        <option value="obsidian">深曜石极简 Dark</option>
+        <option value="glass">液态磨砂玻璃 Glass</option>
+        <option value="paper">档案纸面 Editorial</option>
+        <option value="terminal">霓虹终端 Terminal</option>
+      </select><span>UI</span></div>
+      <div class="row"><label>背景输出</label><select id="bgMode">
+        <option value="checker">透明棋盘格预览</option>
+        <option value="alpha">纯透明 (Alpha 导出)</option>
+        <option value="solid">深色实底预览</option>
+      </select><span>BG</span></div>
+      <div class="row"><label>字号大小</label><input id="fontSize" type="range" min="20" max="42" step="1" value="28"><span id="vFont">28px</span></div>
+      <div class="row"><label>气泡圆角</label><input id="radius" type="range" min="4" max="32" step="1" value="20"><span id="vRad">20px</span></div>
+      <div class="row"><label>输入态时长</label><input id="typingDur" type="range" min="0.2" max="1.4" step="0.1" value="0.6"><span id="vTyp">0.6s</span></div>
+      <div class="row"><label>弹性刚度</label><input id="springK" type="range" min="120" max="420" step="10" value="260"><span id="vSpr">260</span></div>
+      <div class="row"><label>显示 BBox 标尺</label><select id="showBox">
+        <option value="1">开启 text_safe_bbox 线框</option>
+        <option value="0">隐藏辅助线框</option>
+      </select><span>HUD</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="info">
+      <div class="stat"><div class="k">text_safe_bbox_px [x, y, w, h]</div><div class="v" id="outBbox">[48, 220, 624, 680]</div></div>
+      <div class="stat"><div class="k">对话总时长 / 气泡数量</div><div class="v" id="outMeta">6.4s · 4 条</div></div>
+      <div class="stat"><div class="k">合规校验</div><div class="v" style="color:var(--acc)">ZERO AVATAR / ZERO LOGO</div></div>
+    </div>
+    <div class="canvas-box"><canvas id="cv" width="720" height="1280"></canvas></div>
+    <div class="bar">
+      <span>时间轴</span>
+      <input id="scrub" type="range" min="0" max="1" step="0.002" value="1">
+      <span id="timeLbl" style="width:105px;text-align:right;font-family:monospace">0.00s / 6.00s</span>
+      <span id="statusTxt" style="color:var(--acc)">就绪</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const SCRIPTS={
+  tech:`L|提问|为什么本地模型也能跑出电影级光影？|0.4
+R|解析|核心在于三点：精准提示词、固定种子与 32px 对齐画幅。|0.7
+L|追问|那剪辑阶段如何避免画面卡顿与色彩断层？|0.6
+R|方案|统一 BT.709 色彩空间，并在切镜峰值前预留转场。|0.9
+C|核心结论|标准化侧车元数据 = 自动化剪辑流水线的基石。|0.8`,
+  case:`C|档案编号 #042|以下为三段关键时间戳核验记录（无品牌脱敏版）|0.5
+L|记录 A|21:14 传感器捕获到 12dB 低频震动脉冲。|0.6
+R|记录 B|21:17 走廊灯光衰减至 30%，持续 14 秒。|0.7
+L|核验|双路时钟误差小于 0.04 秒，判定为同源事件。|0.8`,
+  quote:`C|观点 01|好节奏不是把画面塞满，而是懂得在重音前留半拍空白。|0.7
+L|补充|音频底床先挖空 1k–3.5kHz，人声自然浮出水面。|0.7
+R|要点|把转场视觉峰值精确对齐到硬切点，观众几乎无感过渡。|0.8`,
+  flash:`C|数据速报|2026 本机视频自动化渲染基准测试|0.4
+L|检索耗时|2,800+ 资产索引检索低于 50 毫秒。|0.6
+R|渲染规范|全链路 H.264 High yuv420p · -14 LUFS 母带输出。|0.8`
+};
+const THEMES={
+  obsidian:{bg:'#0c1018',lBg:'#1b2436',lTxt:'#e8eef8',lBrd:'#31415e',rBg:'#0f766e',rTxt:'#f0fdfa',rBrd:'#14b8a6',cBg:'#1e1b2e',cTxt:'#f3e8ff',cBrd:'#8b5cf6',tag:'#94a3b8'},
+  glass:{bg:'#0a1220',lBg:'rgba(30,41,59,0.78)',lTxt:'#f8fafc',lBrd:'rgba(148,163,184,0.45)',rBg:'rgba(14,116,144,0.82)',rTxt:'#ecfeff',rBrd:'rgba(34,211,238,0.65)',cBg:'rgba(51,65,85,0.82)',cTxt:'#f1f5f9',cBrd:'rgba(255,255,255,0.35)',tag:'#cbd5e1'},
+  paper:{bg:'#e9e3d5',lBg:'#faf7f0',lTxt:'#1f242d',lBrd:'#cfc5b0',rBg:'#243040',rTxt:'#f8fafc',rBrd:'#111827',cBg:'#fef3c7',cTxt:'#451a03',cBrd:'#d97706',tag:'#6b7280'},
+  terminal:{bg:'#050806',lBg:'rgba(6,24,14,0.92)',lTxt:'#6ee7b7',lBrd:'#10b981',rBg:'rgba(8,28,44,0.92)',rTxt:'#7dd3fc',rBrd:'#38bdf8',cBg:'rgba(30,22,6,0.92)',cTxt:'#fcd34d',cBrd:'#f59e0b',tag:'#34d399'}
+};
+let items=[],totalDur=5,curTime=5,playing=false,lastTs=0,lastBbox=[0,0,0,0],itemBoxes=[];
+
+function springEval(t,k){
+  if(t<=0)return 0;
+  const w=Math.sqrt(k),zeta=0.62,wd=w*Math.sqrt(1-zeta*zeta);
+  const env=Math.exp(-zeta*w*t);
+  return 1-env*(Math.cos(wd*t)+(zeta/Math.sqrt(1-zeta*zeta))*Math.sin(wd*t));
+}
+function parseScript(){
+  const typ=+$('typingDur').value;
+  let t=0.15;items=[];
+  $('scriptBox').value.split('\n').map(s=>s.trim()).filter(Boolean).forEach((line,i)=>{
+    const parts=line.split('|');
+    const side=(parts[0]||'L').trim().toUpperCase();
+    const tag=(parts[1]||(side==='R'?'REPLY':'NOTE')).trim();
+    const text=(parts[2]||parts[0]).trim();
+    const hold=Math.max(0.25,parseFloat(parts[3])||0.7);
+    const typStart=t;
+    const popAt=t+(side==='C'?0.18:typ);
+    items.push({idx:i,side:['L','R','C'].includes(side)?side:'L',tag,text,typStart,popAt,hold});
+    t=popAt+hold;
+  });
+  totalDur=Math.max(1.5,t+0.8);
+  $('outMeta').textContent=`${totalDur.toFixed(1)}s · ${items.length} 条`;
+}
+function wrapLines(g,text,maxW){
+  const lines=[];let cur='';
+  for(const ch of text){
+    if(g.measureText(cur+ch).width>maxW&&cur){lines.push(cur);cur=ch;}
+    else cur+=ch;
+  }
+  if(cur)lines.push(cur);
+  return lines;
+}
+function drawChecker(g,W,H){
+  const s=24;
+  for(let y=0;y<H;y+=s)for(let x=0;x<W;x+=s){
+    g.fillStyle=((x/s+y/s)&1)?'#161b26':'#202736';g.fillRect(x,y,s,s);
+  }
+}
+
+function render(tSec,forExport){
+  const aspect=$('aspect').value;
+  const W=aspect==='9:16'?720:1280,H=aspect==='9:16'?1280:720;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const th=THEMES[$('theme').value],bgMode=$('bgMode').value;
+  const fz=+$('fontSize').value,rad=+$('radius').value,sprK=+$('springK').value;
+  const padX=aspect==='9:16'?46:130,safeTop=aspect==='9:16'?190:72,safeBot=aspect==='9:16'?H-240:H-72;
+  const maxBubbleW=(W-padX*2)*(aspect==='9:16'?0.84:0.68);
+  const lineH=fz*1.42,padInX=22,padInY=16,gapY=20;
+
+  ctx.clearRect(0,0,W,H);
+  if(!forExport){
+    if(bgMode==='checker')drawChecker(ctx,W,H);
+    else if(bgMode==='solid'){ctx.fillStyle=th.bg;ctx.fillRect(0,0,W,H);}
+  }
+
+  // Pre-layout visible & typing blocks
+  ctx.font=`600 ${fz}px -apple-system,"Hiragino Sans GB","PingFang SC",sans-serif`;
+  const layout=[];let yAcc=0;
+  for(const it of items){
+    if(tSec<it.typStart)continue;
+    const isTyping=tSec<it.popAt;
+    if(isTyping){
+      const bw=126,bh=54;
+      layout.push({it,isTyping:true,bw,bh,lines:[],y:yAcc});
+      yAcc+=bh+gapY;
+    }else{
+      const lines=wrapLines(ctx,it.text,maxBubbleW-padInX*2);
+      let mw=0;lines.forEach(l=>mw=Math.max(mw,ctx.measureText(l).width));
+      const tagW=ctx.measureText(it.tag).width*0.72+28;
+      const bw=Math.min(maxBubbleW,Math.max(mw+padInX*2,tagW+padInX*2,150));
+      const bh=lines.length*lineH+padInY*2+20;
+      layout.push({it,isTyping:false,bw,bh,lines,y:yAcc});
+      yAcc+=bh+gapY;
+    }
+  }
+  const availH=safeBot-safeTop;
+  const scrollOff=Math.max(0,yAcc-availH);
+  const baseY=safeTop+Math.max(0,(availH-Math.min(availH,yAcc))*0.35)-scrollOff;
+
+  let minX=W,minY=H,maxX=0,maxY=0;itemBoxes=[];
+  ctx.save();
+  ctx.beginPath();ctx.rect(0,safeTop-12,W,availH+24);ctx.clip();
+  for(const b of layout){
+    const {it,isTyping,bw,bh,lines}=b;
+    const bx=it.side==='L'?padX:it.side==='R'?(W-padX-bw):(W-bw)/2;
+    const by=baseY+b.y;
+    const age=isTyping?(tSec-it.typStart):(tSec-it.popAt);
+    const sc=isTyping?Math.min(1,age*7):Math.max(0.01,springEval(age,sprK));
+    const anchorX=it.side==='L'?bx:it.side==='R'?bx+bw:bx+bw/2;
+
+    minX=Math.min(minX,bx);minY=Math.min(minY,by);maxX=Math.max(maxX,bx+bw);maxY=Math.max(maxY,by+bh);
+    itemBoxes.push({idx:it.idx,side:it.side,bbox:[Math.round(bx),Math.round(by),Math.round(bw),Math.round(bh)]});
+
+    ctx.save();
+    ctx.translate(anchorX,by+bh);ctx.scale(sc,sc);ctx.translate(-anchorX,-(by+bh));
+    const bg=it.side==='L'?th.lBg:it.side==='R'?th.rBg:th.cBg;
+    const fg=it.side==='L'?th.lTxt:it.side==='R'?th.rTxt:th.cTxt;
+    const br=it.side==='L'?th.lBrd:it.side==='R'?th.rBrd:th.cBrd;
+
+    ctx.shadowColor='rgba(0,0,0,0.32)';ctx.shadowBlur=18;ctx.shadowOffsetY=6;
+    ctx.fillStyle=bg;ctx.strokeStyle=br;ctx.lineWidth=2;
+    ctx.beginPath();ctx.roundRect(bx,by,bw,bh,rad);ctx.fill();
+    ctx.shadowBlur=0;ctx.stroke();
+
+    if(isTyping){
+      for(let d=0;d<3;d++){
+        const dy=Math.sin(tSec*11-d*1.1)*5;
+        ctx.fillStyle=fg;ctx.globalAlpha=0.45+0.55*(0.5+0.5*Math.sin(tSec*11-d*1.1));
+        ctx.beginPath();ctx.arc(bx+38+d*25,by+bh/2+dy,5.5,0,Math.PI*2);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+    }else{
+      // Geometric badge dot + tag label (strictly zero avatar)
+      ctx.fillStyle=br;ctx.fillRect(bx+padInX,by+14,8,8);
+      ctx.fillStyle=th.tag;ctx.font=`700 ${Math.round(fz*0.52)}px monospace`;
+      ctx.fillText(it.tag,bx+padInX+15,by+22);
+      ctx.fillStyle=fg;ctx.font=`600 ${fz}px -apple-system,"Hiragino Sans GB","PingFang SC",sans-serif`;
+      lines.forEach((ln,li)=>ctx.fillText(ln,bx+padInX,by+padInY+22+(li+1)*lineH-8));
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+
+  if(maxX>minX){
+    lastBbox=[Math.max(0,Math.round(minX)),Math.max(0,Math.round(minY)),Math.round(maxX-minX),Math.round(maxY-minY)];
+  }else{
+    lastBbox=[padX,safeTop,W-padX*2,availH];
+  }
+  $('outBbox').textContent='['+lastBbox.join(', ')+']';
+
+  if(!forExport&&$('showBox').value==='1'){
+    ctx.save();
+    ctx.strokeStyle='rgba(56,189,248,0.55)';ctx.setLineDash([6,5]);ctx.lineWidth=2;
+    ctx.strokeRect(padX,safeTop,W-padX*2,availH);
+    ctx.strokeStyle='rgba(52,211,153,0.9)';ctx.setLineDash([]);
+    ctx.strokeRect(lastBbox[0],lastBbox[1],lastBbox[2],lastBbox[3]);
+    ctx.fillStyle='#34d399';ctx.font='bold 14px monospace';
+    ctx.fillText(`text_safe_bbox_px: [${lastBbox.join(', ')}]`,lastBbox[0]+6,Math.max(20,lastBbox[1]-8));
+    ctx.restore();
+  }
+  $('timeLbl').textContent=`${tSec.toFixed(2)}s / ${totalDur.toFixed(2)}s`;
+}
+
+function syncLabels(){
+  $('vFont').textContent=$('fontSize').value+'px';
+  $('vRad').textContent=$('radius').value+'px';
+  $('vTyp').textContent=(+$('typingDur').value).toFixed(1)+'s';
+  $('vSpr').textContent=$('springK').value;
+}
+function tick(ts){
+  if(!playing)return;
+  if(!lastTs)lastTs=ts;
+  curTime+=(ts-lastTs)/1000;lastTs=ts;
+  if(curTime>totalDur)curTime=0;
+  $('scrub').value=curTime/totalDur;render(curTime,false);
+  requestAnimationFrame(tick);
+}
+function dl(blob,name){
+  const a=document.createElement('a'),u=URL.createObjectURL(blob);
+  a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+
+$('btnPlay').onclick=()=>{
+  playing=!playing;lastTs=0;
+  if(playing&&curTime>=totalDur-0.05)curTime=0;
+  $('btnPlay').textContent=playing?'⏸ 暂停':'▶ 播放序列';
+  if(playing)requestAnimationFrame(tick);
+};
+$('scrub').oninput=e=>{playing=false;$('btnPlay').textContent='▶ 播放序列';curTime=(+e.target.value)*totalDur;render(curTime,false);};
+$('btnPng').onclick=()=>{
+  render(curTime,true);
+  cv.toBlob(b=>{dl(b,`chat_bubbles_${$('aspect').value.replace(':','x')}.png`);render(curTime,false);},'image/png');
+};
+$('btnBbox').onclick=()=>{
+  const out={studio:'studio_107_unbranded_chat_bubble_animator',resolution:[cv.width,cv.height],text_safe_bbox_px:lastBbox,duration_sec:+totalDur.toFixed(2),bubbles:itemBoxes};
+  dl(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),'chat_bubbles_bbox.json');
+};
+$('btnWebm').onclick=()=>{
+  playing=false;
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:7000000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{dl(new Blob(ch,{type:'video/webm'}),`chat_sequence_${$('aspect').value.replace(':','x')}.webm`);$('statusTxt').textContent='透明 WebM 已导出';render(curTime,false);};
+  $('statusTxt').textContent='正在录制透明 WebM...';rec.start();
+  const t0=performance.now();
+  const step=now=>{
+    const s=(now-t0)/1000;
+    render(Math.min(totalDur,s),true);
+    if(s<totalDur)requestAnimationFrame(step);
+    else setTimeout(()=>rec.stop(),80);
+  };
+  requestAnimationFrame(step);
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  $('scriptBox').value=SCRIPTS[b.dataset.p];parseScript();curTime=totalDur;$('scrub').value=1;render(curTime,false);
+});
+$('scriptBox').oninput=()=>{parseScript();render(Math.min(curTime,totalDur),false);};
+document.querySelectorAll('select,input:not(#scrub)').forEach(el=>el.addEventListener('input',()=>{syncLabels();parseScript();render(curTime,false);}));
+$('scriptBox').value=SCRIPTS.tech;syncLabels();parseScript();curTime=totalDur;$('scrub').value=1;render(curTime,false);
+</script>
+</body>
+</html>

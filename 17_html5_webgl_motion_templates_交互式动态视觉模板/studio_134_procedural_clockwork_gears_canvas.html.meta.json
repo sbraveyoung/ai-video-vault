@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_134",
+  "file_name": "studio_134_procedural_clockwork_gears_canvas.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_134_procedural_clockwork_gears_canvas.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线精密机械齿轮动效生成器《Studio 134 · 参数化渐开线黄铜齿轮系与擒纵钟摆动效生成器 (WebM / PNG / SVG) · Procedural Clockwork Gears Canvas》：依据严格分度圆啮合传动比（24T/16T/28T/18T/12T/26T）程序化绘制镂空轮辐渐开线齿轮系与对称黄铜钟摆，支持丝滑连续运转与 1Hz 机械擒纵步进，提供拉丝黄铜、工程青蓝线框、黑曜石精钢与纯黑金线 4 套质感，导出 WebM、透明 PNG 与精密矢量 .svg。",
+  "summary_en": "Zero-CDN offline horology motion studio (Studio 134 · Procedural Clockwork Gears Canvas): Parametric Canvas2D involute spur gear-train and oscillating pendulum generator with mathematically exact pitch-circle meshing, continuous or 1Hz escapement stepping, solid brushed-metal or glowing wireframe styles, exporting WebM, RGBA PNG, and crisp .svg.",
+  "ai_director_notes_zh": "内置 9 个运动学与材质控件及 8 个操作按钮，可一键切换纯黑底（screen_blend）或全透明底（alpha_over），齿轮齿距严密咬合不穿模，极适合时间流逝、精密机制拆解与悬疑倒计时画面包装。",
+  "when_to_use_zh": "需要为时间科普、悬疑倒计时、精密工程解析、历史转场或蒸汽朋克视觉片头生成高精度机械齿轮转动叠层时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出 WebM/PNG/SVG，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["精密齿轮机芯", "擒纵钟摆", "黄铜与工程线框"],
+  "scene_tags": ["分度圆啮合传动", "时间流逝隐喻", "矢量机械叠层"],
+  "genre_fit": ["悬疑倒计时", "科技原理拆解", "人文时间叙事"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_134_procedural_clockwork_gears_canvas.html' locally to export 6s meshing clockwork gears WebM, RGBA PNG, or lossless .svg."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13145,
+    "line_count": 235,
+    "html_title": "Studio 134 · 参数化渐开线黄铜齿轮系与擒纵钟摆动效生成器 (WebM / PNG / SVG) · Procedural Clockwork Gears Canvas",
+    "render_engine": "Canvas2D + Parametric SVG Export",
+    "zero_cdn_offline": true,
+    "control_input_count": 9,
+    "button_count": 8,
+    "sample_buttons": ["⏸ 暂停机芯", "● 录制 6s 齿轮 WebM", "⬇ 导出透明 PNG", "⬇ 导出精密 .svg", "瑞士拉丝黄铜怀表", "工程青蓝线框蓝图"],
+    "export_capabilities": ["6.0s Clockwork Gear-Train WebM (Black or Alpha)", "Transparent RGBA PNG", "Precision Involute Gear Vector .svg"]
+  }
+}

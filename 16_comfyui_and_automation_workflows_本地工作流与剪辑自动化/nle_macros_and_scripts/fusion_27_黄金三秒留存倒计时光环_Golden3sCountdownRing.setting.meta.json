@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_27_golden3scountdownring",
+  "file_name": "fusion_27_黄金三秒留存倒计时光环_Golden3sCountdownRing.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_27_黄金三秒留存倒计时光环_Golden3sCountdownRing.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 节点宏 `Golden3sCountdownRing`（「黄金三秒留存倒计时光环」）：由双层香槟金轨道环、角度渐变扫掠旋转与微呼吸脉冲光晕构成，专为短视频前 3 秒强注意力留存打造。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'Golden3sCountdownRing' featuring a dual-layer champagne-gold rotating angle-gradient countdown ring with rhythmic breathing pulse and luminous SoftGlow for 3-second retention hooks.",
+  "ai_director_notes_zh": "在中心叠放 3-2-1 倒计时数字或核心悬念图标即可瞬间成型；适配 35_ 黄金三秒片头钩子与倒计时包，自动随时间旋转扫光。",
+  "when_to_use_zh": "抖音、微信视频号、小红书开场前 3 秒制造紧迫感、倒计时揭晓或关键问题聚焦时套用。",
+  "avoid_when_zh": "如用于 9:16 竖屏，请将 OuterRingMask 的高度纵横比系数从 1.7778 调为 0.5625 以保持正圆。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["高能钩子", "流金奢华", "强留存感", "紧迫倒计时"],
+  "scene_tags": [
+    "黄金三秒开场",
+    "悬念揭晓",
+    "短视频片头",
+    "重点聚焦",
+    "黄金三秒",
+    "倒计时光环",
+    "留存钩子",
+    "流金动效",
+    "达芬奇宏",
+    "35_配套",
+    "golden 3s hook",
+    "countdown ring",
+    "retention opener",
+    "gold sweep",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["抖音短视频", "微信视频号", "电商带货", "知识干货"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_27_黄金三秒留存倒计时光环_Golden3sCountdownRing.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'Golden3sCountdownRing'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4433,
+    "line_count": 116,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "Golden3sCountdownRing",
+    "exposed_parameters": ["Ring Position (X,Y)", "Ring Diameter", "Ring Stroke Thickness", "Sweep Rotation Angle", "Golden Halo Glow", "Master Ring Opacity"],
+    "internal_nodes": [
+      "HookBasePipe",
+      "TrackRingMask",
+      "TrackRingColor",
+      "OuterRingMask",
+      "GoldArcGradient",
+      "GoldSweepXform",
+      "GoldRingGlow",
+      "TrackMerge",
+      "RingFinalComp"
+    ]
+  }
+}

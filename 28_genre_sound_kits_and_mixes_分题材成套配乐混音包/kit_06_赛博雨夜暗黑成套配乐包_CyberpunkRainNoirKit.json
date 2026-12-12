@@ -1,0 +1,55 @@
+{
+  "kit_id": "kit_06_cyberpunkrainnoir",
+  "genre_zh": "赛博雨夜暗黑",
+  "genre_en": "Cyberpunk Rain Noir",
+  "bpm": 118,
+  "bar_duration_sec": 2.0339,
+  "duration_sec": 60.0,
+  "measured_lufs": -20.0,
+  "measured_true_peak_dbfs": -5.0,
+  "voice_pocket_eq": {
+    "center_hz": 2050,
+    "band_hz": [
+      1000,
+      3500
+    ],
+    "gain_db": -3.4,
+    "q": 0.72,
+    "voiceover_ready": true
+  },
+  "submix_wav": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_06_赛博雨夜暗黑人声槽混音_CyberpunkRainNoirVoiceBed_60s.wav",
+  "submix_mp3": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_06_赛博雨夜暗黑人声槽混音_CyberpunkRainNoirVoiceBed_60s.mp3",
+  "source_score_wav": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_06_赛博暗黑合成波_CyberpunkNoirSynthwave_118bpm_60s.wav",
+  "source_ambience_wav": "02_audio_音频素材/ambience_自然环境底噪/amb_45_未来城市雨夜远景低噪_10s.wav",
+  "ambience_blend_rel_db": -14.0,
+  "drums": [
+    "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_16_赛博工业金属重击_CyberIndustrialStomp_122bpm_8bar.wav",
+    "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_41_霓虹公路合成推进_NeonDriveSynthKit_126bpm_8bar.wav",
+    "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_46_赛博追击金属踩镲_CyberChaseMetalKit_146bpm_8bar.wav"
+  ],
+  "stingers": [
+    "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_35_赛博故障能量标识_CyberGlitchLogo_3.5s.wav",
+    "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_59_赛博断网脉冲冲击_CyberEMPKillSting_3s.wav",
+    "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_05_震慑揭晓断电轰鸣_ShockPowerDownBoom_3.5s.wav",
+    "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_32_AI矩阵脉冲启动音_AIMatrixBootLogo_3.5s.wav"
+  ],
+  "sfx": [
+    "02_audio_音频素材/sfx_高频音效/sfx_07_数字故障电流_GlitchZap.wav",
+    "02_audio_音频素材/sfx_高频音效/sfx_57_霓虹灯管启动嗡鸣_NeonTubeHum.wav",
+    "02_audio_音频素材/sfx_高频音效/sfx_147_数字信号撕裂故障_DigitalGlitchTear.wav",
+    "02_audio_音频素材/sfx_高频音效/sfx_159_数字故障高频卡顿_HighGlitchStutter.wav",
+    "02_audio_音频素材/sfx_高频音效/sfx_160_赛博电弧电流断讯_CyberArcGlitch.wav",
+    "02_audio_音频素材/sfx_高频音效/sfx_224_电磁脉冲断电低频宕机_EMPPowerDownDrop.wav",
+    "02_audio_音频素材/sfx_高频音效/sfx_227_赛博全息弹窗晶体展开_CyberHoloWindowOpen.wav",
+    "02_audio_音频素材/sfx_高频音效/sfx_228_网络加密破解清亮通过_CipherAccessGranted.wav",
+    "02_audio_音频素材/sfx_高频音效/sfx_107_全息投影启动嗡鸣_HologramBootHum.wav",
+    "02_audio_音频素材/sfx_高频音效/sfx_244_雨后湿润路面脚步_FootstepsWetPavement.wav"
+  ],
+  "recommended_four_track_levels_db": {
+    "voiceover_bus": -14.0,
+    "submix_bed_bus": 0.0,
+    "drums_accent_bus": -12.0,
+    "stingers_sfx_bus": -8.0
+  },
+  "ai_mixing_recipe_zh": "将 mix_06_赛博雨夜暗黑人声槽混音_CyberpunkRainNoirVoiceBed_60s.wav 直接铺入 BGM+环境底轨（已自带 1–3.5 kHz 人声凹槽与 -20 LUFS 响度），配音轨归一化至 -14 LUFS 即可免手动 EQ 直接贴合；转场与高潮卡点按 118 BPM 叠加配套鼓组与音效，片头/悬念收尾直接对齐 stingers 峰值。"
+}

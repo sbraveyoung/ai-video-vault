@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 140 · 复拍子与渐快多节奏卡点编排台 (31_ beatgrid_*.json / WAV) · Multi-Meter Polyrhythm Beatgrid</title>
+<style>
+:root{--bg:#060810;--pn:#101423;--cd:#0b0f1b;--ln:#232b45;--tx:#eef2fc;--mt:#8996b8;--ac:#a855f7;--cy:#22d3ee;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(168,85,247,.16);color:#d8b4fe;border:1px solid rgba(168,85,247,.45)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#192036;color:var(--tx);border:1px solid #2e3b60;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ac);background:#252f4e}
+button.pri{background:linear-gradient(135deg,#9333ea,#2563eb);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:335px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:11px;color:var(--ac);letter-spacing:.6px;display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pre button{font-size:11px;padding:5px}
+.row{display:grid;grid-template-columns:98px 1fr 48px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input{width:100%;accent-color:var(--ac)}
+select{background:#141a2d;color:var(--tx);border:1px solid #2b3759;border-radius:5px;padding:4px 6px;font-size:12px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.vp{flex:1;background:#080b15;border:1px solid var(--ln);border-radius:10px;padding:8px;display:flex;min-height:0}
+#cv{width:100%;height:100%;cursor:pointer;border-radius:5px}
+.tw{height:155px;overflow-y:auto;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 9px;font-size:11px;font-family:monospace}
+table{width:100%;border-collapse:collapse}th,td{padding:3px 5px;border-bottom:1px solid #1b2238;text-align:left}
+th{color:var(--cy);position:sticky;top:0;background:var(--pn)}
+.bar{display:flex;justify-content:space-between;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 140 · 复拍子与渐快多节奏卡点编排台</span><span class="tag">3/4 · 6/8 · 5/4 · Accelerando · 31_ beatgrid_*.json</span></div>
+  <div class="btns">
+    <button id="btnPlay" class="pri">▶ 播放 Click</button>
+    <button id="btnJson" class="ok">⬇ 导出 beatgrid_*.json</button>
+    <button id="btnWav">⬇ 导出 Click WAV</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>多拍号与加速预设 <span>PRESETS</span></h3><div class="pre">
+      <button data-p="waltz">3/4 华尔兹叙事</button><button data-p="epic68">6/8 史诗推进</button>
+      <button data-p="odd54">5/4 悬疑奇数拍</button><button data-p="accel">渐快冲刺 100→156</button>
+    </div></div>
+    <div class="card"><h3>拍号与复节奏 <span>METER</span></h3>
+      <div class="row"><label>拍号 Meter</label><select id="meter"><option value="3/4">3/4 华尔兹</option><option value="6/8">6/8 复合六八</option><option value="5/4" selected>5/4 奇数悬疑</option><option value="7/8">7/8 动作快剪</option><option value="4/4">4/4 标准四拍</option></select><span>SIG</span></div>
+      <div class="row"><label>复节奏叠层</label><select id="poly"><option value="none">关闭</option><option value="3:2" selected>3:2 交叉三连音</option><option value="4:3">4:3 复合对抗</option><option value="5:4">5:4 紧绷悬疑</option></select><span>POLY</span></div>
+      <div class="row"><label>总小节数</label><input id="bars" type="range" min="4" max="16" step="1" value="8"><span id="vBars">8</span></div>
+      <div class="row"><label>画幅配置</label><select id="aspect"><option value="9:16">9:16 竖屏</option><option value="16:9">16:9 横屏</option></select><span>ASP</span></div>
+    </div>
+    <div class="card"><h3>渐快速度曲线 <span>ACCELERANDO</span></h3>
+      <div class="row"><label>起始 BPM</label><input id="bpm0" type="range" min="68" max="175" step="1" value="116"><span id="vB0">116</span></div>
+      <div class="row"><label>终点 BPM</label><input id="bpm1" type="range" min="68" max="185" step="1" value="132"><span id="vB1">132</span></div>
+      <div class="row"><label>切镜密度</label><select id="cutMode"><option value="bar">每小节重拍</option><option value="accent" selected>强拍+次重拍</option><option value="half">后半段翻倍</option></select><span>CUTS</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv" width="1200" height="350"></canvas></div>
+    <div class="tw"><table><thead><tr><th>#</th><th>Bar.Beat</th><th>Time(s)</th><th>30fps</th><th>60fps</th><th>Dur(s)</th><th>Energy</th><th>Motion</th></tr></thead><tbody id="cb"></tbody></table></div>
+    <div class="bar"><span id="mt" style="color:var(--cy)">CLICK ANY BEAT BLOCK TO TOGGLE CUT</span><span id="st" style="color:var(--ok)">READY</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+const MT={'3/4':{n:3,acc:[0]},'6/8':{n:6,acc:[0,3]},'5/4':{n:5,acc:[0,3]},'7/8':{n:7,acc:[0,2,4]},'4/4':{n:4,acc:[0,2]}};
+const PRE={
+  waltz:{meter:'3/4',poly:'none',bars:8,bpm0:104,bpm1:104,cutMode:'bar'},
+  epic68:{meter:'6/8',poly:'3:2',bars:8,bpm0:136,bpm1:142,cutMode:'accent'},
+  odd54:{meter:'5/4',poly:'5:4',bars:8,bpm0:118,bpm1:126,cutMode:'accent'},
+  accel:{meter:'4/4',poly:'4:3',bars:10,bpm0:100,bpm1:156,cutMode:'half'}
+};
+const MOT=['zoom_in','pan_right','dolly_push','tilt_up','whip_pan','static_hold'];
+let beats=[],polyH=[],playing=false,ac=null,t0A=0,tot=10;
+function build(){
+  const m=MT[$('meter').value],bars=+$('bars').value,b0=+$('bpm0').value,b1=+$('bpm1').value,cm=$('cutMode').value;
+  $('vBars').textContent=bars;$('vB0').textContent=b0;$('vB1').textContent=b1;
+  const N=bars*m.n,sc=$('meter').value.endsWith('/8')?.5:1;beats=[];polyH=[];let t=0;
+  for(let i=0;i<N;i++){
+    const u=i/Math.max(1,N-1),bpm=b0+(b1-b0)*u,dur=(60/bpm)*sc,bar=Math.floor(i/m.n)+1,bin=(i%m.n)+1,acc=m.acc.includes(i%m.n);
+    const cut=(i===0)||(cm==='bar'?bin===1:(cm==='accent'?acc:(bin===1||(u>.5&&i%2===0))));
+    beats.push({idx:i,bar,bin,time:t,dur,bpm,acc,cut});t+=dur;
+  }
+  tot=t;
+  if($('poly').value!=='none'){
+    const pN=+$('poly').value.split(':')[0];
+    for(let b=0;b<bars;b++){const s=beats[b*m.n].time,e=b+1<bars?beats[(b+1)*m.n].time:tot;for(let k=0;k<pN;k++)polyH.push({time:s+(e-s)*(k/pN)});}
+  }
+  syncTbl();draw();
+}
+function getCuts(){
+  const sel=beats.filter(b=>b.cut);
+  return sel.map((b,ci)=>{
+    const nxt=sel[ci+1]?sel[ci+1].time:tot,dur=nxt-b.time,u=b.time/Math.max(.01,tot);
+    return {cut_index:ci,bar:b.bar,beat_in_bar:b.bin,cumulative_beat:b.idx,time_sec:+b.time.toFixed(4),frame_30fps:Math.round(b.time*30),frame_60fps:Math.round(b.time*60),shot_duration_sec:+dur.toFixed(4),shot_duration_beats:+(dur/(60/b.bpm)).toFixed(2),shot_energy:ci===0?'hook':(u<.45?'build':(u<.82?'climax':'release')),camera_motion_hint:MOT[ci%MOT.length],transition_asset:null,sfx_asset:null};
+  });
+}
+function syncTbl(){
+  const c=getCuts();
+  $('cb').innerHTML=c.map(x=>`<tr><td>${x.cut_index}</td><td>${x.bar}.${x.beat_in_bar}</td><td>${x.time_sec.toFixed(3)}</td><td>${x.frame_30fps}</td><td>${x.frame_60fps}</td><td>${x.shot_duration_sec.toFixed(3)}</td><td style="color:${x.shot_energy==='climax'?'#f43f5e':'#34d399'}">${x.shot_energy}</td><td>${x.camera_motion_hint}</td></tr>`).join('');
+  $('mt').textContent=`${$('meter').value} · ${c.length} CUTS · ${tot.toFixed(2)}s · BPM ${$('bpm0').value}→${$('bpm1').value}`;
+}
+function draw(){
+  const W=cv.width,H=cv.height;ctx.fillStyle='#070a14';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#22d3ee';ctx.lineWidth=2;ctx.beginPath();
+  beats.forEach((b,i)=>{const x=(b.time/tot)*W,y=58-((b.bpm-60)/130)*40;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+  ctx.fillStyle='#94a3b8';ctx.font='11px monospace';ctx.fillText('TEMPO CURVE (BPM)',10,16);
+  beats.forEach(b=>{
+    const x=(b.time/tot)*W,w=Math.max(4,(b.dur/tot)*W-2);
+    ctx.fillStyle=b.cut?(b.bin===1?'#a855f7':'#f59e0b'):(b.acc?'#1e2948':'#12182b');ctx.fillRect(x,82,w,125);
+    ctx.strokeStyle=b.bin===1?'#e9d5ff':'#273352';ctx.strokeRect(x,82,w,125);
+    if(w>18){ctx.fillStyle='#fff';ctx.font='10px monospace';ctx.fillText(b.bin===1?`B${b.bar}`:String(b.bin),x+4,99);}
+  });
+  ctx.fillStyle='#94a3b8';ctx.fillText(`POLYRHYTHM: ${$('poly').value}`,10,234);
+  polyH.forEach(p=>{const x=(p.time/tot)*W;ctx.fillStyle='#34d399';ctx.beginPath();ctx.arc(x,266,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(52,211,153,.3)';ctx.beginPath();ctx.moveTo(x,207);ctx.lineTo(x,266);ctx.stroke();});
+  if(playing&&ac){const el=ac.currentTime-t0A;if(el<=tot){const px=(el/tot)*W;ctx.strokeStyle='#facc15';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,H);ctx.stroke();requestAnimationFrame(draw);}else{playing=false;$('btnPlay').textContent='▶ 播放 Click';}}
+}
+function sched(c,d,off){
+  beats.forEach(b=>{const t=off+b.time,o=c.createOscillator(),g=c.createGain();o.type=b.bin===1?'triangle':'sine';o.frequency.value=b.bin===1?1320:(b.cut?880:540);g.gain.setValueAtTime(b.bin===1?.45:(b.cut?.3:.14),t);g.gain.exponentialRampToValueAtTime(.001,t+.055);o.connect(g);g.connect(d);o.start(t);o.stop(t+.06);});
+  polyH.forEach(p=>{const t=off+p.time,o=c.createOscillator(),g=c.createGain();o.frequency.value=1960;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);o.connect(g);g.connect(d);o.start(t);o.stop(t+.045);});
+}
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),t=((e.clientX-r.left)/r.width)*tot,h=beats.find(b=>t>=b.time&&t<b.time+b.dur);if(h&&h.idx>0){h.cut=!h.cut;syncTbl();draw();}};
+$('btnPlay').onclick=async()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();t0A=ac.currentTime+.04;playing=true;$('btnPlay').textContent='● 播放中';sched(ac,ac.destination,t0A);draw();};
+$('btnJson').onclick=()=>{
+  const asp=$('aspect').value,v=asp==='9:16',b0=+$('bpm0').value,b1=+$('bpm1').value;
+  const obj={schema_version:'1.0',grid_id:`beatgrid_studio140_${$('meter').value.replace('/','_')}_${b0}to${b1}bpm`,title_zh:`复拍子渐快卡点网格 (${$('meter').value} · ${b0}→${b1} BPM)`,title_en:`Multi-Meter Beatgrid (${$('meter').value}, ${b0}-${b1} BPM)`,platform_profile:v?'douyin_9x16':'youtube_16x9',aspect_ratio:asp,canvas:{width:v?1080:1920,height:v?1920:1080},bpm:b0,bpm_end:b1,time_signature:$('meter').value,polyrhythm:$('poly').value,sec_per_beat:+(60/b0).toFixed(5),target_duration_sec:+tot.toFixed(3),actual_grid_duration_sec:+tot.toFixed(4),pacing_curve:b1>b0?'accelerando_ramp':'steady_polyrhythm',contains_people:false,contains_vocals:false,cuts:getCuts()};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.download=`beatgrid_studio140_${$('meter').value.replace('/','_')}.json`;a.click();$('st').textContent='✓ EXPORTED BEATGRID JSON';
+};
+$('btnWav').onclick=async()=>{
+  const sr=48000,off=new OfflineAudioContext(2,Math.ceil((tot+.2)*sr),sr);sched(off,off.destination,.02);const b=await off.startRendering();
+  const n=b.length,by=n*4,ab=new ArrayBuffer(44+by),v=new DataView(ab),ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,'RIFF');v.setUint32(4,36+by,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,by,true);
+  const L=b.getChannelData(0),R=b.getChannelData(1);let p=44;for(let i=0;i<n;i++){v.setInt16(p,Math.max(-1,Math.min(1,L[i]))*32767,true);p+=2;v.setInt16(p,Math.max(-1,Math.min(1,R[i]))*32767,true);p+=2;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ab],{type:'audio/wav'}));a.download='studio_140_click_48k.wav';a.click();$('st').textContent='✓ EXPORTED CLICK WAV';
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);build();});
+['meter','poly','bars','bpm0','bpm1','cutMode','aspect'].forEach(id=>$(id).addEventListener('input',build));
+build();
+</script>
+</body>
+</html>

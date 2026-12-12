@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_35_build_50_platform_safezone_guide_overlay",
+  "file_name": "ae_35_build_50_platform_safezone_guide_overlay.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_35_build_50_platform_safezone_guide_overlay.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_35_build_50_platform_safezone_guide_overlay.jsx`（严格 ES3/ES5）：读取 50_ 多平台发布规范 JSON（pub_profile_*.json 中的 ui_danger_zones_px、ui_safe_bbox_px 与响度参数），在当前合成顶层构建全锁定非渲染参考层（Guide Layer），直观可视化半透明红区遮挡预警、青色 UI 安全线框与左上角规范参数角标。",
+  "summary_en": "Adobe After Effects ExtendScript (strict ES3/ES5) parsing category 50_ publish profile JSONs to build a locked, non-rendering Guide Layer overlay displaying translucent red UI danger zones, a cyan safe-zone frame, and a broadcast spec HUD readout inside the active composition.",
+  "ai_director_notes_zh": "所有安全区形状与文字全部设置 guideLayer = true 且自动锁定（locked = true），设计师排版时绝不会误选拖动，且渲染成片时 AE 自动剔除绝无误把红框导进成片的事故风险。",
+  "when_to_use_zh": "在 AE 中排布 9:16 抖音/小红书/视频号字幕、46_ 信息框或 21_ 封面大字前一键加载精确平台防遮挡安全参考线时运行。",
+  "avoid_when_zh": "如果在预览渲染设置中手动勾选了「Guide Layers: All On」则会把参考层导出，请保持默认的 Guide Layers Off。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["防遮挡质检", "安全合规", "非渲染参考", "一目了然"],
+  "scene_tags": [
+    "抖音安全区",
+    "平台UI遮挡区",
+    "排版参考线",
+    "AE脚本",
+    "After Effects",
+    "ExtendScript",
+    "50_平台安全区",
+    "非渲染参考层",
+    "GuideLayer",
+    "防UI遮挡",
+    "category 50 safe zones",
+    "non-rendering guide layer",
+    "UI danger zones"
+  ],
+  "genre_fit": ["多平台短视频", "商业交付", "动效排版", "封面制作"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_35_build_50_platform_safezone_guide_overlay.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6523,
+    "line_count": 150,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+    "functions": ["parseJsonSafe", "readTextFile", "addGuideBox", "buildPlatformSafeZoneGuide"]
+  }
+}

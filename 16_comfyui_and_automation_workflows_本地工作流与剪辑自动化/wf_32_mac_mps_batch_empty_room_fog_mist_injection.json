@@ -1,0 +1,228 @@
+{
+  "last_node_id": 16,
+  "last_link_id": 23,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 60],
+      "size": [370, 58],
+      "title": "Mac MPS 推荐：Qwen-Image-Edit GGUF Q8_0",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Qwen/Qwen-Image-Edit-Q8_0.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [450, 60],
+      "size": [250, 58],
+      "properties": {"Node name for S&R": "ModelSamplingAuraFlow"},
+      "inputs": [{"name": "model", "type": "MODEL", "link": 1}],
+      "widgets_values": [3.1],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [40, 155],
+      "size": [370, 82],
+      "properties": {"Node name for S&R": "CLIPLoader"},
+      "widgets_values": ["Qwen/qwen_2.5_vl_7b_fp16.safetensors", "qwen_image"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [3, 4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [40, 275],
+      "size": [370, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["Qwen/qwen_image_vae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [5, 6, 7, 17], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "LoadImageBatchFromDir",
+      "pos": [40, 375],
+      "size": [360, 150],
+      "title": "批量读取空房间实景文件夹 (Batch Empty Rooms)",
+      "properties": {"Node name for S&R": "LoadImageBatchFromDir"},
+      "widgets_values": ["01_images_图片素材/everyday_drama_sets_日常短剧实景空镜", 0, 8, false],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [440, 405],
+      "size": [260, 82],
+      "title": "批处理 1.0MP 归一化防 MPS 爆内存",
+      "properties": {"Node name for S&R": "ImageScaleToTotalPixels"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 8}],
+      "widgets_values": ["lanczos", 1.0],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [9, 10, 11, 12, 19], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "DepthAnythingV2Preprocessor",
+      "pos": [740, 480],
+      "size": [280, 98],
+      "title": "深度图驱动远景薄雾衰减遮罩",
+      "properties": {"Node name for S&R": "DepthAnythingV2Preprocessor"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 12}],
+      "widgets_values": ["depth_anything_v2_vitl.pth", 1024],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "ImageInvert",
+      "pos": [1060, 480],
+      "size": [200, 46],
+      "title": "反相令远景=高雾浓度、近景=清晰",
+      "properties": {"Node name for S&R": "ImageInvert"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 13}],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "ImageToMask",
+      "pos": [1300, 480],
+      "size": [220, 78],
+      "properties": {"Node name for S&R": "ImageToMask"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 14}],
+      "widgets_values": ["red"],
+      "outputs": [{"name": "MASK", "type": "MASK", "links": [20], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "TextEncodeQwenImageEdit",
+      "pos": [740, 100],
+      "size": [430, 145],
+      "title": "正向体积薄雾与空气散射注入指令",
+      "properties": {"Node name for S&R": "TextEncodeQwenImageEdit"},
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 3},
+        {"name": "vae", "type": "VAE", "link": 5},
+        {"name": "image", "type": "IMAGE", "link": 9}
+      ],
+      "widgets_values": ["Inject subtle cinematic volumetric haze and low-lying atmospheric mist drifting naturally through the distant corridor and sunbeams of this exact empty room; enhance aerial depth perspective with soft Tyndall light scattering while keeping all walls, floors, and furniture 100% identical, strictly no people, no smoke blobs."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "TextEncodeQwenImageEdit",
+      "pos": [740, 270],
+      "size": [430, 95],
+      "properties": {"Node name for S&R": "TextEncodeQwenImageEdit"},
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 4},
+        {"name": "vae", "type": "VAE", "link": 6},
+        {"name": "image", "type": "IMAGE", "link": 10}
+      ],
+      "widgets_values": ["opaque white wall, thick cartoon smoke, people, figures, altered furniture, washed out contrast, text, watermark"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [16], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "VAEEncode",
+      "pos": [740, 390],
+      "size": [220, 50],
+      "properties": {"Node name for S&R": "VAEEncode"},
+      "inputs": [
+        {"name": "pixels", "type": "IMAGE", "link": 11},
+        {"name": "vae", "type": "VAE", "link": 7}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [18], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "KSampler",
+      "pos": [1220, 60],
+      "size": [310, 262],
+      "title": "轻度重绘注入雾效 (denoise=0.48 锁结构)",
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 2},
+        {"name": "positive", "type": "CONDITIONING", "link": 15},
+        {"name": "negative", "type": "CONDITIONING", "link": 16},
+        {"name": "latent_image", "type": "LATENT", "link": 18}
+      ],
+      "widgets_values": [32840155, "fixed", 22, 3.8, "euler", "simple", 0.48],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [21], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "VAEDecodeTiled",
+      "pos": [1570, 60],
+      "size": [250, 145],
+      "properties": {"Node name for S&R": "VAEDecodeTiled"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 21},
+        {"name": "vae", "type": "VAE", "link": 17}
+      ],
+      "widgets_values": [512, 64, 64, 8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [22], "slot_index": 0}]
+    },
+    {
+      "id": 15,
+      "type": "ImageCompositeMasked",
+      "pos": [1870, 120],
+      "size": [290, 150],
+      "title": "深度遮罩融合（近景保留 100% 锐利原图、远景渐进雾气）",
+      "properties": {"Node name for S&R": "ImageCompositeMasked"},
+      "inputs": [
+        {"name": "destination", "type": "IMAGE", "link": 19},
+        {"name": "source", "type": "IMAGE", "link": 22},
+        {"name": "mask", "type": "MASK", "link": 20}
+      ],
+      "widgets_values": [0, 0, true],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [23], "slot_index": 0}]
+    },
+    {
+      "id": 16,
+      "type": "SaveImage",
+      "pos": [2210, 120],
+      "size": [310, 260],
+      "title": "批量导出空气雾效增强空镜",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 23}],
+      "widgets_values": ["mac_mps_batch_room_atmospheric_mist"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"],
+    [2, 2, 0, 13, 0, "MODEL"],
+    [3, 3, 0, 10, 0, "CLIP"],
+    [4, 3, 0, 11, 0, "CLIP"],
+    [5, 4, 0, 10, 1, "VAE"],
+    [6, 4, 0, 11, 1, "VAE"],
+    [7, 4, 0, 12, 1, "VAE"],
+    [8, 5, 0, 6, 0, "IMAGE"],
+    [9, 6, 0, 10, 2, "IMAGE"],
+    [10, 6, 0, 11, 2, "IMAGE"],
+    [11, 6, 0, 12, 0, "IMAGE"],
+    [12, 6, 0, 7, 0, "IMAGE"],
+    [13, 7, 0, 8, 0, "IMAGE"],
+    [14, 8, 0, 9, 0, "IMAGE"],
+    [15, 10, 0, 13, 1, "CONDITIONING"],
+    [16, 11, 0, 13, 2, "CONDITIONING"],
+    [17, 4, 0, 14, 1, "VAE"],
+    [18, 12, 0, 13, 3, "LATENT"],
+    [19, 6, 0, 15, 0, "IMAGE"],
+    [20, 9, 0, 15, 2, "MASK"],
+    [21, 13, 0, 14, 0, "LATENT"],
+    [22, 14, 0, 15, 1, "IMAGE"],
+    [23, 15, 0, 16, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_32 Mac Apple Silicon (MPS) 空镜房间批量体积薄雾与空气散射注入工作流",
+      "bounding": [20, 15, 2520, 590],
+      "color": "#3c5468"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Batch empty-room volumetric fog and atmospheric mist injection pass using Qwen-Image-Edit GGUF Q8_0 (denoise=0.48) composited back over the original foreground via inverted DepthAnythingV2 distance mask."
+  },
+  "version": 0.4
+}

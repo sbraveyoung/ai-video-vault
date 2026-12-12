@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 149 · 可视化拖拽节点 FFmpeg 复杂滤镜管线编译器 (macOS .sh / JSON) · FFmpeg Complex Filtergraph Builder</title>
+<style>
+:root{--bg:#060810;--pn:#101422;--cd:#0b0f1b;--ln:#222b45;--tx:#eef2fc;--mt:#8896b8;--ac:#38bdf8;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(56,189,248,.15);color:#7dd3fc;border:1px solid rgba(56,189,248,.45)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#182036;color:var(--tx);border:1px solid #2e3b60;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ac);background:#222e4e}
+button.pri{background:linear-gradient(135deg,#0284c7,#7c3aed);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:330px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:11px;color:var(--ac);letter-spacing:.6px;display:flex;justify-content:space-between}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:5px}.g2 button{font-size:11px;padding:5px 4px}
+.row{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--mt)}
+input[type=text]{width:100%;background:#141b2e;color:var(--tx);border:1px solid #2b385a;border-radius:5px;padding:4px 6px;font-size:11px;font-family:monospace}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.vp{flex:1;background:#070a13;border:1px solid var(--ln);border-radius:10px;position:relative;overflow:hidden}
+#cv{width:100%;height:100%;display:block;cursor:grab}
+.code{height:140px;background:#090d18;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font-family:monospace;font-size:11px;color:#a5f3fc;overflow:auto;white-space:pre}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 149 · 可视化拖拽节点 FFmpeg 复杂滤镜管线编译器</span><span class="tag">lut3d · gblur · gbrp screen · alphamerge · libvpx-vp9 · afir · loudnorm</span></div>
+  <div class="btns">
+    <button id="btnCopy">📋 复制命令</button>
+    <button id="btnSh" class="pri">⬇ 导出 macOS .sh</button>
+    <button id="btnJson" class="ok">⬇ 导出节点 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>母带管线模板 <span>TEMPLATES</span></h3><div class="g2">
+      <button data-t="drama">短剧调色+光效+响度</button><button data-t="luma">LumaMatte 遮罩</button>
+      <button data-t="vp9">VP9 真透明叠层</button><button data-t="audio">afir 卷积+R128</button>
+    </div></div>
+    <div class="card"><h3>新增滤镜节点 <span>PALETTE</span></h3><div class="g2">
+      <button data-add="lut3d">+ lut3d</button><button data-add="gblur">+ gblur</button>
+      <button data-add="screen">+ gbrp screen</button><button data-add="alphamerge">+ alphamerge</button>
+      <button data-add="vp9ov">+ vp9 overlay</button><button data-add="afir">+ afir</button>
+      <button data-add="loudnorm">+ loudnorm</button><button id="btnDel" style="color:#fb7185">× 删除节点</button>
+    </div></div>
+    <div class="card"><h3>节点参数检查器 <span>INSPECTOR</span></h3><div id="insp" style="display:flex;flex-direction:column;gap:5px;font-size:12px"></div></div>
+    <div class="card"><h3>交互说明 <span>GUIDE</span></h3><div style="font-size:11px;color:var(--mt);line-height:1.45">拖拽节点排布；点右圆口→目标左圆口连线；自动按 BT.709 TV + 48kHz 母带规范编译。</div></div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv"></canvas></div>
+    <pre id="codeOut" class="code"></pre>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+const SP={
+  in_v:{l:'Input Video',c:'#38bdf8',i:0,o:1,p:{file:'shot_a.mp4'}},
+  in_fx:{l:'Input FX/Matte',c:'#f59e0b',i:0,o:1,p:{file:'trans_lightleak.mp4'}},
+  in_vp9:{l:'Input Alpha WebM',c:'#c084fc',i:0,o:1,p:{file:'hud_alpha.webm'}},
+  in_a:{l:'Input Audio',c:'#34d399',i:0,o:1,p:{file:'voice_bgm.wav'}},
+  in_ir:{l:'Input IR WAV',c:'#2dd4bf',i:0,o:1,p:{file:'room_ir_48k.wav'}},
+  lut3d:{l:'lut3d (.cube)',c:'#f59e0b',i:1,o:1,p:{cube:'lut_01_TealAndOrange.cube',interp:'tetrahedral'}},
+  gblur:{l:'gblur',c:'#60a5fa',i:1,o:1,p:{sigma:'6.0'}},
+  screen:{l:'gbrp screen',c:'#fb7185',i:2,o:1,p:{opacity:'0.85'}},
+  alphamerge:{l:'alphamerge',c:'#e879f9',i:2,o:1,p:{invert:'0'}},
+  vp9ov:{l:'libvpx-vp9 overlay',c:'#a855f7',i:2,o:1,p:{x:'0',y:'0',enable:'between(t,0.5,5.5)'}},
+  afir:{l:'afir (Conv IR)',c:'#14b8a6',i:2,o:1,p:{dry:'10',wet:'6'}},
+  loudnorm:{l:'loudnorm R128',c:'#10b981',i:1,o:1,p:{I:'-14',TP:'-1.5',LRA:'11'}},
+  out_master:{l:'Master BT.709 Out',c:'#facc15',i:2,o:0,p:{out:'master_bt709.mp4',crf:'18'}}
+};
+const TPL={
+  drama:{n:[{id:1,t:'in_v',x:40,y:65,p:{file:'shot_a.mp4'}},{id:2,t:'in_fx',x:40,y:185,p:{file:'trans_01_LightLeak.mp4'}},{id:3,t:'lut3d',x:245,y:65,p:{cube:'lut_01_TealAndOrange.cube',interp:'tetrahedral'}},{id:4,t:'screen',x:460,y:110,p:{opacity:'0.85'}},{id:5,t:'in_a',x:40,y:310,p:{file:'mix_01_VoiceBed_60s.wav'}},{id:6,t:'loudnorm',x:460,y:310,p:{I:'-14',TP:'-1.5',LRA:'11'}},{id:7,t:'out_master',x:685,y:190,p:{out:'drama_master.mp4',crf:'18'}}],e:[[1,3,0],[3,4,0],[2,4,1],[4,7,0],[5,6,0],[6,7,1]]},
+  luma:{n:[{id:1,t:'in_v',x:40,y:70,p:{file:'shot_b.mp4'}},{id:2,t:'in_fx',x:40,y:210,p:{file:'luma_mask.mp4'}},{id:3,t:'gblur',x:255,y:210,p:{sigma:'4.0'}},{id:4,t:'alphamerge',x:475,y:125,p:{invert:'0'}},{id:5,t:'out_master',x:695,y:125,p:{out:'luma_cut.mp4',crf:'18'}}],e:[[1,4,0],[2,3,0],[3,4,1],[4,5,0]]},
+  vp9:{n:[{id:1,t:'in_v',x:40,y:80,p:{file:'broll_1080p.mp4'}},{id:2,t:'in_vp9',x:40,y:220,p:{file:'callout_alpha.webm'}},{id:3,t:'vp9ov',x:345,y:140,p:{x:'0',y:'0',enable:'between(t,0.5,5.0)'}},{id:4,t:'out_master',x:615,y:140,p:{out:'vp9_overlay.mp4',crf:'18'}}],e:[[1,3,0],[2,3,1],[3,4,0]]},
+  audio:{n:[{id:1,t:'in_a',x:50,y:95,p:{file:'dry_voice_48k.wav'}},{id:2,t:'in_ir',x:50,y:230,p:{file:'hall_ir_1.8s.wav'}},{id:3,t:'afir',x:310,y:155,p:{dry:'10',wet:'5.5'}},{id:4,t:'loudnorm',x:540,y:155,p:{I:'-14',TP:'-1.5',LRA:'11'}},{id:5,t:'out_master',x:750,y:155,p:{out:'spatial_r128.wav',crf:'18'}}],e:[[1,3,0],[2,3,1],[3,4,0],[4,5,1]]}
+};
+let nodes=[],edges=[],selId=null,drag=null,wireFrom=null,nid=20;const NW=166,NH=64;
+function loadT(k){nodes=structuredClone(TPL[k].n);edges=structuredClone(TPL[k].e);selId=nodes[2]?.id||nodes[0]?.id;nid=Math.max(...nodes.map(x=>x.id))+1;insp();compile();draw();}
+const pPos=(n,out,s)=>out?[n.x+NW,n.y+NH/2]:[n.x,n.y+(NH/(SP[n.t].i+1))*(s+1)];
+function resize(){const r=cv.parentElement.getBoundingClientRect();cv.width=r.width;cv.height=r.height;draw();}
+function draw(){
+  const W=cv.width,H=cv.height;ctx.fillStyle='#070a13';ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#111728';for(let x=0;x<W;x+=28){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<H;y+=28){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  edges.forEach(([aId,bId,s])=>{
+    const a=nodes.find(x=>x.id===aId),b=nodes.find(x=>x.id===bId);if(!a||!b)return;
+    const p1=pPos(a,1,0),p2=pPos(b,0,s),dx=Math.max(40,Math.abs(p2[0]-p1[0])*.5);
+    ctx.strokeStyle=SP[a.t].c;ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.bezierCurveTo(p1[0]+dx,p1[1],p2[0]-dx,p2[1],p2[0],p2[1]);ctx.stroke();
+  });
+  nodes.forEach(n=>{
+    const s=SP[n.t],on=n.id===selId;ctx.fillStyle='#101627';ctx.strokeStyle=on?'#facc15':s.c;ctx.lineWidth=on?2.5:1.5;
+    ctx.beginPath();ctx.roundRect(n.x,n.y,NW,NH,8);ctx.fill();ctx.stroke();ctx.fillStyle=s.c;ctx.fillRect(n.x+1,n.y+1,NW-2,21);
+    ctx.fillStyle='#060911';ctx.font='bold 11px monospace';ctx.textBaseline='middle';ctx.fillText(s.l,n.x+8,n.y+11);
+    ctx.fillStyle='#cbd5e1';ctx.font='10px monospace';ctx.fillText(Object.entries(n.p).map(([k,v])=>`${k}=${v}`).join(' ').slice(0,22),n.x+8,n.y+42);
+    for(let i=0;i<s.i;i++){const [x,y]=pPos(n,0,i);ctx.fillStyle='#1e293b';ctx.strokeStyle='#e2e8f0';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();ctx.stroke();}
+    if(s.o){const [x,y]=pPos(n,1,0);ctx.fillStyle=wireFrom===n.id?'#facc15':s.c;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();}
+  });
+}
+function compile(){
+  const ins=[],inM=new Map();
+  nodes.filter(n=>n.t.startsWith('in_')).forEach(n=>{inM.set(n.id,ins.length);ins.push(`${n.t==='in_vp9'?'-c:v libvpx-vp9 ':''}-i "${n.p.file}"`);});
+  const tag=id=>{const n=nodes.find(x=>x.id===id);return !n?'[0:v]':(inM.has(id)?`[${inM.get(id)}:${(n.t==='in_a'||n.t==='in_ir')?'a':'v'}]`:`[n${id}]`);};
+  const gIn=(id,s)=>{const e=edges.find(x=>x[1]===id&&x[2]===s);return e?tag(e[0]):null;};
+  const ch=[];
+  nodes.filter(n=>!n.t.startsWith('in_')&&n.t!=='out_master').forEach(n=>{
+    const a=gIn(n.id,0)||'[0:v]',b=gIn(n.id,1)||'[1:v]',o=`[n${n.id}]`;
+    if(n.t==='lut3d')ch.push(`${a}lut3d=file='${n.p.cube}':interp=${n.p.interp}${o}`);
+    else if(n.t==='gblur')ch.push(`${a}gblur=sigma=${n.p.sigma}${o}`);
+    else if(n.t==='screen')ch.push(`${a}format=gbrp[s${n.id}a];${b}format=gbrp[s${n.id}b];[s${n.id}a][s${n.id}b]blend=all_mode=screen:all_opacity=${n.p.opacity},format=yuv420p${o}`);
+    else if(n.t==='alphamerge')ch.push(`${a}format=rgba[m${n.id}a];${b}format=gray${n.p.invert==='1'?',negate':''}[m${n.id}b];[m${n.id}a][m${n.id}b]alphamerge${o}`);
+    else if(n.t==='vp9ov')ch.push(`${a}${b}overlay=x=${n.p.x}:y=${n.p.y}:enable='${n.p.enable}':shortest=1${o}`);
+    else if(n.t==='afir')ch.push(`${a}${b}afir=dry=${n.p.dry}:wet=${n.p.wet}${o}`);
+    else if(n.t==='loudnorm')ch.push(`${a}loudnorm=I=${n.p.I}:TP=${n.p.TP}:LRA=${n.p.LRA}${o}`);
+  });
+  const oN=nodes.find(n=>n.t==='out_master'),vM=oN?gIn(oN.id,0):null,aM=oN?gIn(oN.id,1):null,outF=oN?oN.p.out:'out.mp4',crf=oN?oN.p.crf:'18';
+  const ln=['#!/usr/bin/env bash','set -euo pipefail','/opt/homebrew/bin/ffmpeg -y \\',...ins.map(x=>`  ${x} \\`)];
+  if(ch.length)ln.push(`  -filter_complex "${ch.join('; \\\n    ')}" \\`);
+  if(vM)ln.push(`  -map "${vM}" -c:v libx264 -profile:v high -crf ${crf} -pix_fmt yuv420p -colorspace bt709 -color_trc bt709 -color_primaries bt709 -color_range tv -movflags +faststart \\`);
+  if(aM)ln.push(`  -map "${aM}" -c:a ${outF.endsWith('.wav')?'pcm_s16le':'aac -b:a 192k'} -ar 48000 -ac 2 \\`);
+  ln.push(`  "${outF}"`);$('codeOut').textContent=ln.join('\n');
+}
+function insp(){
+  const n=nodes.find(x=>x.id===selId),bx=$('insp');
+  if(!n){bx.innerHTML='<span style="color:var(--mt)">点击节点编辑参数</span>';return;}
+  bx.innerHTML=`<div style="font-weight:700;color:${SP[n.t].c}">${SP[n.t].l} (#${n.id})</div>`+Object.entries(n.p).map(([k,v])=>`<div class="row"><label>${k}</label><input type="text" data-k="${k}" value="${String(v).replace(/"/g,'&quot;')}"></div>`).join('');
+  bx.querySelectorAll('input').forEach(x=>x.oninput=()=>{n.p[x.dataset.k]=x.value;compile();draw();});
+}
+cv.onmousedown=e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  for(const n of nodes){
+    if(SP[n.t].o){const [x,y]=pPos(n,1,0);if(Math.hypot(mx-x,my-y)<11){wireFrom=n.id;draw();return;}}
+    for(let s=0;s<SP[n.t].i;s++){const [x,y]=pPos(n,0,s);if(Math.hypot(mx-x,my-y)<11&&wireFrom&&wireFrom!==n.id){edges=edges.filter(z=>!(z[1]===n.id&&z[2]===s));edges.push([wireFrom,n.id,s]);wireFrom=null;compile();draw();return;}}
+  }
+  wireFrom=null;
+  for(let i=nodes.length-1;i>=0;i--){const n=nodes[i];if(mx>=n.x&&mx<=n.x+NW&&my>=n.y&&my<=n.y+NH){selId=n.id;drag={n,ox:mx-n.x,oy:my-n.y};insp();draw();return;}}
+};
+window.onmousemove=e=>{if(!drag)return;const r=cv.getBoundingClientRect();drag.n.x=Math.max(6,Math.min(cv.width-NW-6,e.clientX-r.left-drag.ox));drag.n.y=Math.max(6,Math.min(cv.height-NH-6,e.clientY-r.top-drag.oy));draw();};
+window.onmouseup=()=>{drag=null;};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>loadT(b.dataset.t));
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const t=b.dataset.add,id=nid++;nodes.push({id,t,x:230+(id*23)%260,y:75+(id*37)%210,p:structuredClone(SP[t].p)});selId=id;insp();compile();draw();});
+$('btnDel').onclick=()=>{if(!selId)return;nodes=nodes.filter(n=>n.id!==selId);edges=edges.filter(e=>e[0]!==selId&&e[1]!==selId);selId=null;insp();compile();draw();};
+$('btnCopy').onclick=()=>navigator.clipboard?.writeText($('codeOut').textContent);
+$('btnSh').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('codeOut').textContent+'\n'],{type:'text/x-shellscript'}));a.download='studio_149_pipeline.sh';a.click();};
+$('btnJson').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({nodes,edges},null,2)],{type:'application/json'}));a.download='studio_149_graph.json';a.click();};
+window.onresize=resize;loadT('drama');setTimeout(resize,20);
+</script>
+</body>
+</html>

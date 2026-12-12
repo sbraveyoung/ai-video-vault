@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_29_retrocrtscanlinechromableed",
+  "file_name": "fusion_29_复古CRT扫描线色度溢色_RetroCRTScanlineChromaBleed.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_29_复古CRT扫描线色度溢色_RetroCRTScanlineChromaBleed.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 节点宏 `RetroCRTScanlineChromaBleed`（「复古 CRT 扫描线色度溢色」）：融合红蓝磷光束汇聚错位、横向色度涂抹、CustomTool 数学正弦扫描线与显像管桶形微畸变。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'RetroCRTScanlineChromaBleed' combining phosphor R/B misconvergence, horizontal chroma bleed blur, procedural CustomTool sinusoidal scanlines, and CRT barrel lens distortion.",
+  "ai_director_notes_zh": "ScanlineGen 使用纯解析正弦公式按输入分辨率自适应生成无锯齿扫描线，可在 1080p 与 4K 工程间无缝切换而无摩尔纹。",
+  "when_to_use_zh": "模拟 80–90 年代显像管电视回放、安防监控录像片段、蒸汽波/赛博朋克复古屏幕与回忆闪回时加载。",
+  "avoid_when_zh": "高清细小字幕在强桶形畸变与强色度溢色下易模糊，建议将 Scanline Opacity 控制在 0.20–0.32。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["复古怀旧", "模拟电子", "监控悬疑", "赛博朋克"],
+  "scene_tags": [
+    "老电视回放",
+    "监控画面",
+    "年代回忆",
+    "电子故障",
+    "CRT显像管",
+    "扫描线",
+    "色度溢色",
+    "复古监控",
+    "千禧美学",
+    "达芬奇宏",
+    "CRT scanlines",
+    "chroma bleed",
+    "phosphor shift",
+    "barrel distortion",
+    "retro VHS",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["悬疑短剧", "怀旧年代剧", "音乐MV", "游戏评测"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_29_复古CRT扫描线色度溢色_RetroCRTScanlineChromaBleed.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'RetroCRTScanlineChromaBleed'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4240,
+    "line_count": 106,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "RetroCRTScanlineChromaBleed",
+    "exposed_parameters": [
+      "Chroma Horizontal Bleed",
+      "Red Phosphor Convergence",
+      "Scanline Frequency",
+      "Scanline Opacity",
+      "CRT Barrel Curvature",
+      "Master CRT Intensity"
+    ],
+    "internal_nodes": [
+      "CRTPipe",
+      "RedPhosphorShift",
+      "BluePhosphorShift",
+      "ChromaLagBlur",
+      "CombineRG",
+      "CombineRGB",
+      "ScanlineGen",
+      "ScanlineMix",
+      "CRTBarrelWarp",
+      "CRTMasterBlend"
+    ]
+  }
+}

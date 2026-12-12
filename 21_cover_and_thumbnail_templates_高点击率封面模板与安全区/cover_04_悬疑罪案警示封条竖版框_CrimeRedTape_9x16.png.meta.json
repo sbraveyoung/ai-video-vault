@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat21_cover_04_crimeredtape_9x16_png_437f",
+  "file_name": "cover_04_悬疑罪案警示封条竖版框_CrimeRedTape_9x16.png",
+  "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_04_悬疑罪案警示封条竖版框_CrimeRedTape_9x16.png",
+  "category": "21_cover_and_thumbnail_templates",
+  "subcategory": "cover_frame_rgba",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）RGBA 高点击率无字空白封面装饰框「悬疑罪案警示封条竖版框」，中心留白视窗 [60, 244, 960, 1404]，可直接叠底图与标题。",
+  "summary_en": "1080x1920 (9:16) RGBA text-free cover/thumbnail frame (Crime Red Tape), central clear viewport bbox [60, 244, 960, 1404].",
+  "ai_director_notes_zh": "透明占比 91.8%，实测无遮挡安全视窗 transparent_viewport_bbox=[60, 244, 960, 1404] (x=60, y=244, w=960, h=1404)，不透明装饰区 opaque_bbox=[0, 120, 1080, 1645]。 主色 #F8C818, #B81818, #D82828；AI 封面合成器可直接将主体画面铺在底层并将大字标题排版于 `transparent_viewport_bbox` 内。",
+  "when_to_use_zh": "用于批量生成「悬疑罪案警示封条竖版框」风格短视频封面、专栏头图与剧集海报，无需手工抠边。",
+  "avoid_when_zh": "标题字号过大超出 `transparent_viewport_bbox` 会压到边框纹饰；若画幅与底图不一致请先裁切底图匹配分辨率。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "thumbnail_packaging_frame",
+  "mood_tags": ["封面包装", "悬疑", "压迫感", "冷峻", "高点击率", "强节奏"],
+  "scene_tags": ["暗夜场景", "推理现场", "情绪转折", "短视频封面", "信息标注", "节奏转场"],
+  "genre_fit": ["悬疑探案", "反转短剧", "影评解说", "抖音短视频", "微信视频号", "知识口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i bg_keyframe.png -i '21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_04_悬疑罪案警示封条竖版框_CrimeRedTape_9x16.png' -filter_complex \"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920[bg];[bg][1:v]overlay=0:0\" cover_composed.png"
+  },
+  "measured_tech": {
+    "file_size_bytes": 13516,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGBA",
+    "has_alpha": true,
+    "dominant_hex_colors": ["#F8C818", "#B81818", "#D82828", "#181818"],
+    "mean_luma": 0.3757,
+    "transparent_ratio": 0.9176,
+    "opaque_bbox": [0, 120, 1080, 1645],
+    "transparent_viewport_bbox": [60, 244, 960, 1404]
+  }
+}

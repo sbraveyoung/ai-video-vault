@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_63_ancient_palace_secret_case_9x16",
+  "title_zh": "古风宫廷权谋密案长片配方（9:16）",
+  "title_en": "Ancient Palace Conspiracy Long-Form Showcase (9:16)",
+  "genre": "ancient_palace_9x16",
+  "description_zh": "Wave 2-7 全链路长片展示配方「古风宫廷密案」（9:16，约 21.85s），联动年代/日常实景、微距线索、黄金三秒片头、帧级音画转场、动态分屏遮罩、HUD/栏目包装、四轨分轨配乐、匹配空间底噪与道具拟音。",
+  "description_en": "Wave 2-7 long-form showcase recipe 'Ancient Palace Conspiracy Long-Form Showcase (9:16)' (9:16, ~21.85s) combining drama sets, macro clue inserts, 3s hook openers, AV transitions, animated luma mattes, broadcast lower-thirds, 4-stem score/voice-pocket mixes, matched roomtones, and prop foley.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_115_朱红丝绸宫廷夜宴调_CrimsonSilkPalaceNight.cube",
+    "intensity": 0.65
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_08_炽焰星火旋涡爆发套件_EmberVortexBurst_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_224_红绸喜庆古风大宅庭院空镜_9x16_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_11_双开剧场幕布中心揭幕遮罩_DualCurtainTheaterReveal_9x16_4s.mp4",
+        "duration": 1.1
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_229_古老青铜油灯摇曳微光特写_9x16_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_190_暗夜滴泪红蜡烛光特写_9x16_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_08_炽焰星火旋涡爆发套件_EmberVortexBurst_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "08_broll_videos_动态自然空镜视频/broll_192_朱砂印泥传国玉玺印章特写_9x16_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_08_moongate_snowy_plum_garden_9x16_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_7",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4",
+      "duration": 3.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_05_墨金流光卷轴横幅底板_InkGoldShimmerBanner_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 2.9,
+      "end": 6.6,
+      "opacity": 0.78
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_11_暖金烛光散景边缘前景_WarmCandleBokeh_9x16.png",
+      "mode": "auto",
+      "start": 5.8,
+      "end": 12.8,
+      "opacity": 0.78,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+      "mode": "auto",
+      "start": 10.5,
+      "end": 14.5,
+      "opacity": 0.94
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_09_移轴变焦散景光斑扫掠_RackFocusBokehSweep_9x16.mp4",
+      "mode": "auto",
+      "start": 14.5,
+      "end": 18.5,
+      "opacity": 0.38,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_17_湿版火棉胶银盐边缘微光_WetPlateCollodionShimmer_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 21.85,
+      "opacity": 0.25,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 4.0,
+          "end": 8.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 21.85
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 21.85
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_58_古寺铜钟深沉悠鸣_TempleBronzeBellToll.wav",
+        "at": 0.5,
+        "align_peak": false,
+        "gain_db": -8.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_44_沉重宫殿木门吱呀开_HeavyTimberPalaceDoorCreak.wav",
+        "at": 3.4,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_19_瓷印章重按落印_PorcelainSealStampPress.wav",
+        "at": 12.6,
+        "align_peak": true,
+        "gain_db": -7.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav",
+        "at": "cut:5",
+        "align_peak": true,
+        "gain_db": -8.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_20_古风金墨卷轴_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 2.8,
+        "style": "Main",
+        "text": "深宫红墙 · 密诏惊变"
+      },
+      {
+        "start": 3.5,
+        "end": 6.8,
+        "style": "Main",
+        "text": "青铜残灯摇曳 · 暗夜疑云"
+      },
+      {
+        "start": 9.8,
+        "end": 13.2,
+        "style": "Main",
+        "text": "朱砂玉玺落印 · 谁改遗诏"
+      },
+      {
+        "start": 14.5,
+        "end": 17.8,
+        "style": "Main",
+        "text": "雪落月洞红梅 · 尘埃未定"
+      },
+      {
+        "start": 18.6,
+        "end": 21.75,
+        "style": "Main",
+        "text": "第一卷 · 宫阙谜影"
+      }
+    ]
+  }
+}

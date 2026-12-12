@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 74 · 60fps 运镜曲线与手持抖动设计器 · Camera Curve Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090d16;color:#e5eef9;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#111827;border-bottom:1px solid #24324a;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#38bdf8}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{background:#1a2436;color:#e5eef9;border:1px solid #304260;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#38bdf8;background:#24324b}
+button.primary{background:#0284c7;border-color:#38bdf8;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:300px 1fr;flex:1;min-height:0}
+.side{padding:12px;border-right:1px solid #24324a;background:#0e1422;overflow:auto}
+.stage{padding:14px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:9px}
+.val{color:#7dd3fc;font-family:monospace;float:right}
+canvas{background:#05080f;border:1px solid #263650;border-radius:8px;max-width:100%}
+textarea{width:100%;height:96px;background:#070b12;color:#a5f3fc;border:1px solid #24324a;border-radius:6px;padding:8px;font-family:monospace;font-size:11px;resize:vertical}
+.legend{display:flex;gap:14px;font-size:11px;color:#cbd5e1}
+@media(max-width:960px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 74 · 60fps 运镜曲线与抖动工作台 (32_ camcurve_*.json)</h1>
+  <div class="bar">
+    <button id="pBreathe">手持呼吸</button>
+    <button id="pDolly">推进变焦</button>
+    <button id="pWhip">甩镜急停</button>
+    <button id="pQuake">重击震荡</button>
+    <button id="btnPlay">⏸ 暂停</button>
+    <button id="btnRec">录制 WebM</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnJson" class="primary">导出 camcurve.json</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>预设 ID<input id="presetId" value="camcurve_custom_breathe"></label>
+    <label>画幅比例
+      <select id="aspect">
+        <option value="16:9">16:9 (1920×1080)</option>
+        <option value="9:16">9:16 (1080×1920)</option>
+      </select>
+    </label>
+    <label>时长 (s) <span class="val" id="vDur">4.0</span><input id="dur" type="range" min="1" max="8" step="0.5" value="4.0"></label>
+    <label>基础缩放 Zoom <span class="val" id="vBaseZ">1.08</span><input id="baseZ" type="range" min="1.0" max="1.35" step="0.01" value="1.08"></label>
+    <label>缩放波动 Amp <span class="val" id="vZoomA">0.04</span><input id="zoomA" type="range" min="0" max="0.25" step="0.005" value="0.04"></label>
+    <label>水平位移 PanX <span class="val" id="vPanX">0.025</span><input id="panX" type="range" min="0" max="0.12" step="0.002" value="0.025"></label>
+    <label>垂直位移 PanY <span class="val" id="vPanY">0.018</span><input id="panY" type="range" min="0" max="0.12" step="0.002" value="0.018"></label>
+    <label>滚转角 Roll° <span class="val" id="vRoll">1.2</span><input id="rollA" type="range" min="0" max="6" step="0.1" value="1.2"></label>
+    <label>主频率 Hz <span class="val" id="vFreq">0.50</span><input id="freq" type="range" min="0.15" max="4.0" step="0.05" value="0.50"></label>
+    <label>高频微抖 Shake <span class="val" id="vShake">0.006</span><input id="shake" type="range" min="0" max="0.04" step="0.001" value="0.006"></label>
+    <label>曲线形态
+      <select id="shape">
+        <option value="harmonic">循环呼吸 Harmonic</option>
+        <option value="ease_in_out">贝塞尔缓入缓出 Cubic</option>
+        <option value="impact_decay">冲击阻尼衰减 Damped</option>
+      </select>
+    </label>
+    <label>FFmpeg zoompan 滤镜表达式 <button id="btnCopyExpr" style="margin-top:4px">复制表达式</button></label>
+    <textarea id="exprOut" readonly></textarea>
+  </aside>
+  <section class="stage">
+    <canvas id="view" width="640" height="360"></canvas>
+    <div class="legend">
+      <span style="color:#38bdf8">■ Zoom</span>
+      <span style="color:#34d399">■ Pan X</span>
+      <span style="color:#f59e0b">■ Pan Y</span>
+      <span style="color:#f472b6">■ Roll°</span>
+      <span id="recStat" style="color:#a78bfa"></span>
+    </div>
+    <canvas id="graph" width="760" height="190"></canvas>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let playing = true, tSec = 0, lastTs = 0, recorder = null, chunks = [];
+
+function params() {
+  return {
+    id: ($("presetId").value.trim() || "camcurve_custom").replace(/[^a-zA-Z0-9_-]/g, "_"),
+    aspect: $("aspect").value,
+    dur: Number($("dur").value),
+    baseZ: Number($("baseZ").value),
+    zoomA: Number($("zoomA").value),
+    panX: Number($("panX").value),
+    panY: Number($("panY").value),
+    rollA: Number($("rollA").value),
+    freq: Number($("freq").value),
+    shake: Number($("shake").value),
+    shape: $("shape").value
+  };
+}
+
+function sampleAt(t, p) {
+  const u = Math.max(0, Math.min(1, t / p.dur));
+  const w = 2 * Math.PI * p.freq;
+  let env = 1.0;
+  if (p.shape === "ease_in_out") env = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  else if (p.shape === "impact_decay") env = Math.exp(-3.5 * u);
+  const dx = (p.shape === "ease_in_out" ? (env - 0.5) * 2 * p.panX : Math.sin(w * t) * p.panX * env) + Math.sin(w * 2.7 * t + 1.1) * p.shake * env;
+  const dy = (p.shape === "ease_in_out" ? Math.sin(u * Math.PI) * p.panY : Math.cos(w * 0.75 * t + 0.4) * p.panY * env) + Math.cos(w * 3.1 * t) * p.shake * 0.8 * env;
+  const zoom = p.shape === "ease_in_out" ? p.baseZ + p.zoomA * env : p.baseZ + p.zoomA * Math.sin(w * 0.5 * t) * env;
+  const roll = Math.sin(w * 0.6 * t + 0.5) * p.rollA * env;
+  return { t: Number(t.toFixed(4)), dx_norm: Number(dx.toFixed(5)), dy_norm: Number(dy.toFixed(5)), zoom: Number(Math.max(1, zoom).toFixed(5)), roll_deg: Number(roll.toFixed(4)) };
+}
+
+function buildExpr(p, sizeStr) {
+  const zExpr = `${p.baseZ.toFixed(3)}+${p.zoomA.toFixed(4)}*sin(2*PI*(on/60)*${(p.freq * 0.5).toFixed(3)})`;
+  const xExpr = `clip(iw/2-(iw/zoom/2)+iw*(${p.panX.toFixed(4)}*sin(2*PI*(on/60)*${p.freq.toFixed(3)})+${p.shake.toFixed(4)}*sin(2*PI*(on/60)*${(p.freq * 2.7).toFixed(3)}+1.1)),0,iw-iw/zoom)`;
+  const yExpr = `clip(ih/2-(ih/zoom/2)+ih*(${p.panY.toFixed(4)}*cos(2*PI*(on/60)*${(p.freq * 0.75).toFixed(3)}+0.4)),0,ih-ih/zoom)`;
+  const zp = `zoompan=z='${zExpr}':x='${xExpr}':y='${yExpr}':d=1:s=${sizeStr}:fps=60`;
+  const rot = `rotate=a='(${p.rollA.toFixed(3)}*sin(2*PI*t*${(p.freq * 0.6).toFixed(3)}+0.5))*PI/180':ow=iw:oh=ih:fillcolor=black`;
+  const [sw, sh] = sizeStr.split("x");
+  return { zp, rot, chain: `${zp},scale=trunc(iw*1.08/2)*2:trunc(ih*1.08/2)*2,${rot},crop=${sw}:${sh},format=yuv420p` };
+}
+
+function buildCamcurveJson() {
+  const p = params();
+  const frames = Math.round(p.dur * 60);
+  const kfs = [];
+  let maxZ = 1, minZ = 9, maxRoll = 0, maxDx = 0, maxDy = 0;
+  for (let i = 0; i < frames; i++) {
+    const k = sampleAt(i / 60, p);
+    k.motion_blur_weight = Number(Math.min(1, (Math.abs(k.dx_norm) + Math.abs(k.dy_norm)) * 8).toFixed(4));
+    maxZ = Math.max(maxZ, k.zoom); minZ = Math.min(minZ, k.zoom);
+    maxRoll = Math.max(maxRoll, Math.abs(k.roll_deg));
+    maxDx = Math.max(maxDx, Math.abs(k.dx_norm)); maxDy = Math.max(maxDy, Math.abs(k.dy_norm));
+    kfs.push(k);
+  }
+  const e16 = buildExpr(p, "1920x1080"), e9 = buildExpr(p, "1080x1920");
+  return {
+    schema_version: "1.0",
+    preset_id: p.id,
+    name_zh: "自定义60fps运镜曲线",
+    name_en: "Custom 60fps Camera Curve",
+    fps: 60,
+    duration_sec: p.dur,
+    loopable: p.shape === "harmonic",
+    intensity_tier: p.shake > 0.015 ? "dynamic" : "subtle",
+    overscan_factor: 1.08,
+    ffmpeg_zoompan_expr: e16.zp,
+    ffmpeg_rotate_expr: e16.rot,
+    ffmpeg_ready_filter_chain: e16.chain,
+    ffmpeg_ready_filter_chain_9x16: e9.chain,
+    measured_stats: { frame_count: frames, min_zoom: Number(minZ.toFixed(4)), max_zoom: Number(maxZ.toFixed(4)), max_roll_deg: Number(maxRoll.toFixed(3)), max_dx_norm: Number(maxDx.toFixed(4)), max_dy_norm: Number(maxDy.toFixed(4)) },
+    keyframes_60fps: kfs
+  };
+}
+
+function updateLabels() {
+  const p = params();
+  $("vDur").textContent = p.dur.toFixed(1);
+  $("vBaseZ").textContent = p.baseZ.toFixed(2);
+  $("vZoomA").textContent = p.zoomA.toFixed(3);
+  $("vPanX").textContent = p.panX.toFixed(3);
+  $("vPanY").textContent = p.panY.toFixed(3);
+  $("vRoll").textContent = p.rollA.toFixed(1);
+  $("vFreq").textContent = p.freq.toFixed(2);
+  $("vShake").textContent = p.shake.toFixed(3);
+  $("exprOut").value = buildExpr(p, p.aspect === "9:16" ? "1080x1920" : "1920x1080").chain;
+}
+
+function drawViewport(s, p) {
+  const c = $("view");
+  const tw = p.aspect === "9:16" ? 300 : 640, th = p.aspect === "9:16" ? 534 : 360;
+  if (c.width !== tw || c.height !== th) { c.width = tw; c.height = th; }
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#04070e"; ctx.fillRect(0, 0, tw, th);
+  ctx.save();
+  ctx.translate(tw / 2 + s.dx_norm * tw, th / 2 + s.dy_norm * th);
+  ctx.rotate(s.roll_deg * Math.PI / 180);
+  ctx.scale(s.zoom, s.zoom);
+  const g = ctx.createLinearGradient(0, -th / 2, 0, th / 2);
+  g.addColorStop(0, "#0f1e36"); g.addColorStop(0.55, "#1b3352"); g.addColorStop(1, "#09101c");
+  ctx.fillStyle = g; ctx.fillRect(-tw, -th, tw * 2, th * 2);
+  ctx.strokeStyle = "rgba(56,189,248,0.22)"; ctx.lineWidth = 1;
+  for (let i = -8; i <= 8; i++) {
+    ctx.beginPath(); ctx.moveTo(i * 45, -th); ctx.lineTo(i * 90, th); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-tw, i * 32); ctx.lineTo(tw, i * 32); ctx.stroke();
+  }
+  ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2;
+  ctx.strokeRect(-tw * 0.24, -th * 0.18, tw * 0.48, th * 0.36);
+  ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.strokeRect(14, 14, tw - 28, th - 28);
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "11px monospace";
+  ctx.fillText(`t=${s.t.toFixed(2)}s  Z=${s.zoom.toFixed(3)}  dx=${s.dx_norm.toFixed(3)}  dy=${s.dy_norm.toFixed(3)}  roll=${s.roll_deg.toFixed(2)}°`, 18, 30);
+}
+
+function drawGraph(p) {
+  const c = $("graph"), ctx = c.getContext("2d"), W = c.width, H = c.height;
+  ctx.fillStyle = "#070b13"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+  const series = [
+    { key: "zoom", col: "#38bdf8", fn: (k) => (k.zoom - p.baseZ) * 260 },
+    { key: "dx_norm", col: "#34d399", fn: (k) => k.dx_norm * 750 },
+    { key: "dy_norm", col: "#f59e0b", fn: (k) => k.dy_norm * 750 },
+    { key: "roll_deg", col: "#f472b6", fn: (k) => k.roll_deg * 14 }
+  ];
+  series.forEach((sr) => {
+    ctx.strokeStyle = sr.col; ctx.lineWidth = 2; ctx.beginPath();
+    for (let x = 0; x < W; x += 3) {
+      const k = sampleAt((x / W) * p.dur, p);
+      const y = H / 2 - sr.fn(k);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  });
+  const px = (tSec / p.dur) * W;
+  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+}
+
+function loop(ts) {
+  const p = params();
+  if (playing) { tSec = (tSec + (lastTs ? (ts - lastTs) / 1000 : 0)) % p.dur; }
+  lastTs = ts;
+  drawViewport(sampleAt(tSec, p), p);
+  drawGraph(p);
+  requestAnimationFrame(loop);
+}
+
+function setPreset(cfg) {
+  Object.entries(cfg).forEach(([k, v]) => { $(k).value = v; });
+  tSec = 0; updateLabels();
+}
+$("pBreathe").onclick = () => setPreset({ presetId: "camcurve_handheld_breathe", dur: 4, baseZ: 1.08, zoomA: 0.015, panX: 0.016, panY: 0.014, rollA: 0.8, freq: 0.35, shake: 0.005, shape: "harmonic" });
+$("pDolly").onclick = () => setPreset({ presetId: "camcurve_dolly_push", dur: 4, baseZ: 1.02, zoomA: 0.20, panX: 0.01, panY: 0.008, rollA: 0.3, freq: 0.25, shake: 0.002, shape: "ease_in_out" });
+$("pWhip").onclick = () => setPreset({ presetId: "camcurve_whip_snap", dur: 2, baseZ: 1.12, zoomA: 0.08, panX: 0.09, panY: 0.01, rollA: 2.4, freq: 1.2, shake: 0.012, shape: "impact_decay" });
+$("pQuake").onclick = () => setPreset({ presetId: "camcurve_impact_shake", dur: 2.5, baseZ: 1.14, zoomA: 0.05, panX: 0.04, panY: 0.035, rollA: 3.5, freq: 3.2, shake: 0.03, shape: "impact_decay" });
+
+["presetId","aspect","dur","baseZ","zoomA","panX","panY","rollA","freq","shake","shape"].forEach((id) => $(id).addEventListener("input", updateLabels));
+$("btnPlay").onclick = () => { playing = !playing; $("btnPlay").textContent = playing ? "⏸ 暂停" : "▶ 播放"; };
+$("btnCopyExpr").onclick = () => navigator.clipboard && navigator.clipboard.writeText($("exprOut").value);
+$("btnPng").onclick = () => { const a = document.createElement("a"); a.href = $("view").toDataURL("image/png"); a.download = params().id + "_preview.png"; a.click(); };
+$("btnJson").onclick = () => {
+  const data = buildCamcurveJson();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" }));
+  a.download = data.preset_id + ".json";
+  a.click();
+};
+$("btnRec").onclick = () => {
+  if (recorder && recorder.state === "recording") { recorder.stop(); return; }
+  if (!window.MediaRecorder) { $("recStat").textContent = "不支持 MediaRecorder"; return; }
+  chunks = [];
+  recorder = new MediaRecorder($("view").captureStream(60), { mimeType: "video/webm" });
+  recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  recorder.onstop = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = params().id + ".webm"; a.click();
+    $("btnRec").textContent = "录制 WebM"; $("recStat").textContent = "WebM 已导出";
+  };
+  recorder.start(); $("btnRec").textContent = "⏹ 停止录制"; $("recStat").textContent = "录制中...";
+};
+updateLabels(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

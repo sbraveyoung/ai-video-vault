@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_vault_43",
+  "file_name": "vault_43_vp9_alpha_opaque_wipe_compositing_mastery.md",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_43_vp9_alpha_opaque_wipe_compositing_mastery.md",
+  "category": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典",
+  "subcategory": "prompt_vault_md",
+  "asset_type": "prompt_vault_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "title_zh": "Vault 43 — `44_` 真透明 VP9 `yuva420p` 实体遮罩单通道转场精确对齐与防黑边工艺",
+  "title_en": "Mastering True-Alpha VP9 (`yuva420p`) Opaque Wipe Transitions (`44_`): Frame Alignment & Anti-Fringe Compositing",
+  "summary_zh": "AI 视频工业化实战大师手册《Vault 43 — `44_` 真透明 VP9 `yuva420p` 实体遮罩单通道转场精确对齐与防黑边工艺》，含 10 个章节、104 行、17 条量化对照表项、2 组实测工程命令与 4 处磁盘实盘核验路径，严格零人物/零人声合规。",
+  "summary_en": "Bilingual production-grade AI video masterclass handbook (Mastering True-Alpha VP9 (`yuva420p`) Opaque Wipe Transitions (`44_`): Frame Alignment & Anti-Fringe Compositing): 10 headings, 104 lines, 17 quantitative reference rows, 2 verified CLI/code pipelines, and 4 disk-verified asset references (zero-people/zero-vocals).",
+  "ai_director_notes_zh": "核心章节：Vault 43 — `44_` 真透明 VP9 `yuva420p` 实体遮罩单通道转场精确对齐与防黑边工艺 / Mastering True-Alpha VP9 (`yuva420p`) Opaque Wipe Transitions (`44_`): Frame Alignment & Anti-Fringe Compositing / 一、三大转场合成机制技术对比（为什么需要 `44_` 真透明实体遮罩） / 二、`44_` 实盘资产 `visual_cut_peak_sec` 精确切点索引表 / 三、VP9 Alpha 防黑边与 Straight/Premultiplied 通道防坑工艺 / 3.1 致命陷阱一：忘记显式指定 `-c:v libvpx-vp9` / 3.2 致命陷阱二：缩放与边缘色溢黑边（Dark Halos / Premultiplied Fringing）。内含实盘路径对照矩阵、定量声画参数标定与可直接执行的 FFmpeg/Python 合成管线，严格零人物/零人声合规。",
+  "when_to_use_zh": "执行「Vault 43 — `44_` 真透明 VP9 `yuva420p` 实体遮罩单通道转场精确对齐与防黑边工艺」对应的剪辑架构、声画合成、调色、运镜、交互导出或合规质检任务时作为权威大师级工程手册查阅。",
+  "avoid_when_zh": "本文件为工程操作与分镜规范手册，非直接可播放媒体轨；执行内置命令前请确认工作目录为素材库根目录。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["真透明遮罩", "防黑边工艺", "帧级对齐"],
+  "scene_tags": ["实体转场", "VP9透明通道", "多题材切镜", "大师手册", "实盘核验", "零人物合规", "masterclass_handbook", "ffmpeg_workflow"],
+  "genre_fit": ["vfx_compositing", "short_drama_9x16", "wechat_mid_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Masterclass playbook (15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_43_vp9_alpha_opaque_wipe_compositing_mastery.md); inspect outline via: grep '^#' '15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_43_vp9_alpha_opaque_wipe_compositing_mastery.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8722,
+    "line_count": 104,
+    "char_count": 6250,
+    "heading_count": 10,
+    "title": "Vault 43 — `44_` 真透明 VP9 `yuva420p` 实体遮罩单通道转场精确对齐与防黑边工艺",
+    "top_headings": [
+      "Vault 43 — `44_` 真透明 VP9 `yuva420p` 实体遮罩单通道转场精确对齐与防黑边工艺",
+      "Mastering True-Alpha VP9 (`yuva420p`) Opaque Wipe Transitions (`44_`): Frame Alignment & Anti-Fringe Compositing",
+      "一、三大转场合成机制技术对比（为什么需要 `44_` 真透明实体遮罩）",
+      "二、`44_` 实盘资产 `visual_cut_peak_sec` 精确切点索引表",
+      "三、VP9 Alpha 防黑边与 Straight/Premultiplied 通道防坑工艺",
+      "3.1 致命陷阱一：忘记显式指定 `-c:v libvpx-vp9`",
+      "3.2 致命陷阱二：缩放与边缘色溢黑边（Dark Halos / Premultiplied Fringing）"
+    ],
+    "table_rows": 17,
+    "code_blocks": 2,
+    "verified_disk_ref_count": 4
+  }
+}

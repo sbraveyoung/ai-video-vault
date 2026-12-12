@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_66_golden_3sec_suspense_hook_9x16",
+  "title_zh": "黄金三秒留存倒计时悬疑钩子配方（9:16）",
+  "title_en": "Golden 3-Second Retention Hook & Suspense Countdown (9:16)",
+  "genre": "viral_hook_suspense_9x16",
+  "description_zh": "Wave 2-7 全链路长片展示配方「黄金三秒悬疑钩子」（9:16，约 21.75s），联动年代/日常实景、微距线索、黄金三秒片头、帧级音画转场、动态分屏遮罩、HUD/栏目包装、四轨分轨配乐、匹配空间底噪与道具拟音。",
+  "description_en": "Wave 2-7 long-form showcase recipe 'Golden 3-Second Retention Hook & Suspense Countdown (9:16)' (9:16, ~21.75s) combining drama sets, macro clue inserts, 3s hook openers, AV transitions, animated luma mattes, broadcast lower-thirds, 4-stem score/voice-pocket mixes, matched roomtones, and prop foley.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_101_医院无菌冷青剧场调_HospitalSterileTeal.cube",
+    "intensity": 0.65
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_09_红色警戒战术雷达锁定_RedAlertRadarLock_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_05_中心冲击波光环震荡套件_ShockwaveRingImpact_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_166_深夜医院冷光走廊空镜_9x16_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_06_分形闪电霹雳闪白套件_LightningCrackFlash_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_165_VIP高端病房清晨空镜_9x16_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_23_四象限错落入场分屏遮罩_FourQuadrantStaggeredReveal_9x16_4s.mp4",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_167_冷峻暗黑审讯室悬疑空镜_9x16_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_05_中心冲击波光环震荡套件_ShockwaveRingImpact_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_25_broken_wristwatch_midnight_9x16.png",
+      "duration": 3.2,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.35
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "08_broll_videos_动态自然空镜视频/broll_186_绯红火漆密信封特写_9x16_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_01_极速光刃闪白冲击套件_LaserBladeFlash_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_7",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_11_法庭冷峻悬念转场定版卡_CourtroomTensionCard_9x16_3.5s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_alpha_01_霓虹321圆形倒计时环_NeonCountdown321_9x16.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 3.0,
+      "opacity": 0.96
+    },
+    {
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_alpha_03_五秒黄金留存倒计时条_RetentionTimer5s_9x16.webm",
+      "mode": "auto",
+      "start": 3.0,
+      "end": 8.0,
+      "opacity": 0.95
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_05_突发新闻绯红强调条_BreakingCrimsonRibbon_9x16.webm",
+      "mode": "auto",
+      "start": 3.5,
+      "end": 7.5,
+      "opacity": 0.94
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_05_全息雷达目标瞄准环_HolographicRadarReticle_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 8.5,
+      "end": 13.0,
+      "opacity": 0.55,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_07_微距对焦峰值四角取景框_MacroFocusPeakingBrackets_9x16.webm",
+      "mode": "auto",
+      "start": 12.5,
+      "end": 18.0,
+      "opacity": 0.9,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_13_脉冲雷达章节纹章底板_PulsingRadarCrest_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 14.5,
+      "end": 18.5,
+      "opacity": 0.78
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_12_悬疑探案推理人声槽混音_MysteryInvestigationVoiceBed_60s.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 4.0,
+          "end": 8.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_10_悬疑心跳追逐_SuspenseHeartbeat_118bpm_low_subkick.wav",
+      "gain_db": -10.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_02_night_hospital_corridor_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_11_极速悬念截断爬升_SuspenseRazorCutoffRiser_120bpm_4s.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -8.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_62_连拍马达五连快门_MotorDrive5FrameShutterBurst.wav",
+        "at": 6.4,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_12_反转寂静真空急刹_PlotTwistVacuumCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -8.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_65_复古双铃金属电话铃声_RetroTwinBellTelephoneRing.wav",
+        "at": 13.0,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_06_法庭木槌双击落锤_CourtroomGavelDoubleSlam.wav",
+        "at": "cut:6",
+        "align_peak": true,
+        "gain_db": -7.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_15_悬疑故障闪烁红白_9x16.ass",
+    "lines": [
+      {
+        "start": 0.2,
+        "end": 2.9,
+        "style": "Main",
+        "text": "黄金三秒倒数 · 千万别划走"
+      },
+      {
+        "start": 3.2,
+        "end": 7.6,
+        "style": "Main",
+        "text": "深夜冷光走廊 · 消失的病历"
+      },
+      {
+        "start": 8.8,
+        "end": 12.2,
+        "style": "Main",
+        "text": "审讯室孤灯之下 · 证物浮现"
+      },
+      {
+        "start": 12.8,
+        "end": 17.6,
+        "style": "Main",
+        "text": "定格在零点的碎表与密信"
+      },
+      {
+        "start": 18.5,
+        "end": 21.65,
+        "style": "Main",
+        "text": "庭审反转 · 下集见分晓"
+      }
+    ]
+  }
+}

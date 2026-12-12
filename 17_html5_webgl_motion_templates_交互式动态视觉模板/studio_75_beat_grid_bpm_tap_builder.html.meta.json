@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_75",
+  "file_name": "studio_75_beat_grid_bpm_tap_builder.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_75_beat_grid_bpm_tap_builder.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D + WebAudio 交互式视觉工作室《Studio 75 · BPM 卡点网格与节拍器设计台 · Beat Grid Builder》：BPM 卡点节拍网格与 WebAudio 合成节拍器设计台，支持敲击测速并导出标准 31_ beatgrid_*.json。",
+  "summary_en": "Zero-CDN offline Canvas 2D + WebAudio interactive studio (Studio 75 · BPM 卡点网格与节拍器设计台 · Beat Grid Builder): Interactive BPM tap-tempo beat-sync cut-grid designer with WebAudio click-track metronome exporting 31_ beatgrid_*.json and PNG.",
+  "ai_director_notes_zh": "内置 6 个调参控件与 7 个操作按钮（如：🥁 敲击测速 TAP (Space), ▶ 播放节拍器, 128BPM 黄金钩子, 140BPM 极速卡点, 96BPM 纪录舒缓, 导出网格 PNG），支持 31_ Beatgrid JSON, WebAudio Metronome, PNG Snapshot。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 75 · BPM 卡点网格与节拍器设计台 · Beat Grid Builder」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["高能卡点", "交互实时渲染", "零CDN离线"],
+  "scene_tags": ["卡点节奏", "鼓点剪辑", "快剪模板"],
+  "genre_fit": ["抖音短视频", "品牌TVC", "电商带货"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_75_beat_grid_bpm_tap_builder.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12706,
+    "line_count": 245,
+    "html_title": "Studio 75 · BPM 卡点网格与节拍器设计台 · Beat Grid Builder",
+    "render_engine": "Canvas 2D + WebAudio",
+    "zero_cdn_offline": true,
+    "control_input_count": 6,
+    "button_count": 7,
+    "sample_buttons": ["🥁 敲击测速 TAP (Space)", "▶ 播放节拍器", "128BPM 黄金钩子", "140BPM 极速卡点", "96BPM 纪录舒缓", "导出网格 PNG", "导出 beatgrid.json"],
+    "export_capabilities": ["31_ Beatgrid JSON", "WebAudio Metronome", "PNG Snapshot"]
+  }
+}

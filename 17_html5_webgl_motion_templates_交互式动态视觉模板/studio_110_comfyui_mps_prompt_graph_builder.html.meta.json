@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_110",
+  "file_name": "studio_110_comfyui_mps_prompt_graph_builder.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_110_comfyui_mps_prompt_graph_builder.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Apple Silicon MPS 工作流编排工作室《Studio 110 · Apple Silicon MPS ComfyUI 节点图与提示词编排器 (17k+5 / 32px) · MPS Prompt Graph Builder》：专为 Mac MPS 本地出片打造，自动执行 snap17 (17k+5) 帧数对齐、fit32 (32px) 画幅对齐、统一内存压力评估、零人物负向提示词锁与实时 DAG 节点拓扑可视化，直出可运行 ComfyUI API Workflow JSON。",
+  "summary_en": "Zero-CDN offline interactive studio (Studio 110 · Apple Silicon MPS ComfyUI 节点图与提示词编排器 (17k+5 / 32px) · MPS Prompt Graph Builder): Apple Silicon MPS ComfyUI prompt and node-graph composer enforcing 17k+5 frame snapping, 32px aspect alignment, unified memory safety estimation, zero-human negative-prompt lock, live DAG visualization, and runnable ComfyUI API JSON export.",
+  "ai_director_notes_zh": "内置 11 个调参控件与 8 个操作按钮（如：🎲 随机种子、📋 复制工作流 JSON、⬇ 导出 ComfyUI API .json、⬇ 导出 H3 多模态 Prompt JSON），支持 MiniMax H3 T2VA/I2VA、LTX-Video 与 FLUX/Qwen-Image 管线，零 SageAttention 与零 CUDA 依赖。",
+  "when_to_use_zh": "需要在 Apple Silicon Mac 本地配置无人物空镜或产品棚拍 ComfyUI/MiniMax H3/LTX 工作流并确保 17k+5 帧数、32px 分辨率与统一内存安全时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["MPS本地出片", "节点编排", "零CDN离线"],
+  "scene_tags": ["ComfyUI工作流JSON", "17k+5帧数对齐", "零人物合规锁"],
+  "genre_fit": ["AI空镜生成", "本地工作流", "短剧产线"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_110_comfyui_mps_prompt_graph_builder.html' locally in Chrome/Safari to compose Apple Silicon MPS ComfyUI workflows and export runnable .json graphs."
+  },
+  "measured_tech": {
+    "file_size_bytes": 18184,
+    "line_count": 263,
+    "html_title": "Studio 110 · Apple Silicon MPS ComfyUI 节点图与提示词编排器 (17k+5 / 32px) · MPS Prompt Graph Builder",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 11,
+    "button_count": 8,
+    "sample_buttons": ["🎲 随机种子", "📋 复制工作流 JSON", "⬇ 导出 ComfyUI API .json", "⬇ 导出 H3 多模态 Prompt JSON", "雨夜霓虹街景空镜", "日照金山云海延时"],
+    "export_capabilities": ["Runnable ComfyUI MPS API Workflow JSON", "Multimodal H3 Prompt Spec JSON"]
+  }
+}

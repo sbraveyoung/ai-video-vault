@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_62_isometricskyscraperwireframe_9x16",
+  "file_name": "anim_svg_62_等轴测摩天楼结构线框网格_IsometricSkyscraperWireframe_9x16.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_62_等轴测摩天楼结构线框网格_IsometricSkyscraperWireframe_9x16.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「等轴测摩天楼结构线框网格」（9:16 竖屏，viewBox `0 0 1080 1920`），含 4 个原生 SMIL 动画节点与 18 个矢量图元。9:16 建筑工程蓝图图解：等轴测摩天楼斜交网格桁架、中央钢结构电梯核心筒与上下往复激光扫描平面及双轨穿梭脉冲构成现代都市结构视图。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Isometric Skyscraper Structural Wireframe Grid' (9:16, viewBox '0 0 1080 1920', 4 SMIL animation elements, 18 vector primitives). Portrait isometric skyscraper structural blueprint wireframe featuring diagrid cross-bracing, central elevator core telemetry pulses, and a sweeping horizontal CAD laser scan plane.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1080 1920`，4 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 9:16 主轨。",
+  "when_to_use_zh": "用于建筑工程科普、城市地标解析、房地产商业数据与科技未来城市题材竖屏。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "animated_architecture_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "建筑蓝图", "等轴线框", "都市科技"],
+  "scene_tags": ["摩天楼结构", "CAD扫描", "建筑科普", "9:16 竖屏包装"],
+  "genre_fit": ["建筑空间", "城市规划", "商业财经", "硬核科普"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_9x16.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1080:1920[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_62.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4262,
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "animation_element_count": 4,
+    "smil_tag_breakdown": {
+      "animate": 3,
+      "animateTransform": 1
+    },
+    "element_count": 18,
+    "vector_element_count": 18,
+    "total_xml_nodes": 44,
+    "dominant_hex_colors": ["#67E8F9", "#38BDF8", "#818CF8", "#091326", "#030712", "#0C4A6E"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

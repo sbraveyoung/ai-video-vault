@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_46_json",
+  "file_name": "preset_46_科普光学蓝白高亮词_16x9.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_46_科普光学蓝白高亮词_16x9.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「科普光学蓝白高亮词字幕（16:9 横屏）」（slug: science_optics_blue_white_keyword），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'science_optics_blue_white_keyword' (Science Optics Blue-White Keyword Highlight Subtitle (16:9)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_46_科普光学蓝白高亮词_16x9.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "适配物理科普、光学原理演示与理工课程 16:9 横屏，纯净光学白字身内嵌天蓝关键词行内高亮标签（\\c），深海蓝描边与聚焦收边动效强化知识要点。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["光学蓝白", "科普高亮词", "理性清晰", "实验精准"],
+  "scene_tags": ["样式规范", "16:9", "science_optics_blue_white_keyword"],
+  "genre_fit": ["硬核科普", "光学摄影", "物理实验", "理工教程"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_46_科普光学蓝白高亮词_16x9.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1786,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "科普光学蓝白高亮词字幕（16:9 横屏）",
+    "preset_id": "preset_46",
+    "slug": "science_optics_blue_white_keyword",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "typography": {
+      "font_primary": "Hiragino Sans GB",
+      "font_fallbacks": ["STHeiti Medium", "Songti SC"],
+      "font_size_px": 46,
+      "sub_font_size_px": 28,
+      "bold": true,
+      "letter_spacing_px": 3
+    },
+    "colors": {
+      "primary_hex": "#F8FDFF",
+      "secondary_hex": "#38C4FF",
+      "outline_hex": "#0A1F3BE5",
+      "shadow_hex": "#061122AA"
+    },
+    "recommended_genres": ["硬核科普", "光学摄影", "物理实验", "理工教程"]
+  }
+}

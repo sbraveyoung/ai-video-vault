@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_40_yieldcurveliquiditywave_16x9",
+  "file_name": "anim_svg_40_主权债收益率曲线与流动性波动_YieldCurveLiquidityWave_16x9.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_40_主权债收益率曲线与流动性波动_YieldCurveLiquidityWave_16x9.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「主权债收益率曲线与流动性波动」（16:9 横屏，viewBox `0 0 1920 1080`），含 31 个原生 SMIL 动画节点与 31 个矢量图元。横屏债券交易台全景监测图：左上五期限动态变形收益率曲线与斜率切线，左下流动性谐波浪涌，右侧央行流动性蓄水环与八期限成交深度阶梯。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Sovereign Debt Yield-Curve and Liquidity Wave Oscillation' (16:9, viewBox '0 0 1920 1080', 31 SMIL animation elements, 31 vector primitives). Widescreen bond-desk analytics: morphing 5-tenor yield curve with animated slope tangent, bottom liquidity wave synthesizer, and right central-bank liquidity ring with 8-tenor ladder.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1920 1080`，31 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 16:9 主轨。",
+  "when_to_use_zh": "用于横屏宏观金融深度解读、国债与货币政策专题片、券商财经专栏包装。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "animated_finance_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "宏观财经", "周期波动", "金融暗金", "数据严谨"],
+  "scene_tags": ["债市收益率", "宏观流动性", "利率周期", "16:9 横屏包装"],
+  "genre_fit": ["财经分析", "商业深度", "投资科普", "新闻解读"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_16x9.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1920:1080[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_40.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 10045,
+    "viewBox": "0 0 1920 1080",
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "animation_element_count": 31,
+    "smil_tag_breakdown": {
+      "animate": 28,
+      "animateTransform": 2,
+      "animateMotion": 1
+    },
+    "element_count": 31,
+    "vector_element_count": 31,
+    "total_xml_nodes": 93,
+    "dominant_hex_colors": ["#1E293B", "#FFFFFF", "#020617", "#FACC15", "#0F172A", "#F43F5E"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

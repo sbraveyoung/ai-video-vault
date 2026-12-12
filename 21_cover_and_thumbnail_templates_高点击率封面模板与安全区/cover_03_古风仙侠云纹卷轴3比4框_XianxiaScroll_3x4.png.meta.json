@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat21_cover_03_3_4_xianxiascroll_3x4_png_b13d",
+  "file_name": "cover_03_古风仙侠云纹卷轴3比4框_XianxiaScroll_3x4.png",
+  "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_03_古风仙侠云纹卷轴3比4框_XianxiaScroll_3x4.png",
+  "category": "21_cover_and_thumbnail_templates",
+  "subcategory": "cover_frame_rgba",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1440（3:4）RGBA 高点击率无字空白封面装饰框「古风仙侠云纹卷轴3比4框」，中心留白视窗 [56, 80, 968, 1280]，可直接叠底图与标题。",
+  "summary_en": "1080x1440 (3:4) RGBA text-free cover/thumbnail frame (Xianxia Scroll), central clear viewport bbox [56, 80, 968, 1280].",
+  "ai_director_notes_zh": "透明占比 91.5%，实测无遮挡安全视窗 transparent_viewport_bbox=[56, 80, 968, 1280] (x=56, y=80, w=968, h=1280)，不透明装饰区 opaque_bbox=[0, 0, 1080, 1440]。 主色 #181828, #E8C878；AI 封面合成器可直接将主体画面铺在底层并将大字标题排版于 `transparent_viewport_bbox` 内。",
+  "when_to_use_zh": "用于批量生成「古风仙侠云纹卷轴3比4框」风格短视频封面、专栏头图与剧集海报，无需手工抠边。",
+  "avoid_when_zh": "标题字号过大超出 `transparent_viewport_bbox` 会压到边框纹饰；若画幅与底图不一致请先裁切底图匹配分辨率。",
+  "avoid_tags": [],
+  "narrative_role": "thumbnail_packaging_frame",
+  "mood_tags": ["封面包装", "国风", "雅致", "东方美学", "高点击率", "强节奏"],
+  "scene_tags": ["古风场景", "传统文化", "东方叙事", "短视频封面", "信息标注", "节奏转场"],
+  "genre_fit": ["古风仙侠", "国潮短剧", "文化纪录片", "抖音短视频", "微信视频号", "知识口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i bg_keyframe.png -i '21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_03_古风仙侠云纹卷轴3比4框_XianxiaScroll_3x4.png' -filter_complex \"[0:v]scale=1080:1440:force_original_aspect_ratio=increase,crop=1080:1440[bg];[bg][1:v]overlay=0:0\" cover_composed.png"
+  },
+  "measured_tech": {
+    "file_size_bytes": 9025,
+    "width": 1080,
+    "height": 1440,
+    "aspect_ratio": "3:4",
+    "color_mode": "RGBA",
+    "has_alpha": true,
+    "dominant_hex_colors": ["#181828", "#E8C878"],
+    "mean_luma": 0.2315,
+    "transparent_ratio": 0.9147,
+    "opaque_bbox": [0, 0, 1080, 1440],
+    "transparent_viewport_bbox": [56, 80, 968, 1280]
+  }
+}

@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Solar Grid and Battery Storage Energy-Cycle Flow Diagram (9x16)</title>
+  <defs>
+    <linearGradient id="gridFrame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.94"/>
+      <stop offset="50%" stop-color="#064E3B" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="sunOrb" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF9C3"/>
+      <stop offset="50%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0.85"/>
+    </radialGradient>
+    <linearGradient id="pvBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="50%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="battCharge" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="60%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </linearGradient>
+    <linearGradient id="wireGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <filter id="enGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Main Vertical Microgrid Enclosure -->
+  <rect x="95" y="90" width="890" height="1740" rx="42" fill="url(#gridFrame)" stroke="#10B981" stroke-width="3.5"/>
+  <rect x="120" y="116" width="840" height="1688" rx="32" fill="none" stroke="#1E293B" stroke-width="2" stroke-dasharray="10 10"/>
+
+  <!-- Stage 1 (Top): Diurnal Solar Arc & Irradiance Rays -->
+  <g transform="translate(540 435)">
+    <path d="M-320 0 A320 260 0 0 1 320 0" fill="none" stroke="#334155" stroke-width="4" stroke-dasharray="12 10"/>
+    <path d="M-320 0 H320" stroke="#475569" stroke-width="2" opacity="0.6"/>
+    <!-- Animated Sun Travelling Along Diurnal Arc -->
+    <g filter="url(#enGlow)">
+      <g>
+        <animateMotion path="M-300 0 A300 245 0 0 1 300 0 A300 50 0 0 1 -300 0" dur="10s" repeatCount="indefinite"/>
+        <circle r="44" fill="url(#sunOrb)"/>
+        <circle r="60" fill="none" stroke="#FDE047" stroke-width="3" stroke-dasharray="10 14" opacity="0.85">
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite"/>
+        </circle>
+      </g>
+    </g>
+    <!-- Solar Irradiance Shafts Striking PV Array -->
+    <g stroke="#FDE047" stroke-width="4" stroke-linecap="round" stroke-dasharray="22 28" opacity="0.7" filter="url(#enGlow)">
+      <line x1="-130" y1="-120" x2="-130" y2="115"><animate attributeName="stroke-dashoffset" values="100;0" dur="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.1;0.9;0.9;0.1;0.1" keyTimes="0;0.15;0.48;0.6;1" dur="10s" repeatCount="indefinite"/></line>
+      <line x1="0" y1="-155" x2="0" y2="115"><animate attributeName="stroke-dashoffset" values="100;0" dur="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.1;0.95;0.95;0.1;0.1" keyTimes="0;0.15;0.48;0.6;1" dur="10s" repeatCount="indefinite"/></line>
+      <line x1="130" y1="-120" x2="130" y2="115"><animate attributeName="stroke-dashoffset" values="100;0" dur="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.1;0.9;0.9;0.1;0.1" keyTimes="0;0.15;0.48;0.6;1" dur="10s" repeatCount="indefinite"/></line>
+    </g>
+  </g>
+
+  <!-- Stage 2: Tilted Photovoltaic Silicon Panel Array -->
+  <g transform="translate(540 620)">
+    <polygon points="-285,-56 285,-56 325,56 -325,56" fill="url(#pvBlue)" stroke="#7DD3FC" stroke-width="4"/>
+    <g stroke="#38BDF8" stroke-width="2" opacity="0.65">
+      <line x1="-298" y1="-18" x2="298" y2="-18"/>
+      <line x1="-312" y1="20" x2="312" y2="20"/>
+      <line x1="-190" y1="-56" x2="-218" y2="56"/>
+      <line x1="-95" y1="-56" x2="-109" y2="56"/>
+      <line x1="0" y1="-56" x2="0" y2="56"/>
+      <line x1="95" y1="-56" x2="109" y2="56"/>
+      <line x1="190" y1="-56" x2="218" y2="56"/>
+    </g>
+    <!-- Shimmer Sweep Across Solar Cells -->
+    <polygon points="-250,-54 -170,-54 -195,54 -275,54" fill="#FEF08A" opacity="0.25">
+      <animateTransform attributeName="transform" type="translate" values="0 0;480 0;0 0" dur="5s" repeatCount="indefinite"/>
+    </polygon>
+    <rect x="-24" y="56" width="48" height="44" fill="#334155" stroke="#64748B" stroke-width="2"/>
+  </g>
+
+  <!-- Power Conduit Bus Architecture -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- PV to Central Inverter -->
+    <path d="M540 720 V905" stroke="url(#wireGold)" stroke-width="10"/>
+    <!-- Inverter to Battery Bank (Left Branch) -->
+    <path d="M465 985 H285 V1250" stroke="#10B981" stroke-width="8"/>
+    <!-- Inverter to Grid Load (Right Branch) -->
+    <path d="M615 985 H795 V1250" stroke="#38BDF8" stroke-width="8"/>
+    <!-- Battery Discharge Bus to Load Transformer -->
+    <path d="M285 1475 V1595 H795 V1475" stroke="#34D399" stroke-width="7" stroke-dasharray="16 14">
+      <animate attributeName="stroke-dashoffset" values="300;0" dur="4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Animated Energy Packets: Daytime Solar Charge & Nighttime Battery Discharge -->
+  <g filter="url(#enGlow)">
+    <circle r="11" fill="#FDE047">
+      <animateMotion path="M540 720 V985 H285 V1250" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.54;0.96;1" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="10" fill="#38BDF8">
+      <animateMotion path="M540 720 V985 H795 V1250" begin="0.8s" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0.2;0.2;1" keyTimes="0;0.48;0.56;0.95;1" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="11" fill="#34D399">
+      <animateMotion path="M285 1475 V1595 H795 V1475" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.56;0.96;1" dur="10s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Stage 3 (Center): Smart DC-AC Bidirectional Inverter Hub -->
+  <g transform="translate(540 985)">
+    <polygon points="0,-90 90,0 0,90 -90,0" fill="#0F172A" stroke="#34D399" stroke-width="5"/>
+    <circle r="54" fill="none" stroke="#FACC15" stroke-width="3" stroke-dasharray="14 10">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <path d="M-32 0 Q-16 -26 0 0 T32 0" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" filter="url(#enGlow)">
+      <animate attributeName="d" values="M-32 0 Q-16 -26 0 0 T32 0;M-32 0 Q-16 26 0 0 T32 0;M-32 0 Q-16 -26 0 0 T32 0" dur="1.4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Stage 4 (Lower Left): Segmented Lithium-Ion Battery Energy Storage Bank -->
+  <g transform="translate(285 1360)">
+    <rect x="-112" y="-115" width="224" height="230" rx="22" fill="#020617" stroke="#34D399" stroke-width="4"/>
+    <rect x="-44" y="-134" width="88" height="20" rx="6" fill="#64748B" stroke="#94A3B8" stroke-width="2"/>
+    <!-- 5 Stacked Charge Cells Filling During Day & Discharging at Night -->
+    <g fill="#064E3B" stroke="#10B981" stroke-width="2">
+      <rect x="-86" y="64" width="172" height="32" rx="6"/>
+      <rect x="-86" y="24" width="172" height="32" rx="6"/>
+      <rect x="-86" y="-16" width="172" height="32" rx="6"/>
+      <rect x="-86" y="-56" width="172" height="32" rx="6"/>
+      <rect x="-86" y="-96" width="172" height="32" rx="6"/>
+    </g>
+    <g fill="url(#battCharge)" filter="url(#enGlow)">
+      <rect x="-84" y="66" width="168" height="28" rx="5"><animate attributeName="opacity" values="0.3;1;1;0.9;0.3" keyTimes="0;0.1;0.6;0.92;1" dur="10s" repeatCount="indefinite"/></rect>
+      <rect x="-84" y="26" width="168" height="28" rx="5"><animate attributeName="opacity" values="0.1;1;1;0.6;0.1" keyTimes="0;0.2;0.55;0.84;1" dur="10s" repeatCount="indefinite"/></rect>
+      <rect x="-84" y="-14" width="168" height="28" rx="5"><animate attributeName="opacity" values="0.05;1;1;0.3;0.05" keyTimes="0;0.3;0.55;0.76;1" dur="10s" repeatCount="indefinite"/></rect>
+      <rect x="-84" y="-54" width="168" height="28" rx="5"><animate attributeName="opacity" values="0.05;1;1;0.1;0.05" keyTimes="0;0.4;0.55;0.68;1" dur="10s" repeatCount="indefinite"/></rect>
+      <rect x="-84" y="-94" width="168" height="28" rx="5"><animate attributeName="opacity" values="0.05;0.05;1;0.05;0.05" keyTimes="0;0.42;0.52;0.62;1" dur="10s" repeatCount="indefinite"/></rect>
+    </g>
+  </g>
+
+  <!-- Stage 4 (Lower Right): Smart Microgrid Distribution Load Nodes -->
+  <g transform="translate(795 1360)">
+    <rect x="-112" y="-115" width="224" height="230" rx="22" fill="#020617" stroke="#38BDF8" stroke-width="4"/>
+    <!-- Transmission Pylon Lattice Silhouette -->
+    <g fill="none" stroke="#7DD3FC" stroke-width="3.5" stroke-linejoin="round">
+      <path d="M0 -84 L-44 82 H44 Z"/>
+      <path d="M-74 -36 H74 M-60 12 H60"/>
+      <path d="M-24 -36 L24 12 M24 -36 L-24 12 M-34 12 L34 62 M34 12 L-34 62"/>
+    </g>
+    <!-- Balanced Grid Load Pulse Core -->
+    <circle cx="0" cy="-64" r="14" fill="#38BDF8" filter="url(#enGlow)">
+      <animate attributeName="r" values="10;18;10" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Bottom 24h Power Balance Oscilloscope Bar -->
+  <g transform="translate(540 1715)">
+    <rect x="-350" y="-44" width="700" height="88" rx="22" fill="#020617" stroke="#10B981" stroke-width="3"/>
+    <path d="M-310 0 Q-232 -28 -155 0 T0 0 T155 0 T310 0" fill="none" stroke="#34D399" stroke-width="4" filter="url(#enGlow)">
+      <animate attributeName="d" values="M-310 0 Q-232 -28 -155 0 T0 0 T155 0 T310 0;M-310 0 Q-232 28 -155 0 T0 0 T155 0 T310 0;M-310 0 Q-232 -28 -155 0 T0 0 T155 0 T310 0" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>

@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_84_wuxia_bamboo_cliff_sword_9x16",
+  "title_zh": "竹海悬崖武侠剑意（9:16）",
+  "title_en": "Wuxia Bamboo Cliff Sword Spirit (9:16)",
+  "genre": "wuxia_epic_9x16",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「竹海悬崖武侠剑意（9:16）」（9:16，约 14.38s），联动 17 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Wuxia Bamboo Cliff Sword Spirit (9:16)' (9:16, ~14.38s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+    "intensity": 0.6
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_27_熔岩火星火山爆燃冲锋_VolcanicEmberSurge_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_21_剑光火星斜斩闪切套件_SwordSlashSparkFlash_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_06_bamboo_canyon_bridge_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_33_古陶青铜几何浮雕砖墙_TerracottaBronzeWall_9x16.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_24_cliffside_stone_pagoda_steps_clouds_9x16.png",
+      "duration": 3.0,
+      "ken_burns": "pan_up",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_01_对角利刃分屏滑入_DiagonalRazorSplitSlide_9x16_4s.mp4",
+        "duration": 0.8
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_122_仙侠云海魔法粒子螺旋升腾_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "circleopen",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_06_仙侠玉光流云章节卡_XianxiaCloudChapter_9x16_3.8s.mp4",
+      "duration": 3.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_15_熔岩余烬灼光框底板_MoltenEmberFrame_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.3,
+      "end": 3.2,
+      "opacity": 0.75
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_01_微风摇曳虚化竹枝前景_SwayingBambooBokeh_9x16_4s.webm",
+      "mode": "auto",
+      "start": 3.0,
+      "end": 7.0,
+      "opacity": 0.8
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_11_电影镜头眩光底线底板_CinematicLensFlareBar_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 6.2,
+      "end": 10.0,
+      "opacity": 0.7
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.38,
+      "opacity": 0.2,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 14.38
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 14.38
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_41_青铜古剑出鞘清鸣_BronzeSwordUnsheatheRing.wav",
+        "at": 3.0,
+        "align_peak": true,
+        "gain_db": -8.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_43_武侠衣袂疾风拂过_SilkFabricMartialSwoosh.wav",
+        "at": 6.1,
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_42_双钢刃交锋激撞_TwinSteelBladesClashRing.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -8.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav",
+        "at": "cut:4",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_21_古筝五声清越扫弦_GuzhengPentatonicSweepingGlissando.wav",
+        "at": 13.08,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.52,
+        "style": "Main",
+        "text": "熔岩出鞘 · 剑气纵横"
+      },
+      {
+        "start": 3.87,
+        "end": 6.99,
+        "style": "Main",
+        "text": "竹海索桥 · 孤影独行"
+      },
+      {
+        "start": 7.34,
+        "end": 10.46,
+        "style": "Main",
+        "text": "云崖古塔 · 一剑破空"
+      },
+      {
+        "start": 10.81,
+        "end": 13.93,
+        "style": "Main",
+        "text": "仙门已开 · 后会有期"
+      }
+    ]
+  }
+}

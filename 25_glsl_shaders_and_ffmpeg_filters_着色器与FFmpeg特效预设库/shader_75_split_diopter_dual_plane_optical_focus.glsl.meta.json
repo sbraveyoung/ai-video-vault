@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_75",
+  "file_name": "shader_75_split_diopter_dual_plane_optical_focus.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_75_split_diopter_dual_plane_optical_focus.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「分光屈光度双焦平面光学融合」（shader_75_split_diopter_dual_plane_optical_focus.glsl）：经典悬疑片半边近摄镜分光双焦效果：左右前后双焦平面同步锐利清晰，中央可调倾角镜片接缝呈现真实折射柔焦、微放大与色散。 暴露 7 个 Uniform（sampler2D u_tex, vec2 u_resolution, float u_time, float u_split_pos, float u_split_angle, float u_seam_width, float u_diopter_zoom）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Split-Diopter Dual-Plane Optical Focus Blend' (shader_75_split_diopter_dual_plane_optical_focus.glsl): Classic thriller split-diopter half-lens shader keeping both near and far planes razor sharp across a tilted soft-refraction glass seam with near magnification. Exposes 7 uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_split_pos, float u_split_angle, float u_seam_width, float u_diopter_zoom.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「分光屈光度双焦平面光学融合」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["悬疑张力", "经典电影", "GPU着色器", "光学接缝"],
+  "scene_tags": ["双主体对峙", "悬疑叙事", "静物纵深", "分光双焦", "屈光度镜", "前后双清", "悬疑构图", "split-diopter", "dual-focus", "optical-seam", "cinema-optics"],
+  "genre_fit": ["悬疑短剧", "剧情大片", "影评拉片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_75_split_diopter_dual_plane_optical_focus.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_split_pos, float u_split_angle, float u_seam_width, float u_diopter_zoom"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5212,
+    "line_count": 107,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_75: Split-Diopter Dual-Plane Optical Focus Blend (分光屈光度双焦平面光学融合) | Algorithm: Signature suspense-cinema split-diopter half-lens optical effect:",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2 u_resolution",
+      "float u_time",
+      "float u_split_pos",
+      "float u_split_angle",
+      "float u_seam_width",
+      "float u_diopter_zoom"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

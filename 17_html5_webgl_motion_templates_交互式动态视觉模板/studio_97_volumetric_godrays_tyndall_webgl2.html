@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 97 · WebGL2 体积丁达尔光束与尘埃粒子发生台 · Volumetric God-Rays</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#05070d;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#0f1625;border-bottom:1px solid #23324d;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#fcd34d}
+.bar{display:flex;gap:7px;flex-wrap:wrap}
+button,select,input{background:#182235;color:#e6eef8;border:1px solid #2d3f5e;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#fcd34d}
+button.primary{background:#ca8a04;border-color:#fcd34d;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:295px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #23324d;background:#0b101d;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:8px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:9px}
+.val{color:#fde68a;font-family:monospace;float:right}
+canvas{border:1px solid #263654;border-radius:8px;max-width:100%;max-height:76vh;cursor:crosshair;background:#000}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 97 · WebGL2 体积丁达尔光束 (God-Rays) 与浮尘粒子发生台 (纯黑底 Screen Blend)</h1>
+  <div class="bar">
+    <button id="pForest">林间晨光</button>
+    <button id="pChurch">教堂圣光</button>
+    <button id="pOcean">深海蓝束</button>
+    <button id="pCyber">赛博冷雾</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnRec" class="primary">录制黑底 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>画幅比例 Aspect
+      <select id="aspect"><option value="16:9">16:9 (960×540)</option><option value="9:16">9:16 (540×960)</option></select>
+    </label>
+    <label>光束密度 Shaft Density <span class="val" id="vDens">7.5</span><input id="dens" type="range" min="2" max="16" step="0.5" value="7.5"></label>
+    <label>光锥张角 Beam Spread <span class="val" id="vSpr">0.68</span><input id="spr" type="range" min="0.2" max="1.4" step="0.02" value="0.68"></label>
+    <label>曝光强度 Exposure <span class="val" id="vExp">1.15</span><input id="exp" type="range" min="0.25" max="2.4" step="0.05" value="1.15"></label>
+    <label>浮尘粒子量 Dust Motes <span class="val" id="vDust">0.85</span><input id="dust" type="range" min="0" max="1.8" step="0.05" value="0.85"></label>
+    <label>流动速率 Drift Speed <span class="val" id="vSpd">0.55</span><input id="spd" type="range" min="0.05" max="2.0" step="0.05" value="0.55"></label>
+    <label>主光色 Ray Tint<input id="cRay" type="color" value="#ffd27d"></label>
+    <label>辅散射色 Scatter Tint<input id="cScat" type="color" value="#ff944d"></label>
+    <div style="font-size:11px;color:#94a3b8;line-height:1.55">在画布上点击或拖动鼠标可实时定位光束源头位置。导出的纯黑底 WebM/PNG 在剪映或 FFmpeg 中使用 `format=gbrp,blend=all_mode=screen` 叠加即得电影级空气感。</div>
+  </aside>
+  <section class="stage">
+    <canvas id="glc" width="960" height="540"></canvas>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("glc");
+const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true });
+
+const VS = `#version 300 es
+in vec2 aPos; out vec2 vUv;
+void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 outColor;
+uniform vec2 uRes, uSrc;
+uniform vec3 uRayCol, uScatCol;
+uniform float uTime, uDens, uSpr, uExp, uDust;
+
+float hash(vec2 p){ p = fract(p * vec2(127.1, 311.7)); p += dot(p, p + 34.23); return fract(p.x * p.y); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1,0)), u.x), mix(hash(i + vec2(0,1)), hash(i + vec2(1,1)), u.x), u.y);
+}
+float fbm(vec2 p){
+  float v = 0.0, a = 0.5;
+  for(int i=0;i<4;i++){ v += a * noise(p); p *= 2.05; a *= 0.5; }
+  return v;
+}
+
+float dustLayer(vec2 uv, float scale, float speed, float t){
+  vec2 p = uv * scale + vec2(t * speed * 0.12, -t * speed * 0.22);
+  vec2 id = floor(p), gv = fract(p) - 0.5;
+  float r = hash(id);
+  vec2 off = vec2(sin(t * (0.6 + r) + r * 12.0), cos(t * (0.5 + r) + r * 9.0)) * 0.34;
+  float d = length(gv - off);
+  float sz = 0.03 + 0.055 * fract(r * 37.1);
+  float sparkle = 0.55 + 0.45 * sin(t * 2.5 + r * 28.0);
+  return smoothstep(sz, sz * 0.15, d) * sparkle * step(0.55, r);
+}
+
+void main(){
+  float asp = uRes.x / uRes.y;
+  vec2 p = vec2((vUv.x - uSrc.x) * asp, vUv.y - uSrc.y);
+  float dist = length(p);
+  float ang = atan(p.y, p.x);
+
+  // Volumetric shaft attenuation along radial angle
+  float cone = exp(-pow((ang + 1.5708) / max(0.25, uSpr), 2.0) * 1.15);
+  float ray1 = fbm(vec2(ang * uDens + uTime * 0.16, dist * 0.55 - uTime * 0.12));
+  float ray2 = fbm(vec2(ang * uDens * 1.9 - uTime * 0.22, dist * 0.9 + 3.1));
+  float shafts = pow(clamp(ray1 * 0.65 + ray2 * 0.55, 0.0, 1.0), 2.2);
+  float falloff = exp(-dist * 1.25) * (0.35 + 0.65 * cone);
+
+  // Volumetric march approximation for haze thickness
+  float haze = exp(-dist * 2.4) * 0.42 + shafts * falloff * 1.45;
+  vec3 col = mix(uScatCol, uRayCol, clamp(shafts * 1.15, 0.0, 1.0)) * haze;
+  // Bright upper aperture core
+  col += vec3(1.0, 0.98, 0.92) * exp(-dist * 6.5) * 0.55;
+
+  // Floating backlit Tyndall dust motes
+  vec2 duv = vec2(vUv.x * asp, vUv.y);
+  float m1 = dustLayer(duv, 11.0, 0.7, uTime);
+  float m2 = dustLayer(duv + 4.7, 19.0, 1.15, uTime);
+  float m3 = dustLayer(duv + 11.3, 29.0, 0.45, uTime);
+  float motes = (m1 * 1.0 + m2 * 0.7 + m3 * 0.45) * (0.28 + haze * 1.35) * uDust;
+  col += mix(uRayCol, vec3(1.0), 0.55) * motes;
+
+  col *= uExp;
+  col = 1.0 - exp(-col);
+  outColor = vec4(col, 1.0);
+}`;
+
+let prog = null, loc = {}, srcX = 0.26, srcY = 1.06, dragging = false;
+let tAcc = 0, lastT = performance.now(), rec = null, chunks = [];
+
+function hexRgb(h) {
+  const s = h.replace("#", "");
+  return [parseInt(s.slice(0,2),16)/255, parseInt(s.slice(2,4),16)/255, parseInt(s.slice(4,6),16)/255];
+}
+
+function initGL() {
+  if (!gl) return;
+  const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
+  prog = gl.createProgram();
+  gl.attachShader(prog, mk(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, "aPos");
+  gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+  ["uRes","uSrc","uRayCol","uScatCol","uTime","uDens","uSpr","uExp","uDust"].forEach(n => loc[n] = gl.getUniformLocation(prog, n));
+}
+
+function render(now) {
+  const dt = Math.min(0.05, (now - lastT) * 0.001); lastT = now;
+  tAcc += dt * +$("spd").value;
+  $("vDens").textContent = (+$("dens").value).toFixed(1);
+  $("vSpr").textContent = (+$("spr").value).toFixed(2);
+  $("vExp").textContent = (+$("exp").value).toFixed(2);
+  $("vDust").textContent = (+$("dust").value).toFixed(2);
+  $("vSpd").textContent = (+$("spd").value).toFixed(2);
+  if (gl && prog) {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.useProgram(prog);
+    gl.uniform2f(loc.uRes, canvas.width, canvas.height);
+    gl.uniform2f(loc.uSrc, srcX, srcY);
+    gl.uniform3fv(loc.uRayCol, hexRgb($("cRay").value));
+    gl.uniform3fv(loc.uScatCol, hexRgb($("cScat").value));
+    gl.uniform1f(loc.uTime, tAcc);
+    gl.uniform1f(loc.uDens, +$("dens").value);
+    gl.uniform1f(loc.uSpr, +$("spr").value);
+    gl.uniform1f(loc.uExp, +$("exp").value);
+    gl.uniform1f(loc.uDust, +$("dust").value);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  }
+  requestAnimationFrame(render);
+}
+
+function setSrc(e) {
+  const r = canvas.getBoundingClientRect();
+  srcX = (e.clientX - r.left) / r.width;
+  srcY = 1.0 - (e.clientY - r.top) / r.height;
+}
+canvas.onpointerdown = (e) => { dragging = true; setSrc(e); };
+window.onpointerup = () => { dragging = false; };
+canvas.onpointermove = (e) => { if (dragging) setSrc(e); };
+
+$("aspect").onchange = () => {
+  const v = $("aspect").value === "9:16";
+  canvas.width = v ? 540 : 960; canvas.height = v ? 960 : 540;
+};
+$("pForest").onclick = () => { $("cRay").value="#fde68a"; $("cScat").value="#84cc16"; $("dens").value=9.5; $("spr").value=0.65; $("dust").value=1.1; srcX=0.22; srcY=1.08; };
+$("pChurch").onclick = () => { $("cRay").value="#fff3c4"; $("cScat").value="#f59e0b"; $("dens").value=5.5; $("spr").value=0.52; $("dust").value=1.25; srcX=0.50; srcY=1.12; };
+$("pOcean").onclick  = () => { $("cRay").value="#67e8f9"; $("cScat").value="#0284c7"; $("dens").value=11.0; $("spr").value=0.95; $("dust").value=0.9; srcX=0.48; srcY=1.15; };
+$("pCyber").onclick  = () => { $("cRay").value="#38bdf8"; $("cScat").value="#a855f7"; $("dens").value=8.0; $("spr").value=0.80; $("dust").value=0.7; srcX=0.78; srcY=1.05; };
+
+$("btnPng").onclick = () => {
+  const a = document.createElement("a");
+  a.href = canvas.toDataURL("image/png");
+  a.download = "studio97_godrays_screen.png"; a.click();
+};
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  chunks = [];
+  const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+  rec = new MediaRecorder(canvas.captureStream(60), { mimeType: mime, videoBitsPerSecond: 9500000 });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = "studio97_godrays_screen.webm"; a.click();
+    $("btnRec").textContent = "录制黑底 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "停止录制 WebM";
+};
+
+initGL(); requestAnimationFrame(render);
+</script>
+</body>
+</html>

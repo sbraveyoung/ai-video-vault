@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Concentric Planetary Orbital Mechanics Diagram (9x16)</title>
+  <defs>
+    <radialGradient id="sun" cx="0.45" cy="0.4">
+      <stop offset="0" stop-color="#FFF7D6"/>
+      <stop offset="0.4" stop-color="#FDBA3B"/>
+      <stop offset="1" stop-color="#E8590C"/>
+    </radialGradient>
+    <radialGradient id="corona">
+      <stop offset="0.5" stop-color="#FDBA3B" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FDBA3B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pBlue" cx="0.35" cy="0.35"><stop offset="0" stop-color="#BFE3FF"/><stop offset="1" stop-color="#1D4ED8"/></radialGradient>
+    <radialGradient id="pRed" cx="0.35" cy="0.35"><stop offset="0" stop-color="#FFD0B5"/><stop offset="1" stop-color="#B4361A"/></radialGradient>
+    <radialGradient id="pTeal" cx="0.35" cy="0.35"><stop offset="0" stop-color="#C7FFF3"/><stop offset="1" stop-color="#0F766E"/></radialGradient>
+    <radialGradient id="pGold" cx="0.35" cy="0.35"><stop offset="0" stop-color="#FFF1C4"/><stop offset="1" stop-color="#A16207"/></radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    <path id="o1" d="M410 860 a130 130 0 1 0 260 0 a130 130 0 1 0 -260 0"/>
+    <path id="o2" d="M320 860 a220 220 0 1 0 440 0 a220 220 0 1 0 -440 0"/>
+    <path id="o3" d="M220 860 a320 320 0 1 0 640 0 a320 320 0 1 0 -640 0"/>
+    <path id="o4" d="M120 860 a420 420 0 1 0 840 0 a420 420 0 1 0 -840 0"/>
+  </defs>
+
+  <g fill="#CBD5E1">
+    <circle cx="110" cy="210" r="2.5"><animate attributeName="opacity" values="0.2;1;0.2" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="930" cy="300" r="3"><animate attributeName="opacity" values="1;0.2;1" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="820" cy="1410" r="2.5"><animate attributeName="opacity" values="0.3;1;0.3" dur="3.6s" repeatCount="indefinite"/></circle>
+    <circle cx="180" cy="1460" r="2"/><circle cx="560" cy="220" r="2"/><circle cx="1000" cy="1100" r="2"/><circle cx="70" cy="980" r="2"/>
+  </g>
+
+  <g fill="none" stroke="#475569" stroke-width="2.5">
+    <use href="#o1"/><use href="#o2" stroke-dasharray="6 10"/><use href="#o3"/><use href="#o4" stroke-dasharray="2 12"/>
+  </g>
+  <g fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" opacity="0.8">
+    <use href="#o3" stroke-dasharray="120 1890"><animate attributeName="stroke-dashoffset" values="0;-2010" dur="13s" repeatCount="indefinite"/></use>
+    <use href="#o2" stroke-dasharray="90 1292"><animate attributeName="stroke-dashoffset" values="0;-1382" dur="8s" repeatCount="indefinite"/></use>
+  </g>
+
+  <circle cx="540" cy="860" r="120" fill="url(#corona)">
+    <animate attributeName="r" values="105;135;105" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="540" cy="860" r="62" fill="url(#sun)"/>
+  <g transform="translate(540 860)" stroke="#FDE68A" stroke-width="4" stroke-linecap="round" opacity="0.7">
+    <g>
+      <path d="M0 -80V-96M0 80V96M-80 0H-96M80 0H96M57 57L68 68M-57 -57L-68 -68M57 -57L68 -68M-57 57L-68 68"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <circle r="16" fill="url(#pTeal)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#o1"/></animateMotion></circle>
+  <g>
+    <animateMotion dur="8s" repeatCount="indefinite"><mpath href="#o2"/></animateMotion>
+    <circle r="26" fill="url(#pBlue)"/>
+    <g>
+      <circle cx="44" cy="0" r="8" fill="#E2E8F0"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.6s" repeatCount="indefinite"/>
+    </g>
+    <circle r="44" fill="none" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 5"/>
+  </g>
+  <circle r="22" fill="url(#pRed)"><animateMotion dur="13s" repeatCount="indefinite"><mpath href="#o3"/></animateMotion></circle>
+  <g>
+    <animateMotion dur="21s" repeatCount="indefinite"><mpath href="#o4"/></animateMotion>
+    <ellipse rx="58" ry="14" fill="none" stroke="#FCD34D" stroke-width="5" opacity="0.8" transform="rotate(-18)"/>
+    <circle r="34" fill="url(#pGold)"/>
+  </g>
+
+  <g transform="translate(140 1440)">
+    <rect x="0" y="0" width="800" height="340" rx="28" fill="#0F172A" fill-opacity="0.72" stroke="#334155" stroke-width="3"/>
+    <g fill="#1E293B">
+      <rect x="140" y="50" width="600" height="28" rx="14"/><rect x="140" y="120" width="600" height="28" rx="14"/>
+      <rect x="140" y="190" width="600" height="28" rx="14"/><rect x="140" y="260" width="600" height="28" rx="14"/>
+    </g>
+    <circle cx="80" cy="64" r="16" fill="url(#pTeal)"/><circle cx="80" cy="134" r="20" fill="url(#pBlue)"/>
+    <circle cx="80" cy="204" r="18" fill="url(#pRed)"/><circle cx="80" cy="274" r="24" fill="url(#pGold)"/>
+    <rect x="140" y="50" height="28" rx="14" fill="#2DD4BF" width="10"><animate attributeName="width" values="10;600" dur="5s" repeatCount="indefinite"/></rect>
+    <rect x="140" y="120" height="28" rx="14" fill="#3B82F6" width="10"><animate attributeName="width" values="10;600" dur="8s" repeatCount="indefinite"/></rect>
+    <rect x="140" y="190" height="28" rx="14" fill="#EA580C" width="10"><animate attributeName="width" values="10;600" dur="13s" repeatCount="indefinite"/></rect>
+    <rect x="140" y="260" height="28" rx="14" fill="#EAB308" width="10"><animate attributeName="width" values="10;600" dur="21s" repeatCount="indefinite"/></rect>
+  </g>
+  <circle cx="540" cy="860" r="60" fill="#FFF7D6" opacity="0.35" filter="url(#soft)">
+    <animate attributeName="opacity" values="0.2;0.5;0.2" dur="2s" repeatCount="indefinite"/>
+  </circle>
+</svg>

@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_12_macro_economics_longform_16x9",
+  "title_zh": "宏观经济深度长文与研报解读韵律参数包",
+  "title_en": "Macro-Economics Long-Form & Industry Report Prosody Profile (16:9)",
+  "genre_zh": "宏观经济长文、金融数据快评与研报解读",
+  "genre_en": "Macro-Economics Long-Form, Market Data & Report Visualized Reading",
+  "aspect_ratio": "16:9",
+  "target_duration_sec": 240.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [235, 270],
+  "cpm_zh_target": 250,
+  "wpm_en_range": [140, 155],
+  "wpm_en_target": 148,
+  "ssml_rate": "+0%",
+  "ssml_pitch_st": -0.5,
+  "ssml_pitch_str": "-0.5st",
+  "pause_budget_ms": {
+    "comma": 180,
+    "period": 350,
+    "paragraph": 600,
+    "twist_silence": 1200,
+    "logic_pivot": 250
+  },
+  "voice_ducking_db": -12.0,
+  "sidechain_dynamics": {
+    "attack_ms": 30,
+    "release_ms": 300,
+    "bgm_bed_lufs": -22.0,
+    "chapter_divider_bgm_db": -18.0
+  },
+  "target_voice_lufs": -15.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.08,
+    "predelay_ms": 10,
+    "highpass_hz": 85
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 18,
+    "max_chars_en_per_line": 42,
+    "min_cue_sec": 1.2,
+    "max_cue_sec": 4.8,
+    "clear_during_twist_silence": true
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_07_财经深度科普人声槽混音_FinanceExplainerVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_07_财经深度科普成套配乐包_FinanceExplainerKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_05_financial_news_pulse.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_14_mahogany_study_library_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_11_财经蓝金高亮_16x9.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_18_财经科普105BPM精密数据时钟_Finance105ClockGrid_60s_16x9.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_37_播报章节木琴三音分隔_BroadcastChapterDividerWoodenMarimbaTriad.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_17_macro_economics_longform_architecture.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_15_market_data_flash_commentary_60s.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_31_industry_report_visualized_reading.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav' -filter_complex \"[0]highpass=f=85[dry];[dry][1]afir=dry=10:wet=2[wet];[dry][wet]amix=2:weights='1 0.08',loudnorm=I=-15:TP=-1.5:LRA=7\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_macro_question",
+      "start_sec": 0.0,
+      "end_sec": 6.0,
+      "section": "cold_open",
+      "cpm_zh": 260,
+      "wpm_en": 152,
+      "score_state": "intro_hook",
+      "tags": ["[PAUSE_350MS]"],
+      "text_zh": "工资涨了，可为什么大家觉得钱更不经花了？今天我们用四个问题拆开讲清楚。",
+      "text_en": "Wages rose, so why does money feel thinner? Four questions will unpack it.",
+      "ssml_zh": "<speak><prosody rate=\"+4%\" pitch=\"+0.5st\">工资涨了，可为什么大家觉得钱更不经花了？<break time=\"350ms\"/>今天我们用四个问题拆开讲清楚。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+4%\" pitch=\"+0.5st\">Wages rose, so why does money feel thinner?<break time=\"350ms\"/> Four questions will unpack it.</prosody></speak>"
+    },
+    {
+      "cue_id": "c02_data_read",
+      "start_sec": 20.0,
+      "end_sec": 34.0,
+      "section": "chapter1_data",
+      "cpm_zh": 225,
+      "wpm_en": 132,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[DATA_READ]", "[CHART_IN]"],
+      "text_zh": "先看一组数字：过去一年，名义工资与物价涨幅相减，就是我们真正关心的实际购买力。",
+      "text_en": "First, one pair of numbers: nominal wage growth minus inflation gives real purchasing power.",
+      "ssml_zh": "<speak><break time=\"500ms\"/><prosody rate=\"-10%\" pitch=\"-0.5st\">先看一组数字：<break time=\"200ms\"/>过去一年，名义工资与物价涨幅相减，就是我们真正关心的<emphasis>实际购买力</emphasis>。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><break time=\"500ms\"/><prosody rate=\"-10%\" pitch=\"-0.5st\">First, one pair of numbers:<break time=\"200ms\"/> nominal wage growth minus inflation gives <emphasis>real purchasing power</emphasis>.</prosody></speak>"
+    },
+    {
+      "cue_id": "c03_logic_pivot",
+      "start_sec": 108.0,
+      "end_sec": 116.0,
+      "section": "chapter2_mechanism",
+      "cpm_zh": 240,
+      "wpm_en": 140,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[LOGIC_PIVOT]", "[CHAPTER_BREAK]"],
+      "text_zh": "但是，进水多了，水位不一定马上涨。",
+      "text_en": "However, more inflow does not mean the water level rises immediately.",
+      "ssml_zh": "<speak><break time=\"250ms\"/><prosody rate=\"-4%\" pitch=\"-0.5st\"><emphasis>但是</emphasis>，进水多了，水位不一定马上涨。</prosody><break time=\"1200ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><break time=\"250ms\"/><prosody rate=\"-4%\" pitch=\"-0.5st\"><emphasis>However</emphasis>, more inflow does not mean the water level rises immediately.</prosody><break time=\"1200ms\"/></speak>"
+    },
+    {
+      "cue_id": "c04_closing_summary",
+      "start_sec": 230.0,
+      "end_sec": 238.5,
+      "section": "chapter5_takeaway",
+      "cpm_zh": 220,
+      "wpm_en": 130,
+      "score_state": "outro_resolve",
+      "tags": ["[SLOW_DOWN_85]"],
+      "text_zh": "经济不是天气预报，但看懂它，能少淋点雨。",
+      "text_en": "Economics is not a weather forecast, yet reading it helps you stay dry.",
+      "ssml_zh": "<speak><prosody rate=\"-12%\" pitch=\"-1st\">经济不是天气预报，<break time=\"220ms\"/>但看懂它，能少淋点雨。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-10%\" pitch=\"-1st\">Economics is not a weather forecast,<break time=\"220ms\"/> yet reading it helps you stay dry.</prosody></speak>"
+    }
+  ]
+}

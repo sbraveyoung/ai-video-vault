@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 83 · 环形广播频谱可视化与录制台 · Circular Audio Spectrum</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070a12;color:#eaf1fb;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#111726;border-bottom:1px solid #24334b;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#38bdf8}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{background:#192336;color:#eaf1fb;border:1px solid #2e405e;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#38bdf8}
+button.primary{background:#0284c7;border-color:#38bdf8;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:300px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #24334b;background:#0d1320;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:9px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas{border:1px solid #263650;border-radius:8px;max-width:100%;max-height:76vh}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 83 · WebAudio 环形/线性广播频谱可视化 WebM 导出台</h1>
+  <div class="bar">
+    <button id="btnSynth">▶ 启用内置节奏合成源</button>
+    <button id="btnMic">🎙 麦克风输入</button>
+    <button id="btnAlpha">透明底: 关</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnRec" class="primary">录制 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>加载本地音频 (.wav / .mp3)<input id="audioFile" type="file" accept="audio/*"></label>
+    <audio id="player" controls style="width:100%;margin-bottom:10px;height:30px"></audio>
+    <div class="row">
+      <label>画幅规格
+        <select id="aspect">
+          <option value="1:1">1:1 (720×720)</option>
+          <option value="9:16">9:16 (540×960)</option>
+          <option value="16:9">16:9 (960×540)</option>
+        </select>
+      </label>
+      <label>频谱样式
+        <select id="style">
+          <option value="ring">环形广播频谱</option>
+          <option value="mirror">镜像线性频谱柱</option>
+          <option value="dual">双轨波形+光环</option>
+        </select>
+      </label>
+    </div>
+    <label>中心文字标签<input id="centerText" value="ON AIR · 48kHz"></label>
+    <label>频段柱数 (<span id="vBars">72</span>)<input id="bars" type="range" min="24" max="128" step="4" value="72"></label>
+    <label>灵敏度 Gain (<span id="vGain">1.25</span>)<input id="gain" type="range" min="0.4" max="2.5" step="0.05" value="1.25"></label>
+    <label>平滑系数 (<span id="vSm">0.78</span>)<input id="smooth" type="range" min="0.1" max="0.95" step="0.02" value="0.78"></label>
+    <div class="row">
+      <label>主色 A<input id="c1" type="color" value="#38bdf8"></label>
+      <label>主色 B<input id="c2" type="color" value="#a855f7"></label>
+    </div>
+    <div id="stat" style="font-size:11px;color:#7dd3fc;margin-top:6px">模式：程序化脉冲频谱 (无需外部音频即可预览/录制)</div>
+  </aside>
+  <section class="stage">
+    <canvas id="cv" width="720" height="720"></canvas>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let alphaBg = false, audioCtx = null, analyser = null, freqData = null, mediaSrc = null, synthTimer = null, rec = null, chunks = [];
+const prevVals = new Float32Array(128);
+
+function ensureAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 512;
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+  }
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
+
+function triggerSynthBeat() {
+  ensureAudio();
+  const now = audioCtx.currentTime;
+  const kick = audioCtx.createOscillator(), kg = audioCtx.createGain();
+  kick.frequency.setValueAtTime(140, now); kick.frequency.exponentialRampToValueAtTime(42, now + 0.14);
+  kg.gain.setValueAtTime(0.45, now); kg.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+  kick.connect(kg); kg.connect(analyser); analyser.connect(audioCtx.destination);
+  kick.start(now); kick.stop(now + 0.19);
+  const chord = [220, 330, 440, 554.37][Math.floor(now * 2) % 4];
+  const osc = audioCtx.createOscillator(), og = audioCtx.createGain();
+  osc.type = "sawtooth"; osc.frequency.setValueAtTime(chord, now);
+  og.gain.setValueAtTime(0.10, now); og.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+  osc.connect(og); og.connect(analyser);
+  osc.start(now); osc.stop(now + 0.26);
+}
+
+$("btnSynth").onclick = () => {
+  if (synthTimer) { clearInterval(synthTimer); synthTimer = null; $("btnSynth").textContent = "▶ 启用内置节奏合成源"; return; }
+  triggerSynthBeat();
+  synthTimer = setInterval(triggerSynthBeat, 468);
+  $("btnSynth").textContent = "⏹ 停止内置合成源";
+  $("stat").textContent = "模式：WebAudio 128BPM 实时频谱驱动";
+};
+
+$("btnMic").onclick = async () => {
+  try {
+    ensureAudio();
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioCtx.createMediaStreamSource(stream).connect(analyser);
+    $("stat").textContent = "模式：麦克风实时音频输入";
+  } catch (e) { $("stat").textContent = "麦克风不可用: " + e.message; }
+};
+
+$("audioFile").onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  ensureAudio();
+  const p = $("player"); p.src = URL.createObjectURL(f);
+  if (!mediaSrc) { mediaSrc = audioCtx.createMediaElementSource(p); mediaSrc.connect(analyser); analyser.connect(audioCtx.destination); }
+  p.play(); $("stat").textContent = "模式：本地音频文件 " + f.name;
+};
+
+function sampleSpectrum(n, t) {
+  const sm = Number($("smooth").value), gain = Number($("gain").value);
+  let hasReal = false;
+  if (analyser && freqData) {
+    analyser.getByteFrequencyData(freqData);
+    for (let i = 0; i < 32; i++) if (freqData[i] > 2) { hasReal = true; break; }
+  }
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    let raw = 0;
+    if (hasReal) {
+      raw = (freqData[Math.floor((i / n) * (freqData.length * 0.65))] / 255) * gain;
+    } else {
+      const beat = Math.pow(Math.max(0, Math.sin(t * Math.PI * 2.13)), 4);
+      const wave = 0.35 + 0.3 * Math.sin(i * 0.32 - t * 4.5) + 0.2 * Math.cos(i * 0.7 + t * 2.8);
+      raw = Math.min(1, (wave * 0.55 + beat * (0.65 * Math.exp(-i / (n * 0.45)))) * gain);
+    }
+    prevVals[i] = prevVals[i] * sm + Math.min(1.2, raw) * (1 - sm);
+    out[i] = prevVals[i];
+  }
+  return out;
+}
+
+function draw(now) {
+  $("vBars").textContent = $("bars").value;
+  $("vGain").textContent = $("gain").value;
+  $("vSm").textContent = $("smooth").value;
+  const cv = $("cv"), a = $("aspect").value;
+  const [W, H] = a === "16:9" ? [960, 540] : a === "9:16" ? [540, 960] : [720, 720];
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  if (!alphaBg) {
+    const bg = ctx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, Math.max(W, H) * 0.7);
+    bg.addColorStop(0, "#121c33"); bg.addColorStop(1, "#05070e");
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  }
+  const n = Number($("bars").value), spec = sampleSpectrum(n, now / 1000);
+  const c1 = $("c1").value, c2 = $("c2").value, style = $("style").value;
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.24;
+  const grd = ctx.createLinearGradient(0, 0, W, H); grd.addColorStop(0, c1); grd.addColorStop(1, c2);
+
+  if (style === "ring" || style === "dual") {
+    const bass = (spec[0] + spec[1] + spec[2]) / 3;
+    ctx.save(); ctx.translate(cx, cy);
+    ctx.strokeStyle = grd; ctx.shadowColor = c1; ctx.shadowBlur = 18;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, R * (0.94 + bass * 0.14), 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < n; i++) {
+      const ang = (i / n) * Math.PI * 2 - Math.PI / 2;
+      const len = spec[i] * R * 0.88;
+      ctx.strokeStyle = i % 2 ? c1 : c2;
+      ctx.lineWidth = Math.max(2, (2 * Math.PI * R / n) * 0.52);
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang) * (R + 8), Math.sin(ang) * (R + 8));
+      ctx.lineTo(Math.cos(ang) * (R + 12 + len), Math.sin(ang) * (R + 12 + len));
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 18px monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText($("centerText").value, 0, 0);
+    ctx.restore();
+  }
+  if (style === "mirror" || style === "dual") {
+    const baseY = style === "dual" ? H * 0.84 : cy;
+    const bw = (W * 0.82) / n, startX = W * 0.09;
+    ctx.fillStyle = grd;
+    for (let i = 0; i < n; i++) {
+      const h = spec[i] * (style === "dual" ? H * 0.11 : H * 0.34);
+      ctx.fillRect(startX + i * bw, baseY - h, Math.max(2, bw * 0.65), h * 2);
+    }
+  }
+  requestAnimationFrame(draw);
+}
+
+$("btnAlpha").onclick = () => { alphaBg = !alphaBg; $("btnAlpha").textContent = "透明底: " + (alphaBg ? "开" : "关"); };
+$("btnPng").onclick = () => { const a = document.createElement("a"); a.href = $("cv").toDataURL("image/png"); a.download = "audio_spectrum.png"; a.click(); };
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  if (!window.MediaRecorder) return;
+  chunks = []; rec = new MediaRecorder($("cv").captureStream(60), { mimeType: "video/webm" });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = "audio_spectrum.webm"; a.click(); $("btnRec").textContent = "录制 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "⏹ 停止录制";
+};
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+{
+  "last_node_id": 17,
+  "last_link_id": 26,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [40, 80],
+      "size": [360, 98],
+      "title": "LTX-2.3 Distilled FP16（Mac MPS 原生兼容）",
+      "properties": {"Node name for S&R": "CheckpointLoaderSimple"},
+      "widgets_values": ["LTXV/ltx-2.3-distilled-fp16.safetensors"],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0},
+        {"name": "CLIP", "type": "CLIP", "links": [], "slot_index": 1},
+        {"name": "VAE", "type": "VAE", "links": [2, 25, 16], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [40, 215],
+      "size": [360, 82],
+      "properties": {"Node name for S&R": "CLIPLoader"},
+      "widgets_values": ["t5xxl_fp16.safetensors", "ltxv"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [3, 4], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [40, 335],
+      "size": [340, 200],
+      "title": "18_ 同机位昼景首帧锚点 (Day Frame)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["18_matched_scene_pairs_同机位昼夜气象对照场景/pair_01a_日照金山晴昼云海_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [5], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [40, 565],
+      "size": [340, 200],
+      "title": "18_ 同机位夜景尾帧锚点 (Night Frame)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["18_matched_scene_pairs_同机位昼夜气象对照场景/pair_01b_同机位雪山月夜星河_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [6], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 5,
+      "type": "ImageScale",
+      "pos": [430, 370],
+      "size": [260, 130],
+      "title": "首帧对齐 32 倍数画幅 (576x1024)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 5}],
+      "widgets_values": ["lanczos", 576, 1024, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "ImageScale",
+      "pos": [430, 565],
+      "size": [260, 130],
+      "title": "尾帧对齐 32 倍数画幅 (576x1024)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 6}],
+      "widgets_values": ["lanczos", 576, 1024, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [430, 80],
+      "size": [420, 125],
+      "title": "正向昼夜光影演变延时提示词",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["Locked-tripod holy-grail day-to-night timelapse transition over snow-capped golden alpine peaks: warm sunlight recedes smoothly into indigo twilight, rolling sea of clouds drifts steadily while crisp Milky Way stars emerge across the deep night sky, zero camera jitter, strictly no people, no text."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncode",
+      "pos": [430, 230],
+      "size": [420, 95],
+      "title": "负向提示词",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 4}],
+      "widgets_values": ["camera shake, horizon shift, morphing peaks, flicker, people, animals, cartoon, text, watermark, logo, low quality"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "EmptyLTXVLatentVideo",
+      "pos": [740, 565],
+      "size": [290, 130],
+      "title": "121 帧 (8k+1 ≈ 5.0s @ 24fps)",
+      "properties": {"Node name for S&R": "EmptyLTXVLatentVideo"},
+      "widgets_values": [576, 1024, 121, 1],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "LTXVAddGuide",
+      "pos": [910, 150],
+      "size": [290, 170],
+      "title": "注入首帧引导 (frame_idx=0, strength=1.0)",
+      "properties": {"Node name for S&R": "LTXVAddGuide"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 9},
+        {"name": "negative", "type": "CONDITIONING", "link": 10},
+        {"name": "vae", "type": "VAE", "link": 2},
+        {"name": "latent", "type": "LATENT", "link": 11},
+        {"name": "image", "type": "IMAGE", "link": 7}
+      ],
+      "widgets_values": [0, 1.0],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [12], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [13], "slot_index": 1},
+        {"name": "latent", "type": "LATENT", "links": [14], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 11,
+      "type": "LTXVAddGuide",
+      "pos": [1240, 150],
+      "size": [290, 170],
+      "title": "注入尾帧引导 (frame_idx=-1, strength=1.0)",
+      "properties": {"Node name for S&R": "LTXVAddGuide"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 12},
+        {"name": "negative", "type": "CONDITIONING", "link": 13},
+        {"name": "vae", "type": "VAE", "link": 25},
+        {"name": "latent", "type": "LATENT", "link": 14},
+        {"name": "image", "type": "IMAGE", "link": 8}
+      ],
+      "widgets_values": [-1, 1.0],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [15], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [17], "slot_index": 1},
+        {"name": "latent", "type": "LATENT", "links": [18, 26], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 12,
+      "type": "LTXVConditioning",
+      "pos": [1570, 80],
+      "size": [240, 78],
+      "properties": {"Node name for S&R": "LTXVConditioning"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 15},
+        {"name": "negative", "type": "CONDITIONING", "link": 17}
+      ],
+      "widgets_values": [24.0],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [19], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [20], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 13,
+      "type": "LTXVScheduler",
+      "pos": [1570, 200],
+      "size": [250, 154],
+      "properties": {"Node name for S&R": "LTXVScheduler"},
+      "inputs": [{"name": "latent", "type": "LATENT", "link": 26}],
+      "widgets_values": [28, 2.05, 0.95, true, 0.1],
+      "outputs": [{"name": "SIGMAS", "type": "SIGMAS", "links": [21], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "KSamplerSelect",
+      "pos": [1570, 390],
+      "size": [250, 58],
+      "properties": {"Node name for S&R": "KSamplerSelect"},
+      "widgets_values": ["euler"],
+      "outputs": [{"name": "SAMPLER", "type": "SAMPLER", "links": [22], "slot_index": 0}]
+    },
+    {
+      "id": 15,
+      "type": "SamplerCustom",
+      "pos": [1870, 80],
+      "size": [320, 230],
+      "properties": {"Node name for S&R": "SamplerCustom"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 19},
+        {"name": "negative", "type": "CONDITIONING", "link": 20},
+        {"name": "sampler", "type": "SAMPLER", "link": 22},
+        {"name": "sigmas", "type": "SIGMAS", "link": 21},
+        {"name": "latent_image", "type": "LATENT", "link": 18}
+      ],
+      "widgets_values": [true, 91402387, "randomize", 3.2],
+      "outputs": [
+        {"name": "output", "type": "LATENT", "links": [23], "slot_index": 0},
+        {"name": "denoised_output", "type": "LATENT", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 16,
+      "type": "VAEDecodeTiled",
+      "pos": [2230, 80],
+      "size": [250, 150],
+      "properties": {"Node name for S&R": "VAEDecodeTiled"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 23},
+        {"name": "vae", "type": "VAE", "link": 16}
+      ],
+      "widgets_values": [512, 64, 64, 8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [24], "slot_index": 0}]
+    },
+    {
+      "id": 17,
+      "type": "VHS_VideoCombine",
+      "pos": [2520, 80],
+      "size": [340, 260],
+      "properties": {"Node name for S&R": "VHS_VideoCombine"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 24}],
+      "widgets_values": [24, 0, "mac_mps_ltx23_flf2v_day_to_night_timelapse", "video/h264-mp4", false, true, "yuv420p", 18]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 15, 0, "MODEL"],
+    [2, 1, 2, 10, 2, "VAE"],
+    [3, 2, 0, 7, 0, "CLIP"],
+    [4, 2, 0, 8, 0, "CLIP"],
+    [5, 3, 0, 5, 0, "IMAGE"],
+    [6, 4, 0, 6, 0, "IMAGE"],
+    [7, 5, 0, 10, 4, "IMAGE"],
+    [8, 6, 0, 11, 4, "IMAGE"],
+    [9, 7, 0, 10, 0, "CONDITIONING"],
+    [10, 8, 0, 10, 1, "CONDITIONING"],
+    [11, 9, 0, 10, 3, "LATENT"],
+    [12, 10, 0, 11, 0, "CONDITIONING"],
+    [13, 10, 1, 11, 1, "CONDITIONING"],
+    [14, 10, 2, 11, 3, "LATENT"],
+    [15, 11, 0, 12, 0, "CONDITIONING"],
+    [16, 1, 2, 16, 1, "VAE"],
+    [17, 11, 1, 12, 1, "CONDITIONING"],
+    [18, 11, 2, 15, 5, "LATENT"],
+    [19, 12, 0, 15, 1, "CONDITIONING"],
+    [20, 12, 1, 15, 2, "CONDITIONING"],
+    [21, 13, 0, 15, 4, "SIGMAS"],
+    [22, 14, 0, 15, 3, "SAMPLER"],
+    [23, 15, 0, 16, 0, "LATENT"],
+    [24, 16, 0, 17, 0, "IMAGE"],
+    [25, 1, 2, 11, 2, "VAE"],
+    [26, 11, 2, 13, 0, "LATENT"]
+  ],
+  "groups": [
+    {
+      "title": "wf_14 Mac Apple Silicon (MPS) LTX-2.3 首尾帧同机位昼夜延时工作流（锚定 18_ 对照组）",
+      "bounding": [20, 20, 2860, 770],
+      "color": "#1d5b56"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Chains dual LTXVAddGuide nodes (frame 0 and frame -1) anchored to matched pixel-aligned day/night stills from category 18_. Uses 32-aligned 576x1024 and 121 (8k+1) frames on Apple Silicon MPS."
+  },
+  "version": 0.4
+}

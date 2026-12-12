@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_27",
+  "file_name": "ffpreset_27_vertical_9x16_blurred_pillarbox.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_27_vertical_9x16_blurred_pillarbox.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「9:16竖屏毛玻璃自适应重构」（ffpreset_27_vertical_9x16_blurred_pillarbox.sh）：一键将横屏或方屏视频无裁切适配至 1080x1920 9:16 竖屏，底层填充高斯模糊暗化氛围背景并加细白分割线。 用法：`./ffpreset_27_vertical_9x16_blurred_pillarbox.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Vertical 9:16 Blurred-Pillarbox Auto-Reframer' (ffpreset_27_vertical_9x16_blurred_pillarbox.sh): Auto-reframes horizontal or square footage into 1080x1920 9:16 vertical format over a darkened Gaussian-blurred ambient pillar backdrop. Usage: ./ffpreset_27_vertical_9x16_blurred_pillarbox.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（split, scale, crop, setsar, gblur, eq, vignette, pad, overlay, format），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, OUT_W, OUT_H, BG_BLUR, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「9:16竖屏毛玻璃自适应重构」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["竖屏适配", "毛玻璃背景", "命令行滤镜", "社媒交付"],
+  "scene_tags": ["横转竖交付", "短视频二创", "影视解说", "9:16竖屏", "横转竖", "自适应构图", "vertical-9x16", "blurred-pillarbox", "auto-reframe", "shorts"],
+  "genre_fit": ["抖音短视频", "微信视频号", "小红书"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_27_vertical_9x16_blurred_pillarbox.sh' input.mp4 output.mp4  # ./ffpreset_27_vertical_9x16_blurred_pillarbox.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1948,
+    "line_count": 45,
+    "description": "Vertical 9:16 Blurred-Pillarbox Auto-Reframer (9:16竖屏毛玻璃自适应重构)",
+    "cli_usage": "./ffpreset_27_vertical_9x16_blurred_pillarbox.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "OUT_W", "OUT_H", "BG_BLUR", "CRF"],
+    "ffmpeg_filters": ["split", "scale", "crop", "setsar", "gblur", "eq", "vignette", "pad", "overlay", "format"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

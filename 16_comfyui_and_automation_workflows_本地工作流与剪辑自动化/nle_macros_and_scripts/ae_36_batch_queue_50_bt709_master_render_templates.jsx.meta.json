@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_36_batch_queue_50_bt709_master_render_templates",
+  "file_name": "ae_36_batch_queue_50_bt709_master_render_templates.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_36_batch_queue_50_bt709_master_render_templates.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_36_batch_queue_50_bt709_master_render_templates.jsx`（严格 ES3/ES5）：读取 50_ 平台发布规范 JSON，将项目面板选中的全部合成（或当前合成）批量加入 AE Render Queue、自动匹配高质量 ProRes/Lossless 输出模板与规范命名，并在输出目录旁落盘配套 FFmpeg H.264 High yuv420p BT.709 TV Range + EBU R128 响度母带批处理脚本。",
+  "summary_en": "Adobe After Effects ExtendScript (strict ES3/ES5) reading category 50_ publish profiles to batch-queue selected compositions into the AE Render Queue with standardized BT.709 mezzanine naming and auto-generate a co-located FFmpeg H.264 High yuv420p BT.709 TV + EBU R128 mastering shell script.",
+  "ai_director_notes_zh": "采用影视后期标准「AE 渲染高质量 Mezzanine .mov → FFmpeg 严控 libx264 High BT.709 TV Range +faststart + loudnorm」两段式闭环，彻底规避部分平台直出色彩偏灰或响度超标问题。",
+  "when_to_use_zh": "短剧多集、AB 版广告变体或多平台成片需要一次性批量排队渲染并严格满足 50_ 色彩/响度质检矩阵时运行。",
+  "avoid_when_zh": "运行本脚本前请确保 AE 首选项「允许脚本写入文件和访问网络」已开启，以便在目标目录生成 .sh 配套转码脚本。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["批量交付", "广电合规", "BT.709标准", "母带闭环"],
+  "scene_tags": [
+    "AE渲染队列",
+    "多集批导",
+    "响度母带脚本",
+    "AE脚本",
+    "After Effects",
+    "ExtendScript",
+    "50_批量渲染队列",
+    "BT.709母版",
+    "FFmpeg响度脚本",
+    "多合成批导",
+    "batch render queue",
+    "BT.709 TV range",
+    "category 50 delivery"
+  ],
+  "genre_fit": ["短剧批量出片", "多平台矩阵分发", "商业广告交付", "后期工业化"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_36_batch_queue_50_bt709_master_render_templates.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6153,
+    "line_count": 161,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+    "functions": ["parseJsonSafe", "readTextFile", "pickBestOutputTemplate", "collectTargetComps", "sanitizeName", "batchQueueBt709Masters"]
+  }
+}

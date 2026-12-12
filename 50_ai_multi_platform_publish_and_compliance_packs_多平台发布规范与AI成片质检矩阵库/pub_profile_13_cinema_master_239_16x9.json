@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "pub_profile_13_cinema_master_239_16x9",
+  "platform": "cinema_master",
+  "platform_zh": "院线感宽银幕母版",
+  "title_zh": "2.39:1 宽银幕遮幅 16:9 电影母版交付档",
+  "title_en": "2.39:1 Scope-in-16:9 Cinema Master Delivery",
+  "use_case_zh": "影展放映样片、长片预告、宽银幕质感母版",
+  "use_case_en": "Festival screeners, trailers and scope-look masters",
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9"
+  },
+  "fps": 24,
+  "fps_mode": "cfr",
+  "container": "mp4",
+  "faststart": true,
+  "codec": "h264",
+  "encoder": "libx264",
+  "codec_profile": "high",
+  "codec_level": "4.2",
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_trc": "bt709",
+  "color_range": "tv",
+  "rate_control": {
+    "mode": "crf_capped_vbv",
+    "crf": 16,
+    "preset": "slower"
+  },
+  "target_video_bitrate_kbps": 20000,
+  "maxrate_kbps": 30000,
+  "bufsize_kbps": 60000,
+  "gop": {
+    "keyint_frames": 48,
+    "min_keyint_frames": 24,
+    "keyint_sec": 2.0,
+    "closed_gop": true,
+    "bframes": 2
+  },
+  "audio_codec": "aac",
+  "audio_profile": "LC",
+  "audio_sr_hz": 48000,
+  "audio_channels": 2,
+  "audio_bitrate_kbps": 320,
+  "target_lufs": -23.0,
+  "lufs_tolerance_lu": 0.5,
+  "true_peak_dbtp": -1.0,
+  "lra_max_lu": 18,
+  "min_duration_sec": 3,
+  "max_duration_sec": 10800,
+  "max_file_size_mb": 65536,
+  "active_image_bbox_px": [
+    0,
+    138,
+    1920,
+    804
+  ],
+  "ui_safe_bbox_px": [
+    96,
+    186,
+    1728,
+    708
+  ],
+  "ui_danger_zones_px": [
+    {
+      "label": "matte_top",
+      "bbox": [
+        0,
+        0,
+        1920,
+        138
+      ]
+    },
+    {
+      "label": "matte_bottom",
+      "bbox": [
+        0,
+        942,
+        1920,
+        138
+      ]
+    }
+  ],
+  "safezone_guide_assets": [
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_16_宽银幕235比1遮幅与构图安全线_Scope235Guide_16x9.png"
+  ],
+  "cover_spec": {
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "format": "jpg",
+    "max_kb": 2048,
+    "title_safe_bbox_px": [
+      96,
+      186,
+      1728,
+      708
+    ],
+    "secondary_crops": [],
+    "frame_template_assets": [
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_15_院线电影宽银幕双黑边质感框_CinemaLetterbox_16x9.png"
+    ],
+    "min_title_px": 48
+  },
+  "subtitle_policy": {
+    "preferred": "soft_srt_plus_optional_hard",
+    "font_px": 48,
+    "max_chars_per_line_zh": 22,
+    "max_lines": 2,
+    "baseline_y_px": 1010,
+    "outline_px": 3,
+    "notes_zh": "字幕放在下遮幅黑边内（y≈1010），不压画面有效区。"
+  },
+  "title_spec": {
+    "max_chars_zh": 80,
+    "max_chars_en": 100,
+    "max_hashtags": 0,
+    "recommended_chars_zh": 20
+  },
+  "chapter_spec": {
+    "supported": true,
+    "format": "MM:SS Title",
+    "first_timestamp": "00:00",
+    "min_chapters": 3,
+    "min_chapter_sec": 10,
+    "notes_zh": "YouTube 章节规则：首条必须 00:00、至少 3 条、每段 ≥10 秒，写在简介里。"
+  },
+  "qc_thresholds": {
+    "bitrate_ceiling_kbps": 40500,
+    "bitrate_floor_kbps": 5000,
+    "fps_tolerance": 0.02,
+    "max_keyint_sec": 2.15,
+    "require_faststart": true,
+    "require_bt709_tv": true,
+    "reject_full_range_yuvj": true
+  },
+  "compliance": {
+    "contains_people_allowed": false,
+    "contains_vocals_in_library_assets": false,
+    "zero_copyright_audio_required": true,
+    "no_fake_brand_or_efficacy_claims": true,
+    "ai_generated_label_required": true
+  },
+  "ffmpeg_args": [
+    "-c:v",
+    "libx264",
+    "-profile:v",
+    "high",
+    "-level:v",
+    "4.2",
+    "-preset",
+    "slower",
+    "-crf",
+    "16",
+    "-maxrate",
+    "30000k",
+    "-bufsize",
+    "60000k",
+    "-g",
+    "48",
+    "-keyint_min",
+    "24",
+    "-bf",
+    "2",
+    "-flags",
+    "+cgop",
+    "-pix_fmt",
+    "yuv420p",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-colorspace",
+    "bt709",
+    "-color_range",
+    "tv",
+    "-r",
+    "24",
+    "-fps_mode",
+    "cfr",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "320k",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    "-movflags",
+    "+faststart"
+  ],
+  "ffmpeg_vf_reference": "scale=1920:804:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:804,pad=1920:1080:0:138:black,setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+  "ffmpeg_af_single_pass_reference": "loudnorm=I=-23.0:TP=-1.0:LRA=18,aresample=48000",
+  "ffmpeg_cmd_example": "/opt/homebrew/bin/ffmpeg -y -i master.mp4 -vf \"scale=1920:804:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:804,pad=1920:1080:0:138:black,setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709\" -af \"loudnorm=I=-23.0:TP=-1.0:LRA=18,aresample=48000\" -c:v libx264 -profile:v high -level:v 4.2 -preset slower -crf 16 -maxrate 30000k -bufsize 60000k -g 48 -keyint_min 24 -bf 2 -flags +cgop -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -r 24 -fps_mode cfr -c:a aac -b:a 320k -ar 48000 -ac 2 -movflags +faststart out_cinema_master_239_16x9.mp4",
+  "notes_zh": "有效画面 1920x804 居中，上下各 138px 黑边；EBU R128 -23 LUFS / -1 dBTP 广播母版，平台版由转码器重新归一。",
+  "notes_en": "Active picture 1920x804 centred with 138 px mattes; EBU R128 -23 LUFS master, platform versions re-normalised.",
+  "disclaimer_zh": "平台规则动态调整：本档为本库内部交付基线（2026-12 复核），上传前以平台官方创作者后台实时说明为准；本文件不代表任何平台官方背书。",
+  "disclaimer_en": "House delivery baseline (reviewed 2026-12). Platform rules change; always confirm in the official creator console. Not endorsed by any platform."
+}

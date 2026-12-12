@@ -1,0 +1,157 @@
+{
+  "last_node_id": 11,
+  "last_link_id": 13,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [40, 80],
+      "size": [340, 98],
+      "properties": {"Node name for S&R": "CheckpointLoaderSimple"},
+      "widgets_values": ["sd_xl_base_1.0.safetensors"],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0},
+        {"name": "CLIP", "type": "CLIP", "links": [2, 3], "slot_index": 1},
+        {"name": "VAE", "type": "VAE", "links": [4], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "SeamlessTile",
+      "pos": [430, 80],
+      "size": [270, 106],
+      "title": "UNet 循环卷积无缝平铺补丁 (XY Both)",
+      "properties": {"Node name for S&R": "SeamlessTile"},
+      "inputs": [{"name": "model", "type": "MODEL", "link": 1}],
+      "widgets_values": ["enable", "both", false],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "CLIPTextEncode",
+      "pos": [430, 220],
+      "size": [420, 130],
+      "title": "无接缝纸张纤维/材质正向描述（顶视均光）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 2}],
+      "widgets_values": ["Orthographic top-down seamless tileable texture of handmade antique Xuan rice paper with subtle raw mulberry plant fibers and warm neutral ivory mineral grain, completely flat even diffuse illumination, zero directional shadows, zero vignette, zero perspective, strictly no objects, no text, no people."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [6], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [430, 385],
+      "size": [420, 95],
+      "title": "负向过滤（零接缝/零暗角/零物体）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["seam line, border, frame, vignette, spotlight, harsh shadow, folds, creases, stains, text, calligraphy, watermark, logo, people, animals"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "EmptyLatentImage",
+      "pos": [430, 515],
+      "size": [260, 106],
+      "widgets_values": [1024, 1024, 1],
+      "properties": {"Node name for S&R": "EmptyLatentImage"},
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "KSampler",
+      "pos": [900, 80],
+      "size": [320, 262],
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 5},
+        {"name": "positive", "type": "CONDITIONING", "link": 6},
+        {"name": "negative", "type": "CONDITIONING", "link": 7},
+        {"name": "latent_image", "type": "LATENT", "link": 8}
+      ],
+      "widgets_values": [20491822, "randomize", 26, 6.0, "dpmpp_2m", "karras", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "CircularVAEDecode",
+      "pos": [1260, 80],
+      "size": [260, 82],
+      "title": "CircularVAEDecode 消除边界解码接缝",
+      "properties": {"Node name for S&R": "CircularVAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 9},
+        {"name": "vae", "type": "VAE", "link": 4}
+      ],
+      "widgets_values": ["enable"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "ImageScaleBy",
+      "pos": [1560, 80],
+      "size": [250, 82],
+      "title": "无损 Lanczos 2x 放大至 2048x2048",
+      "properties": {"Node name for S&R": "ImageScaleBy"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 10}],
+      "widgets_values": ["lanczos", 2.0],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [11, 12], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "SaveImage",
+      "pos": [1860, 80],
+      "size": [300, 260],
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 11}],
+      "widgets_values": ["mac_mps_seamless_paper_grain_2k"]
+    },
+    {
+      "id": 10,
+      "type": "ImageRoll",
+      "pos": [1560, 220],
+      "size": [250, 106],
+      "title": "半幅平移 50% (1024,1024) 接缝自检",
+      "properties": {"Node name for S&R": "ImageRoll"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 12}],
+      "widgets_values": [1024, 1024],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "PreviewImage",
+      "pos": [1860, 380],
+      "size": [300, 240],
+      "title": "十字中线零接缝验收预览",
+      "properties": {"Node name for S&R": "PreviewImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 13}]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"],
+    [2, 1, 1, 3, 0, "CLIP"],
+    [3, 1, 1, 4, 0, "CLIP"],
+    [4, 1, 2, 7, 1, "VAE"],
+    [5, 2, 0, 6, 0, "MODEL"],
+    [6, 3, 0, 6, 1, "CONDITIONING"],
+    [7, 4, 0, 6, 2, "CONDITIONING"],
+    [8, 5, 0, 6, 3, "LATENT"],
+    [9, 6, 0, 7, 0, "LATENT"],
+    [10, 7, 0, 8, 0, "IMAGE"],
+    [11, 8, 0, 9, 0, "IMAGE"],
+    [12, 8, 0, 10, 0, "IMAGE"],
+    [13, 10, 0, 11, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_20 Mac Apple Silicon (MPS) 无缝平铺材质与纸纹颗粒生成器（CircularVAEDecode）",
+      "bounding": [20, 20, 2170, 630],
+      "color": "#7c5836"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Combines circular convolution patching (SeamlessTile) with CircularVAEDecode and an automated 50% ImageRoll verification branch to generate 100% seamless 2K paper-grain and texture overlays (10_ companion) on MPS."
+  },
+  "version": 0.4
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_62",
+  "file_name": "ffpreset_62_dualpass_r128_voice_bed_mix.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_62_dualpass_r128_voice_bed_mix.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「双遍线性 EBU R128 -14 LUFS 旁白配乐混音母带」（ffpreset_62_dualpass_r128_voice_bed_mix.sh）：真双遍线性 EBU R128 响度母带脚本：支持叠加背景音乐轨做 1000–3500Hz 人声槽挖空与侧链闪避，第一遍 JSON 测量、第二遍 linear=true 精确归至 -14 LUFS / -1.5 dBTP。 用法：`./ffpreset_62_dualpass_r128_voice_bed_mix.sh <input.mp4> [bed_audio.wav] <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Dual-Pass EBU R128 -14 LUFS Voice + Music Bed Master' (ffpreset_62_dualpass_r128_voice_bed_mix.sh): True two-pass linear EBU R128 mastering pipeline mixing optional voice-pocket EQ'd & ducked music bed, measuring pass-1 JSON stats, and normalizing pass-2 linearly to -14 LUFS / -1.5 dBTP. Usage: ./ffpreset_62_dualpass_r128_voice_bed_mix.sh <input.mp4> [bed_audio.wav] <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 macOS FFmpeg 9.0.1 滤镜链（scale, setsar, aformat, highpass, asplit, equalizer, volume, sidechaincompress, amix, loudnorm, alimiter, setparams, format），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, PYTHON_BIN, TARGET_I, TARGET_TP, TARGET_LRA, BED_DB, POCKET_DB, CRF），已实测通过并输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「双遍线性 EBU R128 -14 LUFS 旁白配乐混音母带」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["广播规范", "通透清晰", "母带精修"],
+  "scene_tags": ["口播成片母带", "配乐混音定版", "平台合规发布", "双遍响度", "EBU R128", "人声槽混音", "侧链闪避", "dualpass-loudnorm", "ebu-r128", "voice-bed-mix", "sidechain-duck"],
+  "genre_fit": ["口播自媒体", "纪录片", "全题材母带"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_62_dualpass_r128_voice_bed_mix.sh' # ./ffpreset_62_dualpass_r128_voice_bed_mix.sh <input.mp4> [bed_audio.wav] <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3961,
+    "line_count": 87,
+    "description": "Dual-Pass EBU R128 -14 LUFS Voice + Music Bed Master (双遍线性 EBU R128 -14 LUFS 旁白配乐混音母带)",
+    "cli_usage": "./ffpreset_62_dualpass_r128_voice_bed_mix.sh <input.mp4> [bed_audio.wav] <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "PYTHON_BIN", "TARGET_I", "TARGET_TP", "TARGET_LRA", "BED_DB", "POCKET_DB", "CRF"],
+    "ffmpeg_filters": [
+      "scale",
+      "setsar",
+      "aformat",
+      "highpass",
+      "asplit",
+      "equalizer",
+      "volume",
+      "sidechaincompress",
+      "amix",
+      "loudnorm",
+      "alimiter",
+      "setparams",
+      "format"
+    ],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

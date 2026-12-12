@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_40_json",
+  "file_name": "preset_40_慢电影诗意留白衬线_16x9.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_40_慢电影诗意留白衬线_16x9.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「慢电影诗意留白衬线字幕（16:9 横屏）」（slug: slow_cinema_poetic_serif），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'slow_cinema_poetic_serif' (Slow-Cinema Poetic Whitespace Serif Subtitle (16:9)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_40_慢电影诗意留白衬线_16x9.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "适配文艺长镜头、影展美学与东方诗意散文影像 16:9 横屏，宣纸米白细宋体配 160px 大留白边距与 460ms 呼吸式慢融淡入。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["影展诗意", "东方留白", "静谧呼吸", "慢镜散文"],
+  "scene_tags": ["样式规范", "16:9", "slow_cinema_poetic_serif"],
+  "genre_fit": ["文艺慢电影", "影展短片", "散文影像", "东方意境"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_40_慢电影诗意留白衬线_16x9.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1633,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "慢电影诗意留白衬线字幕（16:9 横屏）",
+    "preset_id": "preset_40",
+    "slug": "slow_cinema_poetic_serif",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "typography": {
+      "font_primary": "Songti SC",
+      "font_fallbacks": ["STSong", "Hiragino Sans GB", "Georgia"],
+      "font_size_px": 42,
+      "sub_font_size_px": 28,
+      "bold": false,
+      "letter_spacing_px": 9
+    },
+    "colors": {
+      "primary_hex": "#EFECE4",
+      "secondary_hex": "#C6C1B5",
+      "outline_hex": "#181A18A8",
+      "shadow_hex": "#0D0F0E70"
+    },
+    "recommended_genres": ["文艺慢电影", "影展短片", "散文影像", "东方意境"]
+  }
+}

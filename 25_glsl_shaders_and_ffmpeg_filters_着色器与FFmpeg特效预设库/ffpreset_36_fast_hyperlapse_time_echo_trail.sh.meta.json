@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_36",
+  "file_name": "ffpreset_36_fast_hyperlapse_time_echo_trail.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_36_fast_hyperlapse_time_echo_trail.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「高速延时残影拖尾」（ffpreset_36_fast_hyperlapse_time_echo_trail.sh）：先以 5 帧指数加权 tmix 融合光轨拖影再执行高速倍速压缩，让车流、云海与城市夜景化作丝滑长曝光延时。 用法：`./ffpreset_36_fast_hyperlapse_time_echo_trail.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Fast-Forward Hyperlapse Time-Echo Trail' (ffpreset_36_fast_hyperlapse_time_echo_trail.sh): Hyperlapse acceleration fusing 5 exponentially weighted tmix frames prior to PTS speedup for silky long-exposure light-trail motion. Usage: ./ffpreset_36_fast_hyperlapse_time_echo_trail.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, tmix, setpts, fps, eq, format, atempo），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, FFPROBE_BIN, SPEED_X, ECHO_FRAMES, OUT_FPS, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「高速延时残影拖尾」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["高速延时", "流光残影", "命令行滤镜", "都市动感"],
+  "scene_tags": ["城市车流", "云海延时", "快进转场", "时间残影", "tmix拖影", "长曝光", "hyperlapse", "time-echo", "tmix", "motion-trail"],
+  "genre_fit": ["城市宣传", "延时摄影", "动感Vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_36_fast_hyperlapse_time_echo_trail.sh' input.mp4 output.mp4  # ./ffpreset_36_fast_hyperlapse_time_echo_trail.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2336,
+    "line_count": 54,
+    "description": "Fast-Forward Hyperlapse Time-Echo Trail (高速延时残影拖尾)",
+    "cli_usage": "./ffpreset_36_fast_hyperlapse_time_echo_trail.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "FFPROBE_BIN", "SPEED_X", "ECHO_FRAMES", "OUT_FPS", "CRF"],
+    "ffmpeg_filters": ["scale", "tmix", "setpts", "fps", "eq", "format", "atempo"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

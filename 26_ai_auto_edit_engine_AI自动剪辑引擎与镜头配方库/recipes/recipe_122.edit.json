@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_122_bright_daylight_drama_9x16",
+  "title_zh": "高明度白昼都市情感剧连贯序列（9:16）",
+  "title_en": "High-Key Bright Daylight Urban Drama Sequence (9:16)",
+  "genre": "emotional_drama_9x16",
+  "description_zh": "高明度白昼都市治愈短剧配方：串联 room_02 明朗日光VIP病房双机位、room_04 阳光挑高客厅与 bright_01 日光玻璃花房，配奶油轻调色、自然玻璃花房底噪与 28_ 治愈人声槽混音。",
+  "description_en": "High-key bright daylight drama sequence combining room_02 sunlit VIP ward, room_04 sunlit living loft, and bright_01 glass conservatory with warm healing voice-pocket BGM.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_15_高调清新奶油治愈风_CreamyBrightClean.cube",
+    "intensity": 0.3
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_02_bright_vip_hospital_ward_a1_wide_9x16.png",
+      "duration": 3.2,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.07,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.3
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_02_bright_vip_hospital_ward_a2_ots_focus_9x16.png",
+      "duration": 3.1,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.06,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.3
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_04_sunlit_minimalist_living_loft_a1_wide_9x16.png",
+      "duration": 3.2,
+      "ken_burns": "pan_left",
+      "zoom_amount": 0.07,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.3
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "01_images_图片素材/bright_daylight_sets_高明度白昼生活与商业实景/bright_01_sunlit_glass_conservatory_greenhouse_9x16.png",
+      "duration": 3.4,
+      "ken_burns": "zoom_out",
+      "zoom_amount": 0.08
+    }
+  ],
+  "overlays": [],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_09_治愈自然纪录人声槽混音_HealingNatureDocVoiceBed_60s.wav",
+      "gain_db": -3.5,
+      "loop": true,
+      "fade_in": 0.25,
+      "fade_out": 0.5
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_23_botanical_glasshouse_morning_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.25,
+      "fade_out": 0.5
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_47_玻璃窗扣咔嗒滑开_GlassWindowLatchClickSlide.wav",
+        "at": 2.9,
+        "align_peak": false,
+        "gain_db": -7.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_31_陶瓷咖啡匙搅拌轻碰_CeramicCoffeeSpoonStirClink.wav",
+        "at": 6.0,
+        "align_peak": false,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_32_治愈系手写感柔光淡入_9x16.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 2.95,
+        "style": "Main",
+        "text": "清晨阳光穿过明亮VIP病房"
+      },
+      {
+        "start": 3.2,
+        "end": 5.8,
+        "style": "Main",
+        "text": "同机位暖调正反打温柔苏醒"
+      },
+      {
+        "start": 6.05,
+        "end": 8.75,
+        "style": "Main",
+        "text": "归家后阳光铺满极简挑高客厅"
+      },
+      {
+        "start": 9.0,
+        "end": 11.65,
+        "style": "Accent",
+        "text": "玻璃花房里的白昼治愈重逢"
+      }
+    ]
+  }
+}

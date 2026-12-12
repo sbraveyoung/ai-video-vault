@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_25_md",
+  "file_name": "pub_guide_25_tiktok_global_loudness_caption_safe_margin_audit.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_25_tiktok_global_loudness_caption_safe_margin_audit.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "TikTok 全球多语种响度与字幕安全边界审计规范：Shop/Anchor 扩展雷区 [64,270,796,1050] 安全窗、西/德/日/阿语膨胀断行与 2x2 可视化叠框审计。",
+  "summary_en": "TikTok global loudness & multilingual caption safe-margin audit SOP: Shop/Anchor danger zones, ES/DE/JA/AR text expansion limits, and 2x2 visual overlay audit.",
+  "ai_director_notes_zh": "核心章节：1. 全球多端 UI 遮挡动态膨胀地图 / Global UI Overlay Expansion Map（1080×1920） / 2. 多语种字幕文本膨胀与断行约束 / Multilingual Text Expansion Matrix / 3. TikTok 全球音频响度与编码合规 / Global Loudness & Codec Guardrails / 4. 全球多语种安全区可视化叠框质检脚本 / Visual Safe-Margin Overlay Audit / 生成 2x2 TikTok 全球安全区可视化审计图（不改动原视频）。含具体参数表、可直接执行的 FFmpeg/Python CLI 命令、验收清单与排坑指引，可与同目录 pub_profile_*.json 及 4 个自动化 CLI 配套调用。",
+  "when_to_use_zh": "面向海外多语种 TikTok 矩阵分发，核查字幕越界、RTL 塑形与 −14 LUFS 全球合规时查阅。",
+  "avoid_when_zh": "本文件为发布与质检规范手册，不含媒体素材；各平台后台规则会动态调整，上传前请以官方实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["TikTok出海", "多语种字幕", "安全区审计"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_25_tiktok_global_loudness_caption_safe_margin_audit.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6598,
+    "line_count": 82,
+    "char_count": 3959,
+    "heading_count": 10,
+    "title": "Pub Guide 25 — TikTok 全球多语种响度与字幕安全边界审计规范",
+    "top_headings": [
+      "Pub Guide 25 — TikTok 全球多语种响度与字幕安全边界审计规范",
+      "TikTok Global Loudness & Multilingual Caption Safe-Margin Audit SOP",
+      "1. 全球多端 UI 遮挡动态膨胀地图 / Global UI Overlay Expansion Map（1080×1920）",
+      "2. 多语种字幕文本膨胀与断行约束 / Multilingual Text Expansion Matrix",
+      "3. TikTok 全球音频响度与编码合规 / Global Loudness & Codec Guardrails",
+      "4. 全球多语种安全区可视化叠框质检脚本 / Visual Safe-Margin Overlay Audit",
+      "生成 2x2 TikTok 全球安全区可视化审计图（不改动原视频）",
+      "5. 多地区元数据与 AI 披露合规 / Regional Metadata & Disclosure"
+    ],
+    "table_rows": 12,
+    "code_blocks": 2,
+    "language": "zh-Hans+en"
+  }
+}

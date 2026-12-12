@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080x1920p30" frameDuration="100/3000s" width="1080" height="1920" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="cal_06_竖屏手机屏幕色彩与安全区校准卡_VerticalCal_1080x1920.png" start="0s" duration="6000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/cal_06_竖屏手机屏幕色彩与安全区校准卡_VerticalCal_1080x1920.png"/>
+    </asset>
+    <asset id="r3" name="broll_01_日照金山云海流光空镜_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r4" name="broll_03_蔚蓝海岸悬崖白浪海风_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_03_蔚蓝海岸悬崖白浪海风_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r5" name="broll_05_大漠孤烟金色沙丘流火_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_05_大漠孤烟金色沙丘流火_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r6" name="bumper_02_黑金流光高奢章节卡_BlackGoldChapter_9x16_4s.mp4" start="0s" duration="12000/3000s" hasVideo="1" format="r1" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_02_黑金流光高奢章节卡_BlackGoldChapter_9x16_4s.mp4"/>
+    </asset>
+    <asset id="r7" name="cover_01_古风鎏金印章竖版边框_AncientGoldSeal_9x16.png" start="0s" duration="9000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_01_古风鎏金印章竖版边框_AncientGoldSeal_9x16.png"/>
+    </asset>
+    <asset id="r8" name="rig_01_竖屏上下双拼霓虹流光框_Vert2PanelNeonSplit_9x16_4s.webm" start="0s" duration="12000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_01_竖屏上下双拼霓虹流光框_Vert2PanelNeonSplit_9x16_4s.webm"/>
+    </asset>
+    <asset id="r9" name="mix_10_高奢商业广告人声槽混音_LuxuryCommercialVoiceBed_60s.wav" start="0s" duration="180000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_10_高奢商业广告人声槽混音_LuxuryCommercialVoiceBed_60s.wav"/>
+    </asset>
+    <asset id="r10" name="mnemonic_05_极简硅晶钟琴琶音_MinimalSiliconBellArpeggio.wav" start="0s" duration="9000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_05_极简硅晶钟琴琶音_MinimalSiliconBellArpeggio.wav"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="NLE_46_MultiPlatform50SafeEndcard9x16">
+      <project name="NLE_46_竖屏多平台50安全区校验与双窗片尾交付时间线_9x16">
+        <sequence format="r1" duration="72000/3000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip name="QC00_VerticalSafeCalSlate_2s" ref="r2" offset="0s" duration="6000/3000s" start="0s" role="video.qc.leader">
+              <marker start="0s" duration="100/3000s" value="QC_50_DOUYIN_CHANNELS_SAFEZONE_SLATE"/>
+            </asset-clip>
+            <asset-clip name="Main01_AlpineCoverPreview_6s" ref="r3" offset="6000/3000s" duration="18000/3000s" start="0s" role="video.program">
+              <marker start="0s" duration="100/3000s" value="COVER_21_THUMBNAIL_HOLD_FRAME"/>
+              <asset-clip name="CoverFrame_GoldSeal_3s" ref="r7" lane="2" offset="0s" duration="9000/3000s" start="0s" role="video.cover"/>
+              <asset-clip name="LuxuryCommercial_VoiceBed_22s" ref="r9" lane="-1" offset="0s" duration="66000/3000s" start="0s" role="music.voicebed">
+                <adjust-volume amount="0dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Main02_CoastSplitShowcase_6s" ref="r4" offset="24000/3000s" duration="18000/3000s" start="0s" role="video.program">
+              <marker start="0s" duration="100/3000s" value="PIP_29_VERT_2PANEL_SPLIT"/>
+              <asset-clip name="SplitRig_Vert2Panel_4s" ref="r8" lane="2" offset="3000/3000s" duration="12000/3000s" start="0s" role="video.split"/>
+            </asset-clip>
+            <asset-clip name="Main03_DesertGoldenFinale_6s" ref="r5" offset="42000/3000s" duration="18000/3000s" start="0s" role="video.program">
+              <marker start="0s" duration="100/3000s" value="QC_50_FINAL_LOUDNESS_MINUS14LUFS"/>
+            </asset-clip>
+            <asset-clip name="Outro04_BlackGoldChapterCard_4s" ref="r6" offset="60000/3000s" duration="12000/3000s" start="0s" role="video.endcard">
+              <marker start="0s" duration="100/3000s" value="OUTRO_20S_SONIC_BELL_RESOLVE"/>
+              <asset-clip name="SonicLogo_SiliconBellArpeggio" ref="r10" lane="-2" offset="1500/3000s" duration="9000/3000s" start="0s" role="effects.sonic">
+                <adjust-volume amount="-8dB"/>
+              </asset-clip>
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

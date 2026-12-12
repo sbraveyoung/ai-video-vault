@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "26_ai_timeline_renderer",
+  "file_name": "ai_timeline_renderer.py",
+  "relative_path": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py",
+  "category": "26_ai_auto_edit_engine",
+  "subcategory": "engine_cli_scripts",
+  "asset_type": "python_cli_engine",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "声明式 JSON-to-MP4 全自动 AI 剪辑渲染引擎，读取 .edit.json 与各素材侧车 .meta.json，自动执行多镜组装、Ken Burns、3D LUT、Screen/Alpha/LumaMatte 合成、前景配音/4轨混音闪避、ASS 字幕、-14 LUFS 母带输出，并自动生成渲染溯源回执 <out>.receipt.json 与可选视觉抽帧质检。",
+  "summary_en": "Turnkey declarative JSON-to-MP4 AI auto-edit engine reading .edit.json and sibling .meta.json sidecars for multi-shot assembly, LUTs, VFX/transitions, voiceover + 4-track ducked audio, ASS burn-in, BT.709/-14 LUFS mastering, provenance receipts (<out>.receipt.json), and optional visual frame inspection.",
+  "ai_director_notes_zh": "将编排好的 .edit.json 直接交由本脚本输出成片；支持 --dry-run 快速校验全部素材路径与滤镜图。",
+  "when_to_use_zh": "在自动化选片检索、构建 .edit.json 剪辑工程与一键渲染成片流程中直接调用。",
+  "avoid_when_zh": "请勿作为媒体轨道直接输入 FFmpeg；应通过 Python CLI 或模块接口调用。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化引擎", "工程工具", "高效精准"],
+  "scene_tags": ["AI剪辑管线", "自动检索", "声明式渲染"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "ai_pipeline"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_01.edit.json --out out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 36492,
+    "line_count": 866,
+    "top_level_classes": [],
+    "top_level_functions": [
+      "_default_repo_root",
+      "_is_inside_numbered_category",
+      "_sha256_file",
+      "_sha256_head64k",
+      "_infer_license_tier",
+      "_build_asset_provenance_record",
+      "_run_visual_inspection",
+      "_esc_filter_path",
+      "_ken_burns_filter",
+      "_apply_lut_chain",
+      "_append_overlay_stage",
+      "render_timeline",
+      "main"
+    ],
+    "cli_flags": ["--dry-run", "--ffmpeg", "--inspect-frames", "--no-receipt", "--out", "--receipt-out", "--root", "--timeline"],
+    "doc_summary": "Turnkey Declarative JSON-to-MP4 AI Auto-Edit Engine."
+  }
+}

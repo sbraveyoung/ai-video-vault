@@ -1,0 +1,54 @@
+{
+	Tools = ordered() {
+		DualToneDuotoneStylizer = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "LumaExtract", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "DuoGrade", Source = "ColorRanges", Name = "Tone Range" },
+				Input2 = InstanceInput { SourceOp = "ShadowTint", Source = "TopLeftRed", Name = "Shadow Red", Default = 0.06 },
+				Input3 = InstanceInput { SourceOp = "ShadowTint", Source = "TopLeftBlue", Name = "Shadow Blue", Default = 0.22 },
+				Input4 = InstanceInput { SourceOp = "DuoMix", Source = "Blend", Name = "Duotone Intensity", Default = 0.85 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "DuoMix", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				LumaExtract = ColorCorrector {
+					Inputs = {
+						WheelSaturation1 = Input { Value = 0.0 },
+						MasterRGBContrast = Input { Value = 1.18 },
+					},
+				},
+				ShadowTint = Background {
+					Inputs = {
+						Width = Input { Value = 1920 },
+						Height = Input { Value = 1080 },
+						TopLeftRed = Input { Value = 0.06 },
+						TopLeftGreen = Input { Value = 0.14 },
+						TopLeftBlue = Input { Value = 0.22 },
+					},
+				},
+				DuoGrade = ColorGain {
+					Inputs = {
+						Input = Input { SourceOp = "LumaExtract", Source = "Output" },
+						GainRed = Input { Value = 1.18 },
+						GainGreen = Input { Value = 0.88 },
+						GainBlue = Input { Value = 0.56 },
+						LiftRed = Input { Value = 0.04 },
+						LiftGreen = Input { Value = 0.10 },
+						LiftBlue = Input { Value = 0.16 },
+					},
+				},
+				DuoMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "ShadowTint", Source = "Output" },
+						Foreground = Input { SourceOp = "DuoGrade", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.85 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "DualToneDuotoneStylizer",
+}

@@ -1,0 +1,84 @@
+{
+	Tools = ordered() {
+		GlassSplitScreen = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "SplitMerge",
+					Source = "Background",
+					Name = "Left / Top Media",
+				},
+				MainInput2 = InstanceInput {
+					SourceOp = "RightCrop",
+					Source = "Input",
+					Name = "Right / Bottom Media",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "RightMask",
+					Source = "Width",
+					Name = "Split Ratio",
+					Default = 0.5,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "DividerMask",
+					Source = "Width",
+					Name = "Hairline Divider Width",
+					Default = 0.003,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "MergeDivider",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				RightMask = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.75, 0.5 } },
+						Width = Input { Value = 0.5 },
+						Height = Input { Value = 1.0 },
+						SoftEdge = Input { Value = 0.0 },
+					},
+				},
+				RightCrop = Transform {
+					Inputs = {
+						EffectMask = Input { SourceOp = "RightMask", Source = "Mask" },
+						Size = Input { Value = 1.0 },
+					},
+				},
+				SplitMerge = Merge {
+					Inputs = {
+						Foreground = Input { SourceOp = "RightCrop", Source = "Output" },
+					},
+				},
+				DividerMask = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 0.003 },
+						Height = Input { Value = 1.0 },
+						SoftEdge = Input { Value = 0.001 },
+					},
+				},
+				GlassDivider = Background {
+					Inputs = {
+						Width = Input { Value = 1920 },
+						Height = Input { Value = 1080 },
+						TopLeftRed = Input { Value = 0.94 },
+						TopLeftGreen = Input { Value = 0.91 },
+						TopLeftBlue = Input { Value = 0.84 },
+						TopLeftAlpha = Input { Value = 0.88 },
+						EffectMask = Input { SourceOp = "DividerMask", Source = "Mask" },
+					},
+				},
+				MergeDivider = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "SplitMerge", Source = "Output" },
+						Foreground = Input { SourceOp = "GlassDivider", Source = "Output" },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "GlassSplitScreen",
+}

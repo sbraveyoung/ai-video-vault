@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_133",
+  "file_name": "studio_133_historical_timeline_scrubber_studio.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_133_historical_timeline_scrubber_studio.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线历史编年时间轴推演工作室《Studio 133 · 历史与纪录片动态编年时间轴推演工作室 (横竖屏 / JSON / WebM) · Historical Timeline Scrubber Studio》：支持 16:9 横向卷轴与 9:16 竖向流式双视角自动镜头推进，内置全球算力、电影技术史、丝路航海、桥梁建筑 4 套可实时编辑 JSON 里程碑数据，以及博物暗金、典籍羊皮纸、科技遥测、透明叠层 4 套视觉主题，支持一键导出动态 WebM、PNG 与里程碑 JSON。",
+  "summary_en": "Zero-CDN offline historical timeline studio (Studio 133 · Historical Timeline Scrubber Studio): Animated horizontal 16:9 and vertical 9:16 documentary milestone scrubber featuring live-editable JSON milestone datasets, smooth camera tracking, 4 visual themes (Museum Gold, Parchment, Telemetry, Transparent Alpha), and WebM/PNG/JSON export.",
+  "ai_director_notes_zh": "内置 6 个画幅/主题/JSON 编辑控件及 8 个操作按钮，直接修改左侧 JSON 即可实时预览任意年份与事件节点平滑滑入中央焦点，大幅省去在 AE 中手工 K 帧排布编年史字幕卡片的时间。",
+  "when_to_use_zh": "制作历史纪录片、科技编年史、企业发展历程或行业大事记科普视频，需要顺滑推进的年份里程碑动态时间轴时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出 WebM/PNG/JSON，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["历史编年轴", "纪录片推演", "零CDN离线"],
+  "scene_tags": ["横竖屏时间轴", "JSON里程碑卡片", "平滑镜头推轨"],
+  "genre_fit": ["历史人文纪录片", "科技发展科普", "商业品牌大事记"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_133_historical_timeline_scrubber_studio.html' locally to edit milestone JSON and export 16:9 or 9:16 animated timeline WebM/PNG."
+  },
+  "measured_tech": {
+    "file_size_bytes": 14831,
+    "line_count": 217,
+    "html_title": "Studio 133 · 历史与纪录片动态编年时间轴推演工作室 (横竖屏 / JSON / WebM) · Historical Timeline Scrubber Studio",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 6,
+    "button_count": 8,
+    "sample_buttons": ["⏸ 暂停推演", "● 录制编年动画 WebM", "⬇ 导出当前帧 PNG", "⬇ 导出里程碑 JSON", "全球算力与芯片演进", "电影工业技术百年"],
+    "export_capabilities": ["16:9 / 9:16 Animated Timeline WebM", "High-Res Milestone Frame PNG", "Editable Milestones JSON"]
+  }
+}

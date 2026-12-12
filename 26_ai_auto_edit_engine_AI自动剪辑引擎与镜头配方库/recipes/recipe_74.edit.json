@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_74_film_halation_cinema_aesthetics_16x9",
+  "title_zh": "35mm胶片绯红光晕院线电影美学配方（16:9）",
+  "title_en": "35mm Crimson Halation & Anamorphic Cinema Aesthetics (16:9)",
+  "genre": "cinema_aesthetics_16x9",
+  "description_zh": "Wave 2-7 全链路长片展示配方「胶片红光晕电影美学」（16:9，约 22.30s），联动年代/日常实景、微距线索、黄金三秒片头、帧级音画转场、动态分屏遮罩、HUD/栏目包装、四轨分轨配乐、匹配空间底噪与道具拟音。",
+  "description_en": "Wave 2-7 long-form showcase recipe '35mm Crimson Halation & Anamorphic Cinema Aesthetics (16:9)' (16:9, ~22.30s) combining drama sets, macro clue inserts, 3s hook openers, AV transitions, animated luma mattes, broadcast lower-thirds, 4-stem score/voice-pocket mixes, matched roomtones, and prop foley.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_129_微距悬疑烛光暗暖调_MacroMysteryCandlelight.cube",
+    "intensity": 0.66
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_22_胶片场记闪光快门定格_FilmShutterSnap_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_232_复古35毫米电影胶片卷轴特写_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_20_上下弹性电影宽银幕开合遮罩_ElasticCinemaBandOpen_16x9_4s.mp4",
+        "duration": 1.1
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_14_gilded_vintage_opera_theater_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_12_candlelit_gothic_cathedral_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "08_broll_videos_动态自然空镜视频/broll_193_大理石碎裂红酒杯特写_16x9_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "08_broll_videos_动态自然空镜视频/broll_199_壁炉暗红余烬星火特写_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "shot_7",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_20_横屏黑金双推荐窗高奢片尾_DualEndcardGold_16x9_4.5s.mp4",
+      "duration": 3.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_12_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 2.9,
+      "end": 19.2,
+      "opacity": 0.48,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_06_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 22.3,
+      "opacity": 0.28,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_01_16mm电影取景器十字准星_Cinema16mmViewfinder_16x9.webm",
+      "mode": "auto",
+      "start": 2.9,
+      "end": 9.8,
+      "opacity": 0.82,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_16_奢华香槟金细线底板_LuxuryChampagnePlate_16x9.webm",
+      "mode": "auto",
+      "start": 6.5,
+      "end": 10.5,
+      "opacity": 0.94
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_16_熔岩余烬灼光框底板_MoltenEmberFrame_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 13.8,
+      "end": 17.8,
+      "opacity": 0.72
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_12_院线239圆角放映机遮幅_Cinema239RoundedMask_16x9.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 22.3,
+      "opacity": 0.95,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 4.0,
+          "end": 8.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_15_crystal_banquet_hall_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 22.3
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 22.3
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_63_复古35毫米胶片机启动_Vintage35mmFilmProjectorStart.wav",
+        "at": 1.6,
+        "align_peak": false,
+        "gain_db": -8.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_28_木质火柴划燃起火_WoodenMatchStrikeIgnite.wav",
+        "at": 9.2,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_23_水晶红酒杯戏剧碎裂_CrystalWineglassShatter.wav",
+        "at": 13.4,
+        "align_peak": true,
+        "gain_db": -7.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_34_壁炉炭火噼啪爆裂_FireplaceEmberPopSizzle.wav",
+        "at": 16.0,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav",
+        "at": "cut:6",
+        "align_peak": true,
+        "gain_db": -8.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_25_奢品极简衬线大片_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 2.8,
+        "style": "Main",
+        "text": "500T 银盐颗粒 · 绯红高光晕影"
+      },
+      {
+        "start": 0.4,
+        "end": 2.8,
+        "style": "Sub",
+        "text": "500T Tungsten Grain & Crimson Halation"
+      },
+      {
+        "start": 3.6,
+        "end": 8.2,
+        "style": "Main",
+        "text": "35mm 卷轴转动 · 鎏金歌剧院幕启"
+      },
+      {
+        "start": 9.8,
+        "end": 13.2,
+        "style": "Main",
+        "text": "烛火哥特穹顶 · 戏剧张力凝聚"
+      },
+      {
+        "start": 13.8,
+        "end": 18.2,
+        "style": "Main",
+        "text": "碎裂红酒杯与壁炉余烬 · 2.39:1 银幕诗学"
+      },
+      {
+        "start": 19.2,
+        "end": 22.2,
+        "style": "Main",
+        "text": "CINEMA ARCHIVE · 典藏视听范本"
+      }
+    ]
+  }
+}

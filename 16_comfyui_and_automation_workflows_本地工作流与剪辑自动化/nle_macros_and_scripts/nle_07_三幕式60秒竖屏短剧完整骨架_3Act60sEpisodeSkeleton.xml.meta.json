@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_nle_07_60_3act60sepisodeskeleton_xml_d9ff",
+  "file_name": "nle_07_三幕式60秒竖屏短剧完整骨架_3Act60sEpisodeSkeleton.xml",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/nle_07_三幕式60秒竖屏短剧完整骨架_3Act60sEpisodeSkeleton.xml",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "nle_xml_timeline",
+  "asset_type": "nle_timeline_xml",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "跨软件 NLE 时间线模板（xmeml v5）「NLE_07_三幕式60秒竖屏短剧完整骨架」，1080x1920 @ 30fps，总长 60.0s，含 2 视频轨/3 音频轨/19 片段占位。",
+  "summary_en": "Cross-NLE xmeml v5 timeline template 'NLE_07_三幕式60秒竖屏短剧完整骨架' (1080x1920 @ 30fps, 60.0s, 2V/3A tracks).",
+  "ai_director_notes_zh": "标准 XMEML v5 时间线骨架，可直接导入 Premiere Pro / DaVinci Resolve / Final Cut，替换占位素材即可复用整套节奏与轨道结构。",
+  "when_to_use_zh": "需要快速搭建「三幕式60秒竖屏短剧完整骨架」标准多轨剪辑工程、卡点蒙太奇或四轨母带总线时导入。",
+  "avoid_when_zh": "导入后需在 NLE 中重新链接实际媒体文件（Relink Media），切勿直接导出未替换的离线占位轨。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Import FCP7/XMEML timeline '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/nle_07_三幕式60秒竖屏短剧完整骨架_3Act60sEpisodeSkeleton.xml' into Premiere Pro / DaVinci Resolve (1080x1920 @ 30fps, 60.0s)"
+  },
+  "measured_tech": {
+    "file_size_bytes": 11873,
+    "xml_schema": "xmeml v5",
+    "sequence_name": "NLE_07_三幕式60秒竖屏短剧完整骨架",
+    "width": 1080,
+    "height": 1920,
+    "timebase_fps": 30,
+    "duration_frames": 1800,
+    "duration_sec": 60.0,
+    "video_tracks": 2,
+    "audio_tracks": 3,
+    "clip_items": 19
+  }
+}

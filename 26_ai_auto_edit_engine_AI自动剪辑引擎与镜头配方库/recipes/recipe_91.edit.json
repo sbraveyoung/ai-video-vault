@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_91_tang_silk_road_epic_doc_16x9",
+  "title_zh": "大唐丝路史诗纪录（16:9）",
+  "title_en": "Tang Dynasty Silk Road Epic Documentary (16:9)",
+  "genre": "historical_documentary_16x9",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「大唐丝路史诗纪录（16:9）」（16:9，约 14.93s），联动 19 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Tang Dynasty Silk Road Epic Documentary (16:9)' (16:9, ~14.93s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_17_大漠敦煌暖金赭石_DunhuangOchre.cube",
+    "intensity": 0.6
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_12_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_17_横屏仙侠玉光流云穿幕套件_JadeCloudFlash_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_11_tang_vermilion_throne_hall_16x9_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_02_中式雕花宫门对开_ChinesePalaceDoors_16x9.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_13_silk_road_desert_caravanserai_16x9_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_12_双开剧场幕布中心揭幕遮罩_DualCurtainTheaterReveal_16x9_4s.mp4",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_117_宽银幕235仙侠敦煌圣光史诗_16x9_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_14_横屏宽银幕史诗黑金片头卡_EpicGoldChapter_16x9_4.5s.mp4",
+      "duration": 4.0
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_06_墨金流光卷轴横幅底板_InkGoldShimmerBanner_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 0.3,
+      "end": 3.4,
+      "opacity": 0.78
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_04_历史时间轴脉冲标尺_TimelineScrubberRuler_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.4,
+      "opacity": 0.55
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_20_古风水墨卷轴字幕展开_AncientInkScrollUnfurl_16x9.webm",
+      "mode": "auto",
+      "start": 7.6,
+      "end": 11.6,
+      "opacity": 0.95
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_17_中式园林月亮门剪影前景_MoonGateSilhouette_16x9.png",
+      "mode": "auto",
+      "start": 11.0,
+      "end": 14.6,
+      "opacity": 0.75
+    },
+    {
+      "path": "10_textures_and_mattes_质感底纹与遮罩/tex_48_陈年宣纸天然细纤底纹_AgedXuanPaperFibers_16x9.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.93,
+      "opacity": 0.2,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_21_museum_marble_rotunda_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 14.93
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 14.93
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_58_古寺铜钟深沉悠鸣_TempleBronzeBellToll.wav",
+        "at": 3.2,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_57_雷鸣大木鼓单声重击_ThunderousWoodenDrumStrike.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_24_国风雷霆蓄势高潮_GuofengThunderBuildRiser_120bpm_8s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_56_石祭坛巨板沉重摩擦_StoneAltarSlabScrapeGrind.wav",
+        "at": 10.8,
+        "align_peak": false,
+        "gain_db": -10.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_23_青铜古寺晨钟泛音绽放_BronzeTempleBellHarmonicBloom.wav",
+        "at": 13.63,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.66,
+        "style": "Main",
+        "text": "泼墨开卷 · 大唐长安"
+      },
+      {
+        "start": 4.01,
+        "end": 7.27,
+        "style": "Main",
+        "text": "朱红宝殿 · 万国来朝"
+      },
+      {
+        "start": 7.62,
+        "end": 10.87,
+        "style": "Main",
+        "text": "大漠驿站 · 驼铃西去"
+      },
+      {
+        "start": 11.22,
+        "end": 14.48,
+        "style": "Main",
+        "text": "敦煌圣光 · 丝路千年"
+      }
+    ]
+  }
+}

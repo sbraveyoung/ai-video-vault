@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_132",
+  "file_name": "studio_132_macro_dust_and_tyndall_rays_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_132_macro_dust_and_tyndall_rays_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl2_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 体积光与浮尘香烟叠层室《Studio 132 · WebGL2 丁达尔体积光束 / 浮尘微粒与袅袅香烟叠层室 (screen_blend WebM) · Macro Dust & Tyndall Rays WebGL2》：基于 GLSL ES 3.00 在严格纯黑底（0.000 零抬黑）上实时合成倾斜丁达尔体积光柱、三层景深微距漂浮散景微尘与上升扭曲香烟轻缕，提供古寺午后、静室青烟、悬疑冷蓝光束、剧场追光 4 组预设，支持直出 screen_blend WebM 与 PNG。",
+  "summary_en": "Zero-CDN offline WebGL2 volumetric overlay studio (Studio 132 · Macro Dust & Tyndall Rays WebGL2): GLSL ES 3.00 synthesis of volumetric Tyndall light shafts, multi-depth bokeh floating dust motes, and rising incense smoke wisps over a strict pure-black floor ready for RGB screen_blend WebM/PNG compositing.",
+  "ai_director_notes_zh": "内置 8 个光学与烟尘控件及 7 个操作按钮，边缘自动羽化至纯黑，在 FFmpeg format=gbrp screen_blend 或剪映/PR 滤色模式下叠加到室内、古建、静物或悬疑镜头上即刻大幅提升空间空气感。",
+  "when_to_use_zh": "需要给偏平的静帧空镜或暗调场景快速叠加自定义角度与色温的丁达尔光束、微距悬浮光尘或轻柔香烟雾气时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出 WebM/PNG，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["丁达尔体积光", "微距浮尘", "香烟轻缕"],
+  "scene_tags": ["纯黑screen_blend叠层", "WebGL2体积雾光", "空气感氛围层"],
+  "genre_fit": ["国风禅意", "悬疑暗房", "电影情绪氛围"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_132_macro_dust_and_tyndall_rays_webgl2.html' locally to export pure-black screen_blend Tyndall rays, dust motes, and smoke wisps WebM/PNG."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12276,
+    "line_count": 205,
+    "html_title": "Studio 132 · WebGL2 丁达尔体积光束 / 浮尘微粒与袅袅香烟叠层室 (screen_blend WebM) · Macro Dust & Tyndall Rays WebGL2",
+    "render_engine": "WebGL2 (GLSL ES 3.00)",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 7,
+    "sample_buttons": ["⏸ 暂停漂浮", "⬇ 导出黑底叠层 PNG", "● 录制 6s 光尘 WebM", "古寺午后金光浮尘", "静室青烟袅袅微光", "悬疑冷蓝斜射光束"],
+    "export_capabilities": ["6.0s Pure-Black screen_blend Volumetric WebM", "Pure-Black Optical Overlay PNG"]
+  }
+}

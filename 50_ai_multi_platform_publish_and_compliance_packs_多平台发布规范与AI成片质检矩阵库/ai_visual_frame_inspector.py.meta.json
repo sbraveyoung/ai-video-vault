@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_visual_frame_inspector",
+  "file_name": "ai_visual_frame_inspector.py",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/ai_visual_frame_inspector.py",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "视觉抽帧缩略图墙与防遮挡质检工具 CLI：通过 FFmpeg 抽取最多 9 帧代表画面（优先读取 .edit.json / .receipt.json 镜头中点，否则等距抽帧），用 Pillow + NumPy 执行高光过曝/滤色裁切检测、内段死黑帧检测、平台 UI 危险区与 27_ 关键线索道具中心区防遮挡检测、镜头间亮度连续性检测，并生成带安全区虚线框标注的 3x3 Contact Sheet PNG。",
+  "summary_en": "Visual frame contact-sheet and anti-occlusion inspector CLI: extracts up to 9 representative frames via FFmpeg and runs 4 deterministic Pillow + NumPy checks (highlight clipping, dead-black interior frames, platform UI danger-zone and 27_ story-clue prop occlusion, cut-to-cut luma continuity) plus an annotated 3x3 Contact Sheet PNG.",
+  "ai_director_notes_zh": "核心函数：inspect_video_frames, parse_args, main；CLI 参数：--profile, --timeline, --receipt, --contact-sheet-out, --max-frames, --out, --quiet。可独立执行，也可由 ai_prepublish_qc_gate.py --visual-inspect 与 ai_timeline_renderer.py --inspect-frames 自动调用。",
+  "when_to_use_zh": "成片渲染后或发布前需要做像素级过曝、死黑帧、字幕/贴片遮挡平台按钮或 27_ 道具特写中心、以及 3x3 缩略图人工快速复核时使用。",
+  "avoid_when_zh": "请勿作为媒体轨道直接输入 FFmpeg；若需写入 Contact Sheet PNG 请将输出目录指向仓库 01_–50_ 以外路径以维持 1:1 侧车配对。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "视觉质检", "防遮挡审计"],
+  "scene_tags": ["多平台发布", "成片质检", "缩略图墙", "安全区校验"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号", "知识中视频", "YouTube"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/ai_visual_frame_inspector.py' --help  # Key flags: --profile --timeline --receipt --contact-sheet-out --max-frames --out --quiet"
+  },
+  "measured_tech": {
+    "file_size_bytes": 28754,
+    "line_count": 615,
+    "docstring_summary": "Visual Frame Contact-Sheet & Anti-Occlusion Inspector (category 50).",
+    "cli_flags": ["--profile", "--timeline", "--receipt", "--contact-sheet-out", "--max-frames", "--out", "--quiet"],
+    "top_functions": [
+      "_bin",
+      "_default_repo_root",
+      "_resolve_path",
+      "_load_json",
+      "_probe_video",
+      "_shot_windows",
+      "_plan_timestamps",
+      "_rect_intersection",
+      "_time_overlaps",
+      "_resolve_zones",
+      "_parse_ass_minimal",
+      "_subtitle_boxes",
+      "_overlay_boxes",
+      "_pick_font",
+      "_dashed_rect",
+      "_render_contact_sheet",
+      "inspect_video_frames",
+      "parse_args",
+      "main"
+    ],
+    "executable": true,
+    "interpreter": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python",
+    "exit_codes": {
+      "0": "success/PASS or WARN",
+      "1": "input or tool error",
+      "2": "visual QC FAIL"
+    }
+  }
+}

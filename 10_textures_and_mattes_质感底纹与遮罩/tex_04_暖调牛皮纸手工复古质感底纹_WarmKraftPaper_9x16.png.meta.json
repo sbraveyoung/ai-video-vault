@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_04_warmkraftpaper_9x16_png_c8f1",
+  "file_name": "tex_04_暖调牛皮纸手工复古质感底纹_WarmKraftPaper_9x16.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_04_暖调牛皮纸手工复古质感底纹_WarmKraftPaper_9x16.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "material_surface_texture",
+  "asset_type": "image_texture",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）高清 PNG「暖调牛皮纸手工复古质感底纹」，推荐合成模式 multiply_blend，实测平均亮度 0.63，主色调 #C8A878, #B88868, #987858。",
+  "summary_en": "1080x1920 (9:16) PNG texture/matte (Warm Kraft Paper); recommended compositing mode: multiply_blend, measured mean luma 0.63.",
+  "ai_director_notes_zh": "分辨率 1080x1920（9:16），无透明通道（RGB），需通过 multiply_blend 通道混合接入时间线；无缝或静帧循环均可直接 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "适合以正片叠底（Multiply）或柔光模式为标题卡、古风画卷或图文底层增添「暖调牛皮纸手工复古质感底纹」真实纸面/石材肌理。",
+  "avoid_when_zh": "极暗夜景镜头叠加正片叠底会进一步压暗细节，夜景场景建议改用 overlay 且不透明度 <= 0.25。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "texture_overlay",
+  "mood_tags": ["质感肌理", "电影感", "复古胶片", "叙事张力", "温暖", "治愈"],
+  "scene_tags": ["院线片头", "回忆闪回", "情绪空镜", "自然风光", "日常叙事"],
+  "genre_fit": ["影视混剪", "微电影", "文艺Vlog", "旅拍Vlog", "治愈短片", "生活方式"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "multiply_blend",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -loop 1 -i '10_textures_and_mattes_质感底纹与遮罩/tex_04_暖调牛皮纸手工复古质感底纹_WarmKraftPaper_9x16.png' -filter_complex \"[1:v]scale=iw:ih[ov];[0:v][ov]blend=all_mode=multiply:all_opacity=0.35:shortest=1\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2137175,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#C8A878", "#B88868", "#987858"],
+    "mean_luma": 0.6327
+  }
+}

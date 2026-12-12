@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_39",
+  "file_name": "ffpreset_39_underwater_emerald_caustic_shift.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_39_underwater_emerald_caustic_shift.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「深海翡翠焦散水下色调」（ffpreset_39_underwater_emerald_caustic_shift.sh）：模拟水下红光吸收衰减定律：压低红波段并凸显翡翠青绿色彩，叠加柔和水下散射微光与深海四周暗角。 用法：`./ffpreset_39_underwater_emerald_caustic_shift.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Underwater Emerald Caustic Color Shift' (ffpreset_39_underwater_emerald_caustic_shift.sh): Physically inspired underwater color grade attenuating red wavelengths into luminous emerald-teal with screen-blended aqua scatter haze and vignette. Usage: ./ffpreset_39_underwater_emerald_caustic_shift.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, format, split, colorchannelmixer, curves, colorbalance, blend, gblur, eq, vignette），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, DEPTH_STR, HAZE_OPACITY, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「深海翡翠焦散水下色调」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["深海静谧", "翡翠水下", "命令行滤镜", "奇幻自然"],
+  "scene_tags": ["潜水空镜", "水下氛围化", "奇幻蓝绿调色", "水下色调", "翡翠青绿", "红光衰减", "深海氛围", "underwater", "emerald", "caustic-shift", "aqua-grade"],
+  "genre_fit": ["自然纪录片", "奇幻短片", "创意MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_39_underwater_emerald_caustic_shift.sh' input.mp4 output.mp4  # ./ffpreset_39_underwater_emerald_caustic_shift.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2193,
+    "line_count": 46,
+    "description": "Underwater Emerald Caustic Color Shift (深海翡翠焦散水下色调)",
+    "cli_usage": "./ffpreset_39_underwater_emerald_caustic_shift.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "DEPTH_STR", "HAZE_OPACITY", "CRF"],
+    "ffmpeg_filters": ["scale", "format", "split", "colorchannelmixer", "curves", "colorbalance", "blend", "gblur", "eq", "vignette"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

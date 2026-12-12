@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_38_heartbeatdoublepulsezoomrig",
+  "file_name": "fusion_38_动态心跳双脉冲缩放支架_HeartbeatDoublePulseZoomRig.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_38_动态心跳双脉冲缩放支架_HeartbeatDoublePulseZoomRig.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 心理压迫运镜宏 `HeartbeatDoublePulseZoomRig`（「动态心跳双脉冲缩放支架」）：基于双高斯心音包络表达式驱动“咚-咚”二连推镜缩放、周边径向冲击模糊与隧道暗红暗角收缩。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'HeartbeatDoublePulseZoomRig' driven by a dual-Gaussian lub-dub cardiac expression synchronizing zoom pulses, peripheral radial blur, contrast spikes, and contracting tunnel vignette.",
+  "ai_director_notes_zh": "默认 30 帧循环（60 BPM 心率），双高斯峰值位于每周期第 4 帧（主心音）与第 11 帧（副心音），Edges=Mirror 彻底消除缩放边缘黑边；配合 33_/riser_13 暗夜心跳攀升音效张力翻倍。",
+  "when_to_use_zh": "法庭宣判倒计时、惊悚揭秘前 3 秒、倒计时危机或关键物证特写镜头营造窒息紧迫感时使用。",
+  "avoid_when_zh": "单次持续使用建议不超过 6 秒，长时间高频脉冲缩放易引起观众视觉疲劳。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["窒息悬疑", "心跳压迫", "危机倒计时", "高能张力"],
+  "scene_tags": [
+    "宣判时刻",
+    "物证凝视",
+    "反转前奏",
+    "惊悚氛围",
+    "心跳双脉冲",
+    "紧张缩放",
+    "隧道暗角",
+    "悬疑运镜",
+    "32_运镜联动",
+    "达芬奇宏",
+    "heartbeat double pulse",
+    "suspense zoom rig",
+    "tunnel vignette",
+    "radial motion pulse",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["悬疑短剧", "律政惊悚", "密室探案", "预告片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_38_动态心跳双脉冲缩放支架_HeartbeatDoublePulseZoomRig.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'HeartbeatDoublePulseZoomRig'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4214,
+    "line_count": 106,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "HeartbeatDoublePulseZoomRig",
+    "exposed_parameters": [
+      "Pulse Cycle Frames (30=60bpm)",
+      "Base Scale Anchor",
+      "Zoom Focal Pivot",
+      "Peripheral Tunnel Softness",
+      "Tunnel Vignette Intensity",
+      "Edge Motion Pulse Blur"
+    ],
+    "internal_nodes": [
+      "PulseInPipe",
+      "PulseDriverScale",
+      "CenterProtectMask",
+      "PeripheralRadialBlur",
+      "PulseTensionGrade",
+      "VignettePressure",
+      "CrimsonNoirVignette",
+      "PulseDarkVignetteComp"
+    ]
+  }
+}

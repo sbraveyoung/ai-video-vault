@@ -1,0 +1,58 @@
+{
+  "preset_id": "preset_08",
+  "name": "通用 FFmpeg 一键烧录 ASS 字幕 + 3D LUT + 滤色 VFX + 立体声混流配方",
+  "output_standard": {
+    "video_codec": "libx264",
+    "profile": "high",
+    "pixel_format": "yuv420p",
+    "color_space": "bt709",
+    "crf": 18,
+    "movflags": "+faststart",
+    "audio_codec": "aac",
+    "audio_bitrate": "192k",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "loudness_target_lufs": -14.0
+  },
+  "recipes": [
+    {
+      "id": "recipe_1_broll_lut_ass",
+      "title": "竖屏 9:16 空镜 + .cube LUT + ASS 动效字幕 + BGM/环境音混流",
+      "inputs": {
+        "video": "08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4",
+        "lut": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_31_青橙好莱坞重度电影_HollywoodHeavyTealOrange.cube",
+        "ass": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_01_抖音高能爆款黄白粗体描边_9x16.ass",
+        "bgm": "02_audio_音频素材/bgm_背景音乐/bgm_06_宏大史诗航拍弦乐战鼓_110bpm_16s.wav"
+      },
+      "filter_complex_video": "[0:v]lut3d='<LUT_PATH>',ass='<ASS_PATH>',format=yuv420p[vout]",
+      "filter_complex_audio": "[0:a]volume=0.55[amb];[1:a]atrim=0:6,afade=t=in:st=0:d=0.4,afade=t=out:st=5.2:d=0.8,volume=0.35[bgm];[amb][bgm]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[aout]"
+    },
+    {
+      "id": "recipe_2_still_kenburns_screen_vfx",
+      "title": "高清静图空镜 Ken Burns 缓推 + 黑底滤色 VFX + LUT + 环境音",
+      "inputs": {
+        "image": "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_72_仙侠云海浮峰飞瀑亭台_9x16.png",
+        "vfx_black_bg": "04_animations_动画特效/anim_02_流光金色粒子上升氛围_GoldenParticles_9x16_5s.mp4",
+        "lut": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_33_仙侠云海柔光青白_XianxiaEtherealCyanWhite.cube",
+        "ambience": "02_audio_音频素材/ambience_自然环境底噪/amb_06_高山峡谷凛冽寒风_10s.wav"
+      },
+      "filter_complex_video": "[0:v]scale=2160:3840,zoompan=z='1+0.08*on/180':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=180:s=1080x1920:fps=30,lut3d='<LUT_PATH>'[bg];[1:v]scale=1080:1920,loop=-1:size=150:start=0,trim=duration=6,setpts=PTS-STARTPTS[fx];[bg][fx]blend=all_mode=screen:all_opacity=0.75,format=yuv420p[vout]"
+    },
+    {
+      "id": "recipe_3_texture_grain_luma_matte",
+      "title": "35mm 胶片颗粒叠加（柔光）+ Luma Matte 亮度遮罩合成",
+      "inputs": {
+        "clip_a": "clip_a_16x9.mp4",
+        "grain_tex": "10_textures_and_mattes_质感底纹与遮罩/tex_01_35mm细腻电影胶片颗粒叠层_35mmFilmGrain_16x9.png",
+        "matte_png": "10_textures_and_mattes_质感底纹与遮罩/tex_11_水墨毛笔横向飞白展开遮罩_InkBrushHorizMatte_16x9.png"
+      },
+      "filter_complex_video": "[0:v][1:v]blend=all_mode=softlight:all_opacity=0.28[g];[2:v]format=gray[m];[g][m]alphamerge[masked]"
+    }
+  ],
+  "nle_quick_mapping": {
+    "CapCut_剪映": "文本 → 导入字幕（.srt），再按对应 preset_*.json 的字号、十六进制色值、描边宽度与安全区坐标一键套用",
+    "Premiere_Pro": "字幕面板导入 .srt，或使用 Essential Graphics 参照 preset_*.json 颜色/阴影/动画关键帧创建 .mogrt 模板",
+    "DaVinci_Resolve": "媒体池导入 .srt 拖入字幕轨，或在 Fusion Text+ 节点套用字体/字距/阴影色值",
+    "FFmpeg_CLI": "直接使用 `ass='<preset.ass>'` 过滤器硬烧录完整动效与样式（需含 libass 编译的 ffmpeg）"
+  }
+}

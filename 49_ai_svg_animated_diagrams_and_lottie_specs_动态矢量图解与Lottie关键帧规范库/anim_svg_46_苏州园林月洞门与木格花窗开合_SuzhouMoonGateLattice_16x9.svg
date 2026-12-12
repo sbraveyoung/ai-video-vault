@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Traditional Suzhou Moon-Gate and Sliding Timber Lattice Reveal (16x9)</title>
+  <defs>
+    <linearGradient id="wallWide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5F5F0" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#D6D3C9" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="tileWide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3F3F46"/>
+      <stop offset="100%" stop-color="#18181B"/>
+    </linearGradient>
+    <linearGradient id="timberW" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#78350F"/>
+      <stop offset="50%" stop-color="#451A03"/>
+      <stop offset="100%" stop-color="#271206"/>
+    </linearGradient>
+    <linearGradient id="yardDeep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="55%" stop-color="#1E3A3A"/>
+      <stop offset="100%" stop-color="#0B2222"/>
+    </linearGradient>
+    <radialGradient id="glowLanternW" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="48%" stop-color="#F59E0B" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#78350F" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="moonClipW">
+      <circle cx="960" cy="555" r="355"/>
+    </clipPath>
+    <filter id="goldBlurW" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Wide Suzhou Veranda Plaster Wall with Stepped Eaves -->
+  <path d="M90 190 H310 V135 H560 V95 H1360 V135 H1610 V190 H1830 V995 H90 Z" fill="url(#wallWide)" stroke="#57534E" stroke-width="5"/>
+  <path d="M74 190 H310 V135 H560 V95 H1360 V135 H1610 V190 H1846" fill="none" stroke="url(#tileWide)" stroke-width="22"/>
+
+  <!-- Flanking Octagonal Decorative Timber Lattice Windows (Left & Right) -->
+  <g transform="translate(335 555)">
+    <polygon points="0,-165 116,-116 165,0 116,116 0,165 -116,116 -165,0 -116,-116" fill="#132A2E" stroke="#27272A" stroke-width="14"/>
+    <g fill="none" stroke="#B45309" stroke-width="4.5">
+      <polygon points="0,-138 98,-98 138,0 98,98 0,138 -98,98 -138,0 -98,-98"/>
+      <path d="M-138 0 H138 M0 -138 V138 M-98 -98 L98 98 M98 -98 L-98 98"/>
+      <circle r="54" stroke="#D6A85C" stroke-width="3">
+        <animateTransform attributeName="transform" type="rotate" values="0;90;90;0;0" keyTimes="0;0.28;0.66;0.9;1" dur="10s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+  <g transform="translate(1585 555)">
+    <polygon points="0,-165 116,-116 165,0 116,116 0,165 -116,116 -165,0 -116,-116" fill="#132A2E" stroke="#27272A" stroke-width="14"/>
+    <g fill="none" stroke="#B45309" stroke-width="4.5">
+      <polygon points="0,-138 98,-98 138,0 98,98 0,138 -98,98 -138,0 -98,-98"/>
+      <path d="M-138 0 H138 M0 -138 V138 M-98 -98 L98 98 M98 -98 L-98 98"/>
+      <circle r="54" stroke="#D6A85C" stroke-width="3">
+        <animateTransform attributeName="transform" type="rotate" values="0;-90;-90;0;0" keyTimes="0;0.28;0.66;0.9;1" dur="10s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+
+  <!-- Central Circular Moon-Gate Courtyard Scene -->
+  <g clip-path="url(#moonClipW)">
+    <circle cx="960" cy="555" r="360" fill="url(#yardDeep)"/>
+    <!-- Nested Inner Archway Corridor -->
+    <circle cx="960" cy="555" r="245" fill="#132A2E" stroke="#94A3B8" stroke-width="6" opacity="0.72"/>
+    <circle cx="960" cy="555" r="145" fill="#0B1F22" stroke="#D6A85C" stroke-width="3" opacity="0.82">
+      <animate attributeName="r" values="138;154;138" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="960" cy="485" r="175" fill="url(#glowLanternW)">
+      <animate attributeName="opacity" values="0.45;0.95;0.45" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Water Courtyard Concentric Ripples -->
+    <g transform="translate(960 770)" fill="none" stroke="#5EEAD4" stroke-width="2.5">
+      <ellipse rx="50" ry="14"><animate attributeName="rx" values="40;220" dur="4.6s" repeatCount="indefinite"/><animate attributeName="ry" values="10;44" dur="4.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.85;0" dur="4.6s" repeatCount="indefinite"/></ellipse>
+      <ellipse rx="50" ry="14"><animate attributeName="rx" values="40;220" begin="2.3s" dur="4.6s" repeatCount="indefinite"/><animate attributeName="ry" values="10;44" begin="2.3s" dur="4.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.85;0" begin="2.3s" dur="4.6s" repeatCount="indefinite"/></ellipse>
+    </g>
+    <!-- Drifting Gold Geometric Motes -->
+    <g fill="#FDE68A" filter="url(#goldBlurW)">
+      <polygon points="0,-9 6,0 0,9 -6,0"><animateMotion path="M810 690 Q890 540 945 380" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.9;0" dur="7s" repeatCount="indefinite"/></polygon>
+      <polygon points="0,-8 5,0 0,8 -5,0"><animateMotion path="M1110 675 Q1030 530 980 370" begin="2.4s" dur="7.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.85;0" begin="2.4s" dur="7.4s" repeatCount="indefinite"/></polygon>
+    </g>
+
+    <!-- Left Sliding Walnut Lattice Screen Panel -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-320 0;-320 0;0 0;0 0" keyTimes="0;0.28;0.66;0.9;1" calcMode="spline" keySplines="0.45 0 0.25 1;0 0 1 1;0.45 0 0.25 1;0 0 1 1" dur="10s" repeatCount="indefinite"/>
+      <rect x="600" y="195" width="360" height="720" fill="#271206" fill-opacity="0.88" stroke="url(#timberW)" stroke-width="14"/>
+      <g fill="none" stroke="#B45309" stroke-width="5">
+        <rect x="628" y="225" width="304" height="660"/>
+        <path d="M628 360 H932 M628 555 H932 M628 750 H932 M780 225 V885"/>
+        <polygon points="780,260 885,360 780,460 675,360"/>
+        <polygon points="780,455 885,555 780,655 675,555"/>
+        <polygon points="780,650 885,750 780,850 675,750"/>
+      </g>
+      <circle cx="936" cy="555" r="14" fill="none" stroke="#F59E0B" stroke-width="5"/>
+    </g>
+
+    <!-- Right Sliding Walnut Lattice Screen Panel -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;320 0;320 0;0 0;0 0" keyTimes="0;0.28;0.66;0.9;1" calcMode="spline" keySplines="0.45 0 0.25 1;0 0 1 1;0.45 0 0.25 1;0 0 1 1" dur="10s" repeatCount="indefinite"/>
+      <rect x="960" y="195" width="360" height="720" fill="#271206" fill-opacity="0.88" stroke="url(#timberW)" stroke-width="14"/>
+      <g fill="none" stroke="#B45309" stroke-width="5">
+        <rect x="988" y="225" width="304" height="660"/>
+        <path d="M988 360 H1292 M988 555 H1292 M988 750 H1292 M1140 225 V885"/>
+        <polygon points="1140,260 1245,360 1140,460 1035,360"/>
+        <polygon points="1140,455 1245,555 1140,655 1035,555"/>
+        <polygon points="1140,650 1245,750 1140,850 1035,750"/>
+      </g>
+      <circle cx="984" cy="555" r="14" fill="none" stroke="#F59E0B" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- Circular Stone Moon-Gate Trim -->
+  <circle cx="960" cy="555" r="362" fill="none" stroke="#27272A" stroke-width="26"/>
+  <circle cx="960" cy="555" r="384" fill="none" stroke="#78716C" stroke-width="5"/>
+  <circle cx="960" cy="555" r="348" fill="none" stroke="#D6A85C" stroke-width="3"/>
+</svg>

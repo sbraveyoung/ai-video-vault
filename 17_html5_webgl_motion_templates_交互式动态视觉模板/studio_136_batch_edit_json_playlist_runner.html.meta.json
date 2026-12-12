@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_136",
+  "file_name": "studio_136_batch_edit_json_playlist_runner.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_136_batch_edit_json_playlist_runner.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线多集系列剧批量渲染调度台《Studio 136 · 多集 .edit.json 系列剧批量编排与壳脚本渲染调度台 (.sh / concat / JSON) · Batch Edit JSON Playlist Runner》：支持直接批量拖入 26_ 自动剪辑引擎的多个 .edit.json 配方文件，可视化排序、开关与单集时长预算，通过 Canvas2D 堆叠柱状图统计全季总时长、本机耗时与磁盘占用，一键生成调用 ai_timeline_renderer.py 与 FFmpeg BT.709 + EBU R128 合集拼接的可执行 .sh 批处理脚本、concat.txt 与片单 JSON。",
+  "summary_en": "Zero-CDN offline series batch-render scheduler (Studio 136 · Batch Edit JSON Playlist Runner): Multi-episode drag-and-drop .edit.json playlist sequencer with episode reordering, runtime/disk budget bar chart, optional --dry-run preflight, and 1-click export of executable ai_timeline_renderer.py batch .sh scripts, FFmpeg concat.txt, and playlist JSON.",
+  "ai_director_notes_zh": "内置 8 个管线路径与选项控件及 11 个操作按钮（含 5 集竖屏短剧、4 集横屏纪录片、横竖宣发矩阵 3 套预设），彻底自动化从单集配方到整季批量出片与总片合辑封装的最后一公里。",
+  "when_to_use_zh": "手头有多集 26_ .edit.json 时间线配方需要统一预算总时长、编排顺序并生成一键无人值守的批量渲染与合集拼接 Shell 脚本时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 .sh / concat.txt / JSON 产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["批量渲染调度", "系列剧编排", "零CDN离线"],
+  "scene_tags": ["edit.json片单管理", "总时长预算柱图", "Shell批处理脚本导出"],
+  "genre_fit": ["多集短剧量产", "纪录片系列季", "AI自动剪辑管线"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_136_batch_edit_json_playlist_runner.html' locally to sequence .edit.json recipes and export batch ai_timeline_renderer.py .sh + FFmpeg concat.txt."
+  },
+  "measured_tech": {
+    "file_size_bytes": 14735,
+    "line_count": 228,
+    "html_title": "Studio 136 · 多集 .edit.json 系列剧批量编排与壳脚本渲染调度台 (.sh / concat / JSON) · Batch Edit JSON Playlist Runner",
+    "render_engine": "HTML5 DOM + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 11,
+    "sample_buttons": ["+ 添加空剧集", "⬇ 导出批量渲染 .sh", "⬇ 导出 concat.txt", "⬇ 导出片单 JSON", "5集竖屏悬疑短剧", "4集横屏纪录片季"],
+    "export_capabilities": ["Executable Multi-Episode Batch Render .sh Script", "FFmpeg Demuxer concat.txt Manifest", "Series Playlist Blueprint JSON"]
+  }
+}

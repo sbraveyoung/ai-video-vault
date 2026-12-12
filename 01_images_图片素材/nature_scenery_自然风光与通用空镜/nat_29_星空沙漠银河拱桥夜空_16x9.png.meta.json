@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_nat_29",
+  "file_name": "nat_29_星空沙漠银河拱桥夜空_16x9.png",
+  "relative_path": "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_29_星空沙漠银河拱桥夜空_16x9.png",
+  "category": "01_images_图片素材",
+  "subcategory": "nature_scenery_自然风光与通用空镜",
+  "asset_type": "image_backdrop",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "高清无人物自然与氛围空镜底图「星空沙漠银河拱桥夜空」（1920x1080 / 16:9），实测中性自然色调、暗调低明度（平均亮度 48.3，主色 #2A2625/#1D120D/#484541）。适合宇宙科普、深度思考、睡前故事与片尾致谢背景。",
+  "summary_en": "Clean no-people 1920x1080 (16:9) establishing backdrop depicting Milky Way, starry night; neutral color balance, mean luma 48.3, dominant colors #2A2625/#1D120D/#484541.",
+  "ai_director_notes_zh": "定场空镜/I2V 首帧底图：建议以 1.0→1.10x 缓推 Ken Burns 动效生成 4–6s 动态镜头，搭配同类环境底噪与轻度 LUT 统一影调；暗调基底高对比度，非常适合直接叠加亮白或暖金字幕。",
+  "when_to_use_zh": "适合宇宙科普、深度思考、睡前故事与片尾致谢背景",
+  "avoid_when_zh": "严禁直接拉伸适配9:16 竖屏（需改选对应比例素材或等比中心裁切）；切勿在静止不加微动的情况下长时停留超过 3 秒以免显得呆板。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "establishing_shot",
+  "mood_tags": ["浩瀚深邃", "静谧深邃", "电影氛围", "高质构图", "情绪铺垫"],
+  "scene_tags": ["星空银河", "璀璨夜空", "定场空镜", "16:9底图", "I2V首帧"],
+  "genre_fit": ["wechat_mid_16x9", "bilibili_16x9", "youtube_16x9", "documentary_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 5 -i '01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_29_星空沙漠银河拱桥夜空_16x9.png' -vf \"scale=2208:1242,zoompan=z='min(zoom+0.0008,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1920x1080:fps=30,format=yuv420p\" -c:v libx264 -crf 18 out_clip.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3112336,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGB",
+    "dominant_hex_colors": ["#2A2625", "#1D120D", "#484541", "#72665B"],
+    "mean_luma": 48.3,
+    "color_temp_feel": "neutral"
+  }
+}

@@ -1,0 +1,106 @@
+{
+	Tools = ordered() {
+		HeartbeatDoublePulseZoomRig = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "PulseInPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "PulseDriverScale", Source = "Aspect", Name = "Pulse Cycle Frames (30=60bpm)", Default = 30.0 },
+				Input2 = InstanceInput { SourceOp = "PulseDriverScale", Source = "Size", Name = "Base Scale Anchor", Default = 1.03 },
+				Input3 = InstanceInput { SourceOp = "PulseDriverScale", Source = "Pivot", Name = "Zoom Focal Pivot", DefaultX = 0.5, DefaultY = 0.5 },
+				Input4 = InstanceInput { SourceOp = "VignettePressure", Source = "SoftEdge", Name = "Peripheral Tunnel Softness", Default = 0.34 },
+				Input5 = InstanceInput { SourceOp = "PulseDarkVignetteComp", Source = "Blend", Name = "Tunnel Vignette Intensity", Default = 0.55 },
+				Input6 = InstanceInput { SourceOp = "PeripheralRadialBlur", Source = "Length", Name = "Edge Motion Pulse Blur", Default = 0.03 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "PulseDarkVignetteComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				PulseInPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 110 } },
+				},
+				PulseDriverScale = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "PulseInPipe", Source = "Output" },
+						Edges = Input { Value = 3 },
+						Pivot = Input { Value = { 0.5, 0.5 } },
+						Aspect = Input { Value = 30.0 },
+						Size = Input {
+							Value = 1.03,
+							Expression = "1.03 + 0.055 * exp(-((time % 30) - 4)^2 / 3.2) + 0.038 * exp(-((time % 30) - 11)^2 / 2.6)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 310, 110 } },
+				},
+				CenterProtectMask = EllipseMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 0.64 },
+						Height = Input { Value = 0.64 },
+						SoftEdge = Input { Value = 0.25 },
+						Invert = Input { Value = 1 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 310, 290 } },
+				},
+				PeripheralRadialBlur = DirectionalBlur {
+					Inputs = {
+						Input = Input { SourceOp = "PulseDriverScale", Source = "Output" },
+						EffectMask = Input { SourceOp = "CenterProtectMask", Source = "Mask" },
+						Type = Input { Value = 2 },
+						Center = Input { Value = { 0.5, 0.5 } },
+						Length = Input {
+							Value = 0.03,
+							Expression = "0.045 * exp(-((time % 30) - 4)^2 / 3.2) + 0.03 * exp(-((time % 30) - 11)^2 / 2.6)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 570, 110 } },
+				},
+				PulseTensionGrade = ColorCorrector {
+					Inputs = {
+						Input = Input { SourceOp = "PeripheralRadialBlur", Source = "Output" },
+						MasterRGBContrast = Input {
+							Value = 1.08,
+							Expression = "1.05 + 0.14 * exp(-((time % 30) - 4)^2 / 3.2)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 820, 110 } },
+				},
+				VignettePressure = EllipseMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input {
+							Value = 0.88,
+							Expression = "0.92 - 0.12 * exp(-((time % 30) - 4)^2 / 3.5)",
+						},
+						Height = Input {
+							Value = 0.88,
+							Expression = "0.92 - 0.12 * exp(-((time % 30) - 4)^2 / 3.5)",
+						},
+						SoftEdge = Input { Value = 0.34 },
+						Invert = Input { Value = 1 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 820, 290 } },
+				},
+				CrimsonNoirVignette = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "VignettePressure", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.06 },
+						TopLeftGreen = Input { Value = 0.01 },
+						TopLeftBlue = Input { Value = 0.02 },
+						TopLeftAlpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1040, 290 } },
+				},
+				PulseDarkVignetteComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PulseTensionGrade", Source = "Output" },
+						Foreground = Input { SourceOp = "CrimsonNoirVignette", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Multiply" } },
+						Blend = Input { Value = 0.55 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1120, 110 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "HeartbeatDoublePulseZoomRig",
+}

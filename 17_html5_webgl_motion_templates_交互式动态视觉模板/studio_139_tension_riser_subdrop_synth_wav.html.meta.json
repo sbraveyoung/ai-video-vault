@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_139",
+  "file_name": "studio_139_tension_riser_subdrop_synth_wav.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_139_tension_riser_subdrop_synth_wav.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webaudio_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线电影情绪爬升与低频重击合成器《Studio 139 · 小节锁定电影情绪爬升与低频重击合成器 (48kHz WAV) · Tension Riser & Sub-Drop Synth WAV》：按工程 BPM 与 1/2/4 小节精准锁定谐波扫频爬升、倒放铙钹吸气、爆发前静音气口与 Sub-Drop 低频重击，实时显示精确 cutoff_peak_sec 秒数与 30/60fps 帧号，通过 OfflineAudioContext 离线渲染导出 48kHz 16-bit 立体声峰值归一化 WAV 与 Cue JSON。",
+  "summary_en": "Zero-CDN offline bar-locked cinematic tension riser and sub-drop synthesizer (Studio 139 · Tension Riser & Sub-Drop Synth WAV): BPM/bar-locked harmonic sweep, reverse cymbal air suckback, dramatic pre-impact breath gap, and sub-bass drop with exact cutoff_peak_sec and 30/60fps frame readouts plus 48kHz stereo PCM WAV and cue JSON export.",
+  "ai_director_notes_zh": "内置 10 个节拍与合成声部控件及 7 个操作按钮（含铜管低音重击、倒放铙钹吸气、赛博激光扫频、心跳+断崖静音 4 套预告预设），可直接为 33_ 情绪爬升套件按片子真实 BPM 定制对齐切点的重击音效。",
+  "when_to_use_zh": "短剧反转、预告片黑场切标题或高潮转场需要精准锁定工程 BPM 小节线的爬升+吸气+低频重击 WAV 音效，并读取确切 cutoff_peak_sec 对齐剪辑硬切点时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 48kHz WAV / JSON，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["情绪爬升", "倒放吸气", "低频重击Sub"],
+  "scene_tags": ["小节锁定BPM", "WebAudio离线合成", "33类目预告音效"],
+  "genre_fit": ["电影预告片", "悬疑短剧反转", "科技发布会高潮"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_139_tension_riser_subdrop_synth_wav.html' locally to render 48kHz stereo bar-locked riser + sub-drop WAV with exact cutoff_peak_sec."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13682,
+    "line_count": 148,
+    "html_title": "Studio 139 · 小节锁定电影情绪爬升与低频重击合成器 (48kHz WAV) · Tension Riser & Sub-Drop Synth WAV",
+    "render_engine": "WebAudio OfflineAudioContext + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 7,
+    "sample_buttons": ["▶ 试听合成", "⬇ 导出 48kHz WAV", "⬇ Cue JSON", "铜管低音重击", "倒放铙钹吸气", "赛博激光扫频"],
+    "export_capabilities": ["48kHz 16-bit Stereo Peak-Normalized WAV", "Peak-Aligned Cue Sheet JSON (cutoff_peak_sec)"]
+  }
+}

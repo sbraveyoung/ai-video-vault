@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_59_paper_boat_35mm_docu_16x9",
+  "title_zh": "暗水纸船与35mm胶片放映人文纪录（16:9）",
+  "title_en": 14.8,
+  "genre": "poetic_documentary_16x9",
+  "description_zh": "Wave 2/3 全新资产联动配方：暗水纸船与35mm胶片放映人文纪录（16:9），深度串联实景空镜(01_/08_)、线索特写(27_)、虚拟台面(19_)、帧级音画转场(31_)、光学取景(32_)、张力爬升与鼓组(33_)、胶片颗粒片门(34_)及动态字幕(12_)。",
+  "description_en": "Wave 2/3 showcase timeline '14.8' combining drama sets (01_/08_), clue inserts (27_), studio plates (19_), AV transitions (31_), lens FX/viewfinders (32_), tension risers/stems (33_), film grain/gates (34_), and kinetic subtitles (12_).",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_98_烟雨翠竹新中式水墨影调_MistyBambooInk.cube",
+    "intensity": 0.58
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_179_黄昏夕阳大学阶梯教室空镜_16x9_6s.mp4",
+      "duration": 3.9,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.6
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_21_museum_marble_rotunda_16x9.png",
+      "duration": 3.8,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_30_folded_paper_boat_dark_water_16x9.png",
+      "duration": 4.1,
+      "ken_burns": "zoom_out",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_17_横屏仙侠玉光流云穿幕套件_JadeCloudFlash_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_23_横屏悲情留白大提琴定版卡_TragicMinimalCard_16x9_4.5s.mp4",
+      "duration": 3.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_04_电影快门琥珀漏光带_CinemaShutterLeak_16x9.mp4",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.2,
+      "opacity": 0.44,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_05_纪录片极简REC取景边框_DocumentaryRECBorder_16x9.webm",
+      "mode": "auto",
+      "start": 0.4,
+      "end": 11.2,
+      "opacity": 0.76,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_20_变形宽银幕放映暖光频闪脉冲_AnamorphicProjectorFlicker_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.8,
+      "opacity": 0.4,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_14_复古幻灯片斜切卡纸画框_VintageSlideMount_16x9.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.8,
+      "opacity": 0.86,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_09_治愈自然纪录人声槽混音_HealingNatureDocVoiceBed_60s.wav",
+      "trim_start": 16.0,
+      "gain_db": -3.5,
+      "fade_in": 0.35,
+      "fade_out": 0.85,
+      "duck_windows": [
+        {
+          "start": 6.6,
+          "end": 10.4,
+          "duck_db": -3.5
+        }
+      ]
+    },
+    "sfx": [
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -10.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_26_中英双语双行科普_16x9.ass",
+    "lines": [
+      {
+        "start": 0.5,
+        "end": 3.4,
+        "style": "Main",
+        "text": "黄昏教室与博物馆穹顶的时光回声"
+      },
+      {
+        "start": 0.5,
+        "end": 3.4,
+        "style": "Sub",
+        "text": "Echoes of sunset classrooms & marble rotundas"
+      },
+      {
+        "start": 7.4,
+        "end": 11.0,
+        "style": "Main",
+        "text": "暗水上漂流的一叶纸船 · 35mm 暖光定格"
+      },
+      {
+        "start": 7.4,
+        "end": 11.0,
+        "style": "Sub",
+        "text": "A folded paper boat drifting in 35mm projector warmth"
+      }
+    ]
+  }
+}

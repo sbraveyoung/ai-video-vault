@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_113",
+  "file_name": "studio_113_liquid_silk_aurora_loop_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_113_liquid_silk_aurora_loop_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 动态背景工作室《Studio 113 · WebGL2 液态丝绸极光无缝循环背景生成器 (6.0s Loop WebM) · Liquid Silk Aurora Loop》：基于严格 2π 周期环面域扭曲着色器，确保首尾帧数学闭环无跳变（Δ=0.000），内置液态丝绸、熔金流光与深空星云 3 种拓扑和 6 套配色预设，支持 60fps 6.0s 无缝循环 WebM 与高清 PNG 导出。",
+  "summary_en": "Zero-CDN offline WebGL2 interactive studio (Studio 113 · WebGL2 液态丝绸极光无缝循环背景生成器 (6.0s Loop WebM) · Liquid Silk Aurora Loop): Real-time WebGL2 mathematically seamless 6.0s periodic liquid-silk, molten-gold, and cosmic-nebula motion-background generator with 3-stop palette controls, anti-banding dither, and 60fps loop WebM/PNG export.",
+  "ai_director_notes_zh": "内置 11 个调参控件与 10 个操作按钮（如：极光液态丝绸、熔金黑曜石流光、深空紫青星云、● 录制精准无缝循环 WebM），支持 16:9 与 9:16 双画幅及 4s/6s/8s 周期选择，可直接作为口播抠像或数据信息图铺底循环背景。",
+  "when_to_use_zh": "需要零跳变无缝循环的高级液态丝绸、熔金或星云动态背景铺底（适配 09_ 循环背景规范）时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["无缝循环", "液态丝绸极光", "零CDN离线"],
+  "scene_tags": ["动态铺底背景", "6秒严格闭环", "WebGL2流体光影"],
+  "genre_fit": ["口播抠像底图", "品牌发布会", "科技科普"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_113_liquid_silk_aurora_loop_webgl2.html' locally in Chrome/Safari to render mathematically seamless 6.0s WebM motion backgrounds and PNG stills."
+  },
+  "measured_tech": {
+    "file_size_bytes": 14459,
+    "line_count": 262,
+    "html_title": "Studio 113 · WebGL2 液态丝绸极光无缝循环背景生成器 (6.0s Loop WebM) · Liquid Silk Aurora Loop",
+    "render_engine": "WebGL2",
+    "zero_cdn_offline": true,
+    "control_input_count": 11,
+    "button_count": 10,
+    "sample_buttons": ["⏸ 暂停播放", "⬇ 导出高清 PNG", "● 录制精准无缝循环 WebM", "⬇ 导出材质参数 JSON", "极光液态丝绸", "熔金黑曜石流光"],
+    "export_capabilities": ["60fps Seamless 6.0s Loop WebM", "High-Res Backdrop PNG", "Shader Palette Preset JSON"]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_02_chromatic_aberration_glsl_7845",
+  "file_name": "shader_02_chromatic_aberration.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_02_chromatic_aberration.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL (300 es) 片元后处理着色器「SHADER_02: Radial Chromatic Aberration (镜头径向RGB色散色差) | Standard Uniforms: u_time (sec), u_」，暴露 4 个标准 Uniform：float u_time, vec2 u_resolution, sampler2D u_tex0, float u_intensity。",
+  "summary_en": "GLSL (300 es) fragment post-processing shader (shader_02_chromatic_aberration) exposing 4 uniforms: float u_time, vec2 u_resolution, sampler2D u_tex0, float u_intensity.",
+  "ai_director_notes_zh": "标准 Uniform 接口 `float u_time, vec2 u_resolution, sampler2D u_tex0, float u_intensity`，可直接挂载进 17_ WebGL2 工作室、ShaderToy/OBS ShaderFilter 或自研 WebGL 视频渲染管线实时调参。",
+  "when_to_use_zh": "为视频画面施加实时 GPU 级「shader_02_chromatic_aberration」光学/风格化/畸变后处理特效时加载。",
+  "avoid_when_zh": "严格使用 GLSL ES 3.00 (`#version 300 es`) 语法；导入旧版 WebGL1 或 GLSL 120 宿主前需转换 `in/out` 与 `texture()` 声明。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["GPU着色器"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Render GLSL (300 es) '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_02_chromatic_aberration.glsl' via WebGL2 host or ffmpeg gltransition/shader harness; Uniforms: float u_time, vec2 u_resolution, sampler2D u_tex0, float u_intensity"
+  },
+  "measured_tech": {
+    "file_size_bytes": 973,
+    "line_count": 27,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_02: Radial Chromatic Aberration (镜头径向RGB色散色差) | Standard Uniforms: u_time (sec), u_resolution (px), u_tex0 (source), u_intensity (0..1)",
+    "uniforms": ["float u_time", "vec2 u_resolution", "sampler2D u_tex0", "float u_intensity"],
+    "uniform_count": 4
+  }
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Concentric Diamond Star Haute Editorial Geometric Emblem</title>
+  <defs>
+    <linearGradient id="st297" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="48%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <radialGradient id="gl297" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#B45309" stop-opacity="0.02"/>
+    </radialGradient>
+  </defs>
+  <!-- Outer Circular Fine Constellation Ring -->
+  <circle cx="256" cy="256" r="222" stroke="url(#st297)" stroke-width="3.5"/>
+  <circle cx="256" cy="256" r="196" stroke="#FEF3C7" stroke-width="2" stroke-dasharray="6 12"/>
+  <!-- Primary 4-Point Elongated Diamond Star -->
+  <polygon points="256,28 296,216 484,256 296,296 256,484 216,296 28,256 216,216" fill="url(#gl297)" stroke="url(#st297)" stroke-width="7" stroke-linejoin="miter"/>
+  <!-- Secondary 45-Degree Diagonal Diamond Star -->
+  <polygon points="256,120 352,160 392,256 352,352 256,392 160,352 120,256 160,160" stroke="#FDE68A" stroke-width="4" stroke-linejoin="miter"/>
+  <!-- Concentric Nested Lozenge Rings -->
+  <polygon points="256,96 416,256 256,416 96,256" stroke="url(#st297)" stroke-width="4.5"/>
+  <polygon points="256,144 368,256 256,368 144,256" stroke="#FFFBEB" stroke-width="3"/>
+  <polygon points="256,188 324,256 256,324 188,256" fill="url(#st297)" fill-opacity="0.28" stroke="#FFFBEB" stroke-width="3.5"/>
+  <!-- Diagonal Fine Compass Rays -->
+  <g stroke="#FDE68A" stroke-width="2.5" opacity="0.8">
+    <line x1="112" y1="112" x2="400" y2="400"/>
+    <line x1="400" y1="112" x2="112" y2="400"/>
+  </g>
+  <polygon points="256,232 280,256 256,280 232,256" fill="#FFFBEB"/>
+</svg>

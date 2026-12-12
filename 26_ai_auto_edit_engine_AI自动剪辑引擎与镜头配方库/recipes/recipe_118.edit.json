@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_118_campus_golden_hour_podcast_16x9",
+  "title_zh": "黄昏阶梯教室与暖木播客专栏（16:9）",
+  "title_en": "Sunset Lecture Hall & Warm Wood Podcast Studio (16:9)",
+  "genre": "knowledge_podcast_16x9",
+  "description_zh": "Wave 9 120配方里程碑全链路配方「黄昏阶梯教室与暖木播客专栏（16:9）」（16:9，约 14.28s），联动 17 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、新字幕预设与四轨广播音频总线。",
+  "description_en": "Wave 9 120-recipe milestone pipeline 'Sunset Lecture Hall & Warm Wood Podcast Studio (16:9)' (16:9, ~14.28s) combining 17 categories: sets/b-roll, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, caption boxes, new subtitle presets and 4-track audio.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.2,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_110_怀旧校园黄金时刻暖调_NostalgicCampusGoldenHour.cube",
+    "intensity": 0.5
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_26_极简包豪斯动态几何裂变_BauhausSplitReveal_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.5,
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_14_横屏极速甩镜光流模糊套件_WhipPanLightStreak_16x9_60fps.mp4"
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_179_黄昏夕阳大学阶梯教室空镜_16x9_6s.mp4",
+      "duration": 3.1,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_40_极简暖沙圆角卡片堆叠_WarmSandCardStack_16x9.webm"
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_221_暖木声学播客演播室缓推空镜_16x9_6s.mp4",
+      "duration": 3.1,
+      "transition_out": {
+        "type": "luma_matte",
+        "duration": 0.9,
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_26_悬浮胶囊视窗追踪遮罩_FloatingPillWindowTrack_16x9_4s.mp4"
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_02_原木格栅访谈演播厅呼吸灯_WoodSlatBreathLoop_16x9_6s.mp4",
+      "duration": 2.9,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_13_横屏暗夜磨砂玻璃章节卡_DarkGlassChapter_16x9_4s.mp4",
+      "duration": 3.7
+    }
+  ],
+  "overlays": [
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_50_复利指数J曲线突破图_ExponentialJCurve_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.4,
+      "opacity": 0.8
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_20_暖调生活奶油圆角标_WarmCreamRoundedBadge_16x9.webm",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.4,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_16_三要点极简清单展板_ThreePointChecklistReveal_16x9.webm",
+      "mode": "auto",
+      "start": 7.5,
+      "end": 11.5,
+      "opacity": 0.95
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_06_双声道VU音频电平轨_DualStereoVuMeter_16x9.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.28,
+      "opacity": 0.85,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_12_lighthearted_pizzicato_explainer_110bpm_A_harmony_pad.wav",
+      "gain_db": 1.0,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_12_lighthearted_pizzicato_explainer_110bpm_A_drums.wav",
+      "gain_db": -2.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_11_university_classroom_sunset_30s.wav",
+      "gain_db": -9.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_12_lighthearted_pizzicato_explainer_110bpm_A_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.0,
+        "duration": 14.28
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_12_lighthearted_pizzicato_explainer_110bpm_A_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -1.0,
+        "duration": 14.28
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_31_陶瓷咖啡匙搅拌轻碰_CeramicCoffeeSpoonStirClink.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_03_厚重典籍翻页_HeavyBookPageTurn.wav",
+        "at": 6.5,
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_27_意式咖啡机蒸汽嘶鸣_EspressoSteamHissBurst.wav",
+        "at": 10.2,
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_39_清净播客片尾木吉他弹拨_CleanPodcastOutroAcousticPluckCadence.wav",
+        "at": 13.03,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_38_纪录片双语底条规范_16x9.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 3.46,
+        "style": "Main",
+        "text": "黄昏课堂 · 思维碰撞"
+      },
+      {
+        "start": 3.71,
+        "end": 6.82,
+        "style": "Main",
+        "text": "复利曲线 · 认知跃迁"
+      },
+      {
+        "start": 7.06,
+        "end": 10.17,
+        "style": "Main",
+        "text": "暖木播客 · 三步框架"
+      },
+      {
+        "start": 10.42,
+        "end": 13.53,
+        "style": "Main",
+        "text": "深度专栏 · 每周更新"
+      }
+    ]
+  }
+}

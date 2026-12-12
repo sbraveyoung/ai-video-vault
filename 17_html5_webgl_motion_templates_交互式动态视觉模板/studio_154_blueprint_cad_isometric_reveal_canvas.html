@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 154 · 程序化等轴建筑蓝图与 CAD 工程生长动画台 (SVG/WebM/PNG) · Blueprint CAD Isometric Reveal Canvas2D</title>
+<style>
+:root{--bg:#060c18;--pn:#0c172b;--cd:#081223;--ln:#1d355d;--tx:#e6f1ff;--mt:#7da2cf;--ac:#38bdf8;--ok:#34d399;--gd:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.45)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#122544;color:var(--tx);border:1px solid #26487d;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ac);background:#1a345e}
+button.pri{background:linear-gradient(135deg,#0284c7,#0ea5e9);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:340px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:7px}
+.card h3{font-size:11px;color:var(--ac);letter-spacing:.6px;display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pre button{font-size:11px;padding:5px}
+.row{display:grid;grid-template-columns:100px 1fr 48px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px;font-family:monospace}
+select,input[type=range]{width:100%;accent-color:var(--ac)}
+select{background:#0f213d;color:var(--tx);border:1px solid #284b82;border-radius:5px;padding:4px 6px;font-size:12px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.vp{flex:1;background:#040a14;border:1px solid var(--ln);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:5px}
+.bar{display:flex;justify-content:space-between;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 11px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 154 · 程序化等轴建筑蓝图与 CAD 工程生长动画台</span>
+    <span class="tag">Isometric CAD · Progressive Reveal · SVG / PNG / WebM</span>
+  </div>
+  <div class="btns">
+    <button id="btnReplay" class="pri">▶ 重播生长动画</button>
+    <button id="btnSeed">🎲 新建筑布局</button>
+    <button id="btnSvg">⬇ 导出矢量 SVG</button>
+    <button id="btnPng">⬇ PNG</button>
+    <button id="btnWebm" class="ok">● 录制 5s WebM</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>工程蓝图预设 <span>CAD PRESETS</span></h3><div class="pre">
+      <button data-p="cyan">普鲁士蓝建筑群</button><button data-p="dark">暗黑科技管廊</button>
+      <button data-p="paper">白纸建筑手稿</button><button data-p="amber">琥珀工业机械阵</button>
+    </div></div>
+    <div class="card"><h3>画幅与配色风格 <span>THEME &amp; FORMAT</span></h3>
+      <div class="row"><label>输出画幅</label><select id="aspect">
+        <option value="1280x720" selected>16:9 横屏 (1280×720)</option>
+        <option value="720x1280">9:16 竖屏 (720×1280)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>图纸主题</label><select id="theme">
+        <option value="cyan" selected>普鲁士蓝晒图</option>
+        <option value="dark">深夜霓虹 CAD</option>
+        <option value="paper">白纸工程黑线</option>
+        <option value="amber">琥珀雷达工程</option>
+      </select><span>STYLE</span></div>
+    </div>
+    <div class="card"><h3>等轴结构与生长参数 <span>ISOMETRY</span></h3>
+      <div class="row"><label>矩阵网格 N</label><input id="gridN" type="range" min="3" max="8" step="1" value="5"><span id="vGn">5×5</span></div>
+      <div class="row"><label>建筑高度</label><input id="heightK" type="range" min="0.5" max="2.4" step="0.05" value="1.35"><span id="vHk">1.35</span></div>
+      <div class="row"><label>等轴倾角</label><input id="isoTilt" type="range" min="0.35" max="0.65" step="0.01" value="0.50"><span id="vTl">0.50</span></div>
+      <div class="row"><label>生长进度</label><input id="prog" type="range" min="0" max="1" step="0.005" value="1"><span id="vPr">100%</span></div>
+      <div class="row"><label>线宽 px</label><input id="lw" type="range" min="0.8" max="2.8" step="0.1" value="1.5"><span id="vLw">1.5</span></div>
+      <div class="row"><label>标注密度</label><input id="dims" type="range" min="0" max="1" step="0.1" value="0.8"><span id="vDm">0.8</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv" width="1280" height="720"></canvas></div>
+    <div class="bar"><span id="metaTxt" style="color:var(--ac)">CAD SHEET REV-4.2 · ORTHOGRAPHIC ISOMETRIC PROJECTION</span><span id="st" style="color:var(--ok)">READY</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+const SVG_NS='http'+'://www.w3.org/2000/svg';
+const THEMES={
+  cyan:{bg:'#0a2452',grid:'rgba(147,197,253,.14)',line:'#e0f2fe',fillTop:'rgba(56,189,248,.22)',fillL:'rgba(14,116,144,.25)',fillR:'rgba(3,105,161,.16)',acc:'#fde047'},
+  dark:{bg:'#060912',grid:'rgba(56,189,248,.12)',line:'#38bdf8',fillTop:'rgba(56,189,248,.18)',fillL:'rgba(30,64,175,.22)',fillR:'rgba(15,23,42,.45)',acc:'#34d399'},
+  paper:{bg:'#f5f1e6',grid:'rgba(30,41,59,.10)',line:'#1e293b',fillTop:'rgba(148,163,184,.25)',fillL:'rgba(100,116,139,.22)',fillR:'rgba(71,85,105,.12)',acc:'#dc2626'},
+  amber:{bg:'#120d07',grid:'rgba(251,191,36,.12)',line:'#fbbf24',fillTop:'rgba(245,158,11,.20)',fillL:'rgba(180,83,9,.24)',fillR:'rgba(120,53,15,.18)',acc:'#38bdf8'}
+};
+const PRE={
+  cyan:{theme:'cyan',gridN:5,heightK:1.35,isoTilt:0.50,lw:1.5,dims:0.8},
+  dark:{theme:'dark',gridN:6,heightK:1.75,isoTilt:0.46,lw:1.4,dims:0.9},
+  paper:{theme:'paper',gridN:4,heightK:1.15,isoTilt:0.52,lw:1.6,dims:0.7},
+  amber:{theme:'amber',gridN:6,heightK:1.50,isoTilt:0.48,lw:1.3,dims:1.0}
+};
+let seed=42,blocks=[],playing=true,animP=0,lastTs=0;
+function rnd(s){const x=Math.sin(s*12.9898+78.233)*43758.5453;return x-Math.floor(x);}
+function genBlocks(){
+  const n=+$('gridN').value;blocks=[];
+  for(let gx=0;gx<n;gx++)for(let gy=0;gy<n;gy++){
+    const r=rnd(seed+gx*31+gy*17);
+    if(r<0.24)continue;
+    const h=0.4+Math.pow(rnd(seed+gx*11+gy*53),1.4)*2.6;
+    const roof=rnd(seed+gx*7+gy*29)>0.62;
+    blocks.push({gx,gy,h,roof,order:(gx+gy)/(2*n)+r*0.25});
+  }
+  blocks.sort((a,b)=>(a.gx+a.gy)-(b.gx+b.gy));
+}
+function iso(x,y,z,W,H,sc,tilt){
+  const cx=W*0.5,cy=H*0.56;
+  return[cx+(x-y)*sc,cy+(x+y)*sc*tilt-z*sc*0.95];
+}
+function buildScene(W,H,pVal){
+  const th=THEMES[$('theme').value],n=+$('gridN').value,hk=+$('heightK').value,tilt=+$('isoTilt').value;
+  const sc=Math.min(W,H)/(n*2.55);
+  const items=[];
+  blocks.forEach((b,idx)=>{
+    const loc=Math.max(0,Math.min(1,(pVal*1.35-b.order*0.85)/0.38));
+    if(loc<=0.01)return;
+    const ease=1-Math.pow(1-loc,3);
+    const x0=b.gx-n/2+0.12,y0=b.gy-n/2+0.12,w=0.76,zh=b.h*hk*ease;
+    const p00=iso(x0,y0,0,W,H,sc,tilt),p10=iso(x0+w,y0,0,W,H,sc,tilt),p11=iso(x0+w,y0+w,0,W,H,sc,tilt),p01=iso(x0,y0+w,0,W,H,sc,tilt);
+    const t00=iso(x0,y0,zh,W,H,sc,tilt),t10=iso(x0+w,y0,zh,W,H,sc,tilt),t11=iso(x0+w,y0+w,zh,W,H,sc,tilt),t01=iso(x0,y0+w,zh,W,H,sc,tilt);
+    items.push({b,idx,zh,ease,p00,p10,p11,p01,t00,t10,t11,t01});
+  });
+  return{th,n,sc,tilt,items};
+}
+function drawFrame(pVal){
+  const W=cv.width,H=cv.height,{th,n,sc,tilt,items}=buildScene(W,H,pVal);
+  ctx.fillStyle=th.bg;ctx.fillRect(0,0,W,H);
+  // Technical drafting background grid
+  ctx.strokeStyle=th.grid;ctx.lineWidth=1;
+  for(let x=0;x<W;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+  // Isometric base datum plane
+  ctx.strokeStyle=th.line;ctx.globalAlpha=0.35;ctx.lineWidth=1;
+  for(let i=0;i<=n;i++){
+    const a=iso(i-n/2,-n/2,0,W,H,sc,tilt),b=iso(i-n/2,n/2,0,W,H,sc,tilt);
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    const c=iso(-n/2,i-n/2,0,W,H,sc,tilt),d=iso(n/2,i-n/2,0,W,H,sc,tilt);
+    ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  const lw=+$('lw').value,dm=+$('dims').value;
+  const poly=(pts,fill,stroke)=>{ctx.beginPath();pts.forEach((pt,i)=>i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}};
+  items.forEach(({b,idx,zh,p10,p11,p01,t00,t10,t11,t01})=>{
+    poly([p01,p11,t11,t01],th.fillL,th.line);
+    poly([p10,p11,t11,t10],th.fillR,th.line);
+    poly([t00,t10,t11,t01],th.fillTop,th.line);
+    if(b.roof){
+      const cx=(t00[0]+t11[0])/2,cy=(t00[1]+t11[1])/2;
+      ctx.strokeStyle=th.acc;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx,cy-22);ctx.stroke();
+      ctx.beginPath();ctx.arc(cx,cy-22,3,0,6.28);ctx.stroke();
+    }
+    if(dm>0&&idx%Math.max(1,Math.round(5-dm*4))===0){
+      ctx.strokeStyle=th.acc;ctx.fillStyle=th.acc;ctx.font='11px monospace';ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(t10[0]+4,t10[1]);ctx.lineTo(t10[0]+28,t10[1]-12);ctx.lineTo(t10[0]+78,t10[1]-12);ctx.stroke();
+      ctx.fillText(`EL+${(zh*12).toFixed(1)}m`,t10[0]+30,t10[1]-16);
+    }
+  });
+  // Blueprint title block border
+  ctx.strokeStyle=th.line;ctx.lineWidth=1.5;ctx.strokeRect(18,18,W-36,H-36);
+  ctx.strokeRect(W-255,H-74,237,56);
+  ctx.fillStyle=th.line;ctx.font='bold 12px monospace';ctx.fillText('ISO-CAD SECTOR // SHEET 154',W-244,H-52);
+  ctx.font='11px monospace';ctx.fillText(`GRID ${n}x${n} · BLOCKS ${items.length} · ${(pVal*100).toFixed(0)}%`,W-244,H-32);
+}
+function exportSvg(){
+  const W=cv.width,H=cv.height,{th,items}=buildScene(W,H,+$('prog').value),lw=+$('lw').value;
+  const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+  let s=`<svg xmlns="${SVG_NS}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${th.bg}"/>`;
+  items.forEach(({p10,p11,p01,t00,t10,t11,t01})=>{
+    s+=`<polygon points="${pts([p01,p11,t11,t01])}" fill="${th.fillL}" stroke="${th.line}" stroke-width="${lw}"/>`;
+    s+=`<polygon points="${pts([p10,p11,t11,t10])}" fill="${th.fillR}" stroke="${th.line}" stroke-width="${lw}"/>`;
+    s+=`<polygon points="${pts([t00,t10,t11,t01])}" fill="${th.fillTop}" stroke="${th.line}" stroke-width="${lw}"/>`;
+  });
+  s+=`<rect x="18" y="18" width="${W-36}" height="${H-36}" fill="none" stroke="${th.line}" stroke-width="1.5"/></svg>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'image/svg+xml'}));a.download='studio_154_blueprint_iso.svg';a.click();$('st').textContent='✓ VECTOR SVG EXPORTED';
+}
+function sync(){
+  $('vGn').textContent=$('gridN').value+'×'+$('gridN').value;$('vHk').textContent=(+$('heightK').value).toFixed(2);
+  $('vTl').textContent=(+$('isoTilt').value).toFixed(2);$('vPr').textContent=Math.round(+$('prog').value*100)+'%';
+  $('vLw').textContent=(+$('lw').value).toFixed(1);$('vDm').textContent=(+$('dims').value).toFixed(1);
+}
+function loop(ts){
+  if(!lastTs)lastTs=ts;const dt=Math.min(0.05,(ts-lastTs)/1000);lastTs=ts;
+  if(playing){animP=Math.min(1,animP+dt/4.5);$('prog').value=animP.toFixed(3);sync();if(animP>=1)playing=false;}
+  drawFrame(+$('prog').value);requestAnimationFrame(loop);
+}
+$('aspect').onchange=()=>{const[w,h]=$('aspect').value.split('x').map(Number);cv.width=w;cv.height=h;};
+$('gridN').onchange=()=>{genBlocks();animP=0;playing=true;};
+$('prog').oninput=()=>{playing=false;sync();};
+$('btnReplay').onclick=()=>{animP=0;playing=true;};
+$('btnSeed').onclick=()=>{seed=Math.floor(Math.random()*9999);genBlocks();animP=0;playing=true;};
+$('btnSvg').onclick=exportSvg;
+$('btnPng').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='studio_154_blueprint_iso.png';a.click();$('st').textContent='✓ PNG EXPORTED';});
+$('btnWebm').onclick=()=>{
+  animP=0;playing=true;
+  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(60),{mimeType:mime,videoBitsPerSecond:8000000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:mime}));a.download='studio_154_blueprint_reveal_5s.webm';a.click();$('st').textContent='✓ 5S WEBM EXPORTED';};
+  $('st').textContent='● RECORDING 5.0s @60fps...';rec.start();setTimeout(()=>rec.stop(),5050);
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);genBlocks();animP=0;playing=true;sync();});
+['theme','heightK','isoTilt','lw','dims'].forEach(id=>$(id).addEventListener('input',sync));
+genBlocks();sync();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

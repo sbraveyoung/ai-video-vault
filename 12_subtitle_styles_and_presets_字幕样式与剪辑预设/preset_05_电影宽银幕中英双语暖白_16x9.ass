@@ -1,0 +1,19 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 电影宽银幕中英双语暖白（16:9 横屏）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Songti SC,48,&H00EAF4FA,&H00D4DCE2,&H0012100E,&H8008080A,0,0,0,0,100,100,4,0,1,2,2,2,64,64,44,1
+Style: Sub,Songti SC,41,&H00D4DCE2,&H00EAF4FA,&H0012100E,&H8008080A,0,0,0,0,100,100,3,0,1,2,2,2,64,64,44,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:04.00,Main,,0,0,0,,{\fad(240,220)}[电影宽银幕中文主字幕占位文本]\N{\fs28\fnHelvetica Neue\fsp2\c&H00D6DCE2&}[Cinema Widescreen English Subtitle Placeholder]
+Dialogue: 0,0:00:04.20,0:00:08.20,Main,,0,0,0,,{\fad(220,220)}[纪录片叙事中英双语对照占位文本]\N{\fs28\fnHelvetica Neue\fsp2\c&H00D6DCE2&}[Documentary Bilingual Narrative Line Placeholder]
+Dialogue: 0,0:00:08.40,0:00:12.40,Main,,0,0,0,,{\fad(220,280)}[留白收束金句中英双语占位文本]\N{\fs28\fnHelvetica Neue\fsp2\c&H00D6DCE2&}[Minimalist Closing Line English Placeholder]

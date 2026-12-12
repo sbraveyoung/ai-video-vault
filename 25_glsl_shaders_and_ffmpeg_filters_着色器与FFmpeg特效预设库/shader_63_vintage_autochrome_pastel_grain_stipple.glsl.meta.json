@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_63",
+  "file_name": "shader_63_vintage_autochrome_pastel_grain_stipple.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_63_vintage_autochrome_pastel_grain_stipple.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「复古奥托克罗姆粉彩点彩」（shader_63_vintage_autochrome_pastel_grain_stipple.glsl）：再现 1907 年卢米埃尔奥托克罗姆玻璃干版工艺：Voronoi 染色马铃薯淀粉三色微粒、炭黑间隙与柔粉古典影调。 暴露 7 个 Uniform（sampler2D u_tex, vec2 u_resolution, float u_time, float u_grain_size, float u_stipple_amt, float u_pastel_fade, float u_plate_vig）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Vintage Autochrome Pastel Grain Stipple' (shader_63_vintage_autochrome_pastel_grain_stipple.glsl): Recreates 1907 Lumiere Autochrome glass-plate photography via Voronoi dyed potato-starch mosaic stippling, muted pastel dyes, and plate vignette. Exposes 7 uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_grain_size, float u_stipple_amt, float u_pastel_fade, float u_plate_vig.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「复古奥托克罗姆粉彩点彩」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["百年复古", "粉彩画意", "GPU着色器", "历史质感"],
+  "scene_tags": ["历史回忆", "人文建筑", "静物艺术", "奥托克罗姆", "点彩微粒", "玻璃干版", "柔粉复古", "autochrome", "pastel-grain", "stipple", "vintage-plate"],
+  "genre_fit": ["历史纪录片", "艺术短片", "民国题材"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_63_vintage_autochrome_pastel_grain_stipple.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_grain_size, float u_stipple_amt, float u_pastel_fade, float u_plate_vig"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5201,
+    "line_count": 129,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_63: Vintage Autochrome Pastel Grain Stipple (复古奥托克罗姆粉彩点彩) | Algorithm: Recreates 1907 Lumiere Autochrome glass-plate color photography:",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2 u_resolution",
+      "float u_time",
+      "float u_grain_size",
+      "float u_stipple_amt",
+      "float u_pastel_fade",
+      "float u_plate_vig"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_109",
+  "file_name": "studio_109_fcpxml_beat_timeline_generator.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_109_fcpxml_beat_timeline_generator.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线剪辑工程生成工作室《Studio 109 · FCPXML 1.10 节拍切镜与章节时间线生成器 · FCPXML Beat Timeline Generator》：交互式可视化 BPM 节拍切点与章节标记编排器，内置 WebAudio 实时节拍器与鼠标点击增删切点画布，直接导出帧对齐无漂移的 Premiere / Final Cut Pro / DaVinci 兼容 FCPXML 1.10 (.fcpxml) 与 BeatGrid JSON。",
+  "summary_en": "Zero-CDN offline interactive studio (Studio 109 · FCPXML 1.10 节拍切镜与章节时间线生成器 · FCPXML Beat Timeline Generator): Visual BPM beat-cut and chapter-marker timeline builder with live WebAudio metronome auditioning, interactive Canvas2D cut editing, and valid rational-timebase FCPXML 1.10 (.fcpxml) and BeatGrid JSON export.",
+  "ai_director_notes_zh": "内置 9 个调参控件与 9 个操作按钮（如：▶ 试听节拍器、⬇ 导出 FCPXML 1.10 (.fcpxml)、⬇ 导出 BeatGrid JSON、预告片加速剪 128BPM），自动按 24/25/30/60fps 有理数时基计算片段 offset 与 duration，免手工踩点直接导入主流 NLE。",
+  "when_to_use_zh": "需要按指定 BPM 节拍律动与章节规划快速生成可直接导入 Final Cut Pro、Premiere 或 DaVinci Resolve 的标准 FCPXML 1.10 工程骨架时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["节拍卡点", "NLE工程桥接", "零CDN离线"],
+  "scene_tags": ["FCPXML 1.10导出", "章节标记时间线", "BPM卡点编排"],
+  "genre_fit": ["卡点快剪", "预告片剪辑", "全平台后期"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_109_fcpxml_beat_timeline_generator.html' locally in Chrome/Safari to author beat-synced timelines and export valid FCPXML 1.10 (.fcpxml) or BeatGrid JSON."
+  },
+  "measured_tech": {
+    "file_size_bytes": 19127,
+    "line_count": 376,
+    "html_title": "Studio 109 · FCPXML 1.10 节拍切镜与章节时间线生成器 · FCPXML Beat Timeline Generator",
+    "render_engine": "WebAudio + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 9,
+    "button_count": 9,
+    "sample_buttons": ["▶ 试听节拍器", "↻ 重新生成切点", "⬇ 导出 FCPXML 1.10 (.fcpxml)", "⬇ 导出 BeatGrid JSON", "⬇ 导出时间线图 PNG", "预告片加速剪 128BPM"],
+    "export_capabilities": ["FCPXML 1.10 (.fcpxml)", "BeatGrid & Markers JSON", "Timeline Preview PNG"]
+  }
+}

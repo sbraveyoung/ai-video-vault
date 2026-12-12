@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_14_auto_markers_and_cut_layers_from_beatgrid",
+  "file_name": "ae_14_auto_markers_and_cut_layers_from_beatgrid.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_14_auto_markers_and_cut_layers_from_beatgrid.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_14_auto_markers_and_cut_layers_from_beatgrid.jsx`（严格 ES3/ES5）：解析 31_ beatgrid_*.json 节奏网格，自动写入彩色小节/能量合成标记、按切点裁剪排布选中素材层并生成转场起始引导空对象。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) parsing category 31_ beatgrid_*.json pacing grids to stamp color-coded bar/energy comp markers, auto-trim and sequence selected layers to cuts, and place transition overlay_start_sec guide markers.",
+  "ai_director_notes_zh": "根据 shot_energy（hook/build/drop/climax）自动分配不同 AE 标签色，当选中图层少于切点数量时自动循环复制填满整条节奏网格。",
+  "when_to_use_zh": "在 AE 中基于 31_ 精确 BPM 卡点模板快速铺排快剪空镜、高能混剪与转场对位时运行。",
+  "avoid_when_zh": "请先在时间轴选中待排布的视频/图片图层（如不选则仅生成合成节拍标记与转场引导层）。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["精准卡点", "高能节奏", "工程提效", "自动化流水线"],
+  "scene_tags": [
+    "节拍标记",
+    "批量切镜",
+    "转场对位",
+    "短视频快剪",
+    "After Effects",
+    "ExtendScript",
+    "31_卡点网格",
+    "beatgrid",
+    "自动切镜",
+    "beatgrid JSON",
+    "auto cut",
+    "comp markers",
+    "31_ companion"
+  ],
+  "genre_fit": ["抖音短视频", "潮酷混剪", "预告片", "电商快剪"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_14_auto_markers_and_cut_layers_from_beatgrid.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5382,
+    "line_count": 136,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件",
+    "functions": ["parseJsonSafe", "readTextFile", "energyToLabelColor", "applyBeatGridToComp"]
+  }
+}

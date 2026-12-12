@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_31_inkbleedancientscrollreveal",
+  "file_name": "fusion_31_古卷水墨晕染揭幕转场_InkBleedAncientScrollReveal.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_31_古卷水墨晕染揭幕转场_InkBleedAncientScrollReveal.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 双输入节点宏 `InkBleedAncientScrollReveal`（「古卷水墨晕染揭幕转场」）：将横向卷轴渐变与宣纸纤维 FastNoise 混合，通过阈值推进生成自然水墨浸润扩散转场遮罩。",
+  "summary_en": "Dual-input DaVinci Resolve Fusion MacroOperator 'InkBleedAncientScrollReveal' blending directional scroll gradients with organic FastNoise Xuan-paper fibers to generate procedural ink-bleed wipe transitions.",
+  "ai_director_notes_zh": "对 Ink Reveal Progress 从 -1.0 到 +1.0 打关键帧即可完成整幅卷轴从左至右水墨晕染展开，纯程序化支持 4K/8K 且绝不重复。",
+  "when_to_use_zh": "古风短剧换场、历史文献/地图展开、非遗文旅章节过渡与国潮品牌片头揭幕时使用。",
+  "avoid_when_zh": "高节奏赛博或硬核动作快剪中易显得偏柔和，建议调高 Ink Edge Crispness 至 4.0 以上加快笔触速度。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["国风雅韵", "水墨意境", "古卷叙事", "东方美学"],
+  "scene_tags": [
+    "古风转场",
+    "历史卷轴",
+    "水墨揭幕",
+    "章节过渡",
+    "水墨转场",
+    "古卷揭幕",
+    "国风晕染",
+    "宣纸纤维",
+    "程序化遮罩",
+    "达芬奇宏",
+    "ink bleed wipe",
+    "ancient scroll reveal",
+    "procedural luma matte",
+    "Chinese ink transition",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["古风短剧", "历史纪录片", "非遗文旅", "国潮广告"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_31_古卷水墨晕染揭幕转场_InkBleedAncientScrollReveal.setting' into DaVinci Resolve Fusion Templates/Edit/Transitions/ and apply 'InkBleedAncientScrollReveal'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4012,
+    "line_count": 101,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "InkBleedAncientScrollReveal",
+    "exposed_parameters": [
+      "Base Scene (Shot A)",
+      "Scroll Reveal (Shot B)",
+      "Ink Reveal Progress (-1..1)",
+      "Xuan Paper Fiber Detail",
+      "Ink Bleed Scale",
+      "Ink Edge Crispness",
+      "Organic Edge Softness",
+      "Master Reveal Mix"
+    ],
+    "internal_nodes": [
+      "BaseScenePipe",
+      "RevealScenePipe",
+      "ScrollDirectionGrad",
+      "InkFiberNoise",
+      "InkGradMix",
+      "InkThresholdCtrl",
+      "InkFeatherBlur",
+      "InkLumaMatte",
+      "ScrollRevealMerge"
+    ]
+  }
+}

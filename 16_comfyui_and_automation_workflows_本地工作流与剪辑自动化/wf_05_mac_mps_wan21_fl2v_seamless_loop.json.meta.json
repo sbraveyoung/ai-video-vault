@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_wf_05_mac_mps_wan21_fl2v_seamless_loop_json_2b51",
+  "file_name": "wf_05_mac_mps_wan21_fl2v_seamless_loop.json",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_05_mac_mps_wan21_fl2v_seamless_loop.json",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "comfyui_workflow_json",
+  "asset_type": "comfyui_workflow",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Apple Silicon (Mac MPS) ComfyUI 工作流「wf_05_mac_mps_wan21_fl2v_seamless_loop」，共 14 个节点、21 条连线，核心节点 UNETLoader, ModelSamplingSD3, CLIPLoader, CLIPVisionLoader, VAELoader。",
+  "summary_en": "Mac MPS ComfyUI workflow JSON (wf_05_mac_mps_wan21_fl2v_seamless_loop) with 14 nodes and 21 links (UNETLoader, ModelSamplingSD3, CLIPLoader, CLIPVisionLoader).",
+  "ai_director_notes_zh": "引用模型权重：Wan2.1/wan2.1_flf2v_720p_14B_bf16.safetensors, umt5_xxl_fp16.safetensors, open_clip_xlm_roberta_large_vit_huge_14.pth, wan2.1_vae.safetensors；已适配 macOS MPS（无 CUDA 专属 SageAttention/triton 依赖）。",
+  "when_to_use_zh": "在本机 ComfyUI 执行「wf_05_mac_mps_wan21_fl2v_seamless_loop」对应的文生图、图生视频、重打光、去物或超分批量流程时导入。",
+  "avoid_when_zh": "运行前请先核对本机 ComfyUI `models/` 目录中模型文件名是否与工作流权重名一致，防止 Missing Model 报错。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_05_mac_mps_wan21_fl2v_seamless_loop.json' in local ComfyUI (http://127.0.0.1:8188) on Apple Silicon MPS"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8046,
+    "format": "comfyui_ui_workflow_json",
+    "node_count": 14,
+    "link_count": 21,
+    "node_types": [
+      "UNETLoader",
+      "ModelSamplingSD3",
+      "CLIPLoader",
+      "CLIPVisionLoader",
+      "VAELoader",
+      "LoadImage",
+      "CLIPVisionEncode",
+      "CLIPTextEncode",
+      "WanFirstLastFrameToVideo",
+      "KSampler",
+      "VAEDecode",
+      "VHS_VideoCombine"
+    ],
+    "referenced_models": [
+      "Wan2.1/wan2.1_flf2v_720p_14B_bf16.safetensors",
+      "umt5_xxl_fp16.safetensors",
+      "open_clip_xlm_roberta_large_vit_huge_14.pth",
+      "wan2.1_vae.safetensors"
+    ]
+  }
+}

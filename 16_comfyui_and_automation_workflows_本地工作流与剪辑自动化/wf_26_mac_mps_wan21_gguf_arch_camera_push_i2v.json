@@ -1,0 +1,216 @@
+{
+  "last_node_id": 15,
+  "last_link_id": 20,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 60],
+      "size": [380, 58],
+      "title": "Mac MPS 统一内存推荐：Wan2.1 14B I2V GGUF Q6_K",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Wan2.1/wan2.1-i2v-14b-720p-Q6_K.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "ModelSamplingSD3",
+      "pos": [460, 60],
+      "size": [260, 58],
+      "title": "Wan2.1 建筑镜头推轨 Shift=6.0",
+      "properties": {"Node name for S&R": "ModelSamplingSD3"},
+      "inputs": [{"name": "model", "type": "MODEL", "link": 1}],
+      "widgets_values": [6.0],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [40, 160],
+      "size": [380, 82],
+      "properties": {"Node name for S&R": "CLIPLoader"},
+      "widgets_values": ["umt5_xxl_fp16.safetensors", "wan"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [3, 4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "CLIPVisionLoader",
+      "pos": [40, 280],
+      "size": [380, 58],
+      "properties": {"Node name for S&R": "CLIPVisionLoader"},
+      "widgets_values": ["clip_vision_h.safetensors"],
+      "outputs": [{"name": "CLIP_VISION", "type": "CLIP_VISION", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [40, 380],
+      "size": [380, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["wan_2.1_vae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [6, 16], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "LoadImage",
+      "pos": [40, 480],
+      "size": [350, 210],
+      "title": "输入建筑空镜建置静帧（严禁人物/标志）",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_03_grand_courtroom_empty_16x9.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [7], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 7,
+      "type": "ImageScale",
+      "pos": [430, 500],
+      "size": [260, 130],
+      "title": "对齐 16:9 建筑宽幅 (960x544, 16倍数)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 7}],
+      "widgets_values": ["lanczos", 960, 544, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [8, 9], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "CLIPVisionEncode",
+      "pos": [730, 420],
+      "size": [270, 78],
+      "title": "建筑材质与透视语义锚定",
+      "properties": {"Node name for S&R": "CLIPVisionEncode"},
+      "inputs": [
+        {"name": "clip_vision", "type": "CLIP_VISION", "link": 5},
+        {"name": "image", "type": "IMAGE", "link": 8}
+      ],
+      "widgets_values": ["center"],
+      "outputs": [{"name": "CLIP_VISION_OUTPUT", "type": "CLIP_VISION_OUTPUT", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncode",
+      "pos": [460, 155],
+      "size": [440, 120],
+      "title": "正向建筑缓推镜头指令（Dolly-In Establishing）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["Ultra-smooth cinema dolly camera push straight forward down the central symmetry axis of the empty grand architectural hall; subtle dust motes drift gently through shafts of directional window light, vertical stone columns and wood paneling remain razor-straight with zero perspective warping, 28mm cinema prime lens, strictly no people, no figures, no text."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "CLIPTextEncode",
+      "pos": [460, 300],
+      "size": [440, 88],
+      "title": "负向防畸变与零人物过滤",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 4}],
+      "widgets_values": ["warping pillars, bent architecture, handheld shake, zoom whip, people, human, silhouettes, animals, cartoon, text, watermark, logo, flicker"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "WanImageToVideo",
+      "pos": [1040, 160],
+      "size": [330, 210],
+      "title": "Wan2.1 建筑缓推 I2V (81帧≈5s@16fps)",
+      "properties": {"Node name for S&R": "WanImageToVideo"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 11},
+        {"name": "negative", "type": "CONDITIONING", "link": 12},
+        {"name": "vae", "type": "VAE", "link": 6},
+        {"name": "clip_vision_output", "type": "CLIP_VISION_OUTPUT", "link": 10},
+        {"name": "start_image", "type": "IMAGE", "link": 9}
+      ],
+      "widgets_values": [960, 544, 81, 1],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [13], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [14], "slot_index": 1},
+        {"name": "latent", "type": "LATENT", "links": [15], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 12,
+      "type": "KSampler",
+      "pos": [1410, 60],
+      "size": [320, 262],
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 2},
+        {"name": "positive", "type": "CONDITIONING", "link": 13},
+        {"name": "negative", "type": "CONDITIONING", "link": 14},
+        {"name": "latent_image", "type": "LATENT", "link": 15}
+      ],
+      "widgets_values": [26190472, "randomize", 26, 5.2, "uni_pc_bh2", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [17], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "VAEDecodeTiled",
+      "pos": [1770, 60],
+      "size": [260, 150],
+      "title": "MPS 分块解码防统一内存 OOM",
+      "properties": {"Node name for S&R": "VAEDecodeTiled"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 17},
+        {"name": "vae", "type": "VAE", "link": 16}
+      ],
+      "widgets_values": [512, 64, 64, 8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [18, 19], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "VHS_VideoCombine",
+      "pos": [2070, 60],
+      "size": [340, 260],
+      "title": "导出 H.264 建筑建立镜头推进视频",
+      "properties": {"Node name for S&R": "VHS_VideoCombine"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 18}],
+      "widgets_values": [16, 0, "mac_mps_wan21_gguf_arch_camera_push", "video/h264-mp4", false, true, "yuv420p", 18]
+    },
+    {
+      "id": 15,
+      "type": "PreviewImage",
+      "pos": [2070, 360],
+      "size": [280, 210],
+      "title": "帧序列透视直线质检预览",
+      "properties": {"Node name for S&R": "PreviewImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 19}]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"],
+    [2, 2, 0, 12, 0, "MODEL"],
+    [3, 3, 0, 9, 0, "CLIP"],
+    [4, 3, 0, 10, 0, "CLIP"],
+    [5, 4, 0, 8, 0, "CLIP_VISION"],
+    [6, 5, 0, 11, 2, "VAE"],
+    [7, 6, 0, 7, 0, "IMAGE"],
+    [8, 7, 0, 8, 1, "IMAGE"],
+    [9, 7, 0, 11, 4, "IMAGE"],
+    [10, 8, 0, 11, 3, "CLIP_VISION_OUTPUT"],
+    [11, 9, 0, 11, 0, "CONDITIONING"],
+    [12, 10, 0, 11, 1, "CONDITIONING"],
+    [13, 11, 0, 12, 1, "CONDITIONING"],
+    [14, 11, 1, 12, 2, "CONDITIONING"],
+    [15, 11, 2, 12, 3, "LATENT"],
+    [16, 5, 0, 13, 1, "VAE"],
+    [17, 12, 0, 13, 0, "LATENT"],
+    [18, 13, 0, 14, 0, "IMAGE"],
+    [19, 13, 0, 15, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_26 Mac Apple Silicon (MPS) Wan2.1 GGUF 建筑建立镜头缓推 I2V 工作流",
+      "bounding": [20, 15, 2410, 700],
+      "color": "#264653"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Apple Silicon MPS Wan2.1 14B GGUF Q6_K architectural establishing dolly-push I2V workflow with Shift=6.0, 960x544 16-aligned resolution, and VAEDecodeTiled memory safety."
+  },
+  "version": 0.4
+}

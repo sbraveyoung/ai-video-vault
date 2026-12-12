@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_prop_01",
+  "file_name": "prop_01_古风传世玉佩微距道具_1x1.png",
+  "relative_path": "01_images_图片素材/characters_props_角色与道具参考/prop_01_古风传世玉佩微距道具_1x1.png",
+  "category": "01_images_图片素材",
+  "subcategory": "characters_props_角色与道具参考",
+  "asset_type": "image_backdrop",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "古风关键剧情道具微距参考图「古风传世玉佩微距道具」（1080x1080 / 1:1），居中构图展示传世玉佩细节质感，实测中性自然色调、暗调低明度（平均亮度 60.0，主色 #363338/#454246/#252226）。",
+  "summary_en": "Square 1080x1080 (1:1) macro prop reference of an heirloom antique jade pendant (Chinese antique style, macro close-up, jade pendant prop); neutral palette, mean luma 60.0.",
+  "ai_director_notes_zh": "用作古风/仙侠短剧核心信物道具特写、闪回记忆锚点或 AI 图生视频局部微动镜头；适配 9:16/16:9 时建议居中裁切或配暗色留白底衬。",
+  "when_to_use_zh": "剧情线索特写、身份揭示闪回画面、ComfyUI/图生视频道具一致性参考图。",
+  "avoid_when_zh": "1:1 方形构图切勿直接强行非等比拉伸填满 9:16 或 16:9 画面，否则玉佩圆形/雕刻比例会严重变形。",
+  "avoid_tags": ["avoid_non_square_stretch"],
+  "narrative_role": "establishing_shot",
+  "mood_tags": ["雅致古韵", "细腻精致", "古雅珍稀", "电影氛围", "高质构图"],
+  "scene_tags": ["古风国韵", "微距特写", "剧情道具", "定场空镜", "1:1底图"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "ecommerce_square", "costume_xianxia"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_or_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 5 -i '01_images_图片素材/characters_props_角色与道具参考/prop_01_古风传世玉佩微距道具_1x1.png' -vf \"scale=1242:1242,zoompan=z='min(zoom+0.0008,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1080:fps=30,format=yuv420p\" -c:v libx264 -crf 18 out_clip.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2027479,
+    "width": 1080,
+    "height": 1080,
+    "aspect_ratio": "1:1",
+    "color_mode": "RGB",
+    "dominant_hex_colors": ["#363338", "#454246", "#252226", "#859783"],
+    "mean_luma": 60.0,
+    "color_temp_feel": "neutral"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_ui_72",
+  "file_name": "ui_72_高端黑金直播带货角标框_680x240.png",
+  "relative_path": "01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_72_高端黑金直播带货角标框_680x240.png",
+  "category": "01_images_图片素材",
+  "subcategory": "overlays_UI贴纸与字幕条_透明PNG",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "原生 RGBA 透明通道 UI 叠加层「高端黑金直播带货角标框」（680x240 / 17:6），透明区域占比 27.1%，实测有效实体位于 [21, 25, 638, 190]，最大纯净透明视窗为 [0,0,678,24]，图形呈偏暖色调、中等明度层次（平均亮度 93.9，主色 #1A140D/#E2BA5B/#85703D）。",
+  "summary_en": "Transparent RGBA PNG overlay (680x240, 17:6, 27.1% transparent) featuring corner badge overlay; primary transparent viewport [0,0,678,24], dominant tones #1A140D/#E2BA5B/#85703D.",
+  "ai_director_notes_zh": "局部透明组件（680x240），建议按目标画幅等比缩放后通过 overlay=x=48:y=160 叠加，并配合 0.25s 淡入淡出（fade=in/out:alpha=1）及气泡/提示音效同步入场。",
+  "when_to_use_zh": "适合高端黑金直播带货角标框的信息强化、核心卖点/金句提示、角标身份标注或片尾互动引导节点。",
+  "avoid_when_zh": "避免遮挡画面人物面部或平台原生 UI 按钮区（抖音右侧交互栏与底部文案区），切勿无淡入直接硬切突兀闪现。",
+  "avoid_tags": ["avoid_occluding_subject_or_text"],
+  "narrative_role": "overlay_ui",
+  "mood_tags": ["强提示吸睛", "清晰包装", "透明叠加", "信息增强"],
+  "scene_tags": ["信息角标", "UI贴片", "17:6包装", "后期合成"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "ecommerce_promo"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i input.mp4 -loop 1 -t 4 -i '01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_72_高端黑金直播带货角标框_680x240.png' -filter_complex \"[1:v]format=rgba,fade=t=in:st=0:d=0.25:alpha=1,fade=t=out:st=3.75:d=0.25:alpha=1[ov];[0:v][ov]overlay=x=48:y=160:enable='between(t,1,5)'\" -c:v libx264 -pix_fmt yuv420p -c:a copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 44223,
+    "width": 680,
+    "height": 240,
+    "aspect_ratio": "17:6",
+    "color_mode": "RGBA",
+    "dominant_hex_colors": ["#1A140D", "#E2BA5B", "#85703D", "#352B13"],
+    "mean_luma": 93.9,
+    "color_temp_feel": "warm",
+    "transparent_ratio": 0.2709,
+    "opaque_bbox": [21, 25, 638, 190],
+    "transparent_viewport_bbox": [0, 0, 678, 24],
+    "is_reference_guide": false
+  }
+}

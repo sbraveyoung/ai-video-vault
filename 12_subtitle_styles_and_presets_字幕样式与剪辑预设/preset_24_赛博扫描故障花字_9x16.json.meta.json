@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_24_json",
+  "file_name": "preset_24_赛博扫描故障花字_9x16.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_24_赛博扫描故障花字_9x16.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「赛博扫描故障花字字幕（9:16 竖屏）」（slug: cyberpunk_glitch_scan），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'cyberpunk_glitch_scan' (Cyberpunk Glitch Scan Kinetic Subtitle (9:16)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_24_赛博扫描故障花字_9x16.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "适配赛博雨夜、高燃卡点与科幻电竞 9:16 竖屏，电光青与品红霓虹撞色叠加水平斜切故障扫描花字动效。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["赛博故障", "霓虹电弧", "极速卡点", "未来科幻"],
+  "scene_tags": ["样式规范", "9:16", "cyberpunk_glitch_scan"],
+  "genre_fit": ["赛博科幻", "高燃卡点", "电竞科技", "潮流混剪"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_24_赛博扫描故障花字_9x16.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1578,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "赛博扫描故障花字字幕（9:16 竖屏）",
+    "preset_id": "preset_24",
+    "slug": "cyberpunk_glitch_scan",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "typography": {
+      "font_primary": "STHeiti Medium",
+      "font_fallbacks": ["Hiragino Sans GB", "PingFang SC"],
+      "font_size_px": 68,
+      "sub_font_size_px": 48,
+      "bold": true,
+      "letter_spacing_px": 4
+    },
+    "colors": {
+      "primary_hex": "#3DF5FF",
+      "secondary_hex": "#FF2E93",
+      "outline_hex": "#120726",
+      "shadow_hex": "#12072699"
+    },
+    "recommended_genres": ["赛博科幻", "高燃卡点", "电竞科技", "潮流混剪"]
+  }
+}

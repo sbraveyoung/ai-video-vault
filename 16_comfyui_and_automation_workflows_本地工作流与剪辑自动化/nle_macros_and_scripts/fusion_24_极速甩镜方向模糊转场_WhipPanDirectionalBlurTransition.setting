@@ -1,0 +1,82 @@
+{
+	Tools = ordered() {
+		WhipPanDirectionalBlurTransition = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "WhipPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "WhipSlideXform", Source = "Blend", Name = "Transition Progress (0-1)", Default = 0.5 },
+				Input2 = InstanceInput { SourceOp = "WhipDirBlur", Source = "Angle", Name = "Whip Pan Angle (Deg)", Default = 0.0 },
+				Input3 = InstanceInput { SourceOp = "WhipDirBlur", Source = "Length", Name = "Peak Directional Blur", Default = 0.18 },
+				Input4 = InstanceInput { SourceOp = "WhipExposureKick", Source = "Gain", Name = "Peak Velocity Exposure", Default = 1.18 },
+				Input5 = InstanceInput { SourceOp = "WhipSlideXform", Source = "Edges", Name = "Edge Wrap (2=Wrap 3=Mirror)", Default = 2 },
+				Input6 = InstanceInput { SourceOp = "WhipMasterMix", Source = "Blend", Name = "Master Effect Blend", Default = 1.0 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "WhipMasterMix", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				WhipPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 100, 82 } },
+				},
+				WhipSlideXform = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "WhipPipe", Source = "Output" },
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(0.5 + 0.45*sin(pi*Blend)*cos(rad(WhipDirBlur.Angle)), 0.5 + 0.45*sin(pi*Blend)*sin(rad(WhipDirBlur.Angle)))",
+						},
+						Size = Input { Value = 1.04 },
+						Edges = Input { Value = 2 },
+						Blend = Input { Value = 0.5 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 270, 165 } },
+				},
+				WhipDirBlur = DirectionalBlur {
+					Inputs = {
+						Input = Input { SourceOp = "WhipSlideXform", Source = "Output" },
+						Type = Input { Value = 0 },
+						Length = Input { Value = 0.18 },
+						Angle = Input { Value = 0.0 },
+						Glow = Input { Value = 0.12 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 450, 165 } },
+				},
+				ChromaRedShift = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "WhipDirBlur", Source = "Output" },
+						Center = Input { Value = { 0.506, 0.5 } },
+						Edges = Input { Value = 3 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 620, 225 } },
+				},
+				ChromaSmearJoin = ChannelBooleans {
+					Inputs = {
+						Background = Input { SourceOp = "WhipDirBlur", Source = "Output" },
+						Foreground = Input { SourceOp = "ChromaRedShift", Source = "Output" },
+						ToRed = Input { Value = 0 },
+						ToGreen = Input { Value = 6 },
+						ToBlue = Input { Value = 7 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 790, 165 } },
+				},
+				WhipExposureKick = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "ChromaSmearJoin", Source = "Output" },
+						Gain = Input { Value = 1.18 },
+						Saturation = Input { Value = 0.92 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 960, 165 } },
+				},
+				WhipMasterMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "WhipPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "WhipExposureKick", Source = "Output" },
+						Blend = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1130, 82 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "WhipPanDirectionalBlurTransition",
+}

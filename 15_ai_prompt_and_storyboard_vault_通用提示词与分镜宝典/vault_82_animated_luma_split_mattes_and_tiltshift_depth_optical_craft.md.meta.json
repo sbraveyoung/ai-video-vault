@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_vault_82",
+  "file_name": "vault_82_animated_luma_split_mattes_and_tiltshift_depth_optical_craft.md",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_82_animated_luma_split_mattes_and_tiltshift_depth_optical_craft.md",
+  "category": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典",
+  "subcategory": "prompt_vault_md",
+  "asset_type": "prompt_vault_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "title_zh": "Vault 82 — 动态亮度分屏遮罩、移轴景深图与光学局部虚化工艺（`39_`）",
+  "title_en": "Animated Luma Split-Mattes, Tilt-Shift Depth Maps & Masked-Blur Optical Craft",
+  "summary_zh": "AI 视频工业化实战大师手册《Vault 82 — 动态亮度分屏遮罩、移轴景深图与光学局部虚化工艺（`39_`）》，含 8 个章节、75 行、8 条量化对照表项、1 组实测工程命令与 6 处磁盘实盘核验路径，严格零人物/零人声合规。",
+  "summary_en": "Bilingual production-grade AI video masterclass handbook (Animated Luma Split-Mattes, Tilt-Shift Depth Maps & Masked-Blur Optical Craft): 8 headings, 75 lines, 8 quantitative reference rows, 1 verified CLI/code pipelines, and 6 disk-verified asset references (zero-people/zero-vocals).",
+  "ai_director_notes_zh": "核心章节：Vault 82 — 动态亮度分屏遮罩、移轴景深图与光学局部虚化工艺（`39_`） / Animated Luma Split-Mattes, Tilt-Shift Depth Maps & Masked-Blur Optical Craft / 一、亮度遮罩（Luma Matte）与深度图（Depth Matte）的物理原理区分 / 二、`39_` 六大高频叙事场景蒙版速查矩阵 / 三、实测 FFmpeg 双管线：动态亮度分屏（`alphamerge`）与真实光学移轴虚化（`maskedmerge`） / 管线 A：用 matte_01 对角利刃动态遮罩，将两段 9:16 昼夜/双城空镜无缝动态分屏拼接 / 管线 B：用 depthmatte_02 256级灰阶深度图 + maskedmerge 打造电影级水平移轴浅景深（零色带）。内含实盘路径对照矩阵、定量声画参数标定与可直接执行的 FFmpeg/Python/ComfyUI 合成管线，严格零人物/零人声合规。",
+  "when_to_use_zh": "执行「Vault 82 — 动态亮度分屏遮罩、移轴景深图与光学局部虚化工艺（`39_`）」对应的声音设计、调色连续性、透明合成、多平台发布、回归测试或 Agent 编排任务时作为权威大师级工程手册查阅。",
+  "avoid_when_zh": "本文件为工程操作与导演工艺规范手册，非直接可播放媒体轨；运行内置 CLI 命令前请确认工作目录为素材库根目录。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["动态分屏", "移轴景深", "光学虚化"],
+  "scene_tags": ["亮度遮罩", "256级深度图", "字幕暗角", "大师手册", "实盘核验", "零人物合规", "masterclass_handbook", "ffmpeg_workflow"],
+  "genre_fit": ["luma_mattes", "tilt_shift", "masked_blur"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Masterclass playbook (15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_82_animated_luma_split_mattes_and_tiltshift_depth_optical_craft.md); inspect outline via: grep '^#' '15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_82_animated_luma_split_mattes_and_tiltshift_depth_optical_craft.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7370,
+    "line_count": 75,
+    "char_count": 4888,
+    "heading_count": 8,
+    "title": "Vault 82 — 动态亮度分屏遮罩、移轴景深图与光学局部虚化工艺（`39_`）",
+    "top_headings": [
+      "Vault 82 — 动态亮度分屏遮罩、移轴景深图与光学局部虚化工艺（`39_`）",
+      "Animated Luma Split-Mattes, Tilt-Shift Depth Maps & Masked-Blur Optical Craft",
+      "一、亮度遮罩（Luma Matte）与深度图（Depth Matte）的物理原理区分",
+      "二、`39_` 六大高频叙事场景蒙版速查矩阵",
+      "三、实测 FFmpeg 双管线：动态亮度分屏（`alphamerge`）与真实光学移轴虚化（`maskedmerge`）",
+      "管线 A：用 matte_01 对角利刃动态遮罩，将两段 9:16 昼夜/双城空镜无缝动态分屏拼接",
+      "管线 B：用 depthmatte_02 256级灰阶深度图 + maskedmerge 打造电影级水平移轴浅景深（零色带）"
+    ],
+    "table_rows": 8,
+    "code_blocks": 1,
+    "verified_disk_ref_count": 6
+  }
+}

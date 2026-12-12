@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_char_01",
+  "file_name": "char_01_都市冷峻男主定妆半身_9x16.png",
+  "relative_path": "01_images_图片素材/characters_props_角色与道具参考/char_01_都市冷峻男主定妆半身_9x16.png",
+  "category": "01_images_图片素材",
+  "subcategory": "characters_props_角色与道具参考",
+  "asset_type": "image_backdrop",
+  "license_tier": "Legacy-V1-Sample",
+  "summary_zh": "V1 角色定妆参考图「都市冷峻男主定妆半身」（1080x1920 / 9:16），呈现冷峻都市男性半身人像与光影轮廓，实测偏暖色调、暗调低明度（平均亮度 44.7，主色 #100F0D/#2C2622/#5E4536）。",
+  "summary_en": "Vertical 1080x1920 (9:16) character anchor portrait of a sharp urban male lead (male lead portrait); warm palette, mean luma 44.7.",
+  "ai_director_notes_zh": "用作 AI 图生视频（I2V）或 IP-Adapter 角色一致性定妆锚点，也可作为短剧片头 1.0→1.12x 慢推镜头并叠加青橙 LUT；暗调基底高对比度，非常适合直接叠加亮白或暖金字幕。",
+  "when_to_use_zh": "都市霸总/悬疑短剧主角出场定格、AI 视频模型人物一致性参考输入、角色海报级开场推镜。",
+  "avoid_when_zh": "含明确真人写实人物形象，严禁混入『纯自然空镜/无人物』类镜头表；请勿横向拉伸至 16:9 导致人物比例畸变。",
+  "avoid_tags": ["avoid_landscape_stretch", "contains_people_legacy"],
+  "narrative_role": "establishing_shot",
+  "mood_tags": ["冷峻气场", "电影氛围", "高质构图", "情绪铺垫"],
+  "scene_tags": ["角色定妆", "定场空镜", "9:16底图", "I2V首帧"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "kuaishou_short", "xiaohongshu_9x16"],
+  "contains_people": true,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_or_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 5 -i '01_images_图片素材/characters_props_角色与道具参考/char_01_都市冷峻男主定妆半身_9x16.png' -vf \"scale=1242:2208,zoompan=z='min(zoom+0.0008,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30,format=yuv420p\" -c:v libx264 -crf 18 out_clip.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2428558,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "dominant_hex_colors": ["#100F0D", "#2C2622", "#5E4536", "#BC9177"],
+    "mean_luma": 44.7,
+    "color_temp_feel": "warm"
+  }
+}

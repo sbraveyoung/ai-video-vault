@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "model_28_preview_png",
+  "file_name": "model_28_极简大理石圆柱展台_MarbleCylinderPodium_preview.png",
+  "relative_path": "05_3d_models_3D模型/model_28_极简大理石圆柱展台_MarbleCylinderPodium_preview.png",
+  "category": "05_3d_models_3D模型",
+  "subcategory": "model_3d_preview_render",
+  "asset_type": "model_3d_preview_png",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1024×1024 三维模型静帧棚拍预览图「极简大理石圆柱展台」（隶属主包 model_28_极简大理石圆柱展台_MarbleCylinderPodium.glb，6,144 面），主色 #181828、#283848、#C8C8B8（平均亮度 34.47，偏冷色调），便于选型与快速画中画展示。",
+  "summary_en": "1024x1024 studio preview render of 3D asset 'Marble Cylinder Podium' (6144 tris; dominant colors #181828, #283848, #C8C8B8; primary GLB: 05_3d_models_3D模型/model_28_极简大理石圆柱展台_MarbleCylinderPodium.glb).",
+  "ai_director_notes_zh": "可用于 AI 选品缩略图、信息卡片插画或 FFmpeg Ken Burns 推拉镜头；若需要真实 360° 动态旋转请调用配套转盘视频 13_3d_turntables_3D模型动态旋转视频/turn_11_极简大理石圆柱展台360旋转_1080x1080.mp4。",
+  "when_to_use_zh": "适合科普画中画插图、电商道具展示卡片、分镜板参考或作为「极简大理石圆柱展台」三维包的可视化封面。",
+  "avoid_when_zh": "本预览图为不透明方形底图（非 RGBA 透明抠图），直接叠于亮色视频上方需加圆角边框或改用透明 WebM 旋转版。",
+  "avoid_tags": ["avoid_non_square_stretch"],
+  "narrative_role": "3d_preview_reference",
+  "mood_tags": ["通用百搭", "节奏流畅", "影视质感", "专业制作"],
+  "scene_tags": ["通用短视频", "转场衔接", "画面氛围增强"],
+  "genre_fit": ["wechat_mid_16x9", "short_drama_9x16", "universal_overlay_1x1"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i base.mp4 -loop 1 -t 4 -i \"05_3d_models_3D模型/model_28_极简大理石圆柱展台_MarbleCylinderPodium_preview.png\" -filter_complex \"[1:v]scale=480:480[card];[0:v][card]overlay=W-w-48:48:shortest=1[v]\" -map \"[v]\" -c:v libx264 -pix_fmt yuv420p out_prop_card.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 36582,
+    "primary_bundle_glb": "05_3d_models_3D模型/model_28_极简大理石圆柱展台_MarbleCylinderPodium.glb",
+    "width": 1024,
+    "height": 1024,
+    "aspect_ratio": "1:1",
+    "color_mode": "RGB",
+    "mean_luma": 34.47,
+    "dominant_hex_colors": ["#181828", "#283848", "#C8C8B8", "#787878"],
+    "color_temp_feel": "cool",
+    "vertex_count": 3132,
+    "triangle_count": 6144,
+    "mesh_count": 1,
+    "material_count": 1,
+    "bbox_min": [-1.256, -0.88, -1.256],
+    "bbox_max": [1.256, 0.5521, 1.256],
+    "companion_files": {
+      "glb": "05_3d_models_3D模型/model_28_极简大理石圆柱展台_MarbleCylinderPodium.glb",
+      "obj": "05_3d_models_3D模型/model_28_极简大理石圆柱展台_MarbleCylinderPodium.obj",
+      "mtl": "05_3d_models_3D模型/model_28_极简大理石圆柱展台_MarbleCylinderPodium.mtl",
+      "preview_png": "05_3d_models_3D模型/model_28_极简大理石圆柱展台_MarbleCylinderPodium_preview.png",
+      "turntable_mp4": "13_3d_turntables_3D模型动态旋转视频/turn_11_极简大理石圆柱展台360旋转_1080x1080.mp4"
+    }
+  }
+}

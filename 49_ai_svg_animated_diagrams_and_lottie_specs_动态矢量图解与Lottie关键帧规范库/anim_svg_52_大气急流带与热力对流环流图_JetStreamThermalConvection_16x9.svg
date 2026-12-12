@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Atmospheric Jet-Stream and Thermal Convection Cell Diagram (16x9)</title>
+  <defs>
+    <linearGradient id="skyWide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#020617" stop-opacity="0.96"/>
+      <stop offset="50%" stop-color="#0F172A" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#1E293B" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="rossbyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="35%" stop-color="#FDE047"/>
+      <stop offset="68%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#FB7185"/>
+    </linearGradient>
+    <radialGradient id="warmRidge" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F97316" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coldTrough" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="jetGlowW" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Main Widescreen Synoptic Meteorology Diagram Frame -->
+  <rect x="75" y="75" width="1770" height="930" rx="38" fill="url(#skyWide)" stroke="#38BDF8" stroke-width="4"/>
+
+  <!-- Latitude / Barometric Reference Graticule -->
+  <g stroke="#334155" stroke-width="1.5" opacity="0.45">
+    <path d="M115 260 H1805 M115 520 H1805 M115 760 H1805"/>
+    <path d="M400 115 V965 M770 115 V965 M1150 115 V965 M1520 115 V965"/>
+  </g>
+
+  <!-- Polar Cold Trough & Subtropical Warm Ridge Pressure Isobar Cells -->
+  <g transform="translate(550 285)">
+    <circle r="185" fill="url(#coldTrough)"/>
+    <circle r="155" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="14 10" opacity="0.65">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="98" fill="none" stroke="#67E8F9" stroke-width="3" opacity="0.75">
+      <animate attributeName="r" values="88;112;88" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="24" fill="#38BDF8" filter="url(#jetGlowW)"/>
+  </g>
+
+  <g transform="translate(1365 285)">
+    <circle r="185" fill="url(#warmRidge)"/>
+    <circle r="155" fill="none" stroke="#FB923C" stroke-width="2.5" stroke-dasharray="14 10" opacity="0.65">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="14s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="98" fill="none" stroke="#FACC15" stroke-width="3" opacity="0.75">
+      <animate attributeName="r" values="112;88;112" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="24" fill="#F97316" filter="url(#jetGlowW)"/>
+  </g>
+
+  <!-- Central Undulating Rossby Planetary Jet-Stream Core Ribbon -->
+  <g>
+    <path d="M125 460 C340 245 550 675 780 460 C1010 245 1230 675 1470 460 C1610 340 1710 385 1800 455" fill="none" stroke="url(#rossbyGrad)" stroke-width="34" stroke-linecap="round" opacity="0.26" filter="url(#jetGlowW)">
+      <animate attributeName="d" values="M125 460 C340 245 550 675 780 460 C1010 245 1230 675 1470 460 C1610 340 1710 385 1800 455;M125 460 C340 645 550 265 780 460 C1010 645 1230 265 1470 460 C1610 560 1710 515 1800 455;M125 460 C340 245 550 675 780 460 C1010 245 1230 675 1470 460 C1610 340 1710 385 1800 455" dur="7s" repeatCount="indefinite"/>
+    </path>
+    <path d="M125 460 C340 245 550 675 780 460 C1010 245 1230 675 1470 460 C1610 340 1710 385 1800 455" fill="none" stroke="url(#rossbyGrad)" stroke-width="10" stroke-linecap="round" filter="url(#jetGlowW)">
+      <animate attributeName="d" values="M125 460 C340 245 550 675 780 460 C1010 245 1230 675 1470 460 C1610 340 1710 385 1800 455;M125 460 C340 645 550 265 780 460 C1010 645 1230 265 1470 460 C1610 560 1710 515 1800 455;M125 460 C340 245 550 675 780 460 C1010 245 1230 675 1470 460 C1610 340 1710 385 1800 455" dur="7s" repeatCount="indefinite"/>
+    </path>
+    <!-- High-Velocity Wind Streak Chevrons Racing West-to-East -->
+    <g filter="url(#jetGlowW)">
+      <polygon points="20,0 -14,-10 -7,0 -14,10" fill="#FEF08A">
+        <animateMotion path="M125 460 C340 315 550 605 780 460 C1010 315 1230 605 1470 460 C1610 380 1710 415 1800 455" dur="4s" repeatCount="indefinite" rotate="auto"/>
+      </polygon>
+      <polygon points="18,0 -12,-9 -6,0 -12,9" fill="#FFFFFF">
+        <animateMotion path="M125 460 C340 315 550 605 780 460 C1010 315 1230 605 1470 460 C1610 380 1710 415 1800 455" begin="1.33s" dur="4s" repeatCount="indefinite" rotate="auto"/>
+      </polygon>
+      <polygon points="18,0 -12,-9 -6,0 -12,9" fill="#67E8F9">
+        <animateMotion path="M125 460 C340 315 550 605 780 460 C1010 315 1230 605 1470 460 C1610 380 1710 415 1800 455" begin="2.66s" dur="4s" repeatCount="indefinite" rotate="auto"/>
+      </polygon>
+    </g>
+  </g>
+
+  <!-- Lower Troposphere Dual Toroidal Thermal Convection Cells -->
+  <g transform="translate(0 30)">
+    <!-- Left Thermal Convection Loop -->
+    <path d="M930 885 C930 745 910 660 830 635 C680 610 390 610 275 645 C225 715 225 835 280 890 C410 920 790 920 930 885 Z" fill="none" stroke="#F97316" stroke-width="6" stroke-dasharray="22 14" opacity="0.84">
+      <animate attributeName="stroke-dashoffset" values="360;0" dur="4.2s" repeatCount="indefinite"/>
+    </path>
+    <!-- Right Thermal Convection Loop -->
+    <path d="M990 885 C990 745 1010 660 1090 635 C1240 610 1530 610 1645 645 C1695 715 1695 835 1640 890 C1510 920 1130 920 990 885 Z" fill="none" stroke="#38BDF8" stroke-width="6" stroke-dasharray="22 14" opacity="0.84">
+      <animate attributeName="stroke-dashoffset" values="360;0" dur="4.2s" repeatCount="indefinite"/>
+    </path>
+    <!-- Circulating Thermal Convection Packets -->
+    <g filter="url(#jetGlowW)">
+      <polygon points="16,0 -11,-8 -5,0 -11,8" fill="#FACC15">
+        <animateMotion path="M930 885 C930 745 910 660 830 635 C680 610 390 610 275 645 C225 715 225 835 280 890 C410 920 790 920 930 885 Z" dur="6.4s" repeatCount="indefinite" rotate="auto"/>
+      </polygon>
+      <polygon points="15,0 -10,-7 -5,0 -10,7" fill="#FB923C">
+        <animateMotion path="M930 885 C930 745 910 660 830 635 C680 610 390 610 275 645 C225 715 225 835 280 890 C410 920 790 920 930 885 Z" begin="3.2s" dur="6.4s" repeatCount="indefinite" rotate="auto"/>
+      </polygon>
+      <polygon points="16,0 -11,-8 -5,0 -11,8" fill="#67E8F9">
+        <animateMotion path="M990 885 C990 745 1010 660 1090 635 C1240 610 1530 610 1645 645 C1695 715 1695 835 1640 890 C1510 920 1130 920 990 885 Z" dur="6.4s" repeatCount="indefinite" rotate="auto"/>
+      </polygon>
+      <polygon points="15,0 -10,-7 -5,0 -10,7" fill="#38BDF8">
+        <animateMotion path="M990 885 C990 745 1010 660 1090 635 C1240 610 1530 610 1645 645 C1695 715 1695 835 1640 890 C1510 920 1130 920 990 885 Z" begin="3.2s" dur="6.4s" repeatCount="indefinite" rotate="auto"/>
+      </polygon>
+    </g>
+    <!-- Central Thermal Updraft Heating Zone -->
+    <ellipse cx="960" cy="910" rx="145" ry="26" fill="#F97316" opacity="0.4" filter="url(#jetGlowW)">
+      <animate attributeName="rx" values="120;180;120" dur="3.5s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="960" cy="910" rx="70" ry="12" fill="#FACC15" opacity="0.9"/>
+  </g>
+</svg>

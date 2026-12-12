@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Keyframe Cubic Bezier Easing Diamond Icon</title>
+  <defs>
+    <linearGradient id="kf285" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="cv285" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+  </defs>
+  <!-- Graph Editor Subtle Grid Frame -->
+  <rect x="44" y="44" width="424" height="424" rx="26" stroke="#334155" stroke-width="4"/>
+  <path d="M44 185 H468 M44 327 H468 M185 44 V468 M327 44 V468" stroke="#334155" stroke-width="2" stroke-dasharray="8 8"/>
+  <!-- Smooth S-Curve Cubic Bezier Easing Trajectory -->
+  <path d="M98 408 C246 408 266 104 414 104" stroke="url(#cv285)" stroke-width="11" stroke-linecap="round"/>
+  <!-- Tangent Handle Vectors -->
+  <line x1="98" y1="408" x2="252" y2="408" stroke="#38BDF8" stroke-width="4.5"/>
+  <line x1="414" y1="104" x2="260" y2="104" stroke="#C084FC" stroke-width="4.5"/>
+  <!-- Bezier Tangent Control Knobs -->
+  <circle cx="252" cy="408" r="14" fill="#38BDF8" stroke="#E0F2FE" stroke-width="4"/>
+  <circle cx="260" cy="104" r="14" fill="#C084FC" stroke="#F3E8FF" stroke-width="4"/>
+  <!-- Endpoint Keyframe Anchors -->
+  <polygon points="98,384 122,408 98,432 74,408" fill="#0F172A" stroke="#38BDF8" stroke-width="6"/>
+  <polygon points="414,80 438,104 414,128 390,104" fill="#0F172A" stroke="#C084FC" stroke-width="6"/>
+  <!-- Hero Center Keyframe Diamond -->
+  <polygon points="256,192 320,256 256,320 192,256" fill="url(#kf285)" fill-opacity="0.32" stroke="url(#kf285)" stroke-width="9" stroke-linejoin="miter"/>
+  <polygon points="256,222 290,256 256,290 222,256" fill="#FEF3C7"/>
+</svg>

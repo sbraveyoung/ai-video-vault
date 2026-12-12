@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_vault_59",
+  "file_name": "vault_59_ebu_r128_loudness_and_convolution_ir_mixing.md",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_59_ebu_r128_loudness_and_convolution_ir_mixing.md",
+  "category": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典",
+  "subcategory": "prompt_vault_md",
+  "asset_type": "prompt_vault_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "title_zh": "Vault 59 — 四轨母带 `-14 LUFS` 响度规范与 `36_` 16 种空间卷积混响 (`afir`) 空间融合手册",
+  "title_en": "Four-Bus `-14 LUFS` EBU R128 Mastering & 16-Room Convolution IR (`36_` `afir`) Spatial Mixing Playbook",
+  "summary_zh": "AI 视频工业化实战大师手册《Vault 59 — 四轨母带 `-14 LUFS` 响度规范与 `36_` 16 种空间卷积混响 (`afir`) 空间融合手册》，含 9 个章节、91 行、27 条量化对照表项、2 组实测工程命令与 7 处磁盘实盘核验路径，严格零人物/零人声合规。",
+  "summary_en": "Bilingual production-grade AI video masterclass handbook (Four-Bus `-14 LUFS` EBU R128 Mastering & 16-Room Convolution IR (`36_` `afir`) Spatial Mixing Playbook): 9 headings, 91 lines, 27 quantitative reference rows, 2 verified CLI/code pipelines, and 7 disk-verified asset references (zero-people/zero-vocals).",
+  "ai_director_notes_zh": "核心章节：Vault 59 — 四轨母带 `-14 LUFS` 响度规范与 `36_` 16 种空间卷积混响 (`afir`) 空间融合手册 / Four-Bus `-14 LUFS` EBU R128 Mastering & 16-Room Convolution IR (`36_` `afir`) Spatial Mixing Playbook / 一、四轨母带总线增益阶梯与频率避让架构（4-Bus Gain Staging） / 二、`36_` 16 种全空间卷积混响 IR 声学参数全表（实盘校验） / 三、双遍线性 EBU R128 响度母带（True Two-Pass `loudnorm`）工程规范 / 1. 使用库内一键双遍 EBU R128 母带脚本（支持 douyin / wechat / bilibili / cinema 预设） / 2. 使用库内专用卷积混响工具将任意干声/拟音自动融景至 36_ IR。内含实盘路径对照矩阵、定量声画参数标定与可直接执行的 FFmpeg/Python 合成管线，严格零人物/零人声合规。",
+  "when_to_use_zh": "执行「Vault 59 — 四轨母带 `-14 LUFS` 响度规范与 `36_` 16 种空间卷积混响 (`afir`) 空间融合手册」对应的剪辑架构、声画合成、调色、运镜、交互导出或合规质检任务时作为权威大师级工程手册查阅。",
+  "avoid_when_zh": "本文件为工程操作与分镜规范手册，非直接可播放媒体轨；执行内置命令前请确认工作目录为素材库根目录。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["四轨母带", "EBU_R128", "空间混响"],
+  "scene_tags": ["卷积IR融景", "响度校准", "频谱让位", "大师手册", "实盘核验", "零人物合规", "masterclass_handbook", "ffmpeg_workflow"],
+  "genre_fit": ["audio_mastering", "short_drama_9x16", "wechat_mid_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Masterclass playbook (15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_59_ebu_r128_loudness_and_convolution_ir_mixing.md); inspect outline via: grep '^#' '15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_59_ebu_r128_loudness_and_convolution_ir_mixing.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8130,
+    "line_count": 91,
+    "char_count": 6145,
+    "heading_count": 9,
+    "title": "Vault 59 — 四轨母带 `-14 LUFS` 响度规范与 `36_` 16 种空间卷积混响 (`afir`) 空间融合手册",
+    "top_headings": [
+      "Vault 59 — 四轨母带 `-14 LUFS` 响度规范与 `36_` 16 种空间卷积混响 (`afir`) 空间融合手册",
+      "Four-Bus `-14 LUFS` EBU R128 Mastering & 16-Room Convolution IR (`36_` `afir`) Spatial Mixing Playbook",
+      "一、四轨母带总线增益阶梯与频率避让架构（4-Bus Gain Staging）",
+      "二、`36_` 16 种全空间卷积混响 IR 声学参数全表（实盘校验）",
+      "三、双遍线性 EBU R128 响度母带（True Two-Pass `loudnorm`）工程规范",
+      "1. 使用库内一键双遍 EBU R128 母带脚本（支持 douyin / wechat / bilibili / cinema 预设）",
+      "2. 使用库内专用卷积混响工具将任意干声/拟音自动融景至 36_ IR"
+    ],
+    "table_rows": 27,
+    "code_blocks": 2,
+    "verified_disk_ref_count": 7
+  }
+}

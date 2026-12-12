@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_104_live_commerce_flash_unboxing_9x16",
+  "title_zh": "轻奢直播电商卖点爆款开箱（9:16）",
+  "title_en": "Boutique Live Commerce Flash Unboxing (9:16)",
+  "genre": "ecommerce_live_9x16",
+  "description_zh": "Wave 9 120配方里程碑全链路配方「轻奢直播电商卖点爆款开箱（9:16）」（9:16，约 14.03s），联动 19 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、新字幕预设与四轨广播音频总线。",
+  "description_en": "Wave 9 120-recipe milestone pipeline 'Boutique Live Commerce Flash Unboxing (9:16)' (9:16, ~14.03s) combining 19 categories: sets/b-roll, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, caption boxes, new subtitle presets and 4-track audio.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.2,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_130_超清商业广告Rec709增强调_HyperCrispCommercialRec709Boost.cube",
+    "intensity": 0.48
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_25_极简包豪斯动态几何裂变_BauhausSplitReveal_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.5,
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_07_棱镜彩虹折射横扫套件_PrismRainbowSweep_9x16_60fps.mp4"
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_222_轻奢高端直播间虚拟棚缓推空镜_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_39_极简暖沙圆角卡片堆叠_WarmSandCardStack_9x16.webm"
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_94_水晶棱镜彩虹折射展台_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "luma_matte",
+        "duration": 0.85,
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_25_悬浮胶囊视窗追踪遮罩_FloatingPillWindowTrack_9x16_4s.mp4"
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_13_竖屏奶油弧墙晨光柔动_CreamArchLight_9x16_6s.mp4",
+      "duration": 2.9,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "wipeleft",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_10_抖音高能关注引导暗金片尾_DouyinGoldFollowOutro_9x16_4s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_79_霓虹双线发光竖屏边框_1080x1920.png",
+      "mode": "auto",
+      "start": 0.2,
+      "end": 4.5,
+      "opacity": 0.85,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_23_抖音黑黄高反差撞色条_DouyinYellowBlackBar_9x16.webm",
+      "mode": "auto",
+      "start": 3.2,
+      "end": 7.2,
+      "opacity": 0.95
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_59_悬浮四栏柱状竞速对比卡_AlphaBarRace4Col_9x16_4s.webm",
+      "mode": "auto",
+      "start": 6.4,
+      "end": 10.4,
+      "opacity": 0.92
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_17_暖调通知浮窗下滑提示条_WarmNotificationToast_9x16.webm",
+      "mode": "auto",
+      "start": 8.2,
+      "end": 12.0,
+      "opacity": 0.95
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_15_暖金六角变形散景漂移_GoldenHexAnamorphicBokeh_9x16_4s.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.03,
+      "opacity": 0.55,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_10_高奢商业广告人声槽混音_LuxuryCommercialVoiceBed_60s.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_19_电商能量爆点_EcommerceDrop_128bpm_low_subkick.wav",
+      "gain_db": -6.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_06_sunlit_apartment_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_37_丝绸桌布拂动展开_SilkTableclothRustleSweep.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_61_单反相机快门清脆单拍_DSLRCameraShutterSnap.wav",
+        "at": 6.2,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_20_电商倒计时爆点急刹_EcommerceDropBuildCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_49_明快开箱流行木琴欢庆提示_BrightUnboxingPopMarimbaCelebratoryCue.wav",
+        "at": 12.78,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_39_电商卖点爆款弹跳_9x16.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 3.4,
+        "style": "Main",
+        "text": "限时开箱 · 爆款直击"
+      },
+      {
+        "start": 3.65,
+        "end": 6.7,
+        "style": "Main",
+        "text": "轻奢展台 · 三大核心卖点"
+      },
+      {
+        "start": 6.94,
+        "end": 9.98,
+        "style": "Main",
+        "text": "实测数据 · 四维全领先"
+      },
+      {
+        "start": 10.23,
+        "end": 13.28,
+        "style": "Main",
+        "text": "立即锁定 · 今晚专享席位"
+      }
+    ]
+  }
+}

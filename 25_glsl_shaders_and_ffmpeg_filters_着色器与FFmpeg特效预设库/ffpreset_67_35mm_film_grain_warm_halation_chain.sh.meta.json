@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_67",
+  "file_name": "ffpreset_67_35mm_film_grain_warm_halation_chain.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_67_35mm_film_grain_warm_halation_chain.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「34_ 35mm 电影胶片颗粒与暖红晕 RGB 滤色精修链」（ffpreset_67_35mm_film_grain_warm_halation_chain.sh）：35mm 电影胶片后期精修链：在 format=gbrp 真 RGB 空间提取高光并做暖红橙高斯散射滤色回叠（零 YUV 抬黑），叠加细腻动态颗粒或可选 34_ 外部胶片叠层。 用法：`./ffpreset_67_35mm_film_grain_warm_halation_chain.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script '34_ 35mm Film Grain & Warm Halation RGB Screen Chain' (ffpreset_67_35mm_film_grain_warm_halation_chain.sh): 35mm cinema finishing chain extracting highlights in true RGB format=gbrp for warm red-orange Gaussian halation screen blend (zero YUV black lift), plus organic 35mm grain or optional 34_ plate. Usage: ./ffpreset_67_35mm_film_grain_warm_halation_chain.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 macOS FFmpeg 9.0.1 滤镜链（scale, setsar, split, format, lutrgb, gblur, blend, noise, scale2ref, setparams），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, HALATION_OPACITY, HALATION_SIGMA, GRAIN_STR, GRAIN_OVERLAY, CRF），已实测通过并输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「34_ 35mm 电影胶片颗粒与暖红晕 RGB 滤色精修链」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["胶片电影感", "暖红微晕", "有机纹理"],
+  "scene_tags": ["AI画面去数码味", "电影终极精修", "复古调色收尾", "35mm颗粒", "暖红光晕", "RGB滤色", "34_胶片精修", "35mm-grain", "warm-halation", "gbrp-screen", "film-finishing"],
+  "genre_fit": ["AI短片精修", "人文纪录片", "复古MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_67_35mm_film_grain_warm_halation_chain.sh' # ./ffpreset_67_35mm_film_grain_warm_halation_chain.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3133,
+    "line_count": 65,
+    "description": "34_ 35mm Film Grain & Warm Halation RGB Screen Chain (34_ 35mm 电影胶片颗粒与暖红晕 RGB 滤色精修链)",
+    "cli_usage": "./ffpreset_67_35mm_film_grain_warm_halation_chain.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "HALATION_OPACITY", "HALATION_SIGMA", "GRAIN_STR", "GRAIN_OVERLAY", "CRF"],
+    "ffmpeg_filters": ["scale", "setsar", "split", "format", "lutrgb", "gblur", "blend", "noise", "scale2ref", "setparams"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

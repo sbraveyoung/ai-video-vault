@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_42_ass",
+  "file_name": "preset_42_律政法庭高对比纪实_9x16.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_42_律政法庭高对比纪实_9x16.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「律政法庭高对比纪实」，画布 1080x1920，含 3 套样式（Main/Sub/Accent，主字体 STHeiti Medium 56px）与 5 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'legal_courtroom_high_contrast_doc' (preset_42_律政法庭高对比纪实_9x16), PlayRes 1080x1920, 3 styles (STHeiti Medium 56px), 5 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：律政法庭高对比纪实字幕（9:16 竖屏）。支持直接传给 ai_timeline_renderer.py subtitles.path（Pillow RGBA 叠层与 libass 均兼容）或供 srt_to_ass_kinetic_upgrader.py 复用样式与动效标签。",
+  "when_to_use_zh": "适配法律科普、案件证据链复盘与律政纪实 9:16 竖屏，纯白黑体叠深墨不透明底条与法槌金琥珀强调，短促切入保证复杂条文高对比易读。",
+  "avoid_when_zh": "画布锁定为 9:16（1080x1920），烧录前确认目标画幅匹配且本机可用 STHeiti Medium 字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["律政纪实", "高对比底条", "庭审严谨", "法槌金调"],
+  "scene_tags": ["字幕动效", "9:16", "legal_courtroom_high_contrast_doc"],
+  "genre_fit": ["律政普法", "庭审纪实", "案件复盘", "商业合规"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -y -i '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_42_律政法庭高对比纪实_9x16.ass' -c:s copy /tmp/preset_42_sub.mkv"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1663,
+    "comment_title": "Universal Kinetic Subtitle Preset: 律政法庭高对比纪实字幕（9:16 竖屏）",
+    "slug": "legal_courtroom_high_contrast_doc",
+    "play_res_x": 1080,
+    "play_res_y": 1920,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "STHeiti Medium",
+        "fontsize": "56",
+        "primary_colour": "&H00FAFAF8",
+        "outline_colour": "&H1A120E0A",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "STHeiti Medium",
+        "fontsize": "36",
+        "primary_colour": "&H00CBD5E1",
+        "outline_colour": "&H24120E0A",
+        "alignment": "2"
+      },
+      {
+        "name": "Accent",
+        "font": "STHeiti Medium",
+        "fontsize": "60",
+        "primary_colour": "&H0018B3FA",
+        "outline_colour": "&H12120E0A",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 5
+  }
+}

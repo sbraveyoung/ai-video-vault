@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080x1920p60" frameDuration="100/6000s" width="1080" height="1920" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="broll_01_日照金山云海流光空镜_9x16_6s.mp4" start="0s" duration="36000/6000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r3" name="broll_03_蔚蓝海岸悬崖白浪海风_9x16_6s.mp4" start="0s" duration="36000/6000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_03_蔚蓝海岸悬崖白浪海风_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r4" name="broll_04_深山飞瀑碧潭流雾溪声_9x16_6s.mp4" start="0s" duration="36000/6000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_04_深山飞瀑碧潭流雾溪声_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r5" name="av_trans_02_赛博故障RGB电弧冲击套件_CyberGlitchArc_9x16_60fps.mp4" start="0s" duration="7200/6000s" hasVideo="1" format="r1" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_02_赛博故障RGB电弧冲击套件_CyberGlitchArc_9x16_60fps.mp4"/>
+    </asset>
+    <asset id="r6" name="av_trans_04_胶片过曝灼烧闪切套件_FilmBurnFlashCut_9x16_60fps.mp4" start="0s" duration="7200/6000s" hasVideo="1" format="r1" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_04_胶片过曝灼烧闪切套件_FilmBurnFlashCut_9x16_60fps.mp4"/>
+    </asset>
+    <asset id="r7" name="drum_01_陷阱说唱高速滚踩_TrapHiHatRoll_140bpm_8bar.wav" start="0s" duration="82200/6000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_01_陷阱说唱高速滚踩_TrapHiHatRoll_140bpm_8bar.wav"/>
+    </asset>
+    <asset id="r8" name="riser_03_超低频滑音爬升_SubPitchGlideRiser_2s.wav" start="0s" duration="12000/6000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_03_超低频滑音爬升_SubPitchGlideRiser_2s.wav"/>
+    </asset>
+    <asset id="r9" name="sting_03_爽剧高燃终结铜管_EpicBrassFinaleHit_3.5s.wav" start="0s" duration="21000/6000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_03_爽剧高燃终结铜管_EpicBrassFinaleHit_3.5s.wav"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="NLE_23_ActionTrailer140bpmImpact">
+      <project name="NLE_23_竖屏140BPM动作预告重击快剪_9x16_60fps">
+        <sequence format="r1" duration="120000/6000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip name="Tease01_SlowReveal_3.4s" ref="r2" offset="0s" duration="20400/6000s" start="0s" role="video">
+              <marker start="0s" duration="100/6000s" value="TRAILER_ACT1_TEASE_140BPM"/>
+              <asset-clip name="Drum140BPM_MainEngine" ref="r7" lane="-1" offset="0s" duration="82200/6000s" start="0s" role="music.drums">
+                <adjust-volume amount="-12dB"/>
+              </asset-clip>
+              <asset-clip name="SubRiser_IntoAccel" ref="r8" lane="-2" offset="8400/6000s" duration="12000/6000s" start="0s" role="effects">
+                <adjust-volume amount="-9dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Impact02_2Beats_0.85s" ref="r3" offset="20400/6000s" duration="5100/6000s" start="0s" role="video">
+              <marker start="0s" duration="100/6000s" value="IMPACT_CUT_01"/>
+              <asset-clip name="GlitchArc_Trans01" ref="r5" lane="1" offset="1500/6000s" duration="7200/6000s" start="0s" role="video.transition">
+                <adjust-blend mode="screen" amount="1.0"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Impact03_2Beats_0.85s" ref="r4" offset="25500/6000s" duration="5100/6000s" start="0s" role="video">
+              <marker start="0s" duration="100/6000s" value="IMPACT_CUT_02"/>
+            </asset-clip>
+            <asset-clip name="Impact04_1Beat_0.43s" ref="r2" offset="30600/6000s" duration="2600/6000s" start="6000/6000s" role="video">
+              <marker start="0s" duration="100/6000s" value="STACCATO_FLASH_01"/>
+            </asset-clip>
+            <asset-clip name="Impact05_1Beat_0.43s" ref="r3" offset="33200/6000s" duration="2600/6000s" start="6000/6000s" role="video">
+              <marker start="0s" duration="100/6000s" value="STACCATO_FLASH_02"/>
+            </asset-clip>
+            <asset-clip name="Impact06_1Beat_0.43s" ref="r4" offset="35800/6000s" duration="2600/6000s" start="6000/6000s" role="video">
+              <marker start="0s" duration="100/6000s" value="STACCATO_FLASH_03"/>
+              <asset-clip name="FilmBurn_Trans02" ref="r6" lane="1" offset="0s" duration="7200/6000s" start="0s" role="video.transition">
+                <adjust-blend mode="screen" amount="1.0"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="ClimaxMontage_A_3.4s" ref="r2" offset="38400/6000s" duration="20400/6000s" start="12000/6000s" role="video">
+              <marker start="0s" duration="100/6000s" value="TRAILER_CLIMAX_SURGE"/>
+            </asset-clip>
+            <asset-clip name="ClimaxMontage_B_3.4s" ref="r3" offset="58800/6000s" duration="20400/6000s" start="12000/6000s" role="video"/>
+            <asset-clip name="ClimaxMontage_C_3.3s" ref="r4" offset="79200/6000s" duration="19800/6000s" start="12000/6000s" role="video">
+              <asset-clip name="FinalSubRiser_2s" ref="r8" lane="-2" offset="7800/6000s" duration="12000/6000s" start="0s" role="effects">
+                <adjust-volume amount="-8dB"/>
+              </asset-clip>
+            </asset-clip>
+            <gap name="TitleSlam_BrassFinale_3.5s" offset="99000/6000s" duration="21000/6000s" start="0s">
+              <marker start="0s" duration="100/6000s" value="FINAL_TITLE_SLAM_BRASS_HIT"/>
+              <asset-clip name="EpicBrassFinaleSting" ref="r9" lane="-3" offset="0s" duration="21000/6000s" start="0s" role="effects.sting">
+                <adjust-volume amount="-7dB"/>
+              </asset-clip>
+            </gap>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

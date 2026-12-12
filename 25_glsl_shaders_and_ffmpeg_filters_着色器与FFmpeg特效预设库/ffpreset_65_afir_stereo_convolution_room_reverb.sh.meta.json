@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_65",
+  "file_name": "ffpreset_65_afir_stereo_convolution_room_reverb.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_65_afir_stereo_convolution_room_reverb.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「36_ 立体声脉冲响应 afir 空间卷积混响渲染管线」（ffpreset_65_afir_stereo_convolution_room_reverb.sh）：调用 FFmpeg 内置 afir 将 36_ 立体声房间脉冲响应 (IR) 卷积至干声或音视频素材，具备 85Hz 高通除闷、独立干湿比混合与真峰值限幅，自动兼容 WAV 与 MP4 输出。 用法：`./ffpreset_65_afir_stereo_convolution_room_reverb.sh <input_media> <ir_stereo.wav> <output_media>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script '36_ afir Stereo Convolution Room Reverb Processor' (ffpreset_65_afir_stereo_convolution_room_reverb.sh): Applies stereo room impulse-response (IR) convolution from category 36_ via FFmpeg afir with 85Hz highpass cleanup, independent dry/wet mix, and alimiter for both WAV and MP4 outputs. Usage: ./ffpreset_65_afir_stereo_convolution_room_reverb.sh <input_media> <ir_stereo.wav> <output_media>.",
+  "ai_director_notes_zh": "纯内置 macOS FFmpeg 9.0.1 滤镜链（aformat, highpass, asplit, afir, volume, amix, alimiter, scale, setsar, setparams, format），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, FFPROBE_BIN, DRY_GAIN, WET_GAIN, HP_HZ, CRF），已实测通过并输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「36_ 立体声脉冲响应 afir 空间卷积混响渲染管线」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["真实空间感", "声学沉浸", "电影拟音"],
+  "scene_tags": ["大厅回声塑造", "回忆空间感", "音频环境融入", "卷积混响", "afir脉冲响应", "空间声场", "36_声学环境", "convolution-reverb", "afir", "impulse-response", "room-acoustics"],
+  "genre_fit": ["短剧音效", "广播剧后期", "电影混音"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_65_afir_stereo_convolution_room_reverb.sh' # ./ffpreset_65_afir_stereo_convolution_room_reverb.sh <input_media> <ir_stereo.wav> <output_media>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2622,
+    "line_count": 56,
+    "description": "36_ afir Stereo Convolution Room Reverb Processor (36_ 立体声脉冲响应 afir 空间卷积混响渲染管线)",
+    "cli_usage": "./ffpreset_65_afir_stereo_convolution_room_reverb.sh <input_media> <ir_stereo.wav> <output_media>",
+    "env_overrides": ["FFMPEG_BIN", "FFPROBE_BIN", "DRY_GAIN", "WET_GAIN", "HP_HZ", "CRF"],
+    "ffmpeg_filters": ["aformat", "highpass", "asplit", "afir", "volume", "amix", "alimiter", "scale", "setsar", "setparams", "format"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

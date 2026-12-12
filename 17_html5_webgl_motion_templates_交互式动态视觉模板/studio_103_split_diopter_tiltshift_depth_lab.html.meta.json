@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_103",
+  "file_name": "studio_103_split_diopter_tiltshift_depth_lab.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_103_split_diopter_tiltshift_depth_lab.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 交互式视觉工作室《Studio 103 · 移轴微缩与双焦景深灰度遮罩实验室 · Split-Diopter & Tilt-Shift Depth Lab》：移轴微缩焦带、双焦分镜（Split-Diopter）与径向景深灰度遮罩实验室，内置三角抖动（TPDF）防 8-bit 灰阶断层与实时散景模拟，直出适配 FFmpeg maskedmerge/maskedblur 的 PNG/WebM。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 103 · 移轴微缩与双焦景深灰度遮罩实验室 · Split-Diopter & Tilt-Shift Depth Lab): Interactive soft-feathered depth-map, split-diopter and tilt-shift focus-plane mask studio with TPDF anti-banding dithering and live bokeh preview exporting grayscale PNG/WebM mattes for FFmpeg maskedmerge.",
+  "ai_director_notes_zh": "内置 10 个调参控件与 6 个操作按钮（如：微缩城市移轴, 双焦分镜悬疑, 径向焦点聚焦, 自动跟焦扫掠: 关, 导出防断层 PNG, 录制跟焦 WebM），支持 Anti-Banded Grayscale PNG Matte, Rack-Focus WebM Matte。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 103 · 移轴微缩与双焦景深灰度遮罩实验室 · Split-Diopter & Tilt-Shift Depth Lab」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["光学景深", "电影摄影", "零CDN离线"],
+  "scene_tags": ["移轴微缩遮罩", "双焦分镜", "景深跟焦蒙版"],
+  "genre_fit": ["剧情短片", "建筑延时", "电影调色"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_103_split_diopter_tiltshift_depth_lab.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12417,
+    "line_count": 238,
+    "html_title": "Studio 103 · 移轴微缩与双焦景深灰度遮罩实验室 · Split-Diopter & Tilt-Shift Depth Lab",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 6,
+    "sample_buttons": ["微缩城市移轴", "双焦分镜悬疑", "径向焦点聚焦", "自动跟焦扫掠: 关", "导出防断层 PNG", "录制跟焦 WebM"],
+    "export_capabilities": ["Anti-Banded Grayscale PNG Matte", "Rack-Focus WebM Matte"]
+  }
+}

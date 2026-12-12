@@ -1,0 +1,592 @@
+{
+  "schema_version": "1.0",
+  "grid_id": "beatgrid_08_wuxia136battlecut",
+  "title_zh": "国风武侠136BPM急促战鼓连斩（136 BPM · 30s · 9:16）",
+  "title_en": "Wuxia136BattleCut Beat-Sync Cut Grid (136 BPM, 30s, 9:16)",
+  "platform_profile": "douyin_9x16",
+  "aspect_ratio": "9:16",
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "bpm": 136,
+  "time_signature": "4/4",
+  "sec_per_beat": 0.441176,
+  "sec_per_bar": 1.764706,
+  "target_duration_sec": 30,
+  "actual_grid_duration_sec": 30.0,
+  "pacing_curve": "trailer_three_act",
+  "contains_people": false,
+  "contains_vocals": false,
+  "audio_backbone": {
+    "drum_loop": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_07_武侠急促梆子战鼓_WuxiaClapperBattle_136bpm_8bar.wav",
+      "bpm": 136,
+      "duration_sec": 14.118,
+      "sync_peak_sec": 7.055,
+      "loop": true,
+      "recommended_gain_db": -14.0
+    },
+    "voice_pocket_submix_60s": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_05_仙侠云境御剑人声槽混音_XianxiaCloudRealmVoiceBed_60s.wav",
+      "bpm": 88,
+      "measured_lufs": -20.0,
+      "recommended_gain_db": -2.0
+    }
+  },
+  "hero_presynced_av_transition": {
+    "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_08_炽焰星火旋涡爆发套件_EmberVortexBurst_9x16_60fps.mp4",
+    "visual_cut_peak_sec": 0.733,
+    "sync_peak_sec": 0.728,
+    "av_sync_offset_ms": -5.0,
+    "mode": "screen_blend"
+  },
+  "cuts": [
+    {
+      "cut_index": 0,
+      "bar": 1,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 0.0,
+      "time_sec": 0.0,
+      "frame_30fps": 0,
+      "frame_60fps": 0,
+      "shot_duration_sec": 3.5294,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "act1_establish",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": null,
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 1,
+      "bar": 3,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 8.0,
+      "time_sec": 3.5294,
+      "frame_30fps": 106,
+      "frame_60fps": 212,
+      "shot_duration_sec": 1.7647,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_rise",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_58_炽烈火环中心爆发转场_FireRingBurst_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 2.9964,
+        "overlay_start_frame_30fps": 90,
+        "overlay_start_frame_60fps": 180,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_121_钢铁撞击低音震撼_SteelSlamBoom.wav",
+        "sync_peak_sec": 0.125,
+        "trigger_start_sec": 3.4044,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 2,
+      "bar": 4,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 12.0,
+      "time_sec": 5.2941,
+      "frame_30fps": 159,
+      "frame_60fps": 318,
+      "shot_duration_sec": 1.7647,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_build",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_74_水墨泼洒竖向擦除遮罩_InkSplashVertWipe_LumaMatte_9x16_60fps.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.8,
+        "overlay_start_sec": 4.4941,
+        "overlay_start_frame_30fps": 135,
+        "overlay_start_frame_60fps": 270,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_127_烈焰流星呼啸划过_FireballWhoosh.wav",
+        "sync_peak_sec": 0.555,
+        "trigger_start_sec": 4.7391,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 3,
+      "bar": 5,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 16.0,
+      "time_sec": 7.0588,
+      "frame_30fps": 212,
+      "frame_60fps": 424,
+      "shot_duration_sec": 0.8824,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_drop",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_08_炽焰星火旋涡爆发套件_EmberVortexBurst_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.733,
+        "overlay_start_sec": 6.3258,
+        "overlay_start_frame_30fps": 190,
+        "overlay_start_frame_60fps": 380,
+        "duration_sec": 1.5
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 4,
+      "bar": 5,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 18.0,
+      "time_sec": 7.9412,
+      "frame_30fps": 238,
+      "frame_60fps": 476,
+      "shot_duration_sec": 0.8824,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_surge",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_58_炽烈火环中心爆发转场_FireRingBurst_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 7.4082,
+        "overlay_start_frame_30fps": 222,
+        "overlay_start_frame_60fps": 444,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_105_火把呼啸挥过转场_FireTorchWhoosh.wav",
+        "sync_peak_sec": 0.48,
+        "trigger_start_sec": 7.4612,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 5,
+      "bar": 6,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 20.0,
+      "time_sec": 8.8236,
+      "frame_30fps": 265,
+      "frame_60fps": 529,
+      "shot_duration_sec": 0.4412,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_74_水墨泼洒竖向擦除遮罩_InkSplashVertWipe_LumaMatte_9x16_60fps.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.8,
+        "overlay_start_sec": 8.0236,
+        "overlay_start_frame_30fps": 241,
+        "overlay_start_frame_60fps": 481,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_121_钢铁撞击低音震撼_SteelSlamBoom.wav",
+        "sync_peak_sec": 0.125,
+        "trigger_start_sec": 8.6986,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 6,
+      "bar": 6,
+      "beat_in_bar": 2.0,
+      "cumulative_beat": 21.0,
+      "time_sec": 9.2648,
+      "frame_30fps": 278,
+      "frame_60fps": 556,
+      "shot_duration_sec": 0.4412,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_41_水墨笔触横扫显影遮罩_InkBrushReveal_LumaMatte_9x16_60fps.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.767,
+        "overlay_start_sec": 8.4978,
+        "overlay_start_frame_30fps": 255,
+        "overlay_start_frame_60fps": 510,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_127_烈焰流星呼啸划过_FireballWhoosh.wav",
+        "sync_peak_sec": 0.555,
+        "trigger_start_sec": 8.7098,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 7,
+      "bar": 6,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 22.0,
+      "time_sec": 9.706,
+      "frame_30fps": 291,
+      "frame_60fps": 582,
+      "shot_duration_sec": 0.8824,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax_slam",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_08_炽焰星火旋涡爆发套件_EmberVortexBurst_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.733,
+        "overlay_start_sec": 8.973,
+        "overlay_start_frame_30fps": 269,
+        "overlay_start_frame_60fps": 538,
+        "duration_sec": 1.5
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 8,
+      "bar": 7,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 24.0,
+      "time_sec": 10.5884,
+      "frame_30fps": 318,
+      "frame_60fps": 635,
+      "shot_duration_sec": 1.7647,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "stinger_hold",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_74_水墨泼洒竖向擦除遮罩_InkSplashVertWipe_LumaMatte_9x16_60fps.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.8,
+        "overlay_start_sec": 9.7884,
+        "overlay_start_frame_30fps": 294,
+        "overlay_start_frame_60fps": 587,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_105_火把呼啸挥过转场_FireTorchWhoosh.wav",
+        "sync_peak_sec": 0.48,
+        "trigger_start_sec": 10.1084,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 9,
+      "bar": 8,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 28.0,
+      "time_sec": 12.3531,
+      "frame_30fps": 371,
+      "frame_60fps": 741,
+      "shot_duration_sec": 3.5294,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "act1_establish",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_41_水墨笔触横扫显影遮罩_InkBrushReveal_LumaMatte_9x16_60fps.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.767,
+        "overlay_start_sec": 11.5861,
+        "overlay_start_frame_30fps": 348,
+        "overlay_start_frame_60fps": 695,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_121_钢铁撞击低音震撼_SteelSlamBoom.wav",
+        "sync_peak_sec": 0.125,
+        "trigger_start_sec": 12.2281,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 10,
+      "bar": 10,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 36.0,
+      "time_sec": 15.8825,
+      "frame_30fps": 476,
+      "frame_60fps": 953,
+      "shot_duration_sec": 1.7647,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_rise",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_58_炽烈火环中心爆发转场_FireRingBurst_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 15.3495,
+        "overlay_start_frame_30fps": 460,
+        "overlay_start_frame_60fps": 921,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_127_烈焰流星呼啸划过_FireballWhoosh.wav",
+        "sync_peak_sec": 0.555,
+        "trigger_start_sec": 15.3275,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 11,
+      "bar": 11,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 40.0,
+      "time_sec": 17.6472,
+      "frame_30fps": 529,
+      "frame_60fps": 1059,
+      "shot_duration_sec": 1.7647,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_build",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_74_水墨泼洒竖向擦除遮罩_InkSplashVertWipe_LumaMatte_9x16_60fps.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.8,
+        "overlay_start_sec": 16.8472,
+        "overlay_start_frame_30fps": 505,
+        "overlay_start_frame_60fps": 1011,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_01_重低音卡点冲击_CinematicBoom.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 17.3822,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 12,
+      "bar": 12,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 44.0,
+      "time_sec": 19.4119,
+      "frame_30fps": 582,
+      "frame_60fps": 1165,
+      "shot_duration_sec": 0.8824,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_drop",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_08_炽焰星火旋涡爆发套件_EmberVortexBurst_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.733,
+        "overlay_start_sec": 18.6789,
+        "overlay_start_frame_30fps": 560,
+        "overlay_start_frame_60fps": 1121,
+        "duration_sec": 1.5
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 13,
+      "bar": 12,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 46.0,
+      "time_sec": 20.2943,
+      "frame_30fps": 609,
+      "frame_60fps": 1218,
+      "shot_duration_sec": 0.8824,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "act3_surge",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_58_炽烈火环中心爆发转场_FireRingBurst_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 19.7613,
+        "overlay_start_frame_30fps": 593,
+        "overlay_start_frame_60fps": 1186,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_121_钢铁撞击低音震撼_SteelSlamBoom.wav",
+        "sync_peak_sec": 0.125,
+        "trigger_start_sec": 20.1693,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 14,
+      "bar": 13,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 48.0,
+      "time_sec": 21.1767,
+      "frame_30fps": 635,
+      "frame_60fps": 1271,
+      "shot_duration_sec": 0.4412,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_74_水墨泼洒竖向擦除遮罩_InkSplashVertWipe_LumaMatte_9x16_60fps.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.8,
+        "overlay_start_sec": 20.3767,
+        "overlay_start_frame_30fps": 611,
+        "overlay_start_frame_60fps": 1223,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_127_烈焰流星呼啸划过_FireballWhoosh.wav",
+        "sync_peak_sec": 0.555,
+        "trigger_start_sec": 20.6217,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 15,
+      "bar": 13,
+      "beat_in_bar": 2.0,
+      "cumulative_beat": 49.0,
+      "time_sec": 21.6179,
+      "frame_30fps": 649,
+      "frame_60fps": 1297,
+      "shot_duration_sec": 0.4412,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_41_水墨笔触横扫显影遮罩_InkBrushReveal_LumaMatte_9x16_60fps.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.767,
+        "overlay_start_sec": 20.8509,
+        "overlay_start_frame_30fps": 626,
+        "overlay_start_frame_60fps": 1251,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_01_重低音卡点冲击_CinematicBoom.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 21.3529,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 16,
+      "bar": 13,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 50.0,
+      "time_sec": 22.0591,
+      "frame_30fps": 662,
+      "frame_60fps": 1324,
+      "shot_duration_sec": 0.8824,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax_slam",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_08_炽焰星火旋涡爆发套件_EmberVortexBurst_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.733,
+        "overlay_start_sec": 21.3261,
+        "overlay_start_frame_30fps": 640,
+        "overlay_start_frame_60fps": 1280,
+        "duration_sec": 1.5
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 17,
+      "bar": 14,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 52.0,
+      "time_sec": 22.9415,
+      "frame_30fps": 688,
+      "frame_60fps": 1376,
+      "shot_duration_sec": 1.7647,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "stinger_hold",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_74_水墨泼洒竖向擦除遮罩_InkSplashVertWipe_LumaMatte_9x16_60fps.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.8,
+        "overlay_start_sec": 22.1415,
+        "overlay_start_frame_30fps": 664,
+        "overlay_start_frame_60fps": 1328,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_121_钢铁撞击低音震撼_SteelSlamBoom.wav",
+        "sync_peak_sec": 0.125,
+        "trigger_start_sec": 22.8165,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 18,
+      "bar": 15,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 56.0,
+      "time_sec": 24.7062,
+      "frame_30fps": 741,
+      "frame_60fps": 1482,
+      "shot_duration_sec": 3.5294,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "act1_establish",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_41_水墨笔触横扫显影遮罩_InkBrushReveal_LumaMatte_9x16_60fps.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.767,
+        "overlay_start_sec": 23.9392,
+        "overlay_start_frame_30fps": 718,
+        "overlay_start_frame_60fps": 1436,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_127_烈焰流星呼啸划过_FireballWhoosh.wav",
+        "sync_peak_sec": 0.555,
+        "trigger_start_sec": 24.1512,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 19,
+      "bar": 17,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 64.0,
+      "time_sec": 28.2356,
+      "frame_30fps": 847,
+      "frame_60fps": 1694,
+      "shot_duration_sec": 1.7647,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "act2_rise",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_58_炽烈火环中心爆发转场_FireRingBurst_9x16_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.533,
+        "overlay_start_sec": 27.7026,
+        "overlay_start_frame_30fps": 831,
+        "overlay_start_frame_60fps": 1662,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_01_重低音卡点冲击_CinematicBoom.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 27.9706,
+        "gain_db": -10.0
+      }
+    }
+  ]
+}

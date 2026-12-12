@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_51",
+  "file_name": "shader_51_sobel_blueprint_edge_neon.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_51_sobel_blueprint_edge_neon.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「索贝尔霓虹蓝图线框」（shader_51_sobel_blueprint_edge_neon.glsl）：旋转对称 3x3 Scharr/Sobel 梯度检测配合双半径辉光扩张、工程坐标蓝图网格与动态激光扫描脉冲。 暴露 7 个 Uniform（sampler2D u_tex, vec2 u_resolution, float u_time, float u_edge_gain, float u_glow_radius, float u_bg_mix, float u_grid_alpha）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Sobel Glowing Blueprint Edge-Outline Neon' (shader_51_sobel_blueprint_edge_neon.glsl): Rotation-invariant 3x3 Scharr/Sobel gradient edge detector with dual-radius neon bloom, architectural drafting grid, and vertical scan pulse. Exposes 7 uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_edge_gain, float u_glow_radius, float u_bg_mix, float u_grid_alpha.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「索贝尔霓虹蓝图线框」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["科幻蓝图", "霓虹线框", "GPU着色器", "未来建筑"],
+  "scene_tags": ["结构拆解", "科技产品亮相", "建筑扫描", "索贝尔", "蓝图线框", "霓虹描边", "边缘检测", "sobel", "scharr", "blueprint", "neon-edge"],
+  "genre_fit": ["科技发布会", "工业科普", "赛博包装"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_51_sobel_blueprint_edge_neon.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_edge_gain, float u_glow_radius, float u_bg_mix, float u_grid_alpha"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4276,
+    "line_count": 94,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_51: Sobel Glowing Blueprint Edge-Outline Neon (索贝尔霓虹蓝图线框) | Algorithm: Rotational-invariant 3x3 Scharr/Sobel luminance + chroma gradient",
+    "uniforms": ["sampler2D u_tex", "vec2 u_resolution", "float u_time", "float u_edge_gain", "float u_glow_radius", "float u_bg_mix", "float u_grid_alpha"],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

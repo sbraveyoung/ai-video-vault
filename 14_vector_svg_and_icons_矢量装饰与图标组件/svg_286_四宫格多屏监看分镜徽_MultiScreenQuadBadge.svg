@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Multi-Screen Quad-Split Broadcast Monitor Badge</title>
+  <defs>
+    <linearGradient id="qd286" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Multiview Broadcast Bezel -->
+  <rect x="34" y="64" width="444" height="384" rx="28" stroke="url(#qd286)" stroke-width="9"/>
+  <!-- Four Synchronized Quad Monitor Viewports -->
+  <rect x="64" y="94" width="176" height="148" rx="14" fill="#38BDF8" fill-opacity="0.16" stroke="#7DD3FC" stroke-width="5"/>
+  <rect x="272" y="94" width="176" height="148" rx="14" fill="#818CF8" fill-opacity="0.16" stroke="#A5B4FC" stroke-width="5"/>
+  <rect x="64" y="270" width="176" height="148" rx="14" fill="#2DD4BF" fill-opacity="0.16" stroke="#5EEAD4" stroke-width="5"/>
+  <rect x="272" y="270" width="176" height="148" rx="14" fill="#F59E0B" fill-opacity="0.18" stroke="#FDE047" stroke-width="6"/>
+  <!-- Active Program Tally Corner Dots & Crosshairs inside Panes -->
+  <circle cx="92" cy="122" r="8" fill="#38BDF8"/>
+  <circle cx="300" cy="122" r="8" fill="#818CF8"/>
+  <circle cx="92" cy="298" r="8" fill="#2DD4BF"/>
+  <circle cx="300" cy="298" r="9" fill="#EF4444"/>
+  <!-- Center Sync Junction Diamond -->
+  <polygon points="256,226 286,256 256,286 226,256" fill="#0F172A" stroke="#FDE047" stroke-width="5"/>
+  <circle cx="256" cy="256" r="8" fill="#FDE047"/>
+  <!-- Mini Safe-Frame Corner Ticks inside Active Pane -->
+  <path d="M294 316 V294 H316 M426 316 V294 H404 M294 374 V396 H316 M426 374 V396 H404" stroke="#FDE047" stroke-width="3.5"/>
+</svg>

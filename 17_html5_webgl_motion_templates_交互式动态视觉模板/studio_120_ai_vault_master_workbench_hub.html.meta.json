@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_120",
+  "file_name": "studio_120_ai_vault_master_workbench_hub.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_120_ai_vault_master_workbench_hub.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线素材库总控工作台《Studio 120 · AI 视频素材库总控工作台 (索引检索 / 安全区可视化 / 一键 FFmpeg) · AI Vault Master Workbench Hub》：支持直接拖入全库 ai_catalog_index.jsonl、单文件 .meta.json、.edit.json 或 beatgrid JSON，提供中英语义与合成模式筛选、色板预览、多类安全区/分屏槽位可视化以及遵循 BT.709 + EBU R128 + VP9 Alpha 规范的一键 FFmpeg 管线拼装与 .sh/.edit.json 导出。",
+  "summary_en": "Zero-CDN offline master hub (Studio 120 · AI 视频素材库总控工作台 (索引检索 / 安全区可视化 / 一键 FFmpeg) · AI Vault Master Workbench Hub): Unified offline AI video vault workbench accepting drag-and-drop ai_catalog_index.jsonl, .meta.json, .edit.json, and beatgrid files for semantic filtering, palette swatches, safe-zone/slot bbox visualization, and 1-click compliant FFmpeg pipeline & .edit.json export.",
+  "ai_director_notes_zh": "内置 6 个筛选控件与 6 个核心操作按钮（如：📋 复制 FFmpeg 管线、⬇ 导出 .sh 合成脚本、⬇ 导出 .edit.json 草稿、+ 主轨底片 / + 叠层 / + 音频底床），自动在 .webm 前补全 -c:v libvpx-vp9、在 screen_blend 启用 format=gbrp 并应用 -14 LUFS 响度母带。",
+  "when_to_use_zh": "需要在离线浏览器中一站式检索全库数千条侧车索引、核验分屏/片尾/前景安全区坐标，并零出错拼装 FFmpeg 合成命令或 .edit.json 时间线初稿时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["素材库总控台", "FFmpeg拼装", "零CDN离线"],
+  "scene_tags": ["全库索引检索", "安全区BBox可视化", "一键合成脚本导出"],
+  "genre_fit": ["AI自动剪辑", "后期工程总控", "全品类视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_120_ai_vault_master_workbench_hub.html' locally in Chrome/Safari and drag-drop ai_catalog_index.jsonl or .meta.json files to search, inspect safe zones, and export FFmpeg .sh / .edit.json pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 21707,
+    "line_count": 311,
+    "html_title": "Studio 120 · AI 视频素材库总控工作台 (索引检索 / 安全区可视化 / 一键 FFmpeg) · AI Vault Master Workbench Hub",
+    "render_engine": "HTML5 DOM + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 6,
+    "button_count": 6,
+    "sample_buttons": ["📋 复制 FFmpeg 管线", "⬇ 导出 .sh 合成脚本", "⬇ 导出 .edit.json 草稿", "+ 主轨底片", "+ 叠层/转场/LUT", "+ 音频底床"],
+    "export_capabilities": ["BT.709 + EBU R128 FFmpeg .sh Script", "Starter .edit.json Timeline Recipe"]
+  }
+}

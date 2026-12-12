@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>3-Strip Color Prism RGB Optical Dispersion Diagram (16x9)</title>
+  <defs>
+    <linearGradient id="bgPrism54" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090D1A" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="crystalFace54" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="whiteBeam54" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F8FAFC" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+    </linearGradient>
+    <filter id="optGlow54" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Optical Bench Enclosure -->
+  <rect x="65" y="65" width="1790" height="950" rx="36" fill="url(#bgPrism54)" stroke="#1E293B" stroke-width="4"/>
+
+  <!-- Precision Optical Axis Grid -->
+  <g stroke="#1E293B" stroke-width="1.5" opacity="0.65">
+    <path d="M120 540 H1800 M880 120 V960"/>
+    <circle cx="880" cy="540" r="360" fill="none" stroke-dasharray="10 10"/>
+    <circle cx="880" cy="540" r="240" fill="none" stroke-dasharray="6 10"/>
+  </g>
+
+  <!-- Collimator Source Module (Left) -->
+  <g transform="translate(150 580)">
+    <rect x="-30" y="-56" width="96" height="112" rx="14" fill="#111827" stroke="#64748B" stroke-width="3.5"/>
+    <rect x="66" y="-28" width="26" height="56" rx="5" fill="#1E293B" stroke="#E2E8F0" stroke-width="2.5"/>
+    <circle cx="18" cy="0" r="18" fill="#F8FAFC" filter="url(#optGlow54)">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Incident Polychromatic White Light Beam -->
+  <polygon points="242,566 752,474 756,502 242,594" fill="url(#whiteBeam54)" filter="url(#optGlow54)">
+    <animate attributeName="opacity" values="0.78;1;0.78" dur="2.6s" repeatCount="indefinite"/>
+  </polygon>
+  <line x1="242" y1="580" x2="754" y2="488" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="28 18">
+    <animate attributeName="stroke-dashoffset" from="92" to="0" dur="1.4s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Internal Refracted Spectral Fan Inside Crystal Prism -->
+  <polygon points="754,488 1002,438 1018,476" fill="#EF4444" opacity="0.28"/>
+  <polygon points="754,488 1018,476 1036,518" fill="#22C55E" opacity="0.28"/>
+  <polygon points="754,488 1036,518 1054,562" fill="#3B82F6" opacity="0.30"/>
+
+  <!-- Emerging 3-Strip RGB Dispersed Spectral Beams -->
+  <g filter="url(#optGlow54)">
+    <!-- Red Strip (650nm - Least Deviation) -->
+    <polygon points="1002,438 1715,270 1715,372 1018,476" fill="#EF4444" opacity="0.46">
+      <animate attributeName="opacity" values="0.35;0.62;0.35" dur="3.2s" repeatCount="indefinite"/>
+    </polygon>
+    <line x1="1010" y1="457" x2="1715" y2="321" stroke="#FCA5A5" stroke-width="4" stroke-dasharray="24 16">
+      <animate attributeName="stroke-dashoffset" from="80" to="0" dur="1.6s" repeatCount="indefinite"/>
+    </line>
+    <!-- Green Strip (532nm - Mid Deviation) -->
+    <polygon points="1018,476 1715,480 1715,584 1036,518" fill="#22C55E" opacity="0.46">
+      <animate attributeName="opacity" values="0.35;0.62;0.35" begin="0.5s" dur="3.2s" repeatCount="indefinite"/>
+    </polygon>
+    <line x1="1027" y1="497" x2="1715" y2="532" stroke="#86EFAC" stroke-width="4" stroke-dasharray="24 16">
+      <animate attributeName="stroke-dashoffset" from="80" to="0" dur="1.6s" repeatCount="indefinite"/>
+    </line>
+    <!-- Blue Strip (450nm - Max Deviation) -->
+    <polygon points="1036,518 1715,692 1715,802 1054,562" fill="#3B82F6" opacity="0.5">
+      <animate attributeName="opacity" values="0.38;0.66;0.38" begin="1.0s" dur="3.2s" repeatCount="indefinite"/>
+    </polygon>
+    <line x1="1045" y1="540" x2="1715" y2="747" stroke="#93C5FD" stroke-width="4" stroke-dasharray="24 16">
+      <animate attributeName="stroke-dashoffset" from="80" to="0" dur="1.6s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- Equilateral Crystal Optical Prism -->
+  <g>
+    <polygon points="880,210 1160,720 600,720" fill="url(#crystalFace54)" stroke="#BAE6FD" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="880,248 1126,698 634,698" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.55"/>
+    <!-- Subtle Specular Edge Glint -->
+    <line x1="880" y1="210" x2="600" y2="720" stroke="#FFFFFF" stroke-width="3" opacity="0.5">
+      <animate attributeName="opacity" values="0.25;0.85;0.25" dur="3.2s" repeatCount="indefinite"/>
+    </line>
+  </g>
+
+  <!-- Right 3-Strip Sensor Detector Bank -->
+  <g transform="translate(1720 250)">
+    <rect x="0" y="10" width="54" height="122" rx="10" fill="#450A0A" stroke="#EF4444" stroke-width="3.5"/>
+    <rect x="0" y="220" width="54" height="124" rx="10" fill="#052E16" stroke="#22C55E" stroke-width="3.5"/>
+    <rect x="0" y="432" width="54" height="128" rx="10" fill="#172554" stroke="#3B82F6" stroke-width="3.5"/>
+    <!-- Sensor Readout Pulse Bars -->
+    <rect x="14" y="26" width="26" height="90" rx="5" fill="#EF4444" filter="url(#optGlow54)">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="14" y="236" width="26" height="92" rx="5" fill="#22C55E" filter="url(#optGlow54)">
+      <animate attributeName="opacity" values="0.45;1;0.45" begin="0.4s" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="14" y="448" width="26" height="96" rx="5" fill="#3B82F6" filter="url(#optGlow54)">
+      <animate attributeName="opacity" values="0.45;1;0.45" begin="0.8s" dur="1.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Traveling Spectral Photon Packets -->
+  <g filter="url(#optGlow54)">
+    <circle r="10" fill="#FCA5A5"><animateMotion path="M242 580 L754 488 L1010 457 L1715 321" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle r="10" fill="#86EFAC"><animateMotion path="M242 580 L754 488 L1027 497 L1715 532" begin="0.35s" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle r="10" fill="#93C5FD"><animateMotion path="M242 580 L754 488 L1045 540 L1715 747" begin="0.7s" dur="2.8s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>

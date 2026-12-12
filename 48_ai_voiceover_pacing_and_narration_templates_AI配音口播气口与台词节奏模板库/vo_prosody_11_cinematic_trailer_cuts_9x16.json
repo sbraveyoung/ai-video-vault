@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_11_cinematic_trailer_cuts_9x16",
+  "title_zh": "电影感预告片悬念切分韵律参数包",
+  "title_en": "Cinematic Trailer Suspense-Cut & Montage Prosody Profile (9:16)",
+  "genre_zh": "电影感预告片悬念切分与年度盘点串词",
+  "genre_en": "Cinematic Trailer Suspense Cuts & High-Energy Montage",
+  "aspect_ratio": "9:16",
+  "target_duration_sec": 45.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [150, 330],
+  "cpm_zh_target": 240,
+  "wpm_en_range": [90, 190],
+  "wpm_en_target": 140,
+  "ssml_rate": "-4%",
+  "ssml_pitch_st": -3.0,
+  "ssml_pitch_str": "-3.0st",
+  "pause_budget_ms": {
+    "comma": 220,
+    "period": 350,
+    "paragraph": 650,
+    "twist_silence": 1500,
+    "hit_impact_gap": 600
+  },
+  "voice_ducking_db": -8.5,
+  "sidechain_dynamics": {
+    "attack_ms": 12,
+    "release_ms": 200,
+    "bgm_bed_lufs": -18.0,
+    "blackout_silence_db": -60.0
+  },
+  "target_voice_lufs": -14.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.16,
+    "predelay_ms": 45,
+    "highpass_hz": 70
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 8,
+    "max_chars_en_per_line": 28,
+    "min_cue_sec": 0.5,
+    "max_cue_sec": 2.4,
+    "clear_during_twist_silence": true
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_16_史诗大片预告人声槽混音_EpicTrailerVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_16_史诗大片预告成套配乐包_EpicTrailerKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_07_wuxia_epic_battle.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_16_grand_cathedral_canyon_4.20s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_20_rooftop_helipad_twilight_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_15_悬疑故障闪烁红白_9x16.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_15_史诗大片132BPM三幕高潮预告_Epic132ThreeActTrailer_60s_16x9.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_11_暗黑电影铜管转钢琴落幕_DarkCinematicBraaamToPianoResolve.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_16_cinematic_trailer_suspense_cut.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_30_year_in_review_montage_linking.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_16_grand_cathedral_canyon_4.20s.wav' -filter_complex \"[0]highpass=f=70,equalizer=f=100:t=q:w=1.1:g=2[dry];[dry][1]afir=dry=10:wet=2,adelay=45|45[wet];[dry][wet]amix=2:weights='1 0.16',loudnorm=I=-14:TP=-1.5:LRA=8\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_fragment_open",
+      "start_sec": 0.0,
+      "end_sec": 5.0,
+      "section": "act1_fragments",
+      "cpm_zh": 160,
+      "wpm_en": 92,
+      "score_state": "intro_hook",
+      "tags": ["[HIT_GAP]"],
+      "text_zh": "有一座城市，从不下雨。",
+      "text_en": "There is a city where it never rains.",
+      "ssml_zh": "<speak><prosody rate=\"-34%\" pitch=\"-3st\">有一座城市，</prosody><break time=\"600ms\"/><prosody rate=\"-34%\" pitch=\"-3st\">从不下雨。</prosody><break time=\"700ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-30%\" pitch=\"-3st\">There is a city</prosody><break time=\"600ms\"/><prosody rate=\"-30%\" pitch=\"-3st\">where it never rains.</prosody><break time=\"700ms\"/></speak>"
+    },
+    {
+      "cue_id": "c02_act2_conflict",
+      "start_sec": 14.6,
+      "end_sec": 21.8,
+      "section": "act2_conflict",
+      "cpm_zh": 240,
+      "wpm_en": 140,
+      "score_state": "tension_build",
+      "tags": ["[HIT_GAP]", "[RISER_UNDER]"],
+      "text_zh": "有人说，那是寿命。有人说，那是倒计时。只有她知道——",
+      "text_en": "Some say it is a lifespan. Some say a countdown. Only she knows.",
+      "ssml_zh": "<speak><prosody rate=\"-4%\" pitch=\"-2.5st\">有人说，那是寿命。<break time=\"400ms\"/>有人说，那是倒计时。<break time=\"400ms\"/>只有她知道——</prosody><break time=\"250ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-4%\" pitch=\"-2.5st\">Some say it is a lifespan.<break time=\"400ms\"/> Some say a countdown.<break time=\"400ms\"/> Only she knows.</prosody><break time=\"250ms\"/></speak>"
+    },
+    {
+      "cue_id": "c03_act3_burst",
+      "start_sec": 24.0,
+      "end_sec": 34.5,
+      "section": "act3_montage_climax",
+      "cpm_zh": 320,
+      "wpm_en": 186,
+      "score_state": "climax_drop",
+      "tags": ["[SPEED_UP_115]", "[CUT_TO_BLACK_1500MS]"],
+      "text_zh": "追！跑！别回头！所有的门都在关闭！当最后一个数字归零——",
+      "text_en": "Run! Do not look back! Every door is closing! When the final number hits zero.",
+      "ssml_zh": "<speak><prosody rate=\"+28%\" pitch=\"-2st\" volume=\"+3dB\">追！跑！别回头！所有的门都在关闭！当最后一个数字归零——</prosody><break time=\"1500ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+24%\" pitch=\"-2st\" volume=\"+3dB\">Run! Do not look back! Every door is closing! When the final number hits zero.</prosody><break time=\"1500ms\"/></speak>"
+    },
+    {
+      "cue_id": "c04_whisper_tag",
+      "start_sec": 34.5,
+      "end_sec": 39.5,
+      "section": "act4_whisper_hook",
+      "cpm_zh": 190,
+      "wpm_en": 110,
+      "score_state": "outro_resolve",
+      "tags": ["[DROP_TO_WHISPER_PACE]", "[TITLE_SLAM]"],
+      "text_zh": "雨，会落下来吗？",
+      "text_en": "Will the rain finally fall?",
+      "ssml_zh": "<speak><prosody rate=\"-22%\" pitch=\"-3st\" volume=\"-6dB\">雨，<break time=\"300ms\"/>会落下来吗？</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-20%\" pitch=\"-3st\" volume=\"-6dB\">Will the rain finally fall?</prosody></speak>"
+    }
+  ]
+}

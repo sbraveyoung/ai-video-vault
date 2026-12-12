@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_20_cosmic_scifi",
+  "title_zh": "星际深空科幻纪元巡航（16:9 横屏）",
+  "title_en": "Cosmic Sci-Fi Deep-Space Odyssey (16:9)",
+  "genre": "scifi_cosmic_16x9",
+  "description_zh": "光速星海穿梭引出太空地球全息扫描，叠全息光学层、星际奇观管弦配乐与深空低频共鸣，营造宏大宇宙叙事。",
+  "description_en": "Deep-space cosmic voyage transitioning from star-warp nebula into holographic Earth orbit with anamorphic glow and cosmic wonder score.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.35,
+    "fade_out": 0.6
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_07_赛博夜景霓虹增强_CyberNeonNight.cube",
+    "intensity": 0.65
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_06_深空星云穿梭光速星海_DeepSpaceStarWarp_16x9_6s.mp4",
+      "duration": 4.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_86_光晕色散推进闪白_ChromaticHaloPush_9x16_60fps.mp4",
+        "micro_xfade": 0.14
+      }
+    },
+    {
+      "id": "s2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_106_太空地球全息线框扫描_16x9_6s.mp4",
+      "duration": 5.0,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.8
+      }
+    },
+    {
+      "id": "s3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_88_太空空间站舷窗蔚蓝地球_16x9_6s.mp4",
+      "duration": 5.0
+    }
+  ],
+  "overlays": [
+    {
+      "path": "04_animations_动画特效/anim_10_电影感丁达尔金色体积光束_GodRaysSunbeams_16x9_5s.mp4",
+      "mode": "screen_blend",
+      "start": 0.0,
+      "end": 13.8,
+      "opacity": 0.45,
+      "loop": true
+    },
+    {
+      "path": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_04_235变形宽银幕电影遮幅_Anamorphic235_1920x1080.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 13.8,
+      "opacity": 1.0
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_14_星际宇宙科幻奇观_CosmicSciFiWonder_90bpm_60s.wav",
+      "trim_start": 2.0,
+      "gain_db": -16.0
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_17_极地冰川冰层低沉共鸣_10s.wav",
+      "gain_db": -26.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_03_爽剧高燃终结铜管_EpicBrassFinaleHit_3.5s.wav",
+        "at": "cut:1",
+        "align_peak": true
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  }
+}

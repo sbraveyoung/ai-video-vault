@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "02_amb_43",
+  "file_name": "amb_43_暴风雪呼啸山脊_10s.wav",
+  "relative_path": "02_audio_音频素材/ambience_自然环境底噪/amb_43_暴风雪呼啸山脊_10s.wav",
+  "category": "02_audio_音频素材",
+  "subcategory": "ambience_自然环境底噪",
+  "asset_type": "audio_ambience",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "沉浸式自然/空间环境底噪「暴风雪呼啸山脊」（10.0s 立体声循环底轨），实测 RMS -18.87 dBFS / 峰值 -4.5 dBFS，声场均匀细腻、无人声干扰。",
+  "summary_en": "Loopable stereo ambience bed (ambience, 10.0s); measured RMS -18.87 dBFS, peak -4.5 dBFS, clean no-vocal texture.",
+  "ai_director_notes_zh": "四轨混音置于最底层环境轨（推荐增益 -26.0 dB）：在场景建立前 0.5s 提前 L-cut 淡入建立空间真实感，可无缝循环铺满整场戏，与配乐和 SFX 共存而不抢频段。",
+  "when_to_use_zh": "为「暴风雪呼啸山脊」对应室内外空镜、静态图 Ken Burns 镜头或无声 AI 生成视频补齐真实临场声景。",
+  "avoid_when_zh": "严禁推高至 -14 dB 以上盖过人声或造成持续底噪疲劳；跨场景切镜时务必做 0.5-1.0s 交叉淡出，勿硬切。",
+  "avoid_tags": ["avoid_masking_voiceover"],
+  "narrative_role": "ambience_bed",
+  "mood_tags": ["音画同步", "四轨标准", "即插即用"],
+  "scene_tags": ["ambience", "后期混音", "情绪渲染"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "documentary_16x9", "healing_vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "audio_bus",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": -26.0,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i video.mp4 -stream_loop -1 -i '02_audio_音频素材/ambience_自然环境底噪/amb_43_暴风雪呼啸山脊_10s.wav' -filter_complex \"[1:a]volume=-26.0dB,afade=t=in:st=0:d=0.3[bed];[0:a][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map 0:v -map '[aout]' -c:v copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1920044,
+    "duration_sec": 10.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "audio_codec": "pcm_s16le",
+    "rms_db": -18.87,
+    "peak_db": -4.5,
+    "sync_peak_sec": 8.465,
+    "bpm": null,
+    "bar_duration_sec": null,
+    "section_cues_sec": null
+  }
+}

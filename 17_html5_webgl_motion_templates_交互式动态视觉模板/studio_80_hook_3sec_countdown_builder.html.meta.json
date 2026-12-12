@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_80",
+  "file_name": "studio_80_hook_3sec_countdown_builder.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_80_hook_3sec_countdown_builder.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D + WebAudio 交互式视觉工作室《Studio 80 · 黄金三秒倒计时钩子生成器 · 3s Hook Countdown Builder》：黄金三秒片头钩子与霓虹/黑金倒计时环生成器，支持透明背景、合成嘀嗒音效与一键自动录制完整 WebM。",
+  "summary_en": "Zero-CDN offline Canvas 2D + WebAudio interactive studio (Studio 80 · 黄金三秒倒计时钩子生成器 · 3s Hook Countdown Builder): Interactive 3-second retention hook and neon/luxury countdown ring generator with alpha toggle, WebAudio tick and auto-timed WebM/PNG export.",
+  "ai_director_notes_zh": "内置 10 个调参控件与 7 个操作按钮（如：赛博霓虹青, 黑金高奢, 悬疑赤红警报, ↺ 重播倒计时, 透明底: 关, 一键录制完整 WebM），支持 WebM Video (MediaRecorder), PNG Snapshot, Alpha / Transparent Background。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 80 · 黄金三秒倒计时钩子生成器 · 3s Hook Countdown Builder」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["悬念钩子", "紧迫感", "零CDN离线"],
+  "scene_tags": ["黄金三秒", "倒计时片头", "留存包装"],
+  "genre_fit": ["抖音短视频", "AI短剧", "电商带货"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_80_hook_3sec_countdown_builder.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 9581,
+    "line_count": 207,
+    "html_title": "Studio 80 · 黄金三秒倒计时钩子生成器 · 3s Hook Countdown Builder",
+    "render_engine": "Canvas 2D + WebAudio",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 7,
+    "sample_buttons": ["赛博霓虹青", "黑金高奢", "悬疑赤红警报", "↺ 重播倒计时", "透明底: 关", "一键录制完整 WebM", "导出 PNG"],
+    "export_capabilities": ["WebM Video (MediaRecorder)", "PNG Snapshot", "Alpha / Transparent Background"]
+  }
+}

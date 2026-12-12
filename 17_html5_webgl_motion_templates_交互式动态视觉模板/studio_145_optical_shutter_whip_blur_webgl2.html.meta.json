@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_145",
+  "file_name": "studio_145_optical_shutter_whip_blur_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_145_optical_shutter_whip_blur_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl2_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 光学甩镜与快门频闪转场生成器《Studio 145 · WebGL2 光学甩镜动态模糊与快门频闪色散转场机 (screen_blend WebM) · Optical Shutter Whip Blur WebGL2》：基于 GLSL ES 3.00 实时生成 0°–360° 任意方向动态模糊拉丝光带、旋转机械快门频闪脉冲、RGB 棱镜色散分离与中心宽银幕峰值闪白，起止严格归零纯黑（0.0 黑位）并实时计算精确 visual_cut_peak_sec 切点秒数，直出 60fps screen_blend WebM 与峰值帧 PNG。",
+  "summary_en": "Zero-CDN offline WebGL2 directional whip-pan motion blur and shutter strobe transition generator (Studio 145 · Optical Shutter Whip Blur WebGL2): GLSL ES 3.00 360-degree directional streak blur, rotary shutter strobe modulation, RGB chromatic flash, true 0.0 black start/end envelope with exact visual_cut_peak_sec readout, exporting 60fps screen_blend WebM and peak-frame PNG.",
+  "ai_director_notes_zh": "内置 9 个光学甩镜与峰值切点控件及 8 个操作按钮（含青橙高速横向甩镜、机械快门频闪闪白、竖屏极速下坠色散、斜角霓虹激光划屏 4 套预设），完美补齐 03_ 视频转场与 31_ 卡点套件的定制切镜需求。",
+  "when_to_use_zh": "快节奏卡点混剪、动作短剧切场或科技产品换镜需要指定角度（横/竖/斜）与精准时长（0.6s/0.9s/1.2s）的纯黑底 RGB screen_blend 甩镜闪白转场时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 WebM/PNG，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["高速甩镜转场", "机械快门频闪", "色散闪白冲击"],
+  "scene_tags": ["WebGL2转场机", "纯黑screen_blend", "精准切点峰值"],
+  "genre_fit": ["抖音快节奏卡点", "悬疑动作短剧", "科技发布会混剪"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_145_optical_shutter_whip_blur_webgl2.html' locally to export 60fps pure-black whip-pan/shutter strobe WebM aligned to visual_cut_peak_sec for RGB screen_blend."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12855,
+    "line_count": 210,
+    "html_title": "Studio 145 · WebGL2 光学甩镜动态模糊与快门频闪色散转场机 (screen_blend WebM) · Optical Shutter Whip Blur WebGL2",
+    "render_engine": "WebGL2 (GLSL ES 3.00)",
+    "zero_cdn_offline": true,
+    "control_input_count": 9,
+    "button_count": 8,
+    "sample_buttons": ["⚡ 触发单次转场", "🔁 循环预览: 开", "⬇ 导出峰值帧 PNG", "● 录制精准转场 WebM", "青橙高速横向甩镜", "机械快门频闪闪白"],
+    "export_capabilities": ["60fps Pure-Black Whip-Blur Transition WebM", "Peak-Cut Flash Frame PNG"]
+  }
+}

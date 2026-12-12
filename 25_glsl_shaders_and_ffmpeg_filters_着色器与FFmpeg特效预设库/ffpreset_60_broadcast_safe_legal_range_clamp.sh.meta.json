@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_60",
+  "file_name": "ffpreset_60_broadcast_safe_legal_range_clamp.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_60_broadcast_safe_legal_range_clamp.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「广播级合法电平硬钳位规范」（ffpreset_60_broadcast_safe_legal_range_clamp.sh）：EBU R103 / ITU-R BT.709 广播合规硬钳位质检管线：使用内置 limiter 滤镜严格将亮度 Y 锁在 16-235、色度 U/V 锁在 16-240，并打标完整 BT.709 TV 元数据。 用法：`./ffpreset_60_broadcast_safe_legal_range_clamp.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Broadcast Safe Legal-Range Clamp (limiter + BT.709 TV)' (ffpreset_60_broadcast_safe_legal_range_clamp.sh): Strict broadcast legalizer using FFmpeg limiter to clamp Luma Y to 16..235 and Chroma U/V to 16..240 with saturation guard and authoritative BT.709 TV setparams metadata. Usage: ./ffpreset_60_broadcast_safe_legal_range_clamp.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, setsar, format, eq, limiter, setparams），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, LUMA_MIN, LUMA_MAX, CHROMA_MAX, MAX_SAT, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「广播级合法电平硬钳位规范」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["广播合规", "精准质检", "命令行滤镜", "交付终审"],
+  "scene_tags": ["电视台交付", "全平台母带", "防过曝钳位", "广播合法电平", "硬钳位", "BT709规范", "成片质检", "broadcast-safe", "legal-range-clamp", "ffmpeg-limiter", "bt709-tv"],
+  "genre_fit": ["全题材适配", "广播电视", "流媒体交付"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_60_broadcast_safe_legal_range_clamp.sh' input.mp4 output.mp4  # ./ffpreset_60_broadcast_safe_legal_range_clamp.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2060,
+    "line_count": 46,
+    "description": "Broadcast Safe Legal-Range Clamp (limiter + BT.709 TV) (广播级合法电平硬钳位规范)",
+    "cli_usage": "./ffpreset_60_broadcast_safe_legal_range_clamp.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "LUMA_MIN", "LUMA_MAX", "CHROMA_MAX", "MAX_SAT", "CRF"],
+    "ffmpeg_filters": ["scale", "setsar", "format", "eq", "limiter", "setparams"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

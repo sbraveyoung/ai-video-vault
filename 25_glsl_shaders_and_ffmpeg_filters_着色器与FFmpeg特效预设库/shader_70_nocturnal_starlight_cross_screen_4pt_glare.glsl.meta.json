@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_70",
+  "file_name": "shader_70_nocturnal_starlight_cross_screen_4pt_glare.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_70_nocturnal_starlight_cross_screen_4pt_glare.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「夜间星芒十字四线衍射光晕」（shader_70_nocturnal_starlight_cross_screen_4pt_glare.glsl）：模拟十字星镜刻蚀玻璃光学衍射：提取夜间点状高光并沿正交双轴做指数衰减四线星芒积分，叠加微弱光栅虹彩与轻呼吸闪烁。 暴露 7 个 Uniform（sampler2D u_tex, vec2 u_resolution, float u_time, float u_threshold, float u_ray_length, float u_angle_deg, float u_intensity）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Nocturnal Starlight Cross-Screen 4-Point Glare' (shader_70_nocturnal_starlight_cross_screen_4pt_glare.glsl): Optical cross-screen 4-point diffraction star glare extracting nocturnal specular points with exponential orthogonal streaks and subtle grating prism. Exposes 7 uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_threshold, float u_ray_length, float u_angle_deg, float u_intensity.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「夜间星芒十字四线衍射光晕」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["璀璨夜色", "奢华星芒", "GPU着色器", "点光浪漫"],
+  "scene_tags": ["城市灯海", "珠宝静物", "水面反光", "十字星芒", "四线衍射", "夜间光晕", "星镜滤镜", "starlight", "cross-screen", "4pt-glare", "diffraction"],
+  "genre_fit": ["奢品广告", "夜景旅拍", "浪漫MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_70_nocturnal_starlight_cross_screen_4pt_glare.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_threshold, float u_ray_length, float u_angle_deg, float u_intensity"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4814,
+    "line_count": 103,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_70: Nocturnal Starlight Cross-Screen 4-Point Glare (夜间星芒十字四线衍射光晕) | Algorithm: Optical cross-screen etched glass diffraction filter: isolates",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2 u_resolution",
+      "float u_time",
+      "float u_threshold",
+      "float u_ray_length",
+      "float u_angle_deg",
+      "float u_intensity"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_75_virtual_studio_explainer_16x9",
+  "title_zh": "虚拟演播室多机位科普专栏配方（16:9）",
+  "title_en": "Virtual Studio Knowledge Explainer Program (16:9)",
+  "genre": "knowledge_explainer_16x9",
+  "description_zh": "Wave 2-7 全链路长片展示配方「虚拟演播室科普栏目」（16:9，约 22.40s），联动年代/日常实景、微距线索、黄金三秒片头、帧级音画转场、动态分屏遮罩、HUD/栏目包装、四轨分轨配乐、匹配空间底噪与道具拟音。",
+  "description_en": "Wave 2-7 long-form showcase recipe 'Virtual Studio Knowledge Explainer Program (16:9)' (16:9, ~22.40s) combining drama sets, macro clue inserts, 3s hook openers, AV transitions, animated luma mattes, broadcast lower-thirds, 4-stem score/voice-pocket mixes, matched roomtones, and prop foley.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_130_超清商业广告Rec709增强调_HyperCrispCommercialRec709Boost.cube",
+    "intensity": 0.48
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_26_极简包豪斯动态几何裂变_BauhausSplitReveal_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_14_横屏极速甩镜光流模糊套件_WhipPanLightStreak_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_221_暖木声学播客演播室缓推空镜_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_10_圆角画中画居中扩移角窗遮罩_ExpandingRoundedPiPMorph_16x9_4s.mp4",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_217_胡桃木手作俯拍桌面缓推滑轨_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "smoothleft",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_220_复古舆图手工工作台缓推滑轨_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_18_横屏双侧能量幕帘对撞套件_DualCurtainCollide_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "08_broll_videos_动态自然空镜视频/broll_179_黄昏夕阳大学阶梯教室空镜_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "08_broll_videos_动态自然空镜视频/broll_228_古典大理石博物馆穹顶大厅空镜_16x9_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_7",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_19_横屏B站微信双推荐窗暗调片尾_DualEndcardDark_16x9_5s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_12_动态横向章节进度条_DynamicChapterProgressBar_16x9.webm",
+      "mode": "auto",
+      "start": 2.9,
+      "end": 18.8,
+      "opacity": 0.9,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_22_科学蓝图网格标注条_BlueprintGridRibbon_16x9.webm",
+      "mode": "auto",
+      "start": 3.2,
+      "end": 7.2,
+      "opacity": 0.94
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_180_现代科研化学实验室空镜_16x9_6s.mp4",
+      "mode": "direct_track",
+      "start": 7.4,
+      "end": 12.2,
+      "opacity": 1.0,
+      "x": 1340,
+      "y": 728,
+      "width": 512,
+      "height": 288,
+      "scale_mode": "cover",
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_17_横屏右下角流光画中画框_HorizPIPBottomRight_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 7.4,
+      "end": 12.2,
+      "opacity": 0.95,
+      "loop": true
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_09_50占比科技环形仪表盘_RingGauge50_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 12.5,
+      "end": 16.5,
+      "opacity": 0.92
+    },
+    {
+      "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_02_数字步骤徽章02弹窗_StepBadge02_16x9_3s.mp4",
+      "mode": "auto",
+      "start": 15.2,
+      "end": 18.2,
+      "opacity": 0.9
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_12_lighthearted_pizzicato_explainer_110bpm_A_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 4.0,
+          "end": 8.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_12_lighthearted_pizzicato_explainer_110bpm_A_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_11_university_classroom_sunset_30s.wav",
+      "gain_db": -11.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_12_lighthearted_pizzicato_explainer_110bpm_A_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 22.4
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_12_lighthearted_pizzicato_explainer_110bpm_A_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 22.4
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_70_鼠标清脆微动双击_MouseDoubleClickCrisp.wav",
+        "at": 3.2,
+        "align_peak": true,
+        "gain_db": -8.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_03_厚重典籍翻页_HeavyBookPageTurn.wav",
+        "at": 6.8,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_39_玻璃烧瓶轻碰脆响_GlassLabFlaskClink.wav",
+        "at": 10.2,
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "at": "cut:4",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_70_鼠标清脆微动双击_MouseDoubleClickCrisp.wav",
+        "at": 15.4,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_04_视频号极简知识黑底白字卡片_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 2.8,
+        "style": "Main",
+        "text": "包豪斯几何开场 · 知识专栏全新升级"
+      },
+      {
+        "start": 3.4,
+        "end": 7.2,
+        "style": "Main",
+        "text": "原木声学演播厅 · 沉稳专业视觉语言"
+      },
+      {
+        "start": 7.6,
+        "end": 12.0,
+        "style": "Main",
+        "text": "俯拍手作桌台 + 右下角实验画中画联动"
+      },
+      {
+        "start": 12.6,
+        "end": 16.4,
+        "style": "Main",
+        "text": "舆图工坊与 50% 环形数据仪表同步呈现"
+      },
+      {
+        "start": 16.8,
+        "end": 22.0,
+        "style": "Main",
+        "text": "博物馆穹顶收束 · 欢迎订阅双推荐栏目"
+      }
+    ]
+  }
+}

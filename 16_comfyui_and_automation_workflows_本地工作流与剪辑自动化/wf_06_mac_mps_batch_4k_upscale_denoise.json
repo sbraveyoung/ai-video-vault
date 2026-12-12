@@ -1,0 +1,91 @@
+{
+  "last_node_id": 6,
+  "last_link_id": 5,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [40, 80],
+      "size": [340, 240],
+      "title": "输入 1080p 高清底图或视频单帧",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["nat_01_日照金山云海翻涌_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": null, "slot_index": 1}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "UpscaleModelLoader",
+      "pos": [40, 360],
+      "size": [340, 58],
+      "title": "通用4x超分模型（MPS原生稳定，无CUDA限制）",
+      "properties": {"Node name for S&R": "UpscaleModelLoader"},
+      "widgets_values": ["4x-UltraSharp.pth"],
+      "outputs": [{"name": "UPSCALE_MODEL", "type": "UPSCALE_MODEL", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "ImageUpscaleWithModel",
+      "pos": [430, 120],
+      "size": [280, 46],
+      "properties": {"Node name for S&R": "ImageUpscaleWithModel"},
+      "inputs": [
+        {"name": "upscale_model", "type": "UPSCALE_MODEL", "link": 2},
+        {"name": "image", "type": "IMAGE", "link": 1}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [3], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "ImageScale",
+      "pos": [760, 120],
+      "size": [300, 130],
+      "title": "精准重采样至 4K（横屏3840x2160 / 竖屏2160x3840）",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 3}],
+      "widgets_values": ["lanczos", 3840, 2160, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [4], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "ImageSharpen",
+      "pos": [1110, 120],
+      "size": [280, 106],
+      "title": "微锐化去糊（配合后期35mm颗粒质感极佳）",
+      "properties": {"Node name for S&R": "ImageSharpen"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 4}],
+      "widgets_values": [1, 0.6, 0.25],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "SaveImage",
+      "pos": [1440, 80],
+      "size": [340, 270],
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 5}],
+      "widgets_values": ["mac_mps_4k_upscaled_master"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 3, 1, "IMAGE"],
+    [2, 2, 0, 3, 0, "UPSCALE_MODEL"],
+    [3, 3, 0, 4, 0, "IMAGE"],
+    [4, 4, 0, 5, 0, "IMAGE"],
+    [5, 5, 0, 6, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "Mac Apple Silicon (MPS) 1080p -> 4K 纯净超分锐化流水线（100%核心节点，零CUDA依赖）",
+      "bounding": [20, 20, 1790, 430],
+      "color": "#2b5944"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "For 9:16 portrait 4K output change ImageScale to 2160x3840. For batch video frames, replace LoadImage/SaveImage with VHS_LoadVideo + VHS_VideoCombine."
+  },
+  "version": 0.4
+}

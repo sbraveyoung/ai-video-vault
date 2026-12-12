@@ -1,0 +1,822 @@
+{
+  "schema_version": "1.0",
+  "bench_id": "bench_08_full_100_recipe_dryrun_manifest",
+  "title_zh": "全 100 配方 dry-run 回归清单",
+  "title_en": "Full 100-Recipe Dry-Run Manifest",
+  "suite": "dryrun_manifest",
+  "description_zh": "recipe_01..100 全量清单；--full 模式逐个 json.loads + 全引用落盘校验 + ai_timeline_renderer.py --dry-run（期望 exit 0）。",
+  "runner": {
+    "regression_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --quick",
+    "full_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --full --json"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "totals": {
+    "recipes": 100,
+    "vertical_9x16": 50,
+    "widescreen_16x9": 50
+  },
+  "matrix": [
+    {
+      "n": 1,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_01.edit.json",
+      "recipe_id": "recipe_01_short_drama_opener",
+      "aspect": "9:16",
+      "duration_sec": 14.2,
+      "expected_exit": 0
+    },
+    {
+      "n": 2,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_02.edit.json",
+      "recipe_id": "recipe_02_suspense_cliffhanger",
+      "aspect": "9:16",
+      "duration_sec": 14.2,
+      "expected_exit": 0
+    },
+    {
+      "n": 3,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_03.edit.json",
+      "recipe_id": "recipe_03_xianxia_montage",
+      "aspect": "9:16",
+      "duration_sec": 14.6,
+      "expected_exit": 0
+    },
+    {
+      "n": 4,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_04.edit.json",
+      "recipe_id": "recipe_04_luxury_ecommerce_showcase",
+      "aspect": "9:16",
+      "duration_sec": 14.0,
+      "expected_exit": 0
+    },
+    {
+      "n": 5,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_05.edit.json",
+      "recipe_id": "recipe_05_day_to_night_timelapse",
+      "aspect": "9:16",
+      "duration_sec": 16.2,
+      "expected_exit": 0
+    },
+    {
+      "n": 6,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_06.edit.json",
+      "recipe_id": "recipe_06_bpm_fast_cut_montage",
+      "aspect": "9:16",
+      "duration_sec": 11.38,
+      "expected_exit": 0
+    },
+    {
+      "n": 7,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_07.edit.json",
+      "recipe_id": "recipe_07_noir_mystery",
+      "aspect": "9:16",
+      "duration_sec": 14.0,
+      "expected_exit": 0
+    },
+    {
+      "n": 8,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_08.edit.json",
+      "recipe_id": "recipe_08_ancient_palace",
+      "aspect": "9:16",
+      "duration_sec": 14.2,
+      "expected_exit": 0
+    },
+    {
+      "n": 9,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_09.edit.json",
+      "recipe_id": "recipe_09_cyber_rain",
+      "aspect": "9:16",
+      "duration_sec": 13.8,
+      "expected_exit": 0
+    },
+    {
+      "n": 10,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_10.edit.json",
+      "recipe_id": "recipe_10_healing_slow_life",
+      "aspect": "9:16",
+      "duration_sec": 15.0,
+      "expected_exit": 0
+    },
+    {
+      "n": 11,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_11.edit.json",
+      "recipe_id": "recipe_11_knowledge_infographic_explainer",
+      "aspect": "16:9",
+      "duration_sec": 15.0,
+      "expected_exit": 0
+    },
+    {
+      "n": 12,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_12.edit.json",
+      "recipe_id": "recipe_12_documentary_nature",
+      "aspect": "16:9",
+      "duration_sec": 16.3,
+      "expected_exit": 0
+    },
+    {
+      "n": 13,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_13.edit.json",
+      "recipe_id": "recipe_13_tech_keynote",
+      "aspect": "16:9",
+      "duration_sec": 14.4,
+      "expected_exit": 0
+    },
+    {
+      "n": 14,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_14.edit.json",
+      "recipe_id": "recipe_14_virtual_studio_intro",
+      "aspect": "16:9",
+      "duration_sec": 14.0,
+      "expected_exit": 0
+    },
+    {
+      "n": 15,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_15.edit.json",
+      "recipe_id": "recipe_15_cinema_trailer",
+      "aspect": "16:9",
+      "duration_sec": 15.2,
+      "expected_exit": 0
+    },
+    {
+      "n": 16,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_16.edit.json",
+      "recipe_id": "recipe_16_architecture_showcase",
+      "aspect": "16:9",
+      "duration_sec": 14.2,
+      "expected_exit": 0
+    },
+    {
+      "n": 17,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_17.edit.json",
+      "recipe_id": "recipe_17_before_after_lut_demo",
+      "aspect": "16:9",
+      "duration_sec": 14.4,
+      "expected_exit": 0
+    },
+    {
+      "n": 18,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_18.edit.json",
+      "recipe_id": "recipe_18_finance_briefing",
+      "aspect": "16:9",
+      "duration_sec": 14.4,
+      "expected_exit": 0
+    },
+    {
+      "n": 19,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_19.edit.json",
+      "recipe_id": "recipe_19_vintage_cinema",
+      "aspect": "16:9",
+      "duration_sec": 14.4,
+      "expected_exit": 0
+    },
+    {
+      "n": 20,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_20.edit.json",
+      "recipe_id": "recipe_20_cosmic_scifi",
+      "aspect": "16:9",
+      "duration_sec": 14.8,
+      "expected_exit": 0
+    },
+    {
+      "n": 21,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_21.edit.json",
+      "recipe_id": "recipe_21_cyber_daynight_multiscreen",
+      "aspect": "9:16",
+      "duration_sec": 12.9,
+      "expected_exit": 0
+    },
+    {
+      "n": 22,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_22.edit.json",
+      "recipe_id": "recipe_22_xianxia_daynight_chapter",
+      "aspect": "9:16",
+      "duration_sec": 13.08,
+      "expected_exit": 0
+    },
+    {
+      "n": 23,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_23.edit.json",
+      "recipe_id": "recipe_23_luxury_studio_data_promo",
+      "aspect": "9:16",
+      "duration_sec": 14.11,
+      "expected_exit": 0
+    },
+    {
+      "n": 24,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_24.edit.json",
+      "recipe_id": "recipe_24_courtroom_quad_cctv_cliffhanger",
+      "aspect": "9:16",
+      "duration_sec": 14.1,
+      "expected_exit": 0
+    },
+    {
+      "n": 25,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_25.edit.json",
+      "recipe_id": "recipe_25_storm_sakura_daynight_cinema",
+      "aspect": "9:16",
+      "duration_sec": 13.98,
+      "expected_exit": 0
+    },
+    {
+      "n": 26,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_26.edit.json",
+      "recipe_id": "recipe_26_bamboo_seasons_scroll_split",
+      "aspect": "9:16",
+      "duration_sec": 12.5,
+      "expected_exit": 0
+    },
+    {
+      "n": 27,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_27.edit.json",
+      "recipe_id": "recipe_27_tech_pip_radar_review",
+      "aspect": "9:16",
+      "duration_sec": 13.8,
+      "expected_exit": 0
+    },
+    {
+      "n": 28,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_28.edit.json",
+      "recipe_id": "recipe_28_sunflower_film_triptych_super8",
+      "aspect": "9:16",
+      "duration_sec": 12.58,
+      "expected_exit": 0
+    },
+    {
+      "n": 29,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_29.edit.json",
+      "recipe_id": "recipe_29_fast_comic_strip_beat_montage",
+      "aspect": "9:16",
+      "duration_sec": 13.3,
+      "expected_exit": 0
+    },
+    {
+      "n": 30,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_30.edit.json",
+      "recipe_id": "recipe_30_minimal_gallery_aesthetic_lifestyle",
+      "aspect": "9:16",
+      "duration_sec": 13.08,
+      "expected_exit": 0
+    },
+    {
+      "n": 31,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_31.edit.json",
+      "recipe_id": "recipe_31_finance_studio_dual_split_data",
+      "aspect": "16:9",
+      "duration_sec": 14.46,
+      "expected_exit": 0
+    },
+    {
+      "n": 32,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_32.edit.json",
+      "recipe_id": "recipe_32_anamorphic_fjord_aurora_timelapse",
+      "aspect": "16:9",
+      "duration_sec": 14.66,
+      "expected_exit": 0
+    },
+    {
+      "n": 33,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_33.edit.json",
+      "recipe_id": "recipe_33_future_lab_alert_cyber_hud",
+      "aspect": "16:9",
+      "duration_sec": 14.2,
+      "expected_exit": 0
+    },
+    {
+      "n": 34,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_34.edit.json",
+      "recipe_id": "recipe_34_jiangnan_tearoom_scroll_split",
+      "aspect": "16:9",
+      "duration_sec": 13.38,
+      "expected_exit": 0
+    },
+    {
+      "n": 35,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_35.edit.json",
+      "recipe_id": "recipe_35_dual_phone_bezel_vs_review",
+      "aspect": "16:9",
+      "duration_sec": 13.4,
+      "expected_exit": 0
+    },
+    {
+      "n": 36,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_36.edit.json",
+      "recipe_id": "recipe_36_vintage_16mm_seasons_syncleader",
+      "aspect": "16:9",
+      "duration_sec": 12.88,
+      "expected_exit": 0
+    },
+    {
+      "n": 37,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_37.edit.json",
+      "recipe_id": "recipe_37_quad_cctv_drone_mystery",
+      "aspect": "16:9",
+      "duration_sec": 13.36,
+      "expected_exit": 0
+    },
+    {
+      "n": 38,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_38.edit.json",
+      "recipe_id": "recipe_38_epic_trailer_supernova_finale",
+      "aspect": "16:9",
+      "duration_sec": 14.06,
+      "expected_exit": 0
+    },
+    {
+      "n": 39,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_39.edit.json",
+      "recipe_id": "recipe_39_guilin_mist_studio_pip_timeline",
+      "aspect": "16:9",
+      "duration_sec": 12.2,
+      "expected_exit": 0
+    },
+    {
+      "n": 40,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_40.edit.json",
+      "recipe_id": "recipe_40_podcast_multicam_editorial_suite",
+      "aspect": "16:9",
+      "duration_sec": 14.78,
+      "expected_exit": 0
+    },
+    {
+      "n": 41,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_41.edit.json",
+      "recipe_id": "recipe_41_noir_interrogation_pocketwatch_9x16",
+      "aspect": "9:16",
+      "duration_sec": 14.0,
+      "expected_exit": 0
+    },
+    {
+      "n": 42,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_42.edit.json",
+      "recipe_id": "recipe_42_ancient_seal_wax_scroll_9x16",
+      "aspect": "9:16",
+      "duration_sec": 14.2,
+      "expected_exit": 0
+    },
+    {
+      "n": 43,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_43.edit.json",
+      "recipe_id": "recipe_43_hospital_night_candle_drama_9x16",
+      "aspect": "9:16",
+      "duration_sec": 13.9,
+      "expected_exit": 0
+    },
+    {
+      "n": 44,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_44.edit.json",
+      "recipe_id": "recipe_44_rainy_window_cozy_cafe_9x16",
+      "aspect": "9:16",
+      "duration_sec": 13.7,
+      "expected_exit": 0
+    },
+    {
+      "n": 45,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_45.edit.json",
+      "recipe_id": "recipe_45_cyber_midnight_subway_sprint_9x16",
+      "aspect": "9:16",
+      "duration_sec": 14.2,
+      "expected_exit": 0
+    },
+    {
+      "n": 46,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_46.edit.json",
+      "recipe_id": "recipe_46_luxury_livestream_jade_box_9x16",
+      "aspect": "9:16",
+      "duration_sec": 13.5,
+      "expected_exit": 0
+    },
+    {
+      "n": 47,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_47.edit.json",
+      "recipe_id": "recipe_47_snowy_station_train_memory_9x16",
+      "aspect": "9:16",
+      "duration_sec": 14.3,
+      "expected_exit": 0
+    },
+    {
+      "n": 48,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_48.edit.json",
+      "recipe_id": "recipe_48_mahogany_study_quad_surveillance_9x16",
+      "aspect": "9:16",
+      "duration_sec": 14.4,
+      "expected_exit": 0
+    },
+    {
+      "n": 49,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_49.edit.json",
+      "recipe_id": "recipe_49_retro_diner_crimson_rose_9x16",
+      "aspect": "9:16",
+      "duration_sec": 14.1,
+      "expected_exit": 0
+    },
+    {
+      "n": 50,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_50.edit.json",
+      "recipe_id": "recipe_50_botanical_glasshouse_morning_9x16",
+      "aspect": "9:16",
+      "duration_sec": 13.6,
+      "expected_exit": 0
+    },
+    {
+      "n": 51,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_51.edit.json",
+      "recipe_id": "recipe_51_boardroom_finance_ticker_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.1,
+      "expected_exit": 0
+    },
+    {
+      "n": 52,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_52.edit.json",
+      "recipe_id": "recipe_52_courtroom_shattered_glass_crime_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.7,
+      "expected_exit": 0
+    },
+    {
+      "n": 53,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_53.edit.json",
+      "recipe_id": "recipe_53_chemistry_lab_prism_explainer_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.3,
+      "expected_exit": 0
+    },
+    {
+      "n": 54,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_54.edit.json",
+      "recipe_id": "recipe_54_private_jet_spa_luxury_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.2,
+      "expected_exit": 0
+    },
+    {
+      "n": 55,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_55.edit.json",
+      "recipe_id": "recipe_55_cyber_esports_neon_puddle_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.0,
+      "expected_exit": 0
+    },
+    {
+      "n": 56,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_56.edit.json",
+      "recipe_id": "recipe_56_bronze_sword_fireplace_epic_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.6,
+      "expected_exit": 0
+    },
+    {
+      "n": 57,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_57.edit.json",
+      "recipe_id": "recipe_57_bank_vault_locked_chest_heist_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.6,
+      "expected_exit": 0
+    },
+    {
+      "n": 58,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_58.edit.json",
+      "recipe_id": "recipe_58_marble_kitchen_musicbox_vinyl_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.6,
+      "expected_exit": 0
+    },
+    {
+      "n": 59,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_59.edit.json",
+      "recipe_id": "recipe_59_paper_boat_35mm_docu_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.8,
+      "expected_exit": 0
+    },
+    {
+      "n": 60,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_60.edit.json",
+      "recipe_id": "recipe_60_podcast_studio_phone_review_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.4,
+      "expected_exit": 0
+    },
+    {
+      "n": 61,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_61.edit.json",
+      "recipe_id": "recipe_61_republic_rainy_noir_9x16",
+      "aspect": "9:16",
+      "duration_sec": 21.95,
+      "expected_exit": 0
+    },
+    {
+      "n": 62,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_62.edit.json",
+      "recipe_id": "recipe_62_urban_tycoon_business_war_9x16",
+      "aspect": "9:16",
+      "duration_sec": 22.1,
+      "expected_exit": 0
+    },
+    {
+      "n": 63,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_63.edit.json",
+      "recipe_id": "recipe_63_ancient_palace_secret_case_9x16",
+      "aspect": "9:16",
+      "duration_sec": 21.85,
+      "expected_exit": 0
+    },
+    {
+      "n": 64,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_64.edit.json",
+      "recipe_id": "recipe_64_cyber_neon_pursuit_9x16",
+      "aspect": "9:16",
+      "duration_sec": 22.25,
+      "expected_exit": 0
+    },
+    {
+      "n": 65,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_65.edit.json",
+      "recipe_id": "recipe_65_luxury_ecommerce_podium_9x16",
+      "aspect": "9:16",
+      "duration_sec": 22.2,
+      "expected_exit": 0
+    },
+    {
+      "n": 66,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_66.edit.json",
+      "recipe_id": "recipe_66_golden_3sec_suspense_hook_9x16",
+      "aspect": "9:16",
+      "duration_sec": 21.75,
+      "expected_exit": 0
+    },
+    {
+      "n": 67,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_67.edit.json",
+      "recipe_id": "recipe_67_jiangnan_misty_rain_healing_9x16",
+      "aspect": "9:16",
+      "duration_sec": 22.43,
+      "expected_exit": 0
+    },
+    {
+      "n": 68,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_68.edit.json",
+      "recipe_id": "recipe_68_crime_clue_macro_montage_9x16",
+      "aspect": "9:16",
+      "duration_sec": 22.25,
+      "expected_exit": 0
+    },
+    {
+      "n": 69,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_69.edit.json",
+      "recipe_id": "recipe_69_macro_finance_deep_dive_16x9",
+      "aspect": "16:9",
+      "duration_sec": 22.25,
+      "expected_exit": 0
+    },
+    {
+      "n": 70,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_70.edit.json",
+      "recipe_id": "recipe_70_tang_dynasty_palace_doc_16x9",
+      "aspect": "16:9",
+      "duration_sec": 21.9,
+      "expected_exit": 0
+    },
+    {
+      "n": 71,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_71.edit.json",
+      "recipe_id": "recipe_71_tech_keynote_launch_16x9",
+      "aspect": "16:9",
+      "duration_sec": 22.5,
+      "expected_exit": 0
+    },
+    {
+      "n": 72,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_72.edit.json",
+      "recipe_id": "recipe_72_day_night_weather_timelapse_16x9",
+      "aspect": "16:9",
+      "duration_sec": 22.41,
+      "expected_exit": 0
+    },
+    {
+      "n": 73,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_73.edit.json",
+      "recipe_id": "recipe_73_retro_1970s_radio_mystery_16x9",
+      "aspect": "16:9",
+      "duration_sec": 22.65,
+      "expected_exit": 0
+    },
+    {
+      "n": 74,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_74.edit.json",
+      "recipe_id": "recipe_74_film_halation_cinema_aesthetics_16x9",
+      "aspect": "16:9",
+      "duration_sec": 22.3,
+      "expected_exit": 0
+    },
+    {
+      "n": 75,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_75.edit.json",
+      "recipe_id": "recipe_75_virtual_studio_explainer_16x9",
+      "aspect": "16:9",
+      "duration_sec": 22.4,
+      "expected_exit": 0
+    },
+    {
+      "n": 76,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_76.edit.json",
+      "recipe_id": "recipe_76_full_42cat_annual_showreel_16x9",
+      "aspect": "16:9",
+      "duration_sec": 22.85,
+      "expected_exit": 0
+    },
+    {
+      "n": 77,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_77.edit.json",
+      "recipe_id": "recipe_77_republic_jazz_salon_letter_9x16",
+      "aspect": "9:16",
+      "duration_sec": 14.18,
+      "expected_exit": 0
+    },
+    {
+      "n": 78,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_78.edit.json",
+      "recipe_id": "recipe_78_palace_jade_seal_decree_9x16",
+      "aspect": "9:16",
+      "duration_sec": 13.98,
+      "expected_exit": 0
+    },
+    {
+      "n": 79,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_79.edit.json",
+      "recipe_id": "recipe_79_cyber_neon_rail_pursuit_9x16",
+      "aspect": "9:16",
+      "duration_sec": 13.98,
+      "expected_exit": 0
+    },
+    {
+      "n": 80,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_80.edit.json",
+      "recipe_id": "recipe_80_obsidian_jewelry_launch_9x16",
+      "aspect": "9:16",
+      "duration_sec": 13.88,
+      "expected_exit": 0
+    },
+    {
+      "n": 81,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_81.edit.json",
+      "recipe_id": "recipe_81_jiangnan_tea_dock_healing_9x16",
+      "aspect": "9:16",
+      "duration_sec": 14.13,
+      "expected_exit": 0
+    },
+    {
+      "n": 82,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_82.edit.json",
+      "recipe_id": "recipe_82_morning_cafe_vlog_9x16",
+      "aspect": "9:16",
+      "duration_sec": 14.08,
+      "expected_exit": 0
+    },
+    {
+      "n": 83,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_83.edit.json",
+      "recipe_id": "recipe_83_crime_red_thread_board_9x16",
+      "aspect": "9:16",
+      "duration_sec": 13.88,
+      "expected_exit": 0
+    },
+    {
+      "n": 84,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_84.edit.json",
+      "recipe_id": "recipe_84_wuxia_bamboo_cliff_sword_9x16",
+      "aspect": "9:16",
+      "duration_sec": 14.38,
+      "expected_exit": 0
+    },
+    {
+      "n": 85,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_85.edit.json",
+      "recipe_id": "recipe_85_courtroom_final_verdict_9x16",
+      "aspect": "9:16",
+      "duration_sec": 13.58,
+      "expected_exit": 0
+    },
+    {
+      "n": 86,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_86.edit.json",
+      "recipe_id": "recipe_86_market_pulse_flash_review_9x16",
+      "aspect": "9:16",
+      "duration_sec": 13.88,
+      "expected_exit": 0
+    },
+    {
+      "n": 87,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_87.edit.json",
+      "recipe_id": "recipe_87_northern_snow_era_memory_9x16",
+      "aspect": "9:16",
+      "duration_sec": 14.23,
+      "expected_exit": 0
+    },
+    {
+      "n": 88,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_88.edit.json",
+      "recipe_id": "recipe_88_full_46cat_vertical_milestone_9x16",
+      "aspect": "9:16",
+      "duration_sec": 14.86,
+      "expected_exit": 0
+    },
+    {
+      "n": 89,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_89.edit.json",
+      "recipe_id": "recipe_89_republic_sleeper_train_espionage_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.73,
+      "expected_exit": 0
+    },
+    {
+      "n": 90,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_90.edit.json",
+      "recipe_id": "recipe_90_macro_finance_quarterly_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.48,
+      "expected_exit": 0
+    },
+    {
+      "n": 91,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_91.edit.json",
+      "recipe_id": "recipe_91_tang_silk_road_epic_doc_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.93,
+      "expected_exit": 0
+    },
+    {
+      "n": 92,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_92.edit.json",
+      "recipe_id": "recipe_92_hologram_tech_keynote_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.78,
+      "expected_exit": 0
+    },
+    {
+      "n": 93,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_93.edit.json",
+      "recipe_id": "recipe_93_steel_vault_heist_trailer_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.68,
+      "expected_exit": 0
+    },
+    {
+      "n": 94,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_94.edit.json",
+      "recipe_id": "recipe_94_deep_space_odyssey_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.93,
+      "expected_exit": 0
+    },
+    {
+      "n": 95,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_95.edit.json",
+      "recipe_id": "recipe_95_marble_kitchen_food_editorial_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.98,
+      "expected_exit": 0
+    },
+    {
+      "n": 96,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_96.edit.json",
+      "recipe_id": "recipe_96_guilin_ink_storm_timelapse_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.93,
+      "expected_exit": 0
+    },
+    {
+      "n": 97,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_97.edit.json",
+      "recipe_id": "recipe_97_gothic_cathedral_candle_mystery_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.73,
+      "expected_exit": 0
+    },
+    {
+      "n": 98,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_98.edit.json",
+      "recipe_id": "recipe_98_gilded_opera_gala_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.98,
+      "expected_exit": 0
+    },
+    {
+      "n": 99,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_99.edit.json",
+      "recipe_id": "recipe_99_herbal_apothecary_science_16x9",
+      "aspect": "16:9",
+      "duration_sec": 14.58,
+      "expected_exit": 0
+    },
+    {
+      "n": 100,
+      "recipe": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_100.edit.json",
+      "recipe_id": "recipe_100_full_46cat_widescreen_milestone_16x9",
+      "aspect": "16:9",
+      "duration_sec": 15.26,
+      "expected_exit": 0
+    }
+  ],
+  "asset_refs_verified_on_disk": 100
+}

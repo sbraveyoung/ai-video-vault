@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_15_slow_cinema_essay_16x9",
+  "title_zh": "慢电影视觉散文与自然光学纪录韵律参数包",
+  "title_en": "Slow-Cinema Visual Essay & Natural Science Doc Prosody Profile (16:9)",
+  "genre_zh": "慢电影视觉散文、声学幕后与自然光学纪录",
+  "genre_en": "Slow-Cinema Visual Essay, Acoustics & Natural Science Documentary",
+  "aspect_ratio": "16:9",
+  "target_duration_sec": 240.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [140, 215],
+  "cpm_zh_target": 165,
+  "wpm_en_range": [85, 125],
+  "wpm_en_target": 98,
+  "ssml_rate": "-34%",
+  "ssml_pitch_st": -1.0,
+  "ssml_pitch_str": "-1.0st",
+  "pause_budget_ms": {
+    "comma": 320,
+    "period": 1400,
+    "paragraph": 3000,
+    "twist_silence": 8000,
+    "drift_phrase_gap": 850
+  },
+  "voice_ducking_db": -12.0,
+  "sidechain_dynamics": {
+    "attack_ms": 60,
+    "release_ms": 500,
+    "bgm_bed_lufs": -22.0,
+    "image_hold_ambience_lufs": -22.0
+  },
+  "target_voice_lufs": -16.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.14,
+    "predelay_ms": 18,
+    "highpass_hz": 75
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 10,
+    "max_chars_en_per_line": 34,
+    "min_cue_sec": 1.6,
+    "max_cue_sec": 4.8,
+    "clear_during_twist_silence": true
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_05_仙侠云境御剑人声槽混音_XianxiaCloudRealmVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_05_仙侠云境御剑成套配乐包_XianxiaCloudRealmKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_07_bamboo_tea_pavilion_1.10s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_19_snowy_train_platform_night_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_31_横屏三拍电影华尔兹漫摇_CinemaWaltz34Sway_45s_16x9.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_28_空山笛韵纯泛音收束_SereneMountainFluteTimbreOvertoneResolve.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_24_slow_cinema_visual_essay_breathing_guide.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_23_acoustics_film_industry_behind_scenes.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_28_natural_science_optical_phenomena_doc.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_07_bamboo_tea_pavilion_1.10s.wav' -filter_complex \"[0]highpass=f=75,equalizer=f=200:t=q:w=1.2:g=1.5[dry];[dry][1]afir=dry=10:wet=2,adelay=18|18[wet];[dry][wet]amix=2:weights='1 0.14',loudnorm=I=-16:TP=-1.5:LRA=9\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_window_dawn",
+      "start_sec": 12.0,
+      "end_sec": 18.0,
+      "section": "prologue_morning",
+      "cpm_zh": 150,
+      "wpm_en": 88,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[IMAGE_HOLD_12S]", "[DRIFT_GAP]"],
+      "text_zh": "每一天，都从一扇窗开始。",
+      "text_en": "Every day begins with a window.",
+      "ssml_zh": "<speak><prosody rate=\"-36%\" pitch=\"-1st\" volume=\"-6dB\">每一天，</prosody><break time=\"850ms\"/><prosody rate=\"-36%\" pitch=\"-1st\" volume=\"-6dB\">都从一扇窗开始。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-32%\" pitch=\"-1st\" volume=\"-6dB\">Every day,</prosody><break time=\"850ms\"/><prosody rate=\"-32%\" pitch=\"-1st\" volume=\"-6dB\">begins with a window.</prosody></speak>"
+    },
+    {
+      "cue_id": "c02_light_enters",
+      "start_sec": 28.0,
+      "end_sec": 34.0,
+      "section": "prologue_light",
+      "cpm_zh": 155,
+      "wpm_en": 90,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[DRIFT_GAP]", "[FADE_WORD]"],
+      "text_zh": "光进来的时候，不敲门。",
+      "text_en": "When light enters, it does not knock.",
+      "ssml_zh": "<speak><prosody rate=\"-36%\" pitch=\"-1st\" volume=\"-6dB\">光进来的时候，</prosody><break time=\"800ms\"/><prosody rate=\"-38%\" pitch=\"-1.5st\" volume=\"-8dB\">不敲门。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-32%\" pitch=\"-1st\" volume=\"-6dB\">When light enters,</prosody><break time=\"800ms\"/><prosody rate=\"-34%\" pitch=\"-1.5st\" volume=\"-8dB\">it does not knock.</prosody></speak>"
+    },
+    {
+      "cue_id": "c03_city_pigeon",
+      "start_sec": 72.0,
+      "end_sec": 84.0,
+      "section": "act1_city",
+      "cpm_zh": 160,
+      "wpm_en": 94,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[DRIFT_GAP]", "[BREATH_VISIBLE]"],
+      "text_zh": "有人赶路，有人只是路过，有人停下来，看一只鸽子。",
+      "text_en": "Some rush, some merely pass, and one pauses to watch a pigeon.",
+      "ssml_zh": "<speak><prosody rate=\"-34%\" pitch=\"-1st\" volume=\"-6dB\">有人赶路，<break time=\"800ms\"/>有人只是路过，<break time=\"950ms\"/>有人停下来，看一只鸽子。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-30%\" pitch=\"-1st\" volume=\"-6dB\">Some rush,<break time=\"800ms\"/> some merely pass,<break time=\"950ms\"/> and one pauses to watch a pigeon.</prosody></speak>"
+    },
+    {
+      "cue_id": "c04_snow_quiet",
+      "start_sec": 210.0,
+      "end_sec": 226.0,
+      "section": "epilogue_snow",
+      "cpm_zh": 140,
+      "wpm_en": 85,
+      "score_state": "outro_resolve",
+      "tags": ["[FADE_WORD]", "[IMAGE_HOLD_8S]"],
+      "text_zh": "下雪了。所有的声音，都轻了一点。",
+      "text_en": "It is snowing. Every sound grows a little softer.",
+      "ssml_zh": "<speak><prosody rate=\"-40%\" pitch=\"-1st\" volume=\"-8dB\">下雪了。</prosody><break time=\"3000ms\"/><prosody rate=\"-38%\" pitch=\"-1.5st\" volume=\"-8dB\">所有的声音，<break time=\"850ms\"/>都轻了一点。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-35%\" pitch=\"-1st\" volume=\"-8dB\">It is snowing.</prosody><break time=\"3000ms\"/><prosody rate=\"-34%\" pitch=\"-1.5st\" volume=\"-8dB\">Every sound<break time=\"850ms\"/> grows a little softer.</prosody></speak>"
+    }
+  ]
+}

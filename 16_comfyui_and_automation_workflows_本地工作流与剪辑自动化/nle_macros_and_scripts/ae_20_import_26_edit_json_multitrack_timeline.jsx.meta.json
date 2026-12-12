@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_20_import_26_edit_json_multitrack_timeline",
+  "file_name": "ae_20_import_26_edit_json_multitrack_timeline.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_20_import_26_edit_json_multitrack_timeline.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_20_import_26_edit_json_multitrack_timeline.jsx`（严格 ES3/ES5）：将 26_ AI 自动剪辑引擎的声明式 .edit.json 配方完整重建为可手工精修的多轨 AE 合成，涵括镜头 Ken Burns 缩放、侧车峰值对齐转场、氛围叠层、BGM 闪避包络、卡点 SFX 与定时字幕层。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) importing declarative category 26_ .edit.json recipes into fully editable multi-track AE compositions with Ken Burns keyframes, sidecar-peak transitions, overlays, ducked BGM audio envelopes, cut-aligned SFX, and timed text layers.",
+  "ai_director_notes_zh": "自动向上探测 ai_catalog_index.jsonl 定位素材库根目录并缓存导入素材避免重复入库；当 AI 自动渲染器直出成片需要人工进 AE 深度精修动效与字效时实现 100% 无损工程接力。",
+  "when_to_use_zh": "需要把 26_/recipes/recipe_01..20.edit.json 或 AI 生成的自定义 .edit.json 配方导入 AE 做人工高级动画精修时运行。",
+  "avoid_when_zh": "确保 .edit.json 所在目录或手动选择的根目录与配方内相对路径完全一致，防止素材离线跳过。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["AI人机协同", "全轨重建", "深度集成", "自动化流水线"],
+  "scene_tags": [
+    "配方转工程",
+    "多轨时间线",
+    "音频闪避包络",
+    "无缝接力",
+    "After Effects",
+    "ExtendScript",
+    "26_edit_json",
+    "AI自动剪辑桥接",
+    "多轨重建",
+    "音频闪避",
+    "edit.json importer",
+    "multi-track timeline",
+    "Ken Burns",
+    "26_ companion"
+  ],
+  "genre_fit": ["AI短剧", "全流程剪辑", "影视后期", "商业广告"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_20_import_26_edit_json_multitrack_timeline.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 12812,
+    "line_count": 290,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库",
+    "functions": ["parseJsonSafe", "readTextFile", "inferLibraryRoot", "importMediaCached", "readSidecarPeak", "fitCover", "importEditRecipe"]
+  }
+}

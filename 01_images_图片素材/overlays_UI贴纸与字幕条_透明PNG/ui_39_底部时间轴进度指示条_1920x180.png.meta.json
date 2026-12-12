@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_ui_39",
+  "file_name": "ui_39_底部时间轴进度指示条_1920x180.png",
+  "relative_path": "01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_39_底部时间轴进度指示条_1920x180.png",
+  "category": "01_images_图片素材",
+  "subcategory": "overlays_UI贴纸与字幕条_透明PNG",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "原生 RGBA 透明通道 UI 叠加层「底部时间轴进度指示条」（1920x180 / 32:3），透明区域占比 51.5%，实测有效实体位于 [68, 43, 1785, 95]，最大纯净透明视窗为 [0,0,1920,40]，图形呈偏冷色调、暗调低明度（平均亮度 51.5，主色 #111622/#61897B/#0A0C19）。",
+  "summary_en": "Transparent RGBA PNG overlay (1920x180, 32:3, 51.5% transparent) featuring transparent UI overlay graphic; primary transparent viewport [0,0,1920,40], dominant tones #111622/#61897B/#0A0C19.",
+  "ai_director_notes_zh": "局部透明组件（1920x180），建议按目标画幅等比缩放后通过 overlay=x=(W-w)/2:y=H-h-140 叠加，并配合 0.25s 淡入淡出（fade=in/out:alpha=1）及气泡/提示音效同步入场。",
+  "when_to_use_zh": "适合底部时间轴进度指示条的信息强化、核心卖点/金句提示、角标身份标注或片尾互动引导节点。",
+  "avoid_when_zh": "避免遮挡画面人物面部或平台原生 UI 按钮区（抖音右侧交互栏与底部文案区），切勿无淡入直接硬切突兀闪现。",
+  "avoid_tags": ["avoid_occluding_subject_or_text"],
+  "narrative_role": "overlay_ui",
+  "mood_tags": ["清晰包装", "透明叠加", "信息增强"],
+  "scene_tags": ["UI贴片", "32:3包装", "后期合成"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i input.mp4 -loop 1 -t 4 -i '01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_39_底部时间轴进度指示条_1920x180.png' -filter_complex \"[1:v]format=rgba,fade=t=in:st=0:d=0.25:alpha=1,fade=t=out:st=3.75:d=0.25:alpha=1[ov];[0:v][ov]overlay=x=(W-w)/2:y=H-h-140:enable='between(t,1,5)'\" -c:v libx264 -pix_fmt yuv420p -c:a copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 18387,
+    "width": 1920,
+    "height": 180,
+    "aspect_ratio": "32:3",
+    "color_mode": "RGBA",
+    "dominant_hex_colors": ["#111622", "#61897B", "#0A0C19", "#1B202C"],
+    "mean_luma": 51.5,
+    "color_temp_feel": "cool",
+    "transparent_ratio": 0.5149,
+    "opaque_bbox": [68, 43, 1785, 95],
+    "transparent_viewport_bbox": [0, 0, 1920, 40],
+    "is_reference_guide": false
+  }
+}

@@ -1,0 +1,104 @@
+{
+	Tools = ordered() {
+		RadarHudScanlineTint = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "HudSourcePipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "TacticalCyanGrade", Source = "Saturation", Name = "Base Footage Desaturation", Default = 0.42 },
+				Input2 = InstanceInput { SourceOp = "ScanlineNoiseGrid", Source = "XScale", Name = "Horizontal Scan Density", Default = 2.0 },
+				Input3 = InstanceInput { SourceOp = "ScanlineNoiseGrid", Source = "YScale", Name = "Vertical Scanline Frequency", Default = 140.0 },
+				Input4 = InstanceInput { SourceOp = "SweepBarMask", Source = "Height", Name = "Radar Sweep Band Height", Default = 0.065 },
+				Input5 = InstanceInput { SourceOp = "HudNeonGlow", Source = "Gain", Name = "Cyan Phosphor Bloom", Default = 1.25 },
+				Input6 = InstanceInput { SourceOp = "FinalHudMix", Source = "Blend", Name = "HUD Scanline Overlay Mix", Default = 0.68 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FinalHudMix", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				HudSourcePipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 60, 120 } },
+				},
+				TacticalCyanGrade = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "HudSourcePipe", Source = "Output" },
+						Saturation = Input { Value = 0.42 },
+						Contrast = Input { Value = 0.12 },
+						RedGain = Input { Value = 0.72 },
+						GreenGain = Input { Value = 1.06 },
+						BlueGain = Input { Value = 1.18 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 280, 120 } },
+				},
+				ScanlineNoiseGrid = FastNoise {
+					Inputs = {
+						GlobalIn = Input { Value = 0 },
+						GlobalOut = Input { Value = 1000 },
+						Detail = Input { Value = 1.0 },
+						Contrast = Input { Value = 2.2 },
+						XScale = Input { Value = 2.0 },
+						YScale = Input { Value = 140.0 },
+						Seethe = Input { Expression = "time * 0.08" },
+						Color1Red = Input { Value = 0.0 },
+						Color1Green = Input { Value = 0.08 },
+						Color1Blue = Input { Value = 0.14 },
+						Color1Alpha = Input { Value = 0.0 },
+						Color2Red = Input { Value = 0.14 },
+						Color2Green = Input { Value = 0.86 },
+						Color2Blue = Input { Value = 0.98 },
+						Color2Alpha = Input { Value = 0.28 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 280, 300 } },
+				},
+				SweepBarMask = RectangleMask {
+					Inputs = {
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(0.5, 1.15 - 1.30 * ((time % 90) / 90))",
+						},
+						Width = Input { Value = 1.1 },
+						Height = Input { Value = 0.065 },
+						SoftEdge = Input { Value = 0.045 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 280, 460 } },
+				},
+				SweepBarFill = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "SweepBarMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.18 },
+						TopLeftGreen = Input { Value = 0.92 },
+						TopLeftBlue = Input { Value = 1.0 },
+						TopLeftAlpha = Input { Value = 0.55 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 520, 460 } },
+				},
+				CombineScanAndSweep = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "ScanlineNoiseGrid", Source = "Output" },
+						Foreground = Input { SourceOp = "SweepBarFill", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+					},
+					ViewInfo = OperatorInfo { Pos = { 740, 340 } },
+				},
+				HudNeonGlow = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "CombineScanAndSweep", Source = "Output" },
+						Threshold = Input { Value = 0.30 },
+						Gain = Input { Value = 1.25 },
+						XGlowSize = Input { Value = 10.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 960, 340 } },
+				},
+				FinalHudMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "TacticalCyanGrade", Source = "Output" },
+						Foreground = Input { SourceOp = "HudNeonGlow", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.68 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1200, 120 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "RadarHudScanlineTint",
+}

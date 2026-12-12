@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 104 · 双推荐窗片尾卡编舞台 (精确 BBox JSON + WebM) · Dual-Window Endcard Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060911;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#101625;border-bottom:1px solid #24334b;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#38bdf8}
+.bar{display:flex;gap:7px;flex-wrap:wrap}
+button,select,input{background:#182235;color:#e6eef8;border:1px solid #2d3f5e;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#38bdf8}
+button.primary{background:#0284c7;border-color:#38bdf8;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:310px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #24334b;background:#0c111e;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:8px}
+.val{color:#7dd3fc;font-family:monospace;float:right}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas{border:1px solid #263654;border-radius:10px;max-width:100%;max-height:70vh}
+canvas.checker{background:repeating-conic-gradient(#1b2436 0% 25%,#121826 0% 50%) 50%/20px 20px}
+canvas.dark{background:#050812}
+pre#bboxJson{width:100%;max-width:960px;background:#0e1526;border:1px solid #23344f;border-radius:8px;padding:8px 12px;font-family:monospace;font-size:11px;color:#bae6fd;overflow-x:auto}
+@media(max-width:920px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 104 · 16:9 / 9:16 双推荐窗片尾卡编舞台 (精确 endcard_slot_bboxes_px + 透明/动效 WebM)</h1>
+  <div class="bar">
+    <button id="pAurora">极光玻璃</button>
+    <button id="pCyber">赛博霓虹</button>
+    <button id="pInk">国风金边</button>
+    <button id="btnJson" class="primary">导出 Slot BBox JSON</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnRec" class="primary">录制片尾 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <div class="row2">
+      <label>画幅 Aspect
+        <select id="aspect"><option value="16:9">16:9 (1280×720)</option><option value="9:16">9:16 (720×1280)</option></select>
+      </label>
+      <label>视觉主题 Theme
+        <select id="theme">
+          <option value="aurora">极光玻璃 Aurora</option>
+          <option value="cyber">赛博霓虹 Cyber</option>
+          <option value="minimal">杂志极简 Editorial</option>
+          <option value="ink">国风金边 Ink Gold</option>
+        </select>
+      </label>
+    </div>
+    <label>窗内抠空模式 Slot Cutout
+      <select id="cutout">
+        <option value="alpha">窗内透明镂空 (供 FFmpeg/NLE 垫入推荐视频)</option>
+        <option value="solid">实底预览占位 (含动态占位框)</option>
+      </select>
+    </label>
+    <label>顶部引导语 CTA Headline<input id="cta" type="text" value="继续观看 · 下一集精选推荐"></label>
+    <div class="row2">
+      <label>窗口 1 标签<input id="lbl1" type="text" value="上一期回顾 · EP.01"></label>
+      <label>窗口 2 标签<input id="lbl2" type="text" value="深度合集 · SPECIAL"></label>
+    </div>
+    <label>窗口缩放 Slot Scale <span class="val" id="vScl">0.88</span><input id="scl" type="range" min="0.65" max="1.05" step="0.02" value="0.88"></label>
+    <label>双窗间距 Slot Gap <span class="val" id="vGap">44px</span><input id="gap" type="range" min="16" max="96" step="2" value="44"></label>
+    <label>垂直偏移 Y Offset <span class="val" id="vYoff">22px</span><input id="yoff" type="range" min="-60" max="90" step="2" value="22"></label>
+    <label>边框圆角 Radius <span class="val" id="vRad">18px</span><input id="rad" type="range" min="0" max="36" step="2" value="18"></label>
+    <div class="row2">
+      <label>主强调色 Accent A<input id="cA" type="color" value="#38bdf8"></label>
+      <label>辅光色 Accent B<input id="cB" type="color" value="#a855f7"></label>
+    </div>
+  </aside>
+  <section class="stage">
+    <canvas id="c" class="checker" width="1280" height="720"></canvas>
+    <pre id="bboxJson"></pre>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("c"), ctx = canvas.getContext("2d");
+let startT = performance.now(), rec = null, chunks = [], currentSlots = [];
+
+const THEME_BG = {
+  aurora:  ["#081022", "#111b36"],
+  cyber:   ["#040814", "#120c2b"],
+  minimal: ["#111318", "#1c2028"],
+  ink:     ["#14110f", "#241d17"]
+};
+
+function computeSlots(w, h) {
+  const isVert = h > w;
+  const scl = +$("scl").value, gap = +$("gap").value, yoff = +$("yoff").value;
+  if (!isVert) {
+    const sw = Math.round(512 * scl), sh = Math.round(sw * 9 / 16);
+    const totalW = sw * 2 + gap;
+    const x1 = Math.round((w - totalW) * 0.5);
+    const y = Math.round((h - sh) * 0.5 + yoff);
+    return [
+      { slot: 1, x: x1, y, w: sw, h: sh, aspect: "16:9" },
+      { slot: 2, x: x1 + sw + gap, y, w: sw, h: sh, aspect: "16:9" }
+    ];
+  } else {
+    const sw = Math.round(560 * scl), sh = Math.round(sw * 9 / 16);
+    const totalH = sh * 2 + gap;
+    const x = Math.round((w - sw) * 0.5);
+    const y1 = Math.round((h - totalH) * 0.5 + yoff);
+    return [
+      { slot: 1, x, y: y1, w: sw, h: sh, aspect: "16:9" },
+      { slot: 2, x, y: y1 + sh + gap, w: sw, h: sh, aspect: "16:9" }
+    ];
+  }
+}
+
+function render(now) {
+  const w = canvas.width, h = canvas.height;
+  const t = (now - startT) * 0.001;
+  const th = $("theme").value, cA = $("cA").value, cB = $("cB").value;
+  const rad = +$("rad").value, cutout = $("cutout").value === "alpha";
+  const isVert = h > w;
+
+  $("vScl").textContent = (+$("scl").value).toFixed(2);
+  $("vGap").textContent = $("gap").value + "px";
+  $("vYoff").textContent = $("yoff").value + "px";
+  $("vRad").textContent = rad + "px";
+  canvas.className = cutout ? "checker" : "dark";
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Backdrop with animated ambient glow
+  const bg = ctx.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, THEME_BG[th][0]); bg.addColorStop(1, THEME_BG[th][1]);
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+  // Subtle animated ambient light orbs
+  const ox1 = w * (0.25 + Math.sin(t * 0.6) * 0.08), oy1 = h * 0.25;
+  const g1 = ctx.createRadialGradient(ox1, oy1, 10, ox1, oy1, w * 0.42);
+  g1.addColorStop(0, cA + "40"); g1.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g1; ctx.fillRect(0, 0, w, h);
+
+  const ox2 = w * (0.75 + Math.cos(t * 0.5) * 0.08), oy2 = h * 0.78;
+  const g2 = ctx.createRadialGradient(ox2, oy2, 10, ox2, oy2, w * 0.42);
+  g2.addColorStop(0, cB + "38"); g2.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g2; ctx.fillRect(0, 0, w, h);
+
+  // Subtle technical grid for cyber theme
+  if (th === "cyber") {
+    ctx.strokeStyle = cA + "18"; ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  }
+
+  // CTA Header
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `800 ${isVert ? 34 : 38}px -apple-system,"PingFang SC",sans-serif`;
+  ctx.fillText($("cta").value || "继续观看", w * 0.5, isVert ? 132 : 108);
+  const barW = 140 + Math.sin(t * 2.2) * 24;
+  const bGrd = ctx.createLinearGradient(w*0.5 - barW, 0, w*0.5 + barW, 0);
+  bGrd.addColorStop(0, "transparent"); bGrd.addColorStop(0.5, cA); bGrd.addColorStop(1, "transparent");
+  ctx.fillStyle = bGrd; ctx.fillRect(w * 0.5 - barW, isVert ? 152 : 126, barW * 2, 3);
+
+  // Compute exact dual slots & punch transparent holes when cutout=alpha
+  currentSlots = computeSlots(w, h);
+  const labels = [$("lbl1").value, $("lbl2").value];
+  const sweepAng = t * 1.4;
+
+  currentSlots.forEach((s, i) => {
+    if (cutout) {
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath(); ctx.roundRect(s.x, s.y, s.w, s.h, rad); ctx.fill();
+      ctx.restore();
+    } else {
+      ctx.fillStyle = "rgba(8,14,26,0.72)";
+      ctx.beginPath(); ctx.roundRect(s.x, s.y, s.w, s.h, rad); ctx.fill();
+      ctx.fillStyle = "#64748b"; ctx.font = "600 15px monospace";
+      ctx.fillText(`SLOT ${s.slot} (${s.w}×${s.h})`, s.x + s.w * 0.5, s.y + s.h * 0.5);
+    }
+
+    // Animated rotating gradient neon frame around each slot
+    const gx0 = s.x + s.w * 0.5 + Math.cos(sweepAng + i) * s.w * 0.6;
+    const gy0 = s.y + s.h * 0.5 + Math.sin(sweepAng + i) * s.h * 0.6;
+    const gx1 = s.x + s.w * 0.5 - Math.cos(sweepAng + i) * s.w * 0.6;
+    const gy1 = s.y + s.h * 0.5 - Math.sin(sweepAng + i) * s.h * 0.6;
+    const strokeG = ctx.createLinearGradient(gx0, gy0, gx1, gy1);
+    strokeG.addColorStop(0, cA); strokeG.addColorStop(0.5, "#ffffff"); strokeG.addColorStop(1, cB);
+    ctx.strokeStyle = strokeG; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.roundRect(s.x, s.y, s.w, s.h, rad); ctx.stroke();
+
+    // Label pill below slot
+    ctx.fillStyle = "rgba(12,18,32,0.85)";
+    ctx.beginPath(); ctx.roundRect(s.x + 12, s.y + s.h + 12, s.w - 24, 34, 8); ctx.fill();
+    ctx.strokeStyle = cA + "66"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "600 15px -apple-system,'PingFang SC',sans-serif";
+    ctx.fillText(labels[i] || `推荐窗口 ${i + 1}`, s.x + s.w * 0.5, s.y + s.h + 34);
+  });
+
+  // Footer micro-bar
+  ctx.fillStyle = "#94a3b8"; ctx.font = "500 13px monospace";
+  ctx.fillText(`DUAL-WINDOW ENDCARD · ${w}×${h} · ${cutout ? "RGBA ALPHA CUTOUT" : "SOLID PREVIEW"}`, w * 0.5, h - 28);
+  ctx.textAlign = "left";
+
+  // Live schema JSON readout
+  const payload = {
+    aspect: $("aspect").value, resolution: [w, h], cutout_alpha: cutout,
+    endcard_slot_bboxes_px: currentSlots
+  };
+  $("bboxJson").textContent = JSON.stringify(payload, null, 2);
+  requestAnimationFrame(render);
+}
+
+$("aspect").onchange = () => {
+  const v = $("aspect").value === "9:16";
+  canvas.width = v ? 720 : 1280; canvas.height = v ? 1280 : 720;
+};
+$("pAurora").onclick = () => { $("theme").value="aurora"; $("cA").value="#38bdf8"; $("cB").value="#a855f7"; $("rad").value=18; };
+$("pCyber").onclick  = () => { $("theme").value="cyber";  $("cA").value="#22d3ee"; $("cB").value="#f43f5e"; $("rad").value=6; };
+$("pInk").onclick    = () => { $("theme").value="ink";    $("cA").value="#f59e0b"; $("cB").value="#dc2626"; $("rad").value=10; };
+
+$("btnJson").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([$("bboxJson").textContent], { type: "application/json" }));
+  a.download = `studio104_endcard_slots_${$("aspect").value.replace(":","x")}.json`; a.click();
+};
+$("btnPng").onclick = () => {
+  const a = document.createElement("a"); a.href = canvas.toDataURL("image/png");
+  a.download = `studio104_endcard_${$("aspect").value.replace(":","x")}.png`; a.click();
+};
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  chunks = [];
+  const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+  rec = new MediaRecorder(canvas.captureStream(60), { mimeType: mime, videoBitsPerSecond: 10000000 });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = `studio104_endcard_${$("aspect").value.replace(":","x")}.webm`; a.click();
+    $("btnRec").textContent = "录制片尾 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "停止录制 WebM";
+};
+
+requestAnimationFrame(render);
+</script>
+</body>
+</html>

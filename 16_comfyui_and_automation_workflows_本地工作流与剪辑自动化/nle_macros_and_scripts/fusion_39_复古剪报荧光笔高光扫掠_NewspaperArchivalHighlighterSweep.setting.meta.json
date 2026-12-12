@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_39_newspaperarchivalhighlightersweep",
+  "file_name": "fusion_39_复古剪报荧光笔高光扫掠_NewspaperArchivalHighlighterSweep.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_39_复古剪报荧光笔高光扫掠_NewspaperArchivalHighlighterSweep.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 档案动效宏 `NewspaperArchivalHighlighterSweep`（「复古剪报荧光笔高光扫掠」）：24 帧自左向右自动划出带微倾斜、毛毡笔刷边缘置换与纤维透墨肌理的正片叠底荧光笔重点标亮。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'NewspaperArchivalHighlighterSweep' sweeping an organic slightly tilted felt-tip highlighter stroke left-to-right across 24 frames with bristle edge displacement, paper fiber texture, and Multiply ink blending.",
+  "ai_director_notes_zh": "通过 Multiply 正片叠底混合，划过黑字白纸/泛黄剪报时不会遮挡文字笔画本身；调整 RGB 参数可自由切换经典荧光黄、案件绯红或财经翡翠绿标亮。",
+  "when_to_use_zh": "历史档案纪录片、深度财经调查、罪案卷宗证据拆解或配合 46_/box_05 复古剪报卡片突出核心证词句时使用。",
+  "avoid_when_zh": "深黑背景白字画面下 Multiply 模式不可见，深底请改用 fusion_35 磨砂卡或将最终融合改为 Screen。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["纪实档案", "核心标亮", "纸媒质感", "深度调查"],
+  "scene_tags": [
+    "报纸剪报",
+    "证据文件",
+    "财报摘录",
+    "历史文书",
+    "荧光笔划重点",
+    "复古剪报",
+    "档案纪录片",
+    "正片叠底",
+    "46_剪报联动",
+    "达芬奇宏",
+    "archival highlighter sweep",
+    "newspaper callout",
+    "felt brush stroke",
+    "documentary emphasis",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["调查纪录片", "历史科普", "财经拆解", "律政案件"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_39_复古剪报荧光笔高光扫掠_NewspaperArchivalHighlighterSweep.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'NewspaperArchivalHighlighterSweep'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4996,
+    "line_count": 121,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "NewspaperArchivalHighlighterSweep",
+    "exposed_parameters": [
+      "Highlight Line Position",
+      "Max Highlight Width",
+      "Brush Stroke Height",
+      "Marker Color Red",
+      "Marker Color Green",
+      "Marker Color Blue",
+      "Ink Multiply Saturation"
+    ],
+    "internal_nodes": [
+      "ArchivalPlatePipe",
+      "SweepMaskBox",
+      "BrushBristleNoise",
+      "HighlighterInkFill",
+      "EdgeRoughDisplace",
+      "BristleTextureMod",
+      "NewsprintPaperGrain",
+      "PaperTintOverlay",
+      "FinalArchivalMarkerComp"
+    ]
+  }
+}

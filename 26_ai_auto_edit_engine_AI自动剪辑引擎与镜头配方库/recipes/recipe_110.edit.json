@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_110_full_50cat_vertical_nexus_9x16",
+  "title_zh": "全50类目竖屏终极联演样板（9:16）",
+  "title_en": "Full 50-Category Vertical Nexus Showreel (9:16)",
+  "genre": "annual_showreel_9x16",
+  "description_zh": "Wave 9 120配方里程碑全链路配方「全50类目竖屏终极联演样板（9:16）」（9:16，约 14.86s），联动 26 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、新字幕预设与四轨广播音频总线。",
+  "description_en": "Wave 9 120-recipe milestone pipeline 'Full 50-Category Vertical Nexus Showreel (9:16)' (9:16, ~14.86s) combining 26 categories: sets/b-roll, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, caption boxes, new subtitle presets and 4-track audio.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.2,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_130_超清商业广告Rec709增强调_HyperCrispCommercialRec709Boost.cube",
+    "intensity": 0.48
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_03_黑金机械虹膜金库解锁_GoldenVaultIris_9x16_3s.mp4",
+      "duration": 2.9,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.5,
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_29_鎏金虹膜金库锁合闪切套件_GoldIrisVaultLock_9x16_60fps.mp4"
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_07_lantern_riverside_tea_dock_9x16_6s.mp4",
+      "duration": 2.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_37_装饰艺术金蓝同心扇拱闭合_ArtDecoGoldNavyArch_9x16.webm"
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_15_竖屏艺术画廊射灯微尘光_GallerySpotDust_9x16_6s.mp4",
+      "duration": 2.6,
+      "transition_out": {
+        "type": "luma_matte",
+        "duration": 0.8,
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_23_四象限错落入场分屏遮罩_FourQuadrantStaggeredReveal_9x16_4s.mp4"
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_21_kintsugi_gold_porcelain_vase_9x16.png",
+      "duration": 2.4,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_23_奢华香槟大理石斜切合拢_ChampagneMarblePanels_9x16.webm"
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_51_虹彩磨砂玻璃棱镜焦散循环_FrostedPrismShimmer_9x16_6s.mp4",
+      "duration": 2.4,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_08_AI矩阵脉冲片头定版卡_AIMatrixIdentCard_9x16_3.5s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_01_金辉横扫光刃底板_GoldenLightBlade_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.3,
+      "end": 3.0,
+      "opacity": 0.72
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_230_金缮修复青瓷古瓶微距特写_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 3.1,
+      "end": 6.2,
+      "opacity": 1.0,
+      "x": 676,
+      "y": 160,
+      "width": 344,
+      "height": 540,
+      "scale_mode": "cover",
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_05_竖屏右上角流光画中画框_VertPIPTopRightGlow_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 3.1,
+      "end": 6.2,
+      "opacity": 0.95,
+      "loop": true
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_63_递增百分比弧形计数仪_AlphaAscPercentArc_9x16_4s.webm",
+      "mode": "auto",
+      "start": 6.4,
+      "end": 9.8,
+      "opacity": 0.9
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_11_鎏金编辑分割线金句显影_GoldEditorialDividerReveal_9x16.webm",
+      "mode": "auto",
+      "start": 9.8,
+      "end": 13.2,
+      "opacity": 0.95
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_11_动态横向章节进度条_DynamicChapterProgressBar_9x16.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.86,
+      "opacity": 0.84,
+      "loop": true
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_19_晶透棱镜边缘呼吸光晕_CrystallinePrismShimmerAlpha_9x16_4s.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 5.5,
+      "opacity": 0.55,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_15_相机闪光灯光学辉光爆发_CameraFlashBloom_9x16.mp4",
+      "mode": "auto",
+      "start": 12.2,
+      "end": 14.4,
+      "opacity": 0.5
+    },
+    {
+      "path": "10_textures_and_mattes_质感底纹与遮罩/tex_51_建筑精密拉丝铝金属纹_BrushedArchitecturalAluminum_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.86,
+      "opacity": 0.2,
+      "loop": true
+    },
+    {
+      "path": "01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_78_鎏金星月边框_1080x1920.png",
+      "mode": "auto",
+      "start": 11.5,
+      "end": 14.86,
+      "opacity": 0.75,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_harmony_pad.wav",
+      "gain_db": 1.0,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_drums.wav",
+      "gain_db": -2.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_25_grand_hotel_lobby_30s.wav",
+      "gain_db": -9.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.0,
+        "duration": 14.86
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -1.0,
+        "duration": 14.86
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_79_银行金库液压锁解锁_BankVaultHydraulicDisengage.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_25_终极对决倒数脉冲_FinalShowdownPulseRiser_120bpm_8s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_71_全息界面玻璃开机铃音_HolographicUIGlassPowerUp.wav",
+        "at": 9.5,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_20_史诗大片打击乐与钟鸣标识_GrandBlockbusterPercussionChimeLogo.wav",
+        "at": 13.61,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_39_电商卖点爆款弹跳_9x16.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 3.6,
+        "style": "Main",
+        "text": "全50类目 · 竖屏联演"
+      },
+      {
+        "start": 3.85,
+        "end": 7.1,
+        "style": "Main",
+        "text": "古埠画廊 × 实时画中画"
+      },
+      {
+        "start": 7.35,
+        "end": 10.6,
+        "style": "Main",
+        "text": "金缮特写 × 动效数据环"
+      },
+      {
+        "start": 10.86,
+        "end": 14.11,
+        "style": "Main",
+        "text": "AI自动剪辑 · 一键成片"
+      }
+    ]
+  }
+}

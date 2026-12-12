@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_29_auto_place_42_lower_thirds_safe_text",
+  "file_name": "ae_29_auto_place_42_lower_thirds_safe_text.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_29_auto_place_42_lower_thirds_safe_text.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_29_auto_place_42_lower_thirds_safe_text.jsx`（严格 ES3/ES5）：导入 42_ 栏目字幕条透明素材并自动解析同名 .meta.json（primary/secondary_text_bbox_px、text_hold_window_sec 与推荐文字色），在当前时间点自动创建双栏区域文本图层、写入进出场淡入淡出关键帧并父级绑定至字幕条底板。",
+  "summary_en": "Adobe After Effects ExtendScript (strict ES3/ES5) automating category 42_ broadcast lower-third placement: reads sidecar primary/secondary text bounding boxes, hold windows, and recommended hex colors to create synchronized parented box-text layers at the active comp playhead.",
+  "ai_director_notes_zh": "自动按当前合成尺寸与素材分辨率做等比坐标换算（即使 1080p 底板放入 4K 合成也绝不偏位），主副标题均已父级绑定到 42_ 字幕条底板并匹配 text_hold_window_sec 进出场渐隐。",
+  "when_to_use_zh": "在科普专栏、新闻评论、商业采访或财经解说片中批量插入 42_ 栏目章节条与术语标注条时运行。",
+  "avoid_when_zh": "若直接导入原始 VP9 .webm 且旧版 AE 不支持原生解码，请先转为 ProRes 4444 .mov 并复制同名 .meta.json 到同目录。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["广播包装", "精准排版", "高效批装", "工程规范"],
+  "scene_tags": [
+    "栏目字幕条",
+    "术语注解",
+    "新闻标题底板",
+    "AE脚本",
+    "After Effects",
+    "ExtendScript",
+    "42_栏目字幕条",
+    "安全文本框",
+    "自动配色",
+    "父级绑定",
+    "category 42 lower thirds",
+    "safe text bbox",
+    "auto typography"
+  ],
+  "genre_fit": ["科技科普", "财经新闻", "纪录片", "知识中视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_29_auto_place_42_lower_thirds_safe_text.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6867,
+    "line_count": 159,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库",
+    "functions": ["parseJsonSafe", "readSidecarJson", "hexToRgb01", "createBoundedTextLayer", "placeLowerThirdWithSafeText"]
+  }
+}

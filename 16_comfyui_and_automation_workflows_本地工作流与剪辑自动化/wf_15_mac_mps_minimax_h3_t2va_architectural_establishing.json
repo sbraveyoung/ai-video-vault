@@ -1,0 +1,152 @@
+{
+  "last_node_id": 10,
+  "last_link_id": 11,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MiniMaxH3ModelLoader",
+      "pos": [40, 80],
+      "size": [370, 106],
+      "title": "MiniMax H3 T2VA 音画同出权重（Mac MPS bf16）",
+      "properties": {"Node name for S&R": "MiniMaxH3ModelLoader"},
+      "widgets_values": ["MiniMaxH3/minimax_h3_t2va_bf16.safetensors", "mps", "bf16"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "MiniMaxH3TextEncoderLoader",
+      "pos": [40, 225],
+      "size": [370, 82],
+      "properties": {"Node name for S&R": "MiniMaxH3TextEncoderLoader"},
+      "widgets_values": ["MiniMaxH3/qwen3_text_encoder_fp16.safetensors", "mps"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [2, 3], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "MiniMaxH3VAELoader",
+      "pos": [40, 345],
+      "size": [370, 82],
+      "title": "H3 音视频联合 VAE（48kHz Stereo + Video）",
+      "properties": {"Node name for S&R": "MiniMaxH3VAELoader"},
+      "widgets_values": ["MiniMaxH3/h3_video_audio_vae_fp16.safetensors", "mps"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "MiniMaxH3PromptComposer",
+      "pos": [450, 80],
+      "size": [460, 220],
+      "title": "H3 三段式音画提示词（零人声/零人物空镜建置）",
+      "properties": {"Node name for S&R": "MiniMaxH3PromptComposer"},
+      "widgets_values": [
+        "Slow dignified dolly-forward establishing shot through an empty rainy Ming-style carved stone courtyard at blue hour; rain drips steadily from upturned black tile eaves into rippling lotus stone basins, warm amber lantern light reflects on wet flagstone paving, 35mm anamorphic prime lens, strictly no people, no figures, no text.",
+        "Steady gentle rainfall pattering across clay roof tiles, crisp resonant water droplets splashing into stone basin, distant muted wind brushing courtyard bamboo leaves, natural stereo outdoor room tone, zero human speech or footsteps.",
+        "Minimalist sparse low cello drone with subtle bowed harmonic swell, no vocals, no lyrics, atmospheric cinema underscore."
+      ],
+      "outputs": [{"name": "PROMPT_TEXT", "type": "STRING", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "MiniMaxH3ConditioningEncode",
+      "pos": [950, 80],
+      "size": [280, 98],
+      "properties": {"Node name for S&R": "MiniMaxH3ConditioningEncode"},
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 2},
+        {"name": "prompt_text", "type": "STRING", "link": 5}
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [6], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [950, 215],
+      "size": [280, 110],
+      "title": "负向过滤（零人物/零人声）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["people, human, crowd, face, singing, voice, dialogue, speech, modern cars, neon logos, subtitles, watermark, camera jitter"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "MiniMaxH3EmptyLatentVideoAudio",
+      "pos": [450, 345],
+      "size": [380, 178],
+      "title": "17k+5 帧数锁定 (124帧=17x7+5) & 32倍数画幅 (1024x576)",
+      "properties": {"Node name for S&R": "MiniMaxH3EmptyLatentVideoAudio"},
+      "widgets_values": [1024, 576, 124, 24, 48000, 1],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "MiniMaxH3Sampler",
+      "pos": [1280, 80],
+      "size": [330, 270],
+      "properties": {"Node name for S&R": "MiniMaxH3Sampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 6},
+        {"name": "negative", "type": "CONDITIONING", "link": 7},
+        {"name": "latent", "type": "LATENT", "link": 8}
+      ],
+      "widgets_values": [55209117, "randomize", 28, 6.0, 7.0, "euler", "simple"],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "MiniMaxH3VAEDecode",
+      "pos": [1650, 80],
+      "size": [270, 140],
+      "title": "分块音画联合解码 (MPS Safe)",
+      "properties": {"Node name for S&R": "MiniMaxH3VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 9},
+        {"name": "vae", "type": "VAE", "link": 4}
+      ],
+      "widgets_values": [512, 64],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [10], "slot_index": 0},
+        {"name": "AUDIO", "type": "AUDIO", "links": [11], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 10,
+      "type": "VHS_VideoCombine",
+      "pos": [1960, 80],
+      "size": [340, 280],
+      "title": "合成 H.264 BT.709 + 48kHz 同步环境声成片",
+      "properties": {"Node name for S&R": "VHS_VideoCombine"},
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 10},
+        {"name": "audio", "type": "AUDIO", "link": 11}
+      ],
+      "widgets_values": [24, 0, "mac_mps_minimax_h3_t2va_arch_establishing", "video/h264-mp4", false, true, "yuv420p", 18]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 8, 0, "MODEL"],
+    [2, 2, 0, 5, 0, "CLIP"],
+    [3, 2, 0, 6, 0, "CLIP"],
+    [4, 3, 0, 9, 1, "VAE"],
+    [5, 4, 0, 5, 1, "STRING"],
+    [6, 5, 0, 8, 1, "CONDITIONING"],
+    [7, 6, 0, 8, 2, "CONDITIONING"],
+    [8, 7, 0, 8, 3, "LATENT"],
+    [9, 8, 0, 9, 0, "LATENT"],
+    [10, 9, 0, 10, 0, "IMAGE"],
+    [11, 9, 1, 10, 1, "AUDIO"]
+  ],
+  "groups": [
+    {
+      "title": "wf_15 Mac Apple Silicon (MPS) MiniMax H3 T2VA 建筑空镜建置音画同出工作流（17k+5帧规范）",
+      "bounding": [20, 20, 2300, 530],
+      "color": "#6b3e2e"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Enforces MiniMax H3 17k+5 frame snap (124 frames = 17*7+5 @ 24fps) and 32-multiple dimensions (1024x576) with structured integrated_multimodal_description, overall_soundscape, and non_diegetic_music on Apple Silicon MPS."
+  },
+  "version": 0.4
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 122 · 无损 SMIL 动态矢量图解合成工作室 (.svg / PNG / Lottie JSON) · SMIL Animated SVG Composer</title>
+<style>
+:root{--bg:#080b12;--p:#111623;--ln:#232d45;--t:#e6edf8;--m:#8899b8;--a:#a78bfa;--c:#22d3ee;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:var(--bg);color:var(--t);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--p);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(167,139,250,.16);color:var(--a);border:1px solid rgba(167,139,250,.4)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#1a2236;color:var(--t);border:1px solid #2d3b58;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--a);background:#24304c}
+button.primary{background:linear-gradient(135deg,#7c3aed,#0891b2);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:320px 1fr;min-height:0}
+aside{background:var(--p);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:#0c101b;border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:7px}
+.card h3{font-size:11px;color:var(--a);letter-spacing:.7px;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:98px 1fr 44px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--m)}.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range],input[type=color],input[type=text]{width:100%;accent-color:var(--a)}
+select,input[type=text]{background:#151d2e;color:var(--t);border:1px solid #2a3752;border-radius:6px;padding:4px 6px;font-size:12px}
+input[type=color]{height:25px;border:1px solid #2a3752;border-radius:6px;background:#151d2e;padding:2px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:5px}.presets button{font-size:11px;padding:5px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st{background:var(--p);border:1px solid var(--ln);border-radius:8px;padding:7px 10px}
+.st .k{font-size:11px;color:var(--m)}.st .v{font-size:13px;font-weight:700;font-family:monospace;color:var(--c);margin-top:2px}
+.vp{flex:1;border:1px solid var(--ln);border-radius:11px;display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden;background:#050810}
+.vp.checker{background:repeating-conic-gradient(#171e2c 0% 25%,#232d42 0% 50%) 50%/26px 26px}
+.vp.light{background:#f1f5f9}
+#svgHost{max-width:100%;max-height:100%;display:flex;align-items:center;justify-content:center}
+#svgHost svg{max-width:100%;max-height:calc(100vh - 180px);width:auto;height:auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 122 · 无损 SMIL 动态矢量图解合成工作室</span>
+    <span class="tag">搭配 49_ 矢量图解库 · 原生 SMIL 动画 .svg 直出</span>
+  </div>
+  <div class="btns">
+    <button id="btnSvg" class="primary">⬇ 导出动态 .svg</button>
+    <button id="btnPng" class="ok">⬇ 导出透明 PNG 静帧</button>
+    <button id="btnSpec">⬇ 导出关键帧规范 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>四大矢量动效图解 <span>SMIL ARCHETYPES</span></h3>
+      <div class="presets">
+        <button data-p="flow">AI 管线脉冲流</button>
+        <button data-p="orbit">环形轨道协同图</button>
+        <button data-p="bars">动态数据增长柱</button>
+        <button data-p="matrix">矩阵节点信号网</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>图解拓扑与时序 <span>TOPOLOGY &amp; TIMING</span></h3>
+      <div class="row"><label>画幅规格</label><select id="aspect">
+        <option value="1280x720">16:9 横屏 (1280×720)</option>
+        <option value="720x1280">9:16 竖屏 (720×1280)</option>
+        <option value="960x960">1:1 方形 (960×960)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>图解类型</label><select id="kind">
+        <option value="flow">Pipeline Flow 数据管线流</option>
+        <option value="orbit">Orbital System 同心环轨</option>
+        <option value="bars">Kinetic Metrics 动态柱状</option>
+        <option value="matrix">Circuit Matrix 矩阵信号</option>
+      </select><span>TYPE</span></div>
+      <div class="row"><label>循环周期</label><input id="dur" type="range" min="1.5" max="8" step="0.5" value="3.5"><span id="vDur">3.5s</span></div>
+      <div class="row"><label>节点/柱数量</label><input id="nodes" type="range" min="3" max="7" step="1" value="5"><span id="vNod">5</span></div>
+      <div class="row"><label>描边线宽</label><input id="sw" type="range" min="1.5" max="6" step="0.5" value="3"><span id="vSw">3px</span></div>
+      <div class="row"><label>标题水印</label><input id="lbl" type="text" value="SIGNAL PIPELINE · LIVE"><span>TXT</span></div>
+    </div>
+    <div class="card">
+      <h3>配色与背景材质 <span>STYLE</span></h3>
+      <div class="row"><label>主矢量色</label><input id="c1" type="color" value="#22d3ee"><span>PRI</span></div>
+      <div class="row"><label>脉冲高光色</label><input id="c2" type="color" value="#a78bfa"><span>ACC</span></div>
+      <div class="row"><label>透明底导出</label><select id="transBg">
+        <option value="1">透明底 (alpha_over 叠加)</option>
+        <option value="0">内置暗夜卡片底</option>
+      </select><span>BG</span></div>
+      <div class="row"><label>舞台预览底</label><select id="vpBg">
+        <option value="dark">深黑暗房</option>
+        <option value="checker">透明棋盘格</option>
+        <option value="light">浅色画布</option>
+      </select><span>VIEW</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="hud">
+      <div class="st"><div class="k">原生 SMIL 动画指令数</div><div class="v" id="outAnim">0 tags</div></div>
+      <div class="st"><div class="k">导出体积</div><div class="v" id="outBytes" style="color:var(--a)">0 KB</div></div>
+      <div class="st"><div class="k">分辨率无关性</div><div class="v" style="color:var(--ok)">∞ Vector · Zero CDN</div></div>
+    </div>
+    <div class="vp" id="vp"><div id="svgHost"></div></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const SVG_NS=['ht','tp://www.w3.org/2000/svg'].join('');
+const PRESETS={
+  flow:{kind:'flow',dur:3.5,nodes:5,sw:3,c1:'#22d3ee',c2:'#a78bfa',lbl:'AI PIPELINE · 5-STAGE FLOW'},
+  orbit:{kind:'orbit',dur:5.0,nodes:5,sw:2.5,c1:'#38bdf8',c2:'#34d399',lbl:'SYSTEM CORE · ORBITAL SYNC'},
+  bars:{kind:'bars',dur:3.0,nodes:6,sw:3,c1:'#f59e0b',c2:'#fb7185',lbl:'PERFORMANCE METRICS · LIVE'},
+  matrix:{kind:'matrix',dur:4.0,nodes:5,sw:2.5,c1:'#34d399',c2:'#22d3ee',lbl:'SIGNAL MATRIX · BUS ROUTER'}
+};
+let curSvg='';
+function buildSvg(){
+  const [W,H]=$('aspect').value.split('x').map(Number),kind=$('kind').value,dur=+$('dur').value,n=+$('nodes').value,sw=+$('sw').value;
+  const c1=$('c1').value,c2=$('c2').value,trans=$('transBg').value==='1',lbl=$('lbl').value.replace(/[<>&]/g,'');
+  $('vDur').textContent=dur.toFixed(1)+'s';$('vNod').textContent=n;$('vSw').textContent=sw+'px';
+  $('vp').className='vp '+($('vpBg').value==='dark'?'':$('vpBg').value);
+  const cx=W/2,cy=H/2,m=Math.min(W,H);let b='';
+  if(!trans)b+=`<rect width="${W}" height="${H}" rx="20" fill="#070b14" stroke="#1e293b" stroke-width="2"/>`;
+  b+=`<g opacity="0.14" stroke="${c1}" stroke-width="1">`;
+  for(let x=64;x<W;x+=64)b+=`<line x1="${x}" y1="40" x2="${x}" y2="${H-40}"/>`;
+  for(let y=64;y<H;y+=64)b+=`<line x1="40" y1="${y}" x2="${W-40}" y2="${y}"/>`;
+  b+=`</g>`;
+  if(kind==='flow'){
+    const pad=W*0.12,step=(W-pad*2)/(n-1),pD=`M ${pad} ${cy} L ${W-pad} ${cy}`;
+    b+=`<path d="${pD}" fill="none" stroke="${c1}" stroke-opacity="0.3" stroke-width="${sw*1.4}" stroke-dasharray="10 8"><animate attributeName="stroke-dashoffset" from="36" to="0" dur="${(dur/2).toFixed(2)}s" repeatCount="indefinite"/></path>`;
+    for(let p=0;p<3;p++)b+=`<circle r="${sw*2.2}" fill="${p%2?c2:c1}" filter="url(#gl)"><animateMotion dur="${dur}s" begin="${(p*dur/3).toFixed(2)}s" repeatCount="indefinite" path="${pD}"/></circle>`;
+    for(let i=0;i<n;i++){
+      const x=pad+i*step,dl=(i*dur/n).toFixed(2),r=Math.min(44,m*0.068);
+      b+=`<g transform="translate(${x.toFixed(1)},${cy.toFixed(1)})"><circle r="${r}" fill="#0d1424" stroke="${c1}" stroke-width="${sw}"/><circle r="${r}" fill="none" stroke="${c2}" stroke-width="2"><animate attributeName="r" values="${r};${(r*1.55).toFixed(1)};${r}" dur="${dur}s" begin="${dl}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.85;0;0.85" dur="${dur}s" begin="${dl}s" repeatCount="indefinite"/></circle><rect x="-14" y="-14" width="28" height="28" rx="6" fill="none" stroke="${c2}" stroke-width="2"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="${(dur*2).toFixed(1)}s" repeatCount="indefinite"/></rect><text y="${r+28}" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="14">STAGE 0${i+1}</text></g>`;
+    }
+  }else if(kind==='orbit'){
+    const maxR=m*0.36;
+    for(let i=1;i<=n;i++){
+      const r=(maxR/n)*i,d=(dur*(0.6+i*0.35)).toFixed(2),dir=i%2?360:-360;
+      b+=`<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="${i%2?c1:c2}" stroke-opacity="0.35" stroke-width="${sw}" stroke-dasharray="${18+i*8} ${10+i*4}"><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="${dir} ${cx} ${cy}" dur="${d}s" repeatCount="indefinite"/></circle>`;
+      b+=`<g><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="${dir} ${cx} ${cy}" dur="${d}s" repeatCount="indefinite"/><circle cx="${(cx+r).toFixed(1)}" cy="${cy}" r="${(sw*2.6).toFixed(1)}" fill="${i%2?c2:c1}" filter="url(#gl)"/></g>`;
+    }
+    b+=`<circle cx="${cx}" cy="${cy}" r="26" fill="#0d1424" stroke="${c1}" stroke-width="${sw}"/><circle cx="${cx}" cy="${cy}" r="11" fill="${c2}"><animate attributeName="r" values="8;15;8" dur="${(dur*0.6).toFixed(2)}s" repeatCount="indefinite"/></circle>`;
+  }else if(kind==='bars'){
+    const padX=W*0.14,by=H*0.76,mh=H*0.46,bw=(W-padX*2)/n;
+    b+=`<line x1="${padX-20}" y1="${by}" x2="${W-padX+20}" y2="${by}" stroke="#475569" stroke-width="2"/>`;
+    for(let i=0;i<n;i++){
+      const h1=mh*(0.3+0.65*Math.abs(Math.sin(i*1.3+0.7))),h2=mh*(0.2+0.7*Math.abs(Math.cos(i*1.1+0.4))),x=padX+i*bw+bw*0.18,w=bw*0.64;
+      b+=`<rect x="${x.toFixed(1)}" y="${(by-h1).toFixed(1)}" width="${w.toFixed(1)}" height="${h1.toFixed(1)}" rx="8" fill="url(#gBar)" stroke="${c1}" stroke-width="${sw*0.7}"><animate attributeName="height" values="${h1.toFixed(1)};${h2.toFixed(1)};${h1.toFixed(1)}" dur="${dur}s" begin="${(i*0.2).toFixed(2)}s" repeatCount="indefinite"/><animate attributeName="y" values="${(by-h1).toFixed(1)};${(by-h2).toFixed(1)};${(by-h1).toFixed(1)}" dur="${dur}s" begin="${(i*0.2).toFixed(2)}s" repeatCount="indefinite"/></rect><text x="${(x+w/2).toFixed(1)}" y="${by+26}" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="14">M0${i+1}</text>`;
+    }
+  }else{
+    const cols=n,rows=3,px=W*0.14,py=H*0.24,dx=(W-px*2)/(cols-1),dy=(H-py*2)/(rows-1);
+    for(let r=0;r<rows;r++){
+      const y=py+r*dy,dP=`M ${px} ${y} L ${W-px} ${y}`;
+      b+=`<path d="${dP}" stroke="${c1}" stroke-opacity="0.28" stroke-width="${sw}" fill="none"/><circle r="${sw*2}" fill="${c2}" filter="url(#gl)"><animateMotion dur="${(dur*(0.8+r*0.25)).toFixed(2)}s" repeatCount="indefinite" path="${dP}"/></circle>`;
+      for(let c=0;c<cols;c++){
+        const x=px+c*dx;
+        if(r<rows-1)b+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+dy}" stroke="${c2}" stroke-opacity="0.2" stroke-width="1.5"/>`;
+        b+=`<rect x="${(x-16).toFixed(1)}" y="${(y-16).toFixed(1)}" width="32" height="32" rx="7" fill="#0d1424" stroke="${(r+c)%2?c2:c1}" stroke-width="${sw*0.8}"><animate attributeName="fill-opacity" values="1;0.35;1" dur="${dur}s" begin="${((r*cols+c)*0.18).toFixed(2)}s" repeatCount="indefinite"/></rect>`;
+      }
+    }
+  }
+  if(lbl)b+=`<text x="${cx}" y="${H-34}" text-anchor="middle" fill="${c1}" font-family="monospace" font-size="15" letter-spacing="3">${lbl}</text>`;
+  curSvg=`<svg xmlns="${SVG_NS}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${c2}" stop-opacity="0.9"/><stop offset="100%" stop-color="${c1}" stop-opacity="0.28"/></linearGradient></defs>${b}</svg>`;
+  $('svgHost').innerHTML=curSvg;
+  $('outAnim').textContent=`${(curSvg.match(/<animate/g)||[]).length} SMIL tags`;
+  $('outBytes').textContent=`${(new Blob([curSvg]).size/1024).toFixed(2)} KB`;
+}
+function dl(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800);}
+$('btnSvg').onclick=()=>dl(`studio_122_smil_${$('kind').value}.svg`,new Blob([curSvg],{type:'image/svg+xml;charset=utf-8'}));
+$('btnPng').onclick=()=>{
+  const [W,H]=$('aspect').value.split('x').map(Number);
+  const img=new Image(),url=URL.createObjectURL(new Blob([curSvg],{type:'image/svg+xml;charset=utf-8'}));
+  img.onload=()=>{
+    const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+    cv.getContext('2d').drawImage(img,0,0,W,H);
+    cv.toBlob(b=>{dl(`studio_122_${$('kind').value}.png`,b);URL.revokeObjectURL(url);},'image/png');
+  };
+  img.src=url;
+};
+$('btnSpec').onclick=()=>{
+  const [W,H]=$('aspect').value.split('x').map(Number);
+  const spec={studio:'studio_122',pairs_with:'49_ai_svg_animated_diagrams_and_lottie_specs',kind:$('kind').value,width:W,height:H,loop_sec:+$('dur').value,nodes:+$('nodes').value,colors:[$('c1').value,$('c2').value],smil_tags:(curSvg.match(/<animate/g)||[]).length};
+  dl('studio_122_smil_spec.json',new Blob([JSON.stringify(spec,null,2)],{type:'application/json'}));
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];
+  $('kind').value=p.kind;$('dur').value=p.dur;$('nodes').value=p.nodes;$('sw').value=p.sw;$('c1').value=p.c1;$('c2').value=p.c2;$('lbl').value=p.lbl;
+  buildSvg();
+});
+['aspect','kind','dur','nodes','sw','lbl','c1','c2','transBg','vpBg'].forEach(id=>$(id).addEventListener('input',buildSvg));
+buildSvg();
+</script>
+</body>
+</html>

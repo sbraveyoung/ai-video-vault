@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_05_35mm_filmgrainvignette_setting_e699",
+  "file_name": "fusion_05_35mm胶片颗粒暗角质感_FilmGrainVignette.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_05_35mm胶片颗粒暗角质感_FilmGrainVignette.setting",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 节点宏 `FilmGrainVignette35mm`（「35mm胶片颗粒暗角质感」），开放 3 个可调参数：35mm Grain Strength, Grain Size, Vignette Edge Darkening。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'FilmGrainVignette35mm' (Film Grain Vignette) exposing parameters: 35mm Grain Strength, Grain Size, Vignette Edge Darkening.",
+  "ai_director_notes_zh": "内部节点拓扑包含：FilmGrain35, VignetteGrade, VignetteEllipse。拖拽至 Fusion 节点图或放入 Edit/Effects 模板目录即可在剪辑页直接调参。",
+  "when_to_use_zh": "在达芬奇（DaVinci Resolve）后期调色或包装流程中快速套用「35mm胶片颗粒暗角质感」效果时加载。",
+  "avoid_when_zh": "本文件为 DaVinci Resolve Fusion 专用 Lua 表格宏，不适用于 Premiere/FFmpeg 直接解析。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效", "电影感", "复古胶片", "叙事张力"],
+  "scene_tags": ["院线片头", "回忆闪回", "情绪空镜"],
+  "genre_fit": ["影视混剪", "微电影", "文艺Vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_05_35mm胶片颗粒暗角质感_FilmGrainVignette.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply macro 'FilmGrainVignette35mm'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1674,
+    "line_count": 65,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "FilmGrainVignette35mm",
+    "exposed_parameters": ["35mm Grain Strength", "Grain Size", "Vignette Edge Darkening"],
+    "internal_nodes": ["FilmGrain35", "VignetteGrade", "VignetteEllipse"]
+  }
+}

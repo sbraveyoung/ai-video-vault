@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_99_herbal_apothecary_science_16x9",
+  "title_zh": "本草药房与现代实验室科普（16:9）",
+  "title_en": "Herbal Apothecary Meets Modern Lab Explainer (16:9)",
+  "genre": "knowledge_explainer_16x9",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「本草药房与现代实验室科普（16:9）」（16:9，约 14.58s），联动 20 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Herbal Apothecary Meets Modern Lab Explainer (16:9)' (16:9, ~14.58s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_126_传统本草药房怀旧褐调_TraditionalApothecarySepia.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_26_极简包豪斯动态几何裂变_BauhausSplitReveal_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_38_横屏精密雷达声呐脉冲扫掠套件_RadarPulseSonarPing_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_21_victorian_walnut_apothecary_room_16x9.png",
+      "duration": 3.0,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_22_折纸米白羊皮纸菱形闭合_OrigamiParchmentFold_16x9.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+      "duration": 3.0,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_06_三栏竖条手风琴级联遮罩_ThreeStripVerticalAccordion_16x9_4s.mp4",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_180_现代科研化学实验室空镜_16x9_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "slideleft",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_19_横屏B站微信双推荐窗暗调片尾_DualEndcardDark_16x9_5s.mp4",
+      "duration": 4.0
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_22_科学蓝图网格标注条_BlueprintGridRibbon_16x9.webm",
+      "mode": "auto",
+      "start": 3.2,
+      "end": 7.2,
+      "opacity": 0.94
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_66_极简三节点箭头流程图_AlphaProcessChevron3_16x9_4s.webm",
+      "mode": "auto",
+      "start": 7.6,
+      "end": 11.0,
+      "opacity": 0.9
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_14_分子双螺旋遥测线框网格_HelixTelemetryGrid_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 7.6,
+      "end": 11.0,
+      "opacity": 0.45
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_02_暗夜磨砂玻璃金句卡片_FrostedDarkGlassQuote_16x9.png",
+      "mode": "auto",
+      "start": 11.2,
+      "end": 14.4,
+      "opacity": 0.9
+    },
+    {
+      "path": "10_textures_and_mattes_质感底纹与遮罩/tex_70_古旧羊皮纸斑驳暗角底纹_StainedParchmentVignette_16x9.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.58,
+      "opacity": 0.22,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_12_lighthearted_pizzicato_explainer_110bpm_A_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_12_lighthearted_pizzicato_explainer_110bpm_A_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_30_traditional_apothecary_hall_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_12_lighthearted_pizzicato_explainer_110bpm_A_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 14.58
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_12_lighthearted_pizzicato_explainer_110bpm_A_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 14.58
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_39_玻璃烧瓶轻碰脆响_GlassLabFlaskClink.wav",
+        "at": 3.4,
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_40_化学沸液气泡爆裂_BoilingChemLiquidBubbles.wav",
+        "at": 7.2,
+        "align_peak": false,
+        "gain_db": -10.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_18_黄铜天平砝码轻碰_BrassBalanceScaleClink.wav",
+        "at": 11.4,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_34_科学频道晶透泛音音阶_ScienceChannelCrystallineHarmonicLadder.wav",
+        "at": 13.28,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_26_中英双语双行科普_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.57,
+        "style": "Main",
+        "text": "几何开场 · 本草与科学"
+      },
+      {
+        "start": 3.92,
+        "end": 7.09,
+        "style": "Main",
+        "text": "胡桃木药柜 · 百味藏香"
+      },
+      {
+        "start": 7.44,
+        "end": 10.61,
+        "style": "Main",
+        "text": "提取 · 纯化 · 验证"
+      },
+      {
+        "start": 10.96,
+        "end": 14.13,
+        "style": "Main",
+        "text": "分子结构 · 一图看懂"
+      }
+    ]
+  }
+}

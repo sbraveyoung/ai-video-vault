@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_42_chromaticrgbedgedispersionpulse",
+  "file_name": "fusion_42_色散棱镜边缘RGB脉冲_ChromaticRGBEdgeDispersionPulse.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_42_色散棱镜边缘RGB脉冲_ChromaticRGBEdgeDispersionPulse.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 光学棱镜宏 `ChromaticRGBEdgeDispersionPulse`（「色散棱镜边缘 RGB 脉冲」）：保护中心 56% 锐利焦区，仅在画面外周动态呼吸式分离红/蓝径向通道并叠加轻度径向棱镜色散模糊。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'ChromaticRGBEdgeDispersionPulse' preserving a crisp 56% center optical sweet-spot while pulsing opposite red/blue radial channel scale and subtle peripheral prism blur toward frame corners.",
+  "ai_director_notes_zh": "利用反相椭圆保护罩 CenterCleanLensMask 让中心文字或核心道具始终纤毫毕现，红蓝通道反向脉动配合 sin(time*0.22) 产生电子鼓点般的光学呼吸感。",
+  "when_to_use_zh": "赛博霓虹空镜、电子音乐卡点、科技新品发布高光镜头或梦境闪回边缘失真氛围强化时使用。",
+  "avoid_when_zh": "严肃新闻播报或医学/财经精细数据表全屏页面不适合叠加边缘色散，以免角落数字产生彩边重影。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["赛博光学", "脉冲炫酷", "迷幻边缘", "高能动感"],
+  "scene_tags": [
+    "霓虹都市",
+    "科技片头",
+    "音乐卡点",
+    "视觉冲击",
+    "棱镜色散",
+    "RGB分离",
+    "边缘光学彩边",
+    "脉冲动效",
+    "达芬奇宏",
+    "chromatic RGB dispersion",
+    "edge prism pulse",
+    "lens aberration",
+    "optical fringe",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["赛博科幻", "潮流广告", "MV卡点", "数码评测"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_42_色散棱镜边缘RGB脉冲_ChromaticRGBEdgeDispersionPulse.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'ChromaticRGBEdgeDispersionPulse'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3967,
+    "line_count": 101,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "ChromaticRGBEdgeDispersionPulse",
+    "exposed_parameters": ["Red Fringe Spread", "Blue Fringe Spread", "Center Sharp Sweet-Spot", "Edge Falloff Feather", "Radial Prism Blur", "Dispersion Pulse Mix"],
+    "internal_nodes": [
+      "PrismInPipe",
+      "RedRadialScale",
+      "BlueRadialScale",
+      "CombineRedGreen",
+      "CombineRGBPrism",
+      "CenterCleanLensMask",
+      "EdgePrismBlur",
+      "FinalPrismComp"
+    ]
+  }
+}

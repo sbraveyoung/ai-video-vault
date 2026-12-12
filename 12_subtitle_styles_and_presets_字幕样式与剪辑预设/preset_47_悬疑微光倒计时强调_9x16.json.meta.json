@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_47_json",
+  "file_name": "preset_47_悬疑微光倒计时强调_9x16.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_47_悬疑微光倒计时强调_9x16.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「悬疑微光倒计时强调字幕（9:16 竖屏）」（slug: suspense_glimmer_countdown_emphasis），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'suspense_glimmer_countdown_emphasis' (Suspense Glimmer Countdown Emphasis Subtitle (9:16)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_47_悬疑微光倒计时强调_9x16.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "适配都市悬疑、密室推理与高潮倒计时 9:16 竖屏，冷银灰主字配警示绯红倒计时强调样式，以微光描边收缩与深阴影营造紧迫悬念感。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["悬疑微光", "倒计时紧迫", "暗调推理", "冷银绯红"],
+  "scene_tags": ["样式规范", "9:16", "suspense_glimmer_countdown_emphasis"],
+  "genre_fit": ["悬疑解说", "推理短剧", "倒计时高潮", "科幻惊悚"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_47_悬疑微光倒计时强调_9x16.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1743,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "悬疑微光倒计时强调字幕（9:16 竖屏）",
+    "preset_id": "preset_47",
+    "slug": "suspense_glimmer_countdown_emphasis",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "typography": {
+      "font_primary": "STHeiti Medium",
+      "font_fallbacks": ["Hiragino Sans GB", "Songti SC"],
+      "font_size_px": 54,
+      "sub_font_size_px": 32,
+      "bold": true,
+      "letter_spacing_px": 5
+    },
+    "colors": {
+      "primary_hex": "#EAE2DC",
+      "secondary_hex": "#F45C48",
+      "outline_hex": "#0A0D12EB",
+      "shadow_hex": "#050608AA"
+    },
+    "recommended_genres": ["悬疑解说", "推理短剧", "倒计时高潮", "科幻惊悚"]
+  }
+}

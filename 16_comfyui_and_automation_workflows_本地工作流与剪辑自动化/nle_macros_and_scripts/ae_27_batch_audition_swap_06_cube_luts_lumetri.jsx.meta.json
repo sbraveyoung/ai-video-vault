@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_27_batch_audition_swap_06_cube_luts_lumetri",
+  "file_name": "ae_27_batch_audition_swap_06_cube_luts_lumetri.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_27_batch_audition_swap_06_cube_luts_lumetri.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_27_batch_audition_swap_06_cube_luts_lumetri.jsx`（严格 ES3/ES5）：弹出轻量 ScriptUI 调色试色面板，自动扫描 06_ 全部 `.cube` 电影感 LUT，在顶部创建/复用 Lumetri 调节层，支持“上一套/下一套”极速切换、强度滑杆（默认 72%）及图层注释/标记留档。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) providing a compact ScriptUI LUT auditioner scanning category 06_ .cube files onto a top Lumetri Adjustment Layer with Prev/Next stepping, intensity slider (default 72%, 55%-85% cinema sweet spot), and automatic marker/comment logging.",
+  "ai_director_notes_zh": "调节层默认不透明度设为 72%（契合本库推荐 55%–85% 黄金调色强度），避免 100% 强套 LUT 导致暗部死黑或肤色过饱和；每次切色同步写入调节层注释与时间轴标记，方便团队复现。",
+  "when_to_use_zh": "在 AE 精修完镜头后需要从 06_ 百套 .cube 电影调色预设中快速盲测、比对并定调全片色彩风格时运行。",
+  "avoid_when_zh": "若工程处于 32-bit Linear 色彩管理空间，请确认 Lumetri LUT 映射符合 Rec.709 输出预期。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["极速试色", "色彩定调", "交互面板", "工程提效"],
+  "scene_tags": [
+    "Lumetri调色",
+    "电影LUT比对",
+    "调节层管理",
+    "色彩后期",
+    "After Effects",
+    "ExtendScript",
+    "06_CUBE调色",
+    "Lumetri调节层",
+    "批量试色面板",
+    "ScriptUI",
+    "cube LUT auditioner",
+    "Lumetri adjustment layer",
+    "ScriptUI palette",
+    "category 06 companion"
+  ],
+  "genre_fit": ["影视调色", "AI短剧", "商业TVC", "纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_27_batch_audition_swap_06_cube_luts_lumetri.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6649,
+    "line_count": 165,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "06_luts_and_templates_调色预设与分镜脚本",
+    "functions": ["findOrCreateGradeLayer", "ensureLumetriOrLutEffect", "applyLutToLayer", "runLutAuditioner", "syncSelection"]
+  }
+}

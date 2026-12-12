@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_111",
+  "file_name": "studio_111_parallax_25d_depth_camera_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_111_parallax_25d_depth_camera_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 2.5D 运镜工作室《Studio 111 · WebGL2 2.5D 深度图视差运镜模拟器 (WebM + PNG) · 2.5D Depth Camera Parallax》：采用 8 步视差遮挡映射（POM）着色器驱动本地静帧+深度图或 4 套内置无人物景深场景，支持环绕/推进/呼吸/横移/鼠标直控 5 种摄影机轨迹与焦外景深、大气雾效，实时录制无缝循环 WebM 与导出运镜曲线 JSON。",
+  "summary_en": "Zero-CDN offline WebGL2 interactive studio (Studio 111 · WebGL2 2.5D 深度图视差运镜模拟器 (WebM + PNG) · 2.5D Depth Camera Parallax): Real-time WebGL2 2.5D depth-map parallax occlusion camera simulator supporting local image+depth uploads or 4 built-in procedural scenes, orbit/dolly/breathe/pan/mouse rigs, depth-of-field bokeh, and seamless WebM/PNG/curve JSON export.",
+  "ai_director_notes_zh": "内置 12 个调参控件与 8 个操作按钮（如：⏸ 暂停运镜、⬇ 导出 PNG、● 录制循环 WebM、⬇ 导出运镜 JSON、云海层峦山脊），内置防边缘拉伸缩放与左实景/右深度图对比模式，可将静帧空镜低成本转化为立体空间运镜视频。",
+  "when_to_use_zh": "需要将静态风景、建筑或器物原画配合灰度深度图快速模拟 2.5D 空间推轨/环绕运镜并离线导出循环 WebM 时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["2.5D立体视差", "深度景深", "零CDN离线"],
+  "scene_tags": ["静帧转动态运镜", "WebGL2视差映射", "循环空镜导出"],
+  "genre_fit": ["纪录片", "AI空镜盘活", "视觉大片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_111_parallax_25d_depth_camera_webgl2.html' locally in Chrome/Safari to render 2.5D depth-parallax WebM loops, PNG stills, and camera curve JSON."
+  },
+  "measured_tech": {
+    "file_size_bytes": 17883,
+    "line_count": 336,
+    "html_title": "Studio 111 · WebGL2 2.5D 深度图视差运镜模拟器 (WebM + PNG) · 2.5D Depth Camera Parallax",
+    "render_engine": "WebGL2",
+    "zero_cdn_offline": true,
+    "control_input_count": 12,
+    "button_count": 8,
+    "sample_buttons": ["⏸ 暂停运镜", "⬇ 导出 PNG", "● 录制循环 WebM", "⬇ 导出运镜 JSON", "云海层峦山脊", "赛博霓虹深邃廊道"],
+    "export_capabilities": ["60fps Seamless Loop WebM", "High-Res Frame PNG", "Camera Motion Curve JSON"]
+  }
+}

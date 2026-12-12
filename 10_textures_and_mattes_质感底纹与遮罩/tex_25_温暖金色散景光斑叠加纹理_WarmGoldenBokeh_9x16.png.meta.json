@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_25_warmgoldenbokeh_9x16_png_64d5",
+  "file_name": "tex_25_温暖金色散景光斑叠加纹理_WarmGoldenBokeh_9x16.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_25_温暖金色散景光斑叠加纹理_WarmGoldenBokeh_9x16.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "optical_light_and_dust_overlay",
+  "asset_type": "image_texture",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）高清 PNG「温暖金色散景光斑叠加纹理」，推荐合成模式 screen_blend，实测平均亮度 0.16，主色调 #080808, #382818, #584828。",
+  "summary_en": "1080x1920 (9:16) PNG texture/matte (Warm Golden Bokeh); recommended compositing mode: screen_blend, measured mean luma 0.16.",
+  "ai_director_notes_zh": "分辨率 1080x1920（9:16），无透明通道（RGB），需通过 screen_blend 通道混合接入时间线；无缝或静帧循环均可直接 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "用滤色（Screen）模式叠加在主视频上方，营造「温暖金色散景光斑叠加纹理」光学眩光、散景或胶片微尘质感。",
+  "avoid_when_zh": "画面整体高光过曝（大面积纯白）时叠加滤色会失去层次，建议降低不透明度至 0.35–0.55。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_yuv_screen_blend", "avoid_bright_white_bg"],
+  "narrative_role": "optical_atmosphere_overlay",
+  "mood_tags": ["质感肌理", "高奢", "精致", "商业质感", "温暖", "治愈"],
+  "scene_tags": ["产品展示", "品牌片头", "直播包装", "自然风光", "情绪空镜", "日常叙事"],
+  "genre_fit": ["电商带货", "美妆种草", "品牌TVC", "旅拍Vlog", "治愈短片", "生活方式"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "screen_blend",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -loop 1 -i '10_textures_and_mattes_质感底纹与遮罩/tex_25_温暖金色散景光斑叠加纹理_WarmGoldenBokeh_9x16.png' -filter_complex \"[1:v]scale=iw:ih[ov];[0:v][ov]blend=all_mode=screen:all_opacity=0.65:shortest=1\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 638741,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#080808", "#382818", "#584828", "#885828"],
+    "mean_luma": 0.1605
+  }
+}

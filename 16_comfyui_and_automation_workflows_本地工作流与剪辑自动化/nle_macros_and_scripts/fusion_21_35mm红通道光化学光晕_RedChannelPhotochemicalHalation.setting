@@ -1,0 +1,89 @@
+{
+	Tools = ordered() {
+		RedChannelPhotochemicalHalation = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "HalationPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "HighlightExtract", Source = "Low", Name = "Highlight Threshold", Default = 0.72 },
+				Input2 = InstanceInput { SourceOp = "InnerScatterBlur", Source = "XBlurSize", Name = "Inner Halation Radius", Default = 4.5 },
+				Input3 = InstanceInput { SourceOp = "WideEmulsionBlur", Source = "XBlurSize", Name = "Wide Emulsion Spread", Default = 24.0 },
+				Input4 = InstanceInput { SourceOp = "EmulsionRedGain", Source = "GainGreen", Name = "Orange Warmth Shift", Default = 0.24 },
+				Input5 = InstanceInput { SourceOp = "WideMerge", Source = "Blend", Name = "Wide Backing Mix", Default = 0.55 },
+				Input6 = InstanceInput { SourceOp = "FinalHalationComposite", Source = "Blend", Name = "Master Halation Mix", Default = 0.45 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FinalHalationComposite", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				HalationPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 110, 82 } },
+				},
+				HighlightExtract = LumaKeyer {
+					Inputs = {
+						Input = Input { SourceOp = "HalationPipe", Source = "Output" },
+						Low = Input { Value = 0.72 },
+						High = Input { Value = 1.0 },
+						MatteBlur = Input { Value = 0.8 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 250, 180 } },
+				},
+				RedLayerIsolate = ChannelBooleans {
+					Inputs = {
+						Background = Input { SourceOp = "HighlightExtract", Source = "Output" },
+						ToRed = Input { Value = 0 },
+						ToGreen = Input { Value = 0 },
+						ToBlue = Input { Value = 15 },
+						ToAlpha = Input { Value = 3 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 390, 180 } },
+				},
+				EmulsionRedGain = ColorGain {
+					Inputs = {
+						Input = Input { SourceOp = "RedLayerIsolate", Source = "Output" },
+						GainRed = Input { Value = 1.48 },
+						GainGreen = Input { Value = 0.24 },
+						GainBlue = Input { Value = 0.03 },
+						Saturation = Input { Value = 1.15 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 530, 180 } },
+				},
+				InnerScatterBlur = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "EmulsionRedGain", Source = "Output" },
+						Filter = Input { Value = FuID { "Gaussian" } },
+						XBlurSize = Input { Value = 4.5 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 680, 145 } },
+				},
+				WideEmulsionBlur = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "EmulsionRedGain", Source = "Output" },
+						Filter = Input { Value = FuID { "Gaussian" } },
+						XBlurSize = Input { Value = 24.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 680, 225 } },
+				},
+				WideMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "InnerScatterBlur", Source = "Output" },
+						Foreground = Input { SourceOp = "WideEmulsionBlur", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.55 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 840, 180 } },
+				},
+				FinalHalationComposite = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "HalationPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "WideMerge", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Gain = Input { Value = 0.0 },
+						Blend = Input { Value = 0.45 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1000, 82 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "RedChannelPhotochemicalHalation",
+}

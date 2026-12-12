@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "bench_id": "bench_06_luma_matte_and_gbrp_screen_matrix",
+  "title_zh": "Luma 遮罩与 gbrp Screen 合成矩阵",
+  "title_en": "Luma Matte & gbrp Screen Matrix",
+  "suite": "matte_screen",
+  "description_zh": "luma_matte 走 alphamerge（遮罩 format=gray 赋给 Shot B）；screen_blend 必须在 format=gbrp RGB 下 blend=all_mode=screen，禁 YUV 抬黑。",
+  "runner": {
+    "regression_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --quick",
+    "full_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --full --json"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "filters": {
+    "luma_matte": "[b]format=rgba[bh];[m]format=gray[mm];[bh][mm]alphamerge[bm];[a][bm]overlay",
+    "screen_blend": "[base]format=gbrp[x];[fx]format=gbrp[y];[x][y]blend=all_mode=screen,format=yuv420p"
+  },
+  "matrix": [
+    {
+      "case_id": "lm_01",
+      "mode": "luma_matte",
+      "asset": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_15_复古拱门钥匙孔虹膜揭幕遮罩_AntiqueKeyholeArchIris_9x16_4s.mp4"
+    },
+    {
+      "case_id": "lm_02",
+      "mode": "luma_matte",
+      "asset": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_16_复古拱门钥匙孔虹膜揭幕遮罩_AntiqueKeyholeArchIris_16x9_4s.mp4"
+    },
+    {
+      "case_id": "lm_03",
+      "mode": "luma_matte",
+      "asset": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_23_四象限错落入场分屏遮罩_FourQuadrantStaggeredReveal_9x16_4s.mp4"
+    },
+    {
+      "case_id": "lm_04",
+      "mode": "luma_matte",
+      "asset": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_24_四象限错落入场分屏遮罩_FourQuadrantStaggeredReveal_16x9_4s.mp4"
+    },
+    {
+      "case_id": "lm_05",
+      "mode": "luma_matte",
+      "asset": "03_transitions_视频转场/trans_03_水墨晕染扩散遮罩_InkSpread_LumaMatte_1080p60.mp4"
+    },
+    {
+      "case_id": "lm_06",
+      "mode": "luma_matte",
+      "asset": "03_transitions_视频转场/trans_05_中心圆形虹膜开合_IrisZoomMatte_1080p60.mp4"
+    },
+    {
+      "case_id": "scr_01",
+      "mode": "screen_blend",
+      "asset": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_04_胶片过曝灼烧闪切套件_FilmBurnFlashCut_9x16_60fps.mp4"
+    },
+    {
+      "case_id": "scr_02",
+      "mode": "screen_blend",
+      "asset": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_26_横屏复古绯红胶片回带闪切套件_CrimsonFilmRewind_16x9_60fps.mp4"
+    },
+    {
+      "case_id": "scr_03",
+      "mode": "screen_blend",
+      "asset": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_05_墨金流光卷轴横幅底板_InkGoldShimmerBanner_9x16_4s.mp4"
+    },
+    {
+      "case_id": "scr_04",
+      "mode": "screen_blend",
+      "asset": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_06_墨金流光卷轴横幅底板_InkGoldShimmerBanner_16x9_4s.mp4"
+    },
+    {
+      "case_id": "scr_05",
+      "mode": "screen_blend",
+      "asset": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_01_刑侦红线线索节点网_DetectiveRedThreadWeb_9x16_4s.mp4"
+    },
+    {
+      "case_id": "scr_06",
+      "mode": "screen_blend",
+      "asset": "03_transitions_视频转场/trans_01_胶片漏光烧灼闪白_LightLeakBurn_1080p60.mp4"
+    }
+  ],
+  "asset_refs_verified_on_disk": 12
+}

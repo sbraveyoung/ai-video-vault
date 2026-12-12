@@ -1,0 +1,218 @@
+{
+  "last_node_id": 14,
+  "last_link_id": 20,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [40, 80],
+      "size": [340, 220],
+      "title": "加载 1080p 输入空镜帧",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["empty_scenery_1080p_source.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "UpscaleModelLoader",
+      "pos": [40, 340],
+      "size": [340, 58],
+      "title": "Pass 1: 4x-UltraSharp 超分结构重建",
+      "properties": {"Node name for S&R": "UpscaleModelLoader"},
+      "widgets_values": ["4x-UltraSharp.pth"],
+      "outputs": [{"name": "UPSCALE_MODEL", "type": "UPSCALE_MODEL", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "ImageUpscaleWithModel",
+      "pos": [420, 120],
+      "size": [260, 58],
+      "properties": {"Node name for S&R": "ImageUpscaleWithModel"},
+      "inputs": [
+        {"name": "upscale_model", "type": "UPSCALE_MODEL", "link": 2},
+        {"name": "image", "type": "IMAGE", "link": 1}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [3], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "ImageScale",
+      "pos": [720, 120],
+      "size": [270, 130],
+      "title": "精准对齐 UHD 4K (3840x2160)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 3}],
+      "widgets_values": ["lanczos", 3840, 2160, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [4, 5, 19], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "CheckpointLoaderSimple",
+      "pos": [40, 440],
+      "size": [340, 98],
+      "title": "Pass 2: SDXL Base FP16 细节微精修",
+      "properties": {"Node name for S&R": "CheckpointLoaderSimple"},
+      "widgets_values": ["sd_xl_base_1.0.safetensors"],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [6], "slot_index": 0},
+        {"name": "CLIP", "type": "CLIP", "links": [7, 8], "slot_index": 1},
+        {"name": "VAE", "type": "VAE", "links": [9, 17], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 6,
+      "type": "ControlNetLoader",
+      "pos": [40, 580],
+      "size": [340, 58],
+      "title": "SDXL Tile ControlNet FP16 锁边不漂移",
+      "properties": {"Node name for S&R": "ControlNetLoader"},
+      "widgets_values": ["SDXL/controlnet-tile-sdxl-1.0-fp16.safetensors"],
+      "outputs": [{"name": "CONTROL_NET", "type": "CONTROL_NET", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [420, 380],
+      "size": [400, 110],
+      "title": "正向纹理还原描述",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 7}],
+      "widgets_values": ["Ultra-crisp 4K architectural and natural micro-texture restoration, razor-sharp stone grain, natural foliage crispness, clean optical micro-contrast, strictly faithful to original composition, no people, no text."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncode",
+      "pos": [420, 520],
+      "size": [400, 90],
+      "title": "负向过滤（抑噪/禁过锐/禁幻觉物体）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 8}],
+      "widgets_values": ["oversharpened halo, plastic skin, JPEG compression blocks, hallucinated people, faces, text, watermark, ringing artifacts"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "VAEEncodeTiled",
+      "pos": [1040, 120],
+      "size": [260, 140],
+      "title": "4K 分块编码 (512 tile / 64 overlap, MPS Safe)",
+      "properties": {"Node name for S&R": "VAEEncodeTiled"},
+      "inputs": [
+        {"name": "pixels", "type": "IMAGE", "link": 4},
+        {"name": "vae", "type": "VAE", "link": 9}
+      ],
+      "widgets_values": [512, 64, 64, 8],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "ControlNetApplyAdvanced",
+      "pos": [1040, 320],
+      "size": [300, 175],
+      "title": "Tile 约束 (0.65, 0.0 -> 0.85)",
+      "properties": {"Node name for S&R": "ControlNetApplyAdvanced"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 11},
+        {"name": "negative", "type": "CONDITIONING", "link": 12},
+        {"name": "control_net", "type": "CONTROL_NET", "link": 10},
+        {"name": "image", "type": "IMAGE", "link": 5}
+      ],
+      "widgets_values": [0.65, 0.0, 0.85],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [14], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [15], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 11,
+      "type": "KSampler",
+      "pos": [1390, 120],
+      "size": [320, 262],
+      "title": "低重绘精修 (denoise=0.28, 16 steps)",
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 6},
+        {"name": "positive", "type": "CONDITIONING", "link": 14},
+        {"name": "negative", "type": "CONDITIONING", "link": 15},
+        {"name": "latent_image", "type": "LATENT", "link": 13}
+      ],
+      "widgets_values": [19408211, "fixed", 16, 5.5, "dpmpp_2m_sde", "karras", 0.28],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [16], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "VAEDecodeTiled",
+      "pos": [1750, 120],
+      "size": [260, 140],
+      "title": "4K 分块解码 (MPS 统一内存零溢出)",
+      "properties": {"Node name for S&R": "VAEDecodeTiled"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 16},
+        {"name": "vae", "type": "VAE", "link": 17}
+      ],
+      "widgets_values": [512, 64, 64, 8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [18], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "ImageBlend",
+      "pos": [2050, 120],
+      "size": [260, 106],
+      "title": "18% 回混 Pass1 锁定硬边几何",
+      "properties": {"Node name for S&R": "ImageBlend"},
+      "inputs": [
+        {"name": "image1", "type": "IMAGE", "link": 18},
+        {"name": "image2", "type": "IMAGE", "link": 19}
+      ],
+      "widgets_values": [0.18, "normal"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [20], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "SaveImage",
+      "pos": [2350, 80],
+      "size": [300, 260],
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 20}],
+      "widgets_values": ["mac_mps_dual_pass_4k_tile_master"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 3, 1, "IMAGE"],
+    [2, 2, 0, 3, 0, "UPSCALE_MODEL"],
+    [3, 3, 0, 4, 0, "IMAGE"],
+    [4, 4, 0, 9, 0, "IMAGE"],
+    [5, 4, 0, 10, 3, "IMAGE"],
+    [6, 5, 0, 11, 0, "MODEL"],
+    [7, 5, 1, 7, 0, "CLIP"],
+    [8, 5, 1, 8, 0, "CLIP"],
+    [9, 5, 2, 9, 1, "VAE"],
+    [10, 6, 0, 10, 2, "CONTROL_NET"],
+    [11, 7, 0, 10, 0, "CONDITIONING"],
+    [12, 8, 0, 10, 1, "CONDITIONING"],
+    [13, 9, 0, 11, 3, "LATENT"],
+    [14, 10, 0, 11, 1, "CONDITIONING"],
+    [15, 10, 1, 11, 2, "CONDITIONING"],
+    [16, 11, 0, 12, 0, "LATENT"],
+    [17, 5, 2, 12, 1, "VAE"],
+    [18, 12, 0, 13, 0, "IMAGE"],
+    [19, 4, 0, 13, 1, "IMAGE"],
+    [20, 13, 0, 14, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_19 Mac Apple Silicon (MPS) 双通道分块 1080p->4K 超分细节还原工作流",
+      "bounding": [20, 20, 2660, 640],
+      "color": "#3f6212"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Two-pass 1080p->4K UHD restoration on Apple Silicon MPS: 4x-UltraSharp structural base followed by tiled SDXL Tile-ControlNet low-denoise (0.28) micro-detail synthesis with VAEEncodeTiled/VAEDecodeTiled."
+  },
+  "version": 0.4
+}

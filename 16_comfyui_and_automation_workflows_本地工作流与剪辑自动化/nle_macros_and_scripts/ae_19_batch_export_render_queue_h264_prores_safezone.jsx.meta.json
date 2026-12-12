@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_19_batch_export_render_queue_h264_prores_safezone",
+  "file_name": "ae_19_batch_export_render_queue_h264_prores_safezone.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_19_batch_export_render_queue_h264_prores_safezone.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_19_batch_export_render_queue_h264_prores_safezone.jsx`（严格 ES3/ES5）：出片前自动校验偶数分辨率、抖音/视频号 9:16 与 B 站/YouTube 16:9 文本安全区越界、隐藏安全区参考层、批量入队 ProRes 422 HQ / H.264 渲染并输出质检报告 JSON。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) auditing selected comps for even-dimension yuv420p compliance and 9:16/16:9 platform UI safe-zone intrusions, hiding guide layers, batch-queuing ProRes/H.264 renders, and writing an export QC JSON report.",
+  "ai_director_notes_zh": "推荐优先选 ProRes 422 HQ (.mov) 母带输出再经 16_/tools/auto_episode_loudness_master_r128.py 执行 BT.709 TV + EBU R128 -14 LUFS 终压，避免直出偏色或响度不达标。",
+  "when_to_use_zh": "多集短剧或批量短视频即将交付导出前做最后一遍文字安全区防遮挡自检与批量入队渲染时运行。",
+  "avoid_when_zh": "若本机 AE 缺少对应名称的 Output Module 模板，脚本会自动回退至 High Quality/默认模板并记入审计 JSON。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["交付质检", "安全区防遮挡", "批量渲染", "工程提效"],
+  "scene_tags": [
+    "渲染队列",
+    "多平台交付",
+    "母带归档",
+    "出片前预检",
+    "After Effects",
+    "ExtendScript",
+    "批量导出",
+    "安全区预检",
+    "ProRes",
+    "H.264渲染队列",
+    "render queue",
+    "safe-zone check",
+    "ProRes 422 HQ",
+    "H.264"
+  ],
+  "genre_fit": ["抖音短视频", "微信视频号", "B站中视频", "AI短剧"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_19_batch_export_render_queue_h264_prores_safezone.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6706,
+    "line_count": 164,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区",
+    "functions": ["getSafeMargins", "auditCompSafeZone", "pickOutputModuleTemplate", "runSafeZoneBatchQueue"]
+  }
+}

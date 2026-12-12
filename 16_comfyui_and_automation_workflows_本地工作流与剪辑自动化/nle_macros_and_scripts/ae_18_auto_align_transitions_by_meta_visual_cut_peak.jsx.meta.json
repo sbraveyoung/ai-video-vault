@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_18_auto_align_transitions_by_meta_visual_cut_peak",
+  "file_name": "ae_18_auto_align_transitions_by_meta_visual_cut_peak.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_18_auto_align_transitions_by_meta_visual_cut_peak.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_18_auto_align_transitions_by_meta_visual_cut_peak.jsx`（严格 ES3/ES5）：自动读取选中 03_/31_ 转场图层同目录 .meta.json 侧车中的 visual_cut_peak_sec（回退 sync_peak_sec），精准前移 startTime 对齐切点标记/播放头并自动配置 SCREEN/ALPHA/LUMA 混合模式。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) reading co-located .meta.json visual_cut_peak_sec values on selected 03_/31_ transition layers to snap their peak frame to comp cut markers or playhead and auto-configure blend/track-matte modes.",
+  "ai_director_notes_zh": "彻底告别手工逐帧找闪白最高亮帧的繁琐工序：读取侧车实测峰值后自动计算 startTime = cutTime - peakSec，并在峰值点打上 CUT_PEAK 图层标记便于肉眼复核。",
+  "when_to_use_zh": "时间轴批量铺放 03_ 光效/遮罩转场或 31_ 音画同步冲击转场需要毫秒级精准卡切点时运行。",
+  "avoid_when_zh": "请勿将素材从素材库原目录单独拷走而遗漏同名 .meta.json 侧车，否则脚本无法读取实测峰值。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["毫秒对位", "自动化对齐", "转场精修", "工程提效"],
+  "scene_tags": [
+    "闪白对齐",
+    "遮罩转场",
+    "卡点切镜",
+    "侧车水合",
+    "After Effects",
+    "ExtendScript",
+    "visual_cut_peak_sec",
+    "转场自动对齐",
+    "03_转场",
+    "31_音画套件",
+    "transition alignment",
+    "screen_blend",
+    "luma_matte"
+  ],
+  "genre_fit": ["抖音短视频", "AI短剧", "影视混剪", "商业广告"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_18_auto_align_transitions_by_meta_visual_cut_peak.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4964,
+    "line_count": 128,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_categories": ["03_transitions_视频转场", "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件"],
+    "functions": ["parseJsonSafe", "loadSidecarForLayer", "findNearestCutMarkerTime", "alignTransitionsByMetaPeak"]
+  }
+}

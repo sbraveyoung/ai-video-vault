@@ -1,0 +1,3300 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "script_pack_05_luxury_commercial",
+  "category": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库",
+  "genre_slug": "luxury_ecommerce_commercial",
+  "genre_zh": "高奢商业与生活方式广告",
+  "genre_en": "Luxury E-Commerce & Commercial Storytelling",
+  "aspect_ratio": "9:16",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "compiler_compatibility": {
+    "timeline_renderer": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py",
+    "timeline_schema": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/schemas/timeline_edit_schema.json",
+    "schema_version": "1.0"
+  },
+  "default_score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_08_luxury_fashion_house.json",
+  "episode_count": 4,
+  "total_shot_count": 37,
+  "total_duration_sec": 158.0,
+  "episodes": [
+    {
+      "episode_id": "script_17",
+      "script_number": 17,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_17_luxury_commercial_travertine_dawn_skincare.md",
+      "title_en": "Travertine Dawn Skincare Film",
+      "title_zh": "洞石晨曦高奢护肤短片",
+      "logline_zh": "无需任何人物出镜或喧嚣口号，以清晨六点半的第一缕柔光为主角，将植物精萃护肤的“水润修护”具象为天然洞石上的细密水纹、温室晨露、白玉大理石树影与奶油弧墙微光。全片采用 `120 BPM` 高奢极简电子节拍，预留清晰瓶身视觉居中安全区，可直接叠加任意客户产品透明抠图（Alpha PNG / 3D 渲染）直出院线级 TCV 竖屏广告。",
+      "logline_en": "A serene, zero-model prestige skincare commercial structured around 06:30 AM light. Dewdrops on emerald leaves, sunlit botanical glasshouses, white-marble foliage shadows, and warm travertine water-ripple podiums embody cellular hydration—leaving generous central composition zones ready for any bottle key-visual composite.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 38.0,
+      "shot_count": 9,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_123_五星酒店洞石温润暖调_FiveStarTravertineWarmth.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_15_高调清新奶油治愈风_CreamyBrightClean.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_01_65mm大画幅细腻电影胶片颗粒_65mmFineGrain_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_09_极简磨砂白条_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_08_luxury_fashion_house.json",
+        "score_suite_id": "score_08_luxury_fashion_house",
+        "bpm": 120,
+        "musical_key": "Cm",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_23_botanical_glasshouse_morning_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_32_luxury_stone_spa_pool_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_14_stone_spa_cavern_3.40s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_03_高奢黑金122BPM商业带货节奏_Luxury122PromoSnap_15s_9x16.json",
+          "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_10_高奢商业广告成套配乐包_LuxuryCommercialKit.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 4.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 4.0,
+            "end_sec": 8.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 8.5,
+            "end_sec": 13.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 13.0,
+            "end_sec": 17.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 17.5,
+            "end_sec": 22.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 22.0,
+            "end_sec": 26.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 26.5,
+            "end_sec": 31.5,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 31.5,
+            "end_sec": 34.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 34.5,
+            "end_sec": 38.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.7,
+          "end_sec": 3.6,
+          "direction": "Airy, velvet manifesto tone",
+          "script_line_zh": "清晨六点三十分，第一缕柔光落在还未苏醒的肌肤纹理之上。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 4.5,
+          "end_sec": 8.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "每一滴冷萃植物精华，都源自海拔两千米的清晨微露。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 9.1,
+          "end_sec": 12.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "不靠厚重封闭，只用微分子渗透，唤醒底层水循环。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 13.5,
+          "end_sec": 17.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "七十二小时长效锁水，让光泽像晨风掠过白玉般自然通透。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 18.0,
+          "end_sec": 21.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "零香精、零硅感负担，给敏感脆弱期一场安静的深呼吸。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 22.5,
+          "end_sec": 25.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "当仪式感回归极简，触感本身就是最奢华的注脚。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 27.1,
+          "end_sec": 31.0,
+          "direction": "Hero tagline",
+          "script_line_zh": "洞石晨曦凝萃精华——把第一道晨光，留在皮肤里。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 31.9,
+          "end_sec": 34.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "全渠道新品首发，尊享礼盒装。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 35.0,
+          "end_sec": 37.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "点击探索清晨修护仪式。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 4.0,
+          "duration_sec": 4.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_58_清晨粉色朝霞云海微风_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Soft blush sunrise rolling over silent cloud sea",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_25_极简包豪斯动态几何裂变_BauhausSplitReveal_9x16_3s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.7,
+            "end_sec": 3.6,
+            "direction": "Airy, velvet manifesto tone",
+            "script_line_zh": "清晨六点三十分，第一缕柔光落在还未苏醒的肌肤纹理之上。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 4.0,
+          "end_sec": 8.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_92_清晨露珠翠叶超微距晨光_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Ultra-macro crystalline dewdrop trembling on fresh botanical leaf",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_19_暖调生活奶油圆角标_WarmCreamRoundedBadge_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 4.5,
+            "end_sec": 8.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "每一滴冷萃植物精华，都源自海拔两千米的清晨微露。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 8.5,
+          "end_sec": 13.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_23_botanical_glasshouse_morning_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Sunbeams streaming through empty glasshouse arches",
+          "transition_path": "03_transitions_视频转场/trans_109_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 9.1,
+            "end_sec": 12.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "不靠厚重封闭，只用微分子渗透，唤醒底层水循环。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 13.0,
+          "end_sec": 17.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_95_白玉大理石树影光斑展台_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+          "framing_notes": "Dappled sunlight swaying across white marble showcase plinth",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_15_抖音时尚走秀_DouyinCatwalk_120bpm_high_tick_hat.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 13.5,
+            "end_sec": 17.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "七十二小时长效锁水，让光泽像晨风掠过白玉般自然通透。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 17.5,
+          "end_sec": 22.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_13_竖屏奶油弧墙晨光柔动_CreamArchLight_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Gentle architectural shadow drift across cream plaster arch",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_21_正弦液态波浪分屏遮罩_SinusoidalLiquidDivider_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 18.0,
+            "end_sec": 21.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "零香精、零硅感负担，给敏感脆弱期一场安静的深呼吸。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 22.0,
+          "end_sec": 26.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_27_overhead_silk_cosmetic_vanity_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Overhead flat-lay glide above ivory silk vanity folds (product composite zone)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_17_高奢香槟微光蓄势_LuxuryShimmerBuildCutoff_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 22.5,
+            "end_sec": 25.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "当仪式感回归极简，触感本身就是最奢华的注脚。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 26.5,
+          "end_sec": 31.5,
+          "duration_sec": 5.0,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_01_travertine_water_ripple_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_15_elastic_pop_bounce_in.json",
+          "framing_notes": "Hero reveal onto warm travertine stone podium framed by gentle water ripples",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 27.1,
+            "end_sec": 31.0,
+            "direction": "Hero tagline",
+            "script_line_zh": "洞石晨曦凝萃精华——把第一道晨光，留在皮肤里。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 31.5,
+          "end_sec": 34.5,
+          "duration_sec": 3.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_57_奶油石膏极简弧墙柔光_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Serene pull-out over sunlit warm cream stone curves",
+          "transition_path": null,
+          "overlay_paths": [
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_25_四星半竖屏口碑点亮评分_StarRatingVert_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 31.9,
+            "end_sec": 34.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "全渠道新品首发，尊享礼盒装。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 34.5,
+          "end_sec": 38.0,
+          "duration_sec": 3.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_12_柔和光晕治愈收尾底卡_HealingGlowOutro_9x16_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Trim warm light outro packshot card",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 35.0,
+            "end_sec": 37.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "点击探索清晨修护仪式。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_17",
+        "title_zh": "洞石晨曦高奢护肤短片",
+        "title_en": "Travertine Dawn Skincare Film",
+        "genre": "luxury_ecommerce_commercial",
+        "description_zh": "无需任何人物出镜或喧嚣口号，以清晨六点半的第一缕柔光为主角，将植物精萃护肤的“水润修护”具象为天然洞石上的细密水纹、温室晨露、白玉大理石树影与奶油弧墙微光。全片采用 `120 BPM` 高奢极简电子节拍，预留清晰瓶身视觉居中安全区，可直接叠加任意客户产品透明抠图（Alpha PNG / 3D 渲染）直出院线级 TCV 竖屏广告。",
+        "description_en": "A serene, zero-model prestige skincare commercial structured around 06:30 AM light. Dewdrops on emerald leaves, sunlit botanical glasshouses, white-marble foliage shadows, and warm travertine water-ripple podiums embody cellular hydration—leaving generous central composition zones ready for any bottle key-visual composite.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_123_五星酒店洞石温润暖调_FiveStarTravertineWarmth.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "08_broll_videos_动态自然空镜视频/broll_58_清晨粉色朝霞云海微风_9x16_6s.mp4",
+            "duration": 4.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Soft blush sunrise rolling over silent cloud sea"
+          },
+          {
+            "id": "S02",
+            "path": "08_broll_videos_动态自然空镜视频/broll_92_清晨露珠翠叶超微距晨光_9x16_6s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Ultra-macro crystalline dewdrop trembling on fresh botanical leaf",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_109_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S03",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_23_botanical_glasshouse_morning_9x16.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "pan_up",
+            "zoom_amount": 0.1,
+            "notes": "Sunbeams streaming through empty glasshouse arches"
+          },
+          {
+            "id": "S04",
+            "path": "08_broll_videos_动态自然空镜视频/broll_95_白玉大理石树影光斑展台_9x16_6s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Dappled sunlight swaying across white marble showcase plinth"
+          },
+          {
+            "id": "S05",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_13_竖屏奶油弧墙晨光柔动_CreamArchLight_9x16_6s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Gentle architectural shadow drift across cream plaster arch"
+          },
+          {
+            "id": "S06",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_27_overhead_silk_cosmetic_vanity_9x16.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Overhead flat-lay glide above ivory silk vanity folds (product composite zone)"
+          },
+          {
+            "id": "S07",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_01_travertine_water_ripple_9x16.png",
+            "duration": 5.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Hero reveal onto warm travertine stone podium framed by gentle water ripples"
+          },
+          {
+            "id": "S08",
+            "path": "08_broll_videos_动态自然空镜视频/broll_57_奶油石膏极简弧墙柔光_9x16_6s.mp4",
+            "duration": 3.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Serene pull-out over sunlit warm cream stone curves"
+          },
+          {
+            "id": "S09",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_12_柔和光晕治愈收尾底卡_HealingGlowOutro_9x16_4.5s.mp4",
+            "duration": 3.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Trim warm light outro packshot card"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_25_极简包豪斯动态几何裂变_BauhausSplitReveal_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_19_暖调生活奶油圆角标_WarmCreamRoundedBadge_9x16.webm",
+            "mode": "auto",
+            "start": 4.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_21_正弦液态波浪分屏遮罩_SinusoidalLiquidDivider_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 17.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+            "mode": "auto",
+            "start": 26.5,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_25_四星半竖屏口碑点亮评分_StarRatingVert_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 31.5,
+            "duration": 3.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.7,
+                "end": 3.6,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 4.5,
+                "end": 8.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 9.1,
+                "end": 12.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 13.5,
+                "end": 17.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 18.0,
+                "end": 21.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 22.5,
+                "end": 25.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 27.1,
+                "end": 31.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 31.9,
+                "end": 34.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_23_botanical_glasshouse_morning_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 8.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_15_抖音时尚走秀_DouyinCatwalk_120bpm_high_tick_hat.wav",
+              "at": 13.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_17_高奢香槟微光蓄势_LuxuryShimmerBuildCutoff_120bpm_4s.wav",
+              "at": 22.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_09_极简磨砂白条_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.7,
+              "end": 3.6,
+              "text": "清晨六点三十分，第一缕柔光落在还未苏醒的肌肤纹理之上。",
+              "style": "Main"
+            },
+            {
+              "start": 4.5,
+              "end": 8.0,
+              "text": "每一滴冷萃植物精华，都源自海拔两千米的清晨微露。",
+              "style": "Main"
+            },
+            {
+              "start": 9.1,
+              "end": 12.5,
+              "text": "不靠厚重封闭，只用微分子渗透，唤醒底层水循环。",
+              "style": "Main"
+            },
+            {
+              "start": 13.5,
+              "end": 17.0,
+              "text": "七十二小时长效锁水，让光泽像晨风掠过白玉般自然通透。",
+              "style": "Main"
+            },
+            {
+              "start": 18.0,
+              "end": 21.4,
+              "text": "零香精、零硅感负担，给敏感脆弱期一场安静的深呼吸。",
+              "style": "Main"
+            },
+            {
+              "start": 22.5,
+              "end": 25.9,
+              "text": "当仪式感回归极简，触感本身就是最奢华的注脚。",
+              "style": "Main"
+            },
+            {
+              "start": 27.1,
+              "end": 31.0,
+              "text": "洞石晨曦凝萃精华——把第一道晨光，留在皮肤里。",
+              "style": "Main"
+            },
+            {
+              "start": 31.9,
+              "end": 34.2,
+              "text": "全渠道新品首发，尊享礼盒装。",
+              "style": "Main"
+            },
+            {
+              "start": 35.0,
+              "end": 37.5,
+              "text": "点击探索清晨修护仪式。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_03_高奢黑金122BPM商业带货节奏_Luxury122PromoSnap_15s_9x16.json",
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_10_高奢商业广告成套配乐包_LuxuryCommercialKit.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_123_五星酒店洞石温润暖调_FiveStarTravertineWarmth.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_15_高调清新奶油治愈风_CreamyBrightClean.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_01_65mm大画幅细腻电影胶片颗粒_65mmFineGrain_9x16_4s.mp4",
+        "03_transitions_视频转场/trans_109_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_9x16.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_09_极简磨砂白条_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_08_luxury_fashion_house.json",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_drums.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_bass.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_harmony_pad.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_lead_melody.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_23_botanical_glasshouse_morning_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_32_luxury_stone_spa_pool_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_14_stone_spa_cavern_3.40s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_58_清晨粉色朝霞云海微风_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_25_极简包豪斯动态几何裂变_BauhausSplitReveal_9x16_3s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_92_清晨露珠翠叶超微距晨光_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_19_暖调生活奶油圆角标_WarmCreamRoundedBadge_9x16.webm",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_23_botanical_glasshouse_morning_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_95_白玉大理石树影光斑展台_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_15_抖音时尚走秀_DouyinCatwalk_120bpm_high_tick_hat.wav",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_13_竖屏奶油弧墙晨光柔动_CreamArchLight_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_21_正弦液态波浪分屏遮罩_SinusoidalLiquidDivider_9x16_4s.mp4",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_27_overhead_silk_cosmetic_vanity_9x16.png",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_17_高奢香槟微光蓄势_LuxuryShimmerBuildCutoff_120bpm_4s.wav",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_01_travertine_water_ripple_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_15_elastic_pop_bounce_in.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+        "08_broll_videos_动态自然空镜视频/broll_57_奶油石膏极简弧墙柔光_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_25_四星半竖屏口碑点亮评分_StarRatingVert_9x16_4s.mp4",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_12_柔和光晕治愈收尾底卡_HealingGlowOutro_9x16_4.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_18",
+      "script_number": 18,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_18_luxury_commercial_obsidian_basalt_scent.md",
+      "title_en": "Obsidian Basalt Scent Manifesto",
+      "title_zh": "黑曜玄武岩香氛宣言",
+      "logline_zh": "一款木质烟熏海洋调高奢香氛的视觉宣言：将“前调海盐冷雾—中调火山岩矿—尾调琥珀沉香”的三层嗅觉金字塔，完整转译为冰岛玄武岩巨浪、熔岩余烬微粒、黑金流光舞台与琥珀水晶瓶的光影变奏。全程无具体商标与人物，聚焦极致材质张力与高级暗调声画冲击。",
+      "logline_en": "A visual olfactive pyramid for an artisanal mineral-woody fragrance: cold volcanic surf embodies the top note, smoldering basalt embers define the heart, and molten gold silk & crystal amber anchor the base—choreographed to a taut `120 BPM` luxury house pulse.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 40.0,
+      "shot_count": 9,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_11_黑金奢华商业质感_BlackGoldLuxury.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_128_玄武岩温泉石板冷灰调_BasaltThermalSpaSlate.cube"
+        ],
+        "film_grain_paths": [],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_13_电商红金促销角标_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_08_luxury_fashion_house.json",
+        "score_suite_id": "score_08_luxury_fashion_house",
+        "bpm": 120,
+        "musical_key": "Cm",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_32_luxury_stone_spa_pool_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_14_stone_spa_cavern_3.40s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_03_高奢黑金122BPM商业带货节奏_Luxury122PromoSnap_15s_9x16.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 4.5,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 4.5,
+            "end_sec": 9.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 9.0,
+            "end_sec": 13.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 13.5,
+            "end_sec": 18.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 18.0,
+            "end_sec": 22.5,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 22.5,
+            "end_sec": 27.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 27.0,
+            "end_sec": 31.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 31.5,
+            "end_sec": 36.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 36.0,
+            "end_sec": 40.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.8,
+          "end_sec": 4.1,
+          "direction": "Deep, sculptural luxury voice",
+          "script_line_zh": "有些气味不讨好任何人——它只属于冷却后的火山岩与午夜海风。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 5.0,
+          "end_sec": 8.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "前调：凛冽海盐撞碎在黑色玄武岩上，瞬间清冷克制。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 9.5,
+          "end_sec": 13.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "中调：岩缝深处的余烬缓缓升温，烘出黑胡椒与炙烤雪松的干燥木香。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 14.0,
+          "end_sec": 17.3,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "冰与火在同一秒平衡，留下极具辨识度的暗夜留白。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 18.6,
+          "end_sec": 22.1,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "尾调：琥珀树脂与岩兰草缠绕成丝绒般的贴肤暖意，余韵绵延十二小时。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 23.0,
+          "end_sec": 26.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "手工切割重磅水晶瓶身，每一道棱面都折射黑曜岩的冷峻锋芒。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 27.5,
+          "end_sec": 31.0,
+          "direction": "Iconic manifesto close",
+          "script_line_zh": "黑曜岩本源浓香精——不必喧哗，气场自成疆域。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 32.0,
+          "end_sec": 35.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "随单附赠专属刻字服务与同系列试香礼遇。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 36.5,
+          "end_sec": 39.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "即刻开启你的暗夜签名。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 4.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_74_冰岛黑沙滩玄武岩巨浪雾_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Frothing glacial surf smashing against jet-black volcanic basalt",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_13_黑曜石聚光灯高奢升台_ObsidianSpotlightPodium_9x16_3s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_03_超低频滑音爬升_SubPitchGlideRiser_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.8,
+            "end_sec": 4.1,
+            "direction": "Deep, sculptural luxury voice",
+            "script_line_zh": "有些气味不讨好任何人——它只属于冷却后的火山岩与午夜海风。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 4.5,
+          "end_sec": 9.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_35_冰岛黑沙滩白浪玄武岩_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+          "framing_notes": "Crisp punch-in onto mist rising off dark hexagonal stone",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_13_抖音时尚走秀_DouyinCatwalk_120bpm_low_subkick.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 5.0,
+            "end_sec": 8.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "前调：凛冽海盐撞碎在黑色玄武岩上，瞬间清冷克制。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 9.0,
+          "end_sec": 13.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_02_volcanic_basalt_ember_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Slow dramatic approach toward glowing obsidian basalt pedestal",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_27_熔岩火星火山爆燃冲锋_VolcanicEmberSurge_9x16_3s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 9.5,
+            "end_sec": 13.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "中调：岩缝深处的余烬缓缓升温，烘出黑胡椒与炙烤雪松的干燥木香。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 13.5,
+          "end_sec": 18.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Vertical macro crop hovering over breathing crimson-gold charcoal glow",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_08_炽焰星火旋涡爆发套件_EmberVortexBurst_9x16_60fps.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_17_高奢香槟微光蓄势_LuxuryShimmerBuildCutoff_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 14.0,
+            "end_sec": 17.3,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "冰与火在同一秒平衡，留下极具辨识度的暗夜留白。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 18.0,
+          "end_sec": 22.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_33_流金丝绸微距粒子奢华_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Flowing molten-gold silk and suspended micro-sparks",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 18.6,
+            "end_sec": 22.1,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "尾调：琥珀树脂与岩兰草缠绕成丝绒般的贴肤暖意，余韵绵延十二小时。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 22.5,
+          "end_sec": 27.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_29_crystal_amber_decanter_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Center sculptural sweep across heavy faceted amber crystal flacon",
+          "transition_path": null,
+          "overlay_paths": [
+            "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_13_镜头镀膜玻璃反光扫掠_GlassReflectionSweep_9x16.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 23.0,
+            "end_sec": 26.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "手工切割重磅水晶瓶身，每一道棱面都折射黑曜岩的冷峻锋芒。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 27.0,
+          "end_sec": 31.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_14_竖屏黑曜石奢华金光舞台_ObsidianGoldStage_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Hero architectural gold spotlight sweep over obsidian pedestal",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_17_旋转菱形光圈展开遮罩_RotatingDiamondAperture_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 27.5,
+            "end_sec": 31.0,
+            "direction": "Iconic manifesto close",
+            "script_line_zh": "黑曜岩本源浓香精——不必喧哗，气场自成疆域。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 31.5,
+          "end_sec": 36.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_04_champagne_gold_silk_drape_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Pull back across champagne silk folds for gift-box packshot composite",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 32.0,
+            "end_sec": 35.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "随单附赠专属刻字服务与同系列试香礼遇。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 36.0,
+          "end_sec": 40.0,
+          "duration_sec": 4.0,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_02_黑金流光高奢章节卡_BlackGoldChapter_9x16_4s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Locked black-gold high-luxury endcard",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 36.5,
+            "end_sec": 39.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "即刻开启你的暗夜签名。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_18",
+        "title_zh": "黑曜玄武岩香氛宣言",
+        "title_en": "Obsidian Basalt Scent Manifesto",
+        "genre": "luxury_ecommerce_commercial",
+        "description_zh": "一款木质烟熏海洋调高奢香氛的视觉宣言：将“前调海盐冷雾—中调火山岩矿—尾调琥珀沉香”的三层嗅觉金字塔，完整转译为冰岛玄武岩巨浪、熔岩余烬微粒、黑金流光舞台与琥珀水晶瓶的光影变奏。全程无具体商标与人物，聚焦极致材质张力与高级暗调声画冲击。",
+        "description_en": "A visual olfactive pyramid for an artisanal mineral-woody fragrance: cold volcanic surf embodies the top note, smoldering basalt embers define the heart, and molten gold silk & crystal amber anchor the base—choreographed to a taut `120 BPM` luxury house pulse.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_11_黑金奢华商业质感_BlackGoldLuxury.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "08_broll_videos_动态自然空镜视频/broll_74_冰岛黑沙滩玄武岩巨浪雾_9x16_6s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Frothing glacial surf smashing against jet-black volcanic basalt"
+          },
+          {
+            "id": "S02",
+            "path": "08_broll_videos_动态自然空镜视频/broll_35_冰岛黑沙滩白浪玄武岩_9x16_6s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Crisp punch-in onto mist rising off dark hexagonal stone"
+          },
+          {
+            "id": "S03",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_02_volcanic_basalt_ember_9x16.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Slow dramatic approach toward glowing obsidian basalt pedestal",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_08_炽焰星火旋涡爆发套件_EmberVortexBurst_9x16_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S04",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical macro crop hovering over breathing crimson-gold charcoal glow"
+          },
+          {
+            "id": "S05",
+            "path": "08_broll_videos_动态自然空镜视频/broll_33_流金丝绸微距粒子奢华_9x16_6s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Flowing molten-gold silk and suspended micro-sparks"
+          },
+          {
+            "id": "S06",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_29_crystal_amber_decanter_16x9.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Center sculptural sweep across heavy faceted amber crystal flacon"
+          },
+          {
+            "id": "S07",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_14_竖屏黑曜石奢华金光舞台_ObsidianGoldStage_9x16_6s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Hero architectural gold spotlight sweep over obsidian pedestal"
+          },
+          {
+            "id": "S08",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_04_champagne_gold_silk_drape_9x16.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_out",
+            "zoom_amount": 0.1,
+            "notes": "Pull back across champagne silk folds for gift-box packshot composite"
+          },
+          {
+            "id": "S09",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_02_黑金流光高奢章节卡_BlackGoldChapter_9x16_4s.mp4",
+            "duration": 4.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Locked black-gold high-luxury endcard"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_13_黑曜石聚光灯高奢升台_ObsidianSpotlightPodium_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+            "mode": "auto",
+            "start": 4.5,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_27_熔岩火星火山爆燃冲锋_VolcanicEmberSurge_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 9.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+            "mode": "auto",
+            "start": 18.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_13_镜头镀膜玻璃反光扫掠_GlassReflectionSweep_9x16.mp4",
+            "mode": "auto",
+            "start": 22.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_17_旋转菱形光圈展开遮罩_RotatingDiamondAperture_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 27.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.8,
+                "end": 4.1,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 5.0,
+                "end": 8.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 9.5,
+                "end": 13.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 14.0,
+                "end": 17.3,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 18.6,
+                "end": 22.1,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 23.0,
+                "end": 26.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 27.5,
+                "end": 31.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 32.0,
+                "end": 35.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_32_luxury_stone_spa_pool_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_03_超低频滑音爬升_SubPitchGlideRiser_2s.wav",
+              "at": 0.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_13_抖音时尚走秀_DouyinCatwalk_120bpm_low_subkick.wav",
+              "at": 4.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_17_高奢香槟微光蓄势_LuxuryShimmerBuildCutoff_120bpm_4s.wav",
+              "at": 13.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav",
+              "at": 18.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_13_电商红金促销角标_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.8,
+              "end": 4.1,
+              "text": "有些气味不讨好任何人——它只属于冷却后的火山岩与午夜海风。",
+              "style": "Main"
+            },
+            {
+              "start": 5.0,
+              "end": 8.5,
+              "text": "前调：凛冽海盐撞碎在黑色玄武岩上，瞬间清冷克制。",
+              "style": "Main"
+            },
+            {
+              "start": 9.5,
+              "end": 13.0,
+              "text": "中调：岩缝深处的余烬缓缓升温，烘出黑胡椒与炙烤雪松的干燥木香。",
+              "style": "Main"
+            },
+            {
+              "start": 14.0,
+              "end": 17.3,
+              "text": "冰与火在同一秒平衡，留下极具辨识度的暗夜留白。",
+              "style": "Main"
+            },
+            {
+              "start": 18.6,
+              "end": 22.1,
+              "text": "尾调：琥珀树脂与岩兰草缠绕成丝绒般的贴肤暖意，余韵绵延十二小时。",
+              "style": "Main"
+            },
+            {
+              "start": 23.0,
+              "end": 26.5,
+              "text": "手工切割重磅水晶瓶身，每一道棱面都折射黑曜岩的冷峻锋芒。",
+              "style": "Main"
+            },
+            {
+              "start": 27.5,
+              "end": 31.0,
+              "text": "黑曜岩本源浓香精——不必喧哗，气场自成疆域。",
+              "style": "Main"
+            },
+            {
+              "start": 32.0,
+              "end": 35.5,
+              "text": "随单附赠专属刻字服务与同系列试香礼遇。",
+              "style": "Main"
+            },
+            {
+              "start": 36.5,
+              "end": 39.2,
+              "text": "即刻开启你的暗夜签名。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_03_高奢黑金122BPM商业带货节奏_Luxury122PromoSnap_15s_9x16.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_11_黑金奢华商业质感_BlackGoldLuxury.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_128_玄武岩温泉石板冷灰调_BasaltThermalSpaSlate.cube",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_13_镜头镀膜玻璃反光扫掠_GlassReflectionSweep_9x16.mp4",
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_08_炽焰星火旋涡爆发套件_EmberVortexBurst_9x16_60fps.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_13_电商红金促销角标_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_08_luxury_fashion_house.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_32_luxury_stone_spa_pool_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_14_stone_spa_cavern_3.40s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_74_冰岛黑沙滩玄武岩巨浪雾_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_13_黑曜石聚光灯高奢升台_ObsidianSpotlightPodium_9x16_3s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_03_超低频滑音爬升_SubPitchGlideRiser_2s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_35_冰岛黑沙滩白浪玄武岩_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_13_抖音时尚走秀_DouyinCatwalk_120bpm_low_subkick.wav",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_02_volcanic_basalt_ember_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_27_熔岩火星火山爆燃冲锋_VolcanicEmberSurge_9x16_3s.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_17_高奢香槟微光蓄势_LuxuryShimmerBuildCutoff_120bpm_4s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_33_流金丝绸微距粒子奢华_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_29_crystal_amber_decanter_16x9.png",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_14_竖屏黑曜石奢华金光舞台_ObsidianGoldStage_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_17_旋转菱形光圈展开遮罩_RotatingDiamondAperture_9x16_4s.mp4",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_04_champagne_gold_silk_drape_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_02_黑金流光高奢章节卡_BlackGoldChapter_9x16_4s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_19",
+      "script_number": 19,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_19_luxury_commercial_porcelain_craftsmanship_heritage.md",
+      "title_en": "Porcelain Craftsmanship Heritage",
+      "title_zh": "窑火青瓷造物志",
+      "logline_zh": "新中式高定器物品牌短片，以“泥、水、火、釉、器”五重造物哲学串起四十余秒东方美学叙事。镜头从山间翡翠苔石与窑场庭院起步，经一千三百度窑火余烬淬炼，最终定格在雨滴相伴的青瓷茶盏与金缮瓷瓶之上——不炫耀价格，而以千锤百炼的时间密度建立溢价心智。",
+      "logline_en": "An artisanal heritage commercial tracing five elements of fine celadon craft—earth, spring water, kiln fire, mineral glaze, and timeless vessel. Moving from emerald riverstones and traditional kiln courtyards through glowing embers into rain-steamed celadon and gallery-lit porcelain, it builds luxury desire through tactile patience.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 44.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_107_高奢大理石杂志冷白调_LuxuryMarbleEditorial.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4",
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_02_historical_palace_drama.json",
+        "score_suite_id": "score_02_historical_palace_drama",
+        "bpm": 80,
+        "musical_key": "Am pentatonic",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_21_museum_marble_rotunda_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_07_bamboo_tea_pavilion_1.10s.wav"
+        ],
+        "pacing_reference_paths": [
+          "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_10_高奢商业广告成套配乐包_LuxuryCommercialKit.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 4.5,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 4.5,
+            "end_sec": 9.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 9.0,
+            "end_sec": 13.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 13.5,
+            "end_sec": 18.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 18.0,
+            "end_sec": 22.5,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 22.5,
+            "end_sec": 27.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 27.0,
+            "end_sec": 31.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 31.5,
+            "end_sec": 36.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 36.0,
+            "end_sec": 40.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 40.0,
+            "end_sec": 44.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.7,
+          "end_sec": 4.1,
+          "direction": "Calm, dignified craft narrator",
+          "script_line_zh": "一块山间高岭土，要历经七十二道无声工序，才能学会盛住一捧春雨。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 5.0,
+          "end_sec": 8.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "揉泥、拉坯、利坯、阴干——急不得半分，也省不得一刻。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 9.5,
+          "end_sec": 13.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "入窑一色，出窑万彩，真正的釉色全交给火焰与时间做主。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 14.0,
+          "end_sec": 17.3,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "一千三百一十度松木柴火连续烧炼三天三夜，矿石釉浆融化为玉。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 18.6,
+          "end_sec": 22.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "开窑刹那，雨过天青——冰裂细纹发出如玉磬般的清脆轻鸣。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 23.0,
+          "end_sec": 26.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "置茶一盏，不炫其华，只让掌心的温热与器物的清润彼此应和。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 27.5,
+          "end_sec": 31.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "哪怕流年留痕，以大漆描金修补，器物依然愈久弥珍。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 32.0,
+          "end_sec": 35.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "天青造物典藏系列——让千年窑火，成为案头日常。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 36.5,
+          "end_sec": 39.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "每件作品均附窑口火印与匠人收藏证书。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 40.5,
+          "end_sec": 43.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "点击预约本期开窑限量席位。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 4.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_05_emerald_moss_riverstone_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Tactile drift across damp moss & smooth mineral riverstone",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.7,
+            "end_sec": 4.1,
+            "direction": "Calm, dignified craft narrator",
+            "script_line_zh": "一块山间高岭土，要历经七十二道无声工序，才能学会盛住一捧春雨。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 4.5,
+          "end_sec": 9.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_18_traditional_porcelain_kiln_courtyard_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Center crop gliding past stacked bisque ceramics & brick kiln courtyard",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 5.0,
+            "end_sec": 8.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "揉泥、拉坯、利坯、阴干——急不得半分，也省不得一刻。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 9.0,
+          "end_sec": 13.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_121_古风香炉青烟禅意竹刹_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Rising tendrils of pale kiln smoke drifting against dark timber",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 9.5,
+            "end_sec": 13.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "入窑一色，出窑万彩，真正的釉色全交给火焰与时间做主。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 13.5,
+          "end_sec": 18.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Vertical crop pulsing gently over incandescent kiln embers",
+          "transition_path": null,
+          "overlay_paths": [
+            "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_17_高奢香槟微光蓄势_LuxuryShimmerBuildCutoff_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 14.0,
+            "end_sec": 17.3,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "一千三百一十度松木柴火连续烧炼三天三夜，矿石釉浆融化为玉。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 18.0,
+          "end_sec": 22.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_09_steaming_celadon_teacup_rain_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Hero vertical tilt across translucent rain-washed celadon tea cup",
+          "transition_path": "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 18.6,
+            "end_sec": 22.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "开窑刹那，雨过天青——冰裂细纹发出如玉磬般的清脆轻鸣。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 22.5,
+          "end_sec": 27.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_13_zen_bamboo_tea_room_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Slow meditative push across sunlit tatami & bamboo tea alcove",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_11_双开剧场幕布中心揭幕遮罩_DualCurtainTheaterReveal_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 23.0,
+            "end_sec": 26.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "置茶一盏，不炫其华，只让掌心的温热与器物的清润彼此应和。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 27.0,
+          "end_sec": 31.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_21_kintsugi_gold_porcelain_vase_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Macro focus glide tracing 24k gold seam across matte porcelain vessel",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 27.5,
+            "end_sec": 31.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "哪怕流年留痕，以大漆描金修补，器物依然愈久弥珍。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 31.5,
+          "end_sec": 36.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_15_竖屏艺术画廊射灯微尘光_GallerySpotDust_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Museum spotlight beam illuminating dust motes over central display pedestal",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 32.0,
+            "end_sec": 35.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "天青造物典藏系列——让千年窑火，成为案头日常。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 36.0,
+          "end_sec": 40.0,
+          "duration_sec": 4.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_125_日系淡蓝水晶展台柔光慢镜_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+          "framing_notes": "Pale celadon crystal plinth glowing cleanly for gift-box overlay",
+          "transition_path": null,
+          "overlay_paths": [
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_17_鎏金双段信息标注锚点_CalloutPinGold_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 36.5,
+            "end_sec": 39.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "每件作品均附窑口火印与匠人收藏证书。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 40.0,
+          "end_sec": 44.0,
+          "duration_sec": 4.0,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Trim vermilion seal heritage endcard",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 40.5,
+            "end_sec": 43.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "点击预约本期开窑限量席位。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_19",
+        "title_zh": "窑火青瓷造物志",
+        "title_en": "Porcelain Craftsmanship Heritage",
+        "genre": "luxury_ecommerce_commercial",
+        "description_zh": "新中式高定器物品牌短片，以“泥、水、火、釉、器”五重造物哲学串起四十余秒东方美学叙事。镜头从山间翡翠苔石与窑场庭院起步，经一千三百度窑火余烬淬炼，最终定格在雨滴相伴的青瓷茶盏与金缮瓷瓶之上——不炫耀价格，而以千锤百炼的时间密度建立溢价心智。",
+        "description_en": "An artisanal heritage commercial tracing five elements of fine celadon craft—earth, spring water, kiln fire, mineral glaze, and timeless vessel. Moving from emerald riverstones and traditional kiln courtyards through glowing embers into rain-steamed celadon and gallery-lit porcelain, it builds luxury desire through tactile patience.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_05_emerald_moss_riverstone_9x16.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Tactile drift across damp moss & smooth mineral riverstone"
+          },
+          {
+            "id": "S02",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_18_traditional_porcelain_kiln_courtyard_16x9.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Center crop gliding past stacked bisque ceramics & brick kiln courtyard"
+          },
+          {
+            "id": "S03",
+            "path": "08_broll_videos_动态自然空镜视频/broll_121_古风香炉青烟禅意竹刹_9x16_6s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Rising tendrils of pale kiln smoke drifting against dark timber"
+          },
+          {
+            "id": "S04",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical crop pulsing gently over incandescent kiln embers",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S05",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_09_steaming_celadon_teacup_rain_9x16.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "pan_up",
+            "zoom_amount": 0.1,
+            "notes": "Hero vertical tilt across translucent rain-washed celadon tea cup"
+          },
+          {
+            "id": "S06",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_13_zen_bamboo_tea_room_9x16.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Slow meditative push across sunlit tatami & bamboo tea alcove"
+          },
+          {
+            "id": "S07",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_21_kintsugi_gold_porcelain_vase_9x16.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Macro focus glide tracing 24k gold seam across matte porcelain vessel"
+          },
+          {
+            "id": "S08",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_15_竖屏艺术画廊射灯微尘光_GallerySpotDust_9x16_6s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Museum spotlight beam illuminating dust motes over central display pedestal"
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_125_日系淡蓝水晶展台柔光慢镜_9x16_6s.mp4",
+            "duration": 4.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Pale celadon crystal plinth glowing cleanly for gift-box overlay"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4",
+            "duration": 4.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Trim vermilion seal heritage endcard"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+            "mode": "auto",
+            "start": 4.5,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 13.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_11_双开剧场幕布中心揭幕遮罩_DualCurtainTheaterReveal_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 22.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+            "mode": "auto",
+            "start": 27.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_17_鎏金双段信息标注锚点_CalloutPinGold_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 36.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.7,
+                "end": 4.1,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 5.0,
+                "end": 8.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 9.5,
+                "end": 13.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 14.0,
+                "end": 17.3,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 18.6,
+                "end": 22.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 23.0,
+                "end": 26.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 27.5,
+                "end": 31.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 32.0,
+                "end": 35.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_17_高奢香槟微光蓄势_LuxuryShimmerBuildCutoff_120bpm_4s.wav",
+              "at": 13.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 18.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.7,
+              "end": 4.1,
+              "text": "一块山间高岭土，要历经七十二道无声工序，才能学会盛住一捧春雨。",
+              "style": "Main"
+            },
+            {
+              "start": 5.0,
+              "end": 8.5,
+              "text": "揉泥、拉坯、利坯、阴干——急不得半分，也省不得一刻。",
+              "style": "Main"
+            },
+            {
+              "start": 9.5,
+              "end": 13.0,
+              "text": "入窑一色，出窑万彩，真正的釉色全交给火焰与时间做主。",
+              "style": "Main"
+            },
+            {
+              "start": 14.0,
+              "end": 17.3,
+              "text": "一千三百一十度松木柴火连续烧炼三天三夜，矿石釉浆融化为玉。",
+              "style": "Main"
+            },
+            {
+              "start": 18.6,
+              "end": 22.0,
+              "text": "开窑刹那，雨过天青——冰裂细纹发出如玉磬般的清脆轻鸣。",
+              "style": "Main"
+            },
+            {
+              "start": 23.0,
+              "end": 26.5,
+              "text": "置茶一盏，不炫其华，只让掌心的温热与器物的清润彼此应和。",
+              "style": "Main"
+            },
+            {
+              "start": 27.5,
+              "end": 31.0,
+              "text": "哪怕流年留痕，以大漆描金修补，器物依然愈久弥珍。",
+              "style": "Main"
+            },
+            {
+              "start": 32.0,
+              "end": 35.5,
+              "text": "天青造物典藏系列——让千年窑火，成为案头日常。",
+              "style": "Main"
+            },
+            {
+              "start": 36.5,
+              "end": 39.5,
+              "text": "每件作品均附窑口火印与匠人收藏证书。",
+              "style": "Main"
+            },
+            {
+              "start": 40.5,
+              "end": 43.2,
+              "text": "点击预约本期开窑限量席位。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_10_高奢商业广告成套配乐包_LuxuryCommercialKit.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_107_高奢大理石杂志冷白调_LuxuryMarbleEditorial.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4",
+        "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_02_historical_palace_drama.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_21_museum_marble_rotunda_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_07_bamboo_tea_pavilion_1.10s.wav",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/pro_podium_05_emerald_moss_riverstone_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_18_traditional_porcelain_kiln_courtyard_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+        "08_broll_videos_动态自然空镜视频/broll_121_古风香炉青烟禅意竹刹_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_17_高奢香槟微光蓄势_LuxuryShimmerBuildCutoff_120bpm_4s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_09_steaming_celadon_teacup_rain_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_13_zen_bamboo_tea_room_9x16.png",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_11_双开剧场幕布中心揭幕遮罩_DualCurtainTheaterReveal_9x16_4s.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_21_kintsugi_gold_porcelain_vase_9x16.png",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_15_竖屏艺术画廊射灯微尘光_GallerySpotDust_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "08_broll_videos_动态自然空镜视频/broll_125_日系淡蓝水晶展台柔光慢镜_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_17_鎏金双段信息标注锚点_CalloutPinGold_9x16_4s.mp4",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_20",
+      "script_number": 20,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_20_luxury_commercial_espresso_morning_ritual.md",
+      "title_en": "Espresso Morning Ritual",
+      "title_zh": "晨间意式浓缩仪式",
+      "logline_zh": "一支高转化精品咖啡豆/意式咖啡机竖屏种草短片，用三十六秒完整呈现清晨七点的感官唤醒：从百叶窗落下的琥珀光斑、烘焙吧台原木质感，切入九帕萃取的焦糖油脂微距特写与通透阳光公寓。节奏轻盈明快（`90 BPM` 温暖原声律动），零商标绑定，方便电商客户直接替换自家豆袋或机身主图。",
+      "logline_en": "A crisp 36-second vertical lifestyle commercial capturing the 07:00 AM espresso extraction ritual—warm sunlight sweeping across an empty roastery bar, velvety tiger-striped crema steaming in clear glass, and sunlit marble counters—scoring tactile warmth with acoustic groove stems and clean safe-zone callouts.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 36.0,
+      "shot_count": 9,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_125_精品烘焙咖啡棕暖调_SpecialtyCoffeeRoastBrown.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_105_日光温馨公寓奶油调_SunlitCozyApartmentCream.cube",
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_130_超清商业广告Rec709增强调_HyperCrispCommercialRec709Boost.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_06_治愈系奶油柔和微阴影_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_06_cozy_acoustic_healing.json",
+        "score_suite_id": "score_06_cozy_acoustic_healing",
+        "bpm": 90,
+        "musical_key": "G",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_27_coffee_roastery_morning_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_08_marble_kitchen_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav"
+        ],
+        "pacing_reference_paths": [
+          "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_15_治愈咖啡馆Vlog成套配乐包_CozyCafeVlogKit.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 4.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 4.0,
+            "end_sec": 8.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 8.5,
+            "end_sec": 13.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 13.0,
+            "end_sec": 17.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 17.0,
+            "end_sec": 21.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 21.5,
+            "end_sec": 26.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 26.0,
+            "end_sec": 30.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 30.0,
+            "end_sec": 33.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 33.0,
+            "end_sec": 36.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.6,
+          "end_sec": 3.6,
+          "direction": "Warm, inviting lifestyle tone",
+          "script_line_zh": "真正唤醒清晨的，从不是刺耳闹钟，而是七点钟飘满客厅的现磨烘焙香。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 4.5,
+          "end_sec": 8.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "精选高海拔水洗与日晒拼配，九帕恒压二十七秒慢萃。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 9.0,
+          "end_sec": 12.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "浓密虎斑油脂瞬间铺满杯壁，黑巧、焦糖与烤榛果香气层层绽放。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 13.4,
+          "end_sec": 16.6,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "不用排队等咖啡馆开门，在家中岛台也能复刻大师级风味。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 17.5,
+          "end_sec": 20.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "一口浓醇，两分钟静音放空，把匆忙的周一过成慢节奏假期。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 22.1,
+          "end_sec": 25.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "七日内新鲜小锅直烘，锁住每一颗豆子的鲜活甜感。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 26.4,
+          "end_sec": 29.6,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "晨光手冲与意式双享装，今天把咖啡馆搬回餐桌。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 30.3,
+          "end_sec": 32.7,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "收藏这份七点钟的松弛感。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 33.4,
+          "end_sec": 35.6,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "点击下方，锁定本周新鲜烘焙批次。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 4.0,
+          "duration_sec": 4.0,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_12_竖屏落日百叶窗光影微动_SunsetLoftSway_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Warm amber venetian-blind light swaying softly across quiet loft wall",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_25_极简包豪斯动态几何裂变_BauhausSplitReveal_9x16_3s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.6,
+            "end_sec": 3.6,
+            "direction": "Warm, inviting lifestyle tone",
+            "script_line_zh": "真正唤醒清晨的，从不是刺耳闹钟，而是七点钟飘满客厅的现磨烘焙香。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 4.0,
+          "end_sec": 8.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_27_coffee_roastery_counter_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+          "framing_notes": "Smooth diagonal glide across brass portafilters & walnut roastery bar",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_19_暖调生活奶油圆角标_WarmCreamRoundedBadge_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 4.5,
+            "end_sec": 8.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "精选高海拔水洗与日晒拼配，九帕恒压二十七秒慢萃。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 8.5,
+          "end_sec": 13.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_27_steaming_espresso_glass_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Center macro drift onto velvety hazelnut crema & rising curl of steam",
+          "transition_path": "03_transitions_视频转场/trans_117_丝滑液态S曲线波浪遮罩_LiquidSCurveWave_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 9.0,
+            "end_sec": 12.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "浓密虎斑油脂瞬间铺满杯壁，黑巧、焦糖与烤榛果香气层层绽放。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 13.0,
+          "end_sec": 17.0,
+          "duration_sec": 4.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_08_luxury_marble_kitchen_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_03_whip_pan_right_snap.json",
+          "framing_notes": "Crisp whip-pan across bright marble home island",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 13.4,
+            "end_sec": 16.6,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "不用排队等咖啡馆开门，在家中岛台也能复刻大师级风味。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 17.0,
+          "end_sec": 21.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_06_sunlit_modern_apartment_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Bright morning breeze sweeping through airy minimalist living room",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_09_圆角画中画居中扩移角窗遮罩_ExpandingRoundedPiPMorph_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_20_电商倒计时爆点急刹_EcommerceDropBuildCutoff_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 17.5,
+            "end_sec": 20.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "一口浓醇，两分钟静音放空，把匆忙的周一过成慢节奏假期。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 21.5,
+          "end_sec": 26.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_27_steaming_espresso_glass_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_15_elastic_pop_bounce_in.json",
+          "framing_notes": "Elastic bounce punch-in onto warm backlit espresso glass",
+          "transition_path": null,
+          "overlay_paths": [
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_25_四星半竖屏口碑点亮评分_StarRatingVert_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 22.1,
+            "end_sec": 25.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "七日内新鲜小锅直烘，锁住每一颗豆子的鲜活甜感。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 26.0,
+          "end_sec": 30.0,
+          "duration_sec": 4.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_95_白玉大理石树影光斑展台_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Sunlit marble podium reserved for product bag/machine hero composite",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_19_暖调生活奶油圆角标_WarmCreamRoundedBadge_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 26.4,
+            "end_sec": 29.6,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "晨光手冲与意式双享装，今天把咖啡馆搬回餐桌。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 30.0,
+          "end_sec": 33.0,
+          "duration_sec": 3.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_34_清晨翠叶露珠丁达尔光_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Morning Tyndall sunbeams breathing freshness before CTA",
+          "transition_path": null,
+          "overlay_paths": [
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_26_爱心星星收藏三连无字微标_HeartStarBookmark_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 30.3,
+            "end_sec": 32.7,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "收藏这份七点钟的松弛感。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 33.0,
+          "end_sec": 36.0,
+          "duration_sec": 3.0,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_10_抖音高能关注引导暗金片尾_DouyinGoldFollowOutro_9x16_4s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Trim warm gold CTA outro card",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 33.4,
+            "end_sec": 35.6,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "点击下方，锁定本周新鲜烘焙批次。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_20",
+        "title_zh": "晨间意式浓缩仪式",
+        "title_en": "Espresso Morning Ritual",
+        "genre": "luxury_ecommerce_commercial",
+        "description_zh": "一支高转化精品咖啡豆/意式咖啡机竖屏种草短片，用三十六秒完整呈现清晨七点的感官唤醒：从百叶窗落下的琥珀光斑、烘焙吧台原木质感，切入九帕萃取的焦糖油脂微距特写与通透阳光公寓。节奏轻盈明快（`90 BPM` 温暖原声律动），零商标绑定，方便电商客户直接替换自家豆袋或机身主图。",
+        "description_en": "A crisp 36-second vertical lifestyle commercial capturing the 07:00 AM espresso extraction ritual—warm sunlight sweeping across an empty roastery bar, velvety tiger-striped crema steaming in clear glass, and sunlit marble counters—scoring tactile warmth with acoustic groove stems and clean safe-zone callouts.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_125_精品烘焙咖啡棕暖调_SpecialtyCoffeeRoastBrown.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_12_竖屏落日百叶窗光影微动_SunsetLoftSway_9x16_6s.mp4",
+            "duration": 4.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Warm amber venetian-blind light swaying softly across quiet loft wall"
+          },
+          {
+            "id": "S02",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_27_coffee_roastery_counter_9x16.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "pan_right",
+            "zoom_amount": 0.1,
+            "notes": "Smooth diagonal glide across brass portafilters & walnut roastery bar",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_117_丝滑液态S曲线波浪遮罩_LiquidSCurveWave_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S03",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_27_steaming_espresso_glass_16x9.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Center macro drift onto velvety hazelnut crema & rising curl of steam"
+          },
+          {
+            "id": "S04",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_08_luxury_marble_kitchen_16x9.png",
+            "duration": 4.0,
+            "loop": false,
+            "ken_burns": "pan_right",
+            "zoom_amount": 0.1,
+            "notes": "Crisp whip-pan across bright marble home island"
+          },
+          {
+            "id": "S05",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_06_sunlit_modern_apartment_9x16.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Bright morning breeze sweeping through airy minimalist living room"
+          },
+          {
+            "id": "S06",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_27_steaming_espresso_glass_16x9.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Elastic bounce punch-in onto warm backlit espresso glass"
+          },
+          {
+            "id": "S07",
+            "path": "08_broll_videos_动态自然空镜视频/broll_95_白玉大理石树影光斑展台_9x16_6s.mp4",
+            "duration": 4.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Sunlit marble podium reserved for product bag/machine hero composite"
+          },
+          {
+            "id": "S08",
+            "path": "08_broll_videos_动态自然空镜视频/broll_34_清晨翠叶露珠丁达尔光_9x16_6s.mp4",
+            "duration": 3.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Morning Tyndall sunbeams breathing freshness before CTA"
+          },
+          {
+            "id": "S09",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_10_抖音高能关注引导暗金片尾_DouyinGoldFollowOutro_9x16_4s.mp4",
+            "duration": 3.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Trim warm gold CTA outro card"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_25_极简包豪斯动态几何裂变_BauhausSplitReveal_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_19_暖调生活奶油圆角标_WarmCreamRoundedBadge_9x16.webm",
+            "mode": "auto",
+            "start": 4.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_09_圆角画中画居中扩移角窗遮罩_ExpandingRoundedPiPMorph_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 17.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_25_四星半竖屏口碑点亮评分_StarRatingVert_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 21.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_19_暖调生活奶油圆角标_WarmCreamRoundedBadge_9x16.webm",
+            "mode": "auto",
+            "start": 26.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_26_爱心星星收藏三连无字微标_HeartStarBookmark_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 30.0,
+            "duration": 3.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.6,
+                "end": 3.6,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 4.5,
+                "end": 8.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 9.0,
+                "end": 12.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 13.4,
+                "end": 16.6,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 17.5,
+                "end": 20.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 22.1,
+                "end": 25.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 26.4,
+                "end": 29.6,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 30.3,
+                "end": 32.7,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_27_coffee_roastery_morning_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 8.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_20_电商倒计时爆点急刹_EcommerceDropBuildCutoff_120bpm_4s.wav",
+              "at": 17.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_06_治愈系奶油柔和微阴影_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.6,
+              "end": 3.6,
+              "text": "真正唤醒清晨的，从不是刺耳闹钟，而是七点钟飘满客厅的现磨烘焙香。",
+              "style": "Main"
+            },
+            {
+              "start": 4.5,
+              "end": 8.0,
+              "text": "精选高海拔水洗与日晒拼配，九帕恒压二十七秒慢萃。",
+              "style": "Main"
+            },
+            {
+              "start": 9.0,
+              "end": 12.5,
+              "text": "浓密虎斑油脂瞬间铺满杯壁，黑巧、焦糖与烤榛果香气层层绽放。",
+              "style": "Main"
+            },
+            {
+              "start": 13.4,
+              "end": 16.6,
+              "text": "不用排队等咖啡馆开门，在家中岛台也能复刻大师级风味。",
+              "style": "Main"
+            },
+            {
+              "start": 17.5,
+              "end": 20.9,
+              "text": "一口浓醇，两分钟静音放空，把匆忙的周一过成慢节奏假期。",
+              "style": "Main"
+            },
+            {
+              "start": 22.1,
+              "end": 25.5,
+              "text": "七日内新鲜小锅直烘，锁住每一颗豆子的鲜活甜感。",
+              "style": "Main"
+            },
+            {
+              "start": 26.4,
+              "end": 29.6,
+              "text": "晨光手冲与意式双享装，今天把咖啡馆搬回餐桌。",
+              "style": "Main"
+            },
+            {
+              "start": 30.3,
+              "end": 32.7,
+              "text": "收藏这份七点钟的松弛感。",
+              "style": "Main"
+            },
+            {
+              "start": 33.4,
+              "end": 35.6,
+              "text": "点击下方，锁定本周新鲜烘焙批次。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_15_治愈咖啡馆Vlog成套配乐包_CozyCafeVlogKit.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_125_精品烘焙咖啡棕暖调_SpecialtyCoffeeRoastBrown.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_105_日光温馨公寓奶油调_SunlitCozyApartmentCream.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_130_超清商业广告Rec709增强调_HyperCrispCommercialRec709Boost.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_06_治愈系奶油柔和微阴影_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_06_cozy_acoustic_healing.json",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_drums.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_bass.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_harmony_pad.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_lead_melody.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_27_coffee_roastery_morning_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_08_marble_kitchen_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_12_竖屏落日百叶窗光影微动_SunsetLoftSway_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_25_极简包豪斯动态几何裂变_BauhausSplitReveal_9x16_3s.mp4",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_27_coffee_roastery_counter_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_19_暖调生活奶油圆角标_WarmCreamRoundedBadge_9x16.webm",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_27_steaming_espresso_glass_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "03_transitions_视频转场/trans_117_丝滑液态S曲线波浪遮罩_LiquidSCurveWave_LumaMatte_9x16.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_08_luxury_marble_kitchen_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_03_whip_pan_right_snap.json",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_06_sunlit_modern_apartment_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_09_圆角画中画居中扩移角窗遮罩_ExpandingRoundedPiPMorph_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_20_电商倒计时爆点急刹_EcommerceDropBuildCutoff_120bpm_4s.wav",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_15_elastic_pop_bounce_in.json",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_25_四星半竖屏口碑点亮评分_StarRatingVert_9x16_4s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_95_白玉大理石树影光斑展台_9x16_6s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_34_清晨翠叶露珠丁达尔光_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_26_爱心星星收藏三连无字微标_HeartStarBookmark_9x16_4s.mp4",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_10_抖音高能关注引导暗金片尾_DouyinGoldFollowOutro_9x16_4s.mp4"
+      ]
+    }
+  ]
+}

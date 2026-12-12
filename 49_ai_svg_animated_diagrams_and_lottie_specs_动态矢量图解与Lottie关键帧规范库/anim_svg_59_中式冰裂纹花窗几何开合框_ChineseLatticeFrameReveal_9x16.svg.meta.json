@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_59_chineselatticeframereveal_9x16",
+  "file_name": "anim_svg_59_中式冰裂纹花窗几何开合框_ChineseLatticeFrameReveal_9x16.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_59_中式冰裂纹花窗几何开合框_ChineseLatticeFrameReveal_9x16.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「中式冰裂纹花窗几何开合框」（9:16 竖屏，viewBox `0 0 1080 1920`），含 5 个原生 SMIL 动画节点与 24 个矢量图元。9:16 传统建筑几何窗框转场：漆红描金回纹外框内嵌双开冰裂纹几何花窗扇叶，平滑向两侧滑开显露中心八角镂空月窗与暖灯呼吸微光。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Chinese Lattice-Window Geometric Frame Reveal' (9:16, viewBox '0 0 1080 1920', 5 SMIL animation elements, 24 vector primitives). Portrait traditional architectural Chinese wooden lattice window frame with Hui-wen corner fretwork, sliding geometric ice-crack shutter panels, and octagonal moon-window reveal.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1080 1920`，5 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 9:16 主轨。",
+  "when_to_use_zh": "用于国风建筑美学、古籍人文、东方节气诗意短片与传统文化竖屏开篇揭示包装。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "animated_editorial_frame",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "国风建筑", "漆红描金", "东方雅韵"],
+  "scene_tags": ["中式花窗", "建筑开合框", "国风片头", "9:16 竖屏包装"],
+  "genre_fit": ["国风美学", "人文纪录", "建筑科普", "文化艺术"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_9x16.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1080:1920[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_59.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5284,
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "animation_element_count": 5,
+    "smil_tag_breakdown": {
+      "animate": 3,
+      "animateTransform": 2
+    },
+    "element_count": 24,
+    "vector_element_count": 24,
+    "total_xml_nodes": 55,
+    "dominant_hex_colors": ["#FDE68A", "#D97706", "#F59E0B", "#170A06", "#1F0E09", "#3B1D14"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

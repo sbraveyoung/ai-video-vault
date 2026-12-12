@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "02_track_27_wav",
+  "file_name": "track_27_数字链脉极客律动_DigitalBlockchainPulse_126bpm_54s.wav",
+  "relative_path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_27_数字链脉极客律动_DigitalBlockchainPulse_126bpm_54s.wav",
+  "category": "02_audio_音频素材",
+  "subcategory": "full_tracks_完整结构长配乐_60s",
+  "asset_type": "audio_score_60s",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "60s 级五段完整结构纯音乐配乐「数字链脉极客律动·DigitalBlockchainPulse」（无损母带 WAV，54.0s，126 BPM，每小节 1.9048s），实测响度 RMS -18.77 dBFS / 峰值 -1.5 dBFS，能量峰值位于 34.305s；含 Intro(0.0-7.62s)/Groove/Breakdown/Climax(34.29-49.52s)/Outro 完整起承转合。",
+  "summary_en": "Full 5-section instrumental score (Digital Blockchain Pulse, WAV, 54.0s, 126 BPM, bar 1.9048s); measured RMS -18.77 dBFS, peak -1.5 dBFS at 34.305s, no vocals.",
+  "ai_director_notes_zh": "四轨混音归入配乐总线（推荐增益 -20.0 dB）：将剧情开场钩子对齐 Intro，叙事铺陈落入 Groove，对话反转对齐 Breakdown(22.86s)，情绪爆发或爽点落入 Climax(34.29s)，人声对白出现时使用侧链压缩闪避 4-6 dB。",
+  "when_to_use_zh": "单集 45-60 秒 AI 短剧整集一轨到底配乐、中视频叙事起承转合、高能预告片完整情绪曲线铺底。",
+  "avoid_when_zh": "非无缝循环素材，请勿直接粗暴首尾循环（如需延展请在 Outro 前交叉淡化）；对白密集段落切勿高于 -18 dB 掩盖人声清晰度。",
+  "avoid_tags": ["avoid_looping_as_bed"],
+  "narrative_role": "score_60s",
+  "mood_tags": ["音画同步", "四轨标准", "即插即用"],
+  "scene_tags": ["full", "后期混音", "情绪渲染"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "episode_narrative_60s"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "audio_bus",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -20.0,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i video.mp4 -i '02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_27_数字链脉极客律动_DigitalBlockchainPulse_126bpm_54s.wav' -filter_complex \"[1:a]volume=-20.0dB,afade=t=in:st=0:d=0.4,afade=t=out:st=52.5:d=1.5[bgm];[0:a][bgm]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map 0:v -map '[aout]' -c:v copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 10368044,
+    "duration_sec": 54.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "audio_codec": "pcm_s16le",
+    "rms_db": -18.77,
+    "peak_db": -1.5,
+    "sync_peak_sec": 34.305,
+    "bpm": 126,
+    "bar_duration_sec": 1.9048,
+    "section_cues_sec": {
+      "intro": [0.0, 7.62],
+      "groove": [7.62, 22.86],
+      "breakdown": [22.86, 34.29],
+      "climax": [34.29, 49.52],
+      "outro": [49.52, 54.0]
+    },
+    "companion_audio_path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_27_数字链脉极客律动_DigitalBlockchainPulse_126bpm_54s.mp3"
+  }
+}

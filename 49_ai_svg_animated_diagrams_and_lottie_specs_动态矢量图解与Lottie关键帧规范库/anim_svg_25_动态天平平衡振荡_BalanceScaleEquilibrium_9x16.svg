@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Dynamic Balance Scale Equilibrium Oscillation (9x16)</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FEF3C7"/>
+      <stop offset="0.45" stop-color="#D4A24C"/>
+      <stop offset="1" stop-color="#7C5216"/>
+    </linearGradient>
+    <linearGradient id="pan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#92400E"/></linearGradient>
+    <linearGradient id="cubeA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#1E40AF"/></linearGradient>
+    <linearGradient id="cubeB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCA5A5"/><stop offset="1" stop-color="#991B1B"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity="0.45"/></filter>
+    <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <g transform="translate(540 700)" fill="none" stroke="#57534E" stroke-width="4">
+    <path d="M-104 -180 A208 208 0 0 1 104 -180"/>
+    <path d="M0 -208V-232M-36 -205L-40 -228M36 -205L40 -228M-71 -195L-79 -218M71 -195L79 -218M-104 -180L-116 -201M104 -180L116 -201" stroke="#A8A29E"/>
+  </g>
+
+  <g filter="url(#sh)">
+    <path d="M380 1560 H700 L640 1500 H440 Z" fill="url(#gold)"/>
+    <rect x="522" y="720" width="36" height="790" rx="12" fill="url(#gold)"/>
+    <circle cx="540" cy="1110" r="40" fill="none" stroke="url(#gold)" stroke-width="10"/>
+  </g>
+
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0 540 700;0 540 700;-12 540 700;-12 540 700;8 540 700;-5 540 700;3 540 700;-1 540 700;0 540 700;0 540 700" keyTimes="0;0.1;0.22;0.4;0.5;0.58;0.66;0.73;0.8;1" dur="10s" repeatCount="indefinite"/>
+    <path d="M540 700 V500" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+    <path d="M540 488 l-12 22 h24 Z" fill="#EF4444"/>
+    <rect x="200" y="686" width="680" height="28" rx="14" fill="url(#gold)" filter="url(#sh)"/>
+    <circle cx="220" cy="700" r="12" fill="#7C5216"/><circle cx="860" cy="700" r="12" fill="#7C5216"/>
+
+    <g transform="translate(220 700)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0;0;12;12;-8;5;-3;1;0;0" keyTimes="0;0.1;0.22;0.4;0.5;0.58;0.66;0.73;0.8;1" dur="10s" repeatCount="indefinite"/>
+        <path d="M0 0 L-120 320 M0 0 L120 320 M0 0 V320" stroke="#A8A29E" stroke-width="3" stroke-dasharray="10 5"/>
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 -900;0 -900;0 0;0 0" keyTimes="0;0.04;0.1;1" calcMode="spline" keySplines="0 0 1 1;0.55 0 1 0.6;0 0 1 1" dur="10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.04;0.06;0.94;1" dur="10s" repeatCount="indefinite"/>
+          <rect x="-60" y="196" width="120" height="120" rx="10" fill="url(#cubeA)"/>
+          <path d="M-60 196 L-40 176 H80 L60 196 Z M60 196 L80 176 V296 L60 316 Z" fill="#1E3A8A" opacity="0.6"/>
+        </g>
+        <path d="M-150 316 H150 Q120 380 0 380 Q-120 380 -150 316 Z" fill="url(#pan)" filter="url(#sh)"/>
+      </g>
+    </g>
+
+    <g transform="translate(860 700)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0;0;12;12;-8;5;-3;1;0;0" keyTimes="0;0.1;0.22;0.4;0.5;0.58;0.66;0.73;0.8;1" dur="10s" repeatCount="indefinite"/>
+        <path d="M0 0 L-120 320 M0 0 L120 320 M0 0 V320" stroke="#A8A29E" stroke-width="3" stroke-dasharray="10 5"/>
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 -900;0 -900;0 0;0 0" keyTimes="0;0.34;0.4;1" calcMode="spline" keySplines="0 0 1 1;0.55 0 1 0.6;0 0 1 1" dur="10s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.34;0.36;0.94;1" dur="10s" repeatCount="indefinite"/>
+          <rect x="-100" y="236" width="80" height="80" rx="8" fill="url(#cubeB)"/>
+          <rect x="20" y="236" width="80" height="80" rx="8" fill="url(#cubeB)"/>
+        </g>
+        <path d="M-150 316 H150 Q120 380 0 380 Q-120 380 -150 316 Z" fill="url(#pan)" filter="url(#sh)"/>
+      </g>
+    </g>
+  </g>
+
+  <circle cx="540" cy="700" r="30" fill="url(#gold)" stroke="#7C5216" stroke-width="5"/>
+  <circle cx="540" cy="700" r="40" fill="none" stroke="#4ADE80" stroke-width="6" filter="url(#gl)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0.4;1;0;0" keyTimes="0;0.8;0.83;0.86;0.89;0.94;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="r" values="40;40;80;80" keyTimes="0;0.8;0.94;1" dur="10s" repeatCount="indefinite"/>
+  </circle>
+
+  <g transform="translate(540 1680)">
+    <rect x="-320" y="-36" width="640" height="72" rx="36" fill="#1C1917" fill-opacity="0.85" stroke="#57534E" stroke-width="3"/>
+    <path d="M0 -26 V26" stroke="#4ADE80" stroke-width="4"/>
+    <circle r="18" fill="#FBBF24">
+      <animate attributeName="cx" values="0;0;-260;-260;170;-110;65;-20;0;0" keyTimes="0;0.1;0.22;0.4;0.5;0.58;0.66;0.73;0.8;1" dur="10s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

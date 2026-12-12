@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Layered Classical Moon-Gate Architectural Portal Frame</title>
+  <defs>
+    <linearGradient id="arch268" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7E5E4"/>
+      <stop offset="50%" stop-color="#A8A29E"/>
+      <stop offset="100%" stop-color="#44403C"/>
+    </linearGradient>
+    <linearGradient id="gold268" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Courtyard Wall Frame -->
+  <rect x="38" y="48" width="436" height="416" rx="12" stroke="url(#arch268)" stroke-width="8"/>
+  <path d="M26 48 H486" stroke="url(#gold268)" stroke-width="10" stroke-linecap="round"/>
+  <!-- Outer Primary Circular Moon-Gate Ring -->
+  <circle cx="256" cy="272" r="176" stroke="url(#arch268)" stroke-width="16"/>
+  <circle cx="256" cy="272" r="162" stroke="url(#gold268)" stroke-width="3.5"/>
+  <!-- Recessed Secondary Perspective Moon-Gate -->
+  <circle cx="256" cy="278" r="126" stroke="#A8A29E" stroke-width="6" opacity="0.78"/>
+  <circle cx="256" cy="284" r="88" stroke="url(#gold268)" stroke-width="3.5" opacity="0.82"/>
+  <!-- Stepping-Stone Threshold Plinths -->
+  <path d="M124 416 H388 M156 392 H356 M188 370 H324" stroke="url(#gold268)" stroke-width="5" stroke-linecap="round"/>
+  <!-- Corner Fretwork Accents -->
+  <g stroke="url(#gold268)" stroke-width="4">
+    <path d="M58 118 V68 H108"/>
+    <path d="M454 118 V68 H404"/>
+    <path d="M58 394 V444 H108"/>
+    <path d="M454 394 V444 H404"/>
+  </g>
+</svg>

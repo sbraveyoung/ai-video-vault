@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_29",
+  "file_name": "ffpreset_29_anamorphic_239_scope_crop_matte.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_29_anamorphic_239_scope_crop_matte.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「2.39:1电影变形宽银幕遮幅」（ffpreset_29_anamorphic_239_scope_crop_matte.sh）：支持全画幅纯黑影院遮幅（MODE=matte）或原生 2.39:1 宽幅裁切（MODE=crop），并支持垂直构图微移 Y_SHIFT_PCT。 用法：`./ffpreset_29_anamorphic_239_scope_crop_matte.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Anamorphic 2.39:1 Cinema Scope Crop + Matte' (ffpreset_29_anamorphic_239_scope_crop_matte.sh): DCI 2.39:1 cinema scope reframer supporting either full-frame black letterbox matte or native 2.39:1 cropped output with vertical shift. Usage: ./ffpreset_29_anamorphic_239_scope_crop_matte.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, split, crop, drawbox, overlay, setsar, format），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, MODE, Y_SHIFT_PCT, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「2.39:1电影变形宽银幕遮幅」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["宽银幕电影", "院线仪式感", "命令行滤镜", "克制构图"],
+  "scene_tags": ["电影感片头", "旅行大片", "预告片交付", "2.39:1", "宽银幕", "电影遮幅", "变形裁切", "anamorphic", "2.39-scope", "letterbox-matte", "cinema-crop"],
+  "genre_fit": ["微电影", "影视混剪", "文旅大片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_29_anamorphic_239_scope_crop_matte.sh' input.mp4 output.mp4  # ./ffpreset_29_anamorphic_239_scope_crop_matte.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2218,
+    "line_count": 48,
+    "description": "Anamorphic 2.39:1 Cinema Scope Crop + Matte (2.39:1电影变形宽银幕遮幅)",
+    "cli_usage": "./ffpreset_29_anamorphic_239_scope_crop_matte.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "MODE", "Y_SHIFT_PCT", "CRF"],
+    "ffmpeg_filters": ["scale", "split", "crop", "drawbox", "overlay", "setsar", "format"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

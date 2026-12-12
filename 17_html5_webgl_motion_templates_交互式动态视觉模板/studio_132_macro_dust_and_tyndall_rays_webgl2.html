@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 132 · WebGL2 丁达尔体积光束 / 浮尘微粒与袅袅香烟叠层室 (screen_blend WebM) · Macro Dust & Tyndall Rays WebGL2</title>
+<style>
+:root{--bg:#060608;--panel:#12131a;--line:#252736;--txt:#eceae4;--muted:#96938a;--acc:#fbbf24;--cyan:#38bdf8;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(251,191,36,.16);color:var(--acc);border:1px solid rgba(251,191,36,.4)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#1b1d28;color:var(--txt);border:1px solid #31354a;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#252838}
+button.primary{background:linear-gradient(135deg,#d97706,#ea580c);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:335px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0c0d13;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range],input[type=color]{width:100%;accent-color:var(--acc)}
+select{background:#161822;color:var(--txt);border:1px solid #2c3044;border-radius:6px;padding:5px 7px;font-size:12px}
+input[type=color]{height:26px;border:1px solid #2c3044;border-radius:6px;background:#161822;padding:2px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.vp{flex:1;background:#000;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#gl{max-width:100%;max-height:100%;border-radius:6px}
+.bar{display:flex;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 132 · WebGL2 丁达尔体积光束 / 浮尘微粒与袅袅香烟叠层室</span>
+    <span class="tag">纯黑零抬黑 screen_blend · 体积光柱 + 散景微尘 + 轻烟缕</span>
+  </div>
+  <div class="btns">
+    <button id="btnPlay" class="primary">⏸ 暂停漂浮</button>
+    <button id="btnPng">⬇ 导出黑底叠层 PNG</button>
+    <button id="btnWebm" class="ok">● 录制 6s 光尘 WebM</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>四大光影氛围预设 <span>ATMOSPHERE PRESETS</span></h3>
+      <div class="presets">
+        <button data-p="temple">古寺午后金光浮尘</button>
+        <button data-p="incense">静室青烟袅袅微光</button>
+        <button data-p="noir">悬疑冷蓝斜射光束</button>
+        <button data-p="stage">剧场琥珀追光尘海</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>丁达尔光束参数 <span>TYNDALL SHAFTS</span></h3>
+      <div class="row"><label>画幅规格</label><select id="aspect">
+        <option value="1280x720">16:9 横屏 (1280×720)</option>
+        <option value="720x1280">9:16 竖屏 (720×1280)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>光束倾角</label><input id="angle" type="range" min="-0.8" max="0.8" step="0.02" value="0.34"><span id="vAng">0.34</span></div>
+      <div class="row"><label>光柱亮度</label><input id="rayGain" type="range" min="0" max="1.6" step="0.05" value="0.85"><span id="vRay">0.85</span></div>
+      <div class="row"><label>微距浮尘密度</label><input id="dust" type="range" min="0" max="1.8" step="0.05" value="1.1"><span id="vDst">1.10</span></div>
+      <div class="row"><label>香烟轻缕浓度</label><input id="smoke" type="range" min="0" max="1.6" step="0.05" value="0.65"><span id="vSmk">0.65</span></div>
+      <div class="row"><label>微风飘动速率</label><input id="speed" type="range" min="0.2" max="2.2" step="0.05" value="0.85"><span id="vSpd">0.85</span></div>
+    </div>
+    <div class="card">
+      <h3>色温配色 <span>LIGHT SPECTRUM</span></h3>
+      <div class="row"><label>体积光束色</label><input id="colRay" type="color" value="#fde68a"><span>RAY</span></div>
+      <div class="row"><label>轻烟/尘辉色</label><input id="colSmk" type="color" value="#93c5fd"><span>WISP</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="gl" width="1280" height="720"></canvas></div>
+    <div class="bar">
+      <span style="color:var(--acc)">BLACK FLOOR = 0.000 · READY FOR FFMPEG format=gbrp screen_blend</span>
+      <span id="recInfo" style="color:var(--ok)">READY · WebGL2</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('gl'),gl=cv.getContext('webgl2',{preserveDrawingBuffer:true});
+const PRESETS={
+  temple:{angle:0.36,rayGain:0.95,dust:1.25,smoke:0.45,speed:0.75,colRay:'#fde68a',colSmk:'#fcd34d'},
+  incense:{angle:0.18,rayGain:0.42,dust:0.65,smoke:1.45,speed:0.7,colRay:'#cbd5e1',colSmk:'#93c5fd'},
+  noir:{angle:-0.42,rayGain:1.05,dust:0.95,smoke:0.55,speed:0.9,colRay:'#7dd3fc',colSmk:'#38bdf8'},
+  stage:{angle:0.0,rayGain:1.2,dust:1.6,smoke:0.75,speed:1.15,colRay:'#fbbf24',colSmk:'#f97316'}
+};
+const VS=`#version 300 es
+in vec2 aPos;out vec2 vUv;
+void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}`;
+const FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 fragColor;
+uniform vec2 uRes;uniform float uTime,uAng,uRay,uDust,uSmoke;uniform vec3 uColRay,uColSmk;
+float hash21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){
+  vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
+  return mix(mix(hash21(i),hash21(i+vec2(1,0)),f.x),mix(hash21(i+vec2(0,1)),hash21(i+vec2(1,1)),f.x),f.y);
+}
+float fbm(vec2 p){
+  float v=0.0,a=0.5;
+  for(int i=0;i<5;i++){v+=a*noise(p);p=p*2.03+vec2(1.7,-1.2);a*=0.5;}
+  return v;
+}
+float dustLayer(vec2 uv,float scale,float t,float blur){
+  vec2 st=uv*scale;
+  st.x+=sin(t*0.35+uv.y*2.4)*0.35;
+  st.y+=t*0.18;
+  vec2 id=floor(st),gv=fract(st)-0.5;
+  float h=hash21(id);
+  vec2 pos=vec2(fract(h*13.7)-0.5,fract(h*37.1)-0.5)*0.62;
+  pos+=vec2(sin(t*1.1+h*6.28),cos(t*0.85+h*9.1))*0.14;
+  float r=0.04+0.12*fract(h*71.3);
+  float d=length(gv-pos);
+  float mote=smoothstep(r+blur,r*0.2,d);
+  float twinkle=0.55+0.45*sin(t*2.4+h*25.0);
+  return mote*twinkle*step(0.58,h);
+}
+void main(){
+  vec2 uv=vUv;
+  float ar=uRes.x/uRes.y;
+  vec2 p=(uv-0.5)*vec2(ar,1.0);
+  float t=uTime;
+  // 1) Volumetric Tyndall rays originating above top edge
+  vec2 origin=vec2(-uAng*1.1,0.92);
+  vec2 dir=p-origin;
+  float ang=atan(dir.x,-dir.y);
+  float dist=length(dir);
+  float shafts=0.0;
+  shafts+=pow(max(0.0,sin(ang*11.0+sin(t*0.35)*0.4)*0.5+0.5),3.2)*0.6;
+  shafts+=pow(max(0.0,sin(ang*23.0-t*0.22+1.2)*0.5+0.5),4.0)*0.45;
+  shafts*=smoothstep(1.9,0.2,dist)*smoothstep(0.75,0.08,abs(ang-uAng*0.7));
+  float mist=fbm(p*2.6+vec2(t*0.08,-t*0.12));
+  vec3 col=uColRay*shafts*(0.55+0.7*mist)*uRay*0.72;
+  // 2) Curling incense smoke wisps rising from lower third
+  if(uSmoke>0.01){
+    vec2 sp=vec2(p.x*1.5,uv.y*2.2-t*0.28);
+    float warp=fbm(sp*1.8+vec2(0.0,-t*0.18));
+    float ribbon=exp(-pow((p.x+sin(uv.y*4.5-t*0.9)*0.16+(warp-0.5)*0.42)*5.2,2.0));
+    float ribbon2=exp(-pow((p.x-0.25+cos(uv.y*3.8-t*0.7)*0.14+(warp-0.5)*0.36)*6.0,2.0));
+    float wisp=(ribbon+ribbon2*0.65)*smoothstep(0.0,0.22,uv.y)*smoothstep(1.0,0.25,uv.y)*fbm(sp*3.4+warp*2.0);
+    col+=uColSmk*wisp*uSmoke*0.58;
+  }
+  // 3) Multi-depth macro dust motes (sharp mid + soft bokeh foreground)
+  if(uDust>0.01){
+    float d1=dustLayer(p,11.0,t*0.55,0.03);
+    float d2=dustLayer(p+vec2(4.2,1.9),19.0,t*0.4,0.015);
+    float d3=dustLayer(p+vec2(-2.7,5.3),5.8,t*0.75,0.12)*0.6;
+    float dustSum=(d1*0.9+d2*0.7+d3)*uDust;
+    col+=mix(uColRay,vec3(1.0),0.45)*dustSum*(0.45+shafts*1.3);
+  }
+  // Strict pure-black outer edge fade for seamless screen_blend compositing
+  float edge=smoothstep(0.0,0.06,uv.x)*smoothstep(1.0,0.94,uv.x)*smoothstep(0.0,0.06,uv.y)*smoothstep(1.0,0.94,uv.y);
+  col=max(vec3(0.0),col*edge);
+  fragColor=vec4(clamp(col,0.0,1.0),1.0);
+}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const aL=gl.getAttribLocation(pr,'aPos');gl.enableVertexAttribArray(aL);gl.vertexAttribPointer(aL,2,gl.FLOAT,false,0,0);
+const U={};['uRes','uTime','uAng','uRay','uDust','uSmoke','uColRay','uColSmk'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+const hex3=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
+let playing=true,simT=0,lastTs=0;
+function sync(){
+  $('vAng').textContent=(+$('angle').value).toFixed(2);$('vRay').textContent=(+$('rayGain').value).toFixed(2);
+  $('vDst').textContent=(+$('dust').value).toFixed(2);$('vSmk').textContent=(+$('smoke').value).toFixed(2);
+  $('vSpd').textContent=(+$('speed').value).toFixed(2);
+}
+function render(ts){
+  if(!lastTs)lastTs=ts;
+  const dt=Math.min(0.05,(ts-lastTs)/1000);lastTs=ts;
+  if(playing)simT+=dt*(+$('speed').value);
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform1f(U.uTime,simT);
+  gl.uniform1f(U.uAng,+$('angle').value);gl.uniform1f(U.uRay,+$('rayGain').value);
+  gl.uniform1f(U.uDust,+$('dust').value);gl.uniform1f(U.uSmoke,+$('smoke').value);
+  gl.uniform3fv(U.uColRay,hex3($('colRay').value));gl.uniform3fv(U.uColSmk,hex3($('colSmk').value));
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  requestAnimationFrame(render);
+}
+$('aspect').onchange=()=>{const [w,h]=$('aspect').value.split('x').map(Number);cv.width=w;cv.height=h;};
+$('btnPlay').onclick=()=>{playing=!playing;$('btnPlay').textContent=playing?'⏸ 暂停漂浮':'▶ 继续漂浮';};
+$('btnPng').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='studio_132_tyndall_dust.png';a.click();});
+$('btnWebm').onclick=()=>{
+  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:8000000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:mime}));a.download='studio_132_tyndall_dust_6s.webm';a.click();$('recInfo').textContent='✓ WebM 导出完成';};
+  $('recInfo').textContent='● 录制 6.0s 中...';rec.start();setTimeout(()=>rec.stop(),6000);
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);sync();
+});
+['angle','rayGain','dust','smoke','speed'].forEach(id=>$(id).addEventListener('input',sync));
+sync();requestAnimationFrame(render);
+</script>
+</body>
+</html>

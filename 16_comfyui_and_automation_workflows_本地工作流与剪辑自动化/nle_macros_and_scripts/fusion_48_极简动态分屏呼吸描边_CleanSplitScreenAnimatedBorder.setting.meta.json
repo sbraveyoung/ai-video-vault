@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_48_cleansplitscreenanimatedborder",
+  "file_name": "fusion_48_极简动态分屏呼吸描边_CleanSplitScreenAnimatedBorder.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_48_极简动态分屏呼吸描边_CleanSplitScreenAnimatedBorder.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 双输入分屏包装宏 `CleanSplitScreenAnimatedBorder`（「极简动态分屏呼吸描边」）：接收左右/双镜头输入，自由调节分割中轴位置与倾斜角度，分割极细描边在入场 18 帧内由中心平滑延展并自动联动中轴坐标与轻微柔光晕。",
+  "summary_en": "DaVinci Resolve Fusion dual-input MacroOperator 'CleanSplitScreenAnimatedBorder' joining two clips along a freely repositionable, rotatable split axis with an animated hairline border that draws cleanly over 18 frames and tracks split geometry automatically.",
+  "ai_director_notes_zh": "分割线 DividerLineMask 的中心与角度通过表达式自动锁死到 SplitMaskRight 边界，剪辑师只需关键帧动画化 Split Pivot Center 即可制作「前后对比推拉帘」或「双空间平行蒙太奇」而无需手调描边位置。",
+  "when_to_use_zh": "制作 18_ 昼夜对比、调色前后拉帘展示、财经双指标对照或短剧双时空平行剪辑时直接接入两路视频。",
+  "avoid_when_zh": "请确保两路输入素材分辨率一致或上游已做 Resize 统一，否则 Fusion 合成坐标会出现比例偏移。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["极简现代", "利落对比", "动态线条", "栏目包装"],
+  "scene_tags": [
+    "双画面分屏",
+    "前后对比",
+    "平行蒙太奇",
+    "科普对照",
+    "动态分屏描边",
+    "双画面对比",
+    "斜切分屏",
+    "29_分屏配套",
+    "极简包装",
+    "达芬奇宏",
+    "split-screen animated border",
+    "dual-clip comparison",
+    "angled divider line",
+    "category 29 companion",
+    "DaVinci Fusion macro"
+  ],
+  "genre_fit": ["科技评测", "财经对比", "视觉调色展示", "短剧分屏"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_48_极简动态分屏呼吸描边_CleanSplitScreenAnimatedBorder.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'CleanSplitScreenAnimatedBorder'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3826,
+    "line_count": 91,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "CleanSplitScreenAnimatedBorder",
+    "exposed_parameters": [
+      "Left / Primary Clip",
+      "Right / Secondary Clip",
+      "Split Pivot Center",
+      "Divider Slant Angle",
+      "Divider Line Thickness",
+      "Border Red",
+      "Border Green",
+      "Border Blue",
+      "Border Subtle Glow"
+    ],
+    "internal_nodes": [
+      "LeftClipPipe",
+      "RightClipPipe",
+      "SplitMaskRight",
+      "SplitPanelsMerge",
+      "DividerLineMask",
+      "DividerAccentColor",
+      "DividerSoftHalo",
+      "FinalSplitComp"
+    ]
+  }
+}

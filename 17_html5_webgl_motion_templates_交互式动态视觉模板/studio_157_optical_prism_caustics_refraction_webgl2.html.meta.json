@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_157",
+  "file_name": "studio_157_optical_prism_caustics_refraction_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_157_optical_prism_caustics_refraction_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl2_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 光学棱镜色散光束与焦散折射波纹生成台《Studio 157 · 光学棱镜色散光束与焦散折射波纹生成台》：基于物理柯西七波段可见光色散模型与四向干涉焦散光网，实时生成三棱镜彩虹折射光扇、玻璃切面高光边缘与水下色散焦散波纹，严格纯黑 0.0 黑位直出 60fps screen_blend WebM 与 PNG。",
+  "summary_en": "Zero-CDN offline WebGL2 optical prism dispersion beam and refractive caustics generator (Studio 157): 7-band Cauchy spectral fan refraction, glass prism facet edge glow, chromatically dispersed interference caustics, true 0.0 pure-black floor for RGB screen_blend WebM/PNG and FFmpeg script export.",
+  "ai_director_notes_zh": "内置三棱镜七彩折射、水下焦散光网、钻石切面星芒与暗室棱镜扫光 4 套光学预设，可单独开关光束或焦散层灵活适配产品特写与转场。",
+  "when_to_use_zh": "美妆奢品、光学硬件、玻璃材质产品展示或梦幻唯美空镜需要纯黑底七彩色散棱镜扫光与焦散光影叠层时使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出对应媒体/规范文件，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["晶莹通透", "彩虹色散", "高端美学"],
+  "scene_tags": ["棱镜折射光束", "水下焦散光网", "奢品高光叠层"],
+  "genre_fit": ["高端产品广告", "视觉艺术短片", "科技美学片头"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_157_optical_prism_caustics_refraction_webgl2.html' locally to export 60fps pure-black prism & caustics WebM for RGB screen_blend."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12786,
+    "line_count": 206,
+    "html_title": "Studio 157 · WebGL2 光学棱镜色散光束与焦散折射波纹生成台 (screen_blend WebM) · Optical Prism Caustics WebGL2",
+    "render_engine": "WebGL2 (GLSL ES 3.00)",
+    "zero_cdn_offline": true,
+    "control_input_count": 9,
+    "button_count": 8,
+    "sample_buttons": ["⏸ 暂停流动", "⬇ 导出 PNG", "● 录制 5s WebM", "⬇ FFmpeg 叠层脚本", "三棱镜七彩折射", "水下焦散光网"],
+    "export_capabilities": ["60fps Pure-Black Prism Caustics 5s WebM", "Optical Overlay PNG", "FFmpeg format=gbrp screen_blend SH"]
+  }
+}

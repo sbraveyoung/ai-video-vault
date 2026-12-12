@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_144",
+  "file_name": "studio_144_srt_ass_bilingual_dualstack_editor.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_144_srt_ass_bilingual_dualstack_editor.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线中英双语双层字幕时轴编辑器《Studio 144 · 中英双语双层字幕时轴编辑器与安全区预览台 (.ass / .srt) · SRT/ASS Bilingual Dual-Stack Editor》：支持拖入解析本地 .srt 或在线逐条编辑中文主行+英文副行起止时间与整体 ±200ms 同步时移，在 9:16 竖屏平台 UI 避让红线与 16:9 院线安全框内实时预演，一键导出含 ZH_Main / EN_Sub 独立样式的标准 .ass 与双行 .srt 字幕文件。",
+  "summary_en": "Zero-CDN offline Chinese+English dual-stack subtitle timing editor (Studio 144 · SRT/ASS Bilingual Dual-Stack Editor): Live cue editor with local .srt import, global ±200ms sync shift, real-time 9:16 and 16:9 platform safe-zone preview, and 1-click export of dual-style Advanced SubStation Alpha (.ass) and bilingual .srt files.",
+  "ai_director_notes_zh": "内置 14 个排印安全区控件及 11 个操作按钮（含院线黑金双语、抖音高对比黄白、纪录片极简白灰、赛博青粉霓虹 4 套预设），与 12_ 字幕样式库及 FFmpeg ass 烧录管线无缝对接。",
+  "when_to_use_zh": "需要制作中英双语叠层字幕、在烧录前于 9:16 抖音/视频号或 16:9 院线安全区内精准校对字体层级与边距，并直接导出规范 .ass/.srt 时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 .ass / .srt 文件，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["中英双语字幕", "安全区实时预演", "双轨ASS导出"],
+  "scene_tags": ["12类目字幕协同", "SRT导入解析", "9:16平台避让框"],
+  "genre_fit": ["出海双语短剧", "深度双语科普", "院线纪录片字幕"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_144_srt_ass_bilingual_dualstack_editor.html' locally to author and export dual-stack ZH+EN .ass/.srt subtitles for FFmpeg ass burn-in."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13645,
+    "line_count": 141,
+    "html_title": "Studio 144 · 中英双语双层字幕时轴编辑器与安全区预览台 (.ass / .srt) · SRT/ASS Bilingual Dual-Stack Editor",
+    "render_engine": "HTML5 DOM + Canvas2D Safe-Zone Preview",
+    "zero_cdn_offline": true,
+    "control_input_count": 14,
+    "button_count": 11,
+    "sample_buttons": ["▶ 播放预演", "⬇ 导出 .ass", "⬇ 导出 .srt", "院线黑金双语", "抖音高对比黄白", "纪录片极简白灰"],
+    "export_capabilities": ["Dual-Style Advanced SubStation Alpha (.ass)", "Bilingual SubRip (.srt)"]
+  }
+}

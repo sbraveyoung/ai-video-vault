@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_142",
+  "file_name": "studio_142_period_drama_lantern_bokeh_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_142_period_drama_lantern_bokeh_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl2_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 古风宫灯氛围与水波涟漪合成器《Studio 142 · WebGL2 古风宫灯暖光散景与暮雨涟漪叠层机 (WebM / PNG) · Period Drama Lantern Bokeh WebGL2》：通过 GLSL ES 3.00 实时渲染多景深朱红/金琥珀宫灯电影级散景光斑、湖面镜面倒影摇曳、同心雨滴涟漪波纹与 FBM 丝绸暮雾，支持暮色黛蓝直出（direct_track）或纯黑零抬黑（screen_blend），支持 16:9/9:16 导出 6s WebM 与 PNG。",
+  "summary_en": "Zero-CDN offline WebGL2 Chinese period-drama atmosphere generator (Studio 142 · Period Drama Lantern Bokeh WebGL2): Real-time GLSL ES 3.00 warm palace lantern optical bokeh, lake reflection shimmer, expanding concentric raindrop ripples, and drifting FBM twilight mist in direct twilight or pure-black screen_blend modes with 6s WebM/PNG export.",
+  "ai_director_notes_zh": "内置 8 个光学散景与雨雾控件及 7 个操作按钮（含雨夜宫灯黛蓝湖、纯黑底暖灯散景、中秋金桂倒影湖、烟雨朱红朦胧雾 4 套预设），与 38_ 年代剧与民国古风实景空镜完美匹配。",
+  "when_to_use_zh": "为古风短剧、民国年代剧、诗词人文片或国风音乐视频制作高质感暖灯散景氛围背景或纯黑 screen_blend 光斑雨幕叠层时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 WebM/PNG，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["古风宫灯散景", "暮雨湖面涟漪", "东方诗意氛围"],
+  "scene_tags": ["WebGL2光斑叠层", "38类目古风配套", "纯黑screen_blend"],
+  "genre_fit": ["古风仙侠短剧", "民国年代剧", "国风人文纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_142_period_drama_lantern_bokeh_webgl2.html' locally to export 6s warm palace lantern bokeh & raindrop ripple WebM/PNG for direct_track or RGB screen_blend."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13199,
+    "line_count": 220,
+    "html_title": "Studio 142 · WebGL2 古风宫灯暖光散景与暮雨涟漪叠层机 (WebM / PNG) · Period Drama Lantern Bokeh WebGL2",
+    "render_engine": "WebGL2 (GLSL ES 3.00)",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 7,
+    "sample_buttons": ["⏸ 暂停光影", "⬇ 导出氛围 PNG", "● 录制 6s 氛围 WebM", "雨夜宫灯黛蓝湖", "纯黑底暖灯散景", "中秋金桂倒影湖"],
+    "export_capabilities": ["6.0s Lantern Bokeh & Water Ripples WebM", "High-Res Period Atmosphere PNG"]
+  }
+}

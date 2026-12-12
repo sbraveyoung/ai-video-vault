@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_124_xhs_lifestyle_editorial_3x4",
+  "title_zh": "小红书原生3:4日光奶油生活美学混剪（3:4）",
+  "title_en": "Xiaohongshu Native 3:4 Sunlit Lifestyle Editorial Montage (3:4)",
+  "genre": "xiaohongshu_3x4",
+  "description_zh": "小红书原生 3:4（1080x1440）图文短视频样板配方：串联 4 套 xhs34 日光静物/咖啡/奶油客厅/爱琴海露台实景，叠加 21_ cover_51 奶油杂志透明边框、12_ preset_49 原生 3:4 字幕与 28_ 咖啡馆治愈配乐。",
+  "description_en": "Native 3:4 (1080x1440) Xiaohongshu sunlit editorial montage using 4 xhs34 sets, 21_ cover_51 Cream Magazine RGBA border overlay, 12_ preset_49 3:4 subtitles, and 28_ cozy cafe BGM.",
+  "canvas": {
+    "width": 1080,
+    "height": 1440,
+    "fps": 30,
+    "aspect_ratio": "3:4"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "01_images_图片素材/xiaohongshu_3x4_sets_小红书3比4原生画幅实景/xhs34_01_travertine_water_ripple_sunlit_podium_3x4.png",
+      "duration": 3.2,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.07,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.3
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "01_images_图片素材/xiaohongshu_3x4_sets_小红书3比4原生画幅实景/xhs34_09_sunlit_wooden_pourover_coffee_bar_3x4.png",
+      "duration": 3.2,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.06,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.3
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "01_images_图片素材/xiaohongshu_3x4_sets_小红书3比4原生画幅实景/xhs34_17_ivory_boucle_armchair_limestone_fireplace_3x4.png",
+      "duration": 3.2,
+      "ken_burns": "pan_left",
+      "zoom_amount": 0.06,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.3
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "01_images_图片素材/xiaohongshu_3x4_sets_小红书3比4原生画幅实景/xhs34_19_aegean_whitewashed_arch_sea_terrace_3x4.png",
+      "duration": 3.3,
+      "ken_burns": "zoom_out",
+      "zoom_amount": 0.07
+    }
+  ],
+  "overlays": [
+    {
+      "path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_51_小红书奶油杂志优雅边框_CreamMagazineBorder_3x4.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 12.0,
+      "opacity": 0.96,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_15_治愈咖啡馆Vlog人声槽混音_CozyCafeVlogVoiceBed_60s.wav",
+      "gain_db": -3.5,
+      "loop": true,
+      "fade_in": 0.25,
+      "fade_out": 0.5
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_27_coffee_roastery_morning_30s.wav",
+      "gain_db": -11.0,
+      "loop": true,
+      "fade_in": 0.25,
+      "fade_out": 0.5
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_31_陶瓷咖啡匙搅拌轻碰_CeramicCoffeeSpoonStirClink.wav",
+        "at": 3.1,
+        "align_peak": false,
+        "gain_db": -7.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_49_小红书奶油种草标题_3x4.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 2.9,
+        "style": "Accent",
+        "text": "日光洞石 · 静奢美学展台"
+      },
+      {
+        "start": 3.15,
+        "end": 5.85,
+        "style": "Main",
+        "text": "原木手冲吧台的晨光慢调"
+      },
+      {
+        "start": 6.1,
+        "end": 8.75,
+        "style": "Main",
+        "text": "羊羔绒与石灰岩壁炉奶油角"
+      },
+      {
+        "start": 9.0,
+        "end": 11.65,
+        "style": "Accent",
+        "text": "爱琴海纯白拱门 · 原生3:4大片"
+      }
+    ]
+  }
+}

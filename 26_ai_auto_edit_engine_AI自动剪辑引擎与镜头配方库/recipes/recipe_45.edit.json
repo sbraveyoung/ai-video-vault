@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_45_cyber_midnight_subway_sprint_9x16",
+  "title_zh": "赛博午夜地铁与水晶沙漏高燃卡点（9:16）",
+  "title_en": 14.2,
+  "genre": "cyberpunk_beatsync_9x16",
+  "description_zh": "Wave 2/3 全新资产联动配方：赛博午夜地铁与水晶沙漏高燃卡点（9:16），深度串联实景空镜(01_/08_)、线索特写(27_)、虚拟台面(19_)、帧级音画转场(31_)、光学取景(32_)、张力爬升与鼓组(33_)、胶片颗粒片门(34_)及动态字幕(12_)。",
+  "description_en": "Wave 2/3 showcase timeline '14.2' combining drama sets (01_/08_), clue inserts (27_), studio plates (19_), AV transitions (31_), lens FX/viewfinders (32_), tension risers/stems (33_), film grain/gates (34_), and kinetic subtitles (12_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_96_赛博朋克品红青蓝霓虹调_CyberpunkMagentaCyan.cube",
+    "intensity": 0.62
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_05_赛博霓虹矩阵光速隧道_CyberMatrixTunnel_9x16_3s.mp4",
+      "duration": 2.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_02_赛博故障RGB电弧冲击套件_CyberGlitchArc_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -14.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_174_深夜无人地铁站台空镜_9x16_6s.mp4",
+      "duration": 3.9,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_06_分形闪电霹雳闪白套件_LightningCrackFlash_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -14.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_191_水晶沙漏流沙微距特写_9x16_6s.mp4",
+      "duration": 4.3,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_01_极速光刃闪白冲击套件_LaserBladeFlash_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -14.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_09_抖音竖屏下集预告双框片尾_DouyinNextEpOutro_9x16_4s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_26_subway_platform_night_9x16.png",
+      "mode": "direct_track",
+      "start": 6.7,
+      "end": 10.4,
+      "x": 60,
+      "y": 140,
+      "width": 960,
+      "height": 790,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_14_crystal_hourglass_sand_macro_9x16.png",
+      "mode": "direct_track",
+      "start": 6.7,
+      "end": 10.4,
+      "x": 60,
+      "y": 990,
+      "width": 960,
+      "height": 790,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_01_竖屏上下双拼霓虹流光框_Vert2PanelNeonSplit_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 6.7,
+      "end": 10.4,
+      "opacity": 0.96,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_01_变形镜头青蓝光斑横扫_AnamorphicCyanStreak_9x16.mp4",
+      "mode": "auto",
+      "start": 2.6,
+      "end": 6.5,
+      "opacity": 0.55,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_07_棱镜边缘色散脉冲光晕_PrismaticChromaticPulse_9x16.mp4",
+      "mode": "auto",
+      "start": 6.6,
+      "end": 10.5,
+      "opacity": 0.45,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_15_复古VHS水平追踪扫描飘移_VHSTrackingShimmer_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.2,
+      "opacity": 0.38,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_06_赛博雨夜暗黑人声槽混音_CyberpunkRainNoirVoiceBed_60s.wav",
+      "trim_start": 8.0,
+      "gain_db": -4.0,
+      "fade_in": 0.35,
+      "fade_out": 0.85,
+      "duck_windows": [
+        {
+          "start": 6.6,
+          "end": 10.4,
+          "duck_db": -3.5
+        }
+      ]
+    },
+    "sfx": [
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_04_赛博数字故障蓄能_CyberDigitalGlitchBuildup_2s.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -14.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_29_电脉冲震荡低频轰击_CyberEMPSubDrop_3s.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -14.0
+      }
+    ],
+    "master": {
+      "target_lufs": -15.5,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_16_赛博霓虹工业_CyberpunkIndustrial_124bpm_low_subkick.wav",
+      "gain_db": -18.0,
+      "loop": true,
+      "fade_in": 0.4,
+      "fade_out": 0.8
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_24_赛博扫描故障花字_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 2.5,
+        "style": "Main",
+        "text": "MIDNIGHT SYNC // 午夜地铁频段"
+      },
+      {
+        "start": 6.9,
+        "end": 10.2,
+        "style": "Accent",
+        "text": "沙漏逆转 · 赛博时空折叠"
+      }
+    ]
+  }
+}

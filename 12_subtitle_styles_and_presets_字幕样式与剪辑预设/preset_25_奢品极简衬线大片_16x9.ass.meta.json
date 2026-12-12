@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_25_ass",
+  "file_name": "preset_25_奢品极简衬线大片_16x9.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_25_奢品极简衬线大片_16x9.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「奢品极简衬线大片」，画布 1920x1080，含 3 套样式（Main/Sub/Accent，主字体 Songti SC 52px）与 5 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'luxury_editorial_minimal' (preset_25_奢品极简衬线大片_16x9), PlayRes 1920x1080, 3 styles (Songti SC 52px), 5 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：奢品极简衬线大片字幕（16:9 横屏）。支持直接传给 ai_timeline_renderer.py subtitles.path 或供 libass / srt_to_ass_kinetic_upgrader.py 复用样式与动效标签。",
+  "when_to_use_zh": "适配高奢品牌 TVC、私人飞机/酒店空间大片与时尚杂志 16:9 横屏，香槟丝绸衬线字配电影级宽字距缓慢收束。",
+  "avoid_when_zh": "画布锁定为 16:9（1920x1080），烧录前确认目标画幅匹配且本机可用 Songti SC 字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["高奢极简", "香槟鎏金", "杂志衬线", "高级留白"],
+  "scene_tags": ["字幕动效", "16:9", "luxury_editorial_minimal"],
+  "genre_fit": ["高奢商业", "时尚杂志", "建筑空间", "品牌TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"subtitles='12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_25_奢品极简衬线大片_16x9.ass'\" -c:v libx264 -pix_fmt yuv420p -c:a copy sub_burned.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1504,
+    "comment_title": "Universal Kinetic Subtitle Preset: 奢品极简衬线大片字幕（16:9 横屏）",
+    "slug": "luxury_editorial_minimal",
+    "play_res_x": 1920,
+    "play_res_y": 1080,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "Songti SC",
+        "fontsize": "52",
+        "primary_colour": "&H00D5E6EF",
+        "outline_colour": "&H000B0F12",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "Songti SC",
+        "fontsize": "34",
+        "primary_colour": "&H006AAFD4",
+        "outline_colour": "&H000B0F12",
+        "alignment": "2"
+      },
+      {
+        "name": "Accent",
+        "font": "Songti SC",
+        "fontsize": "56",
+        "primary_colour": "&H006AAFD4",
+        "outline_colour": "&H000B0F12",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 5
+  }
+}

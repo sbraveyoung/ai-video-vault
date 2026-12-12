@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_40",
+  "file_name": "ffpreset_40_ebu_r128_dualpass_bt709_master.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_40_ebu_r128_dualpass_bt709_master.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「广播级双遍EBU R128响度与BT.709成片母带管线」（ffpreset_40_ebu_r128_dualpass_bt709_master.sh）：交付级视音频一体化母带脚本：自动两遍线性 EBU R128 响度校准（-14 LUFS / -1.5 dBTP / 48kHz 立体声）并严格标准化 Rec.709 TV H.264 High +faststart。 用法：`./ffpreset_40_ebu_r128_dualpass_bt709_master.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'EBU R128 Broadcast Dual-Pass Loudness + BT.709 Video Master' (ffpreset_40_ebu_r128_dualpass_bt709_master.sh): Broadcast mastering script combining true dual-pass linear EBU R128 loudness normalization (-14 LUFS / -1.5 dBTP / 48kHz stereo) with strict Rec.709 TV H.264 High delivery. Usage: ./ffpreset_40_ebu_r128_dualpass_bt709_master.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, setsar, format, loudnorm），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, FFPROBE_BIN, PYTHON_BIN, TARGET_I, TARGET_TP, TARGET_LRA, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「广播级双遍EBU R128响度与BT.709成片母带管线」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["广播交付", "母带标准", "命令行滤镜", "专业规范"],
+  "scene_tags": ["全平台终混交付", "短视频合规母带", "成片压制", "EBU R128", "双遍响度", "BT.709母带", "成片封装", "ebu-r128", "loudnorm", "bt709-master", "broadcast-delivery"],
+  "genre_fit": ["全题材交付", "AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_40_ebu_r128_dualpass_bt709_master.sh' input.mp4 output.mp4  # ./ffpreset_40_ebu_r128_dualpass_bt709_master.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3574,
+    "line_count": 83,
+    "description": "EBU R128 Broadcast Dual-Pass Loudness + BT.709 Video Master (广播级双遍EBU R128响度与BT.709成片母带管线)",
+    "cli_usage": "./ffpreset_40_ebu_r128_dualpass_bt709_master.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "FFPROBE_BIN", "PYTHON_BIN", "TARGET_I", "TARGET_TP", "TARGET_LRA", "CRF"],
+    "ffmpeg_filters": ["scale", "setsar", "format", "loudnorm"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

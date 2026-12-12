@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_wf_07_mac_mps_controlnet_depth_empty_set_consist_json_f67f",
+  "file_name": "wf_07_mac_mps_controlnet_depth_empty_set_consistency.json",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_07_mac_mps_controlnet_depth_empty_set_consistency.json",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "comfyui_workflow_json",
+  "asset_type": "comfyui_workflow",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Apple Silicon (Mac MPS) ComfyUI 工作流「wf_07_mac_mps_controlnet_depth_empty_set_consistency」，共 14 个节点、15 条连线，核心节点 UNETLoader, DualCLIPLoader, VAELoader, ControlNetLoader, LoadImage。",
+  "summary_en": "Mac MPS ComfyUI workflow JSON (wf_07_mac_mps_controlnet_depth_empty_set_consistency) with 14 nodes and 15 links (UNETLoader, DualCLIPLoader, VAELoader, ControlNetLoader).",
+  "ai_director_notes_zh": "引用模型权重：flux1-dev.safetensors, t5xxl_fp16.safetensors, clip_l.safetensors, ae.safetensors, flux-depth-controlnet-bf16.safetensors；已适配 macOS MPS（无 CUDA 专属 SageAttention/triton 依赖）。",
+  "when_to_use_zh": "在本机 ComfyUI 执行「wf_07_mac_mps_controlnet_depth_empty_set_consistency」对应的文生图、图生视频、重打光、去物或超分批量流程时导入。",
+  "avoid_when_zh": "运行前请先核对本机 ComfyUI `models/` 目录中模型文件名是否与工作流权重名一致，防止 Missing Model 报错。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_07_mac_mps_controlnet_depth_empty_set_consistency.json' in local ComfyUI (http://127.0.0.1:8188) on Apple Silicon MPS"
+  },
+  "measured_tech": {
+    "file_size_bytes": 10923,
+    "format": "comfyui_ui_workflow_json",
+    "node_count": 14,
+    "link_count": 15,
+    "node_types": [
+      "UNETLoader",
+      "DualCLIPLoader",
+      "VAELoader",
+      "ControlNetLoader",
+      "LoadImage",
+      "ImageScale",
+      "CLIPTextEncode",
+      "FluxGuidance",
+      "ControlNetApplyAdvanced",
+      "EmptySD3LatentImage",
+      "KSampler",
+      "VAEDecode",
+      "SaveImage"
+    ],
+    "referenced_models": ["flux1-dev.safetensors", "t5xxl_fp16.safetensors", "clip_l.safetensors", "ae.safetensors", "flux-depth-controlnet-bf16.safetensors"]
+  }
+}

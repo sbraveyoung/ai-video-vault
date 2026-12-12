@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_smart_bgm_sfx_autoducker_py_e00c",
+  "file_name": "smart_bgm_sfx_autoducker.py",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/smart_bgm_sfx_autoducker.py",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Python 剪辑自动化 CLI 工具 `smart_bgm_sfx_autoducker.py`：Layer an instrumental BGM with smooth automatic volume ducking around timestamped；支持参数 --bgm --cue --ambience --output --duration --bgm-vol。",
+  "summary_en": "Python editing automation CLI (smart_bgm_sfx_autoducker.py): Layer an instrumental BGM with smooth automatic volume ducking around timestamped; CLI flags: --bgm --cue --ambience --output --duration --bgm-vol.",
+  "ai_director_notes_zh": "核心函数：parse_cue, build_duck_expr, mix_audio, main；全部解析 CLI 参数：--bgm, --cue, --ambience, --output, --duration, --bgm-vol, --sfx-vol, --amb-vol, --duck-gain, --duck-window。AI Agent 可直接命令行调度实现零手工批量后期。",
+  "when_to_use_zh": "需要命令行批量自动化执行 `smart_bgm_sfx_autoducker` 对应后期工序（Ken Burns、安全区封面、响度标准化、自动闪避、剪映草稿等）时调用。",
+  "avoid_when_zh": "调用前务必先运行 `--help` 确认必填输入输出路径，避免覆盖原始母带文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/smart_bgm_sfx_autoducker.py' --help  # Key flags: --bgm --cue --ambience --output --duration --bgm-vol"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5368,
+    "line_count": 132,
+    "docstring_summary": "Layer an instrumental BGM with smooth automatic volume ducking around timestamped",
+    "cli_flags": ["--bgm", "--cue", "--ambience", "--output", "--duration", "--bgm-vol", "--sfx-vol", "--amb-vol", "--duck-gain", "--duck-window"],
+    "top_functions": ["parse_cue", "build_duck_expr", "mix_audio", "main"]
+  }
+}

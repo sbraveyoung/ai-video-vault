@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_foley_and_stinger_cue_sheet_200_json_098c",
+  "file_name": "foley_and_stinger_cue_sheet_200.json",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/foley_and_stinger_cue_sheet_200.json",
+  "category": "15_ai_prompt_and_storyboard_vault",
+  "subcategory": "prompt_bank_json",
+  "asset_type": "structured_json_db",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "结构化 AI 分镜/提示词数据库「Non-Vocal Cinema Foley, Ambience, BGM & Stinger Cue Sheet (200 Cues)」，共收录 200 条可检索记录（列表键 `cues`，单条字段 cue_id, category, scene_context_zh, scene_context_en, audio_file）。",
+  "summary_en": "Structured JSON AI prompt/storyboard database (Non-Vocal Cinema Foley, Ambience, BGM & Stinger Cue Sheet (200 Cues)) containing 200 queryable records under 'cues'.",
+  "ai_director_notes_zh": "AI 编导 Agent 可直接按题材/引擎/镜头类型检索本库 200 条结构化记录，驱动生图/生视频/拟音批量生产，全程严禁硬编码虚构字段。",
+  "when_to_use_zh": "需要自动化批量抽取「Non-Vocal Cinema Foley, Ambience, BGM & Stinger Cue Sheet (200 Cues)」分镜蓝图、提示词或拟音 Cue 表时直接程序读取。",
+  "avoid_when_zh": "大体积 JSON 建议按索引或条件过滤读取，避免一次性全文塞入上下文窗口。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["结构化知识库", "批量检索", "电影感", "复古胶片", "叙事张力"],
+  "scene_tags": ["院线片头", "回忆闪回", "情绪空镜"],
+  "genre_fit": ["影视混剪", "微电影", "文艺Vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 -c \"import json; d=json.load(open('15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/foley_and_stinger_cue_sheet_200.json')); print(len(d['cues']))\""
+  },
+  "measured_tech": {
+    "file_size_bytes": 171862,
+    "top_level_keys": ["schema_version", "title", "audio_root_relative", "policy", "total_cues", "category_breakdown", "layer_role_breakdown", "cues"],
+    "schema_version": "v11.0-suite4",
+    "title": "Non-Vocal Cinema Foley, Ambience, BGM & Stinger Cue Sheet (200 Cues)",
+    "total_cues": 200,
+    "record_list_key": "cues",
+    "record_count": 200,
+    "record_sample_keys": [
+      "cue_id",
+      "category",
+      "scene_context_zh",
+      "scene_context_en",
+      "audio_file",
+      "relative_path",
+      "repo_relative_path",
+      "layer_role",
+      "recommended_gain_db",
+      "duck_bgm_db"
+    ],
+    "category_breakdown": {
+      "urban": 22,
+      "hospital": 22,
+      "courtroom": 22,
+      "suspense": 24,
+      "ancient": 22,
+      "sci-fi": 22,
+      "explainer": 22,
+      "transition": 22,
+      "foley": 22
+    }
+  }
+}

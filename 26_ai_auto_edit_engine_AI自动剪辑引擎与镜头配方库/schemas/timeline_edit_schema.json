@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.ai-video-library/schemas/timeline_edit_schema.json",
+  "title": "AI Auto-Edit Declarative Timeline Schema (.edit.json)",
+  "description": "Formal schema for declarative JSON-to-MP4 timelines rendered by 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py. All asset paths are relative to the repository root and automatically hydrate sibling <asset>.meta.json sidecars.",
+  "type": "object",
+  "required": ["schema_version", "recipe_id", "canvas", "shots"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Declarative timeline schema version."
+    },
+    "recipe_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]+$",
+      "description": "Unique slug identifier for this edit recipe or episode cut."
+    },
+    "title_zh": {
+      "type": "string",
+      "description": "Human-readable Chinese title of the edit template or episode."
+    },
+    "title_en": {
+      "type": "string",
+      "description": "Human-readable English title for multilingual AI agents."
+    },
+    "genre": {
+      "type": "string",
+      "description": "Primary genre/use-case tag (e.g. short_drama_9x16, documentary_16x9, knowledge_explainer)."
+    },
+    "description_zh": {
+      "type": "string",
+      "description": "Chinese director intent and editorial pacing notes."
+    },
+    "description_en": {
+      "type": "string",
+      "description": "English director intent and editorial pacing notes."
+    },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height", "fps"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 320, "maximum": 7680, "default": 1080 },
+        "height": { "type": "integer", "minimum": 320, "maximum": 7680, "default": 1920 },
+        "fps": { "type": "integer", "enum": [24, 25, 30, 60], "default": 30 },
+        "aspect_ratio": { "type": "string", "enum": ["9:16", "16:9", "3:4", "4:5", "1:1", "4:3", "2.35:1"] }
+      }
+    },
+    "video_master": {
+      "type": "object",
+      "description": "Final H.264 BT.709 TV-range mastering options.",
+      "properties": {
+        "crf": { "type": "integer", "minimum": 12, "maximum": 28, "default": 18 },
+        "preset": { "type": "string", "enum": ["ultrafast", "veryfast", "fast", "medium", "slow"], "default": "medium" },
+        "fade_in": { "type": "number", "minimum": 0, "maximum": 5, "default": 0 },
+        "fade_out": { "type": "number", "minimum": 0, "maximum": 5, "default": 0 }
+      }
+    },
+    "global_lut": {
+      "$ref": "#/$defs/lutSpec"
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ordered primary visual shots (videos, motion backgrounds, or stills with Ken Burns motion).",
+      "items": {
+        "type": "object",
+        "required": ["path", "duration"],
+        "properties": {
+          "id": { "type": "string" },
+          "path": { "type": "string", "description": "Repo-relative path to video or still image asset." },
+          "duration": { "type": "number", "exclusiveMinimum": 0.2, "maximum": 120.0 },
+          "trim_start": { "type": "number", "minimum": 0, "default": 0.0 },
+          "loop": { "type": "boolean", "default": false },
+          "ken_burns": {
+            "type": "string",
+            "enum": ["zoom_in", "zoom_out", "pan_left", "pan_right", "pan_up", "pan_down", "static"],
+            "default": "zoom_in",
+            "description": "Camera motion applied automatically when shot path is a still image."
+          },
+          "zoom_amount": { "type": "number", "minimum": 0.0, "maximum": 0.5, "default": 0.1 },
+          "lut": { "$ref": "#/$defs/lutSpec" },
+          "transition_out": { "$ref": "#/$defs/transitionSpec" },
+          "transition_in": { "$ref": "#/$defs/transitionSpec" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "overlays": {
+      "type": "array",
+      "description": "Timed visual overlays (Screen VFX MP4, VP9 Alpha WebM, RGBA bokeh/HUD/matte PNG, infographics, callout cards).",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string", "description": "Repo-relative overlay asset path." },
+          "mode": {
+            "type": "string",
+            "enum": ["auto", "screen_blend", "alpha_over", "overlay_blend", "multiply_blend", "chroma_key", "direct_track"],
+            "default": "auto",
+            "description": "'auto' reads sibling .meta.json compositing.mode."
+          },
+          "start": { "type": "number", "minimum": 0, "default": 0.0 },
+          "end": { "type": "number", "exclusiveMinimum": 0 },
+          "duration": { "type": "number", "exclusiveMinimum": 0.05 },
+          "loop": { "type": "boolean" },
+          "opacity": { "type": "number", "minimum": 0.0, "maximum": 1.0, "default": 1.0 },
+          "x": { "type": "integer", "default": 0 },
+          "y": { "type": "integer", "default": 0 },
+          "width": { "type": "integer", "minimum": 16 },
+          "height": { "type": "integer", "minimum": 16 },
+          "scale_mode": { "type": "string", "enum": ["cover", "contain", "stretch"], "default": "cover" },
+          "chroma_color": { "type": "string", "default": "0x00FF00" }
+        }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "description": "Multi-track stereo audio bus (foreground voiceover with optional room_ir convolution, BGM/Score with timed ducking, Ambience, optional Rhythm, timestamped peak-aligned SFX/Stingers) + EBU R128 mastering.",
+      "properties": {
+        "voiceover": {
+          "description": "Foreground voiceover track (single clip object or array of timed clips). Accepts repo-relative or existing external absolute paths and optional 36_ room_ir stereo convolution.",
+          "oneOf": [
+            { "$ref": "#/$defs/voiceoverSpec" },
+            {
+              "type": "array",
+              "items": { "$ref": "#/$defs/voiceoverSpec" }
+            }
+          ]
+        },
+        "bgm": { "$ref": "#/$defs/audioBed" },
+        "music": { "$ref": "#/$defs/audioBed" },
+        "ambience": { "$ref": "#/$defs/audioBed" },
+        "rhythm": { "$ref": "#/$defs/audioBed" },
+        "drums": { "$ref": "#/$defs/audioBed" },
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "at"],
+            "properties": {
+              "path": { "type": "string" },
+              "at": {
+                "oneOf": [
+                  { "type": "number", "minimum": 0 },
+                  { "type": "string", "pattern": "^(cut:[1-9][0-9]*|end)$" }
+                ],
+                "description": "Target timeline second or cut anchor ('cut:1', 'cut:2', 'end')."
+              },
+              "align_peak": {
+                "type": "boolean",
+                "default": true,
+                "description": "If true, reads sibling .meta.json measured_tech.sync_peak_sec so the transient lands exactly at 'at'."
+              },
+              "gain_db": { "type": "number", "minimum": -60, "maximum": 12 },
+              "duration": { "type": "number", "exclusiveMinimum": 0.05 }
+            }
+          }
+        },
+        "master": {
+          "type": "object",
+          "properties": {
+            "target_lufs": { "type": "number", "default": -14.0 },
+            "true_peak_db": { "type": "number", "default": -1.5 },
+            "lra": { "type": "number", "default": 11.0 }
+          }
+        }
+      }
+    },
+    "subtitles": {
+      "type": "object",
+      "description": "Optional ASS subtitle burn-in (native libass if available, automatic Pillow RGBA styled overlay fallback otherwise).",
+      "properties": {
+        "path": { "type": "string", "description": "Repo-relative .ass style/event file from 12_subtitle_styles_and_presets." },
+        "box_bg": { "type": "boolean", "default": false },
+        "lines": {
+          "type": "array",
+          "description": "Optional override cue lines rendered using the [V4+ Styles] from 'path'.",
+          "items": {
+            "type": "object",
+            "required": ["start", "end", "text"],
+            "properties": {
+              "start": { "type": "number", "minimum": 0 },
+              "end": { "type": "number", "exclusiveMinimum": 0 },
+              "text": { "type": "string" },
+              "style": { "type": "string", "default": "Main" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "lutSpec": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": { "type": "string", "description": "Repo-relative .cube 3D LUT file from 06_luts_and_templates." },
+        "intensity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Blend strength (defaults to sibling .meta.json recommended_intensity)."
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["pre_overlays", "post_overlays"],
+          "default": "pre_overlays"
+        },
+        "split_compare": { "type": "boolean", "default": false, "description": "Static 50/50 left-raw right-graded split." },
+        "split_wipe": { "type": "boolean", "default": false, "description": "Animated left-to-right LUT comparison wipe." }
+      }
+    },
+    "transitionSpec": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["auto", "cut", "xfade", "screen_overlay", "luma_matte"],
+          "default": "auto"
+        },
+        "xfade_effect": {
+          "type": "string",
+          "default": "fade",
+          "description": "FFmpeg xfade transition name (fade, dissolve, wipeleft, wiperight, smoothleft, slideup, circleopen, zoomin, etc.)."
+        },
+        "path": { "type": "string", "description": "Repo-relative 03_transitions_ video asset." },
+        "duration": { "type": "number", "exclusiveMinimum": 0.05, "maximum": 4.0 },
+        "micro_xfade": { "type": "number", "minimum": 0.0, "maximum": 0.5, "default": 0.12 },
+        "cut_peak_sec": { "type": "number", "minimum": 0.0 },
+        "opacity": { "type": "number", "minimum": 0.0, "maximum": 1.0, "default": 1.0 },
+        "use_audio": { "type": "boolean", "default": true },
+        "audio_gain_db": { "type": "number", "minimum": -40, "maximum": 6 }
+      }
+    },
+    "audioBed": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": { "type": "string" },
+        "trim_start": { "type": "number", "minimum": 0, "default": 0.0 },
+        "start": { "type": "number", "minimum": 0, "default": 0.0 },
+        "duration": { "type": "number", "exclusiveMinimum": 0.1 },
+        "loop": { "type": "boolean" },
+        "gain_db": { "type": "number", "minimum": -60, "maximum": 12 },
+        "fade_in": { "type": "number", "minimum": 0, "default": 0.35 },
+        "fade_out": { "type": "number", "minimum": 0, "default": 0.8 },
+        "duck_windows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["start", "end"],
+            "properties": {
+              "start": { "type": "number", "minimum": 0 },
+              "end": { "type": "number", "exclusiveMinimum": 0 },
+              "duck_db": { "type": "number", "minimum": -30, "maximum": 0, "default": -6.0 },
+              "ramp_sec": { "type": "number", "minimum": 0.05, "maximum": 2.0, "default": 0.25 }
+            }
+          }
+        }
+      }
+    },
+    "voiceoverSpec": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Repo-relative or existing external absolute path to voiceover audio (WAV/MP3/M4A/FLAC)."
+        },
+        "gain_db": { "type": "number", "minimum": -60, "maximum": 18, "default": 0.0 },
+        "start": { "type": "number", "minimum": 0, "default": 0.0 },
+        "trim_start": { "type": "number", "minimum": 0, "default": 0.0 },
+        "duration": { "type": "number", "exclusiveMinimum": 0.05 },
+        "fade_in": { "type": "number", "minimum": 0, "default": 0.0 },
+        "fade_out": { "type": "number", "minimum": 0, "default": 0.0 },
+        "room_ir": {
+          "type": ["string", "null"],
+          "description": "Optional repo-relative 36_ convolution IR WAV or external path applied via FFmpeg afir=dry=10:wet=3 stereo convolution."
+        }
+      }
+    }
+  }
+}

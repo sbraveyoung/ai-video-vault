@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_20_manifesto_30s_launch_punch_9x16",
+  "title_zh": "三十秒新品宣言重锤渐快韵律参数包",
+  "title_en": "30s Product Launch Manifesto Accelerando Punch Prosody Profile (9:16)",
+  "genre_zh": "科技硬件与开源工具三十秒宣言快剪",
+  "genre_en": "30-Second Product Manifesto & Accelerando Launch Punch",
+  "aspect_ratio": "9:16",
+  "target_duration_sec": 30.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [205, 295],
+  "cpm_zh_target": 275,
+  "wpm_en_range": [122, 178],
+  "wpm_en_target": 166,
+  "cps_zh_target": 4.58,
+  "ssml_rate": "+10%",
+  "ssml_pitch_st": 0.0,
+  "ssml_pitch_str": "+0.0st",
+  "pause_budget_ms": {
+    "comma": 120,
+    "period": 240,
+    "punch_beat": 220,
+    "twist_silence": 850,
+    "breath_in": 160
+  },
+  "wpm_cps_curve": [
+    {"section": "paradigm_break", "start_sec": 0.0, "end_sec": 6.0, "cpm_zh": 252, "cps_zh": 4.2, "wpm_en": 150},
+    {"section": "triad_punch", "start_sec": 6.0, "end_sec": 14.2, "cpm_zh": 278, "cps_zh": 4.63, "wpm_en": 168},
+    {"section": "sprint_climax", "start_sec": 14.2, "end_sec": 23.0, "cpm_zh": 295, "cps_zh": 4.92, "wpm_en": 178},
+    {"section": "vacuum_stop", "start_sec": 23.0, "end_sec": 23.85, "cpm_zh": 0, "cps_zh": 0.0, "wpm_en": 0},
+    {"section": "slogan_anchor", "start_sec": 24.0, "end_sec": 30.0, "cpm_zh": 205, "cps_zh": 3.42, "wpm_en": 122}
+  ],
+  "voice_ducking_db": -8.5,
+  "sidechain_dynamics": {
+    "attack_ms": 12,
+    "release_ms": 160,
+    "bgm_bed_lufs": -19.0,
+    "twist_silence_bgm_db": -40.0
+  },
+  "audio_bed_ducking_cues": [
+    {"start_sec": 0.0, "end_sec": 6.0, "bed_source": "28_voice_pocket_and_40_stems", "stem_state": "intro_hook", "duck_db": -9.0, "note": "Clean pulse under opening thesis"},
+    {"start_sec": 6.0, "end_sec": 23.0, "bed_source": "40_stems_accelerando", "stem_state": "drums_plus_pulse_build", "duck_db": -7.5, "note": "Escalate rhythmic synth from 90 to 140 BPM"},
+    {"start_sec": 23.0, "end_sec": 23.85, "bed_source": "40_stems_hard_mute", "stem_state": "vacuum_silence", "duck_db": -40.0, "note": "40ms envelope hard mute for 850ms total vacuum"},
+    {"start_sec": 24.0, "end_sec": 30.0, "bed_source": "45_sonic_logo", "stem_state": "sub_drop_and_bloom", "duck_db": -6.5, "note": "Anchor slogan over sub drop then hologram bloom"}
+  ],
+  "target_voice_lufs": -14.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.06,
+    "predelay_ms": 6,
+    "highpass_hz": 95
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 8,
+    "max_chars_en_per_line": 32,
+    "min_cue_sec": 0.7,
+    "max_cue_sec": 3.5,
+    "clear_during_twist_silence": true
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_08_科技硬件发布人声槽混音_TechKeynoteVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_08_科技硬件发布成套配乐包_TechKeynoteKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_10_tech_keynote_innovation.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_01_tight_closet_0.35s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_29_modern_elevator_lobby_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_37_科幻全息青光扫描_9x16.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_24_渐快节拍调制高潮_Accelerando90to140Climax_30s_9x16.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_04_未来全息能量绽放_FuturisticHologramPowerBloom.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_42_product_launch_30s_manifesto_punch.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_39_nocturnal_urban_monologue_tempo.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_01_tight_closet_0.35s.wav' -filter_complex \"[0]highpass=f=95,acompressor=threshold=-16dB:ratio=4:attack=5:release=90[c];[c][1]afir=dry=10:wet=2[wet];[c][wet]amix=2:weights='1 0.06',loudnorm=I=-14.0:TP=-1.5:LRA=5\" vo_manifesto_30s.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_paradigm_break",
+      "start_sec": 0.0,
+      "end_sec": 5.6,
+      "section": "paradigm_break",
+      "cpm_zh": 252,
+      "wpm_en": 150,
+      "score_state": "intro_hook",
+      "tags": ["[PAUSE_320MS]"],
+      "text_zh": "工具不该让你等待，它该跟上你的直觉。",
+      "text_en": "Tools should not make you wait; they should move at the speed of instinct.",
+      "ssml_zh": "<speak><prosody rate=\"+0%\" pitch=\"-0.5st\">工具不该让你等待，<break time=\"180ms\"/>它该跟上你的直觉。</prosody><break time=\"320ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+0%\" pitch=\"-0.5st\">Tools should not make you wait;<break time=\"180ms\"/> they should move at the speed of instinct.</prosody><break time=\"320ms\"/></speak>"
+    },
+    {
+      "cue_id": "c02_punch_one",
+      "start_sec": 6.0,
+      "end_sec": 8.2,
+      "section": "triad_punch",
+      "cpm_zh": 272,
+      "wpm_en": 164,
+      "score_state": "drums_plus_pulse_build",
+      "tags": ["[PUNCH_BEAT]"],
+      "text_zh": "砍掉冗长设置。",
+      "text_en": "Cut the clutter.",
+      "ssml_zh": "<speak><prosody rate=\"+10%\" pitch=\"+0st\">砍掉冗长设置。</prosody><break time=\"220ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+8%\" pitch=\"+0st\">Cut the clutter.</prosody><break time=\"220ms\"/></speak>"
+    },
+    {
+      "cue_id": "c03_punch_two",
+      "start_sec": 8.5,
+      "end_sec": 10.9,
+      "section": "triad_punch",
+      "cpm_zh": 280,
+      "wpm_en": 170,
+      "score_state": "drums_plus_pulse_build",
+      "tags": ["[PUNCH_BEAT]"],
+      "text_zh": "压缩每一次加载。",
+      "text_en": "Shrink every load.",
+      "ssml_zh": "<speak><prosody rate=\"+12%\" pitch=\"+0.5st\">压缩每一次加载。</prosody><break time=\"220ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+10%\" pitch=\"+0.5st\">Shrink every load.</prosody><break time=\"220ms\"/></speak>"
+    },
+    {
+      "cue_id": "c04_punch_three",
+      "start_sec": 11.2,
+      "end_sec": 13.8,
+      "section": "triad_punch",
+      "cpm_zh": 286,
+      "wpm_en": 174,
+      "score_state": "drums_plus_pulse_build",
+      "tags": ["[PUNCH_BEAT]"],
+      "text_zh": "把算力塞进掌心。",
+      "text_en": "Put raw compute in your palm.",
+      "ssml_zh": "<speak><prosody rate=\"+15%\" pitch=\"+1st\">把算力塞进掌心。</prosody><break time=\"240ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+12%\" pitch=\"+1st\">Put raw compute in your palm.</prosody><break time=\"240ms\"/></speak>"
+    },
+    {
+      "cue_id": "c05_sprint_vacuum",
+      "start_sec": 18.6,
+      "end_sec": 23.85,
+      "section": "sprint_climax",
+      "cpm_zh": 295,
+      "wpm_en": 178,
+      "score_state": "vacuum_silence",
+      "tags": ["[ACCEL_STEP]", "[DROP_VACUUM_850MS]"],
+      "text_zh": "无论在书桌、机舱还是深夜街头，灵感落地只需一秒。",
+      "text_en": "Desk, cabin, or midnight street—one second from spark to frame.",
+      "ssml_zh": "<speak><prosody rate=\"+18%\" pitch=\"+1st\">无论在书桌、<break time=\"80ms\"/>机舱还是深夜街头，灵感落地只需一秒。</prosody><break time=\"850ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+16%\" pitch=\"+1st\">Desk,<break time=\"80ms\"/> cabin, or midnight street—one second from spark to frame.</prosody><break time=\"850ms\"/></speak>"
+    },
+    {
+      "cue_id": "c06_slogan_anchor",
+      "start_sec": 24.0,
+      "end_sec": 27.6,
+      "section": "slogan_anchor",
+      "cpm_zh": 205,
+      "wpm_en": 122,
+      "score_state": "sub_drop_and_bloom",
+      "tags": ["[SLOGAN_ANCHOR]"],
+      "text_zh": "少一点摩擦，多一百倍创造。",
+      "text_en": "Less friction. A hundred times more creation.",
+      "ssml_zh": "<speak><prosody rate=\"-18%\" pitch=\"-1st\" volume=\"+1dB\">少一点摩擦，<break time=\"300ms\"/>多一百倍创造。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-16%\" pitch=\"-1st\" volume=\"+1dB\">Less friction.<break time=\"300ms\"/> A hundred times more creation.</prosody></speak>"
+    }
+  ]
+}

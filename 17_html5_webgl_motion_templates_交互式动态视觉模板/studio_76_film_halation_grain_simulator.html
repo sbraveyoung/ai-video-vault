@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 76 · WebGL2 胶片颗粒与光晕片门模拟器 · Film Halation Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080a10;color:#ece7de;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#121520;border-bottom:1px solid #2a2f3d;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#fb923c}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{background:#1b202e;color:#ece7de;border:1px solid #353c4f;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#fb923c}
+button.primary{background:#c2410c;border-color:#fb923c;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:290px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #2a2f3d;background:#0e111a;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#a8a29e;margin-bottom:9px}
+.val{color:#fdba74;font-family:monospace;float:right}
+canvas{border:1px solid #2e3445;border-radius:8px;max-width:100%;max-height:76vh;background:#000}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 76 · WebGL2 胶片颗粒 · 光晕 Halation · 片门抖动实验室</h1>
+  <div class="bar">
+    <button id="p2383">Kodak 35mm</button>
+    <button id="p16mm">16mm 独立暖调</button>
+    <button id="pNeon">暗夜霓虹光晕</button>
+    <button id="pMono">黑白银盐颗粒</button>
+    <button id="btnRec" class="primary">录制 WebM</button>
+    <button id="btnPng">导出 PNG</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>画幅比例
+      <select id="aspect">
+        <option value="16:9">16:9 (960×540)</option>
+        <option value="9:16">9:16 (540×960)</option>
+      </select>
+    </label>
+    <label>加载测试图片 (可选)<input id="imgInput" type="file" accept="image/*"></label>
+    <label>颗粒强度 Grain <span class="val" id="vGrain">0.14</span><input id="grain" type="range" min="0" max="0.45" step="0.01" value="0.14"></label>
+    <label>颗粒尺寸 Size <span class="val" id="vGSize">1.6</span><input id="gsize" type="range" min="0.8" max="4.0" step="0.1" value="1.6"></label>
+    <label>红橙光晕 Halation <span class="val" id="vHal">0.55</span><input id="hal" type="range" min="0" max="1.2" step="0.02" value="0.55"></label>
+    <label>片门微抖 Weave <span class="val" id="vWeave">0.35</span><input id="weave" type="range" min="0" max="1.5" step="0.05" value="0.35"></label>
+    <label>暗角 Vignette <span class="val" id="vVig">0.42</span><input id="vig" type="range" min="0" max="1.0" step="0.02" value="0.42"></label>
+    <label>暖色偏移 Warmth <span class="val" id="vWarm">0.12</span><input id="warm" type="range" min="-0.4" max="0.5" step="0.02" value="0.12"></label>
+    <label>饱和度 Sat <span class="val" id="vSat">1.05</span><input id="sat" type="range" min="0" max="1.6" step="0.02" value="1.05"></label>
+    <label>胶片齿孔片门画框
+      <select id="gate"><option value="1">开启 35mm 圆角画框</option><option value="0">关闭 (全画幅)</option></select>
+    </label>
+    <div id="info" style="font-size:11px;color:#94a3b8;margin-top:8px">Engine: WebGL2</div>
+  </aside>
+  <section class="stage">
+    <canvas id="glc" width="960" height="540"></canvas>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("glc");
+const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true });
+let prog = null, tex = null, hasTex = false, startT = performance.now(), rec = null, chunks = [];
+
+const VS = `#version 300 es
+in vec2 aPos; out vec2 vUv;
+void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 outColor;
+uniform sampler2D uTex; uniform int uHasTex; uniform float uTime;
+uniform float uGrain, uGSize, uHal, uWeave, uVig, uWarm, uSat, uGate;
+uniform vec2 uRes;
+
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+
+vec3 procScene(vec2 uv, float t){
+  vec3 bg = mix(vec3(0.03,0.05,0.09), vec3(0.11,0.16,0.25), uv.y);
+  vec2 p1 = vec2(0.32 + 0.05*sin(t*0.6), 0.56);
+  vec2 p2 = vec2(0.68 + 0.04*cos(t*0.5), 0.44);
+  float d1 = length((uv - p1) * vec2(uRes.x/uRes.y, 1.0));
+  float d2 = length((uv - p2) * vec2(uRes.x/uRes.y, 1.0));
+  bg += vec3(1.4, 0.88, 0.45) * exp(-d1 * 7.5);
+  bg += vec3(0.35, 0.85, 1.35) * exp(-d2 * 8.5);
+  float bar = smoothstep(0.012, 0.002, abs(uv.y - 0.52 + 0.08*sin(uv.x*6.0+t*0.4)));
+  bg += vec3(1.2, 0.95, 0.72) * bar * 0.85;
+  return bg;
+}
+
+vec3 sampleBase(vec2 uv){
+  if (uHasTex == 1) return texture(uTex, vec2(uv.x, 1.0 - uv.y)).rgb;
+  return procScene(uv, uTime);
+}
+
+void main(){
+  float f = floor(uTime * 24.0);
+  vec2 jitter = (vec2(hash(vec2(f, 1.3)), hash(vec2(f, 7.9))) - 0.5) * 0.0045 * uWeave;
+  vec2 uv = clamp(vUv + jitter, 0.001, 0.999);
+  vec3 col = sampleBase(uv);
+
+  vec3 bloom = vec3(0.0);
+  for(int i=-2;i<=2;i++){
+    for(int j=-2;j<=2;j++){
+      vec2 off = vec2(float(i), float(j)) * (3.5 / uRes);
+      vec3 s = sampleBase(clamp(uv + off, 0.001, 0.999));
+      float l = max(0.0, dot(s, vec3(0.299,0.587,0.114)) - 0.55);
+      bloom += s * l;
+    }
+  }
+  bloom /= 25.0;
+  col += bloom * vec3(1.35, 0.36, 0.12) * uHal * 2.2;
+
+  float lum = dot(col, vec3(0.2126, 0.7152, 0.0722));
+  col = mix(vec3(lum), col, uSat);
+  col *= vec3(1.0 + uWarm * 0.35, 1.0 + uWarm * 0.08, 1.0 - uWarm * 0.35);
+
+  vec2 gcoord = floor((uv * uRes) / max(0.5, uGSize));
+  float n = hash(gcoord + vec2(f * 13.7, f * 5.3)) - 0.5;
+  col += n * uGrain * (0.65 + 0.7 * (1.0 - lum));
+
+  vec2 q = vUv - 0.5;
+  col *= 1.0 - uVig * dot(q, q) * 1.9;
+
+  if (uGate > 0.5) {
+    vec2 b = abs(vUv - 0.5) - vec2(0.45, 0.44);
+    float mask = smoothstep(0.015, 0.0, length(max(b, 0.0)) - 0.02);
+    col *= mask;
+  }
+  outColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}`;
+
+function initGL() {
+  if (!gl) { $("info").textContent = "WebGL2 不可用"; return; }
+  const compile = (type, src) => {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "aPos");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+}
+
+function updateLabels() {
+  $("vGrain").textContent = $("grain").value;
+  $("vGSize").textContent = $("gsize").value;
+  $("vHal").textContent = $("hal").value;
+  $("vWeave").textContent = $("weave").value;
+  $("vVig").textContent = $("vig").value;
+  $("vWarm").textContent = $("warm").value;
+  $("vSat").textContent = $("sat").value;
+  const is916 = $("aspect").value === "9:16";
+  const w = is916 ? 540 : 960, h = is916 ? 960 : 540;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+}
+
+function render(now) {
+  if (gl && prog) {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.useProgram(prog);
+    gl.uniform1i(gl.getUniformLocation(prog, "uHasTex"), hasTex ? 1 : 0);
+    gl.uniform1f(gl.getUniformLocation(prog, "uTime"), (now - startT) / 1000);
+    gl.uniform2f(gl.getUniformLocation(prog, "uRes"), canvas.width, canvas.height);
+    gl.uniform1f(gl.getUniformLocation(prog, "uGrain"), Number($("grain").value));
+    gl.uniform1f(gl.getUniformLocation(prog, "uGSize"), Number($("gsize").value));
+    gl.uniform1f(gl.getUniformLocation(prog, "uHal"), Number($("hal").value));
+    gl.uniform1f(gl.getUniformLocation(prog, "uWeave"), Number($("weave").value));
+    gl.uniform1f(gl.getUniformLocation(prog, "uVig"), Number($("vig").value));
+    gl.uniform1f(gl.getUniformLocation(prog, "uWarm"), Number($("warm").value));
+    gl.uniform1f(gl.getUniformLocation(prog, "uSat"), Number($("sat").value));
+    gl.uniform1f(gl.getUniformLocation(prog, "uGate"), Number($("gate").value));
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  }
+  requestAnimationFrame(render);
+}
+
+$("imgInput").onchange = (e) => {
+  const f = e.target.files[0]; if (!f || !gl) return;
+  const img = new Image();
+  img.onload = () => {
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    hasTex = true; $("info").textContent = "已加载底图: " + f.name;
+  };
+  img.src = URL.createObjectURL(f);
+};
+
+function applyPreset(m) { Object.entries(m).forEach(([k, v]) => $(k).value = v); updateLabels(); }
+$("p2383").onclick = () => applyPreset({ grain: 0.14, gsize: 1.5, hal: 0.55, weave: 0.30, vig: 0.42, warm: 0.12, sat: 1.08, gate: 1 });
+$("p16mm").onclick = () => applyPreset({ grain: 0.28, gsize: 2.6, hal: 0.78, weave: 0.95, vig: 0.62, warm: 0.28, sat: 0.92, gate: 1 });
+$("pNeon").onclick = () => applyPreset({ grain: 0.12, gsize: 1.2, hal: 1.05, weave: 0.20, vig: 0.48, warm: -0.22, sat: 1.32, gate: 0 });
+$("pMono").onclick = () => applyPreset({ grain: 0.32, gsize: 2.0, hal: 0.35, weave: 0.55, vig: 0.58, warm: 0.0, sat: 0.0, gate: 1 });
+["aspect","grain","gsize","hal","weave","vig","warm","sat","gate"].forEach((id) => $(id).addEventListener("input", updateLabels));
+
+$("btnPng").onclick = () => { const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = "film_halation_frame.png"; a.click(); };
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  if (!window.MediaRecorder) return;
+  chunks = []; rec = new MediaRecorder(canvas.captureStream(30), { mimeType: "video/webm" });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = "film_halation_loop.webm"; a.click(); $("btnRec").textContent = "录制 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "⏹ 停止录制";
+};
+initGL(); updateLabels(); requestAnimationFrame(render);
+</script>
+</body>
+</html>

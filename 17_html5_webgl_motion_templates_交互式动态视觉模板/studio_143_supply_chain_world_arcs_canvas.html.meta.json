@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_143",
+  "file_name": "studio_143_supply_chain_world_arcs_canvas.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_143_supply_chain_world_arcs_canvas.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线全球贸易航线动态弧线图工作室《Studio 143 · 全球供应链与航运咽喉贝塞尔动态弧线图 (WebM / PNG / SVG) · Supply Chain World Arcs Canvas》：在极简几何经纬网与抽象多边形陆地轮廓上（严守零文字、零国旗、零标志），动态绘制马六甲/苏伊士/巴拿马/霍尔木兹等航运咽喉节点的发光贝塞尔货流弧线与雷达脉冲，支持画布点击交互新增自定义航线，导出 6s WebM、高分辨率 PNG 与纯矢量 SVG。",
+  "summary_en": "Zero-CDN offline global trade-route and maritime chokepoint Bezier arc studio (Studio 143 · Supply Chain World Arcs Canvas): Animated luminous Bezier supply-chain trajectories and hub radar ripples over a clean geometric graticule with zero text or flags, click-to-add custom routes, dark/black/alpha modes, and WebM/PNG/SVG export.",
+  "ai_director_notes_zh": "内置 7 个航线投影控件及 9 个操作按钮（含航运咽喉全网、半导体亚欧美链、能源跨洲动脉、跨太平洋干线 4 套财经科普预设），非常适合宏观经济、地缘商业分析与全球物流科普视频。",
+  "when_to_use_zh": "财经深度解读、供应链科普、全球贸易与航运题材中视频需要无文字/无国旗干净底图的动态跨洲贝塞尔流向弧线视频或矢量 SVG 时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 WebM / PNG / SVG，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["全球供应链地图", "航运咽喉弧线", "财经数据视觉"],
+  "scene_tags": ["贝塞尔货流动画", "几何经纬网", "零文字零国旗"],
+  "genre_fit": ["宏观财经解读", "商业供应链科普", "国际物流专题"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_143_supply_chain_world_arcs_canvas.html' locally to export 6s animated trade-route arcs WebM, PNG, or standalone vector SVG."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13117,
+    "line_count": 138,
+    "html_title": "Studio 143 · 全球供应链与航运咽喉贝塞尔动态弧线图 (WebM / PNG / SVG) · Supply Chain World Arcs Canvas",
+    "render_engine": "HTML5 Canvas2D + Vector SVG Exporter",
+    "zero_cdn_offline": true,
+    "control_input_count": 7,
+    "button_count": 9,
+    "sample_buttons": ["⏸ 暂停", "⬇ PNG", "⬇ 纯矢量 SVG", "● 录制 6s WebM", "航运咽喉全网", "半导体亚欧美链"],
+    "export_capabilities": ["6.0s Animated Trade-Route Arcs WebM", "High-Res Map Snapshot PNG", "Clean Zero-Text Vector SVG"]
+  }
+}

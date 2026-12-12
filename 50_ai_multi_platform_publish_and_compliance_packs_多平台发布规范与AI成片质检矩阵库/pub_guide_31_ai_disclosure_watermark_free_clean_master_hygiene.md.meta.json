@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_31_md",
+  "file_name": "pub_guide_31_ai_disclosure_watermark_free_clean_master_hygiene.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_31_ai_disclosure_watermark_free_clean_master_hygiene.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "AI 生成内容合规声明与无水印洁净母带卫生规范：六大平台官方 AI 披露入口、容器脏元数据无损清洗、五点四角水印巡检与零版权素材溯源台账。",
+  "summary_en": "AI-generated content disclosure & watermark-free clean-master hygiene SOP: platform disclosure matrix, lossless metadata scrubbing, 5-point corner audit, and provenance ledger.",
+  "ai_director_notes_zh": "核心章节：1. 洁净母带卫生四项红线 / Four Clean-Master Hygiene Guardrails / 2. 主流平台 AI 内容披露操作对照表 / Platform AI Disclosure Matrix / 3. 母带元数据清洗与规范写入命令 / Metadata Hygiene & Scrubbing / ① 先审计现有容器全部 tag，排查隐私路径或脏标签 / ② 清洗所有脏元数据，仅写入干净、合规的发行级字段（-c copy 无损不重编）。含具体参数表、可直接执行的 FFmpeg/Python CLI 命令、验收清单与排坑指引，可与同目录 pub_profile_*.json 及 4 个自动化 CLI 配套调用。",
+  "when_to_use_zh": "所有 AI 辅助生成视频正式发布前，排查第三方角标水印、隐私元数据与合规披露开关时查阅。",
+  "avoid_when_zh": "本文件为发布与质检规范手册，不含媒体素材；各平台后台规则会动态调整，上传前请以官方实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["AI合规披露", "洁净母带", "版权溯源"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_31_ai_disclosure_watermark_free_clean_master_hygiene.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7606,
+    "line_count": 82,
+    "char_count": 4402,
+    "heading_count": 12,
+    "title": "Pub Guide 31 — AI 生成内容合规声明与无水印洁净母带卫生规范",
+    "top_headings": [
+      "Pub Guide 31 — AI 生成内容合规声明与无水印洁净母带卫生规范",
+      "AI-Generated Content Disclosure & Watermark-Free Clean-Master Hygiene SOP",
+      "1. 洁净母带卫生四项红线 / Four Clean-Master Hygiene Guardrails",
+      "2. 主流平台 AI 内容披露操作对照表 / Platform AI Disclosure Matrix",
+      "3. 母带元数据清洗与规范写入命令 / Metadata Hygiene & Scrubbing",
+      "① 先审计现有容器全部 tag，排查隐私路径或脏标签",
+      "② 清洗所有脏元数据，仅写入干净、合规的发行级字段（-c copy 无损不重编）",
+      "4. 四角水印与片尾黑标自动化视觉巡检 / Corner Watermark & Tail-Card Audit"
+    ],
+    "table_rows": 12,
+    "code_blocks": 2,
+    "language": "zh-Hans+en"
+  }
+}

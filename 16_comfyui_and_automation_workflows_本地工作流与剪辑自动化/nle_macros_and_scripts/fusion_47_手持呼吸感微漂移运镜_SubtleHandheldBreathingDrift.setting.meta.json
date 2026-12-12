@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_47_subtlehandheldbreathingdrift",
+  "file_name": "fusion_47_手持呼吸感微漂移运镜_SubtleHandheldBreathingDrift.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_47_手持呼吸感微漂移运镜_SubtleHandheldBreathingDrift.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 运镜模拟宏 `SubtleHandheldBreathingDrift`（「手持呼吸感微漂移运镜」）：内置 1.035x 安全边缘过扫描与 Mirror 边界防黑边，以多频非整数倍正弦波同时驱动 X/Y 缓慢微移、0.3° 内地平线轻晃与极轻微呼吸缩放，并开启 180° 光学快门动态模糊。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'SubtleHandheldBreathingDrift' adding organic camera operator breathing motion to locked-off AI stills or tripod shots via 1.035x mirror-edge overscan, incommensurate multi-sine micro-drift on X/Y/Roll/Scale, and 180-degree optical motion blur.",
+  "ai_director_notes_zh": "将所有频率系数故意设为互质小数（0.055/0.137/0.043/0.119/0.049），使长镜头 15 秒内绝不出现生硬的机械往复周期感，令 27_ 道具特写与 38_ 实景空镜立刻摆脱「纸片幻灯片」感。",
+  "when_to_use_zh": "活化 01_/18_/27_/38_ 静态 PNG 底图、为纪实/悬疑三脚架固定镜头注入克制的现场临场呼吸感时使用。",
+  "avoid_when_zh": "叠有精细固定像素 UI 边框或 20_ 2.39:1 遮幅时，请将本宏放在遮幅节点之前，避免遮幅黑边跟着晃动。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["手持纪实", "有机呼吸", "克制晃动", "临场质感"],
+  "scene_tags": [
+    "静帧活化",
+    "悬疑观察镜头",
+    "纪实空镜",
+    "道具微距",
+    "手持呼吸微漂移",
+    "静帧活化运镜",
+    "32_运镜配套",
+    "防黑边过扫描",
+    "180度动态模糊",
+    "达芬奇宏",
+    "handheld breathing drift",
+    "organic camera micro-motion",
+    "still plate animation",
+    "safety overscan",
+    "DaVinci Fusion macro"
+  ],
+  "genre_fit": ["悬疑短剧", "纪实纪录片", "伪纪录片", "人文散文"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_47_手持呼吸感微漂移运镜_SubtleHandheldBreathingDrift.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'SubtleHandheldBreathingDrift'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2649,
+    "line_count": 64,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "SubtleHandheldBreathingDrift",
+    "exposed_parameters": ["Edge Safety Overscan", "Base Horizon Offset", "Optical Motion Blur", "Shutter Angle (Deg)", "Handheld Intensity"],
+    "internal_nodes": ["CameraSourcePipe", "OverscanSafetyScale", "HandheldMicroDrift", "FinalBreathMix"]
+  }
+}

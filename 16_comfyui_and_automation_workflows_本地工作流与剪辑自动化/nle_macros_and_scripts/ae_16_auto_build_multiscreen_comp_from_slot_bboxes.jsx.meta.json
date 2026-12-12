@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_16_auto_build_multiscreen_comp_from_slot_bboxes",
+  "file_name": "ae_16_auto_build_multiscreen_comp_from_slot_bboxes.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_16_auto_build_multiscreen_comp_from_slot_bboxes.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_16_auto_build_multiscreen_comp_from_slot_bboxes.jsx`（严格 ES3/ES5）：读取 29_ 多屏分镜模板侧车的 slot_bboxes_px 坐标，全自动搭建像素级精确槽位预合成、自动等比 Cover 填入选中素材并置顶挂接分屏框。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) reading category 29_ .meta.json slot_bboxes_px coordinates to auto-build pixel-exact multi-screen PreComp slots, cover-fit selected footage, and composite the top rig frame in Screen or Alpha mode.",
+  "ai_director_notes_zh": "运行前在项目面板多选需要入框的视频素材即可按序自动灌入 Slot_01..Slot_N 预合成（自动 cover 满框裁剪无黑边），并依据侧车 compositing.mode 自动切换 SCREEN/NORMAL。",
+  "when_to_use_zh": "需要快速搭建 29_ 库内上下双拼、三格漫画分镜、四宫格或画中画多屏包装合成时运行。",
+  "avoid_when_zh": "必须选择包含 measured_tech.slot_bboxes_px 的 29_ 侧车 .meta.json 文件，请勿选错非多屏类目侧车。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["精准对位", "多屏分镜", "工程提效", "自动化流水线"],
+  "scene_tags": [
+    "多屏容器",
+    "画中画搭建",
+    "预合成流水线",
+    "零黑边满框",
+    "After Effects",
+    "ExtendScript",
+    "29_多屏分镜",
+    "slot_bboxes_px",
+    "画中画",
+    "自动搭建",
+    "multi-screen rig",
+    "PiP PreComp",
+    "29_ companion"
+  ],
+  "genre_fit": ["AI短剧", "数码评测", "商业对比", "抖音短视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_16_auto_build_multiscreen_comp_from_slot_bboxes.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6049,
+    "line_count": 146,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板",
+    "functions": ["parseJsonSafe", "readTextFile", "fitLayerCover", "buildMultiScreenFromMeta"]
+  }
+}

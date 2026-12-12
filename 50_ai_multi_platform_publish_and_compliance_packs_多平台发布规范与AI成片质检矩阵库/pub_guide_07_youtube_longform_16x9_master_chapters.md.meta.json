@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_07_md",
+  "file_name": "pub_guide_07_youtube_longform_16x9_master_chapters.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_07_youtube_longform_16x9_master_chapters.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "YouTube 横屏长视频母版与章节时间戳规范：1080p30 ≈10 Mbps、1280x720 ≤2MB 缩略图、章节 00:00/≥3 条/≥10 秒规则、SRT 软字幕与合成内容披露。",
+  "summary_en": "YouTube longform 16:9 master & chapter spec: 1080p30 ~10 Mbps, 1280x720 <=2 MB thumbnails, chapter rules (00:00, >=3, >=10 s), SRT captions and synthetic-content disclosure.",
+  "ai_director_notes_zh": "核心章节：1. 上传母版参数 / Upload Master / 2. 缩略图 / Thumbnail / 3. 章节时间戳 / Chapters / 中英双语章节格式 / 4. 字幕 / Captions / 5. 长视频结构建议 / Structure。含具体编码参数表、安全区像素坐标、可直接执行的 FFmpeg/CLI 命令与验收清单，可与同目录 pub_profile_*.json 和 4 个 CLI 配套使用。",
+  "when_to_use_zh": "上传 YouTube 长视频、编写简介章节时间戳与缩略图时查阅。",
+  "avoid_when_zh": "本文件为发布规范手册，不含媒体素材；平台规则动态调整，上传前以官方后台实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["YouTube", "纪录片", "教程"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_07_youtube_longform_16x9_master_chapters.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5649,
+    "line_count": 115,
+    "char_count": 3698,
+    "heading_count": 13,
+    "title": "Pub Guide 07 — YouTube 横屏长视频母版与章节时间戳规范",
+    "top_headings": [
+      "Pub Guide 07 — YouTube 横屏长视频母版与章节时间戳规范",
+      "YouTube Longform 16:9 Master & Chapter Timestamp Spec",
+      "1. 上传母版参数 / Upload Master",
+      "2. 缩略图 / Thumbnail",
+      "3. 章节时间戳 / Chapters",
+      "中英双语章节格式",
+      "4. 字幕 / Captions",
+      "5. 长视频结构建议 / Structure"
+    ],
+    "table_rows": 26,
+    "code_blocks": 4,
+    "language": "zh-Hans+en"
+  }
+}

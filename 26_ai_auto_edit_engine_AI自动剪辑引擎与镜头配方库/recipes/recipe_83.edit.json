@@ -1,0 +1,225 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_83_crime_red_thread_board_9x16",
+  "title_zh": "刑侦红线线索墙（9:16）",
+  "title_en": "Crime Red-Thread Clue Board (9:16)",
+  "genre": "crime_investigation_9x16",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「刑侦红线线索墙（9:16）」（9:16，约 13.88s），联动 19 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Crime Red-Thread Clue Board (9:16)' (9:16, ~13.88s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_103_暗黑审讯室钨丝灯影调_NoirInterrogationTungsten.cube",
+    "intensity": 0.6
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_09_红色警戒战术雷达锁定_RedAlertRadarLock_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_37_精密雷达声呐脉冲扫掠套件_RadarPulseSonarPing_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_167_冷峻暗黑审讯室悬疑空镜_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_03_动态圆形聚光追随遮罩_CircularSpotlightFollow_9x16_4s.mp4",
+        "duration": 0.9
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_14_crystal_hourglass_sand_macro_9x16.png",
+      "duration": 2.8,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_27_战术哑光板岩镜头光圈叶片_TacticalIrisAperture_9x16.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_161_冷峻刑侦临床暗黑悬疑地下车库_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_03_猩红悬念定格脉冲边框_CrimsonCliffhangerPulse_9x16_4s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_02_监控CCTV角标呼吸红点_SurveillanceCCTVFrame_9x16.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.88,
+      "opacity": 0.9,
+      "loop": true
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_01_刑侦红线线索节点网_DetectiveRedThreadWeb_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 3.0,
+      "end": 7.0,
+      "opacity": 0.6
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_07_卷宗物证框印章定格动效_CaseFileStampFrame_9x16.webm",
+      "mode": "auto",
+      "start": 6.8,
+      "end": 10.8,
+      "opacity": 0.95
+    },
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_17_竖向阶段节点时间轴_VerticalTimeline_9x16_5s.mp4",
+      "mode": "auto",
+      "start": 10.4,
+      "end": 13.4,
+      "opacity": 0.7
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_07_16mm粗犷黑白纪实银盐颗粒_16mmGrittyMono_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.88,
+      "opacity": 0.22,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_09_true_crime_investigation_100bpm_Fsharpm_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_09_true_crime_investigation_100bpm_Fsharpm_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_04_noir_interrogation_room_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_09_true_crime_investigation_100bpm_Fsharpm_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 13.88
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_09_true_crime_investigation_100bpm_Fsharpm_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 13.88
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_61_单反相机快门清脆单拍_DSLRCameraShutterSnap.wav",
+        "at": 3.0,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_62_连拍马达五连快门_MotorDrive5FrameShutterBurst.wav",
+        "at": 6.4,
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_18_法庭真相揭晓拉升_TruthRevealTensionCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_09_铸铁锁链撞击哗啦_CastIronChainClank.wav",
+        "at": 10.4,
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_33_深度调查弱音钢琴脉冲_InvestigativeDocumentaryMutedPianoPulse.wav",
+        "at": 12.58,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_22_纪实罪案涂黑高亮_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.4,
+        "style": "Main",
+        "text": "红色警戒 · 案件重启"
+      },
+      {
+        "start": 3.75,
+        "end": 6.74,
+        "style": "Main",
+        "text": "审讯室灯下 · 红线交织"
+      },
+      {
+        "start": 7.09,
+        "end": 10.09,
+        "style": "Main",
+        "text": "沙漏流尽 · 时间不多"
+      },
+      {
+        "start": 10.44,
+        "end": 13.43,
+        "style": "Main",
+        "text": "地库线索 · 下集揭晓"
+      }
+    ]
+  }
+}

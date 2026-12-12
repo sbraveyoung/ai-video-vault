@@ -1,0 +1,84 @@
+{
+	Tools = ordered() {
+		AnamorphicCyanLensFlare = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "FlareSourcePipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "SpecularLumaGate", Source = "Low", Name = "Highlight Threshold", Default = 0.80 },
+				Input2 = InstanceInput { SourceOp = "HorizAnamorphicBlur", Source = "XBlurSize", Name = "Horizontal Streak Width", Default = 115.0 },
+				Input3 = InstanceInput { SourceOp = "HorizAnamorphicBlur", Source = "YBlurSize", Name = "Vertical Tightness", Default = 1.4 },
+				Input4 = InstanceInput { SourceOp = "CyanOpticalTint", Source = "GainBlue", Name = "Cyan-Blue Intensity", Default = 1.48 },
+				Input5 = InstanceInput { SourceOp = "GhostCoreGlow", Source = "Gain", Name = "Core Specular Bloom", Default = 1.35 },
+				Input6 = InstanceInput { SourceOp = "AnamorphicFlareMix", Source = "Blend", Name = "Master Flare Blend", Default = 0.62 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "AnamorphicFlareMix", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				FlareSourcePipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 100, 80 } },
+				},
+				SpecularLumaGate = LumaKeyer {
+					Inputs = {
+						Input = Input { SourceOp = "FlareSourcePipe", Source = "Output" },
+						Low = Input { Value = 0.80 },
+						High = Input { Value = 1.0 },
+						MatteContrast = Input { Value = 0.15 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 240, 185 } },
+				},
+				HorizAnamorphicBlur = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "SpecularLumaGate", Source = "Output" },
+						Filter = Input { Value = FuID { "Gaussian" } },
+						LockXY = Input { Value = 0 },
+						XBlurSize = Input { Value = 115.0 },
+						YBlurSize = Input { Value = 1.4 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 390, 185 } },
+				},
+				DirectionalStreakReinforce = DirectionalBlur {
+					Inputs = {
+						Input = Input { SourceOp = "HorizAnamorphicBlur", Source = "Output" },
+						Type = Input { Value = 0 },
+						Length = Input { Value = 0.11 },
+						Angle = Input { Value = 0.0 },
+						Glow = Input { Value = 0.25 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 185 } },
+				},
+				CyanOpticalTint = ColorGain {
+					Inputs = {
+						Input = Input { SourceOp = "DirectionalStreakReinforce", Source = "Output" },
+						GainRed = Input { Value = 0.18 },
+						GainGreen = Input { Value = 0.84 },
+						GainBlue = Input { Value = 1.48 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 710, 185 } },
+				},
+				GhostCoreGlow = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "CyanOpticalTint", Source = "Output" },
+						Threshold = Input { Value = 0.25 },
+						Gain = Input { Value = 1.35 },
+						XGlowSize = Input { Value = 28.0 },
+						YGlowSize = Input { Value = 4.0 },
+						LockXY = Input { Value = 0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 865, 185 } },
+				},
+				AnamorphicFlareMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "FlareSourcePipe", Source = "Output" },
+						Foreground = Input { SourceOp = "GhostCoreGlow", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Gain = Input { Value = 0.0 },
+						Blend = Input { Value = 0.62 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1020, 80 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "AnamorphicCyanLensFlare",
+}

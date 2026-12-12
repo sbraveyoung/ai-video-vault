@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_99",
+  "file_name": "studio_99_chronometer_timecode_burnin_lab.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_99_chronometer_timecode_burnin_lab.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 交互式视觉工作室《Studio 99 · SMPTE 时间码与胶片打板透明叠层台 · Timecode Burn-In Lab》：精密 24/25/30/60fps SMPTE 时间码烧录条、5-4-3-2-1 胶片打板倒计时圆盘与电影机取景器透明 HUD 叠层台，支持多画幅与透明 Alpha WebM/PNG 导出。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 99 · SMPTE 时间码与胶片打板透明叠层台 · Timecode Burn-In Lab): Precision 24/25/30/60fps SMPTE timecode burn-in bar, geometric 5-second film-slate countdown leader and cinema viewfinder HUD studio exporting transparent alpha WebM/PNG and spec JSON.",
+  "ai_director_notes_zh": "内置 10 个调参控件与 7 个操作按钮（如：SMPTE 烧录条, 胶片倒计时打板, 电影机取景框, 归零重启, 导出 Spec JSON, 导出透明 PNG），支持 Transparent Alpha WebM, RGBA PNG Snapshot, Timecode Spec JSON。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 99 · SMPTE 时间码与胶片打板透明叠层台 · Timecode Burn-In Lab」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["片场纪实", "精密专业", "零CDN离线"],
+  "scene_tags": ["时间码叠层", "胶片倒计时", "取景器HUD"],
+  "genre_fit": ["纪录片", "花絮Vlog", "悬疑短剧"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_99_chronometer_timecode_burnin_lab.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12927,
+    "line_count": 255,
+    "html_title": "Studio 99 · SMPTE 时间码与胶片打板透明叠层台 · Timecode Burn-In Lab",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 7,
+    "sample_buttons": ["SMPTE 烧录条", "胶片倒计时打板", "电影机取景框", "归零重启", "导出 Spec JSON", "导出透明 PNG", "录制透明 WebM"],
+    "export_capabilities": ["Transparent Alpha WebM", "RGBA PNG Snapshot", "Timecode Spec JSON"]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_06_9x16_srt_7667",
+  "file_name": "preset_06_治愈系奶油柔和微阴影_9x16.srt",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_06_治愈系奶油柔和微阴影_9x16.srt",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "srt_subtitle_sample",
+  "asset_type": "subtitle_srt",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "SRT 配套标准时间轴字幕样本「治愈系奶油柔和微阴影」，含 3 条时间码条目（00:00:00,400 至 00:00:11,400）。",
+  "summary_en": "Companion SRT timed subtitle template (preset_06_治愈系奶油柔和微阴影_9x16) with 3 cues (00:00:00,400 -> 00:00:11,400).",
+  "ai_director_notes_zh": "示例首句：[治愈生活温柔开场占位文本]; [温暖自然慢节奏轻字幕占位文本]。可直接导入剪映/PR/达芬奇或与同前缀 .ass/.json 样式联用。",
+  "when_to_use_zh": "作为「治愈系奶油柔和微阴影」时间轴字幕测试样本或批量替换为实际台词的 SRT 模板。",
+  "avoid_when_zh": "纯 SRT 不保留复杂 ASS 卡拉OK动效与双层描边，精细动画请优先使用同名前缀 `.ass` 文件。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["字幕排版", "视觉强调", "温暖", "治愈", "自然通透"],
+  "scene_tags": ["自然风光", "情绪空镜", "日常叙事"],
+  "genre_fit": ["旅拍Vlog", "治愈短片", "生活方式"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"subtitles='12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_06_治愈系奶油柔和微阴影_9x16.srt':force_style='FontName=PingFang SC,FontSize=24'\" -c:v libx264 -pix_fmt yuv420p -c:a copy srt_burned.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 221,
+    "cue_count": 3,
+    "first_timecode": "00:00:00,400",
+    "last_end_timecode": "00:00:11,400",
+    "sample_text": ["[治愈生活温柔开场占位文本]", "[温暖自然慢节奏轻字幕占位文本]"]
+  }
+}

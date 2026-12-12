@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_107_botanical_glasshouse_sunlit_vlog_9x16",
+  "title_zh": "晨雾玻璃花房植物美学（9:16）",
+  "title_en": "Morning Mist Botanical Glasshouse Aesthetic (9:16)",
+  "genre": "healing_lifestyle_9x16",
+  "description_zh": "Wave 9 120配方里程碑全链路配方「晨雾玻璃花房植物美学（9:16）」（9:16，约 14.03s），联动 18 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、新字幕预设与四轨广播音频总线。",
+  "description_en": "Wave 9 120-recipe milestone pipeline 'Morning Mist Botanical Glasshouse Aesthetic (9:16)' (9:16, ~14.03s) combining 18 categories: sets/b-roll, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, caption boxes, new subtitle presets and 4-track audio.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.2,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_121_植物温室祖母绿通透调_BotanicalConservatoryEmerald.cube",
+    "intensity": 0.5
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_01_棱镜碎裂传送门爆发_GlassPrismBurst_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.5,
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_10_冰晶极光柔光幕帘套件_AuroraCrystalVeil_9x16_60fps.mp4"
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_225_晨雾阳光植物园玻璃花房空镜_9x16_6s.mp4",
+      "duration": 3.1,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_21_折纸米白羊皮纸菱形闭合_OrigamiParchmentFold_9x16.webm"
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_92_清晨露珠翠叶超微距晨光_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "luma_matte",
+        "duration": 0.85,
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_29_同心涟漪光环扩散遮罩_ConcentricRippleRingMask_9x16_4s.mp4"
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_09_steaming_celadon_teacup_rain_9x16.png",
+      "duration": 2.8,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_12_柔和光晕治愈收尾底卡_HealingGlowOutro_9x16_4.5s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_17_柔焦樱枝微风摇曳前景_SwayingCherryBlossomAlpha_9x16_4s.webm",
+      "mode": "auto",
+      "start": 0.5,
+      "end": 6.5,
+      "opacity": 0.78,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_19_暖调生活奶油圆角标_WarmCreamRoundedBadge_9x16.webm",
+      "mode": "auto",
+      "start": 3.3,
+      "end": 7.3,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_01_毛玻璃金句弹入卡片_GlassmorphicQuotePop_9x16.webm",
+      "mode": "auto",
+      "start": 7.3,
+      "end": 11.2,
+      "opacity": 0.95
+    },
+    {
+      "path": "10_textures_and_mattes_质感底纹与遮罩/tex_49_原色香槟亚麻粗布织纹_RawChampagneLinen_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.03,
+      "opacity": 0.22,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_harmony_pad.wav",
+      "gain_db": 1.0,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_drums.wav",
+      "gain_db": -2.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_23_botanical_glasshouse_morning_30s.wav",
+      "gain_db": -9.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.0,
+        "duration": 14.03
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_06_cozy_acoustic_healing_90bpm_G_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -1.0,
+        "duration": 14.03
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_47_玻璃窗扣咔嗒滑开_GlassWindowLatchClickSlide.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_21_热茶注入青瓷杯_HotTeaPourCeladonCup.wav",
+        "at": 8.0,
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_43_惬意晨光木吉他泛音_CozyMorningAcousticGuitarHarmonics.wav",
+        "at": 12.78,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_32_治愈系手写感柔光淡入_9x16.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 3.4,
+        "style": "Main",
+        "text": "清晨七点 · 玻璃花房"
+      },
+      {
+        "start": 3.65,
+        "end": 6.7,
+        "style": "Main",
+        "text": "翠叶露珠 · 光合微光"
+      },
+      {
+        "start": 6.94,
+        "end": 9.98,
+        "style": "Main",
+        "text": "一盏青瓷 · 静享时光"
+      },
+      {
+        "start": 10.23,
+        "end": 13.28,
+        "style": "Main",
+        "text": "绿意呼吸 · 慢度日常"
+      }
+    ]
+  }
+}

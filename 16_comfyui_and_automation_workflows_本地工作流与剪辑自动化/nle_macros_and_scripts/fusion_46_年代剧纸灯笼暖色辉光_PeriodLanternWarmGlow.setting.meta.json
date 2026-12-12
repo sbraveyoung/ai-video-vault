@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_46_periodlanternwarmglow",
+  "file_name": "fusion_46_年代剧纸灯笼暖色辉光_PeriodLanternWarmGlow.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_46_年代剧纸灯笼暖色辉光_PeriodLanternWarmGlow.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 氛围光效宏 `PeriodLanternWarmGlow`（「年代剧纸灯笼暖色辉光」）：以 LumaKeyer 提取灯笼与烛火高光，分拆内层琥珀核心光晕（14px）与外层暖橙空气漫射（42px）双通道，并注入非周期复合正弦烛火呼吸微闪表达式。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'PeriodLanternWarmGlow' isolating lantern and candlelight highlights via LumaKeyer, layering tight inner amber (14px) and wide atmospheric warm scatter (42px) SoftGlow passes driven by a subtle dual-sine organic candle flicker expression.",
+  "ai_director_notes_zh": "通过双频率 sin(time*0.23)+sin(time*0.61) 调制微幅呼吸波动，避免机械规律闪烁；Screen 混合仅作用于灯火高光区，绝不污染暗夜青黑屋檐阴影。",
+  "when_to_use_zh": "修饰 38_ 古风宫殿、江南雨夜石桥、民国电车街景等含暖色灯笼/路灯的实景空镜时使用。",
+  "avoid_when_zh": "大面积雪景或高调白底日景镜头中请提高 Lantern Highlight Threshold 至 0.85 以上防止天空泛黄。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["暖灯烛火", "古风静谧", "湿润雾散", "怀旧年代"],
+  "scene_tags": [
+    "檐下灯笼",
+    "夜雨长街",
+    "宫廷长廊",
+    "年代空镜",
+    "纸灯笼暖光",
+    "烛火微闪",
+    "年代剧氛围",
+    "古风夜景辉光",
+    "双半径SoftGlow",
+    "达芬奇宏",
+    "period lantern warm glow",
+    "candle flicker expression",
+    "amber atmospheric bloom",
+    "historical night lighting",
+    "DaVinci Fusion macro"
+  ],
+  "genre_fit": ["古装权谋", "民国年代剧", "国风悬疑", "人文纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_46_年代剧纸灯笼暖色辉光_PeriodLanternWarmGlow.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'PeriodLanternWarmGlow'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4171,
+    "line_count": 103,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "PeriodLanternWarmGlow",
+    "exposed_parameters": [
+      "Lantern Highlight Threshold",
+      "Inner Candle Halo Radius",
+      "Outer Atmospheric Spread",
+      "Warm Red-Amber Gain",
+      "Subtle Lantern Glow Gain",
+      "Lantern Atmosphere Mix"
+    ],
+    "internal_nodes": [
+      "LanternSourcePipe",
+      "CandleHighlightKey",
+      "WarmTungstenTint",
+      "InnerAmberScatter",
+      "OuterLanternMist",
+      "DualGlowSum",
+      "FlickerBreathGain",
+      "LanternGlowComp"
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+	Tools = ordered() {
+		InkFeatherReveal = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "InkMatteApply",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "RevealWipe",
+					Source = "Center",
+					Name = "Reveal Progress Center",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "InkNoiseEdge",
+					Source = "Scale",
+					Name = "Ink Organic Edge Scale",
+					Default = 14.0,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "RevealWipe",
+					Source = "SoftEdge",
+					Name = "Feather Softness",
+					Default = 0.14,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "InkMatteApply",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				RevealWipe = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 0.85 },
+						Height = Input { Value = 0.90 },
+						SoftEdge = Input { Value = 0.14 },
+					},
+				},
+				InkNoiseEdge = FastNoise {
+					Inputs = {
+						Width = Input { Value = 1920 },
+						Height = Input { Value = 1080 },
+						Detail = Input { Value = 6.5 },
+						Contrast = Input { Value = 2.4 },
+						Scale = Input { Value = 14.0 },
+						SeetheRate = Input { Value = 0.08 },
+					},
+				},
+				InkDisplaceMask = Displace {
+					Inputs = {
+						Input = Input { SourceOp = "RevealWipe", Source = "Mask" },
+						Foreground = Input { SourceOp = "InkNoiseEdge", Source = "Output" },
+						RefractionStrength = Input { Value = 0.06 },
+					},
+				},
+				InkMatteApply = BrightnessContrast {
+					Inputs = {
+						EffectMask = Input { SourceOp = "InkDisplaceMask", Source = "Output" },
+						Alpha = Input { Value = 1 },
+						Gain = Input { Value = 1.0 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "InkFeatherReveal",
+}

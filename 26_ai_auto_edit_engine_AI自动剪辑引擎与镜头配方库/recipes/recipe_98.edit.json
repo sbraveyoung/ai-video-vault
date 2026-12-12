@@ -1,0 +1,217 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_98_gilded_opera_gala_16x9",
+  "title_zh": "鎏金歌剧院盛典之夜（16:9）",
+  "title_en": "Gilded Opera House Gala Night (16:9)",
+  "genre": "luxury_event_16x9",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「鎏金歌剧院盛典之夜（16:9）」（16:9，约 14.98s），联动 17 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Gilded Opera House Gala Night (16:9)' (16:9, ~14.98s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_114_水晶宴会厅香槟流光调_CrystalBallroomChampagne.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_08_绯红丝绸帷幕剧场拉开_CrimsonSilkCurtain_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_38_装饰艺术金蓝同心扇拱闭合_ArtDecoGoldNavyArch_16x9.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_14_gilded_vintage_opera_theater_16x9_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_227_璀璨水晶吊灯宴会大厅空镜_16x9_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_24_四象限错落入场分屏遮罩_FourQuadrantStaggeredReveal_16x9_4s.mp4",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_12_gilded_vintage_opera_theater_16x9.png",
+      "duration": 3.0,
+      "ken_burns": "pan_left",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_13_横屏暗夜磨砂玻璃章节卡_DarkGlassChapter_16x9_4s.mp4",
+      "duration": 4.0
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_20_奢华钻芒舞台底板_LuxuryDiamondGlint_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 0.3,
+      "end": 3.4,
+      "opacity": 0.75
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_10_磨砂玻璃胶囊双行卡_FrostedGlassPillCard_16x9.webm",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.4,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_16_三要点极简清单展板_ThreePointChecklistReveal_16x9.webm",
+      "mode": "auto",
+      "start": 7.8,
+      "end": 11.8,
+      "opacity": 0.92
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_46_柔白轻纱垂幔边缘前景_SheerWhiteCurtainDrape_16x9.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.98,
+      "opacity": 0.6,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_15_crystal_banquet_hall_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 14.98
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_08_luxury_fashion_house_120bpm_Cm_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 14.98
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_32_香槟木塞砰然开启_ChampagneCorkPop.wav",
+        "at": 3.4,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_37_丝绸桌布拂动展开_SilkTableclothRustleSweep.wav",
+        "at": 7.0,
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_08_铜管合成号角澎湃_BrassySynthHornSwell_2s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_38_珍珠项链崩断弹落木面_PearlNecklaceSnapBounceWood.wav",
+        "at": 11.0,
+        "align_peak": false,
+        "gain_db": -10.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_46_高定秀场深屋和弦渐隐_HighFashionDeepHouseChordStabFade.wav",
+        "at": 13.68,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_25_奢品极简衬线大片_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.67,
+        "style": "Main",
+        "text": "绯红帷幕 · 盛典开场"
+      },
+      {
+        "start": 4.02,
+        "end": 7.29,
+        "style": "Main",
+        "text": "鎏金歌剧院 · 座无虚席"
+      },
+      {
+        "start": 7.64,
+        "end": 10.91,
+        "style": "Main",
+        "text": "水晶吊灯下 · 名流云集"
+      },
+      {
+        "start": 11.26,
+        "end": 14.53,
+        "style": "Main",
+        "text": "今夜谢幕 · 下季再见"
+      }
+    ]
+  }
+}

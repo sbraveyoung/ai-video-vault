@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_03_antiquexuanpaper_16x9_png_07ce",
+  "file_name": "tex_03_古风宣纸天然纤维肌理底纹_AntiqueXuanPaper_16x9.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_03_古风宣纸天然纤维肌理底纹_AntiqueXuanPaper_16x9.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "material_surface_texture",
+  "asset_type": "image_texture",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1920x1080（16:9）高清 PNG「古风宣纸天然纤维肌理底纹」，推荐合成模式 multiply_blend，实测平均亮度 0.88，主色调 #E8D8C8, #D8C8A8, #F8F8D8。",
+  "summary_en": "1920x1080 (16:9) PNG texture/matte (Antique Xuan Paper); recommended compositing mode: multiply_blend, measured mean luma 0.88.",
+  "ai_director_notes_zh": "分辨率 1920x1080（16:9），无透明通道（RGB），需通过 multiply_blend 通道混合接入时间线；无缝或静帧循环均可直接 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "适合以正片叠底（Multiply）或柔光模式为标题卡、古风画卷或图文底层增添「古风宣纸天然纤维肌理底纹」真实纸面/石材肌理。",
+  "avoid_when_zh": "极暗夜景镜头叠加正片叠底会进一步压暗细节，夜景场景建议改用 overlay 且不透明度 <= 0.25。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "texture_overlay",
+  "mood_tags": ["质感肌理", "国风", "雅致", "东方美学"],
+  "scene_tags": ["古风场景", "传统文化", "东方叙事"],
+  "genre_fit": ["古风仙侠", "国潮短剧", "文化纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "multiply_blend",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -loop 1 -i '10_textures_and_mattes_质感底纹与遮罩/tex_03_古风宣纸天然纤维肌理底纹_AntiqueXuanPaper_16x9.png' -filter_complex \"[1:v]scale=iw:ih[ov];[0:v][ov]blend=all_mode=multiply:all_opacity=0.35:shortest=1\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1848079,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#E8D8C8", "#D8C8A8", "#F8F8D8"],
+    "mean_luma": 0.8815
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "model_02_preview_png",
+  "file_name": "model_02_古风仙侠灵石法宝水晶_XianxiaCrystalRelic_preview.png",
+  "relative_path": "05_3d_models_3D模型/model_02_古风仙侠灵石法宝水晶_XianxiaCrystalRelic_preview.png",
+  "category": "05_3d_models_3D模型",
+  "subcategory": "model_3d_preview_render",
+  "asset_type": "model_3d_preview_png",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "800×800 三维模型静帧棚拍预览图「古风仙侠灵石法宝水晶」（隶属主包 model_02_古风仙侠灵石法宝水晶_XianxiaCrystalRelic.glb，2,936 面），主色 #181828、#283848、#58E8C8（平均亮度 33.3，偏冷色调），便于选型与快速画中画展示。",
+  "summary_en": "800x800 studio preview render of 3D asset 'Xianxia Crystal Relic' (2936 tris; dominant colors #181828, #283848, #58E8C8; primary GLB: 05_3d_models_3D模型/model_02_古风仙侠灵石法宝水晶_XianxiaCrystalRelic.glb).",
+  "ai_director_notes_zh": "可用于 AI 选品缩略图、信息卡片插画或 FFmpeg Ken Burns 推拉镜头；若需要真实 360° 动态旋转请调用主包 05_3d_models_3D模型/model_02_古风仙侠灵石法宝水晶_XianxiaCrystalRelic.glb 离线渲染。",
+  "when_to_use_zh": "适合科普画中画插图、电商道具展示卡片、分镜板参考或作为「古风仙侠灵石法宝水晶」三维包的可视化封面。",
+  "avoid_when_zh": "本预览图为不透明方形底图（非 RGBA 透明抠图），直接叠于亮色视频上方需加圆角边框或改用透明 WebM 旋转版。",
+  "avoid_tags": ["avoid_non_square_stretch"],
+  "narrative_role": "3d_preview_reference",
+  "mood_tags": ["古风雅致", "仙侠神秘", "东方史诗", "仪式感"],
+  "scene_tags": ["古装短剧", "仙侠剧集", "非遗文化", "国风片头"],
+  "genre_fit": ["universal_overlay_1x1", "guofeng_xianxia", "short_drama_9x16", "documentary_culture", "wechat_mid_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i base.mp4 -loop 1 -t 4 -i \"05_3d_models_3D模型/model_02_古风仙侠灵石法宝水晶_XianxiaCrystalRelic_preview.png\" -filter_complex \"[1:v]scale=480:480[card];[0:v][card]overlay=W-w-48:48:shortest=1[v]\" -map \"[v]\" -c:v libx264 -pix_fmt yuv420p out_prop_card.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 21342,
+    "primary_bundle_glb": "05_3d_models_3D模型/model_02_古风仙侠灵石法宝水晶_XianxiaCrystalRelic.glb",
+    "width": 800,
+    "height": 800,
+    "aspect_ratio": "1:1",
+    "color_mode": "RGB",
+    "mean_luma": 33.3,
+    "dominant_hex_colors": ["#181828", "#283848", "#58E8C8", "#187868"],
+    "color_temp_feel": "cool",
+    "vertex_count": 1768,
+    "triangle_count": 2936,
+    "mesh_count": 1,
+    "material_count": 1,
+    "bbox_min": [-0.8926, -0.952, -0.7864],
+    "bbox_max": [0.8926, 1.155, 0.7864],
+    "companion_files": {
+      "glb": "05_3d_models_3D模型/model_02_古风仙侠灵石法宝水晶_XianxiaCrystalRelic.glb",
+      "obj": "05_3d_models_3D模型/model_02_古风仙侠灵石法宝水晶_XianxiaCrystalRelic.obj",
+      "mtl": "05_3d_models_3D模型/model_02_古风仙侠灵石法宝水晶_XianxiaCrystalRelic.mtl",
+      "preview_png": "05_3d_models_3D模型/model_02_古风仙侠灵石法宝水晶_XianxiaCrystalRelic_preview.png"
+    }
+  }
+}

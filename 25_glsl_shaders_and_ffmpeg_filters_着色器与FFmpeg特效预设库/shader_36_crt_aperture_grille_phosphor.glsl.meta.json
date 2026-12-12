@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_36",
+  "file_name": "shader_36_crt_aperture_grille_phosphor.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_36_crt_aperture_grille_phosphor.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「复古特丽珑荫栅荧光屏」（shader_36_crt_aperture_grille_phosphor.glsl）：模拟特丽珑垂直 RGB 荧光条荫栅、动态扫描线光束宽度、水平阻尼细丝与球面管壳暗角。 暴露 7 个 Uniform（sampler2D u_tex, vec2 u_resolution, float u_time, float u_curvature, float u_mask_strength, float u_scanline, float u_bloom）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Retro CRT Aperture-Grille Phosphor Mask' (shader_36_crt_aperture_grille_phosphor.glsl): Trinitron vertical RGB phosphor aperture grille with dynamic beam scanlines, signature horizontal damper wires, and curved glass vignette. Exposes 7 uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_curvature, float u_mask_strength, float u_scanline, float u_bloom.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「复古特丽珑荫栅荧光屏」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["复古怀旧", "赛博监控", "GPU着色器", "电子时代"],
+  "scene_tags": ["复古监视器", "游戏包装", "怀旧片头", "CRT显像管", "荫栅", "荧光粉", "扫描线", "crt", "aperture-grille", "phosphor", "trinitron"],
+  "genre_fit": ["赛博短片", "科普包装", "复古MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_36_crt_aperture_grille_phosphor.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_curvature, float u_mask_strength, float u_scanline, float u_bloom"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4306,
+    "line_count": 97,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_36: Retro CRT Aperture-Grille Phosphor Mask (复古特丽珑荫栅荧光屏) | Algorithm: Trinitron-style vertical RGB phosphor aperture grille with",
+    "uniforms": ["sampler2D u_tex", "vec2 u_resolution", "float u_time", "float u_curvature", "float u_mask_strength", "float u_scanline", "float u_bloom"],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

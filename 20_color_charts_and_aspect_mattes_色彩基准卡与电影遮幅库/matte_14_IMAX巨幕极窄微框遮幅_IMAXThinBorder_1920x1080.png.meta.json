@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat20_matte_14_imax_imaxthinborder_1920x1080_png_5c92",
+  "file_name": "matte_14_IMAX巨幕极窄微框遮幅_IMAXThinBorder_1920x1080.png",
+  "relative_path": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_14_IMAX巨幕极窄微框遮幅_IMAXThinBorder_1920x1080.png",
+  "category": "20_color_charts_and_aspect_mattes",
+  "subcategory": "aspect_ratio_matte",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1920x1080 RGBA 透明中心电影画幅遮幅「IMAX巨幕极窄微框遮幅」，透明视窗比例 90.5%，主画面安全视窗 [40, 48, 1840, 984]。",
+  "summary_en": "1920x1080 RGBA cinema aspect-ratio matte (IMAXThin Border), transparent ratio 90.5%, unobstructed viewport bbox [40, 48, 1840, 984].",
+  "ai_director_notes_zh": "透明占比 90.5%，实测无遮挡安全视窗 transparent_viewport_bbox=[40, 48, 1840, 984] (x=40, y=48, w=1840, h=984)，不透明装饰区 opaque_bbox=[0, 0, 1920, 1080]。 将主体画面焦点与字幕严格约束在 `transparent_viewport_bbox` 内，直接顶轨 Alpha 覆盖即可秒出院线/胶片画幅感。",
+  "when_to_use_zh": "叠加在时间线最顶层，快速赋予成片「IMAX巨幕极窄微框遮幅」电影宽银幕、胶片片门或竖屏分格画幅边界。",
+  "avoid_when_zh": "请勿将重要人物双眼或核心字幕排布在透明视窗之外，以免被黑边/片门遮挡。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_occluding_subject_or_text"],
+  "narrative_role": "aspect_framing_matte",
+  "mood_tags": ["电影遮幅", "画幅包装"],
+  "scene_tags": ["宽银幕压黑边"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -i '20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_14_IMAX巨幕极窄微框遮幅_IMAXThinBorder_1920x1080.png' -filter_complex \"[0:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080[bg];[bg][1:v]overlay=0:0\" -c:v libx264 -pix_fmt yuv420p letterboxed_out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 10172,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGBA",
+    "has_alpha": true,
+    "dominant_hex_colors": ["#080808", "#D8E8E8"],
+    "mean_luma": 0.053,
+    "transparent_ratio": 0.9054,
+    "opaque_bbox": [0, 0, 1920, 1080],
+    "transparent_viewport_bbox": [40, 48, 1840, 984]
+  }
+}

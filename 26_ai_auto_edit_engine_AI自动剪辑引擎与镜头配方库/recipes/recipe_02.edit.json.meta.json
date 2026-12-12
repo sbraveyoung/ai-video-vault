@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "26_recipe_02_edit",
+  "file_name": "recipe_02.edit.json",
+  "relative_path": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_02.edit.json",
+  "category": "26_ai_auto_edit_engine",
+  "subcategory": "declarative_edit_recipes",
+  "asset_type": "edit_timeline_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可一键渲染 AI 剪辑配方「悬疑集尾高能卡点（9:16 竖屏）」（9:16，3 镜 / 2 叠层，约 14.2s）：3镜递进紧张节奏，融合真实Luma Matte黑白擦除转场、高速节拍鼓组、VP9透明通道特效层与集尾悬念重击定格。",
+  "summary_en": "Ready-to-render AI edit recipe 'Suspense Cliffhanger Impact Cut (9:16)' (9:16, 3 shots, 2 overlays, ~14.2s): Escalating three-shot vertical cliffhanger featuring a real Luma Matte wipe, dark rhythm percussion, VP9 alpha VFX layer, and peak-aligned sub-boom finale.",
+  "ai_director_notes_zh": "可直接交给 ai_timeline_renderer.py 渲染，或替换 shots 中的镜头素材路径复用其转场节奏、LUT 与 4 轨混音架构（适配 9:16）。",
+  "when_to_use_zh": "制作 short_drama_9x16 / 9:16 成品短视频、片头或分镜样片时一键套用。",
+  "avoid_when_zh": "画幅锁定为 9:16，若目标画幅不同请同步替换对应画幅素材并更新 canvas。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["一键出片", "声明式配方", "short_drama_9x16"],
+  "scene_tags": ["9:16", "镜头配方", "多轨混音", "自动剪辑"],
+  "genre_fit": ["short_drama_9x16", "ai_pipeline"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -14.0,
+    "ffmpeg_snippet": "python 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_02.edit.json --out /tmp/recipe_02_suspense_cliffhanger.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3910,
+    "recipe_id": "recipe_02_suspense_cliffhanger",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "fps": 30,
+    "duration_sec": 14.2,
+    "shot_count": 3,
+    "overlay_count": 2,
+    "sfx_count": 2,
+    "has_global_lut": true,
+    "has_subtitles": true
+  }
+}

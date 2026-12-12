@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 电商卖点爆款弹跳字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,STHeiti Medium,64,&H003BE6FF,&H00FFFFFF,&H000A0E1A,&H33060912,-1,0,0,0,100,100,3,0,1,6,4,2,76,76,360,1
+Style: Sub,STHeiti Medium,42,&H00FFFFFF,&H003BE6FF,&H000A0E1A,&H44060912,-1,0,0,0,100,100,3,0,1,4,3,2,76,76,282,1
+Style: Accent,STHeiti Medium,72,&H003D4DFF,&H003BE6FF,&H00FFFFFF,&H33060912,-1,0,0,0,100,100,4,0,1,7,5,2,76,76,366,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:02.90,Accent,,0,0,0,,{\fscx68\fscy68\t(0,110,\fscx112\fscy112)\t(110,190,\fscx100\fscy100)\fad(40,90)}三秒速热不等待 · 核心黑科技升级！
+Dialogue: 0,0:00:03.05,0:00:06.20,Main,,0,0,0,,{\fscx74\fscy74\t(0,100,\fscx108\fscy108)\t(100,180,\fscx100\fscy100)\fad(40,80)}航空级一体铝合金机身，整机净重仅 298 克
+Dialogue: 0,0:00:06.35,0:00:09.20,Sub,,0,0,0,,{\fad(50,80)\fscx85\t(0,120,\fscx100)}实测连续续航 48 小时 · 噪音低于 32 分贝
+Dialogue: 0,0:00:09.40,0:00:12.60,Main,,0,0,0,,{\fscx74\fscy74\t(0,100,\fscx108\fscy108)\t(100,180,\fscx100\fscy100)\fad(40,80)}精密陶瓷温控芯片，恒温误差控制在 ±0.5℃
+Dialogue: 0,0:00:12.80,0:00:15.00,Accent,,0,0,0,,{\fscx66\fscy66\t(0,110,\fscx114\fscy114)\t(110,190,\fscx100\fscy100)\fad(40,120)}性能拉满 · 闭眼入的年度好物！

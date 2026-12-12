@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_08_healing_letter_monologue_9x16",
+  "title_zh": "治愈系慢节奏书信独白韵律参数包",
+  "title_en": "Healing Slow-Paced Letter Monologue Prosody Profile (9:16)",
+  "genre_zh": "治愈系书信独白与极简慢生活",
+  "genre_en": "Healing Letter Monologue & Minimalist Slow-Living Narration",
+  "aspect_ratio": "9:16",
+  "target_duration_sec": 60.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [165, 190],
+  "cpm_zh_target": 178,
+  "wpm_en_range": [95, 110],
+  "wpm_en_target": 103,
+  "ssml_rate": "-28%",
+  "ssml_pitch_st": 0.5,
+  "ssml_pitch_str": "+0.5st",
+  "pause_budget_ms": {
+    "comma": 310,
+    "period": 550,
+    "paragraph": 900,
+    "twist_silence": 900,
+    "breath_in": 280
+  },
+  "voice_ducking_db": -12.0,
+  "sidechain_dynamics": {
+    "attack_ms": 50,
+    "release_ms": 420,
+    "bgm_bed_lufs": -22.0,
+    "page_turn_bgm_db": -22.0
+  },
+  "target_voice_lufs": -16.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.1,
+    "predelay_ms": 14,
+    "highpass_hz": 75
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 9,
+    "max_chars_en_per_line": 30,
+    "min_cue_sec": 1.4,
+    "max_cue_sec": 4.2,
+    "clear_during_twist_silence": true
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_15_治愈咖啡馆Vlog人声槽混音_CozyCafeVlogVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_15_治愈咖啡馆Vlog成套配乐包_CozyCafeVlogKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_06_cozy_acoustic_healing.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_07_bamboo_tea_pavilion_1.10s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_32_治愈系手写感柔光淡入_9x16.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_10_治愈慢生活96BPM昼夜柔光旅拍_Healing96SlowLife_60s_9x16.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_47_温柔八音盒五音安眠收束_GentleMusicBoxLullaby5NoteResolve.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_08_healing_slow_letter_monologue.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_14_minimalist_living_relaxed_aesthetic.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_07_bamboo_tea_pavilion_1.10s.wav' -filter_complex \"[0]highpass=f=75,equalizer=f=150:t=q:w=1.2:g=1[dry];[dry][1]afir=dry=10:wet=2[wet];[dry][wet]amix=2:weights='1 0.10',loudnorm=I=-16:TP=-1.5:LRA=9\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_salutation",
+      "start_sec": 0.0,
+      "end_sec": 5.4,
+      "section": "letter_opening",
+      "cpm_zh": 160,
+      "wpm_en": 95,
+      "score_state": "intro_hook",
+      "tags": ["[SOFT_LAUGH_AIR]", "[PAUSE_600MS]", "[BREATH_IN]"],
+      "text_zh": "见字如面。今天这边下了一整天的雨。",
+      "text_en": "As if we were face to face. It rained here all day.",
+      "ssml_zh": "<speak><prosody rate=\"-28%\" pitch=\"+0.5st\" volume=\"-3dB\">见字如面。<break time=\"600ms\"/>今天这边下了一整天的雨。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-24%\" pitch=\"+0.5st\" volume=\"-3dB\">As if we were face to face.<break time=\"600ms\"/> It rained here all day.</prosody></speak>"
+    },
+    {
+      "cue_id": "c02_daily_note",
+      "start_sec": 11.0,
+      "end_sec": 16.4,
+      "section": "recent_life",
+      "cpm_zh": 185,
+      "wpm_en": 108,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[SMILE_TONE]", "[PAGE_TURN_PAUSE]"],
+      "text_zh": "我学会了煮咖啡，第三次才没有煮糊。",
+      "text_en": "I learned to brew coffee, and on the third try it was not burnt.",
+      "ssml_zh": "<speak><prosody rate=\"-25%\" pitch=\"+0.8st\" volume=\"-3dB\">我学会了煮咖啡，<break time=\"300ms\"/>第三次才没有煮糊。</prosody><break time=\"900ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-22%\" pitch=\"+0.8st\" volume=\"-3dB\">I learned to brew coffee,<break time=\"300ms\"/> and on the third try it was not burnt.</prosody><break time=\"900ms\"/></speak>"
+    },
+    {
+      "cue_id": "c03_memory_whisper",
+      "start_sec": 31.6,
+      "end_sec": 36.8,
+      "section": "gentle_memory",
+      "cpm_zh": 155,
+      "wpm_en": 92,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[DROP_TO_WHISPER_PACE]", "[PAUSE_900MS]"],
+      "text_zh": "后来我去过很多地方，再也没吹到那样的风。",
+      "text_en": "I have been many places since, never feeling that wind again.",
+      "ssml_zh": "<speak><prosody rate=\"-34%\" volume=\"-5dB\">后来我去过很多地方，<break time=\"350ms\"/>再也没吹到那样的风。</prosody><break time=\"900ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-30%\" volume=\"-5dB\">I have been many places since,<break time=\"350ms\"/> never feeling that wind again.</prosody><break time=\"900ms\"/></speak>"
+    },
+    {
+      "cue_id": "c04_closing_wish",
+      "start_sec": 50.0,
+      "end_sec": 58.6,
+      "section": "sign_off",
+      "cpm_zh": 150,
+      "wpm_en": 90,
+      "score_state": "outro_resolve",
+      "tags": ["[SLOW_DOWN_85]"],
+      "text_zh": "照顾好自己。天冷了，记得带伞。一个还在学煮咖啡的人。",
+      "text_en": "Take care of yourself. It is cold, bring an umbrella. From someone still learning to brew coffee.",
+      "ssml_zh": "<speak><prosody rate=\"-34%\" volume=\"-3dB\">照顾好自己。<break time=\"500ms\"/>天冷了，<break time=\"300ms\"/>记得带伞。<break time=\"600ms\"/>一个还在学煮咖啡的人。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-30%\" volume=\"-3dB\">Take care of yourself.<break time=\"500ms\"/> It is cold, bring an umbrella.<break time=\"600ms\"/> From someone still learning to brew coffee.</prosody></speak>"
+    }
+  ]
+}

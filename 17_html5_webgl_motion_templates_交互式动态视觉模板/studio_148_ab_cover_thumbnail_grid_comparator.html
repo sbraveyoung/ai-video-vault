@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 148 · 四方案 A/B 封面构图与手机信息流缩略图可读性模拟台 (PNG) · A/B Cover Thumbnail Grid Comparator</title>
+<style>
+:root{--bg:#060810;--pn:#101422;--cd:#0b0f1b;--ln:#232b44;--tx:#eef2fb;--mt:#8996b8;--ac:#f59e0b;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.45)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button,label.btn{background:#182036;color:var(--tx);border:1px solid #2e3b60;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center}
+button:hover,label.btn:hover{border-color:var(--ac);background:#232e4d}
+button.pri{background:linear-gradient(135deg,#d97706,#ef4444);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:345px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:11px;color:var(--ac);letter-spacing:.6px;display:flex;justify-content:space-between}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.tabs button.on{background:var(--ac);color:#090b10;border-color:var(--ac)}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pre button{font-size:11px;padding:5px}
+.row{display:grid;grid-template-columns:86px 1fr 40px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input{width:100%;accent-color:var(--ac)}
+select,input[type=text]{background:#141b2e;color:var(--tx);border:1px solid #2b385a;border-radius:5px;padding:4px 6px;font-size:12px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.vp{flex:1;background:#070a13;border:1px solid var(--ln);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:6px}
+.bar{display:flex;justify-content:space-between;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 148 · 四方案 A/B 封面构图与手机信息流缩略图可读性模拟台</span><span class="tag">Zero Logos · Feed Sim · WCAG Contrast · PNG</span></div>
+  <div class="btns">
+    <label class="btn">📂 导入底图<input id="bgIn" type="file" accept="image/*" hidden></label>
+    <button id="btnSheet" class="pri">⬇ 导出 2×2 对比图</button>
+    <button id="btnWin" class="ok">⬇ 导出选中高清单图</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>信息流场景 <span>FEED SIM</span></h3>
+      <div class="row"><label>目标信息流</label><select id="feedMode"><option value="douyin">竖屏双列流 (9:16)</option><option value="wechat">竖屏卡片流 (9:16)</option><option value="bili" selected>横屏首页流 (16:9)</option><option value="micro">160px 极小缩略图</option></select><span>SIM</span></div>
+      <div class="pre"><button data-p="finance">黑金财经四套</button><button data-p="tech">高对比科技</button><button data-p="drama">红黑情绪短剧</button><button data-p="clean">极简科普流</button></div>
+    </div>
+    <div class="card"><h3>方案参数 (A / B / C / D) <span>VARIANT</span></h3>
+      <div class="tabs" id="vt"><button data-v="0" class="on">A</button><button data-v="1">B</button><button data-v="2">C</button><button data-v="3">D</button></div>
+      <div class="row"><label>主标题</label><input id="title" type="text"><span>H1</span></div>
+      <div class="row"><label>副标题</label><input id="sub" type="text"><span>H2</span></div>
+      <div class="row"><label>角标</label><input id="badge" type="text"><span>TAG</span></div>
+      <div class="row"><label>构图板式</label><select id="layout"><option value="center">居中大字</option><option value="bottom">底部压暗</option><option value="split">左侧色块</option><option value="frame">电影金框</option></select><span>LAY</span></div>
+      <div class="row"><label>字号比例</label><input id="fScale" type="range" min="0.7" max="1.45" step="0.05" value="1.05"><span id="vFs">1.05</span></div>
+      <div class="row"><label>底色/字色</label><div style="display:flex;gap:5px"><input id="cBg" type="color"><input id="cTxt" type="color"></div><span>COL</span></div>
+      <div class="row"><label>强调色</label><input id="cAcc" type="color"><span>ACC</span></div>
+    </div>
+    <div class="card"><h3>可读性定量评分 <span>WCAG AUDIT</span></h3><div id="ab" style="font-size:11px;font-family:monospace;line-height:1.6;color:#cbd5e1"></div></div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv" width="1280" height="760"></canvas></div>
+    <div class="bar"><span style="color:var(--ac)">A/B/C/D FEED LEGIBILITY SIMULATOR · ZERO LOGOS · ZERO HUMANS</span><span id="st" style="color:var(--ok)">READY</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+const PRE={
+  finance:[
+    {t:'三分钟看懂核心逻辑',s:'宏观周期与资金流向',b:'深度拆解',l:'center',f:1.12,bg:'#0e1320',tx:'#fde047',ac:'#f59e0b'},
+    {t:'底层逻辑全透视',s:'一份看懂关键拐点',b:'数据实证',l:'bottom',f:1.05,bg:'#1b140d',tx:'#ffffff',ac:'#d97706'},
+    {t:'为什么90%人看错',s:'避开三大认知误区',b:'硬核复盘',l:'split',f:1.0,bg:'#111827',tx:'#fef08a',ac:'#ef4444'},
+    {t:'一图读懂趋势变化',s:'核心指标全景对照',b:'必看收藏',l:'frame',f:.95,bg:'#091521',tx:'#f8fafc',ac:'#38bdf8'}
+  ],
+  tech:[
+    {t:'离线渲染提速5倍',s:'本地工作流终极方案',b:'实测对比',l:'center',f:1.1,bg:'#081426',tx:'#38bdf8',ac:'#06b6d4'},
+    {t:'零延迟架构拆解',s:'WebGL2管线原理解析',b:'硬核科普',l:'split',f:1.02,bg:'#0f172a',tx:'#ffffff',ac:'#6366f1'},
+    {t:'参数调优实战指南',s:'从入门到母带交付',b:'工程手册',l:'bottom',f:1.08,bg:'#061a1c',tx:'#6ee7b7',ac:'#10b981'},
+    {t:'全链路自动化演示',s:'一键批处理脚本模板',b:'效率工具',l:'frame',f:.96,bg:'#140e24',tx:'#e9d5ff',ac:'#a855f7'}
+  ],
+  drama:[
+    {t:'雨夜最后一道线索',s:'第一集 · 悬案重启',b:'高能预警',l:'bottom',f:1.18,bg:'#1b0b12',tx:'#fde047',ac:'#e11d48'},
+    {t:'反转就在最后一秒',s:'千万别眨眼看细节',b:'烧脑短剧',l:'center',f:1.22,bg:'#14090c',tx:'#ffffff',ac:'#dc2626'},
+    {t:'尘封十年的秘密',s:'每一帧都是伏笔',b:'完结全集',l:'frame',f:1.06,bg:'#0f172a',tx:'#fca5a5',ac:'#f59e0b'},
+    {t:'暗流之下的真相',s:'双线叙事终极揭晓',b:'必追剧场',l:'split',f:1.04,bg:'#19121e',tx:'#fef9c3',ac:'#f97316'}
+  ],
+  clean:[
+    {t:'高效阅读三个方法',s:'结构化笔记实战演示',b:'方法论',l:'split',f:1.02,bg:'#1e293b',tx:'#f8fafc',ac:'#38bdf8'},
+    {t:'极简工作台搭建',s:'提升专注力空间原则',b:'效率清单',l:'frame',f:.98,bg:'#17202a',tx:'#fde68a',ac:'#34d399'},
+    {t:'把复杂问题变简单',s:'视觉化思考模板分享',b:'深度科普',l:'center',f:1.08,bg:'#111827',tx:'#ffffff',ac:'#818cf8'},
+    {t:'避开低效努力陷阱',s:'建立正向反馈闭环',b:'成长复盘',l:'bottom',f:1.04,bg:'#1c1917',tx:'#fef3c7',ac:'#f59e0b'}
+  ]
+};
+let vars=structuredClone(PRE.finance),sel=0,img=null;
+const lum=h=>{const n=parseInt(h.slice(1),16),c=[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255].map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+const score=v=>{const l1=lum(v.bg),l2=lum(v.tx),cr=(Math.max(l1,l2)+.05)/(Math.min(l1,l2)+.05),sc=Math.min(100,Math.round(Math.min(60,cr*7.5)+v.f*28-(v.t.length>12?15:0)));return {cr:+cr.toFixed(1),sc,g:sc>=85?'A+':(sc>=72?'A':(sc>=58?'B':'C'))};};
+function drawCov(c,v,x,y,w,h){
+  c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+  if(img){const ai=img.width/img.height,ab=w/h,sw=ai>ab?img.height*ab:img.width,sh=ai>ab?img.height:img.width/ab;c.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h);c.fillStyle=v.bg+'bb';c.fillRect(x,y,w,h);}
+  else{const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,v.bg);g.addColorStop(1,'#04060b');c.fillStyle=g;c.fillRect(x,y,w,h);c.fillStyle=v.ac+'28';c.beginPath();c.moveTo(x+w*.6,y);c.lineTo(x+w,y);c.lineTo(x+w*.4,y+h);c.lineTo(x,y+h);c.closePath();c.fill();}
+  const bf=Math.min(w,h)*.115*v.f;
+  if(v.l==='split'){c.fillStyle=v.ac;c.fillRect(x,y,w*.04,h);c.fillStyle='rgba(0,0,0,.45)';c.fillRect(x+w*.04,y,w*.64,h);}
+  else if(v.l==='bottom'){const bg=c.createLinearGradient(x,y+h*.38,x,y+h);bg.addColorStop(0,'rgba(0,0,0,0)');bg.addColorStop(1,'rgba(0,0,0,.88)');c.fillStyle=bg;c.fillRect(x,y+h*.38,w,h*.62);}
+  else if(v.l==='frame'){c.strokeStyle=v.ac;c.lineWidth=Math.max(2,w*.012);c.strokeRect(x+w*.05,y+h*.06,w*.9,h*.88);}
+  const bp=Math.max(6,w*.025),bF=Math.max(10,bf*.38);c.font=`700 ${bF}px "Hiragino Sans GB",sans-serif`;
+  const bw=c.measureText(v.b).width+bp*2,bh=bF*1.75;c.fillStyle=v.ac;c.beginPath();c.roundRect(x+w*.07,y+h*.09,bw,bh,bh/2);c.fill();
+  c.fillStyle='#090b10';c.textAlign='left';c.textBaseline='middle';c.fillText(v.b,x+w*.07+bp,y+h*.09+bh/2);
+  const tx=v.l==='split'?x+w*.09:x+w*.5,ty=v.l==='bottom'?y+h*.72:y+h*.52;
+  c.textAlign=v.l==='split'?'left':'center';c.font=`800 ${bf}px "Hiragino Sans GB","PingFang SC",sans-serif`;
+  c.lineWidth=Math.max(2,bf*.14);c.strokeStyle='rgba(0,0,0,.82)';c.lineJoin='round';
+  c.strokeText(v.t,tx,ty,w*.84);c.fillStyle=v.tx;c.fillText(v.t,tx,ty,w*.84);
+  c.font=`500 ${bf*.52}px "Hiragino Sans GB",sans-serif`;c.fillStyle='#e2e8f0';c.fillText(v.s,tx,ty+bf*.92,w*.82);
+  c.restore();
+}
+function render(){
+  const md=$('feedMode').value,isV=md==='douyin'||md==='wechat',W=cv.width,H=cv.height,cols=isV?4:2,rows=isV?1:2,pad=16;
+  ctx.fillStyle='#070a13';ctx.fillRect(0,0,W,H);
+  const cw=(W-pad*(cols+1))/cols,ch=(H-pad*(rows+1))/rows,au=[];
+  vars.forEach((v,i)=>{
+    const cx=pad+(i%cols)*(cw+pad),cy=pad+Math.floor(i/cols)*(ch+pad),sc=score(v);
+    au.push(`方案 ${'ABCD'[i]}: 对比度 ${sc.cr}:1 · ${sc.g} (${sc.sc}分)`);
+    ctx.fillStyle='#101626';ctx.strokeStyle=i===sel?'#f59e0b':'#242f4d';ctx.lineWidth=i===sel?3:1.2;
+    ctx.beginPath();ctx.roundRect(cx,cy,cw,ch,10);ctx.fill();ctx.stroke();
+    const vw=md==='micro'?160:cw-20,vh=isV?Math.min(ch-82,vw*1.62):Math.min(ch-74,vw*9/16),ox=cx+(cw-vw)/2,oy=cy+30;
+    drawCov(ctx,v,ox,oy,vw,vh);
+    ctx.fillStyle=i===sel?'#facc15':'#94a3b8';ctx.font='bold 12px monospace';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(`VAR ${'ABCD'[i]} · ${v.l.toUpperCase()}`,cx+10,cy+16);
+    ctx.fillStyle=sc.cr>=4.5?'#34d399':'#fb7185';ctx.textAlign='right';ctx.fillText(`CR ${sc.cr}:1 · ${sc.g}`,cx+cw-10,cy+16);
+    ctx.fillStyle='#cbd5e1';ctx.font='12px "Hiragino Sans GB",sans-serif';ctx.textAlign='left';ctx.fillText(v.t.slice(0,14),cx+10,oy+vh+16);
+    ctx.fillStyle='#64748b';ctx.font='11px monospace';ctx.fillText(md==='micro'?'160PX STRESS':'03:45 · FEED PREVIEW',cx+10,oy+vh+34);
+  });
+  $('ab').innerHTML=au.join('<br>');
+}
+function ldF(){const v=vars[sel];$('title').value=v.t;$('sub').value=v.s;$('badge').value=v.b;$('layout').value=v.l;$('fScale').value=v.f;$('vFs').textContent=v.f.toFixed(2);$('cBg').value=v.bg;$('cTxt').value=v.tx;$('cAcc').value=v.ac;document.querySelectorAll('#vt button').forEach(b=>b.classList.toggle('on',+b.dataset.v===sel));}
+function svF(){const v=vars[sel];v.t=$('title').value;v.s=$('sub').value;v.b=$('badge').value;v.l=$('layout').value;v.f=+$('fScale').value;$('vFs').textContent=v.f.toFixed(2);v.bg=$('cBg').value;v.tx=$('cTxt').value;v.ac=$('cAcc').value;render();}
+document.querySelectorAll('#vt button').forEach(b=>b.onclick=()=>{sel=+b.dataset.v;ldF();render();});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{vars=structuredClone(PRE[b.dataset.p]);ldF();render();});
+['title','sub','badge','layout','fScale','cBg','cTxt','cAcc'].forEach(id=>$(id).addEventListener('input',svF));
+$('feedMode').onchange=render;
+$('bgIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{img=im;render();$('st').textContent='BG: '+f.name;};im.src=URL.createObjectURL(f);};
+$('btnSheet').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='studio_148_ab_grid.png';a.click();$('st').textContent='✓ EXPORTED 2×2 PNG';});
+$('btnWin').onclick=()=>{const v=$('feedMode').value==='douyin'||$('feedMode').value==='wechat',oc=document.createElement('canvas');oc.width=v?1080:1920;oc.height=v?1920:1080;drawCov(oc.getContext('2d'),vars[sel],0,0,oc.width,oc.height);oc.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`studio_148_win_${'ABCD'[sel]}.png`;a.click();$('st').textContent='✓ EXPORTED WINNER PNG';});};
+ldF();render();
+</script>
+</body>
+</html>

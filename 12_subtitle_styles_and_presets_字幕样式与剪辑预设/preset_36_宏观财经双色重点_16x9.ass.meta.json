@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_36_ass",
+  "file_name": "preset_36_宏观财经双色重点_16x9.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_36_宏观财经双色重点_16x9.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「宏观财经双色重点」，画布 1920x1080，含 3 套样式（Main/Sub/Accent，主字体 Hiragino Sans GB 46px）与 5 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'macro_finance_bicolor_focus' (preset_36_宏观财经双色重点_16x9), PlayRes 1920x1080, 3 styles (Hiragino Sans GB 46px), 5 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：宏观财经双色重点字幕（16:9 横屏）。支持直接传给 ai_timeline_renderer.py subtitles.path 或供 libass / srt_to_ass_kinetic_upgrader.py 复用样式与动效标签。",
+  "when_to_use_zh": "适配宏观经济解读、研报复盘与财经数据可视化 16:9 横屏，午夜深蓝底卡上以青绿增长色与琥珀警示色双色标定核心结论。",
+  "avoid_when_zh": "画布锁定为 16:9（1920x1080），烧录前确认目标画幅匹配且本机可用 Hiragino Sans GB 字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["理性权威", "双色重点", "数据直观", "财经专业"],
+  "scene_tags": ["字幕动效", "16:9", "macro_finance_bicolor_focus"],
+  "genre_fit": ["宏观经济", "财经深度", "数据科普", "产业研报"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"subtitles='12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_36_宏观财经双色重点_16x9.ass'\" -c:v libx264 -pix_fmt yuv420p -c:a copy sub_burned.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1597,
+    "comment_title": "Universal Kinetic Subtitle Preset: 宏观财经双色重点字幕（16:9 横屏）",
+    "slug": "macro_finance_bicolor_focus",
+    "play_res_x": 1920,
+    "play_res_y": 1080,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "Hiragino Sans GB",
+        "fontsize": "46",
+        "primary_colour": "&H00FCFAF8",
+        "outline_colour": "&H1F26150D",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "Hiragino Sans GB",
+        "fontsize": "32",
+        "primary_colour": "&H00BFD42D",
+        "outline_colour": "&H2E26150D",
+        "alignment": "2"
+      },
+      {
+        "name": "Accent",
+        "font": "Hiragino Sans GB",
+        "fontsize": "50",
+        "primary_colour": "&H000B9EF5",
+        "outline_colour": "&H1A26150D",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 5
+  }
+}

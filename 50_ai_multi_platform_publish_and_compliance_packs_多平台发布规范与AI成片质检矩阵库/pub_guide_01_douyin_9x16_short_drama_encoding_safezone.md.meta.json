@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_01_md",
+  "file_name": "pub_guide_01_douyin_9x16_short_drama_encoding_safezone.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_01_douyin_9x16_short_drama_encoding_safezone.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "抖音 9:16 短剧/爆款编码与安全区规范：1080p30/60 H.264 High CRF18+VBV 封顶、2 秒闭合 GOP、−14 LUFS/−1.5 dBTP、实测核心区 [60,252,820,1220] 与主页 3:4 裁切。",
+  "summary_en": "Douyin 9:16 short-drama encoding & safe-zone spec: 1080p30/60 H.264 High CRF18 capped VBV, 2 s closed GOP, -14 LUFS/-1.5 dBTP, measured safe bbox and 3:4 profile crop.",
+  "ai_director_notes_zh": "核心章节：1. 适用场景 / Scope / 2. 编码参数总表 / Encoding Table / 3. 安全区像素 / Safe-Zone Pixels（1080×1920 画布） / 4. 前 3 秒钩子与节奏 / Hook & Pacing / 5. 一键命令 / Commands / ① 母版转抖音交付（双遍响度 + BT.709 TV 标记 + 自动 QC）。含具体编码参数表、安全区像素坐标、可直接执行的 FFmpeg/CLI 命令与验收清单，可与同目录 pub_profile_*.json 和 4 个 CLI 配套使用。",
+  "when_to_use_zh": "抖音竖屏短剧与信息流爆款交付前，确定编码参数、字幕基线与封面安全区时查阅。",
+  "avoid_when_zh": "本文件为发布规范手册，不含媒体素材；平台规则动态调整，上传前以官方后台实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["抖音短视频", "AI短剧", "知识口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_01_douyin_9x16_short_drama_encoding_safezone.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6855,
+    "line_count": 110,
+    "char_count": 4587,
+    "heading_count": 13,
+    "title": "Pub Guide 01 — 抖音 9:16 短剧与爆款竖屏编码及安全区规范",
+    "top_headings": [
+      "Pub Guide 01 — 抖音 9:16 短剧与爆款竖屏编码及安全区规范",
+      "Douyin 9:16 Short-Drama & Viral Shorts Encoding & Safe-Zone Spec",
+      "1. 适用场景 / Scope",
+      "2. 编码参数总表 / Encoding Table",
+      "3. 安全区像素 / Safe-Zone Pixels（1080×1920 画布）",
+      "4. 前 3 秒钩子与节奏 / Hook & Pacing",
+      "5. 一键命令 / Commands",
+      "① 母版转抖音交付（双遍响度 + BT.709 TV 标记 + 自动 QC）"
+    ],
+    "table_rows": 25,
+    "code_blocks": 2,
+    "language": "zh-Hans+en"
+  }
+}

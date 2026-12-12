@@ -1,0 +1,983 @@
+{
+  "schema_version": "1.1",
+  "grid_id": "beatgrid_38_guofeng3actdocumentary",
+  "title_zh": "横屏九十秒三幕东方美学纪录（80 BPM · 3/4 · 90s · 16:9）",
+  "title_en": "Guofeng3ActDocumentary Multi-Meter Beat-Sync Grid (80 BPM, 3/4, 90s, 16:9)",
+  "platform_profile": "wechat_mid_16x9",
+  "aspect_ratio": "16:9",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "bpm": 80,
+  "bpm_end": 80,
+  "meter": "3/4",
+  "time_signature": "3/4",
+  "beats_per_bar": 3,
+  "tempo_mode": "waltz_3_4_documentary",
+  "sec_per_beat": 0.75,
+  "sec_per_bar": 2.25,
+  "target_duration_sec": 90,
+  "actual_grid_duration_sec": 90.0,
+  "pacing_curve": "midvideo_90s_three_act",
+  "story_acts": [
+    {
+      "act_label": "act1_problem_hook_0_20s",
+      "start_sec": 0.0,
+      "end_sec": 22.5,
+      "cut_count": 6
+    },
+    {
+      "act_label": "act2_deep_breakdown_20_68s",
+      "start_sec": 22.5,
+      "end_sec": 72.0,
+      "cut_count": 13
+    },
+    {
+      "act_label": "act3_synthesis_cta_68_90s",
+      "start_sec": 72.0,
+      "end_sec": 90.0,
+      "cut_count": 5
+    }
+  ],
+  "contains_people": false,
+  "contains_vocals": false,
+  "audio_backbone": {
+    "drum_loop": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_20_复古磁带懒散碎拍_LofiDustySwing_80bpm_4bar.wav",
+      "bpm": 80,
+      "duration_sec": 12.0,
+      "sync_peak_sec": 6.02,
+      "loop": true,
+      "recommended_gain_db": -14.0
+    },
+    "voice_pocket_submix_60s": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_04_古风宫廷权谋人声槽混音_AncientPalaceVoiceBed_60s.wav",
+      "bpm": 92,
+      "measured_lufs": -20.0,
+      "recommended_gain_db": -2.0
+    },
+    "percussion_stems_33": [
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_02_黑色侦探脉冲_NoirDetective_90bpm_mid_taiko_snare.wav",
+        "bpm": 90,
+        "duration_sec": 10.667,
+        "recommended_gain_db": -15.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_22_古风武侠战鼓_WuxiaWarDrums_132bpm_low_subkick.wav",
+        "bpm": 132,
+        "duration_sec": 14.545,
+        "recommended_gain_db": -15.0
+      }
+    ],
+    "tension_risers_33": [
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+        "duration_sec": 2.0,
+        "sync_peak_sec": 1.87,
+        "recommended_gain_db": -10.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+        "duration_sec": 4.0,
+        "sync_peak_sec": 3.49,
+        "recommended_gain_db": -10.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_24_国风雷霆蓄势高潮_GuofengThunderBuildRiser_120bpm_8s.wav",
+        "duration_sec": 8.0,
+        "sync_peak_sec": 6.15,
+        "recommended_gain_db": -10.0
+      }
+    ],
+    "multitrack_score_stems_40": {
+      "bass": {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_bass.wav",
+        "bpm": 80,
+        "duration_sec": 30.0,
+        "recommended_gain_db": -16.0
+      },
+      "drums": {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+        "bpm": 80,
+        "duration_sec": 30.0,
+        "recommended_gain_db": -16.0
+      },
+      "harmony_pad": {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+        "bpm": 80,
+        "duration_sec": 30.0,
+        "recommended_gain_db": -18.0
+      },
+      "lead_melody": {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_lead_melody.wav",
+        "bpm": 80,
+        "duration_sec": 30.0,
+        "recommended_gain_db": -16.0
+      }
+    }
+  },
+  "hero_presynced_av_transition": {
+    "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_32_横屏墨金笔锋冲击波太鼓套件_SumiGoldTaikoWave_16x9_60fps.mp4",
+    "visual_cut_peak_sec": 0.75,
+    "sync_peak_sec": 0.752,
+    "av_sync_offset_ms": 2.0,
+    "mode": "screen_blend"
+  },
+  "secondary_presynced_av_transition": {
+    "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_36_横屏暖烛余烬柔光微风转场套件_CandleEmberSoftBloom_16x9_60fps.mp4",
+    "visual_cut_peak_sec": 0.8,
+    "sync_peak_sec": 0.797,
+    "av_sync_offset_ms": -3.0,
+    "mode": "screen_blend"
+  },
+  "cuts": [
+    {
+      "cut_index": 0,
+      "bar": 1,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 0.0,
+      "local_bpm": 80.0,
+      "time_sec": 0.0,
+      "frame_30fps": 0,
+      "frame_60fps": 0,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "chapter_open",
+      "act_label": "act1_problem_hook_0_20s",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": null,
+      "sfx_asset": null,
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 1,
+      "bar": 3,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 6.0,
+      "local_bpm": 80.0,
+      "time_sec": 4.5,
+      "frame_30fps": 135,
+      "frame_60fps": 270,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "data_explain",
+      "act_label": "act1_problem_hook_0_20s",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_110_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_16x9.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.579,
+        "overlay_start_sec": 3.921,
+        "overlay_start_frame_30fps": 118,
+        "overlay_start_frame_60fps": 235,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_109_阵风呼啸转场过渡_WindGustTrans.wav",
+        "sync_peak_sec": 0.625,
+        "trigger_start_sec": 3.875,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 2,
+      "bar": 5,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 12.0,
+      "local_bpm": 80.0,
+      "time_sec": 9.0,
+      "frame_30fps": 270,
+      "frame_60fps": 540,
+      "shot_duration_sec": 2.25,
+      "shot_duration_beats": 3.0,
+      "shot_energy": "callout_pop",
+      "act_label": "act1_problem_hook_0_20s",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_136_暖烛余烬柔光晕染转场_WarmCandleEmberBloom_16x9.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 8.35,
+        "overlay_start_frame_30fps": 250,
+        "overlay_start_frame_60fps": 501,
+        "duration_sec": 1.4
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_19_瓷印章重按落印_PorcelainSealStampPress.wav",
+        "sync_peak_sec": 0.268,
+        "trigger_start_sec": 8.732,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_19_瓷印章重按落印_PorcelainSealStampPress.wav",
+        "sync_peak_sec": 0.268,
+        "trigger_start_sec": 8.732,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 3,
+      "bar": 6,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 15.0,
+      "local_bpm": 80.0,
+      "time_sec": 11.25,
+      "frame_30fps": 338,
+      "frame_60fps": 675,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "deep_dive",
+      "act_label": "act1_problem_hook_0_20s",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.561,
+        "overlay_start_sec": 10.689,
+        "overlay_start_frame_30fps": 321,
+        "overlay_start_frame_60fps": 641,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_104_玉玺印章盖章重落_InkStampThud.wav",
+        "sync_peak_sec": 0.045,
+        "trigger_start_sec": 11.205,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 4,
+      "bar": 8,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 21.0,
+      "local_bpm": 80.0,
+      "time_sec": 15.75,
+      "frame_30fps": 472,
+      "frame_60fps": 945,
+      "shot_duration_sec": 2.25,
+      "shot_duration_beats": 3.0,
+      "shot_energy": "drop",
+      "act_label": "act1_problem_hook_0_20s",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_32_横屏墨金笔锋冲击波太鼓套件_SumiGoldTaikoWave_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.75,
+        "overlay_start_sec": 15.0,
+        "overlay_start_frame_30fps": 450,
+        "overlay_start_frame_60fps": 900,
+        "duration_sec": 1.5
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+        "sync_peak_sec": 3.49,
+        "trigger_start_sec": 12.26,
+        "duration_sec": 4.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_33_水滴回响坠入石潭_WaterDropletsEchoStonePool.wav",
+        "sync_peak_sec": 0.246,
+        "trigger_start_sec": 15.504,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 5,
+      "bar": 9,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 24.0,
+      "local_bpm": 80.0,
+      "time_sec": 18.0,
+      "frame_30fps": 540,
+      "frame_60fps": 1080,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "summary_cut",
+      "act_label": "act1_problem_hook_0_20s",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_136_暖烛余烬柔光晕染转场_WarmCandleEmberBloom_16x9.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 17.35,
+        "overlay_start_frame_30fps": 520,
+        "overlay_start_frame_60fps": 1041,
+        "duration_sec": 1.4
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_128_清澈水浪急速扫过_WaterWaveWhoosh.wav",
+        "sync_peak_sec": 0.535,
+        "trigger_start_sec": 17.465,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 6,
+      "bar": 11,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 30.0,
+      "local_bpm": 80.0,
+      "time_sec": 22.5,
+      "frame_30fps": 675,
+      "frame_60fps": 1350,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "chapter_open",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_32_横屏墨金笔锋冲击波太鼓套件_SumiGoldTaikoWave_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.75,
+        "overlay_start_sec": 21.75,
+        "overlay_start_frame_30fps": 652,
+        "overlay_start_frame_60fps": 1305,
+        "duration_sec": 1.5
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+        "sync_peak_sec": 1.87,
+        "trigger_start_sec": 20.63,
+        "duration_sec": 2.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_58_古寺铜钟深沉悠鸣_TempleBronzeBellToll.wav",
+        "sync_peak_sec": 0.413,
+        "trigger_start_sec": 22.087,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 7,
+      "bar": 13,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 36.0,
+      "local_bpm": 80.0,
+      "time_sec": 27.0,
+      "frame_30fps": 810,
+      "frame_60fps": 1620,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "data_explain",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_110_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_16x9.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.579,
+        "overlay_start_sec": 26.421,
+        "overlay_start_frame_30fps": 793,
+        "overlay_start_frame_60fps": 1585,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_109_阵风呼啸转场过渡_WindGustTrans.wav",
+        "sync_peak_sec": 0.625,
+        "trigger_start_sec": 26.375,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 8,
+      "bar": 15,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 42.0,
+      "local_bpm": 80.0,
+      "time_sec": 31.5,
+      "frame_30fps": 945,
+      "frame_60fps": 1890,
+      "shot_duration_sec": 2.25,
+      "shot_duration_beats": 3.0,
+      "shot_energy": "callout_pop",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_136_暖烛余烬柔光晕染转场_WarmCandleEmberBloom_16x9.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 30.85,
+        "overlay_start_frame_30fps": 926,
+        "overlay_start_frame_60fps": 1851,
+        "duration_sec": 1.4
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_02_羊皮纸信件展开_ParchmentLetterUnfold.wav",
+        "sync_peak_sec": 0.894,
+        "trigger_start_sec": 30.606,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_02_羊皮纸信件展开_ParchmentLetterUnfold.wav",
+        "sync_peak_sec": 0.894,
+        "trigger_start_sec": 30.606,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 9,
+      "bar": 16,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 45.0,
+      "local_bpm": 80.0,
+      "time_sec": 33.75,
+      "frame_30fps": 1012,
+      "frame_60fps": 2025,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "deep_dive",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.561,
+        "overlay_start_sec": 33.189,
+        "overlay_start_frame_30fps": 996,
+        "overlay_start_frame_60fps": 1991,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_104_玉玺印章盖章重落_InkStampThud.wav",
+        "sync_peak_sec": 0.045,
+        "trigger_start_sec": 33.705,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 10,
+      "bar": 18,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 51.0,
+      "local_bpm": 80.0,
+      "time_sec": 38.25,
+      "frame_30fps": 1148,
+      "frame_60fps": 2295,
+      "shot_duration_sec": 2.25,
+      "shot_duration_beats": 3.0,
+      "shot_energy": "drop",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_32_横屏墨金笔锋冲击波太鼓套件_SumiGoldTaikoWave_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.75,
+        "overlay_start_sec": 37.5,
+        "overlay_start_frame_30fps": 1125,
+        "overlay_start_frame_60fps": 2250,
+        "duration_sec": 1.5
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+        "sync_peak_sec": 3.49,
+        "trigger_start_sec": 34.76,
+        "duration_sec": 4.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_21_热茶注入青瓷杯_HotTeaPourCeladonCup.wav",
+        "sync_peak_sec": 1.775,
+        "trigger_start_sec": 36.475,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 11,
+      "bar": 19,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 54.0,
+      "local_bpm": 80.0,
+      "time_sec": 40.5,
+      "frame_30fps": 1215,
+      "frame_60fps": 2430,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "summary_cut",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_136_暖烛余烬柔光晕染转场_WarmCandleEmberBloom_16x9.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 39.85,
+        "overlay_start_frame_30fps": 1196,
+        "overlay_start_frame_60fps": 2391,
+        "duration_sec": 1.4
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_128_清澈水浪急速扫过_WaterWaveWhoosh.wav",
+        "sync_peak_sec": 0.535,
+        "trigger_start_sec": 39.965,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 12,
+      "bar": 21,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 60.0,
+      "local_bpm": 80.0,
+      "time_sec": 45.0,
+      "frame_30fps": 1350,
+      "frame_60fps": 2700,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "chapter_open",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_32_横屏墨金笔锋冲击波太鼓套件_SumiGoldTaikoWave_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.75,
+        "overlay_start_sec": 44.25,
+        "overlay_start_frame_30fps": 1328,
+        "overlay_start_frame_60fps": 2655,
+        "duration_sec": 1.5
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+        "sync_peak_sec": 1.87,
+        "trigger_start_sec": 43.13,
+        "duration_sec": 2.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_55_竹帘清脆拨开沙沙_BambooCurtainRustlePart.wav",
+        "sync_peak_sec": 0.878,
+        "trigger_start_sec": 44.122,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 13,
+      "bar": 23,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 66.0,
+      "local_bpm": 80.0,
+      "time_sec": 49.5,
+      "frame_30fps": 1485,
+      "frame_60fps": 2970,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "data_explain",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_110_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_16x9.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.579,
+        "overlay_start_sec": 48.921,
+        "overlay_start_frame_30fps": 1468,
+        "overlay_start_frame_60fps": 2935,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_109_阵风呼啸转场过渡_WindGustTrans.wav",
+        "sync_peak_sec": 0.625,
+        "trigger_start_sec": 48.875,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 14,
+      "bar": 25,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 72.0,
+      "local_bpm": 80.0,
+      "time_sec": 54.0,
+      "frame_30fps": 1620,
+      "frame_60fps": 3240,
+      "shot_duration_sec": 2.25,
+      "shot_duration_beats": 3.0,
+      "shot_energy": "callout_pop",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_136_暖烛余烬柔光晕染转场_WarmCandleEmberBloom_16x9.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 53.35,
+        "overlay_start_frame_30fps": 1600,
+        "overlay_start_frame_60fps": 3201,
+        "duration_sec": 1.4
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_01_火漆封蜡脆裂开启_WaxSealCrackOpen.wav",
+        "sync_peak_sec": 0.214,
+        "trigger_start_sec": 53.786,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_01_火漆封蜡脆裂开启_WaxSealCrackOpen.wav",
+        "sync_peak_sec": 0.214,
+        "trigger_start_sec": 53.786,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 15,
+      "bar": 26,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 75.0,
+      "local_bpm": 80.0,
+      "time_sec": 56.25,
+      "frame_30fps": 1688,
+      "frame_60fps": 3375,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "deep_dive",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.561,
+        "overlay_start_sec": 55.689,
+        "overlay_start_frame_30fps": 1671,
+        "overlay_start_frame_60fps": 3341,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_104_玉玺印章盖章重落_InkStampThud.wav",
+        "sync_peak_sec": 0.045,
+        "trigger_start_sec": 56.205,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 16,
+      "bar": 28,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 81.0,
+      "local_bpm": 80.0,
+      "time_sec": 60.75,
+      "frame_30fps": 1822,
+      "frame_60fps": 3645,
+      "shot_duration_sec": 2.25,
+      "shot_duration_beats": 3.0,
+      "shot_energy": "drop",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_32_横屏墨金笔锋冲击波太鼓套件_SumiGoldTaikoWave_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.75,
+        "overlay_start_sec": 60.0,
+        "overlay_start_frame_30fps": 1800,
+        "overlay_start_frame_60fps": 3600,
+        "duration_sec": 1.5
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+        "sync_peak_sec": 3.49,
+        "trigger_start_sec": 57.26,
+        "duration_sec": 4.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_19_瓷印章重按落印_PorcelainSealStampPress.wav",
+        "sync_peak_sec": 0.268,
+        "trigger_start_sec": 60.482,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 17,
+      "bar": 29,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 84.0,
+      "local_bpm": 80.0,
+      "time_sec": 63.0,
+      "frame_30fps": 1890,
+      "frame_60fps": 3780,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "summary_cut",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_136_暖烛余烬柔光晕染转场_WarmCandleEmberBloom_16x9.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 62.35,
+        "overlay_start_frame_30fps": 1870,
+        "overlay_start_frame_60fps": 3741,
+        "duration_sec": 1.4
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_128_清澈水浪急速扫过_WaterWaveWhoosh.wav",
+        "sync_peak_sec": 0.535,
+        "trigger_start_sec": 62.465,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 18,
+      "bar": 31,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 90.0,
+      "local_bpm": 80.0,
+      "time_sec": 67.5,
+      "frame_30fps": 2025,
+      "frame_60fps": 4050,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "chapter_open",
+      "act_label": "act2_deep_breakdown_20_68s",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_32_横屏墨金笔锋冲击波太鼓套件_SumiGoldTaikoWave_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.75,
+        "overlay_start_sec": 66.75,
+        "overlay_start_frame_30fps": 2002,
+        "overlay_start_frame_60fps": 4005,
+        "duration_sec": 1.5
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+        "sync_peak_sec": 1.87,
+        "trigger_start_sec": 65.63,
+        "duration_sec": 2.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_33_水滴回响坠入石潭_WaterDropletsEchoStonePool.wav",
+        "sync_peak_sec": 0.246,
+        "trigger_start_sec": 67.254,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 19,
+      "bar": 33,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 96.0,
+      "local_bpm": 80.0,
+      "time_sec": 72.0,
+      "frame_30fps": 2160,
+      "frame_60fps": 4320,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "data_explain",
+      "act_label": "act3_synthesis_cta_68_90s",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_110_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_16x9.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.579,
+        "overlay_start_sec": 71.421,
+        "overlay_start_frame_30fps": 2143,
+        "overlay_start_frame_60fps": 4285,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_109_阵风呼啸转场过渡_WindGustTrans.wav",
+        "sync_peak_sec": 0.625,
+        "trigger_start_sec": 71.375,
+        "gain_db": -10.0
+      },
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+        "sync_peak_sec": 3.49,
+        "trigger_start_sec": 68.51,
+        "duration_sec": 4.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": null
+    },
+    {
+      "cut_index": 20,
+      "bar": 35,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 102.0,
+      "local_bpm": 80.0,
+      "time_sec": 76.5,
+      "frame_30fps": 2295,
+      "frame_60fps": 4590,
+      "shot_duration_sec": 2.25,
+      "shot_duration_beats": 3.0,
+      "shot_energy": "callout_pop",
+      "act_label": "act3_synthesis_cta_68_90s",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_136_暖烛余烬柔光晕染转场_WarmCandleEmberBloom_16x9.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 75.85,
+        "overlay_start_frame_30fps": 2276,
+        "overlay_start_frame_60fps": 4551,
+        "duration_sec": 1.4
+      },
+      "sfx_asset": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_58_古寺铜钟深沉悠鸣_TempleBronzeBellToll.wav",
+        "sync_peak_sec": 0.413,
+        "trigger_start_sec": 76.087,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_58_古寺铜钟深沉悠鸣_TempleBronzeBellToll.wav",
+        "sync_peak_sec": 0.413,
+        "trigger_start_sec": 76.087,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 21,
+      "bar": 36,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 105.0,
+      "local_bpm": 80.0,
+      "time_sec": 78.75,
+      "frame_30fps": 2362,
+      "frame_60fps": 4725,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "deep_dive",
+      "act_label": "act3_synthesis_cta_68_90s",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_102_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_16x9.mp4",
+        "mode": "luma_matte",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.561,
+        "overlay_start_sec": 78.189,
+        "overlay_start_frame_30fps": 2346,
+        "overlay_start_frame_60fps": 4691,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_104_玉玺印章盖章重落_InkStampThud.wav",
+        "sync_peak_sec": 0.045,
+        "trigger_start_sec": 78.705,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    },
+    {
+      "cut_index": 22,
+      "bar": 38,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 111.0,
+      "local_bpm": 80.0,
+      "time_sec": 83.25,
+      "frame_30fps": 2498,
+      "frame_60fps": 4995,
+      "shot_duration_sec": 2.25,
+      "shot_duration_beats": 3.0,
+      "shot_energy": "drop",
+      "act_label": "act3_synthesis_cta_68_90s",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_32_横屏墨金笔锋冲击波太鼓套件_SumiGoldTaikoWave_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.75,
+        "overlay_start_sec": 82.5,
+        "overlay_start_frame_30fps": 2475,
+        "overlay_start_frame_60fps": 4950,
+        "duration_sec": 1.5
+      },
+      "sfx_asset": null,
+      "riser_cue": {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+        "sync_peak_sec": 3.49,
+        "trigger_start_sec": 79.76,
+        "duration_sec": 4.0,
+        "gain_db": -10.0
+      },
+      "foley_accent": {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_02_羊皮纸信件展开_ParchmentLetterUnfold.wav",
+        "sync_peak_sec": 0.894,
+        "trigger_start_sec": 82.356,
+        "gain_db": -12.0
+      }
+    },
+    {
+      "cut_index": 23,
+      "bar": 39,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 114.0,
+      "local_bpm": 80.0,
+      "time_sec": 85.5,
+      "frame_30fps": 2565,
+      "frame_60fps": 5130,
+      "shot_duration_sec": 4.5,
+      "shot_duration_beats": 6.0,
+      "shot_energy": "summary_cut",
+      "act_label": "act3_synthesis_cta_68_90s",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_136_暖烛余烬柔光晕染转场_WarmCandleEmberBloom_16x9.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.65,
+        "overlay_start_sec": 84.85,
+        "overlay_start_frame_30fps": 2546,
+        "overlay_start_frame_60fps": 5091,
+        "duration_sec": 1.4
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_128_清澈水浪急速扫过_WaterWaveWhoosh.wav",
+        "sync_peak_sec": 0.535,
+        "trigger_start_sec": 84.965,
+        "gain_db": -10.0
+      },
+      "riser_cue": null,
+      "foley_accent": null
+    }
+  ]
+}

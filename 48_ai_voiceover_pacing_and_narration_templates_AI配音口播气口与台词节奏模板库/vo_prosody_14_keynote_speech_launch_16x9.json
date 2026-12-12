@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_14_keynote_speech_launch_16x9",
+  "title_zh": "产品发布会主题演讲与商业推演韵律参数包",
+  "title_en": "Product Launch Keynote & Geo-Business Speech Prosody Profile (16:9)",
+  "genre_zh": "产品发布会主题演讲与供应链分析",
+  "genre_en": "Product Launch Keynote Speech & Supply-Chain Business Analysis",
+  "aspect_ratio": "16:9",
+  "target_duration_sec": 180.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [190, 235],
+  "cpm_zh_target": 210,
+  "wpm_en_range": [115, 138],
+  "wpm_en_target": 126,
+  "ssml_rate": "-16%",
+  "ssml_pitch_st": 0.0,
+  "ssml_pitch_str": "+0.0st",
+  "pause_budget_ms": {
+    "comma": 250,
+    "period": 500,
+    "paragraph": 900,
+    "twist_silence": 600,
+    "applause_gap": 2000
+  },
+  "voice_ducking_db": -10.0,
+  "sidechain_dynamics": {
+    "attack_ms": 30,
+    "release_ms": 320,
+    "bgm_bed_lufs": -20.0,
+    "applause_swell_bgm_db": -14.0
+  },
+  "target_voice_lufs": -15.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.1,
+    "predelay_ms": 20,
+    "highpass_hz": 85
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 16,
+    "max_chars_en_per_line": 40,
+    "min_cue_sec": 1.2,
+    "max_cue_sec": 4.2,
+    "clear_during_twist_silence": true
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_08_科技硬件发布人声槽混音_TechKeynoteVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_08_科技硬件发布成套配乐包_TechKeynoteKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_10_tech_keynote_innovation.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_12_crystal_banquet_ballroom_2.70s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_15_crystal_banquet_hall_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_25_奢品极简衬线大片_16x9.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_13_科技发布126BPM全息科普节拍_TechKeynote126Grid_30s_16x9.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_07_洁净航天暖五度推升_CleanAerospaceWarmFifthSwell.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_21_product_launch_keynote_speech_pacing.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_22_supply_chain_geo_business_analysis.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_12_crystal_banquet_ballroom_2.70s.wav' -filter_complex \"[0]highpass=f=85[dry];[dry][1]afir=dry=10:wet=2,adelay=20|20[wet];[dry][wet]amix=2:weights='1 0.10',loudnorm=I=-15:TP=-1.5:LRA=8\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_rule_of_three",
+      "start_sec": 10.0,
+      "end_sec": 18.0,
+      "section": "empathy_opening",
+      "cpm_zh": 200,
+      "wpm_en": 120,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[RULE_OF_THREE]", "[PAUSE_800MS]"],
+      "text_zh": "消息太多，会议太多，待办太多。能不能把时间，还给你？",
+      "text_en": "Too many messages, too many meetings, too many tasks. Can we give your time back?",
+      "ssml_zh": "<speak><prosody rate=\"-16%\">消息太多，<break time=\"220ms\"/>会议太多，<break time=\"220ms\"/>待办太多。<break time=\"500ms\"/>能不能把时间，还给你？</prosody><break time=\"800ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-14%\">Too many messages,<break time=\"220ms\"/> too many meetings,<break time=\"220ms\"/> too many tasks.<break time=\"500ms\"/> Can we give your time back?</prosody><break time=\"800ms\"/></speak>"
+    },
+    {
+      "cue_id": "c02_product_reveal",
+      "start_sec": 25.0,
+      "end_sec": 34.0,
+      "section": "flagship_reveal",
+      "cpm_zh": 180,
+      "wpm_en": 108,
+      "score_state": "climax_drop",
+      "tags": ["[REVEAL_WORD]", "[APPLAUSE_GAP]"],
+      "text_zh": "今天，我们带来了——全新智能日程工作台。",
+      "text_en": "Today, we introduce the new intelligent schedule workspace.",
+      "ssml_zh": "<speak><prosody rate=\"-20%\">今天，我们带来了——</prosody><break time=\"600ms\"/><prosody pitch=\"+2st\" volume=\"+3dB\">全新智能日程工作台。</prosody><break time=\"2000ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-18%\">Today, we introduce</prosody><break time=\"600ms\"/><prosody pitch=\"+2st\" volume=\"+3dB\">the new intelligent schedule workspace.</prosody><break time=\"2000ms\"/></speak>"
+    },
+    {
+      "cue_id": "c03_demo_handoff",
+      "start_sec": 68.0,
+      "end_sec": 73.0,
+      "section": "feature_demo_cue",
+      "cpm_zh": 215,
+      "wpm_en": 128,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[PAUSE_900MS]"],
+      "text_zh": "它会在你喝完咖啡之前整理好。我们来看一下。",
+      "text_en": "It sorts everything before your coffee is finished. Let us take a look.",
+      "ssml_zh": "<speak><prosody rate=\"-14%\">它会在你喝完咖啡之前整理好。<break time=\"450ms\"/>我们来看一下。</prosody><break time=\"900ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-12%\">It sorts everything before your coffee is finished.<break time=\"450ms\"/> Let us take a look.</prosody><break time=\"900ms\"/></speak>"
+    },
+    {
+      "cue_id": "c04_vision_close",
+      "start_sec": 155.0,
+      "end_sec": 170.0,
+      "section": "vision_coda",
+      "cpm_zh": 185,
+      "wpm_en": 110,
+      "score_state": "outro_resolve",
+      "tags": ["[SLOW_DOWN_85]"],
+      "text_zh": "我们相信，科技最好的样子，是你感觉不到它的存在。谢谢大家。",
+      "text_en": "We believe technology at its best is the kind you barely notice. Thank you.",
+      "ssml_zh": "<speak><prosody rate=\"-22%\">我们相信，科技最好的样子，<break time=\"280ms\"/>是你感觉不到它的存在。<break time=\"600ms\"/>谢谢大家。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-20%\">We believe technology at its best<break time=\"280ms\"/> is the kind you barely notice.<break time=\"600ms\"/> Thank you.</prosody></speak>"
+    }
+  ]
+}

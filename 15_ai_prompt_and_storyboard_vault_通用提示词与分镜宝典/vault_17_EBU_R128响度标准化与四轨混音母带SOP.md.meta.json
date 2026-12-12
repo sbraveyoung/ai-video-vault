@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_vault_17_ebu_r128_sop_md_b212",
+  "file_name": "vault_17_EBU_R128响度标准化与四轨混音母带SOP.md",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_17_EBU_R128响度标准化与四轨混音母带SOP.md",
+  "category": "15_ai_prompt_and_storyboard_vault",
+  "subcategory": "prompt_vault_md",
+  "asset_type": "prompt_vault_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "AI 分镜与提示词宝典《Vault 17 — EBU R128 响度标准化与四轨混音母带 SOP》，包含 11 个章节、95 行空镜/运镜/节奏实战模板。",
+  "summary_en": "AI prompt & storyboard vault markdown (EBU: Vault 17 — EBU R128 响度标准化与四轨混音母带 SOP), 11 sections, 95 lines.",
+  "ai_director_notes_zh": "核心章节：Vault 17 — EBU R128 响度标准化与四轨混音母带 SOP / EBU R128 Loudness Normalization (`-14 LUFS`, `-1.0 dBTP`) & 4-Track Non-Vocal Mixing Mastering SOP / 一、全平台响度合规红线表（Platform Loudness Compliance Matrix） / 二、纯器乐与空镜短片「四轨混音母线架构」（4-Track Bus Topology） / 三、四轨频段雕刻 EQ 避让表（Frequency Carving EQ Pockets） / 四、侧链动态闪避起释参数表（Sidechain Ducking Attack / Release Matrix）。可直接抽取空镜提示词、首尾帧运镜描述与三幕式剪辑节奏表。",
+  "when_to_use_zh": "策划与编写「R128响度标准化与四轨混音母带SOP」题材的 AI 视频生成提示词、分镜脚本与镜头语言时直接参考。",
+  "avoid_when_zh": "本文件为提示词/分镜文档宝典，不包含人物设定，引用时请按实际画面比例补充分辨率参数。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["科技感", "未来感", "高能"],
+  "scene_tags": ["都市夜景", "科技演播", "数据可视化"],
+  "genre_fit": ["科幻短剧", "数码评测", "商业科普"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Prompt & storyboard vault (15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_17_EBU_R128响度标准化与四轨混音母带SOP.md); read outline via: grep '^#' '15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_17_EBU_R128响度标准化与四轨混音母带SOP.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8200,
+    "line_count": 95,
+    "char_count": 5579,
+    "heading_count": 11,
+    "title": "Vault 17 — EBU R128 响度标准化与四轨混音母带 SOP",
+    "top_headings": [
+      "Vault 17 — EBU R128 响度标准化与四轨混音母带 SOP",
+      "EBU R128 Loudness Normalization (`-14 LUFS`, `-1.0 dBTP`) & 4-Track Non-Vocal Mixing Mastering SOP",
+      "一、全平台响度合规红线表（Platform Loudness Compliance Matrix）",
+      "二、纯器乐与空镜短片「四轨混音母线架构」（4-Track Bus Topology）",
+      "三、四轨频段雕刻 EQ 避让表（Frequency Carving EQ Pockets）",
+      "四、侧链动态闪避起释参数表（Sidechain Ducking Attack / Release Matrix）",
+      "五、FFmpeg 两遍精确线性 EBU R128 母带脚本（Two-Pass Loudnorm SOP）",
+      "Step 1：第一遍扫描全片精确响度与真峰值（Measure Pass）"
+    ],
+    "table_rows": 25,
+    "code_blocks": 3
+  }
+}

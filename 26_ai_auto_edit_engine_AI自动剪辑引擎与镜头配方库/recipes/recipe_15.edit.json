@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_15_cinema_trailer",
+  "title_zh": "电影级宽银幕史诗预告片（16:9 横屏）",
+  "title_en": "Epic Cinema Trailer Cut (16:9)",
+  "genre": "cinema_trailer_16x9",
+  "description_zh": "四镜渐快预告片剪辑结构，配院线遮幅、胶片烧灼闪白转场、大提琴/史诗管弦与震撼低音冲击。",
+  "description_en": "Four-shot theatrical trailer ramp with aspect matte, film-burn flash cuts, epic orchestral/percussion score, and sub-bass braaams.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.35,
+    "fade_out": 0.6
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_31_青橙好莱坞重度电影_HollywoodHeavyTealOrange.cube",
+    "intensity": 0.78
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_106_太空地球全息线框扫描_16x9_6s.mp4",
+      "duration": 4.2,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fadeblack",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "s2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_108_高原盐湖变形炫光横扫_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_01_胶片漏光烧灼闪白_LightLeakBurn_1080p60.mp4",
+        "micro_xfade": 0.1
+      }
+    },
+    {
+      "id": "s3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_109_深海珊瑚潜艇高压电环_16x9_6s.mp4",
+      "duration": 3.4,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fadeblack",
+        "duration": 0.35
+      }
+    },
+    {
+      "id": "s4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_11_高原镜面盐湖晚霞光晕_16x9_6s.mp4",
+      "duration": 3.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_04_235变形宽银幕电影遮幅_Anamorphic235_1920x1080.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 14.3,
+      "opacity": 1.0
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_03_爽剧反转高燃史诗_ReversalClimaxEpic_128bpm_60s.wav",
+      "trim_start": 16.0,
+      "gain_db": -16.0
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_01_重低音卡点冲击_CinematicBoom.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -8.0
+      },
+      {
+        "path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_01_集尾悬念深渊重击_CliffhangerSubBoom_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -7.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 10.0
+    }
+  }
+}

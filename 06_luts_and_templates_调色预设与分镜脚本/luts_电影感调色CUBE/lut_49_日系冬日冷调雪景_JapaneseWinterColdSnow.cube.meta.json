@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat06_lut_49_japanesewintercoldsnow_cube_c72e",
+  "file_name": "lut_49_日系冬日冷调雪景_JapaneseWinterColdSnow.cube",
+  "relative_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_49_日系冬日冷调雪景_JapaneseWinterColdSnow.cube",
+  "category": "06_luts_and_templates",
+  "subcategory": "cube_3d_lut",
+  "asset_type": "lut_3d",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "33³ 标准 3D 调色 LUT「日系冬日冷调雪景」，实测中灰呈现冷调偏青蓝/冷峻（warmth_bias=-0.058）与自然反差（contrast_gain=1.00），建议混合强度 74%。",
+  "summary_en": "33x33x33 3D .cube color grading LUT (Japanese Winter Cold Snow, title: Japanese Winter Cold Snow) with measured cool cyan/blue bias (warmth_bias=-0.058) and contrast gain 1.00; recommended intensity 0.74.",
+  "ai_director_notes_zh": "中灰(0.5)实测偏移 RGB=[0.0257, 0.0489, 0.0839]，暗部(0.15)映射=[0.1523, 0.1996, 0.2585]，高光(0.85)映射=[0.8736, 0.8962, 0.9319]。建议先完成基础曝光与白平衡校准，再以 0.74 强度叠加该 LUT，避免高饱和肤色或过曝天空断层。",
+  "when_to_use_zh": "适用于需要「日系冬日冷调雪景」统一全片色彩风格的成片精调阶段，兼容 FFmpeg lut3d、达芬奇、Premiere Pro、剪映与 Final Cut Pro。",
+  "avoid_when_zh": "避免直接叠加在 Log/RAW 未还原灰片（需先 Rec.709 还原）或已严重偏色的强风格化镜头上；若出现暗部死黑请将混合强度降至 0.45 以下。",
+  "avoid_tags": [],
+  "narrative_role": "color_grading_look",
+  "mood_tags": ["冷调", "悬疑", "压迫感", "冷峻"],
+  "scene_tags": ["暗夜场景", "推理现场", "情绪转折"],
+  "genre_fit": ["悬疑探案", "反转短剧", "影评解说"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "lut3d_grade",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"split[a][b];[b]lut3d=file='06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_49_日系冬日冷调雪景_JapaneseWinterColdSnow.cube'[g];[a][g]blend=all_expr='A*(1-0.74)+B*0.74'\" -c:v libx264 -pix_fmt yuv420p -c:a copy graded_output.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 970394,
+    "lut_title": "Japanese Winter Cold Snow",
+    "lut_size": 33,
+    "total_grid_points": 35937,
+    "midtone_rgb_mapped": [0.5257, 0.5489, 0.5839],
+    "midtone_rgb_shift": [0.0257, 0.0489, 0.0839],
+    "shadow_rgb_mapped": [0.1523, 0.1996, 0.2585],
+    "highlight_rgb_mapped": [0.8736, 0.8962, 0.9319],
+    "contrast_gain": 1.0003,
+    "warmth_bias": -0.0582,
+    "recommended_intensity": 0.74
+  }
+}

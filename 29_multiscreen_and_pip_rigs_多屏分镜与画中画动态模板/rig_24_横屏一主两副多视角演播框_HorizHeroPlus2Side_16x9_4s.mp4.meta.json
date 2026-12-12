@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat29_rig_24_horizheroplus2side_16x9_4s_mp4_dbe8",
+  "file_name": "rig_24_横屏一主两副多视角演播框_HorizHeroPlus2Side_16x9_4s.mp4",
+  "relative_path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_24_横屏一主两副多视角演播框_HorizHeroPlus2Side_16x9_4s.mp4",
+  "category": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板",
+  "subcategory": "multiscreen_rig_screen_mp4",
+  "asset_type": "video_multiscreen_rig",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "16:9 (1920×1080) 60fps 4.0s 动态多屏/画中画模板「一主两副多视角演播室分屏框」（纯黑底滤色叠加版），内置 3 个像素级精确槽位坐标 slot_bboxes_px。",
+  "summary_en": "16:9 60fps 4.0s animated multi-screen/PIP rig 'rig Horiz Hero Plus2Side' (screen_blend, 3 exact pixel slots in slot_bboxes_px).",
+  "ai_director_notes_zh": "严格按 measured_tech.slot_bboxes_px 对多路输入视频执行等比裁剪并 overlay 铺底，再将本模板置于顶层（使用 blend=all_mode=screen 去纯黑底叠加，槽位内部纯黑零变色）。",
+  "when_to_use_zh": "适合 16:9 画面同屏对比、多机位监控叙事、手机录屏嵌入、画中画解说与漫画分镜展示。",
+  "avoid_when_zh": "禁止将 16:9 容器拉伸至相反画幅；裁剪输入视频时务必使用 increase+crop 填满 slot_bboxes_px 防止黑边。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_yuv_screen_blend", "avoid_bright_white_bg"],
+  "narrative_role": "multiscreen_pip_container",
+  "mood_tags": ["多屏分镜", "结构容器", "专业", "清晰", "信息密度高"],
+  "scene_tags": ["多机位对比", "画中画包装", "知识科普", "财经分析", "访谈演播"],
+  "genre_fit": ["财经解说", "知识中视频", "行业报告"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "screen_blend",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i clip1.mp4 -i clip2.mp4 -i clip3.mp4 -i '29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_24_横屏一主两副多视角演播框_HorizHeroPlus2Side_16x9_4s.mp4' -filter_complex \"color=c=black:s=1920x1080:d=4[b0];[0:v]scale=1168:912:force_original_aspect_ratio=increase,crop=1168:912[s0];[b0][s0]overlay=64:84[b1];[1:v]scale=584:436:force_original_aspect_ratio=increase,crop=584:436[s1];[b1][s1]overlay=1272:84[b2];[2:v]scale=584:436:force_original_aspect_ratio=increase,crop=584:436[s2];[b2][s2]overlay=1272:560[b3];[b3][3:v]blend=all_mode=screen:shortest=1[v]\" -map '[v]' -c:v libx264 -pix_fmt yuv420p out_rig.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 194272,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "fps": 60.0,
+    "duration_sec": 4.0,
+    "video_codec": "h264",
+    "pix_fmt": "yuv420p",
+    "has_alpha": false,
+    "has_audio": false,
+    "audio_codec": null,
+    "audio_sample_rate": null,
+    "color_range": "tv",
+    "color_space": "bt709",
+    "dominant_hex_colors": ["#080808", "#384848", "#486868", "#282818"],
+    "mean_luma": 0.0278,
+    "slot_count": 3,
+    "pip_mode": false,
+    "rig_style": "neon",
+    "slot_bboxes_px": [
+      {
+        "slot": 1,
+        "x": 64,
+        "y": 84,
+        "w": 1168,
+        "h": 912,
+        "aspect": "73:57"
+      },
+      {
+        "slot": 2,
+        "x": 1272,
+        "y": 84,
+        "w": 584,
+        "h": 436,
+        "aspect": "4:3"
+      },
+      {
+        "slot": 3,
+        "x": 1272,
+        "y": 560,
+        "w": 584,
+        "h": 436,
+        "aspect": "4:3"
+      }
+    ]
+  }
+}

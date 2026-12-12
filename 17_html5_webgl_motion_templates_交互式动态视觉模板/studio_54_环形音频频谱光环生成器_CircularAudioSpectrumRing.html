@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>环形音频频谱光环生成器 · Circular Audio Spectrum Ring</title>
+<style>
+:root{--bg:#070a10;--panel:rgba(12,17,28,.86);--border:rgba(255,255,255,.14);--text:#eef3fb;--muted:#93a2b8;--accent:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;user-select:none}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#131b2c 0%,#05070c 100%)}
+#stageCanvas{display:block;max-width:100vw;max-height:100vh;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.74),0 0 0 1px rgba(255,255,255,.08)}
+#stageCanvas.checker{background-image:linear-gradient(45deg,#1b2230 25%,transparent 25%),linear-gradient(-45deg,#1b2230 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2230 75%),linear-gradient(-45deg,transparent 75%,#1b2230 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0;background-color:#0f141e}
+.panel{position:fixed;top:16px;right:16px;width:356px;max-height:calc(100vh - 32px);overflow-y:auto;padding:15px;border-radius:16px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.58);transition:opacity .22s,transform .22s;z-index:20}
+.panel.hidden{opacity:0;pointer-events:none;transform:translateX(26px)}
+.panel::-webkit-scrollbar{width:5px}.panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:9px}
+.title{font-size:15px;font-weight:700;line-height:1.3}.sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35}
+.badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.38);white-space:nowrap}
+.sec{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.09)}
+.lr{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:5px;color:#d8e2f0}
+.val{color:#7dd3fc;font-variant-numeric:tabular-nums;font-size:11px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.btn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:9px;padding:7px 8px;font-size:11.5px;font-weight:600;cursor:pointer;transition:.15s;text-align:center}
+.btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3)}
+.btn.active{background:rgba(56,189,248,.22);border-color:var(--accent);color:#e0f2fe}
+.pbtn{display:flex;align-items:center;gap:6px;text-align:left;padding:7px 8px;font-size:11px}
+.sw{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,.45)}
+.txt,select.txt{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(5,8,15,.78);color:var(--text);padding:6px 8px;font-size:12px;outline:none;user-select:text;font-family:inherit;margin-bottom:6px}
+.txt:focus{border-color:var(--accent)}
+textarea.txt{resize:vertical;min-height:82px;line-height:1.45;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+.crow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+input[type=color]{width:34px;height:26px;border:1px solid rgba(255,255,255,.25);border-radius:6px;background:none;cursor:pointer;padding:1px}
+.swrap{margin-bottom:7px}
+input[type=range]{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.15);outline:none;-webkit-appearance:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#38bdf8;border:2px solid #fff;cursor:pointer;box-shadow:0 0 8px rgba(56,189,248,.7)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.btn-rec{grid-column:1/-1;background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:rgba(255,255,255,.28);padding:9px 12px;font-size:12.5px}
+.btn-rec.recording{background:linear-gradient(135deg,#e11d48,#f97316);animation:pr 1.1s infinite}
+@keyframes pr{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.55)}50%{box-shadow:0 0 0 8px rgba(244,63,94,0)}}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:4px}
+.codebox{width:100%;background:rgba(3,6,12,.9);border:1px solid rgba(56,189,248,.32);border-radius:8px;padding:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#a5f3fc;user-select:text;white-space:pre-wrap;word-break:break-all;max-height:130px;overflow-y:auto;margin-top:6px}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+.swcard{border-radius:7px;padding:6px 3px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.2);font-size:9.5px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:10px;color:var(--muted)}
+.pill{position:fixed;bottom:16px;right:16px;z-index:19;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(12,17,28,.76);color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.pill.show{opacity:.85;pointer-events:auto}.pill:hover{opacity:1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(14,165,233,.92);color:#fff;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s;z-index:40}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="stage"><canvas id="stageCanvas" width="1920" height="1080"></canvas></div>
+<aside class="panel" id="panel">
+  <div class="head">
+    <div><div class="title">环形音频频谱光环生成器</div><div class="sub">Circular Audio Spectrum Ring · 支持本地 WAV/MP3 上传 + 内置 Web Audio 合成节拍试听</div></div>
+    <span class="badge">STUDIO 54</span>
+  </div>
+  <div class="sec">
+    <div class="lr"><span>画幅比例 Aspect</span><span class="val">Zero-CDN</span></div>
+    <div class="seg3">
+      <button class="btn active" data-aspect="16:9">16:9 横屏</button>
+      <button class="btn" data-aspect="9:16">9:16 竖屏</button>
+      <button class="btn" data-aspect="1:1">1:1 方形</button>
+    </div>
+  </div>
+  <div class="sec"><div class="lr"><span>风格预设 Presets</span></div><div class="seg"><button class="btn pbtn active" data-preset="0"><span class="sw" style="background:#38bdf8"></span><span>赛博蓝粉脉冲</span></button><button class="btn pbtn" data-preset="1"><span class="sw" style="background:#f59e0b"></span><span>黑金律动光环</span></button><button class="btn pbtn" data-preset="2"><span class="sw" style="background:#10b981"></span><span>翡翠电子声波</span></button><button class="btn pbtn" data-preset="3"><span class="sw" style="background:#a855f7"></span><span>紫晶电音环</span></button></div></div>
+  <div class="sec">
+<div class="lr"><span>上传本地音频 (WAV / MP3 / OGG)</span></div>
+<input class="txt" type="file" id="audUpload" accept="audio/*" style="padding:4px">
+<div class="seg" style="margin-bottom:7px">
+  <button class="btn" id="btnSynth" onclick="toggleSynth()">▶ 内置合成律动</button>
+  <button class="btn" onclick="stopAudio()">■ 停止音频</button>
+</div>
+<div class="lr"><span>圆心标题文本</span></div>
+<input class="txt" data-key="label">
+<div class="crow"><span style="font-size:11px;flex:1">光环渐变色 / 背景色</span>
+  <input type="color" data-key="c1"><input type="color" data-key="c2"><input type="color" data-key="bg"></div>
+<div class="swrap"><div class="lr"><span>频谱柱数</span><span class="val" id="val_bars">96</span></div>
+  <input type="range" data-key="bars" min="32" max="160" step="8"></div>
+<div class="swrap"><div class="lr"><span>内环半径</span><span class="val" id="val_radius">240</span></div>
+  <input type="range" data-key="radius" min="120" max="360" step="10" data-unit="px"></div>
+<div class="swrap"><div class="lr"><span>频谱增益</span><span class="val" id="val_gain">1.35</span></div>
+  <input type="range" data-key="gain" min="0.4" max="2.5" step="0.05" data-unit="x"></div>
+<div class="swrap"><div class="lr"><span>演示节拍 BPM</span><span class="val" id="val_bpm">124</span></div>
+  <input type="range" data-key="bpm" min="70" max="170" step="2"></div>
+</div>
+  <div class="sec">
+    <div class="actions">
+      <button class="btn" id="btnPlay" onclick="togglePlay()">⏸ 暂停</button>
+      <button class="btn" onclick="replayAnim()">↺ 重播</button>
+      <button class="btn" id="btnAlpha" onclick="toggleAlpha()">透明底: 关 (黑/景)</button>
+      <button class="btn" onclick="exportPNG()">⬇ 导出 PNG</button>
+      
+      <button class="btn btn-rec" id="btnRec" onclick="toggleRecord()">● 录制 WebM 视频</button>
+    </div>
+    <div class="foot"><span>快捷键: H 隐藏面板 · 空格 暂停 · R 重播</span><button class="btn" style="padding:3px 8px;font-size:10px" onclick="togglePanel()">隐藏</button></div>
+  </div>
+</aside>
+<button class="pill" id="pill" onclick="togglePanel()">⚙ 显示控制台 (H)</button>
+<div class="toast" id="toast"></div>
+<script>
+const STUDIO_SLUG = "studio_54_circular_spectrum";
+const INIT_STATE = {"label": "SONIC PULSE", "bars": 96, "radius": 240, "gain": 1.35, "bpm": 124, "c1": "#38bdf8", "c2": "#f43f5e", "bg": "#060812"};
+const PRESETS = [{"label": "赛博蓝粉脉冲", "dot": "#38bdf8", "vals": {"c1": "#38bdf8", "c2": "#f43f5e", "bg": "#060812"}}, {"label": "黑金律动光环", "dot": "#f59e0b", "vals": {"c1": "#fbbf24", "c2": "#ea580c", "bg": "#0b0907"}}, {"label": "翡翠电子声波", "dot": "#10b981", "vals": {"c1": "#34d399", "c2": "#06b6d4", "bg": "#040d0c"}}, {"label": "紫晶电音环", "dot": "#a855f7", "vals": {"c1": "#c084fc", "c2": "#38bdf8", "bg": "#090612"}}];
+
+const canvas = document.getElementById('stageCanvas');
+const ctx = canvas.getContext('2d');
+const panel = document.getElementById('panel');
+const pill = document.getElementById('pill');
+const toastEl = document.getElementById('toast');
+const ASPECTS = {'16:9':[1920,1080],'9:16':[1080,1920],'1:1':[1080,1080]};
+const S = Object.assign({aspect:'16:9',alpha:false,playing:true,time:0}, INIT_STATE);
+let recorder = null, recChunks = [], recStart = 0, lastTs = performance.now();
+
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>toastEl.classList.remove('show'), 2200);
+}
+function applyAspect(a){
+  S.aspect = a;
+  const [w,h] = ASPECTS[a] || ASPECTS['16:9'];
+  canvas.width = w; canvas.height = h;
+  document.querySelectorAll('[data-aspect]').forEach(b=>b.classList.toggle('active', b.dataset.aspect===a));
+  if(typeof onResize === 'function') onResize(w,h);
+}
+function toggleAlpha(){
+  S.alpha = !S.alpha;
+  canvas.classList.toggle('checker', S.alpha);
+  const b = document.getElementById('btnAlpha');
+  if(b){ b.classList.toggle('active', S.alpha); b.textContent = S.alpha ? '透明底: 开 (Alpha)' : '透明底: 关 (黑/景)'; }
+}
+function togglePanel(){
+  const h = panel.classList.toggle('hidden');
+  pill.classList.toggle('show', h);
+}
+function togglePlay(){
+  S.playing = !S.playing;
+  const b = document.getElementById('btnPlay');
+  if(b) b.textContent = S.playing ? '⏸ 暂停' : '▶ 播放';
+}
+function replayAnim(){
+  S.time = 0; S.playing = true;
+  const b = document.getElementById('btnPlay');
+  if(b) b.textContent = '⏸ 暂停';
+  if(typeof onReset === 'function') onReset();
+}
+function exportPNG(customName){
+  renderFrame(ctx, canvas.width, canvas.height, S.time, 0);
+  const a = document.createElement('a');
+  a.download = (customName || STUDIO_SLUG) + '_' + Date.now() + '.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  showToast('已导出 PNG 图像');
+}
+function toggleRecord(){
+  const btn = document.getElementById('btnRec');
+  if(recorder && recorder.state === 'recording'){
+    recorder.stop();
+    btn.classList.remove('recording');
+    btn.textContent = '● 录制 WebM 视频';
+    return;
+  }
+  if(!canvas.captureStream){ showToast('当前浏览器不支持 Canvas 录制'); return; }
+  const stream = canvas.captureStream(30);
+  if(typeof attachAudioToStream === 'function') attachAudioToStream(stream);
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+  recChunks = [];
+  recorder = new MediaRecorder(stream, {mimeType:mime, videoBitsPerSecond:8000000});
+  recorder.ondataavailable = e => { if(e.data && e.data.size) recChunks.push(e.data); };
+  recorder.onstop = () => {
+    const blob = new Blob(recChunks, {type:mime});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = STUDIO_SLUG + '_' + S.aspect.replace(':','x') + '.webm';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 5000);
+    showToast('WebM 视频已保存');
+  };
+  recStart = performance.now();
+  recorder.start(120);
+  btn.classList.add('recording');
+  btn.textContent = '■ 停止录制 (0.0s)';
+}
+function bindUI(){
+  document.querySelectorAll('[data-aspect]').forEach(b=>b.onclick=()=>applyAspect(b.dataset.aspect));
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k = el.dataset.key;
+    const isRange = el.type === 'range';
+    const isCheck = el.type === 'checkbox';
+    if(isCheck) el.checked = !!S[k];
+    else if(S[k] !== undefined) el.value = S[k];
+    const syncLabel = ()=>{
+      const lbl = document.getElementById('val_' + k);
+      if(lbl) lbl.textContent = (el.dataset.prefix||'') + el.value + (el.dataset.unit||'');
+    };
+    syncLabel();
+    const handler = ()=>{
+      S[k] = isCheck ? el.checked : (isRange || el.type === 'number' ? parseFloat(el.value) : el.value);
+      syncLabel();
+      if(typeof onStateChange === 'function') onStateChange(k, S[k]);
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  });
+  document.querySelectorAll('[data-preset]').forEach(b=>{
+    b.onclick = ()=>{
+      const idx = parseInt(b.dataset.preset, 10);
+      const p = PRESETS[idx];
+      if(!p) return;
+      Object.assign(S, p.vals);
+      document.querySelectorAll('[data-key]').forEach(el=>{
+        const k = el.dataset.key;
+        if(p.vals[k] !== undefined){
+          if(el.type==='checkbox') el.checked = !!p.vals[k];
+          else el.value = p.vals[k];
+          const lbl = document.getElementById('val_' + k);
+          if(lbl) lbl.textContent = (el.dataset.prefix||'') + el.value + (el.dataset.unit||'');
+        }
+      });
+      document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('active', x===b));
+      if(typeof onStateChange === 'function') onStateChange('preset', idx);
+    };
+  });
+  window.addEventListener('keydown', e=>{
+    if(e.target && (e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')) return;
+    if(e.key==='h'||e.key==='H') togglePanel();
+    if(e.key===' '){ e.preventDefault(); togglePlay(); }
+    if(e.key==='r'||e.key==='R') replayAnim();
+  });
+}
+function tick(now){
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  if(S.playing) S.time += dt;
+  if(recorder && recorder.state === 'recording'){
+    const sec = ((now - recStart)/1000).toFixed(1);
+    const btn = document.getElementById('btnRec');
+    if(btn) btn.textContent = '■ 停止录制 (' + sec + 's)';
+  }
+  renderFrame(ctx, canvas.width, canvas.height, S.time, dt);
+  requestAnimationFrame(tick);
+}
+
+
+let actx = null, analyser = null, freqData = null, mediaEl = null, synthTimer = null, synthOn = false, destNode = null;
+function ensureAudio(){
+  if(!actx){
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = actx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = 0.8;
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+    destNode = actx.createMediaStreamDestination();
+    analyser.connect(actx.destination);
+    analyser.connect(destNode);
+  }
+  if(actx.state === 'suspended') actx.resume();
+}
+function attachAudioToStream(stream){
+  if(destNode){ destNode.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr)); }
+}
+function stopAudio(){
+  synthOn = false;
+  if(synthTimer){ clearInterval(synthTimer); synthTimer = null; }
+  if(mediaEl){ mediaEl.pause(); }
+  const b = document.getElementById('btnSynth'); if(b){ b.classList.remove('active'); b.textContent='▶ 内置合成律动'; }
+}
+function triggerSynthBeat(step){
+  if(!actx) return;
+  const now = actx.currentTime;
+  // Kick on 0,4,8,12 + ambient arpeggio triad
+  if(step % 4 === 0){
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.frequency.setValueAtTime(140, now); o.frequency.exponentialRampToValueAtTime(38, now+0.16);
+    g.gain.setValueAtTime(0.45, now); g.gain.exponentialRampToValueAtTime(0.001, now+0.22);
+    o.connect(g); g.connect(analyser); o.start(now); o.stop(now+0.24);
+  }
+  const notes = [220, 261.63, 329.63, 392.0, 440, 329.63, 293.66, 261.63];
+  const o2 = actx.createOscillator(), g2 = actx.createGain();
+  o2.type = 'triangle'; o2.frequency.setValueAtTime(notes[step % notes.length], now);
+  g2.gain.setValueAtTime(0.14, now); g2.gain.exponentialRampToValueAtTime(0.001, now+0.20);
+  o2.connect(g2); g2.connect(analyser); o2.start(now); o2.stop(now+0.22);
+}
+function toggleSynth(){
+  if(synthOn){ stopAudio(); return; }
+  stopAudio(); ensureAudio(); synthOn = true;
+  let step = 0;
+  const ms = Math.round((60 / S.bpm) * 250);
+  triggerSynthBeat(step++);
+  synthTimer = setInterval(()=>triggerSynthBeat(step++), ms);
+  const b = document.getElementById('btnSynth'); if(b){ b.classList.add('active'); b.textContent='■ 停止合成律动'; }
+}
+function onInit(){
+  const inp = document.getElementById('audUpload');
+  inp.onchange = ()=>{
+    const f = inp.files && inp.files[0]; if(!f) return;
+    stopAudio(); ensureAudio();
+    if(mediaEl) mediaEl.pause();
+    mediaEl = new Audio(URL.createObjectURL(f)); mediaEl.loop = true;
+    const src = actx.createMediaElementSource(mediaEl);
+    src.connect(analyser); mediaEl.play();
+    showToast('正在播放: ' + f.name);
+  };
+}
+function renderFrame(ctx, w, h, t){
+  ctx.clearRect(0,0,w,h);
+  if(!S.alpha){ ctx.fillStyle = S.bg; ctx.fillRect(0,0,w,h); }
+  const s = Math.min(w,h)/1080, cx = w*0.5, cy = h*0.5;
+  const n = Math.round(S.bars), r0 = S.radius * s;
+  let live = false;
+  if(analyser && freqData){
+    analyser.getByteFrequencyData(freqData);
+    for(let i=0;i<32;i++) if(freqData[i] > 2){ live = true; break; }
+  }
+  const beatPhase = (t * (S.bpm / 60)) % 1;
+  const kickPulse = live ? (freqData[2]/255) : Math.pow(1 - beatPhase, 3);
+  const rad = r0 * (1 + 0.05 * kickPulse);
+
+  // Outer glow ring
+  const rg = ctx.createRadialGradient(cx,cy,rad*0.6,cx,cy,rad*1.85);
+  rg.addColorStop(0,'rgba(0,0,0,0)'); rg.addColorStop(0.55, S.c1 + '22'); rg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0,0,w,h);
+
+  const lg = ctx.createLinearGradient(cx-rad, cy-rad, cx+rad, cy+rad);
+  lg.addColorStop(0, S.c1); lg.addColorStop(1, S.c2);
+
+  ctx.save();
+  ctx.strokeStyle = lg; ctx.lineCap = 'round';
+  for(let i=0; i<n; i++){
+    const ang = (i / n) * Math.PI * 2 - Math.PI * 0.5;
+    let mag;
+    if(live){
+      const bin = Math.floor((i / n) * (freqData.length * 0.55));
+      mag = (freqData[bin] / 255);
+    } else {
+      mag = 0.16 + 0.42*Math.abs(Math.sin(i*0.32 + t*3.8)) * (0.55 + 0.65*kickPulse) + 0.2*Math.abs(Math.cos(i*0.7 - t*5.2));
+    }
+    const len = (18 + mag * 180 * S.gain) * s;
+    const x1 = cx + Math.cos(ang) * rad, y1 = cy + Math.sin(ang) * rad;
+    const x2 = cx + Math.cos(ang) * (rad + len), y2 = cy + Math.sin(ang) * (rad + len);
+    ctx.lineWidth = Math.max(2.5, (rad * 2 * Math.PI / n) * 0.48);
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.arc(cx, cy, rad - 8*s, 0, Math.PI*2);
+  ctx.lineWidth = 3*s; ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.stroke();
+  ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '800 ' + Math.round(42*s) + 'px -apple-system,"PingFang SC",sans-serif';
+  ctx.fillText(S.label || '', cx, cy - 8*s);
+  ctx.fillStyle = S.c1;
+  ctx.font = '600 ' + Math.round(18*s) + 'px ui-monospace,monospace';
+  ctx.fillText(live ? 'LIVE AUDIO ANALYSER' : (S.bpm + ' BPM SYNTH PREVIEW'), cx, cy + 36*s);
+  ctx.restore();
+}
+
+applyAspect("16:9");
+bindUI();
+if(typeof onInit === 'function') onInit();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_05_luxury_texture_seeding_9x16",
+  "title_zh": "奢品电商质感种草韵律参数包",
+  "title_en": "Luxury E-Commerce Texture Seeding Prosody Profile (9:16)",
+  "genre_zh": "奢品电商质感种草与美学旁白",
+  "genre_en": "Luxury Commercial Texture & Tactile Aesthetics Narration",
+  "aspect_ratio": "9:16",
+  "target_duration_sec": 35.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [200, 230],
+  "cpm_zh_target": 215,
+  "wpm_en_range": [115, 135],
+  "wpm_en_target": 125,
+  "ssml_rate": "-14%",
+  "ssml_pitch_st": -0.5,
+  "ssml_pitch_str": "-0.5st",
+  "pause_budget_ms": {
+    "comma": 220,
+    "period": 380,
+    "paragraph": 600,
+    "twist_silence": 600,
+    "foley_texture_gap": 450
+  },
+  "voice_ducking_db": -10.0,
+  "sidechain_dynamics": {
+    "attack_ms": 40,
+    "release_ms": 350,
+    "bgm_bed_lufs": -20.0,
+    "foley_gap_bgm_db": -24.0
+  },
+  "target_voice_lufs": -16.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.08,
+    "predelay_ms": 8,
+    "highpass_hz": 80,
+    "deesser_cut_db": -3.0
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 10,
+    "max_chars_en_per_line": 34,
+    "min_cue_sec": 1.1,
+    "max_cue_sec": 3.5,
+    "clear_during_twist_silence": false
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_10_高奢商业广告人声槽混音_LuxuryCommercialVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_10_高奢商业广告成套配乐包_LuxuryCommercialKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_08_luxury_fashion_house.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_01_tight_closet_0.35s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_17_luxury_walkin_closet_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_09_极简磨砂白条_9x16.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_29_六八拍高奢棱镜时尚秀_Compound68LuxuryPrism_45s_9x16.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_41_香槟钢片琴奢华星光绽放_ChampagneCelestaSparklingLuxuryBloom.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_05_luxury_ecommerce_texture_seeding.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_19_architecture_spatial_aesthetics_doc.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_01_tight_closet_0.35s.wav' -filter_complex \"[0]highpass=f=80,equalizer=f=200:t=q:w=1.2:g=1,equalizer=f=7000:t=q:w=1.4:g=-3[dry];[dry][1]afir=dry=10:wet=2[wet];[dry][wet]amix=2:weights='1 0.08',loudnorm=I=-16:TP=-1.5:LRA=8\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_sensory_open",
+      "start_sec": 0.0,
+      "end_sec": 3.6,
+      "section": "sensory_question",
+      "cpm_zh": 200,
+      "wpm_en": 115,
+      "score_state": "intro_hook",
+      "tags": ["[SMILE_TONE]", "[PAUSE_600MS]"],
+      "text_zh": "你有没有，摸过会呼吸的皮革？",
+      "text_en": "Ever touched leather that breathes?",
+      "ssml_zh": "<speak><prosody rate=\"-14%\" pitch=\"-0.5st\">你有没有，<break time=\"220ms\"/>摸过会呼吸的皮革？</prosody><break time=\"600ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-12%\" pitch=\"-0.5st\">Ever touched leather that breathes?</prosody><break time=\"600ms\"/></speak>"
+    },
+    {
+      "cue_id": "c02_craft_detail",
+      "start_sec": 4.2,
+      "end_sec": 11.2,
+      "section": "material_closeups",
+      "cpm_zh": 185,
+      "wpm_en": 108,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[TEXTURE_SLOW]", "[EMPHASIS_UP]"],
+      "text_zh": "这是天然植鞣革，鞣制了整整九十天。边缘手工封油，七遍。",
+      "text_en": "Natural vegetable-tanned leather, cured for ninety days. Hand-sealed edges, seven coats.",
+      "ssml_zh": "<speak><prosody rate=\"-22%\" pitch=\"-0.5st\">这是天然植鞣革，鞣制了整整<emphasis>九十天</emphasis>。<break time=\"380ms\"/>边缘手工封油，<emphasis>七遍</emphasis>。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-20%\" pitch=\"-0.5st\">Natural vegetable-tanned leather, cured for ninety days.<break time=\"380ms\"/> Hand-sealed edges, seven coats.</prosody></speak>"
+    },
+    {
+      "cue_id": "c03_lifestyle_pair",
+      "start_sec": 14.0,
+      "end_sec": 22.4,
+      "section": "usage_scenarios",
+      "cpm_zh": 225,
+      "wpm_en": 130,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[PAUSE_350MS]"],
+      "text_zh": "它适合周一早上的会议，也适合周五晚上的晚餐。",
+      "text_en": "Right for Monday's meeting, right for Friday's dinner.",
+      "ssml_zh": "<speak><prosody rate=\"-10%\" pitch=\"-0.5st\">它适合周一早上的会议，<break time=\"220ms\"/>也适合周五晚上的晚餐。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-10%\" pitch=\"-0.5st\">Right for Monday's meeting,<break time=\"220ms\"/> right for Friday's dinner.</prosody></speak>"
+    },
+    {
+      "cue_id": "c04_understated_close",
+      "start_sec": 30.6,
+      "end_sec": 33.4,
+      "section": "taste_statement",
+      "cpm_zh": 190,
+      "wpm_en": 110,
+      "score_state": "outro_resolve",
+      "tags": ["[SMILE_TONE]", "[PRICE_WHISPER]"],
+      "text_zh": "好东西，不需要被大声介绍。",
+      "text_en": "Good things do not need to be loud.",
+      "ssml_zh": "<speak><prosody rate=\"-18%\" volume=\"-2dB\">好东西，<break time=\"240ms\"/>不需要被大声介绍。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-16%\" volume=\"-2dB\">Good things do not need to be loud.</prosody></speak>"
+    }
+  ]
+}

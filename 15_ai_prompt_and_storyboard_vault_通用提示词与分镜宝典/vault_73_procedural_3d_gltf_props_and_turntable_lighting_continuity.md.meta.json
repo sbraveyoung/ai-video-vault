@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_vault_73",
+  "file_name": "vault_73_procedural_3d_gltf_props_and_turntable_lighting_continuity.md",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_73_procedural_3d_gltf_props_and_turntable_lighting_continuity.md",
+  "category": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典",
+  "subcategory": "prompt_vault_md",
+  "asset_type": "prompt_vault_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "title_zh": "Vault 73 — 程序化 3D 道具建模（glTF 2.0）与 360° 旋转展示布光连续性（`05_` + `13_`）",
+  "title_en": "Procedural 3D Prop Modeling (glTF 2.0) & Turntable Lighting Continuity",
+  "summary_zh": "AI 视频工业化实战大师手册《Vault 73 — 程序化 3D 道具建模（glTF 2.0）与 360° 旋转展示布光连续性（`05_` + `13_`）》，含 8 个章节、68 行、6 条量化对照表项、1 组实测工程命令与 7 处磁盘实盘核验路径，严格零人物/零人声合规。",
+  "summary_en": "Bilingual production-grade AI video masterclass handbook (Procedural 3D Prop Modeling (glTF 2.0) & Turntable Lighting Continuity): 8 headings, 68 lines, 6 quantitative reference rows, 1 verified CLI/code pipelines, and 7 disk-verified asset references (zero-people/zero-vocals).",
+  "ai_director_notes_zh": "核心章节：Vault 73 — 程序化 3D 道具建模（glTF 2.0）与 360° 旋转展示布光连续性（`05_` + `13_`） / Procedural 3D Prop Modeling (glTF 2.0) & Turntable Lighting Continuity / 一、什么时候直用 `13_` 免渲染旋转层，什么时候导入 `05_` `.glb` 重打光 / 二、glTF 2.0 PBR 材质与三点布光连续性校准表 / 三、实测工作流：Blender 程序化展台脚本 + FFmpeg 透明 3D 道具无缝叠景 / 方式 A：查阅本库 Blender 程序化多阶展台与三点布光生成脚本参数 / 方式 B：将 13_ 透明 360° 古董黄铜罗盘精准叠加在 38_ 钟表匠工坊空镜上（含同步 LUT 统色与柔化投影）。内含实盘路径对照矩阵、定量声画参数标定与可直接执行的 FFmpeg/Python/ComfyUI 合成管线，严格零人物/零人声合规。",
+  "when_to_use_zh": "执行「Vault 73 — 程序化 3D 道具建模（glTF 2.0）与 360° 旋转展示布光连续性（`05_` + `13_`）」对应的声音设计、调色连续性、透明合成、多平台发布、回归测试或 Agent 编排任务时作为权威大师级工程手册查阅。",
+  "avoid_when_zh": "本文件为工程操作与导演工艺规范手册，非直接可播放媒体轨；运行内置 CLI 命令前请确认工作目录为素材库根目录。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["硬表面3D", "三点布光", "接触阴影"],
+  "scene_tags": ["glTF模型", "360旋转", "材质连续", "大师手册", "实盘核验", "零人物合规", "masterclass_handbook", "ffmpeg_workflow"],
+  "genre_fit": ["3d_props", "turntable_compositing", "lighting_continuity"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Masterclass playbook (15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_73_procedural_3d_gltf_props_and_turntable_lighting_continuity.md); inspect outline via: grep '^#' '15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_73_procedural_3d_gltf_props_and_turntable_lighting_continuity.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6981,
+    "line_count": 68,
+    "char_count": 4618,
+    "heading_count": 8,
+    "title": "Vault 73 — 程序化 3D 道具建模（glTF 2.0）与 360° 旋转展示布光连续性（`05_` + `13_`）",
+    "top_headings": [
+      "Vault 73 — 程序化 3D 道具建模（glTF 2.0）与 360° 旋转展示布光连续性（`05_` + `13_`）",
+      "Procedural 3D Prop Modeling (glTF 2.0) & Turntable Lighting Continuity",
+      "一、什么时候直用 `13_` 免渲染旋转层，什么时候导入 `05_` `.glb` 重打光",
+      "二、glTF 2.0 PBR 材质与三点布光连续性校准表",
+      "三、实测工作流：Blender 程序化展台脚本 + FFmpeg 透明 3D 道具无缝叠景",
+      "方式 A：查阅本库 Blender 程序化多阶展台与三点布光生成脚本参数",
+      "方式 B：将 13_ 透明 360° 古董黄铜罗盘精准叠加在 38_ 钟表匠工坊空镜上（含同步 LUT 统色与柔化投影）"
+    ],
+    "table_rows": 6,
+    "code_blocks": 1,
+    "verified_disk_ref_count": 7
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_63_beatgrid120bpmphasering_9x16",
+  "file_name": "anim_svg_63_120BPM节拍网格相位锁定环_Beatgrid120BpmPhaseRing_9x16.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_63_120BPM节拍网格相位锁定环_Beatgrid120BpmPhaseRing_9x16.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「120BPM节拍网格相位锁定环」（9:16 竖屏，viewBox `0 0 1080 1920`），含 16 个原生 SMIL 动画节点与 20 个矢量图元。9:16 精确 120 BPM（0.5 秒/拍、2.0 秒/小节）环形节拍器：旋转相位指针与四分音符象限脉冲灯及底部四拍步进音序矩阵严格相位锁定。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Beatgrid 120BPM Phase-Lock Metronome Ring' (9:16, viewBox '0 0 1080 1920', 16 SMIL animation elements, 20 vector primitives). Portrait exact-120BPM (0.5s beat / 2.0s 4/4 bar) radial phase-lock metronome ring with rotating sweep hand, downbeat shockwaves, and synchronized linear 4-beat step sequencer.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1080 1920`，16 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 9:16 主轨。",
+  "when_to_use_zh": "用于音乐卡点剪辑教学、电子乐节奏拆解、鼓点相位分析与动感短视频节拍包装。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "animated_rhythm_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "精准卡点", "霓虹紫红", "节拍律动"],
+  "scene_tags": ["120BPM节拍", "卡点网格", "音乐节奏", "9:16 竖屏包装"],
+  "genre_fit": ["音乐科普", "剪辑教学", "卡点混剪", "节奏包装"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_9x16.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1080:1920[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_63.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5581,
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "animation_element_count": 16,
+    "smil_tag_breakdown": {
+      "animate": 15,
+      "animateTransform": 1
+    },
+    "element_count": 20,
+    "vector_element_count": 20,
+    "total_xml_nodes": 56,
+    "dominant_hex_colors": ["#F43F5E", "#A855F7", "#38BDF8", "#312E81", "#22D3EE", "#070514"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

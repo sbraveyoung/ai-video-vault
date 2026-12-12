@@ -1,0 +1,85 @@
+{
+	Tools = ordered() {
+		CinemaLetterbox235 = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "ScopeCrop",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "TopBarMask",
+					Source = "Height",
+					Name = "Bar Height (0.122 = 2.35:1)",
+					Default = 0.122,
+					MinScale = 0.0,
+					MaxScale = 0.25,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "HairlineColor",
+					Source = "TopLeftAlpha",
+					Name = "Hairline Accent Opacity",
+					Default = 0.35,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "MergeBars",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				ScopeCrop = Transform {
+					Inputs = {
+						Size = Input { Value = 1.0 },
+					},
+				},
+				TopBarMask = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.939 } },
+						Width = Input { Value = 1.0 },
+						Height = Input { Value = 0.122 },
+						SoftEdge = Input { Value = 0.0 },
+					},
+				},
+				BottomBarMask = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.061 } },
+						Width = Input { Value = 1.0 },
+						Height = Input { Value = 0.122 },
+						PaintMode = Input { Value = FuID { "Add" } },
+						EffectMask = Input { SourceOp = "TopBarMask", Source = "Mask" },
+					},
+				},
+				BlackBars = Background {
+					Inputs = {
+						Width = Input { Value = 1920 },
+						Height = Input { Value = 1080 },
+						TopLeftRed = Input { Value = 0.0 },
+						TopLeftGreen = Input { Value = 0.0 },
+						TopLeftBlue = Input { Value = 0.0 },
+						TopLeftAlpha = Input { Value = 1.0 },
+						EffectMask = Input { SourceOp = "BottomBarMask", Source = "Mask" },
+					},
+				},
+				HairlineColor = Background {
+					Inputs = {
+						Width = Input { Value = 1920 },
+						Height = Input { Value = 1080 },
+						TopLeftRed = Input { Value = 0.78 },
+						TopLeftGreen = Input { Value = 0.72 },
+						TopLeftBlue = Input { Value = 0.59 },
+						TopLeftAlpha = Input { Value = 0.35 },
+					},
+				},
+				MergeBars = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "ScopeCrop", Source = "Output" },
+						Foreground = Input { SourceOp = "BlackBars", Source = "Output" },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "CinemaLetterbox235",
+}

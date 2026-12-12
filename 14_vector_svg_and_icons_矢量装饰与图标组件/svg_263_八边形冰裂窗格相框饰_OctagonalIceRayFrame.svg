@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Octagonal Ice-Ray Classical Lattice Frame</title>
+  <defs>
+    <linearGradient id="jade263" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="50%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#115E59"/>
+    </linearGradient>
+    <linearGradient id="rim263" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Beveled Octagonal Border -->
+  <polygon points="158,34 354,34 478,158 478,354 354,478 158,478 34,354 34,158" stroke="url(#rim263)" stroke-width="12" stroke-linejoin="miter"/>
+  <polygon points="170,56 342,56 456,170 456,342 342,456 170,456 56,342 56,170" stroke="url(#jade263)" stroke-width="4.5"/>
+  <!-- Traditional Asymmetric Geometric Ice-Ray Crackle Lattice Around Clear Center -->
+  <g stroke="url(#jade263)" stroke-width="3.5" stroke-linejoin="round">
+    <path d="M170 56 L210 132 L134 158 L56 170"/>
+    <path d="M342 56 L296 128 L378 164 L456 170"/>
+    <path d="M210 132 L296 128 M134 158 L128 256 L142 348 L56 342"/>
+    <path d="M378 164 L384 260 L368 354 L456 342"/>
+    <path d="M142 348 L216 382 L170 456 M368 354 L298 384 L342 456 M216 382 L298 384"/>
+    <path d="M256 56 L256 130 M256 383 L256 456 M56 256 L128 256 M384 256 L456 256"/>
+  </g>
+  <!-- Clear Inner Octagonal Aperture Window -->
+  <polygon points="210,132 296,128 378,164 384,260 368,354 298,384 216,382 142,348 128,256 134,158" stroke="#FDE68A" stroke-width="4.5" fill="#14B8A6" fill-opacity="0.06"/>
+  <g fill="#FDE68A">
+    <circle cx="256" cy="56" r="5"/><circle cx="256" cy="456" r="5"/>
+    <circle cx="56" cy="256" r="5"/><circle cx="456" cy="256" r="5"/>
+  </g>
+</svg>

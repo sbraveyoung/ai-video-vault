@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SRT 字幕时间轴平移与清洗工具 · SRT Subtitle Timing Shifter & Cleaner Utility</title>
+<style>
+:root{--bg:#070a10;--panel:rgba(12,17,28,.86);--border:rgba(255,255,255,.14);--text:#eef3fb;--muted:#93a2b8;--accent:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;user-select:none}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#131b2c 0%,#05070c 100%)}
+#stageCanvas{display:block;max-width:100vw;max-height:100vh;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.74),0 0 0 1px rgba(255,255,255,.08)}
+#stageCanvas.checker{background-image:linear-gradient(45deg,#1b2230 25%,transparent 25%),linear-gradient(-45deg,#1b2230 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2230 75%),linear-gradient(-45deg,transparent 75%,#1b2230 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0;background-color:#0f141e}
+.panel{position:fixed;top:16px;right:16px;width:356px;max-height:calc(100vh - 32px);overflow-y:auto;padding:15px;border-radius:16px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.58);transition:opacity .22s,transform .22s;z-index:20}
+.panel.hidden{opacity:0;pointer-events:none;transform:translateX(26px)}
+.panel::-webkit-scrollbar{width:5px}.panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:99px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:9px}
+.title{font-size:15px;font-weight:700;line-height:1.3}.sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35}
+.badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.38);white-space:nowrap}
+.sec{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.09)}
+.lr{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:5px;color:#d8e2f0}
+.val{color:#7dd3fc;font-variant-numeric:tabular-nums;font-size:11px;font-weight:600}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.btn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:9px;padding:7px 8px;font-size:11.5px;font-weight:600;cursor:pointer;transition:.15s;text-align:center}
+.btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3)}
+.btn.active{background:rgba(56,189,248,.22);border-color:var(--accent);color:#e0f2fe}
+.pbtn{display:flex;align-items:center;gap:6px;text-align:left;padding:7px 8px;font-size:11px}
+.sw{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,.45)}
+.txt,select.txt{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(5,8,15,.78);color:var(--text);padding:6px 8px;font-size:12px;outline:none;user-select:text;font-family:inherit;margin-bottom:6px}
+.txt:focus{border-color:var(--accent)}
+textarea.txt{resize:vertical;min-height:82px;line-height:1.45;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
+.crow{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+input[type=color]{width:34px;height:26px;border:1px solid rgba(255,255,255,.25);border-radius:6px;background:none;cursor:pointer;padding:1px}
+.swrap{margin-bottom:7px}
+input[type=range]{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.15);outline:none;-webkit-appearance:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#38bdf8;border:2px solid #fff;cursor:pointer;box-shadow:0 0 8px rgba(56,189,248,.7)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.btn-rec{grid-column:1/-1;background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:rgba(255,255,255,.28);padding:9px 12px;font-size:12.5px}
+.btn-rec.recording{background:linear-gradient(135deg,#e11d48,#f97316);animation:pr 1.1s infinite}
+@keyframes pr{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.55)}50%{box-shadow:0 0 0 8px rgba(244,63,94,0)}}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:4px}
+.codebox{width:100%;background:rgba(3,6,12,.9);border:1px solid rgba(56,189,248,.32);border-radius:8px;padding:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#a5f3fc;user-select:text;white-space:pre-wrap;word-break:break-all;max-height:130px;overflow-y:auto;margin-top:6px}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:6px}
+.swcard{border-radius:7px;padding:6px 3px;text-align:center;cursor:pointer;border:1px solid rgba(255,255,255,.2);font-size:9.5px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:10px;color:var(--muted)}
+.pill{position:fixed;bottom:16px;right:16px;z-index:19;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(12,17,28,.76);color:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.pill.show{opacity:.85;pointer-events:auto}.pill:hover{opacity:1}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:8px 16px;border-radius:999px;background:rgba(14,165,233,.92);color:#fff;font-size:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s;z-index:40}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="stage"><canvas id="stageCanvas" width="1920" height="1080"></canvas></div>
+<aside class="panel" id="panel">
+  <div class="head">
+    <div><div class="title">SRT 字幕时间轴平移与清洗工具</div><div class="sub">SRT Subtitle Timing Shifter & Cleaner Utility · 毫秒级整体平移 + 帧率变速缩放 + 清除标签/噪声 + 一键下载 .SRT</div></div>
+    <span class="badge">STUDIO 63</span>
+  </div>
+  <div class="sec">
+    <div class="lr"><span>画幅比例 Aspect</span><span class="val">Zero-CDN</span></div>
+    <div class="seg3">
+      <button class="btn active" data-aspect="16:9">16:9 横屏</button>
+      <button class="btn" data-aspect="9:16">9:16 竖屏</button>
+      <button class="btn" data-aspect="1:1">1:1 方形</button>
+    </div>
+  </div>
+  <div class="sec"><div class="lr"><span>风格预设 Presets</span></div><div class="seg"><button class="btn pbtn active" data-preset="0"><span class="sw" style="background:#38bdf8"></span><span>+0.5s 延后校准</span></button><button class="btn pbtn" data-preset="1"><span class="sw" style="background:#f43f5e"></span><span>-1.0s 提前对齐</span></button><button class="btn pbtn" data-preset="2"><span class="sw" style="background:#f59e0b"></span><span>23.976→25fps 加速</span></button><button class="btn pbtn" data-preset="3"><span class="sw" style="background:#10b981"></span><span>纯清洗不变时</span></button></div></div>
+  <div class="sec">
+<div class="lr"><span>导入本地 .SRT 字幕文件</span></div>
+<input class="txt" type="file" id="srtFile" accept=".srt,.txt" style="padding:4px">
+<div class="lr"><span>原始 SRT 内容 (可直接粘贴编辑)</span></div>
+<textarea class="txt" data-key="srtIn" id="srtInput" style="min-height:92px"></textarea>
+<div class="swrap"><div class="lr"><span>时间轴整体偏移</span><span class="val" id="val_offsetMs">500</span></div>
+  <input type="range" data-key="offsetMs" min="-10000" max="10000" step="50" data-unit=" ms"></div>
+<div class="swrap"><div class="lr"><span>时间缩放倍率 (帧率换算)</span><span class="val" id="val_speedScale">1.0</span></div>
+  <input type="range" data-key="speedScale" min="0.85" max="1.15" step="0.001" data-unit="x"></div>
+<label class="lr" style="cursor:pointer"><span>清除 HTML 标签 (&lt;i&gt;/&lt;b&gt;/&lt;font&gt;)</span><input type="checkbox" data-key="stripHtml"></label>
+<label class="lr" style="cursor:pointer"><span>清除方/圆括号音效注记 ([...]/(...))</span><input type="checkbox" data-key="stripBrackets"></label>
+<label class="lr" style="cursor:pointer"><span>自动重排编号 (1..N)</span><input type="checkbox" data-key="reindex"></label>
+<div class="codebox" id="srtPreview"></div>
+</div>
+  <div class="sec">
+    <div class="actions">
+      <button class="btn" id="btnPlay" onclick="togglePlay()">⏸ 暂停</button>
+      <button class="btn" onclick="replayAnim()">↺ 重播</button>
+      <button class="btn" id="btnAlpha" onclick="toggleAlpha()">透明底: 关 (黑/景)</button>
+      <button class="btn" onclick="exportPNG()">⬇ 导出 PNG</button>
+      <button class="btn" onclick="copySRT()">📋 复制清洗 SRT</button><button class="btn" onclick="downloadSRT()">⬇ 下载 .SRT 文件</button>
+      <button class="btn btn-rec" id="btnRec" onclick="toggleRecord()">● 录制 WebM 视频</button>
+    </div>
+    <div class="foot"><span>快捷键: H 隐藏面板 · 空格 暂停 · R 重播</span><button class="btn" style="padding:3px 8px;font-size:10px" onclick="togglePanel()">隐藏</button></div>
+  </div>
+</aside>
+<button class="pill" id="pill" onclick="togglePanel()">⚙ 显示控制台 (H)</button>
+<div class="toast" id="toast"></div>
+<script>
+const STUDIO_SLUG = "studio_63_srt_shifter";
+const INIT_STATE = {"offsetMs": 500, "speedScale": 1.0, "stripHtml": true, "stripBrackets": true, "reindex": true, "srtIn": "1\n00:00:01,000 --> 00:00:03,400\n<i>[轻风拂过]</i> 晨雾漫过山谷，天色渐明。\n\n4\n00:00:04,200 --> 00:00:07,600\n<b>镜头缓缓推进</b>，呈现城市天际线。\n\n9\n00:00:08,500 --> 00:00:11,900\n(低频环境音)  夜幕降临，灯火次第点亮。"};
+const PRESETS = [{"label": "+0.5s 延后校准", "dot": "#38bdf8", "vals": {"offsetMs": 500, "speedScale": 1.0}}, {"label": "-1.0s 提前对齐", "dot": "#f43f5e", "vals": {"offsetMs": -1000, "speedScale": 1.0}}, {"label": "23.976→25fps 加速", "dot": "#f59e0b", "vals": {"offsetMs": 0, "speedScale": 0.959}}, {"label": "纯清洗不变时", "dot": "#10b981", "vals": {"offsetMs": 0, "speedScale": 1.0}}];
+
+const canvas = document.getElementById('stageCanvas');
+const ctx = canvas.getContext('2d');
+const panel = document.getElementById('panel');
+const pill = document.getElementById('pill');
+const toastEl = document.getElementById('toast');
+const ASPECTS = {'16:9':[1920,1080],'9:16':[1080,1920],'1:1':[1080,1080]};
+const S = Object.assign({aspect:'16:9',alpha:false,playing:true,time:0}, INIT_STATE);
+let recorder = null, recChunks = [], recStart = 0, lastTs = performance.now();
+
+function showToast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>toastEl.classList.remove('show'), 2200);
+}
+function applyAspect(a){
+  S.aspect = a;
+  const [w,h] = ASPECTS[a] || ASPECTS['16:9'];
+  canvas.width = w; canvas.height = h;
+  document.querySelectorAll('[data-aspect]').forEach(b=>b.classList.toggle('active', b.dataset.aspect===a));
+  if(typeof onResize === 'function') onResize(w,h);
+}
+function toggleAlpha(){
+  S.alpha = !S.alpha;
+  canvas.classList.toggle('checker', S.alpha);
+  const b = document.getElementById('btnAlpha');
+  if(b){ b.classList.toggle('active', S.alpha); b.textContent = S.alpha ? '透明底: 开 (Alpha)' : '透明底: 关 (黑/景)'; }
+}
+function togglePanel(){
+  const h = panel.classList.toggle('hidden');
+  pill.classList.toggle('show', h);
+}
+function togglePlay(){
+  S.playing = !S.playing;
+  const b = document.getElementById('btnPlay');
+  if(b) b.textContent = S.playing ? '⏸ 暂停' : '▶ 播放';
+}
+function replayAnim(){
+  S.time = 0; S.playing = true;
+  const b = document.getElementById('btnPlay');
+  if(b) b.textContent = '⏸ 暂停';
+  if(typeof onReset === 'function') onReset();
+}
+function exportPNG(customName){
+  renderFrame(ctx, canvas.width, canvas.height, S.time, 0);
+  const a = document.createElement('a');
+  a.download = (customName || STUDIO_SLUG) + '_' + Date.now() + '.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+  showToast('已导出 PNG 图像');
+}
+function toggleRecord(){
+  const btn = document.getElementById('btnRec');
+  if(recorder && recorder.state === 'recording'){
+    recorder.stop();
+    btn.classList.remove('recording');
+    btn.textContent = '● 录制 WebM 视频';
+    return;
+  }
+  if(!canvas.captureStream){ showToast('当前浏览器不支持 Canvas 录制'); return; }
+  const stream = canvas.captureStream(30);
+  if(typeof attachAudioToStream === 'function') attachAudioToStream(stream);
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+  recChunks = [];
+  recorder = new MediaRecorder(stream, {mimeType:mime, videoBitsPerSecond:8000000});
+  recorder.ondataavailable = e => { if(e.data && e.data.size) recChunks.push(e.data); };
+  recorder.onstop = () => {
+    const blob = new Blob(recChunks, {type:mime});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = STUDIO_SLUG + '_' + S.aspect.replace(':','x') + '.webm';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url), 5000);
+    showToast('WebM 视频已保存');
+  };
+  recStart = performance.now();
+  recorder.start(120);
+  btn.classList.add('recording');
+  btn.textContent = '■ 停止录制 (0.0s)';
+}
+function bindUI(){
+  document.querySelectorAll('[data-aspect]').forEach(b=>b.onclick=()=>applyAspect(b.dataset.aspect));
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const k = el.dataset.key;
+    const isRange = el.type === 'range';
+    const isCheck = el.type === 'checkbox';
+    if(isCheck) el.checked = !!S[k];
+    else if(S[k] !== undefined) el.value = S[k];
+    const syncLabel = ()=>{
+      const lbl = document.getElementById('val_' + k);
+      if(lbl) lbl.textContent = (el.dataset.prefix||'') + el.value + (el.dataset.unit||'');
+    };
+    syncLabel();
+    const handler = ()=>{
+      S[k] = isCheck ? el.checked : (isRange || el.type === 'number' ? parseFloat(el.value) : el.value);
+      syncLabel();
+      if(typeof onStateChange === 'function') onStateChange(k, S[k]);
+    };
+    el.addEventListener('input', handler);
+    el.addEventListener('change', handler);
+  });
+  document.querySelectorAll('[data-preset]').forEach(b=>{
+    b.onclick = ()=>{
+      const idx = parseInt(b.dataset.preset, 10);
+      const p = PRESETS[idx];
+      if(!p) return;
+      Object.assign(S, p.vals);
+      document.querySelectorAll('[data-key]').forEach(el=>{
+        const k = el.dataset.key;
+        if(p.vals[k] !== undefined){
+          if(el.type==='checkbox') el.checked = !!p.vals[k];
+          else el.value = p.vals[k];
+          const lbl = document.getElementById('val_' + k);
+          if(lbl) lbl.textContent = (el.dataset.prefix||'') + el.value + (el.dataset.unit||'');
+        }
+      });
+      document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('active', x===b));
+      if(typeof onStateChange === 'function') onStateChange('preset', idx);
+    };
+  });
+  window.addEventListener('keydown', e=>{
+    if(e.target && (e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')) return;
+    if(e.key==='h'||e.key==='H') togglePanel();
+    if(e.key===' '){ e.preventDefault(); togglePlay(); }
+    if(e.key==='r'||e.key==='R') replayAnim();
+  });
+}
+function tick(now){
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  if(S.playing) S.time += dt;
+  if(recorder && recorder.state === 'recording'){
+    const sec = ((now - recStart)/1000).toFixed(1);
+    const btn = document.getElementById('btnRec');
+    if(btn) btn.textContent = '■ 停止录制 (' + sec + 's)';
+  }
+  renderFrame(ctx, canvas.width, canvas.height, S.time, dt);
+  requestAnimationFrame(tick);
+}
+
+
+let parsedOrig = [], parsedOut = [], outText = '';
+function toMs(h,m,s,ms){ return ((+h*3600)+(+m*60)+(+s))*1000 + (+ms); }
+function fmtMs(total){
+  const cl = Math.max(0, Math.round(total));
+  const h = Math.floor(cl/3600000), m = Math.floor((cl%3600000)/60000), s = Math.floor((cl%60000)/1000), ms = cl%1000;
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+','+String(ms).padStart(3,'0');
+}
+function processSRT(){
+  const raw = (S.srtIn||'').replace(/\r\n/g,'\n').trim();
+  const blocks = raw ? raw.split(/\n\s*\n/) : [];
+  parsedOrig = []; parsedOut = [];
+  const linesOut = [];
+  const reTime = /(\d{2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[,.](\d{3})/;
+  blocks.forEach((b, idx)=>{
+    const ls = b.split('\n');
+    const ti = ls.findIndex(l=>reTime.test(l));
+    if(ti < 0) return;
+    const m = ls[ti].match(reTime);
+    const s0 = toMs(m[1],m[2],m[3],m[4]), e0 = toMs(m[5],m[6],m[7],m[8]);
+    let txt = ls.slice(ti+1).join('\n');
+    if(S.stripHtml) txt = txt.replace(/<[^>]+>/g,'');
+    if(S.stripBrackets) txt = txt.replace(/\[[^\]]*\]|\([^)]*\)/g,'');
+    txt = txt.replace(/[ \t]{2,}/g,' ').replace(/^\s+|\s+$/gm,'').trim();
+    if(!txt) return;
+    const s1 = Math.max(0, s0 * S.speedScale + S.offsetMs);
+    const e1 = Math.max(s1 + 120, e0 * S.speedScale + S.offsetMs);
+    const id = S.reindex ? (parsedOut.length + 1) : (ls[0] || (idx+1));
+    parsedOrig.push({s:s0, e:e0, txt:ls.slice(ti+1).join(' ')});
+    parsedOut.push({id, s:s1, e:e1, txt});
+    linesOut.push(id + '\n' + fmtMs(s1) + ' --> ' + fmtMs(e1) + '\n' + txt);
+  });
+  outText = linesOut.join('\n\n') + (linesOut.length ? '\n' : '');
+  const box = document.getElementById('srtPreview');
+  if(box) box.textContent = outText || '(无有效字幕块)';
+}
+function copySRT(){ if(navigator.clipboard) navigator.clipboard.writeText(outText); showToast('已复制 ' + parsedOut.length + ' 条清洗后字幕'); }
+function downloadSRT(){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([outText], {type:'text/plain;charset=utf-8'}));
+  a.download = 'cleaned_shifted_' + Date.now() + '.srt'; a.click();
+  showToast('已下载 .SRT 文件');
+}
+function onStateChange(){ processSRT(); }
+function onInit(){
+  processSRT();
+  const f = document.getElementById('srtFile');
+  f.onchange = ()=>{
+    const file = f.files && f.files[0]; if(!file) return;
+    const rd = new FileReader();
+    rd.onload = ()=>{ S.srtIn = String(rd.result||''); document.getElementById('srtInput').value = S.srtIn; processSRT(); showToast('已导入 ' + file.name); };
+    rd.readAsText(file, 'utf-8');
+  };
+}
+function renderFrame(ctx, w, h){
+  ctx.clearRect(0,0,w,h);
+  if(!S.alpha){ ctx.fillStyle = '#070b14'; ctx.fillRect(0,0,w,h); }
+  const s = Math.min(w,h)/1080, pad = 70*s;
+  ctx.fillStyle = '#f8fafc'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = '800 ' + Math.round(38*s) + 'px -apple-system,"PingFang SC",sans-serif';
+  ctx.fillText('SRT 时间轴可视化对比 · ' + parsedOut.length + ' 条有效字幕', pad, 76*s);
+  ctx.fillStyle = '#94a3b8'; ctx.font = '600 ' + Math.round(20*s) + 'px ui-monospace,monospace';
+  ctx.fillText('OFFSET: ' + (S.offsetMs>=0?'+':'') + S.offsetMs + 'ms  |  SCALE: ' + S.speedScale.toFixed(3) + 'x', pad, 122*s);
+
+  const maxT = Math.max(15000, ...parsedOrig.map(x=>x.e), ...parsedOut.map(x=>x.e)) * 1.06;
+  const trackX = pad, trackW = w - pad*2;
+  const drawTrack = (y, label, arr, col)=>{
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '700 ' + Math.round(20*s) + 'px sans-serif';
+    ctx.fillText(label, trackX, y - 24*s);
+    ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(trackX, y, trackW, 64*s);
+    arr.forEach(it=>{
+      const x1 = trackX + (it.s/maxT)*trackW, bw = Math.max(8, ((it.e-it.s)/maxT)*trackW);
+      ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(x1, y+8*s, bw, 48*s, 8*s); ctx.fill();
+    });
+  };
+  drawTrack(200*s, '原始轨道 ORIGINAL', parsedOrig, 'rgba(148,163,184,0.65)');
+  drawTrack(330*s, '校准输出 SHIFTED & CLEANED', parsedOut, 'rgba(56,189,248,0.88)');
+
+  // List first 5 cleaned cue previews
+  parsedOut.slice(0,5).forEach((it, i)=>{
+    const y = 460*s + i*104*s;
+    ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.beginPath(); ctx.roundRect(pad, y, trackW, 86*s, 14*s); ctx.fill();
+    ctx.fillStyle = '#38bdf8'; ctx.font = '700 ' + Math.round(20*s) + 'px ui-monospace,monospace';
+    ctx.fillText('#' + it.id + '   ' + fmtMs(it.s) + '  -->  ' + fmtMs(it.e), pad + 24*s, y + 28*s);
+    ctx.fillStyle = '#f8fafc'; ctx.font = '600 ' + Math.round(24*s) + 'px "PingFang SC",sans-serif';
+    ctx.fillText(it.txt.replace(/\n/g,'  /  '), pad + 24*s, y + 62*s);
+  });
+}
+
+applyAspect("16:9");
+bindUI();
+if(typeof onInit === 'function') onInit();
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

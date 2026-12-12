@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_115",
+  "file_name": "studio_115_audio_foley_roomtone_mixer_wav.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_115_audio_foley_roomtone_mixer_wav.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebAudio 环境声混音工作室《Studio 115 · 四轨环境底噪与空间混响无缝混音台 (48kHz WAV Loop) · Audio Foley & Roomtone Mixer》：零外部音频文件，纯程序化合成细雨、HVAC 室内空气底噪、壁炉噼啪、穿堂风声与 60BPM 机械钟摆，支持 M/S 立体声展宽、1–3.5kHz -3.4dB 人声槽 EQ、李萨如相位仪与 1.5s 等功率头尾交叠 48kHz 无缝循环 WAV 导出。",
+  "summary_en": "Zero-CDN offline WebAudio interactive studio (Studio 115 · 四轨环境底噪与空间混响无缝混音台 (48kHz WAV Loop) · Audio Foley & Roomtone Mixer): 4-channel procedural ambient roomtone and spatial reverb mixer synthesizing Rain, HVAC, Fireplace Crackle, Wind, and Mechanical Clock with stereo width, optional 1-3.5kHz voice-pocket EQ, Lissajous scope, and click-free 48kHz seamless loop WAV export.",
+  "ai_director_notes_zh": "内置 16 个调参控件与 8 个操作按钮（如：▶ 实时试听循环、⬇ 导出 48kHz 无缝 WAV、雨夜书房炉火、极简空调底噪），自动按目标 RMS 电平（默认 -20dB）归一直出无缝循环底床，可直接铺垫在口播或影视空镜下方。",
+  "when_to_use_zh": "需要为口播、播客、剧情空镜或助眠画面快速定制零断层无缝循环的环境底噪（雨声/空调/炉火/钟摆/风声）并导出 48kHz Stereo WAV 时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["环境底噪", "无缝音频循环", "零CDN离线"],
+  "scene_tags": ["雨声炉火室噪", "人声槽防遮蔽", "48kHz WAV混音台"],
+  "genre_fit": ["口播铺底", "剧情氛围", "纪录片声景"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": -26,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_115_audio_foley_roomtone_mixer_wav.html' locally in Chrome/Safari to mix & export 48kHz Stereo seamless loop roomtone WAV beds."
+  },
+  "measured_tech": {
+    "file_size_bytes": 20100,
+    "line_count": 389,
+    "html_title": "Studio 115 · 四轨环境底噪与空间混响无缝混音台 (48kHz WAV Loop) · Audio Foley & Roomtone Mixer",
+    "render_engine": "WebAudio + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 16,
+    "button_count": 8,
+    "sample_buttons": ["▶ 实时试听循环", "↻ 离线渲染波形", "⬇ 导出 48kHz 无缝 WAV", "⬇ 导出混音配方 JSON", "雨夜书房炉火", "极简空调底噪"],
+    "export_capabilities": ["48kHz 16-bit Stereo Seamless Loop WAV", "Roomtone Mixer Recipe JSON"]
+  }
+}

@@ -1,0 +1,118 @@
+{
+	Tools = ordered() {
+		DayToNightCrossMorphExposureCurve = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "DayPlateIn", Source = "Input", Name = "DayPlate" },
+				MainInput2 = InstanceInput { SourceOp = "NightPlateIn", Source = "Input", Name = "NightPlate" },
+				Input1 = InstanceInput { SourceOp = "DayNightDissolve", Source = "Blend", Name = "Day-to-Night Progress (0..1)", Default = 0.5 },
+				Input2 = InstanceInput { SourceOp = "TwilightSkyRamp", Source = "SoftEdge", Name = "Horizon Sweep Feather", Default = 0.32 },
+				Input3 = InstanceInput { SourceOp = "DuskColorGrade", Source = "MasterRGBRed", Name = "Blue-Hour Dusk Warmth", Default = 1.06 },
+				Input4 = InstanceInput { SourceOp = "NightPracticalBloom", Source = "Threshold", Name = "Practical Lamp Bloom Thresh", Default = 0.72 },
+				Input5 = InstanceInput { SourceOp = "NightPracticalBloom", Source = "Gain", Name = "Night Practical Glow", Default = 0.85 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "NightPracticalBloom", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				DayPlateIn = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 100 } },
+				},
+				NightPlateIn = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 290 } },
+				},
+				DayExposureRoll = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "DayPlateIn", Source = "Output" },
+						Gain = Input {
+							Value = 1.0,
+							Expression = "1.0 - 0.38 * DayNightDissolve.Blend",
+						},
+						Gamma = Input {
+							Value = 1.0,
+							Expression = "1.0 - 0.16 * DayNightDissolve.Blend",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 310, 100 } },
+				},
+				NightExposureLift = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "NightPlateIn", Source = "Output" },
+						Gain = Input {
+							Value = 1.0,
+							Expression = "1.18 - 0.18 * DayNightDissolve.Blend",
+						},
+						Gamma = Input {
+							Value = 1.0,
+							Expression = "1.08 - 0.08 * DayNightDissolve.Blend",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 310, 290 } },
+				},
+				TwilightSkyRamp = RectangleMask {
+					Inputs = {
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(0.5, 1.35 - 1.70 * DayNightDissolve.Blend)",
+						},
+						Width = Input { Value = 1.4 },
+						Height = Input { Value = 1.4 },
+						SoftEdge = Input { Value = 0.32 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 540, 420 } },
+				},
+				HorizonSweepComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "DayExposureRoll", Source = "Output" },
+						Foreground = Input { SourceOp = "NightExposureLift", Source = "Output" },
+						EffectMask = Input { SourceOp = "TwilightSkyRamp", Source = "Mask" },
+						Blend = Input {
+							Value = 0.5,
+							Expression = "min(1.0, DayNightDissolve.Blend * 1.15)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 620, 140 } },
+				},
+				DayNightDissolve = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "HorizonSweepComp", Source = "Output" },
+						Foreground = Input { SourceOp = "NightExposureLift", Source = "Output" },
+						Blend = Input { Value = 0.5 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 840, 180 } },
+				},
+				DuskColorGrade = ColorCorrector {
+					Inputs = {
+						Input = Input { SourceOp = "DayNightDissolve", Source = "Output" },
+						MasterRGBRed = Input {
+							Value = 1.06,
+							Expression = "1.0 + 0.12 * sin(DayNightDissolve.Blend * pi)",
+						},
+						MasterRGBGreen = Input {
+							Value = 0.98,
+							Expression = "1.0 - 0.04 * sin(DayNightDissolve.Blend * pi)",
+						},
+						MasterRGBBlue = Input {
+							Value = 1.08,
+							Expression = "1.0 + 0.14 * sin(DayNightDissolve.Blend * pi)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1050, 180 } },
+				},
+				NightPracticalBloom = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "DuskColorGrade", Source = "Output" },
+						Threshold = Input { Value = 0.72 },
+						Gain = Input {
+							Value = 0.85,
+							Expression = "0.15 + 0.70 * DayNightDissolve.Blend",
+						},
+						XGlowSize = Input { Value = 16.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1270, 180 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "DayToNightCrossMorphExposureCurve",
+}

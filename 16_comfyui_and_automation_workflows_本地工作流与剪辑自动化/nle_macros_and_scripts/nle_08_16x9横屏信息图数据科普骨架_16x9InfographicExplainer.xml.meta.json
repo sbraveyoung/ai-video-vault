@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_nle_08_16x9_16x9infographicexplainer_xml_0dda",
+  "file_name": "nle_08_16x9横屏信息图数据科普骨架_16x9InfographicExplainer.xml",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/nle_08_16x9横屏信息图数据科普骨架_16x9InfographicExplainer.xml",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "nle_xml_timeline",
+  "asset_type": "nle_timeline_xml",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "跨软件 NLE 时间线模板（xmeml v5）「NLE_08_16x9横屏信息图数据科普骨架」，1920x1080 @ 30fps，总长 45.0s，含 2 视频轨/2 音频轨/12 片段占位。",
+  "summary_en": "Cross-NLE xmeml v5 timeline template 'NLE_08_16x9横屏信息图数据科普骨架' (1920x1080 @ 30fps, 45.0s, 2V/2A tracks).",
+  "ai_director_notes_zh": "标准 XMEML v5 时间线骨架，可直接导入 Premiere Pro / DaVinci Resolve / Final Cut，替换占位素材即可复用整套节奏与轨道结构。",
+  "when_to_use_zh": "需要快速搭建「16x9横屏信息图数据科普骨架」标准多轨剪辑工程、卡点蒙太奇或四轨母带总线时导入。",
+  "avoid_when_zh": "导入后需在 NLE 中重新链接实际媒体文件（Relink Media），切勿直接导出未替换的离线占位轨。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效", "科技感", "未来感", "高能", "专业"],
+  "scene_tags": ["都市夜景", "科技演播", "数据可视化", "知识科普", "财经分析", "访谈演播"],
+  "genre_fit": ["科幻短剧", "数码评测", "商业科普", "财经解说", "知识中视频", "行业报告"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Import FCP7/XMEML timeline '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/nle_08_16x9横屏信息图数据科普骨架_16x9InfographicExplainer.xml' into Premiere Pro / DaVinci Resolve (1920x1080 @ 30fps, 45.0s)"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8379,
+    "xml_schema": "xmeml v5",
+    "sequence_name": "NLE_08_16x9横屏信息图数据科普骨架",
+    "width": 1920,
+    "height": 1080,
+    "timebase_fps": 30,
+    "duration_frames": 1350,
+    "duration_sec": 45.0,
+    "video_tracks": 2,
+    "audio_tracks": 2,
+    "clip_items": 12
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_34_jiangnan_tearoom_scroll_split",
+  "title_zh": "横屏江南烟雨茶室昼夜与新中式画卷分屏（16:9）",
+  "title_en": "Widescreen Jiangnan Rain & Wabi-Sabi Tea Room Scroll Split (16:9)",
+  "genre": "guofeng_documentary_16x9",
+  "description_zh": "18_江南水巷白昼石桥至夜雨暖灯与侘寂茶室白昼至烛影对照，融入19_新中式雕花格栅虚拟厅、29_古风画卷双开窗、23_回纹木格窗与玻璃雨滴、30_宣纸朱印与黑金片尾及31_仙侠玉光转场。",
+  "description_en": "Matched Jiangnan water-alley & tea-room day/night pairs (18_), Chinese lattice virtual studio (19_), ancient scroll dual-window rig (29_), carved lattice & raindrop glass overlays (23_), ink-seal & gold endcard (30_), palace voice-pocket bed (28_), and jade cloud AV transition (31_).",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "jn_d",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_09a_江南水巷白昼石桥_16x9.png",
+      "duration": 3.4,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "jn_n",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_09b_同机位江南夜雨暖灯倒影_16x9.png",
+      "duration": 3.8,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_17_横屏仙侠玉光流云穿幕套件_JadeCloudFlash_16x9_60fps.mp4",
+        "micro_xfade": 0.12,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "scroll",
+      "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_06_新中式雕花格栅禅光流动_ChineseLatticeGlow_16x9_6s.mp4",
+      "duration": 4.6,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "03_transitions_视频转场/trans_03_水墨晕染扩散遮罩_InkSpread_LumaMatte_1080p60.mp4",
+        "duration": 1.1
+      }
+    },
+    {
+      "id": "out",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_20_横屏黑金双推荐窗高奢片尾_DualEndcardGold_16x9_4.5s.mp4",
+      "duration": 3.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_17_横屏古风宣纸朱印转章卡_InkSealChapterWipe_16x9_4.2s.webm",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 3.2,
+      "opacity": 0.92
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_05_横屏雨夜窗玻璃水珠流淌_GlassRainStreaks_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 2.8,
+      "end": 6.6,
+      "opacity": 0.72,
+      "loop": true
+    },
+    {
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_11a_侘寂茶室白昼暖阳_16x9.png",
+      "mode": "direct_track",
+      "start": 6.4,
+      "end": 10.4,
+      "x": 116,
+      "y": 112,
+      "width": 816,
+      "height": 856,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_11b_同机位茶室深夜烛影静谧_16x9.png",
+      "mode": "direct_track",
+      "start": 6.4,
+      "end": 10.4,
+      "x": 988,
+      "y": 112,
+      "width": 816,
+      "height": 856,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_23_横屏古风画卷双开窗框_HorizAncientScrollDual_16x9_4s.mp4",
+      "mode": "screen_blend",
+      "start": 6.4,
+      "end": 10.4,
+      "opacity": 0.95,
+      "loop": true
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_16_古风回纹雕花木格窗前景_AncientLatticeWindow_16x9.png",
+      "mode": "alpha_over",
+      "start": 6.4,
+      "end": 10.4,
+      "opacity": 0.45
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_04_古风宫廷权谋人声槽混音_AncientPalaceVoiceBed_60s.wav",
+      "trim_start": 4.0,
+      "gain_db": -4.0
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_02_温柔细雨淅沥环境音_10s.wav",
+      "gain_db": -24.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_39_禅意古琴泛音落款_ZenGuqinHarmonicEnd_4.5s.wav",
+        "at": 0.6,
+        "align_peak": true,
+        "gain_db": -10.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass",
+    "lines": [
+      {
+        "start": 0.6,
+        "end": 3.0,
+        "style": "Main",
+        "text": "江南烟雨 · 石桥入夜"
+      },
+      {
+        "start": 6.7,
+        "end": 10.1,
+        "style": "Main",
+        "text": "茶室一窗 · 昼阳夜烛两重天"
+      }
+    ]
+  }
+}

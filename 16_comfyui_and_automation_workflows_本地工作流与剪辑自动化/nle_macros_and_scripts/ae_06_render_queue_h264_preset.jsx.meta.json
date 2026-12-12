@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_06_render_queue_h264_preset_jsx_8fd2",
+  "file_name": "ae_06_render_queue_h264_preset.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_06_render_queue_h264_preset.jsx",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 自动化脚本 `ae_06_render_queue_h264_preset.jsx`（ES3/ES5 严格兼容）：ae_06_render_queue_h264_preset.jsx Queues all selected compositions (or the active composition) to t。",
+  "summary_en": "Adobe After Effects ExtendScript (ae_06_render_queue_h264_preset.jsx, ES3/ES5): ae_06_render_queue_h264_preset.jsx Queues all selected compositions (or the active composition) to the After Effects Render Queue with clean.",
+  "ai_director_notes_zh": "包含脚本函数：pad2, timestampTag, sanitize。在 AE 中一键执行批量导包、构图重构、卡点闪切或字幕条搭建。",
+  "when_to_use_zh": "在 Adobe After Effects 工程中需要一键批量完成 `ae_06_render_queue_h264_preset` 重复搭建工序时运行。",
+  "avoid_when_zh": "严禁改写为 ES6 let/const/箭头函数语法，否则旧版 ExtendScript 引擎会报语法错；不可用 FFmpeg 执行。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_06_render_queue_h264_preset.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2845,
+    "line_count": 84,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "header_description": "ae_06_render_queue_h264_preset.jsx Queues all selected compositions (or the active composition) to the After Effects Render Queue with clean timestamped filenames and Best Settings / H.264 output naming.",
+    "functions": ["pad2", "timestampTag", "sanitize"]
+  }
+}

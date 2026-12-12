@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 110 · Apple Silicon MPS ComfyUI 节点图与提示词编排器 (17k+5 / 32px) · MPS Prompt Graph Builder</title>
+<style>
+:root{--bg:#090c12;--panel:#121723;--line:#232e44;--txt:#e6edf7;--muted:#8a99b5;--acc:#a78bfa;--cyan:#22d3ee;--ok:#34d399;--warn:#f59e0b;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(167,139,250,.18);color:var(--acc);border:1px solid rgba(167,139,250,.4)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#1b2335;color:var(--txt);border:1px solid #2e3b56;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#252f47}
+button.primary{background:linear-gradient(135deg,#7c3aed,#0284c7);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:380px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0d121c;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:112px 1fr 56px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range],input[type=number],textarea{width:100%;background:#161e2e;color:var(--txt);border:1px solid #2b374e;border-radius:6px;font-size:12px;accent-color:var(--acc)}
+select,input[type=number]{padding:5px 7px}
+textarea{padding:7px;line-height:1.4;min-height:66px;resize:vertical}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.guard{padding:7px 9px;border-radius:7px;font-size:11.5px;border:1px solid rgba(52,211,153,.4);background:rgba(52,211,153,.1);color:var(--ok)}
+.guard.warn{border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.12);color:var(--bad)}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+.stat .k{font-size:11px;color:var(--muted)}
+.stat .v{font-size:14px;font-weight:700;font-family:monospace;color:var(--cyan);margin-top:2px}
+.graph-box{height:255px;background:#070a10;border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column}
+#dag{width:100%;height:100%;border-radius:6px}
+.json-box{flex:1;background:#080b11;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.json-head{padding:7px 12px;background:#101521;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+#jsonPre{flex:1;overflow:auto;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.42;color:#cbd5e1;white-space:pre}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 110 · Apple Silicon MPS ComfyUI 节点图与提示词编排器</span>
+    <span class="tag">17k+5 帧对齐 · 32px 画幅对齐 · 零人物负向锁</span>
+  </div>
+  <div class="btns">
+    <button id="btnSeed">🎲 随机种子</button>
+    <button id="btnCopy" class="primary">📋 复制工作流 JSON</button>
+    <button id="btnExport" class="ok">⬇ 导出 ComfyUI API .json</button>
+    <button id="btnExportSpec">⬇ 导出 H3 多模态 Prompt JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>无人物场景模板 <span>MPS PRESETS</span></h3>
+      <div class="presets">
+        <button data-p="rain">雨夜霓虹街景空镜</button>
+        <button data-p="mountain">日照金山云海延时</button>
+        <button data-p="studio">悬浮玉石器物棚拍</button>
+        <button data-p="cyber">赛博数据机房推镜</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>MPS 硬件与规格对齐 <span>SNAP17 &amp; FIT32</span></h3>
+      <div class="row"><label>管线通道</label><select id="pipe">
+        <option value="h3_t2va">MiniMax H3 T2VA (文生音视频)</option>
+        <option value="h3_i2va">MiniMax H3 I2VA (图生音视频)</option>
+        <option value="ltx_t2v">LTX-Video 0.9.5 (MPS)</option>
+        <option value="flux_t2i">FLUX / Qwen-Image 静帧</option>
+      </select><span>PIPE</span></div>
+      <div class="row"><label>统一内存档位</label><select id="memGb">
+        <option value="24">24 GB Unified (轻载)</option>
+        <option value="32">32 GB Unified (标准)</option>
+        <option value="48" selected>48 GB Unified (推荐)</option>
+        <option value="64">64 GB Unified (高阶)</option>
+        <option value="128">128 GB Unified (旗舰)</option>
+      </select><span>MPS</span></div>
+      <div class="row"><label>画幅比例</label><select id="aspect">
+        <option value="16:9">16:9 横屏</option>
+        <option value="9:16" selected>9:16 竖屏</option>
+        <option value="2.35:1">2.35:1 电影宽银幕</option>
+        <option value="1:1">1:1 方形</option>
+      </select><span>RATIO</span></div>
+      <div class="row"><label>长边像素</label><input id="longEdge" type="range" min="512" max="1280" step="32" value="832"><span id="vEdge">832px</span></div>
+      <div class="row"><label>目标时长</label><input id="durSec" type="range" min="1.0" max="6.0" step="0.2" value="3.0"><span id="vDur">3.0s</span></div>
+      <div class="row"><label>采样步数</label><input id="steps" type="range" min="8" max="40" step="1" value="24"><span id="vSteps">24</span></div>
+      <div class="row"><label>CFG 引导</label><input id="cfgScale" type="range" min="1.0" max="9.0" step="0.5" value="4.5"><span id="vCfg">4.5</span></div>
+      <div class="row"><label>随机种子</label><input id="seed" type="number" value="20260517"><span>SEED</span></div>
+    </div>
+    <div class="card">
+      <h3>正向多模态提示词 <span>NO-PEOPLE GUARD</span></h3>
+      <textarea id="posPrompt"></textarea>
+      <textarea id="soundPrompt" style="min-height:46px" placeholder="环境声景 overall_soundscape..."></textarea>
+      <div class="row"><label>零人物负向锁</label><select id="guardLock">
+        <option value="1" selected>已锁定 (强制过滤人物/肖像/卡通)</option>
+        <option value="0">自定义负向词</option>
+      </select><span>LOCK</span></div>
+      <div id="guardMsg" class="guard">✓ 合规检测通过：正向提示词不含人物/面孔/卡通角色词</div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="hud">
+      <div class="stat"><div class="k">32px 对齐画幅 (fit32)</div><div class="v" id="stRes">480 × 832</div></div>
+      <div class="stat"><div class="k">17k+5 对齐帧数 (snap17)</div><div class="v" id="stFrames">73 frames (k=4)</div></div>
+      <div class="stat"><div class="k">MPS 显存安全评估</div><div class="v" id="stVram">18.4 / 48 GB</div></div>
+      <div class="stat"><div class="k">CUDA 节点依赖</div><div class="v" style="color:var(--ok)">0 (Pure MPS)</div></div>
+    </div>
+    <div class="graph-box"><canvas id="dag" width="1080" height="240"></canvas></div>
+    <div class="json-box">
+      <div class="json-head">
+        <span>可运行 ComfyUI API Workflow JSON（零 SageAttention / 零 torch.compile）</span>
+        <span id="statusTxt">已实时同步</span>
+      </div>
+      <pre id="jsonPre"></pre>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const dagCv=$('dag'),dctx=dagCv.getContext('2d');
+const NEG_GUARD='human, person, people, face, portrait, body, hands, fingers, crowd, silhouette, anime character, cartoon mascot, animal, watermark, logo, text overlay, lowres, flicker, artifacts';
+const HUMAN_RE=/\b(human|person|people|man|woman|girl|boy|child|face|portrait|actor|character|avatar|mascot|anime|cartoon|crowd)\b|(人物|真人|美女|帅哥|人脸|小孩|卡通|动漫角色|肖像)/i;
+const PRESETS={
+  rain:{pipe:'h3_t2va',aspect:'9:16',longEdge:832,durSec:3.0,pos:'Empty wet asphalt neon alley at midnight, crisp cyan and amber reflections shimmering in rain puddles, slow smooth dolly forward at low angle, cinematic anamorphic lens bokeh, ultra-detailed architectural textures, 4k',snd:'Steady midnight rain hitting asphalt puddles, distant low city electrical hum, crisp spatial stereo ambience'},
+  mountain:{pipe:'h3_t2va',aspect:'16:9',longEdge:960,durSec:3.8,pos:'Golden sunrise alpenglow sweeping across jagged snow-capped alpine ridges above rolling sea of clouds, ultra-smooth aerial timelapse glide, atmospheric volumetric rays, pristine nature landscape',snd:'High-altitude gentle mountain wind breeze, subtle airy atmospheric drone'},
+  studio:{pipe:'flux_t2i',aspect:'1:1',longEdge:1024,durSec:1.0,pos:'Minimalist translucent celadon jade geometric sculpture resting on dark volcanic basalt pedestal, crisp rim lighting with soft caustics, commercial product macro photography, clean studio backdrop',snd:'Silent studio product still frame'},
+  cyber:{pipe:'ltx_t2v',aspect:'16:9',longEdge:896,durSec:3.2,pos:'Symmetric futuristic glass server corridor glowing with rhythmic cyan fiber-optic light pulses, cool mist hovering over polished obsidian floor, smooth forward steadicam tracking shot, sci-fi cinematography',snd:'Low resonant server room cooling hum, rhythmic subtle electronic pulse'}
+};
+
+function snap17(sec,fps){
+  const raw=Math.max(5,Math.round(sec*fps));
+  const k=Math.max(0,Math.round((raw-5)/17));
+  return {k,frames:17*k+5};
+}
+function fit32(aspect,longEdge){
+  const map={'16:9':[16,9],'9:16':[9,16],'2.35:1':[235,100],'1:1':[1,1]};
+  const [rw,rh]=map[aspect];
+  const r=rw/rh;
+  let w,h;
+  if(r>=1){w=longEdge;h=Math.round(longEdge/r);}
+  else{h=longEdge;w=Math.round(longEdge*r);}
+  w=Math.max(256,Math.round(w/32)*32);
+  h=Math.max(256,Math.round(h/32)*32);
+  return {w,h};
+}
+
+function buildWorkflow(){
+  const pipe=$('pipe').value,mem=+$('memGb').value,aspect=$('aspect').value;
+  const edge=+$('longEdge').value,dur=+$('durSec').value,steps=+$('steps').value;
+  const cfg=+$('cfgScale').value,seed=+$('seed').value||42;
+  const fps=pipe==='flux_t2i'?1:24;
+  const {w,h}=fit32(aspect,edge);
+  const s17=pipe==='flux_t2i'?{k:0,frames:1}:snap17(dur,fps);
+  const pos=$('posPrompt').value.trim(),snd=$('soundPrompt').value.trim();
+  const neg=$('guardLock').value==='1'?NEG_GUARD:'blurry, low quality, artifacts, watermark';
+  const hasHuman=HUMAN_RE.test(pos);
+
+  $('vEdge').textContent=edge+'px';$('vDur').textContent=dur.toFixed(1)+'s';
+  $('vSteps').textContent=steps;$('vCfg').textContent=cfg.toFixed(1);
+  $('stRes').textContent=`${w} × ${h}`;
+  $('stFrames').textContent=pipe==='flux_t2i'?'1 still frame':`${s17.frames} frames (k=${s17.k})`;
+
+  const estGb=pipe==='flux_t2i'?(8.5+(w*h/1e6)*2.4):(10.5+(w*h*s17.frames/4e7)*7.2);
+  const safe=estGb<=mem*0.76;
+  $('stVram').textContent=`${estGb.toFixed(1)} / ${mem} GB`;
+  $('stVram').style.color=safe?'var(--ok)':'var(--warn)';
+
+  const gm=$('guardMsg');
+  if(hasHuman){gm.className='guard warn';gm.textContent='⚠ 检测到人物/角色关键词！请移除人物描述以遵守零人物素材库铁律';}
+  else{gm.className='guard';gm.textContent='✓ 合规检测通过：正向提示词零人物/零肖像，MPS 纯净管线就绪';}
+
+  const isVid=pipe!=='flux_t2i';
+  const modelFile=pipe.startsWith('h3')?'minimax_h3_bf16_mps.safetensors':pipe==='ltx_t2v'?'ltx-video-2b-v0.9.5.safetensors':'flux1-dev-fp8-mps.safetensors';
+  const graph={
+    '1':{class_type:'UNETLoader',inputs:{unet_name:modelFile,weight_dtype:mem>=48?'bf16':'fp8_e4m3fn'},_meta:{title:'1. MPS Model Loader'}},
+    '2':{class_type:'CLIPLoader',inputs:{clip_name:'t5xxl_fp16.safetensors',type:pipe==='ltx_t2v'?'ltxv':'sd3'},_meta:{title:'2. Text Encoder (MPS)'}},
+    '3':{class_type:'CLIPTextEncode',inputs:{text:isVid?`${pos}\n[Soundscape] ${snd}`:pos,clip:['2',0]},_meta:{title:'3. Positive Prompt'}},
+    '4':{class_type:'CLIPTextEncode',inputs:{text:neg,clip:['2',0]},_meta:{title:'4. Zero-Human Negative Guard'}},
+    '5':{class_type:isVid?'EmptyVideoLatentMPS':'EmptySD3LatentImage',inputs:isVid?{width:w,height:h,length:s17.frames,batch_size:1}:{width:w,height:h,batch_size:1},_meta:{title:isVid?'5. Snap17+Fit32 Video Latent':'5. Fit32 Latent'}},
+    '6':{class_type:'KSampler',inputs:{seed,steps,cfg,sampler_name:'euler',scheduler:'simple',denoise:1.0,model:['1',0],positive:['3',0],negative:['4',0],latent_image:['5',0]},_meta:{title:'6. KSampler (No Compile)'}},
+    '7':{class_type:'VAELoader',inputs:{vae_name:isVid?'video_vae_mps.safetensors':'ae.safetensors'},_meta:{title:'7. VAE Loader'}},
+    '8':{class_type:'VAEDecodeTiled',inputs:{tile_size:512,overlap:64,samples:['6',0],vae:['7',0]},_meta:{title:'8. Tiled VAE Decode (MPS)'}},
+    '9':{class_type:isVid?'SaveVideoFFmpegBT709':'SaveImage',inputs:isVid?{images:['8',0],fps,codec:'libx264',pix_fmt:'yuv420p',color_space:'bt709',filename_prefix:`mps_${pipe}`}:{images:['8',0],filename_prefix:`mps_${pipe}`},_meta:{title:isVid?'9. Save BT.709 MP4':'9. Save PNG'}}
+  };
+  if(pipe==='h3_i2va'){
+    graph['10']={class_type:'LoadImage',inputs:{image:'keyframe_anchor_fit32.png'},_meta:{title:'10. I2VA Reference Frame'}};
+    graph['5'].inputs.ref_image=['10',0];
+  }
+  const text=JSON.stringify(graph,null,2);
+  $('jsonPre').textContent=text;
+  drawDAG(pipe,w,h,s17.frames,safe);
+  return {graph,spec:{studio:'studio_110_comfyui_mps_prompt_graph_builder',pipeline:pipe,resolution:[w,h],frames:s17.frames,fps,seed,steps,cfg,integrated_multimodal_description:pos,overall_soundscape:snd,negative_guard:neg,contains_people:false}};
+}
+
+function drawDAG(pipe,w,h,frames,safe){
+  const W=dagCv.width,H=dagCv.height;
+  dctx.fillStyle='#070a10';dctx.fillRect(0,0,W,H);
+  dctx.strokeStyle='rgba(148,163,184,0.08)';
+  for(let x=0;x<W;x+=36){dctx.beginPath();dctx.moveTo(x,0);dctx.lineTo(x,H);dctx.stroke();}
+  for(let y=0;y<H;y+=36){dctx.beginPath();dctx.moveTo(0,y);dctx.lineTo(W,y);dctx.stroke();}
+
+  const nodes=[
+    {id:'1',x:28,y:26,w:150,h:52,t:'UNETLoader',sub:'MPS bf16/fp8',c:'#6366f1'},
+    {id:'2',x:28,y:102,w:150,h:52,t:'CLIPLoader',sub:'T5-XXL Encoder',c:'#0284c7'},
+    {id:'7',x:28,y:176,w:150,h:48,t:'VAELoader',sub:'Tiled Safe',c:'#0f766e'},
+    {id:'3',x:228,y:26,w:165,h:54,t:'Positive Prompt',sub:'No-People Scene',c:'#10b981'},
+    {id:'4',x:228,y:96,w:165,h:54,t:'Negative Guard',sub:'Zero-Human Lock',c:'#ef4444'},
+    {id:'5',x:228,y:168,w:165,h:56,t:'Fit32 + Snap17',sub:`${w}×${h} · ${frames}f`,c:'#f59e0b'},
+    {id:'6',x:458,y:76,w:176,h:84,t:'KSampler (MPS)',sub:'Zero CUDA / Compile',c:'#8b5cf6'},
+    {id:'8',x:694,y:86,w:162,h:64,t:'VAEDecodeTiled',sub:safe?'Memory Safe':'Tight Memory',c:safe?'#06b6d4':'#f59e0b'},
+    {id:'9',x:906,y:86,w:152,h:64,t:pipe==='flux_t2i'?'SaveImage':'SaveBT709 MP4',sub:'yuv420p Output',c:'#34d399'}
+  ];
+  const byId=Object.fromEntries(nodes.map(n=>[n.id,n]));
+  const edges=[['1','6'],['2','3'],['2','4'],['3','6'],['4','6'],['5','6'],['6','8'],['7','8'],['8','9']];
+  edges.forEach(([a,b])=>{
+    const na=byId[a],nb=byId[b];
+    const x1=na.x+na.w,y1=na.y+na.h/2,x2=nb.x,y2=nb.y+nb.h/2,mx=(x1+x2)/2;
+    dctx.strokeStyle='rgba(148,163,184,0.5)';dctx.lineWidth=2;
+    dctx.beginPath();dctx.moveTo(x1,y1);dctx.bezierCurveTo(mx,y1,mx,y2,x2,y2);dctx.stroke();
+  });
+  nodes.forEach(n=>{
+    dctx.fillStyle='#131a29';dctx.strokeStyle=n.c;dctx.lineWidth=2;
+    dctx.beginPath();dctx.roundRect(n.x,n.y,n.w,n.h,8);dctx.fill();dctx.stroke();
+    dctx.fillStyle=n.c;dctx.fillRect(n.x,n.y,6,n.h);
+    dctx.fillStyle='#f1f5f9';dctx.font='bold 12px monospace';dctx.fillText(n.t,n.x+14,n.y+23);
+    dctx.fillStyle='#94a3b8';dctx.font='11px monospace';dctx.fillText(n.sub,n.x+14,n.y+42);
+  });
+}
+
+function dl(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+$('btnSeed').onclick=()=>{$('seed').value=Math.floor(Math.random()*2147483647);buildWorkflow();};
+$('btnCopy').onclick=async()=>{
+  const {graph}=buildWorkflow();
+  try{await navigator.clipboard.writeText(JSON.stringify(graph,null,2));$('statusTxt').textContent='已复制到剪贴板';}
+  catch(e){$('statusTxt').textContent='请使用导出按钮保存 JSON';}
+};
+$('btnExport').onclick=()=>{
+  const {graph}=buildWorkflow();
+  dl(new Blob([JSON.stringify(graph,null,2)],{type:'application/json'}),`comfyui_mps_${$('pipe').value}.json`);
+  $('statusTxt').textContent='已导出 ComfyUI API Workflow JSON';
+};
+$('btnExportSpec').onclick=()=>{
+  const {spec}=buildWorkflow();
+  dl(new Blob([JSON.stringify(spec,null,2)],{type:'application/json'}),`h3_prompt_spec_${spec.pipeline}.json`);
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];
+  $('pipe').value=p.pipe;$('aspect').value=p.aspect;$('longEdge').value=p.longEdge;
+  $('durSec').value=p.durSec;$('posPrompt').value=p.pos;$('soundPrompt').value=p.snd;
+  buildWorkflow();
+});
+document.querySelectorAll('select,input,textarea').forEach(el=>el.addEventListener('input',buildWorkflow));
+const p0=PRESETS.rain;$('posPrompt').value=p0.pos;$('soundPrompt').value=p0.snd;
+buildWorkflow();
+</script>
+</body>
+</html>

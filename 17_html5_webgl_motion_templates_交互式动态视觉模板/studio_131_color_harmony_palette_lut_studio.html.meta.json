@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_131",
+  "file_name": "studio_131_color_harmony_palette_lut_studio.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_131_color_harmony_palette_lut_studio.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线电影色彩和谐与 3D LUT 生成室《Studio 131 · 电影级色彩和谐轮与 33³ 3D LUT 生成室 (.cube + Palette JSON) · Color Harmony Palette & LUT Studio》：提供可拖动交互色环（支持互补青橙、分裂互补、电影三色组与邻近色四大和谐法则），结合暗部/高光分离色调、S 对比曲线、饱和度与胶片抬灰参数，实时在程序风景、色相条与 16 级灰阶上左右拉帘对比，并严格按红快蓝慢规范导出标准 33×33×33（35,937 行）Adobe/FFmpeg .cube 3D LUT 与配色 JSON。",
+  "summary_en": "Zero-CDN offline cinematic color-grading studio (Studio 131 · Color Harmony Palette & LUT Studio): Interactive draggable color-harmony wheel (Teal-Orange, Split-Complementary, Film Triad, Analogous) with split-toning, S-curve contrast, saturation, film fade, live before/after wipe preview, and standards-compliant 33x33x33 .cube 3D LUT + palette JSON export.",
+  "ai_director_notes_zh": "内置 8 个色彩与曲线控件及 7 个操作按钮，导出标准 33³ .cube 文件可直接用于 FFmpeg lut3d 滤镜、DaVinci Resolve、Premiere 或扩充 06_ 调色预设库，所见即所得。",
+  "when_to_use_zh": "需要为特定题材快速定制一套科学和谐的暗部/高光分离电影色调，并离线直出 FFmpeg 与主流非编软件通用的标准 33³ .cube 3D LUT 时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 .cube/.json/.png，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["电影色彩和谐", "33³立方LUT", "青橙冷暖分离"],
+  "scene_tags": ["交互色环调色", "左右拉帘对比", "标准cube导出"],
+  "genre_fit": ["影视调色", "视觉统一化", "全品类后期"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_131_color_harmony_palette_lut_studio.html' locally to design a color-harmony grade and export a standard 33x33x33 .cube LUT usable via FFmpeg lut3d."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13966,
+    "line_count": 240,
+    "html_title": "Studio 131 · 电影级色彩和谐轮与 33³ 3D LUT 生成室 (.cube + Palette JSON) · Color Harmony Palette & LUT Studio",
+    "render_engine": "Canvas2D + 3D LUT Math Engine",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 7,
+    "sample_buttons": ["⬇ 导出标准 33³ .cube LUT", "⬇ 导出色彩配方 JSON", "⬇ 导出调色对照图 PNG", "青橙好莱坞大片", "暗夜冷蓝霓虹金", "复古胶片三色组"],
+    "export_capabilities": ["Standard 33x33x33 (35,937-entry) .cube 3D LUT", "Color Harmony Palette JSON", "Before/After Grade Reference PNG"]
+  }
+}

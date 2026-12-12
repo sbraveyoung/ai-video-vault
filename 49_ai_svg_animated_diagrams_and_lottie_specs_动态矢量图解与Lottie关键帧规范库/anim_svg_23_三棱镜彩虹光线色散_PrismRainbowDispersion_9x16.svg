@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Optical Triangular Prism Rainbow Ray Dispersion (9x16)</title>
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E0F2FE" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#BAE6FD" stop-opacity="0.08">
+        <animate attributeName="offset" values="0.2;0.8;0.2" dur="5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="1" stop-color="#E0F2FE" stop-opacity="0.3"/>
+    </linearGradient>
+    <filter id="beam" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <rect x="60" y="300" width="960" height="1400" rx="40" fill="#05060D" fill-opacity="0.6" stroke="#1E1B4B" stroke-width="3"/>
+
+  <g fill="none" stroke-linecap="round">
+    <path id="inb" d="M80 760 L410 870" stroke="#FFFFFF" stroke-width="12" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" filter="url(#beam)">
+      <animate attributeName="stroke-dashoffset" values="100;0;0;100" keyTimes="0;0.12;0.92;1" dur="6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M410 870 L660 850 L690 905 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="none">
+      <animate attributeName="fill-opacity" values="0;0;0.25;0.25;0" keyTimes="0;0.12;0.16;0.92;1" dur="6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <g fill="none" stroke-width="10" stroke-linecap="round" filter="url(#beam)">
+    <path id="r1" d="M660 850 L1040 1050" stroke="#FF3B30" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0;100" keyTimes="0;0.16;0.3;0.92;1" dur="6s" repeatCount="indefinite"/></path>
+    <path id="r2" d="M665 860 L1040 1150" stroke="#FF9500" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0;100" keyTimes="0;0.18;0.32;0.92;1" dur="6s" repeatCount="indefinite"/></path>
+    <path id="r3" d="M670 869 L1040 1250" stroke="#FFD60A" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0;100" keyTimes="0;0.2;0.34;0.92;1" dur="6s" repeatCount="indefinite"/></path>
+    <path id="r4" d="M675 878 L1040 1350" stroke="#34C759" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0;100" keyTimes="0;0.22;0.36;0.92;1" dur="6s" repeatCount="indefinite"/></path>
+    <path id="r5" d="M680 887 L1040 1450" stroke="#0A84FF" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0;100" keyTimes="0;0.24;0.38;0.92;1" dur="6s" repeatCount="indefinite"/></path>
+    <path id="r6" d="M685 896 L1040 1545" stroke="#5E5CE6" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0;100" keyTimes="0;0.26;0.4;0.92;1" dur="6s" repeatCount="indefinite"/></path>
+    <path id="r7" d="M690 905 L1040 1640" stroke="#BF5AF2" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0;100" keyTimes="0;0.28;0.42;0.92;1" dur="6s" repeatCount="indefinite"/></path>
+  </g>
+
+  <path d="M540 640 L800 1100 L280 1100 Z" fill="url(#glass)" stroke="#E0F2FE" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M540 680 L320 1070" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+  <path d="M540 640 L800 1100 L280 1100 Z" fill="none" stroke="#FFFFFF" stroke-width="3" pathLength="100" stroke-dasharray="12 88">
+    <animate attributeName="stroke-dashoffset" values="0;-100" dur="4s" repeatCount="indefinite"/>
+  </path>
+
+  <g fill="#FFFFFF">
+    <circle r="7"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#inb"/></animateMotion></circle>
+    <circle r="7"><animateMotion dur="1.2s" begin="0.6s" repeatCount="indefinite"><mpath href="#inb"/></animateMotion></circle>
+  </g>
+  <g>
+    <circle r="6" fill="#FFD1CE"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#r1"/></animateMotion></circle>
+    <circle r="6" fill="#FFF3B0"><animateMotion dur="1.5s" begin="0.2s" repeatCount="indefinite"><mpath href="#r3"/></animateMotion></circle>
+    <circle r="6" fill="#B9F6CA"><animateMotion dur="1.6s" begin="0.4s" repeatCount="indefinite"><mpath href="#r4"/></animateMotion></circle>
+    <circle r="6" fill="#C7E0FF"><animateMotion dur="1.7s" begin="0.1s" repeatCount="indefinite"><mpath href="#r5"/></animateMotion></circle>
+    <circle r="6" fill="#ECD5FF"><animateMotion dur="1.8s" begin="0.3s" repeatCount="indefinite"><mpath href="#r7"/></animateMotion></circle>
+  </g>
+
+  <rect x="1010" y="1000" width="16" height="690" rx="8" fill="#1E1B4B"/>
+  <g transform="translate(140 1480)">
+    <rect x="0" y="0" width="560" height="170" rx="22" fill="#0B0B1A" stroke="#312E81" stroke-width="2"/>
+    <g>
+      <rect x="30" y="140" width="60" height="0" rx="6" fill="#FF3B30"><animate attributeName="height" values="20;110;60;20" dur="2.2s" repeatCount="indefinite"/><animate attributeName="y" values="140;50;100;140" dur="2.2s" repeatCount="indefinite"/></rect>
+      <rect x="105" y="140" width="60" height="0" rx="6" fill="#FF9500"><animate attributeName="height" values="60;30;110;60" dur="2.2s" repeatCount="indefinite"/><animate attributeName="y" values="100;130;50;100" dur="2.2s" repeatCount="indefinite"/></rect>
+      <rect x="180" y="140" width="60" height="0" rx="6" fill="#FFD60A"><animate attributeName="height" values="110;60;20;110" dur="2.2s" repeatCount="indefinite"/><animate attributeName="y" values="50;100;140;50" dur="2.2s" repeatCount="indefinite"/></rect>
+      <rect x="255" y="140" width="60" height="0" rx="6" fill="#34C759"><animate attributeName="height" values="40;110;80;40" dur="2.2s" repeatCount="indefinite"/><animate attributeName="y" values="120;50;80;120" dur="2.2s" repeatCount="indefinite"/></rect>
+      <rect x="330" y="140" width="60" height="0" rx="6" fill="#0A84FF"><animate attributeName="height" values="90;20;60;90" dur="2.2s" repeatCount="indefinite"/><animate attributeName="y" values="70;140;100;70" dur="2.2s" repeatCount="indefinite"/></rect>
+      <rect x="405" y="140" width="60" height="0" rx="6" fill="#5E5CE6"><animate attributeName="height" values="30;80;110;30" dur="2.2s" repeatCount="indefinite"/><animate attributeName="y" values="130;80;50;130" dur="2.2s" repeatCount="indefinite"/></rect>
+      <rect x="480" y="140" width="60" height="0" rx="6" fill="#BF5AF2"><animate attributeName="height" values="70;110;30;70" dur="2.2s" repeatCount="indefinite"/><animate attributeName="y" values="90;50;130;90" dur="2.2s" repeatCount="indefinite"/></rect>
+    </g>
+  </g>
+</svg>

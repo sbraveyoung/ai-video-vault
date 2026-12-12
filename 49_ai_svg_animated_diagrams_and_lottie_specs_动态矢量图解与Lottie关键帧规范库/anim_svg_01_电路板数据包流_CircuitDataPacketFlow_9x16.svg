@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Glowing Circuit Board Data Packet Flow (9x16)</title>
+  <defs>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <linearGradient id="chipFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17384F"/>
+      <stop offset="1" stop-color="#081723"/>
+    </linearGradient>
+    <radialGradient id="coreGlow">
+      <stop offset="0" stop-color="#9BFBFF"/>
+      <stop offset="0.45" stop-color="#22D3EE" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#0891B2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#0E3348" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <rect x="60" y="120" width="960" height="1680" rx="48" fill="#04101A" fill-opacity="0.62" stroke="#1E4A66" stroke-width="3"/>
+  <rect x="60" y="120" width="960" height="1680" rx="48" fill="url(#grid)" opacity="0.6"/>
+
+  <g fill="none" stroke="#1C6680" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path id="t1" d="M540 760 V520 H300 V260"/>
+    <path id="t2" d="M640 760 V600 H820 V300"/>
+    <path id="t3" d="M740 900 H900 V1100"/>
+    <path id="t4" d="M740 1040 H860 V1500 H700 V1660"/>
+    <path id="t5" d="M440 1160 V1420 H220 V1640"/>
+    <path id="t6" d="M340 960 H180 V720"/>
+    <path id="t7" d="M540 1160 V1700"/>
+    <path id="t8" d="M340 1080 H140 V1300"/>
+  </g>
+
+  <g fill="none" stroke="#67E8F9" stroke-width="6" stroke-linecap="round" stroke-dasharray="70 1200" filter="url(#glow)">
+    <use href="#t1"><animate attributeName="stroke-dashoffset" values="0;-1270" dur="2.8s" repeatCount="indefinite"/></use>
+    <use href="#t4"><animate attributeName="stroke-dashoffset" values="0;-1270" dur="3.4s" begin="0.6s" repeatCount="indefinite"/></use>
+    <use href="#t5"><animate attributeName="stroke-dashoffset" values="-1270;0" dur="3.1s" repeatCount="indefinite"/></use>
+    <use href="#t2"><animate attributeName="stroke-dashoffset" values="-1270;0" dur="2.6s" begin="1s" repeatCount="indefinite"/></use>
+  </g>
+
+  <g fill="#0B2232" stroke="#38BDF8" stroke-width="6">
+    <circle cx="300" cy="260" r="26"/><circle cx="820" cy="300" r="26"/>
+    <circle cx="900" cy="1100" r="26"/><circle cx="700" cy="1660" r="26"/>
+    <circle cx="220" cy="1640" r="26"/><circle cx="180" cy="720" r="26"/>
+    <circle cx="540" cy="1700" r="26"/><circle cx="140" cy="1300" r="26"/>
+  </g>
+  <g fill="#A5F3FC" filter="url(#glow)">
+    <circle cx="300" cy="260" r="9"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="820" cy="300" r="9"><animate attributeName="opacity" values="1;0.2;1" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="900" cy="1100" r="9"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.9s" repeatCount="indefinite"/></circle>
+    <circle cx="700" cy="1660" r="9"><animate attributeName="opacity" values="0.2;1;0.2" dur="3.4s" repeatCount="indefinite"/></circle>
+    <circle cx="220" cy="1640" r="9"><animate attributeName="opacity" values="1;0.2;1" dur="3.1s" repeatCount="indefinite"/></circle>
+    <circle cx="540" cy="1700" r="9"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <g stroke="#3E8BA8" stroke-width="10" stroke-linecap="square">
+    <path d="M380 760V730M420 760V730M460 760V730M500 760V730M580 760V730M620 760V730M660 760V730M700 760V730"/>
+    <path d="M380 1160V1190M420 1160V1190M460 1160V1190M500 1160V1190M580 1160V1190M620 1160V1190M660 1160V1190M700 1160V1190"/>
+    <path d="M340 800H310M340 840H310M340 880H310M340 920H310M340 1000H310M340 1040H310M340 1120H310"/>
+    <path d="M740 800H770M740 840H770M740 880H770M740 960H770M740 1000H770M740 1080H770M740 1120H770"/>
+  </g>
+  <rect x="340" y="760" width="400" height="400" rx="28" fill="url(#chipFill)" stroke="#38BDF8" stroke-width="5"/>
+  <rect x="400" y="820" width="280" height="280" rx="16" fill="none" stroke="#155E75" stroke-width="3" stroke-dasharray="14 10">
+    <animate attributeName="stroke-dashoffset" values="0;-48" dur="1.2s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="540" cy="960" r="110" fill="url(#coreGlow)">
+    <animate attributeName="r" values="80;125;80" dur="1.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.55;1;0.55" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <g transform="translate(540 960)">
+    <rect x="-46" y="-46" width="92" height="92" rx="10" fill="#0E7490" stroke="#A5F3FC" stroke-width="4">
+      <animateTransform attributeName="transform" type="rotate" values="0;90" dur="4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <g fill="#ECFEFF" filter="url(#glow)">
+    <circle r="13"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#t1"/></animateMotion></circle>
+    <circle r="13"><animateMotion dur="2.6s" begin="0.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#t2"/></animateMotion></circle>
+    <circle r="11"><animateMotion dur="1.9s" begin="0.2s" repeatCount="indefinite"><mpath href="#t3"/></animateMotion></circle>
+    <circle r="13"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#t4"/></animateMotion></circle>
+    <circle r="13"><animateMotion dur="3.1s" begin="1.1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#t5"/></animateMotion></circle>
+    <circle r="11"><animateMotion dur="2s" begin="0.8s" repeatCount="indefinite"><mpath href="#t6"/></animateMotion></circle>
+    <circle r="13"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#t7"/></animateMotion></circle>
+    <circle r="11"><animateMotion dur="2.4s" begin="1.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#t8"/></animateMotion></circle>
+  </g>
+</svg>

@@ -1,0 +1,202 @@
+{
+  "last_node_id": 13,
+  "last_link_id": 19,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "pos": [40, 80],
+      "size": [340, 98],
+      "properties": {"Node name for S&R": "CheckpointLoaderSimple"},
+      "widgets_values": ["LTXV/ltx-video-2b-v0.9.5.safetensors"],
+      "outputs": [
+        {"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0},
+        {"name": "CLIP", "type": "CLIP", "links": null, "slot_index": 1},
+        {"name": "VAE", "type": "VAE", "links": [10, 15], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [40, 220],
+      "size": [340, 82],
+      "properties": {"Node name for S&R": "CLIPLoader"},
+      "widgets_values": ["t5xxl_fp16.safetensors", "ltxv"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [2, 3], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [40, 340],
+      "size": [340, 220],
+      "title": "拖入本库 01_images/nature_scenery/nat_01..92.png",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["nat_01_日照金山云海翻涌_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [16], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": null, "slot_index": 1}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "LTXVPreprocess",
+      "pos": [430, 420],
+      "size": [260, 58],
+      "properties": {"Node name for S&R": "LTXVPreprocess"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 16}],
+      "widgets_values": [35],
+      "outputs": [{"name": "output_image", "type": "IMAGE", "links": [17], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [430, 80],
+      "size": [420, 140],
+      "title": "运镜与动态描述（图生视频空镜）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 2}],
+      "widgets_values": ["Gentle cinematic push-in camera movement, rolling white cloud sea flowing smoothly around sunlit golden mountain ridges, soft drifting mist catching warm dawn light, stable natural physics, strictly no people, no text."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [4], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [430, 260],
+      "size": [420, 100],
+      "title": "负向提示词",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["warping, flickering, jitter, people, faces, text, watermark, artifacts, low quality"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "LTXVImgToVideo",
+      "pos": [890, 80],
+      "size": [300, 190],
+      "title": "竖屏 512x896 或横屏 896x512（均为32倍数）",
+      "properties": {"Node name for S&R": "LTXVImgToVideo"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 4},
+        {"name": "negative", "type": "CONDITIONING", "link": 5},
+        {"name": "vae", "type": "VAE", "link": 15},
+        {"name": "image", "type": "IMAGE", "link": 17}
+      ],
+      "widgets_values": [512, 896, 97, 1, 1.0],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [6], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [7], "slot_index": 1},
+        {"name": "latent", "type": "LATENT", "links": [8, 14], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 8,
+      "type": "LTXVConditioning",
+      "pos": [1230, 80],
+      "size": [230, 78],
+      "properties": {"Node name for S&R": "LTXVConditioning"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 6},
+        {"name": "negative", "type": "CONDITIONING", "link": 7}
+      ],
+      "widgets_values": [24.0],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [11], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [12], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 9,
+      "type": "LTXVScheduler",
+      "pos": [1230, 200],
+      "size": [260, 154],
+      "properties": {"Node name for S&R": "LTXVScheduler"},
+      "inputs": [{"name": "latent", "type": "LATENT", "link": 14}],
+      "widgets_values": [25, 2.05, 0.95, true, 0.1],
+      "outputs": [{"name": "SIGMAS", "type": "SIGMAS", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "KSamplerSelect",
+      "pos": [1230, 390],
+      "size": [260, 58],
+      "properties": {"Node name for S&R": "KSamplerSelect"},
+      "widgets_values": ["euler"],
+      "outputs": [{"name": "SAMPLER", "type": "SAMPLER", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "SamplerCustom",
+      "pos": [1530, 80],
+      "size": [320, 230],
+      "properties": {"Node name for S&R": "SamplerCustom"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 11},
+        {"name": "negative", "type": "CONDITIONING", "link": 12},
+        {"name": "sampler", "type": "SAMPLER", "link": 13},
+        {"name": "sigmas", "type": "SIGMAS", "link": 9},
+        {"name": "latent_image", "type": "LATENT", "link": 8}
+      ],
+      "widgets_values": [true, 55812091, "randomize", 3.0],
+      "outputs": [
+        {"name": "output", "type": "LATENT", "links": [18], "slot_index": 0},
+        {"name": "denoised_output", "type": "LATENT", "links": null, "slot_index": 1}
+      ]
+    },
+    {
+      "id": 12,
+      "type": "VAEDecode",
+      "pos": [1890, 80],
+      "size": [210, 46],
+      "properties": {"Node name for S&R": "VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 18},
+        {"name": "vae", "type": "VAE", "link": 10}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [19], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "VHS_VideoCombine",
+      "pos": [2140, 80],
+      "size": [340, 260],
+      "properties": {"Node name for S&R": "VHS_VideoCombine"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 19}],
+      "widgets_values": [24, 0, "mac_mps_ltxv_i2v_scenery", "video/h264-mp4", false, true, "yuv420p", 18]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 11, 0, "MODEL"],
+    [2, 2, 0, 5, 0, "CLIP"],
+    [3, 2, 0, 6, 0, "CLIP"],
+    [4, 5, 0, 7, 0, "CONDITIONING"],
+    [5, 6, 0, 7, 1, "CONDITIONING"],
+    [6, 7, 0, 8, 0, "CONDITIONING"],
+    [7, 7, 1, 8, 1, "CONDITIONING"],
+    [8, 7, 2, 11, 5, "LATENT"],
+    [9, 9, 0, 11, 4, "SIGMAS"],
+    [10, 1, 2, 12, 1, "VAE"],
+    [11, 8, 0, 11, 1, "CONDITIONING"],
+    [12, 8, 1, 11, 2, "CONDITIONING"],
+    [13, 10, 0, 11, 3, "SAMPLER"],
+    [14, 7, 2, 9, 0, "LATENT"],
+    [15, 1, 2, 7, 2, "VAE"],
+    [16, 3, 0, 4, 0, "IMAGE"],
+    [17, 4, 0, 7, 3, "IMAGE"],
+    [18, 11, 0, 12, 0, "LATENT"],
+    [19, 12, 0, 13, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "Mac Apple Silicon (MPS) LTX-Video 0.9.5 图生动态空镜（适配 nat_01..92 静态高清空镜）",
+      "bounding": [20, 20, 2480, 560],
+      "color": "#3d5a80"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Copy any nat_01..92.png into ~/ComfyUI-Shared/input/; set LTXVImgToVideo to 512x896 for 9:16 or 896x512 for 16:9."
+  },
+  "version": 0.4
+}

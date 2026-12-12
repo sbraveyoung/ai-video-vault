@@ -1,0 +1,177 @@
+{
+  "schema_version": "1.0",
+  "bundle_id": "bundle_01_urban_suspense_noir",
+  "score_suite_id": "score_01_urban_suspense_noir",
+  "category": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库",
+  "genre_zh": "都市悬疑暗黑",
+  "genre_en": "Urban Suspense Noir",
+  "bpm": 96,
+  "musical_key": "Dm",
+  "bars": 12,
+  "bar_duration_sec": 2.5,
+  "exact_duration_sec": 30.0,
+  "num_frames": 1440000,
+  "sample_rate": 48000,
+  "channels": 2,
+  "audio_codec": "pcm_s16le",
+  "loopable_circular_tail": true,
+  "contains_people": false,
+  "contains_vocals": false,
+  "suite_4stem_sum_peak_db": -2.0,
+  "suite_4stem_sum_rms_db": -18.71,
+  "all_paths_verified_on_disk": true,
+  "stems": {
+    "drums": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_drums.wav",
+      "file_name": "score_01_urban_suspense_noir_96bpm_Dm_drums.wav",
+      "role_zh": "打击乐与节奏鼓组轨",
+      "role_en": "Drums & Percussion Stem",
+      "frequency_focus": "40 Hz - 14 kHz (mid-carved at 450 Hz)",
+      "rms_db": -24.55,
+      "peak_db": -10.96,
+      "num_frames": 1440000
+    },
+    "bass": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_bass.wav",
+      "file_name": "score_01_urban_suspense_noir_96bpm_Dm_bass.wav",
+      "role_zh": "低频贝斯与根音骨架轨",
+      "role_en": "Sub & Bass Foundation Stem",
+      "frequency_focus": "30 Hz - 360 Hz",
+      "rms_db": -23.76,
+      "peak_db": -16.68,
+      "num_frames": 1440000
+    },
+    "harmony_pad": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav",
+      "file_name": "score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav",
+      "role_zh": "和声铺底与弦乐/合成器氛围轨",
+      "role_en": "Harmony Pad & Chord Bed Stem",
+      "frequency_focus": "165 Hz - 5.8 kHz (gentle 2.2 kHz voice-friendly dip)",
+      "rms_db": -25.36,
+      "peak_db": -11.98,
+      "num_frames": 1440000
+    },
+    "lead_melody": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_lead_melody.wav",
+      "file_name": "score_01_urban_suspense_noir_96bpm_Dm_lead_melody.wav",
+      "role_zh": "主旋律器乐钩子与记忆点轨",
+      "role_en": "Lead Instrumental Melody Stem",
+      "frequency_focus": "260 Hz - 8.5 kHz",
+      "rms_db": -25.76,
+      "peak_db": -11.66,
+      "num_frames": 1440000
+    }
+  },
+  "section_states": [
+    {
+      "state_id": "intro_hook",
+      "label_zh": "片头钩子引入",
+      "label_en": "Intro Hook",
+      "description_zh": "以和声氛围与主旋律器乐勾起画面记忆点，适度收低鼓点与贝斯留出渐进空间。",
+      "description_en": "Atmospheric harmony pad and signature instrumental hook with restrained drums/bass for clean openings.",
+      "muted_stems": [],
+      "stem_gains_db": {
+        "drums": -8.0,
+        "bass": -4.0,
+        "harmony_pad": -1.0,
+        "lead_melody": -1.5
+      },
+      "stem_gains_linear": {
+        "drums": 0.3981,
+        "bass": 0.631,
+        "harmony_pad": 0.8913,
+        "lead_melody": 0.8414
+      },
+      "ffmpeg_amix_command": "/opt/homebrew/bin/ffmpeg -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_drums.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_bass.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_lead_melody.wav' -filter_complex \"[0:a]volume=-8.0dB[s0];[1:a]volume=-4.0dB[s1];[2:a]volume=-1.0dB[s2];[3:a]volume=-1.5dB[s3];[s0][s1][s2][s3]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map \"[aout]\" -ar 48000 -ac 2 -c:a pcm_s16le score_01_urban_suspense_noir_intro_hook.wav"
+    },
+    {
+      "state_id": "dialogue_voice_pocket",
+      "label_zh": "对白口播人声槽",
+      "label_en": "Dialogue Voice Pocket",
+      "description_zh": "彻底静音主旋律轨（_lead_melody=mute）并将和声铺底压低 -4.0 dB，完整让出 1–4 kHz 人声清晰度空间。",
+      "description_en": "Mutes lead_melody completely and dips harmony_pad by -4.0 dB to carve a clean vocal intelligibility pocket.",
+      "muted_stems": [
+        "lead_melody"
+      ],
+      "stem_gains_db": {
+        "drums": -3.5,
+        "bass": -2.0,
+        "harmony_pad": -4.0,
+        "lead_melody": -96.0
+      },
+      "stem_gains_linear": {
+        "drums": 0.6683,
+        "bass": 0.7943,
+        "harmony_pad": 0.631,
+        "lead_melody": 0.0
+      },
+      "ffmpeg_amix_command": "/opt/homebrew/bin/ffmpeg -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_drums.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_bass.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_lead_melody.wav' -filter_complex \"[0:a]volume=-3.5dB[s0];[1:a]volume=-2.0dB[s1];[2:a]volume=-4.0dB[s2];[3:a]volume=0[s3];[s0][s1][s2][s3]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map \"[aout]\" -ar 48000 -ac 2 -c:a pcm_s16le score_01_urban_suspense_noir_dialogue_voice_pocket.wav"
+    },
+    {
+      "state_id": "tension_build",
+      "label_zh": "情绪递进拉升",
+      "label_en": "Tension Build",
+      "description_zh": "推满鼓组与低频贝斯驱动画面节奏，和声轻推，主旋律隐约铺垫蓄势。",
+      "description_en": "Full drums and bass drive forward momentum while harmony swells and lead hints at the theme.",
+      "muted_stems": [],
+      "stem_gains_db": {
+        "drums": 0.0,
+        "bass": 0.0,
+        "harmony_pad": -1.5,
+        "lead_melody": -5.5
+      },
+      "stem_gains_linear": {
+        "drums": 1.0,
+        "bass": 1.0,
+        "harmony_pad": 0.8414,
+        "lead_melody": 0.5309
+      },
+      "ffmpeg_amix_command": "/opt/homebrew/bin/ffmpeg -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_drums.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_bass.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_lead_melody.wav' -filter_complex \"[0:a]volume=0.0dB[s0];[1:a]volume=0.0dB[s1];[2:a]volume=-1.5dB[s2];[3:a]volume=-5.5dB[s3];[s0][s1][s2][s3]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map \"[aout]\" -ar 48000 -ac 2 -c:a pcm_s16le score_01_urban_suspense_noir_tension_build.wav"
+    },
+    {
+      "state_id": "climax_drop",
+      "label_zh": "全编制高潮爆发",
+      "label_en": "Climax Drop (Full 4-Stem)",
+      "description_zh": "四轨全开 0.0 dB 满编制线性叠加（出厂已校准四轨总峰值 <= -1.0 dBFS 零削波）。",
+      "description_en": "All 4 stems at full 0.0 dB unity gain (pre-calibrated so 1:1 linear sum peaks <= -1.0 dBFS with zero clipping).",
+      "muted_stems": [],
+      "stem_gains_db": {
+        "drums": 0.0,
+        "bass": 0.0,
+        "harmony_pad": 0.0,
+        "lead_melody": 0.0
+      },
+      "stem_gains_linear": {
+        "drums": 1.0,
+        "bass": 1.0,
+        "harmony_pad": 1.0,
+        "lead_melody": 1.0
+      },
+      "ffmpeg_amix_command": "/opt/homebrew/bin/ffmpeg -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_drums.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_bass.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_lead_melody.wav' -filter_complex \"[0:a]volume=0.0dB[s0];[1:a]volume=0.0dB[s1];[2:a]volume=0.0dB[s2];[3:a]volume=0.0dB[s3];[s0][s1][s2][s3]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map \"[aout]\" -ar 48000 -ac 2 -c:a pcm_s16le score_01_urban_suspense_noir_climax_drop.wav"
+    },
+    {
+      "state_id": "outro_resolve",
+      "label_zh": "尾声收束余韵",
+      "label_en": "Outro Resolve",
+      "description_zh": "撤去打击乐鼓组（_drums=mute），保留温润和声与柔和主旋律自然收尾或无缝循环。",
+      "description_en": "Strips percussion completely while resolving warmly with harmony pad, soft bass, and gentle lead.",
+      "muted_stems": [
+        "drums"
+      ],
+      "stem_gains_db": {
+        "drums": -96.0,
+        "bass": -5.0,
+        "harmony_pad": -1.0,
+        "lead_melody": -2.5
+      },
+      "stem_gains_linear": {
+        "drums": 0.0,
+        "bass": 0.5623,
+        "harmony_pad": 0.8913,
+        "lead_melody": 0.7499
+      },
+      "ffmpeg_amix_command": "/opt/homebrew/bin/ffmpeg -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_drums.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_bass.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav' -i '40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_lead_melody.wav' -filter_complex \"[0:a]volume=0[s0];[1:a]volume=-5.0dB[s1];[2:a]volume=-1.0dB[s2];[3:a]volume=-2.5dB[s3];[s0][s1][s2][s3]amix=inputs=4:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map \"[aout]\" -ar 48000 -ac 2 -c:a pcm_s16le score_01_urban_suspense_noir_outro_resolve.wav"
+    }
+  ],
+  "ai_mixing_recipe_zh": "「都市悬疑暗黑」四轨严格同采样对齐（1440000 帧 / 30.0s / 96 BPM / Dm），支持环形无缝循环。对白/口播段落直接切换 dialogue_voice_pocket（静音 _lead_melody 且 _harmony_pad -4.0 dB），高潮段落切换 climax_drop 四轨 0 dB 满编制混音且保证总峰值 <= -1.0 dBFS 零削波。"
+}

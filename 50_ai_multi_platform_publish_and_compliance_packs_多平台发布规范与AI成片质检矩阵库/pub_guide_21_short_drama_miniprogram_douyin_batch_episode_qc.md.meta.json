@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_21_md",
+  "file_name": "pub_guide_21_short_drama_miniprogram_douyin_batch_episode_qc.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_21_short_drama_miniprogram_douyin_batch_episode_qc.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "短剧小程序与抖音 30–100 集批量质检与跨集连续性 SOP：相邻响度差 <= 0.6 LU、零黑场首帧起播、小程序安全框收紧与批检汇总脚本。",
+  "summary_en": "Short-drama mini-program & Douyin multi-episode batch QC SOP: <=0.6 LU cross-episode variance, zero-black faststart, tighter safe margins, and batch audit scripts.",
+  "ai_director_notes_zh": "核心章节：1. 为什么单集 PASS 不等于整季可上线 / Why Per-Episode PASS Is Not Enough / 2. 整季跨集一致性红线 / Season-Wide Continuity Thresholds / 3. 小程序 vs 抖音端差异参数对照 / Mini-Program vs Douyin Spec Delta / 4. 整季自动化批检脚本 / Automated Season Batch-QC Pipeline / ① 逐集运行严格深检（含前 3 秒黑场/静音探测 + EBU R128 + faststart）。含具体参数表、可直接执行的 FFmpeg/Python CLI 命令、验收清单与排坑指引，可与同目录 pub_profile_*.json 及 4 个自动化 CLI 配套调用。",
+  "when_to_use_zh": "整季 30–100 集竖屏短剧上线抖音合集或短剧小程序前，执行跨集响度、色差与字幕基线一致性批检时查阅。",
+  "avoid_when_zh": "本文件为发布与质检规范手册，不含媒体素材；各平台后台规则会动态调整，上传前请以官方实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["抖音短视频", "短剧小程序", "批量质检"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_21_short_drama_miniprogram_douyin_batch_episode_qc.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7347,
+    "line_count": 100,
+    "char_count": 4691,
+    "heading_count": 12,
+    "title": "Pub Guide 21 — 短剧小程序与抖音多集批量质检及连续性规范",
+    "top_headings": [
+      "Pub Guide 21 — 短剧小程序与抖音多集批量质检及连续性规范",
+      "Short-Drama Mini-Program & Douyin Multi-Episode Batch QC & Continuity SOP",
+      "1. 为什么单集 PASS 不等于整季可上线 / Why Per-Episode PASS Is Not Enough",
+      "2. 整季跨集一致性红线 / Season-Wide Continuity Thresholds",
+      "3. 小程序 vs 抖音端差异参数对照 / Mini-Program vs Douyin Spec Delta",
+      "4. 整季自动化批检脚本 / Automated Season Batch-QC Pipeline",
+      "① 逐集运行严格深检（含前 3 秒黑场/静音探测 + EBU R128 + faststart）",
+      "② 跨集一致性汇总审计（相邻响度跳变、时长异常、未通过集清单）"
+    ],
+    "table_rows": 16,
+    "code_blocks": 1,
+    "language": "zh-Hans+en"
+  }
+}

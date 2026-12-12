@@ -1,0 +1,210 @@
+{
+  "last_node_id": 14,
+  "last_link_id": 17,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MiniMaxH3ModelLoader",
+      "pos": [40, 60],
+      "size": [380, 106],
+      "title": "MiniMax H3 FL2VA 首尾帧音画同出权重 (Mac MPS bf16)",
+      "properties": {"Node name for S&R": "MiniMaxH3ModelLoader"},
+      "widgets_values": ["MiniMaxH3/minimax_h3_fl2va_bf16.safetensors", "mps", "bf16"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "MiniMaxH3TextEncoderLoader",
+      "pos": [40, 200],
+      "size": [380, 82],
+      "properties": {"Node name for S&R": "MiniMaxH3TextEncoderLoader"},
+      "widgets_values": ["MiniMaxH3/qwen3_text_encoder_fp16.safetensors", "mps"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [2, 3], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "MiniMaxH3VAELoader",
+      "pos": [40, 315],
+      "size": [380, 82],
+      "title": "H3 音视频联合 VAE (48kHz Stereo + Video)",
+      "properties": {"Node name for S&R": "MiniMaxH3VAELoader"},
+      "widgets_values": ["MiniMaxH3/h3_video_audio_vae_fp16.safetensors", "mps"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [4, 14], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "LoadImage",
+      "pos": [40, 435],
+      "size": [340, 200],
+      "title": "18_ 同机位昼景首帧锚点 (First Frame)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["18_matched_scene_pairs_同机位昼夜气象对照场景/pair_01a_日照金山晴昼云海_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [5], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": [40, 665],
+      "size": [340, 200],
+      "title": "18_ 同机位夜景尾帧锚点 (Last Frame)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["18_matched_scene_pairs_同机位昼夜气象对照场景/pair_01b_同机位雪山月夜星河_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [6], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 6,
+      "type": "ImageScale",
+      "pos": [430, 460],
+      "size": [270, 130],
+      "title": "首帧对齐 32 倍数画幅 (576x1024)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 5}],
+      "widgets_values": ["lanczos", 576, 1024, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "ImageScale",
+      "pos": [430, 665],
+      "size": [270, 130],
+      "title": "尾帧对齐 32 倍数画幅 (576x1024)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 6}],
+      "widgets_values": ["lanczos", 576, 1024, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "MiniMaxH3PromptComposer",
+      "pos": [460, 60],
+      "size": [470, 230],
+      "title": "H3 FL2VA 三段式昼夜演变音画提示词（零人物/零人声）",
+      "properties": {"Node name for S&R": "MiniMaxH3PromptComposer"},
+      "widgets_values": [
+        "Locked-tripod seamless holy-grail day-to-night transition between <Picture 1> and <Picture 2>: golden sunlight slowly withdraws from snow-draped alpine ridges into deep cobalt twilight as luminous clouds glide smoothly across the valley and crisp starry night skies emerge over the exact mountain silhouette, strictly locked camera geometry, zero people, zero animals, zero text.",
+        "High-altitude mountain wind gradually softening from crisp sunlit gusts into a calm crystalline midnight breeze with subtle stereo air movement, strictly zero speech or human sounds.",
+        "Slow evolving ambient string harmonic pad shifting gently from warm major light into nocturnal suspended stillness, purely instrumental, zero vocals."
+      ],
+      "outputs": [{"name": "PROMPT_TEXT", "type": "STRING", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "MiniMaxH3ConditioningEncode",
+      "pos": [970, 60],
+      "size": [280, 98],
+      "properties": {"Node name for S&R": "MiniMaxH3ConditioningEncode"},
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 2},
+        {"name": "prompt_text", "type": "STRING", "link": 9}
+      ],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "CLIPTextEncode",
+      "pos": [970, 195],
+      "size": [280, 115],
+      "title": "负向过滤（锁定机位/零人物/零人声）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["camera drift, morphing horizon, people, human, face, animals, birds, speech, singing, vocals, flicker, subtitles, watermark, logo"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "MiniMaxH3FL2VALatent",
+      "pos": [760, 460],
+      "size": [380, 210],
+      "title": "FL2VA 首尾帧编码 & 17k+5 帧锁定 (124帧=17x7+5)",
+      "properties": {"Node name for S&R": "MiniMaxH3FL2VALatent"},
+      "inputs": [
+        {"name": "vae", "type": "VAE", "link": 4},
+        {"name": "first_frame", "type": "IMAGE", "link": 7},
+        {"name": "last_frame", "type": "IMAGE", "link": 8}
+      ],
+      "widgets_values": [576, 1024, 124, 24, 48000, 1.0, 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "MiniMaxH3Sampler",
+      "pos": [1300, 120],
+      "size": [330, 270],
+      "properties": {"Node name for S&R": "MiniMaxH3Sampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 1},
+        {"name": "positive", "type": "CONDITIONING", "link": 10},
+        {"name": "negative", "type": "CONDITIONING", "link": 11},
+        {"name": "latent", "type": "LATENT", "link": 12}
+      ],
+      "widgets_values": [25884109, "randomize", 28, 6.2, 7.0, "euler", "simple"],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "MiniMaxH3VAEDecode",
+      "pos": [1680, 120],
+      "size": [270, 140],
+      "title": "MPS 分块音画联合解码",
+      "properties": {"Node name for S&R": "MiniMaxH3VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 13},
+        {"name": "vae", "type": "VAE", "link": 14}
+      ],
+      "widgets_values": [512, 64],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [15], "slot_index": 0},
+        {"name": "AUDIO", "type": "AUDIO", "links": [16], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 14,
+      "type": "VHS_VideoCombine",
+      "pos": [1990, 120],
+      "size": [350, 280],
+      "title": "导出 H.264 BT.709 昼夜无缝演变音画成片",
+      "properties": {"Node name for S&R": "VHS_VideoCombine"},
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 15},
+        {"name": "audio", "type": "AUDIO", "link": 16}
+      ],
+      "widgets_values": [24, 0, "mac_mps_minimax_h3_fl2va_day_to_night_pair", "video/h264-mp4", false, true, "yuv420p", 18]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 12, 0, "MODEL"],
+    [2, 2, 0, 9, 0, "CLIP"],
+    [3, 2, 0, 10, 0, "CLIP"],
+    [4, 3, 0, 11, 0, "VAE"],
+    [5, 4, 0, 6, 0, "IMAGE"],
+    [6, 5, 0, 7, 0, "IMAGE"],
+    [7, 6, 0, 11, 1, "IMAGE"],
+    [8, 7, 0, 11, 2, "IMAGE"],
+    [9, 8, 0, 9, 1, "STRING"],
+    [10, 9, 0, 12, 1, "CONDITIONING"],
+    [11, 10, 0, 12, 2, "CONDITIONING"],
+    [12, 11, 0, 12, 3, "LATENT"],
+    [13, 12, 0, 13, 0, "LATENT"],
+    [14, 3, 0, 13, 1, "VAE"],
+    [15, 13, 0, 14, 0, "IMAGE"],
+    [16, 13, 1, 14, 1, "AUDIO"]
+  ],
+  "groups": [
+    {
+      "title": "wf_25 Mac Apple Silicon (MPS) MiniMax H3 FL2VA 首尾帧昼夜对照无缝延时音画工作流 (18_锚定 / 17k+5帧)",
+      "bounding": [20, 15, 2340, 870],
+      "color": "#5e3c58"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "MiniMax H3 FL2VA day-to-night seamless pair generator anchored to category 18_ pixel-aligned day/night plates. Enforces 17k+5 frame snap (124 frames = 17*7+5 @ 24fps) and 32-aligned 576x1024 dimensions with MPS tiled audio-video decode."
+  },
+  "version": 0.4
+}

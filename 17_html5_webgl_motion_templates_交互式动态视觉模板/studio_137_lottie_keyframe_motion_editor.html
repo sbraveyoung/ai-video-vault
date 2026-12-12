@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 137 · Lottie v5.7 矢量关键帧动效编辑器 (Bodymovin JSON / WebM / PNG) · Lottie Keyframe Motion Editor</title>
+<style>
+:root{--bg:#06080f;--pn:#101422;--cd:#0b0f1b;--ln:#222a42;--tx:#edf1fb;--mt:#8894b8;--ac:#22d3ee;--ok:#34d399;--wn:#f59e0b}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,"Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:48px;padding:0 12px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(34,211,238,.14);color:#67e8f9;border:1px solid rgba(34,211,238,.4)}
+.btns{display:flex;gap:6px}button{background:#182036;color:var(--tx);border:1px solid #2d3a5e;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ac)}button.pri{background:linear-gradient(135deg,#06b6d4,#6366f1);border:none;color:#fff}button.ok{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:325px 1fr;min-height:0}aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:7px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px}.card h3{font-size:11px;color:var(--ac);display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pre button{font-size:11px;padding:4px}.row{display:grid;grid-template-columns:72px 1fr 38px;align-items:center;gap:5px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px}select,input{width:100%;accent-color:var(--ac)}
+select{background:#141b2e;color:var(--tx);border:1px solid #2b385a;border-radius:5px;padding:3px 5px;font-size:12px}.ll{display:flex;flex-direction:column;gap:4px}
+.li{display:flex;justify-content:space-between;padding:4px 6px;border-radius:5px;border:1px solid #202a45;background:#12182a;font-size:12px;cursor:pointer}.li.on{border-color:var(--ac);background:#17233d}
+.stage{display:flex;flex-direction:column;padding:8px;gap:7px;min-width:0;min-height:0}.vp{flex:1;background:radial-gradient(circle,#121829,#05070e 85%);border:1px solid var(--ln);border-radius:9px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:5px}.tl{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 9px;display:flex;flex-direction:column;gap:5px}
+.tt{display:flex;font-size:12px;font-family:monospace}.tb{position:relative;height:26px;background:#0a0e19;border:1px solid #1f2942;border-radius:5px;overflow:hidden;cursor:pointer}
+.th{position:absolute;top:0;bottom:0;width:2px;background:var(--ac);pointer-events:none}.kd{position:absolute;top:8px;width:9px;height:9px;transform:translateX(-4px) rotate(45deg);background:var(--wn);border:1px solid #fff;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 137 · Lottie v5.7 矢量关键帧动效编辑器</span><span class="tag">Bodymovin 5.7.4 · 49_</span></div>
+  <div class="btns"><button id="bp" class="pri">⏸ 暂停</button><button id="bl" class="ok">⬇ 导出 Lottie .json</button><button id="bn">⬇ PNG</button><button id="bw">● WebM</button></div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>49_ 预设 <span>PRESETS</span></h3><div class="pre"><button data-p="ring">圆形进度环</button><button data-p="badge">几何爆点徽章</button><button data-p="lower">字幕底板揭示</button><button data-p="orbit">双环雷达脉冲</button></div></div>
+    <div class="card"><h3>合成规格 <span>COMP</span></h3>
+      <div class="row"><label>画幅</label><select id="cs"><option value="1080x1080">1:1 (1080²)</option><option value="1080x1920">9:16 竖屏</option><option value="1920x1080">16:9 横屏</option></select><span>RES</span></div>
+      <div class="row"><label>总帧数</label><input id="op" type="range" min="30" max="180" step="15" value="90"><span id="vOp">90f</span></div>
+      <div class="row"><label>预览底</label><select id="bg"><option value="g">透明棋盘</option><option value="b">纯黑底</option></select><span>BG</span></div>
+    </div>
+    <div class="card"><h3>图层 <span>LAYERS</span></h3><div id="ll" class="ll"></div><button id="add">+ 新增图层</button></div>
+    <div class="card"><h3>关键帧 <span>KEYFRAMES</span></h3>
+      <div class="row"><label>图形</label><select id="tp"><option value="ring">圆环(Trim)</option><option value="disc">实心圆点</option><option value="rect">圆角矩形</option><option value="poly">六角星芒</option></select><span>SHP</span></div>
+      <div class="row"><label>颜色</label><input id="cl" type="color" value="#22d3ee"><span id="vC">#22D3EE</span></div>
+      <div class="row"><label>尺寸</label><input id="sz" type="range" min="60" max="760" step="10" value="580"><span id="vZ">580</span></div>
+      <div class="row"><label>描边</label><input id="sk" type="range" min="4" max="64" step="2" value="34"><span id="vK">34</span></div>
+      <div class="row"><label>落定帧</label><input id="ke" type="range" min="15" max="88" step="1" value="68"><span id="vE">f68</span></div>
+      <div class="row"><label>起缩%</label><input id="s0" type="range" min="0" max="150" step="5" value="20"><span id="v0">20</span></div>
+      <div class="row"><label>终缩%</label><input id="s1" type="range" min="20" max="160" step="5" value="100"><span id="v1">100</span></div>
+      <div class="row"><label>旋转°</label><input id="rt" type="range" min="-360" max="360" step="15" value="90"><span id="vR">90</span></div>
+      <div class="row"><label>Trim%</label><input id="tm" type="range" min="10" max="100" step="5" value="100"><span id="vT">100</span></div>
+      <div class="row"><label>缓动</label><select id="ez"><option value="expo">Expo Out</option><option value="cubic">Cubic InOut</option><option value="back">Overshoot</option><option value="lin">Linear</option></select><span>EZ</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv" width="720" height="720"></canvas></div>
+    <div class="tl"><div class="tt"><span id="ft" style="color:var(--ac)">FRAME 00 / 90</span><span id="st" style="color:var(--ok);margin-left:auto">READY · LOTTIE v5.7.4</span></div><div id="tb" class="tb"><div id="th" class="th"></div></div></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+const EZ={expo:{o:[.16,1],i:[.3,1],f:t=>t===1?1:1-Math.pow(2,-10*t)},cubic:{o:[.65,0],i:[.35,1],f:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},back:{o:[.22,1.28],i:[.36,1],f:t=>1+2.7016*Math.pow(t-1,3)+1.7016*Math.pow(t-1,2)},lin:{o:[.5,.5],i:[.5,.5],f:t=>t}};
+const L=(nm,tp,cl,sz,sk,k0,k1,s0,s1,r0,r1,o0,o1,t0,t1,ez)=>({nm,tp,cl,sz,sk,k0,k1,s0,s1,r0,r1,o0,o1,t0,t1,ez});
+const PRE={
+  ring:[L('Track','ring','#1e293b',580,34,0,14,95,100,0,0,0,100,100,100,'cubic'),L('Progress','ring','#22d3ee',580,34,6,68,100,100,-90,-90,100,100,0,100,'expo'),L('Core','disc','#38bdf8',140,10,0,24,0,100,0,0,0,100,100,100,'back'),L('Halo','ring','#a5f3fc',690,8,62,88,96,118,0,45,90,0,100,100,'expo')],
+  badge:[L('Hex','poly','#f59e0b',460,22,0,36,0,100,-120,0,0,100,0,100,'back'),L('Burst','ring','#fb7185',620,14,12,64,40,115,0,180,100,25,0,85,'expo'),L('Dot','disc','#fef08a',120,8,4,26,0,100,0,0,0,100,100,100,'back')],
+  lower:[L('Plate','rect','#0f172a',720,220,0,28,10,100,0,0,0,92,100,100,'expo'),L('Accent','rect','#22d3ee',720,24,10,44,0,100,0,0,0,100,100,100,'cubic'),L('Box','rect','#818cf8',740,8,14,60,95,100,0,0,0,100,0,100,'expo')],
+  orbit:[L('Outer','ring','#34d399',680,10,0,84,100,100,0,360,90,90,15,75,'lin'),L('Mid','ring','#22d3ee',460,18,0,70,60,100,180,-180,30,100,0,90,'cubic'),L('Reticle','poly','#c084fc',280,12,8,52,0,100,0,120,0,100,0,100,'back')]
+};
+let lys=structuredClone(PRE.ring),sel=1,play=true,cf=0,lt=0;
+const h01=h=>{const n=parseInt(h.slice(1),16);return [+((n>>16&255)/255).toFixed(3),+((n>>8&255)/255).toFixed(3),+((n&255)/255).toFixed(3),1];};
+function drawL(x,f,W,H){
+  const u=Math.max(0,Math.min(1,(f-x.k0)/Math.max(1,x.k1-x.k0))),e=(EZ[x.ez]||EZ.expo).f(u),m=(a,b)=>a+(b-a)*e;
+  const sc=m(x.s0,x.s1)/100*Math.min(W,H)/1080,tr=Math.max(0,Math.min(1,m(x.t0,x.t1)/100)),r=x.sz/2;
+  ctx.save();ctx.translate(W/2,H/2);ctx.rotate(m(x.r0,x.r1)*Math.PI/180);ctx.scale(sc,sc);ctx.globalAlpha=Math.max(0,Math.min(1,m(x.o0,x.o1)/100));
+  ctx.strokeStyle=ctx.fillStyle=x.cl;ctx.lineWidth=x.sk;ctx.lineCap=ctx.lineJoin='round';
+  if(x.tp==='disc'){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();}
+  else if(x.tp==='ring'){if(tr>.005){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2*tr);ctx.stroke();}}
+  else if(x.tp==='rect'){const rh=x.sk>100?x.sk:160;ctx.beginPath();ctx.roundRect(-r,-rh/2,x.sz,rh,22);if(x.sk>100)ctx.fill();else{const p=2*(x.sz+rh);ctx.setLineDash([p*tr,p]);ctx.stroke();}}
+  else{ctx.beginPath();for(let i=0;i<=6;i++){const a=i/6*Math.PI*2-Math.PI/2;i?ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r):ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.setLineDash([6*r*tr,6*r]);ctx.stroke();}
+  ctx.restore();
+}
+function loop(ts){
+  if(!lt)lt=ts;const dt=Math.min(.05,(ts-lt)/1e3);lt=ts;const op=+$('op').value;if(play)cf=(cf+dt*30)%op;
+  const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  if($('bg').value==='b'){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);}
+  else for(let y=0;y<H;y+=24)for(let x=0;x<W;x+=24){ctx.fillStyle=((x/24+y/24)&1)?'#0e1320':'#151c2e';ctx.fillRect(x,y,24,24);}
+  lys.forEach(x=>drawL(x,cf,W,H));$('ft').textContent=`FRAME ${String(Math.floor(cf)).padStart(2,'0')} / ${op}`;$('th').style.left=(cf/op*100)+'%';
+  requestAnimationFrame(loop);
+}
+function mkLottie(){
+  const [w,h]=$('cs').value.split('x').map(Number),op=+$('op').value,S=v=>({a:0,k:v});
+  const K=(t0,v0,t1,v1,ez)=>{const em=EZ[ez]||EZ.expo,a0=Array.isArray(v0)?v0:[v0],a1=Array.isArray(v1)?v1:[v1];return JSON.stringify(a0)===JSON.stringify(a1)?S(v0):{a:1,k:[{t:t0,s:a0,o:{x:[em.o[0]],y:[em.o[1]]},i:{x:[em.i[0]],y:[em.i[1]]}},{t:t1,s:a1}]};};
+  const tr={ty:'tr',p:S([0,0]),a:S([0,0]),s:S([100,100]),r:S(0),o:S(100)};
+  return {v:'5.7.4',fr:30,ip:0,op,w,h,nm:'Studio137_Motion',ddd:0,assets:[],markers:[{tm:0,cm:'in',dr:6},{tm:Math.max(10,op-16),cm:'hold',dr:16}],layers:lys.map((x,i)=>{
+    const c=h01(x.cl),it=[];
+    if(x.tp==='disc'||x.tp==='ring')it.push({ty:'el',nm:'P',d:1,s:S([x.sz,x.sz]),p:S([0,0])});
+    else if(x.tp==='rect')it.push({ty:'rc',nm:'R',d:1,s:S([x.sz,x.sk>100?x.sk:160]),p:S([0,0]),r:S(22)});
+    else it.push({ty:'sr',nm:'S',sy:2,d:1,pt:S(6),p:S([0,0]),r:S(0),or:S(x.sz/2),os:S(0)});
+    if(x.tp!=='disc'&&!(x.tp==='rect'&&x.sk>100))it.push({ty:'tm',nm:'T',s:S(0),e:K(x.k0,x.t0,x.k1,x.t1,x.ez),o:S(0),m:1},{ty:'st',nm:'St',c:S(c),o:S(100),w:S(x.sk),lc:2,lj:2});
+    else it.push({ty:'fl',nm:'Fl',c:S(c),o:S(100),r:1});
+    it.push(tr);
+    return {ddd:0,ind:i+1,ty:4,nm:x.nm,sr:1,ao:0,ip:0,op,st:0,bm:0,ks:{o:K(x.k0,x.o0,x.k1,x.o1,x.ez),r:K(x.k0,x.r0,x.k1,x.r1,x.ez),p:S([w/2,h/2,0]),a:S([0,0,0]),s:K(x.k0,[x.s0,x.s0,100],x.k1,[x.s1,x.s1,100],x.ez)},shapes:[{ty:'gr',nm:x.nm,it}]};
+  })};
+}
+const B=[['tp','tp',0],['cl','cl',0,'vC'],['sz','sz',1,'vZ'],['sk','sk',1,'vK'],['ke','k1',1,'vE'],['s0','s0',1,'v0'],['s1','s1',1,'v1'],['rt','r1',1,'vR'],['tm','t1',1,'vT'],['ez','ez',0]];
+function ui(){
+  const ll=$('ll');ll.innerHTML='';
+  lys.forEach((x,i)=>{const d=document.createElement('div');d.className='li'+(i===sel?' on':'');d.innerHTML=`<span><b style="color:${x.cl}">●</b> ${x.nm}</span><span style="color:var(--mt)">f${x.k0}→${x.k1}</span>`;d.onclick=()=>{sel=i;ui();};ll.appendChild(d);});
+  const x=lys[sel]||lys[0],op=+$('op').value;
+  B.forEach(([id,k,,v])=>{$(id).value=x[k];if(v)$(v).textContent=id==='ke'?'f'+x[k]:String(x[k]).toUpperCase();});$('vOp').textContent=op+'f';
+  const tb=$('tb');tb.querySelectorAll('.kd').forEach(n=>n.remove());
+  [x.k0,x.k1].forEach(f=>{const k=document.createElement('div');k.className='kd';k.style.left=(f/op*100)+'%';tb.appendChild(k);});
+}
+B.forEach(([id,k,n])=>$(id).addEventListener('input',()=>{lys[sel][k]=n?+$(id).value:$(id).value;ui();}));
+$('op').oninput=ui;$('cs').onchange=()=>{const [w,h]=$('cs').value.split('x').map(Number),s=720/Math.max(w,h);cv.width=Math.round(w*s);cv.height=Math.round(h*s);};
+$('tb').onclick=e=>{const r=$('tb').getBoundingClientRect();cf=Math.max(0,Math.min(+$('op').value,(e.clientX-r.left)/r.width*(+$('op').value)));};
+$('add').onclick=()=>{lys.push(L('L'+(lys.length+1),'ring','#f472b6',360,16,8,58,40,100,0,90,0,100,0,100,'expo'));sel=lys.length-1;ui();};
+$('bp').onclick=()=>{play=!play;$('bp').textContent=play?'⏸ 暂停':'▶ 播放';};
+const dl=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();};
+$('bl').onclick=()=>{dl(new Blob([JSON.stringify(mkLottie(),null,2)],{type:'application/json'}),'studio_137_lottie_v57.json');$('st').textContent='✓ LOTTIE';};
+$('bn').onclick=()=>{const p=$('bg').value;$('bg').value='a';ctx.clearRect(0,0,cv.width,cv.height);lys.forEach(x=>drawL(x,cf,cv.width,cv.height));cv.toBlob(b=>{dl(b,'studio_137.png');$('bg').value=p;});};
+$('bw').onclick=()=>{const m=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x))||'video/webm',rec=new MediaRecorder(cv.captureStream(30),{mimeType:m,videoBitsPerSecond:7e6}),ch=[];cf=0;play=true;rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};rec.onstop=()=>{dl(new Blob(ch,{type:m}),'studio_137.webm');$('st').textContent='✓ WEBM';};$('st').textContent='● REC';rec.start();setTimeout(()=>rec.stop(),(+$('op').value)/30*1e3);};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{lys=structuredClone(PRE[b.dataset.p]);sel=0;cf=0;ui();});
+ui();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

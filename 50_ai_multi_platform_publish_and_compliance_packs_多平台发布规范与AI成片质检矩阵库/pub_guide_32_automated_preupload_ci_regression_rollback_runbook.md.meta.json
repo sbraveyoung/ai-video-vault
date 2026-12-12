@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_32_md",
+  "file_name": "pub_guide_32_automated_preupload_ci_regression_rollback_runbook.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_32_automated_preupload_ci_regression_rollback_runbook.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "上传前自动化 CI 回归测试与异常回滚运维手册：四道机器闸门、Golden Baseline 响度/时长回归断言、不可变版本目录与 60 秒原子软链回滚。",
+  "summary_en": "Automated pre-upload CI regression & rollback runbook: 4-stage CI gate, Golden Baseline regression assertions, immutable versioned releases, and 60s atomic symlink rollback.",
+  "ai_director_notes_zh": "核心章节：1. 四道自动化发布前 CI 闸门 / Four-Stage Pre-Upload CI Gate / 2. 不可变版本目录与原子回滚架构 / Immutable Release & Atomic Rollback / 3. 一键 CI 回归校验与原子切换脚本 / Pre-Upload CI Gate Script / !/usr/bin/env bash / Gate 1 & 2: 逐片严格质检，任一 FAIL 则非零退出中止流水线。含具体参数表、可直接执行的 FFmpeg/Python CLI 命令、验收清单与排坑指引，可与同目录 pub_profile_*.json 及 4 个自动化 CLI 配套调用。",
+  "when_to_use_zh": "升级剪辑管线、批量生产发布前搭建自动化回归 CI 或线上发布异常需秒级止血回滚时查阅。",
+  "avoid_when_zh": "本文件为发布与质检规范手册，不含媒体素材；各平台后台规则会动态调整，上传前请以官方实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["CI自动化", "回归质检", "发布运维"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_32_automated_preupload_ci_regression_rollback_runbook.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7883,
+    "line_count": 119,
+    "char_count": 5406,
+    "heading_count": 17,
+    "title": "Pub Guide 32 — 上传前自动化 CI 回归测试与异常回滚运维手册",
+    "top_headings": [
+      "Pub Guide 32 — 上传前自动化 CI 回归测试与异常回滚运维手册",
+      "Automated Pre-Upload CI Regression & Rollback Runbook",
+      "1. 四道自动化发布前 CI 闸门 / Four-Stage Pre-Upload CI Gate",
+      "2. 不可变版本目录与原子回滚架构 / Immutable Release & Atomic Rollback",
+      "3. 一键 CI 回归校验与原子切换脚本 / Pre-Upload CI Gate Script",
+      "!/usr/bin/env bash",
+      "Gate 1 & 2: 逐片严格质检，任一 FAIL 则非零退出中止流水线",
+      "Gate 3: 与 Golden Baseline 做响度 & 时长回归断言（存在基线时）"
+    ],
+    "table_rows": 9,
+    "code_blocks": 3,
+    "language": "zh-Hans+en"
+  }
+}

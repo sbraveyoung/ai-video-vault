@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_47_ass",
+  "file_name": "preset_47_悬疑微光倒计时强调_9x16.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_47_悬疑微光倒计时强调_9x16.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「悬疑微光倒计时强调」，画布 1080x1920，含 3 套样式（Main/Sub/Accent，主字体 STHeiti Medium 54px）与 5 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'suspense_glimmer_countdown_emphasis' (preset_47_悬疑微光倒计时强调_9x16), PlayRes 1080x1920, 3 styles (STHeiti Medium 54px), 5 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：悬疑微光倒计时强调字幕（9:16 竖屏）。支持直接传给 ai_timeline_renderer.py subtitles.path（Pillow RGBA 叠层与 libass 均兼容）或供 srt_to_ass_kinetic_upgrader.py 复用样式与动效标签。",
+  "when_to_use_zh": "适配都市悬疑、密室推理与高潮倒计时 9:16 竖屏，冷银灰主字配警示绯红倒计时强调样式，以微光描边收缩与深阴影营造紧迫悬念感。",
+  "avoid_when_zh": "画布锁定为 9:16（1080x1920），烧录前确认目标画幅匹配且本机可用 STHeiti Medium 字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["悬疑微光", "倒计时紧迫", "暗调推理", "冷银绯红"],
+  "scene_tags": ["字幕动效", "9:16", "suspense_glimmer_countdown_emphasis"],
+  "genre_fit": ["悬疑解说", "推理短剧", "倒计时高潮", "科幻惊悚"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -y -i '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_47_悬疑微光倒计时强调_9x16.ass' -c:s copy /tmp/preset_47_sub.mkv"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1757,
+    "comment_title": "Universal Kinetic Subtitle Preset: 悬疑微光倒计时强调字幕（9:16 竖屏）",
+    "slug": "suspense_glimmer_countdown_emphasis",
+    "play_res_x": 1080,
+    "play_res_y": 1920,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "STHeiti Medium",
+        "fontsize": "54",
+        "primary_colour": "&H00DCE2EA",
+        "outline_colour": "&H14120D0A",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "Hiragino Sans GB",
+        "fontsize": "32",
+        "primary_colour": "&H009AA4B2",
+        "outline_colour": "&H22120D0A",
+        "alignment": "2"
+      },
+      {
+        "name": "Accent",
+        "font": "STHeiti Medium",
+        "fontsize": "62",
+        "primary_colour": "&H00485CF4",
+        "outline_colour": "&H10120D0A",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 5
+  }
+}

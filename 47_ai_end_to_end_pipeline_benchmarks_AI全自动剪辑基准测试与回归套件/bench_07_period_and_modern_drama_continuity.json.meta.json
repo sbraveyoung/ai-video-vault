@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat47_bench_07_period_and_modern_drama_continuity",
+  "file_name": "bench_07_period_and_modern_drama_continuity.json",
+  "relative_path": "47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/bench_07_period_and_modern_drama_continuity.json",
+  "category": "47_ai_end_to_end_pipeline_benchmarks",
+  "subcategory": "benchmark_matrix_specs",
+  "asset_type": "benchmark_matrix_spec",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "基准测试矩阵规格「年代剧与现代剧场景连续性基准」（6 个用例，39 个素材/配方引用全部落盘校验）：同一场戏内年代实景（38_）与现代/特写空镜（01_/08_）必须共用同一 LUT、匹配空间底噪（36_）与道具拟音（41_），保证色调与声场连续。",
+  "summary_en": "Benchmark matrix spec 'Period & Modern Drama Continuity' (6 cases, 39 on-disk verified refs).",
+  "ai_director_notes_zh": "由 run_ai_editor_regression.py 及 CI 读取；suite=continuity，所有路径均相对素材库根目录，可直接用于自动化断言。",
+  "when_to_use_zh": "短剧多场景配方编排或 LUT/底噪替换后运行该基准矩阵做回归验收。",
+  "avoid_when_zh": "不产出任何画面/音频素材，仅用于自动化验收与回归；不要当作剪辑素材检索。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "qa_benchmark",
+  "mood_tags": ["场景连续性", "年代剧"],
+  "scene_tags": ["民国/古风", "现代空镜"],
+  "genre_fit": ["ai_pipeline", "qa_regression", "automation"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "manifest_recipe_json",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": 0.0,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B -c \"import json;d=json.load(open('47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/bench_07_period_and_modern_drama_continuity.json'));print(d['bench_id'],len(d['matrix']))\""
+  },
+  "measured_tech": {
+    "file_size_bytes": 6707,
+    "bench_id": "bench_07_period_and_modern_drama_continuity",
+    "suite": "continuity",
+    "case_count": 6,
+    "asset_refs_verified_on_disk": 39,
+    "json_valid": true
+  }
+}

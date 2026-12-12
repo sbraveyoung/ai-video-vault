@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_109_hospital_corridor_emotional_twist_9x16",
+  "title_zh": "深夜医院长廊催泪转折（9:16）",
+  "title_en": "Late-Night Hospital Corridor Emotional Twist (9:16)",
+  "genre": "emotional_drama_9x16",
+  "description_zh": "Wave 9 120配方里程碑全链路配方「深夜医院长廊催泪转折（9:16）」（9:16，约 13.83s），联动 19 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、新字幕预设与四轨广播音频总线。",
+  "description_en": "Wave 9 120-recipe milestone pipeline 'Late-Night Hospital Corridor Emotional Twist (9:16)' (9:16, ~13.83s) combining 19 categories: sets/b-roll, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, caption boxes, new subtitle presets and 4-track audio.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.2,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_101_医院无菌冷青剧场调_HospitalSterileTeal.cube",
+    "intensity": 0.54
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_07_绯红丝绸帷幕剧场拉开_CrimsonSilkCurtain_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.5,
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_35_暖烛余烬柔光微风转场套件_CandleEmberSoftBloom_9x16_60fps.mp4"
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_02_hospital_corridor_night_9x16.png",
+      "duration": 2.9,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_25_磨砂青蓝玻璃百叶遮幕_FrostedCyanGlassLouver_9x16.webm"
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_191_水晶沙漏流沙微距特写_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "luma_matte",
+        "duration": 0.85,
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/depthmatte_03_纵向走廊景深聚焦带遮罩_VerticalCorridorDepthBand_9x16.png"
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_26_silver_locket_mossy_stone_9x16.png",
+      "duration": 2.8,
+      "ken_burns": "zoom_out",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_04_暗金宿命反转定格边框_GoldTwistCliffhanger_9x16_4.5s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_04_玻璃雨滴滑落透明前景_GlassRainStreaks_9x16_4s.webm",
+      "mode": "auto",
+      "start": 0.4,
+      "end": 7.5,
+      "opacity": 0.72,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_01_极简白金双栏字幕条_EditorialWhiteGold_9x16.webm",
+      "mode": "auto",
+      "start": 3.3,
+      "end": 7.3,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_15_三要点极简清单展板_ThreePointChecklistReveal_9x16.webm",
+      "mode": "auto",
+      "start": 7.4,
+      "end": 11.4,
+      "opacity": 0.95
+    },
+    {
+      "path": "10_textures_and_mattes_质感底纹与遮罩/tex_53_磨砂冷凝水汽隐私玻璃_FrostedCondensationGlass_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.83,
+      "opacity": 0.22,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_03_医院情感催泪人声槽混音_HospitalEmotionalVoiceBed_60s.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav",
+      "gain_db": -6.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_02_night_hospital_corridor_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_67_电梯抵达清脆提示与开门_ElevatorChimeAndDoorSlide.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_49_大理石地面清脆五步_FootstepsPolishedMarble5.wav",
+        "at": 6.0,
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_12_反转寂静真空急刹_PlotTwistVacuumCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_18_暮色大提琴暖垫苦甜尾声_TwilightCelloPadBittersweetCoda.wav",
+        "at": 12.58,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_35_极简奢品白金字幕_9x16.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 3.35,
+        "style": "Main",
+        "text": "凌晨两点 · 长廊孤灯"
+      },
+      {
+        "start": 3.6,
+        "end": 6.6,
+        "style": "Main",
+        "text": "流沙倒数 · 每一秒煎熬"
+      },
+      {
+        "start": 6.84,
+        "end": 9.84,
+        "style": "Main",
+        "text": "一枚银盒 · 揭开十年秘密"
+      },
+      {
+        "start": 10.08,
+        "end": 13.07,
+        "style": "Main",
+        "text": "守得云开 · 终见微光"
+      }
+    ]
+  }
+}

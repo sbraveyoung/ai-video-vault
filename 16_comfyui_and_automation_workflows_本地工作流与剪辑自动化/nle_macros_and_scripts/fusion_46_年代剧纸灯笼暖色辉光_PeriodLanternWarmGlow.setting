@@ -1,0 +1,103 @@
+{
+	Tools = ordered() {
+		PeriodLanternWarmGlow = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "LanternSourcePipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "CandleHighlightKey", Source = "Low", Name = "Lantern Highlight Threshold", Default = 0.68 },
+				Input2 = InstanceInput { SourceOp = "InnerAmberScatter", Source = "XGlowSize", Name = "Inner Candle Halo Radius", Default = 14.0 },
+				Input3 = InstanceInput { SourceOp = "OuterLanternMist", Source = "XGlowSize", Name = "Outer Atmospheric Spread", Default = 42.0 },
+				Input4 = InstanceInput { SourceOp = "WarmTungstenTint", Source = "RedGain", Name = "Warm Red-Amber Gain", Default = 1.38 },
+				Input5 = InstanceInput { SourceOp = "FlickerBreathGain", Source = "Gain", Name = "Subtle Lantern Glow Gain", Default = 1.15 },
+				Input6 = InstanceInput { SourceOp = "LanternGlowComp", Source = "Blend", Name = "Lantern Atmosphere Mix", Default = 0.72 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "LanternGlowComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				LanternSourcePipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 60, 120 } },
+				},
+				CandleHighlightKey = LumaKeyer {
+					Inputs = {
+						Input = Input { SourceOp = "LanternSourcePipe", Source = "Output" },
+						Low = Input { Value = 0.68 },
+						High = Input { Value = 1.0 },
+						MatteBlur = Input { Value = 2.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 270 } },
+				},
+				WarmTungstenTint = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "CandleHighlightKey", Source = "Output" },
+						Red = Input { Value = 1 },
+						Green = Input { Value = 1 },
+						Blue = Input { Value = 1 },
+						Gain = Input { Value = 1.25 },
+						Lift = Input { Value = 0.0 },
+						Saturation = Input { Value = 1.28 },
+						RedGain = Input { Value = 1.38 },
+						GreenGain = Input { Value = 0.88 },
+						BlueGain = Input { Value = 0.32 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 480, 270 } },
+				},
+				InnerAmberScatter = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "WarmTungstenTint", Source = "Output" },
+						Threshold = Input { Value = 0.35 },
+						Gain = Input { Value = 1.20 },
+						XGlowSize = Input { Value = 14.0 },
+						ColorScale = Input { Value = 1 },
+						RedScale = Input { Value = 1.0 },
+						GreenScale = Input { Value = 0.76 },
+						BlueScale = Input { Value = 0.34 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 710, 220 } },
+				},
+				OuterLanternMist = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "WarmTungstenTint", Source = "Output" },
+						Threshold = Input { Value = 0.25 },
+						Gain = Input { Value = 0.65 },
+						XGlowSize = Input { Value = 42.0 },
+						ColorScale = Input { Value = 1 },
+						RedScale = Input { Value = 1.0 },
+						GreenScale = Input { Value = 0.62 },
+						BlueScale = Input { Value = 0.24 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 710, 340 } },
+				},
+				DualGlowSum = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "OuterLanternMist", Source = "Output" },
+						Foreground = Input { SourceOp = "InnerAmberScatter", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.85 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 940, 270 } },
+				},
+				FlickerBreathGain = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "DualGlowSum", Source = "Output" },
+						Gain = Input {
+							Value = 1.15,
+							Expression = "1.08 + 0.09 * sin(time * 0.23) + 0.04 * sin(time * 0.61)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1160, 270 } },
+				},
+				LanternGlowComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "LanternSourcePipe", Source = "Output" },
+						Foreground = Input { SourceOp = "FlickerBreathGain", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.72 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1380, 120 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "PeriodLanternWarmGlow",
+}

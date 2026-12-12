@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_44_luxurychampagnegoldspecularborder",
+  "file_name": "fusion_44_奢华香槟金高光扫掠边框_LuxuryChampagneGoldSpecularBorder.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_44_奢华香槟金高光扫掠边框_LuxuryChampagneGoldSpecularBorder.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 奢华包装宏 `LuxuryChampagneGoldSpecularBorder`（「奢华香槟金高光扫掠边框」）：双层嵌套极细香槟金属渐变画框、105 帧周期斜向镜面光带扫掠与星芒级高光辉光溢出。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'LuxuryChampagneGoldSpecularBorder' rendering a double-nested brushed champagne gold hairline frame with a cyclic 105-frame diagonal specular glint sweep and selective highlight bloom.",
+  "ai_director_notes_zh": "内框 InnerFineFrameMask 自动相对外框缩进并共享圆角半径，斜向高光束仅在金属线框内部点亮并经 SoftGlow 溢出星芒辉光，极适合装裱高奢开箱、腕表珠宝特写与年度盛典片尾。",
+  "when_to_use_zh": "奢品开箱、高定商业 TVC、黑金财经年度报告或搭配 30_/bumper_20 双窗片尾统一全片视觉尊贵格调时使用。",
+  "avoid_when_zh": "在极简素雅白底医疗/科普页面中金色细框辨识度较低，建议用于深色、暖木或低明度影棚背景。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["香槟高奢", "镜面星芒", "精致装裱", "品牌格调"],
+  "scene_tags": [
+    "奢侈品开箱",
+    "珠宝特写",
+    "品牌片尾",
+    "年度盛典",
+    "香槟金边框",
+    "流光扫掠",
+    "双细线画框",
+    "高奢商业包装",
+    "珠宝TVC",
+    "达芬奇宏",
+    "champagne gold border",
+    "specular glint sweep",
+    "luxury hairline frame",
+    "commercial TVC framing",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["高端广告", "奢侈品电商", "品牌TVC", "财经峰会"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_44_奢华香槟金高光扫掠边框_LuxuryChampagneGoldSpecularBorder.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'LuxuryChampagneGoldSpecularBorder'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4853,
+    "line_count": 119,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "LuxuryChampagneGoldSpecularBorder",
+    "exposed_parameters": [
+      "Outer Frame Width",
+      "Outer Frame Height",
+      "Gold Hairline Thickness",
+      "Corner Chamfer Radius",
+      "Specular Star Glint Gain",
+      "Border Opacity"
+    ],
+    "internal_nodes": [
+      "FrameBgPipe",
+      "OuterGoldFrameMask",
+      "InnerFineFrameMask",
+      "ChampagneMetalBase",
+      "SpecularBeamMask",
+      "SpecularHotspotFill",
+      "MaskedSpecularSweep",
+      "GlintBloomPass",
+      "FinalGoldBorderComp"
+    ]
+  }
+}

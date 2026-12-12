@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_26_auto_apply_39_animated_luma_split_mattes",
+  "file_name": "ae_26_auto_apply_39_animated_luma_split_mattes.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_26_auto_apply_39_animated_luma_split_mattes.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_26_auto_apply_39_animated_luma_split_mattes.jsx`（严格 ES3/ES5）：自动导入 39_ 动态分屏遮罩（matte_*.mp4）或柔羽化景深遮罩（depthmatte_*.png）铺设于选中目标层正上方并绑定 Luma Track Matte（兼容 AE 2023+ setTrackMatte 与经典 trackMatteType），同时选中双层时自动互补反相直接形成无接缝分屏。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) importing category 39_ animated grayscale split-mattes or soft depth mattes above selected footage layers and binding Luma Track Mattes (supporting both modern setTrackMatte and legacy APIs), with automatic complementary inversion when two split layers are selected.",
+  "ai_director_notes_zh": "亮点在于双图层智能分屏：在合成中同时选中镜头 A 与镜头 B 后运行本脚本并选 39_/matte_01 对角利刃分屏，第二层自动切换为互补反相 LUMA_INVERTED，一秒拼出严丝合缝的动态对角双分屏。",
+  "when_to_use_zh": "需要给单层做几何遮罩揭幕、移轴焦点带虚化或给双层画面一键制作动态分屏对比时运行。",
+  "avoid_when_zh": "选择遮罩文件时请注意匹配当前合成横竖屏比例（9x16 或 16x9），防止遮罩画面裁切掉边缘几何动效。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["动态分屏", "无损轨道遮罩", "智能反相", "工程提效"],
+  "scene_tags": [
+    "对角分屏",
+    "三栏手风琴",
+    "移轴景深带",
+    "AE轨道蒙版",
+    "After Effects",
+    "ExtendScript",
+    "39_动态分屏遮罩",
+    "Luma Track Matte",
+    "互补双屏",
+    "轨道蒙版",
+    "animated split matte",
+    "category 39 companion",
+    "auto mask bind"
+  ],
+  "genre_fit": ["商业对比", "漫画分镜", "短剧叙事", "视觉包装"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_26_auto_apply_39_animated_luma_split_mattes.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4231,
+    "line_count": 96,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库",
+    "functions": ["scaleToCompCover", "bindLumaTrackMatte", "applyAnimatedLumaMattes"]
+  }
+}

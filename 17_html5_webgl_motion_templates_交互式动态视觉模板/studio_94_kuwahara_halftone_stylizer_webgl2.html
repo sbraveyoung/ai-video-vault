@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 94 · WebGL2 油画/网点/蓝晒风格化滤镜实验室 · Kuwahara & Halftone Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07090f;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#101625;border-bottom:1px solid #24334b;flex-wrap:wrap;gap:7px}
+header h1{font-size:14px;color:#c084fc}
+.bar{display:flex;gap:6px;flex-wrap:wrap}
+button,select,input{background:#182235;color:#e6eef8;border:1px solid #2d3f5e;border-radius:6px;padding:5px 9px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#c084fc}
+button.primary{background:#9333ea;border-color:#c084fc;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:288px 1fr;flex:1}
+.side{padding:11px;border-right:1px solid #24334b;background:#0c111e;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#94a3b8;margin-bottom:8px}
+.val{color:#d8b4fe;font-family:monospace;float:right}
+.drop{border:1px dashed #3b4f73;border-radius:7px;padding:9px;text-align:center;font-size:11px;color:#94a3b8;margin-bottom:9px;cursor:pointer;background:#0e1526}
+canvas{border:1px solid #263654;border-radius:8px;max-width:100%;max-height:76vh;background:#000}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 94 · WebGL2 风格化滤镜实验室 (Kuwahara 油画 · CMYK 网点 · 蓝晒 · 蓝图 · 热成像)</h1>
+  <div class="bar">
+    <button id="pOil">印象油画</button>
+    <button id="pCmyk">复古印刷</button>
+    <button id="pBlue">霓虹蓝图</button>
+    <button id="btnReset">恢复示例景图</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnRec" class="primary">录制 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <div class="drop" id="dropZone">点击或拖拽本地 PNG / JPG 到此处<input id="fileIn" type="file" accept="image/*" style="display:none"></div>
+    <label>风格化内核 Shader Mode
+      <select id="mode">
+        <option value="0">0 · Kuwahara 油画笔触</option>
+        <option value="1">1 · CMYK 印刷半调网点</option>
+        <option value="2">2 · Cyanotype 蓝晒古印</option>
+        <option value="3">3 · Sobel 霓虹工程蓝图</option>
+        <option value="4">4 · Thermal 热成像伪彩</option>
+      </select>
+    </label>
+    <label>笔触/网点尺寸 Scale <span class="val" id="vScale">4.0</span><input id="scale" type="range" min="1.5" max="8.0" step="0.5" value="4.0"></label>
+    <label>边缘/强度 Intensity <span class="val" id="vStr">1.15</span><input id="str" type="range" min="0.2" max="2.4" step="0.05" value="1.15"></label>
+    <label>饱和度 Saturation <span class="val" id="vSat">1.15</span><input id="sat" type="range" min="0" max="2.0" step="0.05" value="1.15"></label>
+    <label>颗粒纸纹 Grain <span class="val" id="vGrn">0.12</span><input id="grn" type="range" min="0" max="0.45" step="0.01" value="0.12"></label>
+    <label>原图对比分屏 Split <span class="val" id="vSpl">100%</span><input id="spl" type="range" min="0" max="1" step="0.01" value="1.0"></label>
+    <label>动态微呼吸 Animate
+      <select id="anim"><option value="1">开启 (录 WebM)</option><option value="0">静止精修 (PNG)</option></select>
+    </label>
+  </aside>
+  <section class="stage"><canvas id="glc" width="960" height="540"></canvas></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("glc"), gl = canvas.getContext("webgl2", { preserveDrawingBuffer:true });
+
+const VS = `#version 300 es
+in vec2 aPos; out vec2 vUv; void main(){ vUv=aPos*0.5+0.5; gl_Position=vec4(aPos,0,1); }`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec2 vUv; out vec4 outColor;
+uniform sampler2D uTex; uniform vec2 uRes; uniform int uMode; uniform float uScale, uStr, uSat, uGrn, uSpl, uTime;
+float luma(vec3 c){ return dot(c,vec3(0.299,0.587,0.114)); }
+float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+
+vec3 kuwahara(vec2 uv, vec2 px, int rad){
+  vec3 m[4], s[4]; for(int i=0;i<4;i++){ m[i]=vec3(0); s[i]=vec3(0); }
+  float n = float((rad+1)*(rad+1));
+  for(int j=-rad;j<=0;j++) for(int i=-rad;i<=0;i++){ vec3 c=texture(uTex,uv+vec2(i,j)*px).rgb; m[0]+=c; s[0]+=c*c; }
+  for(int j=-rad;j<=0;j++) for(int i=0;i<=rad;i++){ vec3 c=texture(uTex,uv+vec2(i,j)*px).rgb; m[1]+=c; s[1]+=c*c; }
+  for(int j=0;j<=rad;j++)  for(int i=0;i<=rad;i++){ vec3 c=texture(uTex,uv+vec2(i,j)*px).rgb; m[2]+=c; s[2]+=c*c; }
+  for(int j=0;j<=rad;j++)  for(int i=-rad;i<=0;i++){ vec3 c=texture(uTex,uv+vec2(i,j)*px).rgb; m[3]+=c; s[3]+=c*c; }
+  float mv=1e9; vec3 best=vec3(0);
+  for(int k=0;k<4;k++){ m[k]/=n; vec3 v=abs(s[k]/n-m[k]*m[k]); float sc=v.r+v.g+v.b; if(sc<mv){ mv=sc; best=m[k]; } }
+  return best;
+}
+float hDot(vec2 p, float a, float f, float v){
+  vec2 rp=mat2(cos(a),-sin(a),sin(a),cos(a))*p*f; float r=sqrt(clamp(v,0.0,1.0))*0.56;
+  return smoothstep(r+0.06,r-0.06,length(fract(rp)-0.5));
+}
+vec3 ironbow(float t){
+  vec3 a=vec3(0.04,0.02,0.16), b=vec3(0.45,0.05,0.52), c=vec3(0.92,0.28,0.12), d=vec3(1.0,0.94,0.45);
+  return t<0.33?mix(a,b,t/0.33):t<0.66?mix(b,c,(t-0.33)/0.33):mix(c,d,(t-0.66)/0.34);
+}
+void main(){
+  vec2 uv=vec2(vUv.x,1.0-vUv.y), px=1.0/uRes; vec3 orig=texture(uTex,uv).rgb, o=orig;
+  if(uMode==0){
+    o = pow(max(kuwahara(uv, px*(0.85+0.15*sin(uTime)), int(clamp(round(uScale),1.0,5.0))),0.0), vec3(1.0/max(0.4,uStr*0.9)));
+  } else if(uMode==1){
+    float f=max(25.0,190.0/uScale); vec2 p=uv*vec2(uRes.x/uRes.y,1.0);
+    vec3 cmy=1.0-orig; float k=min(cmy.r,min(cmy.g,cmy.b))*0.72; vec3 cp=(cmy-k)/max(0.01,1.0-k);
+    o = vec3(0.96,0.94,0.89)*(1.0-vec3(hDot(p,0.26,f,cp.r*uStr),hDot(p,1.31,f,cp.g*uStr),hDot(p,0.0,f,cp.b*uStr))*0.85)*(1.0-hDot(p,0.78,f,k*uStr)*0.88);
+  } else if(uMode==2){
+    float l=clamp(pow(luma(orig),1.15/max(0.3,uStr)),0.0,1.0);
+    o = (l<0.5?mix(vec3(0.03,0.11,0.26),vec3(0.11,0.36,0.58),l*2.0):mix(vec3(0.11,0.36,0.58),vec3(0.91,0.95,0.97),(l-0.5)*2.0))+(h21(floor(uv*uRes*0.5))-0.5)*0.08;
+  } else if(uMode==3){
+    float tl=luma(texture(uTex,uv+vec2(-1,-1)*px).rgb), tc=luma(texture(uTex,uv+vec2(0,-1)*px).rgb), tr=luma(texture(uTex,uv+vec2(1,-1)*px).rgb);
+    float ml=luma(texture(uTex,uv+vec2(-1,0)*px).rgb), mr=luma(texture(uTex,uv+vec2(1,0)*px).rgb);
+    float bl=luma(texture(uTex,uv+vec2(-1,1)*px).rgb), bc=luma(texture(uTex,uv+vec2(0,1)*px).rgb), br=luma(texture(uTex,uv+vec2(1,1)*px).rgb);
+    float e=clamp(length(vec2(-tl-2.0*ml-bl+tr+2.0*mr+br,-tl-2.0*tc-tr+bl+2.0*bc+br))*uStr*2.1,0.0,1.0);
+    vec2 g=abs(fract(uv*vec2(24.0,14.0))-0.5);
+    o = vec3(0.02,0.08,0.18) + smoothstep(0.49,0.46,max(g.x,g.y))*0.08 + mix(vec3(0.08,0.78,1.0),vec3(0.95,0.32,0.98),uv.x)*e*(0.92+0.08*sin(uv.y*uRes.y*0.8+uTime*3.0));
+  } else { o = ironbow(clamp(luma(orig)*uStr,0.0,1.0)); }
+  o = clamp(mix(vec3(luma(o)),o,uSat) + (h21(uv*uRes+vec2(uTime*17.0,3.1))-0.5)*uGrn, 0.0, 1.0);
+  if(vUv.x>uSpl) o=orig; if(abs(vUv.x-uSpl)<0.002 && uSpl>0.01 && uSpl<0.99) o=vec3(1.0);
+  outColor = vec4(o,1.0);
+}`;
+
+let prog=null, tex=null, loc={}, startT=performance.now(), rec=null, chunks=[];
+
+function makePlate() {
+  const c = document.createElement("canvas"); c.width = 960; c.height = 540; const g = c.getContext("2d");
+  const sky = g.createLinearGradient(0,0,0,340); sky.addColorStop(0,"#101b3d"); sky.addColorStop(0.55,"#c2410c"); sky.addColorStop(1,"#fbbf24");
+  g.fillStyle = sky; g.fillRect(0,0,960,540);
+  const sun = g.createRadialGradient(640,210,10,640,210,155); sun.addColorStop(0,"#fffbeb"); sun.addColorStop(0.35,"#fde047"); sun.addColorStop(1,"rgba(251,146,60,0)");
+  g.fillStyle = sun; g.beginPath(); g.arc(640,210,155,0,6.2832); g.fill();
+  [[335,95,0.006,"#312e81",0.7],[365,78,0.009,"#1e1b4b",2.1]].forEach(([yb,amp,f,col,ph]) => {
+    g.fillStyle = col; g.beginPath(); g.moveTo(0,540);
+    for (let x=0;x<=960;x+=12) g.lineTo(x, yb - Math.abs(Math.sin(x*f+ph))*amp - Math.cos(x*f*2.3)*amp*0.25);
+    g.lineTo(960,540); g.closePath(); g.fill();
+  });
+  const wat = g.createLinearGradient(0,355,0,540); wat.addColorStop(0,"#1e293b"); wat.addColorStop(1,"#090d1a");
+  g.fillStyle = wat; g.fillRect(0,355,960,185);
+  for (let i=0;i<22;i++){ const w=Math.max(12,175-i*6); g.fillStyle=`rgba(253,224,71,${0.55-i*0.02})`; g.fillRect(640-w/2+Math.sin(i*1.4)*14,362+i*7.5,w,3); }
+  [[110,210,68,175,"#38bdf8"],[195,250,52,135,"#f43f5e"],[265,285,44,100,"#a78bfa"]].forEach(([x,y,w,h,col])=>{
+    g.fillStyle="#0f172a"; g.fillRect(x,y,w,h); g.strokeStyle=col; g.lineWidth=2.5; g.strokeRect(x,y,w,h); g.fillStyle=col; g.fillRect(x+8,y+14,w-16,4);
+  });
+  return c;
+}
+
+function uploadSource(src) {
+  if (!gl) return;
+  if (!tex) tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+}
+
+function initGL() {
+  if (!gl) return;
+  const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
+  prog = gl.createProgram(); gl.attachShader(prog, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(prog, "aPos"); gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+  ["uRes","uMode","uScale","uStr","uSat","uGrn","uSpl","uTime"].forEach(n => loc[n] = gl.getUniformLocation(prog, n));
+  uploadSource(makePlate());
+}
+
+function render(now) {
+  $("vScale").textContent=(+$("scale").value).toFixed(1); $("vStr").textContent=(+$("str").value).toFixed(2);
+  $("vSat").textContent=(+$("sat").value).toFixed(2); $("vGrn").textContent=(+$("grn").value).toFixed(2); $("vSpl").textContent=Math.round(+$("spl").value*100)+"%";
+  if (gl && prog && tex) {
+    gl.viewport(0,0,canvas.width,canvas.height); gl.useProgram(prog);
+    gl.uniform2f(loc.uRes, canvas.width, canvas.height); gl.uniform1i(loc.uMode, +$("mode").value);
+    gl.uniform1f(loc.uScale, +$("scale").value); gl.uniform1f(loc.uStr, +$("str").value); gl.uniform1f(loc.uSat, +$("sat").value);
+    gl.uniform1f(loc.uGrn, +$("grn").value); gl.uniform1f(loc.uSpl, +$("spl").value);
+    gl.uniform1f(loc.uTime, $("anim").value==="1" ? (now-startT)*0.001 : 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+  }
+  requestAnimationFrame(render);
+}
+
+function loadFile(f) {
+  if (!f) return; const img = new Image();
+  img.onload = () => { const ar=img.width/img.height; canvas.width=ar>=1?960:Math.round(720*ar); canvas.height=ar>=1?Math.round(960/ar):720; uploadSource(img); };
+  img.src = URL.createObjectURL(f);
+}
+$("dropZone").onclick = () => $("fileIn").click(); $("fileIn").onchange = (e) => loadFile(e.target.files[0]);
+$("dropZone").ondragover = (e) => e.preventDefault(); $("dropZone").ondrop = (e) => { e.preventDefault(); loadFile(e.dataTransfer.files[0]); };
+$("btnReset").onclick = () => { canvas.width=960; canvas.height=540; uploadSource(makePlate()); };
+$("pOil").onclick  = () => { $("mode").value="0"; $("scale").value=4.5; $("str").value=1.2; $("sat").value=1.35; $("grn").value=0.08; };
+$("pCmyk").onclick = () => { $("mode").value="1"; $("scale").value=3.0; $("str").value=1.1; $("sat").value=1.05; $("grn").value=0.14; };
+$("pBlue").onclick = () => { $("mode").value="3"; $("scale").value=2.0; $("str").value=1.45; $("sat").value=1.2; $("grn").value=0.06; };
+$("btnPng").onclick = () => { const a=document.createElement("a"); a.href=canvas.toDataURL("image/png"); a.download=`studio94_mode${$("mode").value}.png`; a.click(); };
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  chunks = [];
+  const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+  rec = new MediaRecorder(canvas.captureStream(60), { mimeType:mime, videoBitsPerSecond:10000000 });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => { const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(chunks,{type:"video/webm"})); a.download=`studio94_mode${$("mode").value}.webm`; a.click(); $("btnRec").textContent="录制 WebM"; };
+  rec.start(); $("btnRec").textContent = "停止录制 WebM";
+};
+initGL(); requestAnimationFrame(render);
+</script>
+</body>
+</html>

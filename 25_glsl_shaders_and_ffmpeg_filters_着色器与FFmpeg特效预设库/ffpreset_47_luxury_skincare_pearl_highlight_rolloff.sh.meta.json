@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_47",
+  "file_name": "ffpreset_47_luxury_skincare_pearl_highlight_rolloff.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_47_luxury_skincare_pearl_highlight_rolloff.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「奢品高调珍珠高光柔滑滚降」（ffpreset_47_luxury_skincare_pearl_highlight_rolloff.sh）：高端美妆器物与静物微距成片调色：柔化刺眼高光肩部进入乳白珍珠质感，双阶段丝雾柔光与玫瑰香槟微晕同步保留玻璃水滴锐度。 用法：`./ffpreset_47_luxury_skincare_pearl_highlight_rolloff.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Luxury Skincare Pearl Highlight Roll-Off' (ffpreset_47_luxury_skincare_pearl_highlight_rolloff.sh): High-key luxury product finishing grade rolling off harsh highlights into creamy pearl shimmer via dual-stage silk softlight and champagne screen glow. Usage: ./ffpreset_47_luxury_skincare_pearl_highlight_rolloff.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, format, split, curves, colorbalance, blend, gblur, eq, unsharp, setparams），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, PEARL_OPACITY, SILK_SIGMA, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「奢品高调珍珠高光柔滑滚降」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["纯净奢雅", "珍珠光泽", "命令行滤镜", "高调美学"],
+  "scene_tags": ["瓶器微距", "水珠光影", "高奢TVC", "奢品调色", "珍珠高光", "高调柔光", "静物微距", "luxury-grade", "pearl-highlight", "soft-rolloff", "commercial-polish"],
+  "genre_fit": ["商业广告", "美妆静物", "品牌宣传"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_47_luxury_skincare_pearl_highlight_rolloff.sh' input.mp4 output.mp4  # ./ffpreset_47_luxury_skincare_pearl_highlight_rolloff.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2404,
+    "line_count": 47,
+    "description": "Luxury Skincare Pearl Highlight Roll-Off (奢品高调珍珠高光柔滑滚降)",
+    "cli_usage": "./ffpreset_47_luxury_skincare_pearl_highlight_rolloff.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "PEARL_OPACITY", "SILK_SIGMA", "CRF"],
+    "ffmpeg_filters": ["scale", "format", "split", "curves", "colorbalance", "blend", "gblur", "eq", "unsharp", "setparams"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_55_vintageindigocyanotype_9x16_png_2b54",
+  "file_name": "tex_55_复古靛蓝蓝晒水彩洗色_VintageIndigoCyanotype_9x16.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_55_复古靛蓝蓝晒水彩洗色_VintageIndigoCyanotype_9x16.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "material_surface_texture",
+  "asset_type": "image_texture",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）无缝高清 PNG「复古靛蓝蓝晒水彩洗色」，推荐合成模式 multiply_blend，实测平均亮度 0.50，主色调 #284888, #5878A8, #7898B8。",
+  "summary_en": "1080x1920 (9:16) seamless PNG texture/matte (Vintage Indigo Cyanotype); recommended compositing mode: multiply_blend, measured mean luma 0.50.",
+  "ai_director_notes_zh": "分辨率 1080x1920（9:16），无透明通道（RGB），通过 multiply_blend 混合接入时间线；支持 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "适合以正片叠底（Multiply）模式为标题卡、画卷或主体镜头叠加「复古靛蓝蓝晒水彩洗色」真实纸面/染洗肌理。",
+  "avoid_when_zh": "极暗夜景镜头叠加正片叠底会进一步压暗暗部，建议夜景改用 overlay 且不透明度 <= 0.25。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "texture_overlay",
+  "mood_tags": ["复古", "艺术感", "深邃", "诗意"],
+  "scene_tags": ["蓝晒摄影", "美术馆视觉", "回忆闪回"],
+  "genre_fit": ["文化纪录片", "文艺Vlog", "微电影"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "multiply_blend",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -loop 1 -i '10_textures_and_mattes_质感底纹与遮罩/tex_55_复古靛蓝蓝晒水彩洗色_VintageIndigoCyanotype_9x16.png' -filter_complex \"[1:v]scale=iw:ih[ov];[0:v][ov]blend=all_mode=multiply:all_opacity=0.35:shortest=1\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2625188,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#284888", "#5878A8", "#7898B8", "#98A8C8"],
+    "mean_luma": 0.4982
+  }
+}

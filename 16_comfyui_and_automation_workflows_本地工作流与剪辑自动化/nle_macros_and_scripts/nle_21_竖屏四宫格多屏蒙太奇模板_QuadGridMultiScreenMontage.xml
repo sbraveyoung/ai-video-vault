@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080x1920p30" frameDuration="100/3000s" width="1080" height="1920" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="broll_01_日照金山云海流光空镜_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r3" name="broll_02_迷雾森林丁达尔晨光鸟鸣_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_02_迷雾森林丁达尔晨光鸟鸣_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r4" name="broll_03_蔚蓝海岸悬崖白浪海风_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_03_蔚蓝海岸悬崖白浪海风_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r5" name="broll_04_深山飞瀑碧潭流雾溪声_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_04_深山飞瀑碧潭流雾溪声_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r6" name="rig_01_竖屏上下双拼霓虹流光框_Vert2PanelNeonSplit_9x16_4s.mp4" start="0s" duration="12000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_01_竖屏上下双拼霓虹流光框_Vert2PanelNeonSplit_9x16_4s.mp4"/>
+    </asset>
+    <asset id="r7" name="drum_04_潮流街舞硬核鼓组_StreetTrapPunch_130bpm_8bar.wav" start="0s" duration="45000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_04_潮流街舞硬核鼓组_StreetTrapPunch_130bpm_8bar.wav"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="NLE_21_QuadGridMultiScreenMontage">
+      <project name="NLE_21_竖屏四宫格多屏蒙太奇模板_9x16">
+        <sequence format="r1" duration="60000/3000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <gap name="QuadGrid_Canvas_20s" offset="0s" duration="60000/3000s" start="0s">
+              <marker start="0s" duration="100/3000s" value="QUAD_PANEL_1_ENTER"/>
+              <marker start="6000/3000s" duration="100/3000s" value="QUAD_PANEL_2_ENTER"/>
+              <marker start="12000/3000s" duration="100/3000s" value="QUAD_PANEL_3_ENTER"/>
+              <marker start="18000/3000s" duration="100/3000s" value="QUAD_PANEL_4_ALL_ACTIVE"/>
+              <asset-clip name="Quad_TopLeft_Slot1" ref="r2" lane="1" offset="0s" duration="60000/3000s" start="0s" role="video.quad1">
+                <adjust-transform position="-25 25" scale="0.48 0.48"/>
+              </asset-clip>
+              <asset-clip name="Quad_TopRight_Slot2" ref="r3" lane="2" offset="6000/3000s" duration="54000/3000s" start="0s" role="video.quad2">
+                <adjust-transform position="25 25" scale="0.48 0.48"/>
+              </asset-clip>
+              <asset-clip name="Quad_BottomLeft_Slot3" ref="r4" lane="3" offset="12000/3000s" duration="48000/3000s" start="0s" role="video.quad3">
+                <adjust-transform position="-25 -25" scale="0.48 0.48"/>
+              </asset-clip>
+              <asset-clip name="Quad_BottomRight_Slot4" ref="r5" lane="4" offset="18000/3000s" duration="42000/3000s" start="0s" role="video.quad4">
+                <adjust-transform position="25 -25" scale="0.48 0.48"/>
+              </asset-clip>
+              <asset-clip name="Multiscreen_NeonRigFrame_Overlay" ref="r6" lane="5" offset="18000/3000s" duration="12000/3000s" start="0s" role="video.frame">
+                <adjust-blend mode="screen" amount="0.92"/>
+              </asset-clip>
+              <asset-clip name="Montage_130BPM_BeatBed" ref="r7" lane="-1" offset="0s" duration="45000/3000s" start="0s" role="music">
+                <adjust-volume amount="-13dB"/>
+              </asset-clip>
+            </gap>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

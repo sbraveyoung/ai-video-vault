@@ -1,0 +1,57 @@
+{
+  "preset_id": "preset_28",
+  "slug": "tech_terminal_mono",
+  "title": "科技极客终端等宽字幕（16:9 横屏）",
+  "title_en": "Tech Geek Terminal Monospace Console Subtitle (16:9)",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "typography": {
+    "font_primary": "Hiragino Sans GB",
+    "font_fallbacks": [
+      "Menlo",
+      "STHeiti Medium",
+      "Courier New"
+    ],
+    "font_size_px": 46,
+    "sub_font_size_px": 32,
+    "bold": true,
+    "letter_spacing_px": 3
+  },
+  "colors": {
+    "primary_hex": "#5FFFB0",
+    "secondary_hex": "#38E8FF",
+    "outline_hex": "#081312",
+    "shadow_hex": "#071416CC"
+  },
+  "layout": {
+    "border_style": "opaque_box",
+    "outline_px": 10,
+    "shadow_px": 0,
+    "ass_alignment": 2,
+    "safe_margins_px": {
+      "left": 110,
+      "right": 110,
+      "bottom": 78,
+      "sub_bottom": 36
+    }
+  },
+  "animation_tags": [
+    "\\fad(80,100)",
+    "\\blur1.5->0",
+    "terminal_console_box"
+  ],
+  "kinetic_ass_override": "{\\fad(80,100)\\blur1.5\\t(0,140,\\blur0)}",
+  "recommended_genres": [
+    "硬核科技",
+    "开源教程",
+    "AI评测",
+    "极客解说"
+  ],
+  "companion_files": {
+    "ass": "preset_28_科技极客终端等宽_16x9.ass"
+  },
+  "usage_zh": "适配硬核编程演示、AI 模型评测与技术架构横屏视频，荧光青绿终端配色配深黑半透指令底盒，代码与中文混排清晰锐利。",
+  "usage_en": "Crafted for 16:9 developer demos and AI benchmarks with phosphor-green terminal console boxes and crisp blur-snap entry."
+}

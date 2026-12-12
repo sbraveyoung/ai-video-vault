@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_74",
+  "file_name": "studio_74_camera_curve_bezier_designer.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_74_camera_curve_bezier_designer.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D 交互式视觉工作室《Studio 74 · 60fps 运镜曲线与手持抖动设计器 · Camera Curve Studio》：60fps 运镜曲线与手持抖动可视化设计台，实时导出 32_ camcurve_*.json 关键帧及 FFmpeg zoompan/rotate 滤镜表达式。",
+  "summary_en": "Zero-CDN offline Canvas 2D interactive studio (Studio 74 · 60fps 运镜曲线与手持抖动设计器 · Camera Curve Studio): Interactive 60fps camera zoom/pan/roll/shake curve studio exporting 32_ camcurve_*.json, FFmpeg zoompan expressions, PNG and WebM.",
+  "ai_director_notes_zh": "内置 12 个调参控件与 9 个操作按钮（如：手持呼吸, 推进变焦, 甩镜急停, 重击震荡, ⏸ 暂停, 录制 WebM），支持 32_ Camera Curve JSON, FFmpeg zoompan Expression, WebM Video (MediaRecorder), PNG Snapshot。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 74 · 60fps 运镜曲线与手持抖动设计器 · Camera Curve Studio」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["动感运镜", "交互实时渲染", "零CDN离线"],
+  "scene_tags": ["运镜曲线", "手持抖动", "镜头语言"],
+  "genre_fit": ["AI短剧", "纪录片", "品牌TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_74_camera_curve_bezier_designer.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 14395,
+    "line_count": 268,
+    "html_title": "Studio 74 · 60fps 运镜曲线与手持抖动设计器 · Camera Curve Studio",
+    "render_engine": "Canvas 2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 12,
+    "button_count": 9,
+    "sample_buttons": ["手持呼吸", "推进变焦", "甩镜急停", "重击震荡", "⏸ 暂停", "录制 WebM", "导出 PNG", "导出 camcurve.json", "复制表达式"],
+    "export_capabilities": ["32_ Camera Curve JSON", "FFmpeg zoompan Expression", "WebM Video (MediaRecorder)", "PNG Snapshot"]
+  }
+}

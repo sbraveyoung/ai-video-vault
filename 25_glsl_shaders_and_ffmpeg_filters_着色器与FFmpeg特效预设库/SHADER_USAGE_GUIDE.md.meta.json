@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_usage_guide_md_8360",
+  "file_name": "SHADER_USAGE_GUIDE.md",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/SHADER_USAGE_GUIDE.md",
+  "category": "25_glsl_shaders_and_ffmpeg_filters",
+  "subcategory": "documentation_md",
+  "asset_type": "documentation",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL 着色器与 FFmpeg 滤镜库使用指南《GLSL ES 3.00 Fragment Shaders & FFmpeg Filter Recipes — Usage Guide》，涵盖 13 个章节与完整集成范例。",
+  "summary_en": "GLSL shader & FFmpeg filter preset usage guide (GLSL ES 3.00 Fragment Shaders & FFmpeg Filter Recipes — Usage Guide), 13 sections.",
+  "ai_director_notes_zh": "核心章节：GLSL ES 3.00 Fragment Shaders & FFmpeg Filter Recipes — Usage Guide / 1. 统一 Uniform 接口规范（GLSL ES 3.00） / version 300 es / 1.1 WebGL2 最小全屏顶点着色器（配合任意 `shader_XX.glsl`） / version 300 es / 1.2 Shadertoy 一键兼容映射。详细说明标准 Uniform 约定、OBS/WebGL2 加载方式及 macOS FFmpeg 参数调优。",
+  "when_to_use_zh": "首次接入 25_ 目录下的 `.glsl` 着色器或批量编排 `.sh` 滤镜链时查阅。",
+  "avoid_when_zh": "纯文档说明文件，不可直接作为着色器或脚本执行。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["命令行滤镜"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Shader & FFmpeg recipe manual (25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/SHADER_USAGE_GUIDE.md); inspect via: head -n 80 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/SHADER_USAGE_GUIDE.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6795,
+    "line_count": 104,
+    "char_count": 4743,
+    "heading_count": 13,
+    "title": "GLSL ES 3.00 Fragment Shaders & FFmpeg Filter Recipes — Usage Guide",
+    "top_headings": [
+      "GLSL ES 3.00 Fragment Shaders & FFmpeg Filter Recipes — Usage Guide",
+      "1. 统一 Uniform 接口规范（GLSL ES 3.00）",
+      "version 300 es",
+      "1.1 WebGL2 最小全屏顶点着色器（配合任意 `shader_XX.glsl`）",
+      "version 300 es",
+      "1.2 Shadertoy 一键兼容映射",
+      "define u_time iTime",
+      "define u_resolution iResolution.xy"
+    ],
+    "table_rows": 32,
+    "code_blocks": 4
+  }
+}

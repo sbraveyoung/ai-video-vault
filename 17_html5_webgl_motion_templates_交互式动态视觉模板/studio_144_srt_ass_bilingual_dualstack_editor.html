@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 144 · 中英双语双层字幕时轴编辑器与安全区预览台 (.ass / .srt) · SRT/ASS Bilingual Dual-Stack Editor</title>
+<style>
+:root{--bg:#060810;--pn:#101423;--cd:#0b0f1b;--ln:#232c46;--tx:#edf1fb;--mt:#8895b7;--ac:#38bdf8;--gd:#facc15;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:48px;padding:0 12px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(250,204,21,.15);color:#fde047;border:1px solid rgba(250,204,21,.45)}
+.btns{display:flex;gap:6px}
+button,label.btn{background:#182036;color:var(--tx);border:1px solid #2e3b5f;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center}
+button:hover,label.btn:hover{border-color:var(--ac);background:#222e4d}
+button.pri{background:linear-gradient(135deg,#0284c7,#4f46e5);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:360px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:9px;display:flex;flex-direction:column;gap:7px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.card h3{font-size:11px;color:var(--ac);display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pre button{font-size:11px;padding:5px}
+.row{display:grid;grid-template-columns:84px 1fr 42px;align-items:center;gap:5px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input{width:100%;accent-color:var(--ac)}
+select,input[type=text],input[type=number]{background:#141b2e;color:var(--tx);border:1px solid #2b385a;border-radius:5px;padding:4px 5px;font-size:12px}
+.cl{display:flex;flex-direction:column;gap:5px;max-height:215px;overflow-y:auto}
+.cue{background:#12182b;border:1px solid #232d4a;border-radius:6px;padding:5px;display:flex;flex-direction:column;gap:4px}
+.cue.on{border-color:var(--gd)}.ct{display:grid;grid-template-columns:22px 1fr 1fr 22px;gap:4px;align-items:center;font-size:11px}
+.stage{display:flex;flex-direction:column;padding:9px;gap:7px;min-width:0;min-height:0}
+.vp{flex:1;background:#05070e;border:1px solid var(--ln);border-radius:9px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:5px}
+.bar{display:flex;align-items:center;gap:8px;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 144 · 中英双语双层字幕时轴编辑器与安全区预览台</span><span class="tag">ZH_Main + EN_Sub · .ASS / .SRT</span></div>
+  <div class="btns">
+    <label class="btn">📂 导入 .srt<input id="srtIn" type="file" accept=".srt,.txt" hidden></label>
+    <button id="btnPlay" class="pri">▶ 播放预演</button>
+    <button id="btnAss" class="ok">⬇ 导出 .ass</button>
+    <button id="btnSrt">⬇ 导出 .srt</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>双语预设 <span>PRESETS</span></h3><div class="pre">
+      <button data-p="cinema">院线黑金双语</button><button data-p="douyin">抖音高对比黄白</button>
+      <button data-p="doc">纪录片极简白灰</button><button data-p="cyber">赛博青粉霓虹</button>
+    </div></div>
+    <div class="card"><h3>安全区与排印 <span>SAFE ZONE</span></h3>
+      <div class="row"><label>画幅</label><select id="asp"><option value="9:16">9:16 竖屏 (1080×1920)</option><option value="16:9">16:9 横屏 (1920×1080)</option></select><span>RES</span></div>
+      <div class="row"><label>避让线</label><select id="sf"><option value="1">开启红线安全区</option><option value="0">隐藏辅助线</option></select><span>SAFE</span></div>
+      <div class="row"><label>中字号</label><input id="zs" type="range" min="36" max="88" step="2" value="58"><span id="vZ">58</span></div>
+      <div class="row"><label>英字号</label><input id="es" type="range" min="22" max="54" step="2" value="32"><span id="vE">32</span></div>
+      <div class="row"><label>底边距</label><input id="mv" type="range" min="60" max="520" step="10" value="340"><span id="vM">340</span></div>
+      <div class="row"><label>中/英色</label><div style="display:flex;gap:5px"><input id="zc" type="color" value="#ffffff"><input id="ec" type="color" value="#facc15"></div><span>COL</span></div>
+      <div class="row"><label>底条透</label><input id="bo" type="range" min="0" max="0.85" step="0.05" value="0.45"><span id="vB">0.45</span></div>
+      <div class="row"><label>时移</label><div style="display:flex;gap:4px"><button id="sM">-200ms</button><button id="sP">+200ms</button></div><span>SYNC</span></div>
+    </div>
+    <div class="card"><h3>字幕条 <span>CUES</span></h3><div id="cl" class="cl"></div><button id="add">+ 新增双语字幕</button></div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv" width="540" height="960"></canvas></div>
+    <div class="bar"><span id="tt" style="color:var(--gd)">01.20s</span><input id="sc" type="range" min="0" max="12" step="0.05" value="1.2" style="flex:1"><span id="st" style="color:var(--ok)">READY</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+const PRE={
+  cinema:{asp:'16:9',zs:62,es:34,mv:90,zc:'#f8fafc',ec:'#facc15',bo:.35},
+  douyin:{asp:'9:16',zs:64,es:32,mv:380,zc:'#fde047',ec:'#e2e8f0',bo:.55},
+  doc:{asp:'16:9',zs:52,es:28,mv:80,zc:'#ffffff',ec:'#cbd5e1',bo:.25},
+  cyber:{asp:'9:16',zs:60,es:32,mv:360,zc:'#22d3ee',ec:'#f472b6',bo:.65}
+};
+let cues=[
+  {s:.4,e:3.6,zh:'在三秒之内抓住观众的注意力',en:'Capture viewer attention within three seconds.'},
+  {s:3.8,e:7.6,zh:'每一帧光影与节奏都经过精确校准',en:'Every light beam and cut point is precision-calibrated.'},
+  {s:7.8,e:11.6,zh:'一键导出双轨规范 ASS 与 SRT 字幕',en:'Export dual-track ASS and SRT subtitles offline.'}
+],play=false,curT=1.2,lt=0;
+const tot=()=>Math.max(8,...cues.map(c=>c.e+.5));
+const hAss=h=>{const x=h.replace('#','');return `&H00${x.slice(4,6)}${x.slice(2,4)}${x.slice(0,2)}`.toUpperCase();};
+const p2=n=>String(n).padStart(2,'0');
+const fAss=s=>`${Math.floor(s/3600)}:${p2(Math.floor((s%3600)/60))}:${p2(Math.floor(s%60))}.${p2(Math.floor((s%1)*100))}`;
+const fSrt=s=>`${p2(Math.floor(s/3600))}:${p2(Math.floor((s%3600)/60))}:${p2(Math.floor(s%60))},${String(Math.round((s%1)*1e3)).padStart(3,'0')}`;
+function ui(){
+  const w=$('cl');w.innerHTML='';
+  cues.forEach((c,i)=>{
+    const d=document.createElement('div');d.className='cue'+(curT>=c.s&&curT<=c.e?' on':'');
+    d.innerHTML=`<div class="ct"><span style="color:var(--gd)">#${i+1}</span><input type="number" step=".1" value="${c.s.toFixed(1)}" data-f="s" data-i="${i}"><input type="number" step=".1" value="${c.e.toFixed(1)}" data-f="e" data-i="${i}"><button data-d="${i}" style="padding:1px 4px">×</button></div><input type="text" value="${c.zh.replace(/"/g,'&quot;')}" data-f="zh" data-i="${i}"><input type="text" value="${c.en.replace(/"/g,'&quot;')}" data-f="en" data-i="${i}">`;
+    w.appendChild(d);
+  });
+  w.querySelectorAll('input').forEach(x=>x.oninput=()=>{const i=+x.dataset.i,f=x.dataset.f;cues[i][f]=(f==='s'||f==='e')?Math.max(0,+x.value):x.value;$('sc').max=tot().toFixed(1);draw();});
+  w.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(cues.length>1){cues.splice(+b.dataset.d,1);ui();draw();}});
+}
+function draw(){
+  const v=$('asp').value==='9:16',W=v?540:960,H=v?960:540;cv.width=W;cv.height=H;
+  const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#0f1b33');g.addColorStop(.55,'#1e293b');g.addColorStop(1,'#090d16');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='rgba(255,255,255,.06)';ctx.beginPath();ctx.moveTo(W/3,0);ctx.lineTo(W/3,H);ctx.moveTo(W*2/3,0);ctx.lineTo(W*2/3,H);ctx.moveTo(0,H/3);ctx.lineTo(W,H/3);ctx.moveTo(0,H*2/3);ctx.lineTo(W,H*2/3);ctx.stroke();
+  if($('sf').value==='1'){
+    ctx.save();ctx.setLineDash([6,5]);ctx.lineWidth=1.5;
+    if(v){ctx.fillStyle='rgba(244,63,94,.12)';ctx.fillRect(0,0,W,H*.11);ctx.fillRect(W*.84,H*.42,W*.16,H*.42);ctx.fillRect(0,H*.82,W,H*.18);ctx.strokeStyle='#fb7185';ctx.strokeRect(W*.06,H*.12,W*.76,H*.69);ctx.fillStyle='#fda4af';ctx.font='11px monospace';ctx.fillText('9:16 SAFE VIEWPORT',W*.08,H*.145);}
+    else{ctx.strokeStyle='#38bdf8';ctx.strokeRect(W*.05,H*.06,W*.9,H*.88);ctx.fillStyle='#7dd3fc';ctx.font='11px monospace';ctx.fillText('16:9 TITLE SAFE (90%)',W*.06,H*.09);}
+    ctx.restore();
+  }
+  const act=cues.find(c=>curT>=c.s&&curT<=c.e);
+  if(act){
+    const z=(+$('zs').value)*.5,e=(+$('es').value)*.5,mv=(+$('mv').value)*.5,op=+$('bo').value,by=H-mv;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font=`700 ${z}px "Hiragino Sans GB",sans-serif`;const wz=ctx.measureText(act.zh).width;
+    ctx.font=`500 ${e}px -apple-system,sans-serif`;const we=ctx.measureText(act.en).width;
+    const bw=Math.min(W*.92,Math.max(wz,we)+32),bh=z+e+22;
+    if(op>.01){ctx.fillStyle=`rgba(6,10,20,${op})`;ctx.beginPath();ctx.roundRect(W/2-bw/2,by-bh/2,bw,bh,9);ctx.fill();}
+    ctx.lineJoin='round';ctx.strokeStyle='rgba(0,0,0,.85)';
+    ctx.font=`700 ${z}px "Hiragino Sans GB",sans-serif`;ctx.lineWidth=4;ctx.strokeText(act.zh,W/2,by-e*.58);ctx.fillStyle=$('zc').value;ctx.fillText(act.zh,W/2,by-e*.58);
+    ctx.font=`500 ${e}px -apple-system,sans-serif`;ctx.lineWidth=3;ctx.strokeText(act.en,W/2,by+z*.56);ctx.fillStyle=$('ec').value;ctx.fillText(act.en,W/2,by+z*.56);
+  }
+  $('vZ').textContent=$('zs').value;$('vE').textContent=$('es').value;$('vM').textContent=$('mv').value;$('vB').textContent=(+$('bo').value).toFixed(2);
+  $('tt').textContent=`${curT.toFixed(2)}s / ${tot().toFixed(2)}s`;
+}
+function tick(ts){if(!lt)lt=ts;const dt=Math.min(.05,(ts-lt)/1e3);lt=ts;if(play){curT=(curT+dt)%tot();$('sc').value=curT;draw();}requestAnimationFrame(tick);}
+$('btnAss').onclick=()=>{
+  const v=$('asp').value==='9:16',w=v?1080:1920,h=v?1920:1080,z=+$('zs').value,e=+$('es').value,mv=+$('mv').value;
+  const ln=['[Script Info]','Title: Studio 144 Bilingual','ScriptType: v4.00+',`PlayResX: ${w}`,`PlayResY: ${h}`,'ScaledBorderAndShadow: yes','','[V4+ Styles]','Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',`Style: ZH_Main,Hiragino Sans GB,${z},${hAss($('zc').value)},&H0000FFFF,&H00000000,&H90000000,-1,0,0,0,100,100,1,0,1,3,1,2,48,48,${mv+e+12},1`,`Style: EN_Sub,Helvetica Neue,${e},${hAss($('ec').value)},&H0000FFFF,&H00000000,&H90000000,0,0,0,0,100,100,0.5,0,1,2,1,2,48,48,${mv},1`,'','[Events]','Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text'];
+  cues.forEach(c=>ln.push(`Dialogue: 1,${fAss(c.s)},${fAss(c.e)},ZH_Main,,0,0,0,,{\\fad(120,120)}${c.zh}`,`Dialogue: 0,${fAss(c.s)},${fAss(c.e)},EN_Sub,,0,0,0,,{\\fad(120,120)}${c.en}`));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ln.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));a.download=`studio_144_${v?'9x16':'16x9'}.ass`;a.click();$('st').textContent='✓ .ASS';
+};
+$('btnSrt').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cues.map((c,i)=>`${i+1}\n${fSrt(c.s)} --> ${fSrt(c.e)}\n${c.zh}\n${c.en}\n`).join('\n')],{type:'text/plain;charset=utf-8'}));a.download='studio_144_bilingual.srt';a.click();$('st').textContent='✓ .SRT';};
+$('srtIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const out=[],ts=t=>{const m=t.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/);return m?(+m[1]*3600+ +m[2]*60+ +m[3]+ +m[4]/1e3):0;};String(rd.result).trim().split(/\r?\n\r?\n/).forEach(b=>{const l=b.split(/\r?\n/),ti=l.findIndex(x=>x.includes('-->'));if(ti>=0){const [a,z]=l[ti].split('-->');out.push({s:ts(a),e:ts(z),zh:l[ti+1]||'',en:l[ti+2]||''});}});if(out.length){cues=out;ui();draw();$('st').textContent=`${out.length} CUES`;}};rd.readAsText(f);};
+$('add').onclick=()=>{const L=cues[cues.length-1];cues.push({s:+(L.e+.2).toFixed(1),e:+(L.e+3.4).toFixed(1),zh:'新增双语字幕',en:'New subtitle line.'});ui();draw();};
+$('sM').onclick=()=>{cues.forEach(c=>{c.s=Math.max(0,c.s-.2);c.e=Math.max(.2,c.e-.2);});ui();draw();};
+$('sP').onclick=()=>{cues.forEach(c=>{c.s+=.2;c.e+=.2;});ui();draw();};
+$('btnPlay').onclick=()=>{play=!play;$('btnPlay').textContent=play?'⏸ 暂停':'▶ 播放预演';};
+$('sc').oninput=()=>{curT=+$('sc').value;draw();};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);draw();});
+['asp','sf','zs','es','mv','zc','ec','bo'].forEach(id=>$(id).addEventListener('input',draw));
+ui();draw();requestAnimationFrame(tick);
+</script>
+</body>
+</html>

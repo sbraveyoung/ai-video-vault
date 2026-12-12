@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_19_vintage_cinema",
+  "title_zh": "复古胶片怀旧影院质感短片（16:9 横屏）",
+  "title_en": "Vintage 35mm Film Cinema Vignette (16:9)",
+  "genre": "vintage_film_16x9",
+  "description_zh": "结合学院派4:3或欧洲1.66遮幅、胶片漏光闪白转场、颗粒底纹与温暖怀旧胶片调色，重现经典银幕温度。",
+  "description_en": "Warm nostalgic 35mm vignette pairing classic aspect matte, film grain overlay, light-leak burn cuts, Kodak-inspired LUT, and heartfelt nostalgia score.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.35,
+    "fade_out": 0.6
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_09_复古柯达2383暖调胶片_Kodak2383WarmFilm.cube",
+    "intensity": 0.75
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_110_木屋雪夜水晶球细雪纷飞_16x9_6s.mp4",
+      "duration": 4.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_01_胶片漏光烧灼闪白_LightLeakBurn_1080p60.mp4",
+        "micro_xfade": 0.14
+      }
+    },
+    {
+      "id": "s2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_44_雪夜木屋壁炉火星暖火_16x9_6s.mp4",
+      "duration": 4.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.7
+      }
+    },
+    {
+      "id": "s3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_09_江南烟雨石桥流云细雨_16x9_6s.mp4",
+      "duration": 4.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "10_textures_and_mattes_质感底纹与遮罩/tex_01_35mm细腻电影胶片颗粒叠层_35mmFilmGrain_16x9.png",
+      "mode": "overlay_blend",
+      "start": 0.0,
+      "end": 13.5,
+      "opacity": 0.28,
+      "loop": true
+    },
+    {
+      "path": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_08_4比3经典学院派左右遮幅_Academy43_1920x1080.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 13.5,
+      "opacity": 1.0
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_15_温暖家庭怀旧记忆_WarmFamilyNostalgia_86bpm_58s.wav",
+      "trim_start": 0.0,
+      "gain_db": -16.5
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_04_篝火壁炉柴火噼啪_10s.wav",
+      "gain_db": -26.0,
+      "loop": true
+    },
+    "sfx": [],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 12.0
+    }
+  }
+}

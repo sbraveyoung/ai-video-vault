@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_154",
+  "file_name": "studio_154_blueprint_cad_isometric_reveal_canvas.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_154_blueprint_cad_isometric_reveal_canvas.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas2d_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线程序化等轴建筑蓝图与 CAD 工程生长动画台《Studio 154 · 程序化等轴建筑蓝图与 CAD 工程生长动画台》：实时生成可随机重排的等轴测建筑体块阵列、基准坐标系网格、标高引线与渐进式生长动画，内置普鲁士蓝晒图/暗黑霓虹 CAD/白纸手稿/琥珀雷达 4 套风格，一键导出无损矢量 SVG、PNG 与 60fps WebM。",
+  "summary_en": "Zero-CDN offline procedural isometric architecture blueprint and CAD reveal studio (Studio 154): orthographic isometric city/module block extrusion, progressive reveal animation, elevation callout ticks, 4 technical drafting themes, exporting clean vector SVG, PNG, and 60fps WebM.",
+  "ai_director_notes_zh": "支持随机种布局刷新、3×3 至 8×8 网格密度、等轴倾角与生长进度精细拖拽，导出矢量 SVG 无外部命名空间硬编码依赖，适合科技与基建科普。",
+  "when_to_use_zh": "制作城市规划、算力中心、芯片架构、工业制造或商业地产科普视频需要等轴 CAD 蓝图生长镜头与无损矢量插图时使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出对应媒体/规范文件，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["工程精密", "科技建筑", "冷静理性"],
+  "scene_tags": ["等轴测蓝图", "建筑CAD生长", "工程科普视觉"],
+  "genre_fit": ["科技科普", "财经基建", "工业品牌片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_154_blueprint_cad_isometric_reveal_canvas.html' locally to export animated isometric CAD reveal WebM, PNG, or vector SVG."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13942,
+    "line_count": 208,
+    "html_title": "Studio 154 · 程序化等轴建筑蓝图与 CAD 工程生长动画台 (SVG/WebM/PNG) · Blueprint CAD Isometric Reveal Canvas2D",
+    "render_engine": "Canvas2D + SVG Vector Export",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 9,
+    "sample_buttons": ["▶ 重播生长动画", "🎲 新建筑布局", "⬇ 导出矢量 SVG", "⬇ PNG", "● 录制 5s WebM", "普鲁士蓝建筑群"],
+    "export_capabilities": ["Vector Blueprint SVG", "High-Res Blueprint PNG", "60fps Isometric Reveal 5s WebM"]
+  }
+}

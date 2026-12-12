@@ -1,0 +1,58 @@
+{
+  "preset_id": "preset_48",
+  "slug": "podcast_dual_channel_dialogue_split",
+  "title": "播客对谈双声道区分字幕（16:9 横屏）",
+  "title_en": "Podcast Dual-Channel Dialogue Split Subtitle (16:9)",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "typography": {
+    "font_primary": "Hiragino Sans GB",
+    "font_fallbacks": [
+      "STHeiti Medium",
+      "Songti SC"
+    ],
+    "font_size_px": 44,
+    "sub_font_size_px": 44,
+    "bold": true,
+    "letter_spacing_px": 3
+  },
+  "colors": {
+    "primary_hex": "#FFE8B8",
+    "secondary_hex": "#C4F8E8",
+    "outline_hex": "#121820E1",
+    "shadow_hex": "#0C1014BF"
+  },
+  "layout": {
+    "border_style": "stroke_and_shadow",
+    "outline_px": 3,
+    "shadow_px": 3,
+    "ass_alignment": 1,
+    "safe_margins_px": {
+      "left": 110,
+      "right": 110,
+      "bottom": 90,
+      "sub_bottom": 90
+    }
+  },
+  "animation_tags": [
+    "\\fad(120,120)",
+    "\\move(92,990,110,990,0,180)",
+    "\\bord4.2->3",
+    "\\shad4->3",
+    "dual_channel_turn_taking"
+  ],
+  "kinetic_ass_override": "{\\fad(120,120)\\move(92,990,110,990,0,180)\\bord4.2\\t(0,180,\\bord3)\\shad4\\t(0,180,\\shad3)}",
+  "recommended_genres": [
+    "视频播客",
+    "深度对谈",
+    "圆桌访谈",
+    "双人电台"
+  ],
+  "companion_files": {
+    "ass": "preset_48_播客对谈双声道区分_16x9.ass"
+  },
+  "usage_zh": "适配双人视频播客、圆桌对谈与音频电台切片 16:9 横屏，左声道 A（Main，暖琥珀白左对齐）与右声道 B（Sub，薄荷青白右对齐）双向滑入，静音浏览也能清晰分辨发言轮次。",
+  "usage_en": "16:9 dual-channel podcast subtitle preset separating Left Channel A (warm amber-white, left-aligned) and Right Channel B (mint-cyan-white, right-aligned) with opposing directional slide-ins and centered highlight box."
+}

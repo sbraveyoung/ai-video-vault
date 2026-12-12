@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_129",
+  "file_name": "studio_129_seismic_oscilloscope_radar_canvas.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_129_seismic_oscilloscope_radar_canvas.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线科研遥测示波 HUD 工作室《Studio 129 · 双通道地震波 / 李萨如相位示波器与声呐遥测 HUD (WebM / PNG) · Seismic Oscilloscope & Radar Canvas》：同步驱动双通道滚动地震波记录仪（支持手动触发 P/S 震波突发脉冲）、荧光李萨如 X:Y 相位图与极坐标余晖声呐雷达，支持 16:9 / 9:16 布局与纯黑 screen_blend / 全透明 alpha_over 双模导出 WebM 与 PNG。",
+  "summary_en": "Zero-CDN offline scientific telemetry HUD studio (Studio 129 · Seismic Oscilloscope & Radar Canvas): Synchronized Canvas2D instrument suite featuring dual-channel scrolling seismographs with interactive P/S-wave tremor trigger, glowing X-Y Lissajous phase scope, and sweeping polar sonar radar with echo blips, exporting black screen_blend or transparent alpha WebM/PNG.",
+  "ai_director_notes_zh": "内置 9 个信号与荧光管配色控件及 8 个操作按钮（含地质地震监测、深海声呐、高能电磁李萨如、琥珀 CRT 航天遥测 4 组预设），录制 6s WebM 时会自动激发一次高张力震波脉冲，非常适合科幻/悬疑/灾难科普叠层。",
+  "when_to_use_zh": "需要为悬疑破案、深海探险、地质灾害科普或科幻驾驶舱镜头叠加高精度动态仪表与波形遥测叠层时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出 WebM/PNG，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["科研示波HUD", "CRT荧光余晖", "零CDN离线"],
+  "scene_tags": ["双通道地震波", "李萨如相位图", "极坐标声呐雷达"],
+  "genre_fit": ["科幻悬疑", "灾难与地质科普", "军事科技分析"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_129_seismic_oscilloscope_radar_canvas.html' locally to export 6s seismic/Lissajous/sonar HUD WebM or PNG (black screen_blend or transparent alpha)."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13321,
+    "line_count": 218,
+    "html_title": "Studio 129 · 双通道地震波 / 李萨如相位示波器与声呐遥测 HUD (WebM / PNG) · Seismic Oscilloscope & Radar Canvas",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 9,
+    "button_count": 8,
+    "sample_buttons": ["⏸ 暂停扫描", "⚡ 触发 P/S 震波脉冲", "⬇ 导出 HUD PNG", "● 录制 6s 遥测 WebM", "地质地震波监测站", "深海青绿声呐扫描"],
+    "export_capabilities": ["6.0s Telemetry HUD WebM (Black or Alpha)", "High-Res CRT Instrument PNG"]
+  }
+}

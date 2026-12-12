@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "model_58_obj",
+  "file_name": "model_58_古典拱廊长廊置景_ClassicalArchCorridor.obj",
+  "relative_path": "05_3d_models_3D模型/model_58_古典拱廊长廊置景_ClassicalArchCorridor.obj",
+  "category": "05_3d_models_3D模型",
+  "subcategory": "wavefront_obj_mesh",
+  "asset_type": "model_3d_obj",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "Wavefront OBJ 网格文件「古典拱廊长廊置景」（隶属主包 model_58_古典拱廊长廊置景_ClassicalArchCorridor.glb），实测 3,624 顶点、4,400 面片，关联材质库 model_58_古典拱廊长廊置景_ClassicalArchCorridor.mtl，包围盒 1.96×2.25×2.63。",
+  "summary_en": "Wavefront OBJ geometry companion for 'Classical Arch Corridor' (3624 verts, 4400 faces, mtllib=model_58_古典拱廊长廊置景_ClassicalArchCorridor.mtl; primary GLB: 05_3d_models_3D模型/model_58_古典拱廊长廊置景_ClassicalArchCorridor.glb).",
+  "ai_director_notes_zh": "面向传统 DCC 软件（Maya/3ds Max/C4D/AE Element 3D）的通用 OBJ 网格，导入时须保持同目录 model_58_古典拱廊长廊置景_ClassicalArchCorridor.mtl 完整；Web/现代 PBR 流程优先使用主包 05_3d_models_3D模型/model_58_古典拱廊长廊置景_ClassicalArchCorridor.glb。",
+  "when_to_use_zh": "适合需要编辑拓扑或导入旧版三维插件渲染「古典拱廊长廊置景」模型的场景。",
+  "avoid_when_zh": "勿脱离同目录 .mtl 文件单独移动，否则材质漫反射颜色将丢失；切勿直接作为 FFmpeg 视频输入。",
+  "avoid_tags": [],
+  "narrative_role": "3d_prop_mesh_companion",
+  "mood_tags": ["古风雅致", "仙侠神秘", "东方史诗", "仪式感"],
+  "scene_tags": ["古装短剧", "仙侠剧集", "非遗文化", "国风片头"],
+  "genre_fit": ["universal_overlay_1x1", "guofeng_xianxia", "short_drama_9x16", "documentary_culture", "wechat_mid_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "3d_scene_import",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i base.mp4 -stream_loop -1 -i \"13_3d_turntables_3D模型动态旋转视频/turn_26_古典拱廊建筑漫游_1080x1080.mp4\" -filter_complex \"[1:v]scale=540:540,pad=1920:1080:(ow-iw)/2:(oh-ih)/2:black[p];[0:v][p]blend=all_mode=screen:shortest=1[v]\" -map \"[v]\" -c:v libx264 -pix_fmt yuv420p out_3d_prop.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 428667,
+    "primary_bundle_glb": "05_3d_models_3D模型/model_58_古典拱廊长廊置景_ClassicalArchCorridor.glb",
+    "obj_vertex_count": 3624,
+    "obj_normal_count": 3624,
+    "obj_uv_count": 0,
+    "obj_face_count": 4400,
+    "mtllib_ref": "model_58_古典拱廊长廊置景_ClassicalArchCorridor.mtl",
+    "vertex_count": 3624,
+    "triangle_count": 4400,
+    "mesh_count": 1,
+    "material_count": 1,
+    "bbox_min": [-0.98, -0.91, -1.315],
+    "bbox_max": [0.98, 1.34, 1.315],
+    "companion_files": {
+      "glb": "05_3d_models_3D模型/model_58_古典拱廊长廊置景_ClassicalArchCorridor.glb",
+      "obj": "05_3d_models_3D模型/model_58_古典拱廊长廊置景_ClassicalArchCorridor.obj",
+      "mtl": "05_3d_models_3D模型/model_58_古典拱廊长廊置景_ClassicalArchCorridor.mtl",
+      "preview_png": "05_3d_models_3D模型/model_58_古典拱廊长廊置景_ClassicalArchCorridor_preview.png",
+      "turntable_mp4": "13_3d_turntables_3D模型动态旋转视频/turn_26_古典拱廊建筑漫游_1080x1080.mp4"
+    }
+  }
+}

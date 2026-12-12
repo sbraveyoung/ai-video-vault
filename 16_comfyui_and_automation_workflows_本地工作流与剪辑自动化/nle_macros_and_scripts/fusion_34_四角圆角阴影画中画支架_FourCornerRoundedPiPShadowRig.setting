@@ -1,0 +1,119 @@
+{
+	Tools = ordered() {
+		FourCornerRoundedPiPShadowRig = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "MainBgPipe", Source = "Input", Name = "Background" },
+				MainInput2 = InstanceInput { SourceOp = "PiPFgPipe", Source = "Input", Name = "PiPFeed" },
+				Input1 = InstanceInput { SourceOp = "PiPPlacement", Source = "Center", Name = "Corner Position (TL/TR/BL/BR)", DefaultX = 0.77, DefaultY = 0.25 },
+				Input2 = InstanceInput { SourceOp = "PiPPlacement", Source = "Size", Name = "PiP Scale Factor", Default = 0.36 },
+				Input3 = InstanceInput { SourceOp = "RoundedWindowMask", Source = "CornerRadius", Name = "Corner Radius", Default = 0.085 },
+				Input4 = InstanceInput { SourceOp = "BorderHairlineColor", Source = "TopLeftRed", Name = "Rim Accent Red", Default = 0.92 },
+				Input5 = InstanceInput { SourceOp = "DropShadowBlur", Source = "XBlurSize", Name = "Drop Shadow Softness", Default = 28.0 },
+				Input6 = InstanceInput { SourceOp = "ShadowMerge", Source = "Blend", Name = "Drop Shadow Opacity", Default = 0.62 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FinalPiPComposite", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				MainBgPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 90 } },
+				},
+				PiPFgPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 270 } },
+				},
+				RoundedWindowMask = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 0.94 },
+						Height = Input { Value = 0.92 },
+						CornerRadius = Input { Value = 0.085 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 410 } },
+				},
+				PiPAlphaCut = MatteControl {
+					Inputs = {
+						Background = Input { SourceOp = "PiPFgPipe", Source = "Output" },
+						GarbageMatte = Input { SourceOp = "RoundedWindowMask", Source = "Mask" },
+						InvertGarbageMatte = Input { Value = 1 },
+						PostMultiplyImage = Input { Value = 1 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 430, 270 } },
+				},
+				BorderRimMask = RectangleMask {
+					Inputs = {
+						Center = Input { Expression = "RoundedWindowMask.Center" },
+						Width = Input { Expression = "RoundedWindowMask.Width" },
+						Height = Input { Expression = "RoundedWindowMask.Height" },
+						CornerRadius = Input { Expression = "RoundedWindowMask.CornerRadius" },
+						Solid = Input { Value = 0 },
+						BorderWidth = Input { Value = 0.008 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 430, 440 } },
+				},
+				BorderHairlineColor = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "BorderRimMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.92 },
+						TopLeftGreen = Input { Value = 0.88 },
+						TopLeftBlue = Input { Value = 0.78 },
+						TopLeftAlpha = Input { Value = 0.92 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 620, 440 } },
+				},
+				PiPWithBorder = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PiPAlphaCut", Source = "Output" },
+						Foreground = Input { SourceOp = "BorderHairlineColor", Source = "Output" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 640, 270 } },
+				},
+				PiPPlacement = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "PiPWithBorder", Source = "Output" },
+						Center = Input { Value = { 0.77, 0.25 } },
+						Size = Input { Value = 0.36 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 840, 270 } },
+				},
+				ShadowSilhouette = ColorCorrector {
+					Inputs = {
+						Input = Input { SourceOp = "PiPPlacement", Source = "Output" },
+						MasterRGBGain = Input { Value = 0.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 840, 410 } },
+				},
+				ShadowOffset = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "ShadowSilhouette", Source = "Output" },
+						Center = Input { Value = { 0.506, 0.486 } },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1010, 410 } },
+				},
+				DropShadowBlur = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "ShadowOffset", Source = "Output" },
+						XBlurSize = Input { Value = 28.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1170, 410 } },
+				},
+				ShadowMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "MainBgPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "DropShadowBlur", Source = "Output" },
+						Blend = Input { Value = 0.62 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1170, 90 } },
+				},
+				FinalPiPComposite = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "ShadowMerge", Source = "Output" },
+						Foreground = Input { SourceOp = "PiPPlacement", Source = "Output" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1360, 90 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "FourCornerRoundedPiPShadowRig",
+}

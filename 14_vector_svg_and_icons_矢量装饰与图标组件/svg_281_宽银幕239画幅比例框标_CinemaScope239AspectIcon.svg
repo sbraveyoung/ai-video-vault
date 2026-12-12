@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Anamorphic 2.39:1 CinemaScope Aspect Ratio Pure-Vector Emblem</title>
+  <defs>
+    <linearGradient id="sc281" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="mat281" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer 16:9 Sensor Frame Ghost Reference -->
+  <rect x="40" y="114" width="432" height="284" rx="14" stroke="#64748B" stroke-width="4" stroke-dasharray="12 10"/>
+  <!-- Top & Bottom Letterbox Matte Bars Indicating 2.39:1 Crop -->
+  <rect x="44" y="118" width="424" height="44" rx="6" fill="#1E293B" fill-opacity="0.55" stroke="#475569" stroke-width="2"/>
+  <rect x="44" y="350" width="424" height="44" rx="6" fill="#1E293B" fill-opacity="0.55" stroke="#475569" stroke-width="2"/>
+  <!-- Active 2.39:1 Anamorphic Widescreen Aperture Frame (432 x 180 = 2.40:1) -->
+  <rect x="40" y="166" width="432" height="180" rx="8" fill="url(#sc281)" fill-opacity="0.14" stroke="url(#sc281)" stroke-width="9"/>
+  <!-- Bold Corner Framing L-Brackets -->
+  <g stroke="#FEF3C7" stroke-width="6" stroke-linecap="square">
+    <path d="M64 206 V186 H96"/><path d="M448 206 V186 H416"/>
+    <path d="M64 306 V326 H96"/><path d="M448 306 V326 H416"/>
+  </g>
+  <!-- Anamorphic Squeeze Optical Center Reticle & Horizontal Flare Streak -->
+  <line x1="92" y1="256" x2="420" y2="256" stroke="url(#mat281)" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="256" cy="256" rx="62" ry="38" stroke="url(#mat281)" stroke-width="4"/>
+  <circle cx="256" cy="256" r="10" fill="#FEF3C7"/>
+  <!-- Ratio Tick Marks Along Frame Edges -->
+  <path d="M184 166 V182 M328 166 V182 M184 330 V346 M328 330 V346" stroke="#F59E0B" stroke-width="3.5"/>
+</svg>

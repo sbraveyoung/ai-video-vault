@@ -1,0 +1,137 @@
+{
+	Tools = ordered() {
+		FrostedGlassmorphismQuoteBackdrop = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "SceneInPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "QuoteCardRect", Source = "Center", Name = "Card Center", DefaultX = 0.5, DefaultY = 0.5 },
+				Input2 = InstanceInput { SourceOp = "QuoteCardRect", Source = "Width", Name = "Card Width (46_ SafeBox)", Default = 0.76 },
+				Input3 = InstanceInput { SourceOp = "QuoteCardRect", Source = "Height", Name = "Card Height", Default = 0.24 },
+				Input4 = InstanceInput { SourceOp = "FrostedBackdropBlur", Source = "XBlurSize", Name = "Gaussian Frost Radius", Default = 26.0 },
+				Input5 = InstanceInput { SourceOp = "GlassTintMerge", Source = "Blend", Name = "Dark Glass Tint Density", Default = 0.44 },
+				Input6 = InstanceInput { SourceOp = "SpecularRimMerge", Source = "Blend", Name = "Top-Left Specular Bevel", Default = 0.68 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FinalGlassQuoteComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				SceneInPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 95 } },
+				},
+				QuoteCardRect = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 0.76 },
+						Height = Input { Value = 0.24 },
+						CornerRadius = Input { Value = 0.045 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 340 } },
+				},
+				FrostedBackdropBlur = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "SceneInPipe", Source = "Output" },
+						XBlurSize = Input { Value = 26.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 420, 190 } },
+				},
+				MicroFrostGrain = FastNoise {
+					Inputs = {
+						Detail = Input { Value = 10.0 },
+						Contrast = Input { Value = 1.4 },
+						Scale = Input { Value = 85.0 },
+						Color1Red = Input { Value = 0.48 },
+						Color1Green = Input { Value = 0.50 },
+						Color1Blue = Input { Value = 0.54 },
+						Color1Alpha = Input { Value = 0.04 },
+						Color2Red = Input { Value = 0.62 },
+						Color2Green = Input { Value = 0.66 },
+						Color2Blue = Input { Value = 0.74 },
+						Color2Alpha = Input { Value = 0.08 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 420, 440 } },
+				},
+				DarkGlassGradient = Background {
+					Inputs = {
+						Type = Input { Value = FuID { "Gradient" } },
+						Start = Input { Value = { 0.15, 0.85 } },
+						End = Input { Value = { 0.85, 0.15 } },
+						Gradient = Input {
+							Value = Gradient {
+								Colors = {
+									[0.0] = { 0.14, 0.18, 0.26, 0.88 },
+									[0.5] = { 0.06, 0.09, 0.15, 0.90 },
+									[1.0] = { 0.04, 0.06, 0.10, 0.92 },
+								},
+							},
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 620, 340 } },
+				},
+				GlassTintMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "FrostedBackdropBlur", Source = "Output" },
+						Foreground = Input { SourceOp = "DarkGlassGradient", Source = "Output" },
+						Blend = Input { Value = 0.44 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 760, 190 } },
+				},
+				FrostGrainOverlay = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "GlassTintMerge", Source = "Output" },
+						Foreground = Input { SourceOp = "MicroFrostGrain", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Soft Light" } },
+						Blend = Input { Value = 0.55 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 940, 190 } },
+				},
+				GlassBevelStroke = RectangleMask {
+					Inputs = {
+						Center = Input { Expression = "QuoteCardRect.Center" },
+						Width = Input { Expression = "QuoteCardRect.Width" },
+						Height = Input { Expression = "QuoteCardRect.Height" },
+						CornerRadius = Input { Expression = "QuoteCardRect.CornerRadius" },
+						Solid = Input { Value = 0 },
+						BorderWidth = Input { Value = 0.0025 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 760, 450 } },
+				},
+				BevelHighlightFill = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "GlassBevelStroke", Source = "Mask" },
+						Type = Input { Value = FuID { "Gradient" } },
+						Start = Input { Value = { 0.12, 0.88 } },
+						End = Input { Value = { 0.88, 0.12 } },
+						Gradient = Input {
+							Value = Gradient {
+								Colors = {
+									[0.0] = { 0.95, 0.98, 1.0, 0.95 },
+									[0.55] = { 0.56, 0.72, 0.90, 0.35 },
+									[1.0] = { 0.80, 0.90, 1.0, 0.55 },
+								},
+							},
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 960, 450 } },
+				},
+				SpecularRimMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "FrostGrainOverlay", Source = "Output" },
+						Foreground = Input { SourceOp = "BevelHighlightFill", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.68 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1140, 190 } },
+				},
+				FinalGlassQuoteComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "SceneInPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "SpecularRimMerge", Source = "Output" },
+						EffectMask = Input { SourceOp = "QuoteCardRect", Source = "Mask" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1340, 95 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "FrostedGlassmorphismQuoteBackdrop",
+}

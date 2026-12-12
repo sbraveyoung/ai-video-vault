@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_117",
+  "file_name": "studio_117_voronoi_glass_shatter_vfx_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_117_voronoi_glass_shatter_vfx_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 视觉特效工作室《Studio 117 · WebGL2 Voronoi 玻璃碎裂与寒霜冰晶特效生成器 (WebM + PNG) · Voronoi Glass Shatter VFX》：基于精确 Voronoi 晶格边缘距离与 RGB 棱镜色散着色器，支持鼠标点击重定位震中的撞击玻璃碎裂、边缘寒霜冰晶蔓延与棱镜碎片 3 种特效模式，输出纯黑底 screen_blend 或透明 alpha_over 60fps WebM 与 PNG。",
+  "summary_en": "Zero-CDN offline WebGL2 interactive studio (Studio 117 · WebGL2 Voronoi 玻璃碎裂与寒霜冰晶特效生成器 (WebM + PNG) · Voronoi Glass Shatter VFX): Real-time WebGL2 Voronoi glass-shatter burst, crystalline frost-creep, and prism-facet VFX generator with click-to-impact epicenter, chromatic dispersion, black screen_blend or transparent alpha output, and 60fps WebM/PNG export.",
+  "ai_director_notes_zh": "内置 11 个调参控件与 8 个操作按钮（如：💥 触发爆裂 / 蔓延、● 录制 60fps 特效 WebM、撞击玻璃碎裂、极寒冰霜边缘蔓延），同时输出带 visual_cut_peak_sec 切点峰值和震中坐标的 VFX 侧车 JSON，无缝衔接滤色叠加与重击音效。",
+  "when_to_use_zh": "需要为高能卡点、破局转折、悬疑震动或寒冬氛围制作可控碎裂密度与色散强度的玻璃碎裂/冰霜蔓延叠层素材时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["玻璃碎裂", "寒霜冰晶", "零CDN离线"],
+  "scene_tags": ["Voronoi特效叠层", "screen_blend滤色素材", "棱镜RGB色散"],
+  "genre_fit": ["高能快剪", "悬疑大片", "科幻特效"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_117_voronoi_glass_shatter_vfx_webgl2.html' locally in Chrome/Safari to render screen_blend or alpha_over Voronoi shatter/frost WebM & PNG VFX layers."
+  },
+  "measured_tech": {
+    "file_size_bytes": 16067,
+    "line_count": 306,
+    "html_title": "Studio 117 · WebGL2 Voronoi 玻璃碎裂与寒霜冰晶特效生成器 (WebM + PNG) · Voronoi Glass Shatter VFX",
+    "render_engine": "WebGL2",
+    "zero_cdn_offline": true,
+    "control_input_count": 11,
+    "button_count": 8,
+    "sample_buttons": ["💥 触发爆裂 / 蔓延", "⬇ 导出特效帧 PNG", "● 录制 60fps 特效 WebM", "⬇ 导出 VFX 侧车 JSON", "撞击玻璃碎裂", "极寒冰霜边缘蔓延"],
+    "export_capabilities": ["60fps Screen/Alpha VFX WebM", "High-Res Effect Frame PNG", "VFX Cut Peak Cue JSON"]
+  }
+}

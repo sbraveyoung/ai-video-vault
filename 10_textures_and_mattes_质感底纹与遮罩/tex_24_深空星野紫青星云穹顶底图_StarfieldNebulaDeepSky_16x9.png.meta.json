@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_24_starfieldnebuladeepsky_16x9_png_a91d",
+  "file_name": "tex_24_深空星野紫青星云穹顶底图_StarfieldNebulaDeepSky_16x9.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_24_深空星野紫青星云穹顶底图_StarfieldNebulaDeepSky_16x9.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "material_backdrop_texture",
+  "asset_type": "image_texture",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1920x1080（16:9）高清 PNG「深空星野紫青星云穹顶底图」，推荐合成模式 direct_track，实测平均亮度 0.10，主色调 #080818, #181838, #382858。",
+  "summary_en": "1920x1080 (16:9) PNG texture/matte (Starfield Nebula Deep Sky); recommended compositing mode: direct_track, measured mean luma 0.10.",
+  "ai_director_notes_zh": "分辨率 1920x1080（16:9），无透明通道（RGB），需通过 direct_track 通道混合接入时间线；无缝或静帧循环均可直接 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "直接作为底层高端质感背景板铺设于标题、产品抠像或文字动画下方呈现「深空星野紫青星云穹顶底图」。",
+  "avoid_when_zh": "若前景文字颜色与主色相近（实测主色 #080818, #181838），务必增加文字对比描边或暗场衬底。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "surface_backdrop",
+  "mood_tags": ["质感肌理"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -loop 1 -t 6 -i '10_textures_and_mattes_质感底纹与遮罩/tex_24_深空星野紫青星云穹顶底图_StarfieldNebulaDeepSky_16x9.png' -vf \"scale=1920:1080,format=yuv420p\" -r 30 -c:v libx264 -pix_fmt yuv420p backdrop_6s.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 980716,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#080818", "#181838", "#382858", "#083848"],
+    "mean_luma": 0.0985
+  }
+}

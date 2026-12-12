@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 98 · 水墨晕染与洒金宣纸流体揭示模拟器 · Ink Bleed Reveal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#08080a;color:#ece7de;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#141316;border-bottom:1px solid #2d2926;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#eab308}
+.bar{display:flex;gap:7px;flex-wrap:wrap}
+button,select,input{background:#1d1b1f;color:#ece7de;border:1px solid #3d3731;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#eab308}
+button.primary{background:#b45309;border-color:#f59e0b;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:295px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #2d2926;background:#100f12;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:8px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#a8a29e;margin-bottom:9px}
+.val{color:#fde047;font-family:monospace;float:right}
+canvas{border:1px solid #38322c;border-radius:8px;max-width:100%;max-height:76vh;cursor:pointer;background:#000}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 98 · 东方水墨毛细晕染与洒金宣纸揭示模拟器 (风格成片 / Luma Matte 遮罩)</h1>
+  <div class="bar">
+    <button id="pXuan">古韵洒金宣纸</button>
+    <button id="pMatte">纯黑白 Luma Matte</button>
+    <button id="pGold">黑底金箔晕染</button>
+    <button id="btnReplay">重新落墨</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnRec" class="primary">录制晕染 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>画幅比例 Aspect
+      <select id="aspect"><option value="16:9">16:9 (960×540)</option><option value="9:16">9:16 (540×960)</option></select>
+    </label>
+    <label>输出色彩模式 Render Mode
+      <select id="mode">
+        <option value="xuan">宣纸浓墨洒金 (成品背景/转场)</option>
+        <option value="matte">纯黑白 Luma Matte (FFmpeg 遮罩)</option>
+        <option value="gold">纯黑底鎏金墨韵 (Screen 叠加)</option>
+      </select>
+    </label>
+    <label>初始落墨点数 Drop Count <span class="val" id="vDrops">5</span><input id="drops" type="range" min="1" max="12" step="1" value="5"></label>
+    <label>晕染扩张速度 Bleed Speed <span class="val" id="vSpd">1.10</span><input id="spd" type="range" min="0.3" max="2.6" step="0.1" value="1.10"></label>
+    <label>毛细触须分叉 Tendrils <span class="val" id="vTend">28</span><input id="tend" type="range" min="10" max="54" step="2" value="28"></label>
+    <label>洒金箔密度 Gold Foil <span class="val" id="vGold">0.65</span><input id="gold" type="range" min="0" max="1.5" step="0.05" value="0.65"></label>
+    <label>宣纸纤维质感 Fiber Grain <span class="val" id="vFib">0.55</span><input id="fib" type="range" min="0" max="1.0" step="0.05" value="0.55"></label>
+    <label>墨韵色相 Ink Tint<input id="cInk" type="color" value="#15181c"></label>
+    <div style="font-size:11px;color:#a8a29e;line-height:1.55">在画布任意位置点击可追加一滴新墨核，模拟真实宣纸毛细扩散与边缘水痕。切换「纯黑白 Luma Matte」模式可直接录制国风水墨擦除转场遮罩。</div>
+  </aside>
+  <section class="stage">
+    <canvas id="c" width="960" height="540"></canvas>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("c"), ctx = canvas.getContext("2d");
+let walkers = [], flecks = [], rec = null, chunks = [];
+let bgCanvas = document.createElement("canvas");
+
+function buildPaperTexture() {
+  const w = canvas.width, h = canvas.height;
+  bgCanvas.width = w; bgCanvas.height = h;
+  const g = bgCanvas.getContext("2d");
+  const mode = $("mode").value;
+  if (mode === "matte") {
+    g.fillStyle = "#000000"; g.fillRect(0, 0, w, h);
+    return;
+  }
+  if (mode === "gold") {
+    g.fillStyle = "#000000"; g.fillRect(0, 0, w, h);
+  } else {
+    const grd = g.createRadialGradient(w*0.5, h*0.5, 40, w*0.5, h*0.5, Math.max(w, h)*0.75);
+    grd.addColorStop(0, "#f2ebd9"); grd.addColorStop(1, "#dfd3b9");
+    g.fillStyle = grd; g.fillRect(0, 0, w, h);
+    // Fine Xuan paper cellulose fibers
+    const fibN = Math.floor(420 * +$("fib").value);
+    g.strokeStyle = "rgba(120,104,80,0.08)"; g.lineWidth = 1;
+    for (let i = 0; i < fibN; i++) {
+      const x = Math.random() * w, y = Math.random() * h, len = 8 + Math.random() * 26, a = Math.random() * Math.PI;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len); g.stroke();
+    }
+  }
+  // Gold leaf flecks
+  const goldN = Math.floor(140 * +$("gold").value);
+  flecks = [];
+  for (let i = 0; i < goldN; i++) {
+    const x = Math.random() * w, y = Math.random() * h, sz = 1.5 + Math.random() * 6.5;
+    flecks.push({ x, y, sz, ang: Math.random() * Math.PI });
+    g.save(); g.translate(x, y); g.rotate(Math.random() * Math.PI);
+    g.fillStyle = mode === "gold" ? "rgba(251,191,36,0.22)" : "rgba(217,158,38,0.48)";
+    g.fillRect(-sz/2, -sz/3, sz, sz * 0.65);
+    g.restore();
+  }
+}
+
+function spawnDrop(cx, cy) {
+  const n = +$("tend").value;
+  for (let i = 0; i < n; i++) {
+    const ang = (i / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+    walkers.push({
+      x: cx + (Math.random() - 0.5) * 14,
+      y: cy + (Math.random() - 0.5) * 14,
+      ang,
+      speed: (0.85 + Math.random() * 1.45) * +$("spd").value,
+      rad: 8 + Math.random() * 24,
+      life: 1.0,
+      decay: 0.0028 + Math.random() * 0.0042,
+      wobble: (Math.random() - 0.5) * 0.16
+    });
+  }
+}
+
+function resetSim() {
+  walkers = [];
+  buildPaperTexture();
+  ctx.drawImage(bgCanvas, 0, 0);
+  const cnt = +$("drops").value, w = canvas.width, h = canvas.height;
+  for (let i = 0; i < cnt; i++) {
+    const px = w * (0.18 + (i / Math.max(1, cnt - 1)) * 0.64) + (Math.random() - 0.5) * 80;
+    const py = h * (0.28 + Math.random() * 0.44);
+    spawnDrop(cnt === 1 ? w * 0.5 : px, cnt === 1 ? h * 0.5 : py);
+  }
+}
+
+function hexToRgba(hex, a) {
+  const s = hex.replace("#", "");
+  return `rgba(${parseInt(s.slice(0,2),16)},${parseInt(s.slice(2,4),16)},${parseInt(s.slice(4,6),16)},${a})`;
+}
+
+function step() {
+  $("vDrops").textContent = $("drops").value;
+  $("vSpd").textContent = (+$("spd").value).toFixed(2);
+  $("vTend").textContent = $("tend").value;
+  $("vGold").textContent = (+$("gold").value).toFixed(2);
+  $("vFib").textContent = (+$("fib").value).toFixed(2);
+
+  const mode = $("mode").value;
+  const inkHex = $("cInk").value;
+  const next = [];
+
+  for (let i = 0; i < walkers.length; i++) {
+    const w = walkers[i];
+    if (w.life <= 0.02) continue;
+    w.ang += w.wobble + (Math.random() - 0.5) * 0.24;
+    w.x += Math.cos(w.ang) * w.speed * 2.1;
+    w.y += Math.sin(w.ang) * w.speed * 2.1;
+    w.rad += 0.16 * +$("spd").value;
+    w.life -= w.decay;
+
+    const r = Math.max(2, w.rad * (0.45 + w.life * 0.75));
+    const grd = ctx.createRadialGradient(w.x, w.y, r * 0.12, w.x, w.y, r);
+    if (mode === "matte") {
+      grd.addColorStop(0, `rgba(255,255,255,${0.26 * w.life})`);
+      grd.addColorStop(0.7, `rgba(240,240,240,${0.12 * w.life})`);
+      grd.addColorStop(1, "rgba(255,255,255,0)");
+    } else if (mode === "gold") {
+      grd.addColorStop(0, `rgba(253,224,71,${0.18 * w.life})`);
+      grd.addColorStop(0.55, `rgba(217,119,6,${0.10 * w.life})`);
+      grd.addColorStop(1, "rgba(0,0,0,0)");
+    } else {
+      grd.addColorStop(0, hexToRgba(inkHex, 0.22 * w.life));
+      grd.addColorStop(0.65, hexToRgba(inkHex, 0.08 * w.life));
+      grd.addColorStop(0.92, `rgba(92,82,68,${0.045 * w.life})`);
+      grd.addColorStop(1, hexToRgba(inkHex, 0));
+    }
+    ctx.fillStyle = grd;
+    ctx.beginPath(); ctx.arc(w.x, w.y, r, 0, Math.PI * 2); ctx.fill();
+
+    // Occasional capillary branching
+    if (w.life > 0.35 && walkers.length < 480 && Math.random() < 0.018) {
+      next.push({
+        x: w.x, y: w.y, ang: w.ang + (Math.random() > 0.5 ? 0.65 : -0.65),
+        speed: w.speed * 0.85, rad: w.rad * 0.62, life: w.life * 0.75, decay: w.decay * 1.25, wobble: -w.wobble
+      });
+    }
+    next.push(w);
+  }
+  walkers = next;
+  requestAnimationFrame(step);
+}
+
+canvas.onclick = (e) => {
+  const r = canvas.getBoundingClientRect();
+  spawnDrop((e.clientX - r.left) / r.width * canvas.width, (e.clientY - r.top) / r.height * canvas.height);
+};
+$("aspect").onchange = () => {
+  const v = $("aspect").value === "9:16";
+  canvas.width = v ? 540 : 960; canvas.height = v ? 960 : 540; resetSim();
+};
+$("mode").onchange = resetSim;
+$("btnReplay").onclick = resetSim;
+$("pXuan").onclick  = () => { $("mode").value="xuan"; $("drops").value=5; $("gold").value=0.8; $("cInk").value="#14181e"; resetSim(); };
+$("pMatte").onclick = () => { $("mode").value="matte"; $("drops").value=6; $("spd").value=1.5; resetSim(); };
+$("pGold").onclick  = () => { $("mode").value="gold"; $("drops").value=5; $("gold").value=1.2; resetSim(); };
+
+$("btnPng").onclick = () => {
+  const a = document.createElement("a");
+  a.href = canvas.toDataURL("image/png");
+  a.download = `studio98_ink_${$("mode").value}.png`; a.click();
+};
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  resetSim(); chunks = [];
+  const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+  rec = new MediaRecorder(canvas.captureStream(60), { mimeType: mime, videoBitsPerSecond: 9500000 });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = `studio98_ink_${$("mode").value}.webm`; a.click();
+    $("btnRec").textContent = "录制晕染 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "停止录制 WebM";
+};
+
+resetSim(); requestAnimationFrame(step);
+</script>
+</body>
+</html>

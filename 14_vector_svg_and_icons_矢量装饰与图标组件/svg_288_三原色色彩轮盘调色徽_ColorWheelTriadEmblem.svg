@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Broadcast Color-Wheel Chromatic Triad Grading Emblem</title>
+  <defs>
+    <linearGradient id="cw288a" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EF4444"/>
+      <stop offset="100%" stop-color="#FACC15"/>
+    </linearGradient>
+    <linearGradient id="cw288b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="cw288c" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Vectorscope Calibration Ring -->
+  <circle cx="256" cy="256" r="224" stroke="#475569" stroke-width="4"/>
+  <!-- Six Chromatic Hue Ring Sectors -->
+  <g stroke-width="26" stroke-linecap="butt">
+    <path d="M256 64 A192 192 0 0 1 422 160" stroke="#EF4444"/>
+    <path d="M422 160 A192 192 0 0 1 422 352" stroke="#FACC15"/>
+    <path d="M422 352 A192 192 0 0 1 256 448" stroke="#22C55E"/>
+    <path d="M256 448 A192 192 0 0 1 90 352" stroke="#06B6D4"/>
+    <path d="M90 352 A192 192 0 0 1 90 160" stroke="#3B82F6"/>
+    <path d="M90 160 A192 192 0 0 1 256 64" stroke="#EC4899"/>
+  </g>
+  <!-- Inner Vectorscope Graticule -->
+  <circle cx="256" cy="256" r="154" stroke="#CBD5E1" stroke-width="2.5" opacity="0.6"/>
+  <path d="M102 256 H410 M256 102 V410" stroke="#64748B" stroke-width="2" stroke-dasharray="8 8"/>
+  <!-- Equilateral Chromatic Harmony Triad Inscribed -->
+  <polygon points="256,104 388,332 124,332" fill="#FFFFFF" fill-opacity="0.06" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Primary Triad Vertex Calibration Targets -->
+  <circle cx="256" cy="104" r="16" fill="#EF4444" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="388" cy="332" r="16" fill="#22C55E" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="124" cy="332" r="16" fill="#3B82F6" stroke="#FFFFFF" stroke-width="4"/>
+  <!-- White-Balance Center Crosshair Target -->
+  <circle cx="256" cy="256" r="22" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="256" cy="256" r="7" fill="#FFFFFF"/>
+</svg>

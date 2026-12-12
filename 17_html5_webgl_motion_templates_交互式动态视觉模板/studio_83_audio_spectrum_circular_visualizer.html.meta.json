@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_83",
+  "file_name": "studio_83_audio_spectrum_circular_visualizer.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_83_audio_spectrum_circular_visualizer.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D + WebAudio 交互式视觉工作室《Studio 83 · 环形广播频谱可视化与录制台 · Circular Audio Spectrum》：WebAudio 环形与镜像线性广播频谱可视化台，内置离线节奏合成源、本地音频拖入与麦克风驱动，支持透明底 WebM/PNG 导出。",
+  "summary_en": "Zero-CDN offline Canvas 2D + WebAudio interactive studio (Studio 83 · 环形广播频谱可视化与录制台 · Circular Audio Spectrum): WebAudio procedural, file-drop and microphone-driven circular and linear broadcast spectrum visualizer exporting WebM and PNG.",
+  "ai_director_notes_zh": "内置 9 个调参控件与 5 个操作按钮（如：▶ 启用内置节奏合成源, 🎙 麦克风输入, 透明底: 关, 导出 PNG, 录制 WebM），支持 WebM Video (MediaRecorder), PNG Snapshot, Alpha / Transparent Background。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 83 · 环形广播频谱可视化与录制台 · Circular Audio Spectrum」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["律动科技", "交互实时渲染", "零CDN离线"],
+  "scene_tags": ["音频可视化", "播客包装", "音乐卡点"],
+  "genre_fit": ["知识中视频", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_83_audio_spectrum_circular_visualizer.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 10306,
+    "line_count": 218,
+    "html_title": "Studio 83 · 环形广播频谱可视化与录制台 · Circular Audio Spectrum",
+    "render_engine": "Canvas 2D + WebAudio",
+    "zero_cdn_offline": true,
+    "control_input_count": 9,
+    "button_count": 5,
+    "sample_buttons": ["▶ 启用内置节奏合成源", "🎙 麦克风输入", "透明底: 关", "导出 PNG", "录制 WebM"],
+    "export_capabilities": ["WebM Video (MediaRecorder)", "PNG Snapshot", "Alpha / Transparent Background"]
+  }
+}

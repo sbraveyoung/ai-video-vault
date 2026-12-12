@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_53_macrocluespotlightrackfocus",
+  "file_name": "fusion_53_微距线索道具聚光移焦_MacroClueSpotlightRackFocus.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_53_微距线索道具聚光移焦_MacroClueSpotlightRackFocus.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 戏剧焦点引导宏 `MacroClueSpotlightRackFocus`（「微距线索道具聚光移焦」）：在入场前 24 帧内将背景平滑拉虚（0→13.5px）并压暗至 0.52 曝光，同时对 Clue Prop Focus Center 椭圆焦点区内道具执行 UnsharpMask 微距锐化与暖金提亮，瞬间引导观众视线锁定关键证据。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'MacroClueSpotlightRackFocus' animating a 24-frame optical rack-focus surround blur (0 to 13.5px) and exposure dim (0.52) while sharpening and warmly lifting the spotlighted clue prop area to force immediate viewer attention.",
+  "ai_director_notes_zh": "只需把 Clue Prop Focus Center 拖拽对准怀表刻度、火漆印纹或合同签名位置，入场 0.8 秒内环境自然虚暗退场、证据刻痕锐利跳出，与 41_ 道具拟音高潮帧同步效果极佳。",
+  "when_to_use_zh": "短剧关键道具揭示、探案复盘、财经财报单行数据聚焦、商品局部工艺微距展示时使用。",
+  "avoid_when_zh": "全景宏大风光建筑展示无需强压暗四周时，请将 Surround Exposure Dim 调回 0.85 以上。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["线索锁定", "戏剧移焦", "聚光锐利", "悬疑压迫"],
+  "scene_tags": [
+    "道具微距",
+    "证据特写",
+    "桌面线索",
+    "产品细节",
+    "微距聚光移焦",
+    "27_道具特写配套",
+    "线索焦点引导",
+    "自动移焦虚化",
+    "悬疑证据高亮",
+    "达芬奇宏",
+    "macro clue spotlight rack-focus",
+    "category 27 companion",
+    "automated rack focus",
+    "dramatic prop highlight",
+    "DaVinci Fusion macro"
+  ],
+  "genre_fit": ["悬疑短剧", "刑侦推理", "商业案例拆解", "精工产品片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_53_微距线索道具聚光移焦_MacroClueSpotlightRackFocus.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'MacroClueSpotlightRackFocus'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3399,
+    "line_count": 84,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "MacroClueSpotlightRackFocus",
+    "exposed_parameters": [
+      "Clue Prop Focus Center",
+      "Focus Spot Width",
+      "Focus Spot Height",
+      "Bokeh Transition Feather",
+      "Surround Rack-Focus Blur",
+      "Surround Exposure Dim",
+      "In-Focus Prop Crispness"
+    ],
+    "internal_nodes": ["PropPlatePipe", "FocusSpotMask", "OutOfFocusBokeh", "SurroundDimGrade", "PropMicroSharpen", "PropKeyWarmLift", "RackFocusSpotlightComp"]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_29_fast_comic_strip_beat_montage",
+  "title_zh": "竖屏极速140BPM多屏节拍混剪（9:16）",
+  "title_en": "Vertical 140BPM 3-Panel Comic Strip Beat Montage (9:16)",
+  "genre": "douyin_fast_montage_9x16",
+  "description_zh": "30_AI矩阵脉冲片头+29_三格漫画分镜展开框+22_环形镜像频谱+24_双目标对比标注+30_暗金反转定格边框+02_140BPM陷阱鼓+31_冲击波/星际曲速双同步转场。",
+  "description_en": "AI matrix opener (30_), 3-panel comic strip rig (29_) with 3 action clips, circular audio spectrum (22_), dual callout (24_), gold twist cliffhanger frame (30_), 140BPM trap drums + shockwave/warp AV transitions (31_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_01_都市短剧青橙电影感_TealAndOrange.cube",
+    "intensity": 0.58
+  },
+  "shots": [
+    {
+      "id": "id",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_08_AI矩阵脉冲片头定版卡_AIMatrixIdentCard_9x16_3.5s.mp4",
+      "duration": 2.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_05_中心冲击波光环震荡套件_ShockwaveRingImpact_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true
+      }
+    },
+    {
+      "id": "c1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_06_极光雪原银河漫天飘雪_9x16_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_09_星际曲速流光拉伸套件_WarpStreakJump_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true
+      }
+    },
+    {
+      "id": "comic",
+      "path": "09_motion_backgrounds_动态循环背景视频/mbg_01_极光流光丝绸渐变循环_AuroraSilk_9x16_6s.mp4",
+      "duration": 4.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_61_径向冲击波畸变光环_RadialShockwave_9x16_60fps.mp4",
+        "micro_xfade": 0.1
+      }
+    },
+    {
+      "id": "end",
+      "path": "08_broll_videos_动态自然空镜视频/broll_124_奢华商务黑金落地窗星芒_9x16_6s.mp4",
+      "duration": 3.4
+    }
+  ],
+  "overlays": [
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_31_环形镜像均衡器声谱_CircularSpectrum_9x16_5s.mp4",
+      "mode": "screen_blend",
+      "start": 2.8,
+      "end": 6.0,
+      "opacity": 0.85
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 5.9,
+      "end": 9.9,
+      "x": 64,
+      "y": 120,
+      "width": 952,
+      "height": 520,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_03_蔚蓝海岸悬崖白浪海风_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 5.9,
+      "end": 9.9,
+      "x": 64,
+      "y": 700,
+      "width": 952,
+      "height": 520,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_122_仙侠云海魔法粒子螺旋升腾_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 5.9,
+      "end": 9.9,
+      "x": 64,
+      "y": 1280,
+      "width": 952,
+      "height": 520,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_03_竖屏三格漫画分镜展开框_Vert3PanelComicStrip_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 5.9,
+      "end": 9.9,
+      "opacity": 0.96,
+      "loop": true
+    },
+    {
+      "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_20_竖屏双目标对比标注线_DualCalloutVert_9x16_4s.mp4",
+      "mode": "screen_blend",
+      "start": 6.2,
+      "end": 9.8,
+      "opacity": 0.88
+    },
+    {
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_04_暗金宿命反转定格边框_GoldTwistCliffhanger_9x16_4.5s.webm",
+      "mode": "alpha_over",
+      "start": 10.0,
+      "end": 13.3,
+      "opacity": 0.96
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_11_轻喜剧综艺快剪人声槽混音_ComedyFastCutVoiceBed_60s.wav",
+      "trim_start": 2.0,
+      "gain_db": -5.0
+    },
+    "rhythm": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_01_陷阱说唱高速滚踩_TrapHiHatRoll_140bpm_8bar.wav",
+      "gain_db": -14.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_120_极速808低频骤降_Heavy808Drop.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -8.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  }
+}

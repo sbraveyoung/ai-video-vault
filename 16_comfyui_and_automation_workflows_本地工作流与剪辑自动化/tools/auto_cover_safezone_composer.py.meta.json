@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_auto_cover_safezone_composer_py_efff",
+  "file_name": "auto_cover_safezone_composer.py",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/auto_cover_safezone_composer.py",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Python 剪辑自动化 CLI 工具 `auto_cover_safezone_composer.py`：Automated High-CTR Chinese Cover & Platform Safe-Zone Composer (PIL).；支持参数 --input --output --safezone-preview --platform --title --subtitle。",
+  "summary_en": "Python editing automation CLI (auto_cover_safezone_composer.py): Automated High-CTR Chinese Cover & Platform Safe-Zone Composer (PIL).; CLI flags: --input --output --safezone-preview --platform --title --subtitle.",
+  "ai_director_notes_zh": "核心函数：_require_pil, load_font, make_procedural_backdrop, fit_cover, draw_multistroke_text, compose_cover；全部解析 CLI 参数：--input, --output, --safezone-preview, --platform, --title, --subtitle, --badge, --y-ratio, --font, --dry-run。AI Agent 可直接命令行调度实现零手工批量后期。",
+  "when_to_use_zh": "需要命令行批量自动化执行 `auto_cover_safezone_composer` 对应后期工序（Ken Burns、安全区封面、响度标准化、自动闪避、剪映草稿等）时调用。",
+  "avoid_when_zh": "调用前务必先运行 `--help` 确认必填输入输出路径，避免覆盖原始母带文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效", "高点击率", "强节奏", "醒目"],
+  "scene_tags": ["短视频封面", "信息标注", "节奏转场"],
+  "genre_fit": ["抖音短视频", "微信视频号", "知识口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/auto_cover_safezone_composer.py' --help  # Key flags: --input --output --safezone-preview --platform --title --subtitle"
+  },
+  "measured_tech": {
+    "file_size_bytes": 11314,
+    "line_count": 280,
+    "docstring_summary": "Automated High-CTR Chinese Cover & Platform Safe-Zone Composer (PIL).",
+    "cli_flags": ["--input", "--output", "--safezone-preview", "--platform", "--title", "--subtitle", "--badge", "--y-ratio", "--font", "--dry-run"],
+    "top_functions": ["_require_pil", "load_font", "make_procedural_backdrop", "fit_cover", "draw_multistroke_text", "compose_cover", "parse_args", "main"]
+  }
+}

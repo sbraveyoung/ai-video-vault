@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Traditional Suzhou Moon-Gate and Sliding Timber Lattice Reveal (9x16)</title>
+  <defs>
+    <linearGradient id="plasterWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5F5F0" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#D6D3C9" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="darkTile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3F3F46"/>
+      <stop offset="100%" stop-color="#18181B"/>
+    </linearGradient>
+    <linearGradient id="walnutWood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#78350F"/>
+      <stop offset="50%" stop-color="#451A03"/>
+      <stop offset="100%" stop-color="#271206"/>
+    </linearGradient>
+    <linearGradient id="inkGarden" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="52%" stop-color="#1E3A3A"/>
+      <stop offset="100%" stop-color="#0C2424"/>
+    </linearGradient>
+    <radialGradient id="lanternWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#78350F" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="moonClipV">
+      <circle cx="540" cy="940" r="355"/>
+    </clipPath>
+    <filter id="goldSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Classical Jiangnan Stepped Horse-Head Gable Silhouette & Outer Wall -->
+  <path d="M90 300 H220 V220 H380 V155 H700 V220 H860 V300 H990 V1820 H90 Z" fill="url(#plasterWall)" stroke="#57534E" stroke-width="5"/>
+  <!-- Dark Ceramic Roof-Tile Cap Trim -->
+  <path d="M74 300 H220 V220 H380 V155 H700 V220 H860 V300 H1006" fill="none" stroke="url(#darkTile)" stroke-width="24" stroke-linejoin="miter"/>
+  <path d="M90 318 H235 V238 H395 V174 H685 V238 H845 V318 H990" fill="none" stroke="#A8A29E" stroke-width="3"/>
+
+  <!-- Inner Courtyard Revealed Behind Circular Moon-Gate -->
+  <g clip-path="url(#moonClipV)">
+    <circle cx="540" cy="940" r="360" fill="url(#inkGarden)"/>
+    <!-- Nested Inner Secondary Courtyard Moon-Arch Perspective -->
+    <circle cx="540" cy="940" r="245" fill="#132A2E" stroke="#94A3B8" stroke-width="6" opacity="0.72"/>
+    <circle cx="540" cy="940" r="145" fill="#0B1F22" stroke="#D6A85C" stroke-width="3" opacity="0.78">
+      <animate attributeName="r" values="140;154;140" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Ambient Warm Courtyard Lantern Glow -->
+    <circle cx="540" cy="860" r="185" fill="url(#lanternWarm)">
+      <animate attributeName="opacity" values="0.45;0.95;0.45" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Geometric Stepping-Stone Courtyard Pool Ripples -->
+    <g transform="translate(540 1165)" fill="none" stroke="#5EEAD4" stroke-width="2.5">
+      <ellipse rx="65" ry="18" opacity="0.7"><animate attributeName="rx" values="40;210" dur="4.5s" repeatCount="indefinite"/><animate attributeName="ry" values="10;46" dur="4.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0" dur="4.5s" repeatCount="indefinite"/></ellipse>
+      <ellipse rx="65" ry="18" opacity="0.7"><animate attributeName="rx" values="40;210" begin="2.25s" dur="4.5s" repeatCount="indefinite"/><animate attributeName="ry" values="10;46" begin="2.25s" dur="4.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0" begin="2.25s" dur="4.5s" repeatCount="indefinite"/></ellipse>
+    </g>
+    <!-- Drifting Geometric Gold-Leaf Diamonds Inside Courtyard -->
+    <g fill="#FDE68A" filter="url(#goldSoft)">
+      <polygon points="0,-10 7,0 0,10 -7,0"><animateMotion path="M390 1080 Q470 920 530 760" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.9;0" dur="7s" repeatCount="indefinite"/></polygon>
+      <polygon points="0,-8 6,0 0,8 -6,0"><animateMotion path="M680 1050 Q610 910 560 740" begin="2.4s" dur="7.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0.85;0" begin="2.4s" dur="7.4s" repeatCount="indefinite"/></polygon>
+    </g>
+
+    <!-- Left Sliding Carved Suzhou Timber Lattice Door Panel -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-315 0;-315 0;0 0;0 0" keyTimes="0;0.28;0.66;0.9;1" calcMode="spline" keySplines="0.45 0 0.25 1;0 0 1 1;0.45 0 0.25 1;0 0 1 1" dur="10s" repeatCount="indefinite"/>
+      <rect x="180" y="575" width="360" height="730" fill="#271206" fill-opacity="0.86" stroke="url(#walnutWood)" stroke-width="14"/>
+      <g fill="none" stroke="#B45309" stroke-width="5">
+        <rect x="208" y="605" width="304" height="670"/>
+        <!-- Octagonal & Diamond Ice-Ray Timber Lattice Geometry -->
+        <path d="M208 740 H512 M208 940 H512 M208 1140 H512"/>
+        <path d="M360 605 V1275"/>
+        <polygon points="360,640 465,740 360,840 255,740"/>
+        <polygon points="360,840 465,940 360,1040 255,940"/>
+        <polygon points="360,1040 465,1140 360,1240 255,1140"/>
+      </g>
+      <!-- Brass Pull Ring on Door Edge -->
+      <circle cx="516" cy="940" r="14" fill="none" stroke="#F59E0B" stroke-width="5"/>
+    </g>
+
+    <!-- Right Sliding Carved Suzhou Timber Lattice Door Panel -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;315 0;315 0;0 0;0 0" keyTimes="0;0.28;0.66;0.9;1" calcMode="spline" keySplines="0.45 0 0.25 1;0 0 1 1;0.45 0 0.25 1;0 0 1 1" dur="10s" repeatCount="indefinite"/>
+      <rect x="540" y="575" width="360" height="730" fill="#271206" fill-opacity="0.86" stroke="url(#walnutWood)" stroke-width="14"/>
+      <g fill="none" stroke="#B45309" stroke-width="5">
+        <rect x="568" y="605" width="304" height="670"/>
+        <path d="M568 740 H872 M568 940 H872 M568 1140 H872"/>
+        <path d="M720 605 V1275"/>
+        <polygon points="720,640 825,740 720,840 615,740"/>
+        <polygon points="720,840 825,940 720,1040 615,940"/>
+        <polygon points="720,1040 825,1140 720,1240 615,1140"/>
+      </g>
+      <circle cx="564" cy="940" r="14" fill="none" stroke="#F59E0B" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- Crisp Circular Dark-Stone Moon-Gate Rim Molding -->
+  <circle cx="540" cy="940" r="362" fill="none" stroke="#27272A" stroke-width="26"/>
+  <circle cx="540" cy="940" r="384" fill="none" stroke="#78716C" stroke-width="5"/>
+  <circle cx="540" cy="940" r="348" fill="none" stroke="#D6A85C" stroke-width="3" opacity="0.85"/>
+
+  <!-- Lower Courtyard Stone Threshold & Geometric Fretwork Plinth -->
+  <g transform="translate(540 1560)">
+    <rect x="-385" y="-65" width="770" height="130" rx="8" fill="#1C1917" stroke="#57534E" stroke-width="4"/>
+    <path d="M-355 -35 H355 M-355 35 H355" stroke="#D6A85C" stroke-width="3"/>
+    <!-- Rotating Central Geometric Medallion Emblem -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="0;45;45;0;0" keyTimes="0;0.28;0.66;0.9;1" dur="10s" repeatCount="indefinite"/>
+      <polygon points="0,-42 42,0 0,42 -42,0" fill="none" stroke="#F59E0B" stroke-width="4"/>
+      <rect x="-24" y="-24" width="48" height="48" fill="none" stroke="#FDE68A" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg>

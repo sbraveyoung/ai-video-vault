@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 88 · AI 资产 .meta.json 与目录索引检视工作台 · Meta Inspector</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090d16;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#111827;border-bottom:1px solid #25344d;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#38bdf8}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,input{background:#192336;color:#e6eef8;border:1px solid #304260;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#38bdf8}
+button.primary{background:#0284c7;border-color:#38bdf8;color:#fff;font-weight:600}
+.filters{display:flex;gap:8px;padding:8px 16px;background:#0e1523;border-bottom:1px solid #223048;flex-wrap:wrap;align-items:center}
+main{display:grid;grid-template-columns:1fr 410px;flex:1;min-height:0}
+.table-wrap{overflow:auto;padding:10px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:7px 9px;border-bottom:1px solid #1e293b;text-align:left}
+th{position:sticky;top:0;background:#131b2c;color:#93c5fd;font-size:11px;text-transform:uppercase}
+tr:hover{background:#152035;cursor:pointer}
+tr.active{background:#1b2e4b}
+.detail{border-left:1px solid #25344d;background:#0d1320;padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.drop{border:1px dashed #38bdf8;border-radius:6px;padding:8px 12px;font-size:11px;color:#7dd3fc;text-align:center}
+.tag{display:inline-block;padding:2px 7px;margin:2px;border-radius:99px;background:#1e293b;color:#cbd5e1;font-size:11px}
+.pill-ok{background:#052e16;color:#86efac;border:1px solid #22c55e;padding:2px 8px;border-radius:99px;font-size:11px}
+.pill-bad{background:#450a0a;color:#fca5a5;border:1px solid #ef4444;padding:2px 8px;border-radius:99px;font-size:11px}
+pre{background:#060a12;border:1px solid #223048;border-radius:6px;padding:8px;font-size:11px;color:#a5f3fc;white-space:pre-wrap;word-break:break-all;max-height:240px;overflow:auto}
+@media(max-width:960px){main{grid-template-columns:1fr;overflow:auto}body{height:auto;overflow:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 88 · .meta.json 侧车 & ai_catalog_index.jsonl 本地检视工作台</h1>
+  <div class="bar">
+    <input id="fileIn" type="file" accept=".json,.jsonl" multiple>
+    <button id="btnDemo">加载示例样本</button>
+    <button id="btnExportJson" class="primary">导出筛选结果 JSON</button>
+    <button id="btnExportCsv">导出 CSV</button>
+  </div>
+</header>
+<div class="filters">
+  <input id="q" placeholder="搜索中文/英文摘要、文件名、标签..." style="min-width:240px">
+  <select id="fCat"><option value="">全部类目</option></select>
+  <select id="fMode"><option value="">全部 compositing.mode</option></select>
+  <select id="fAspect"><option value="">全部画幅</option><option value="9:16">9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option></select>
+  <label style="display:flex;align-items:center;gap:4px;font-size:12px;color:#94a3b8"><input id="noPeople" type="checkbox" checked> 仅无人物</label>
+  <label style="display:flex;align-items:center;gap:4px;font-size:12px;color:#94a3b8"><input id="noVocals" type="checkbox" checked> 仅无人声</label>
+  <span id="countInfo" style="margin-left:auto;font-size:12px;color:#7dd3fc;font-family:monospace">0 items</span>
+</div>
+<main>
+  <section class="table-wrap" id="dropZone">
+    <div class="drop" style="margin-bottom:10px">将本地 <code>ai_catalog_index.jsonl</code> 或任意多个 <code>*.meta.json</code> 文件拖拽到此处即时检视（100% 离线本地解析）</div>
+    <table>
+      <thead><tr><th>Asset ID</th><th>类目</th><th>模式</th><th>画幅</th><th>合规</th><th>摘要</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+  <aside class="detail" id="detail">
+    <div style="color:#94a3b8;font-size:12px">点击左侧任意资产查看完整侧车字段、Schema 校验与 FFmpeg 合成片段。</div>
+  </aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let allItems = [], filtered = [], selIdx = 0;
+
+const DEMO = [
+  { schema_version: "1.0", asset_id: "cat17_studio_73", file_name: "studio_73_edit_json_visual_timeline_composer.html", relative_path: "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_73_edit_json_visual_timeline_composer.html", category: "17_html5_webgl_motion_templates", asset_type: "interactive_html5_studio", summary_zh: "可视化多轨 .edit.json 时间线编排器", summary_en: "Visual multi-track .edit.json timeline composer", contains_people: false, contains_vocals: false, mood_tags: ["工程提效","零CDN离线"], compositing: { mode: "browser_render_export", has_alpha: false, ffmpeg_snippet: "# Open studio_73 in browser and export .edit.json" }, measured_tech: { aspect_ratio: "9:16", zero_cdn_offline: true } },
+  { schema_version: "1.0", asset_id: "cat36_ir_01_tight_closet", file_name: "ir_01_tight_closet_0.35s.wav", relative_path: "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_01_tight_closet_0.35s.wav", category: "36_ai_layered_soundscapes_and_roomtones", asset_type: "audio_convolution_ir", summary_zh: "紧凑衣帽间 0.35s 立体声卷积脉冲响应", summary_en: "Tight closet 0.35s true-stereo convolution reverb IR", contains_people: false, contains_vocals: false, mood_tags: ["静谧","空间声学"], compositing: { mode: "convolution_ir_wav", recommended_gain_db: 0, ffmpeg_snippet: "/opt/homebrew/bin/ffmpeg -i dry.wav -i ir_01_tight_closet_0.35s.wav -filter_complex \"[0:a][1:a]afir=dry=1:wet=1:gtype=none:irnorm=2\" out.wav" }, measured_tech: { rt60_sec: 0.278, sample_rate: 48000 } },
+  { schema_version: "1.0", asset_id: "cat16_tool_ai_auto_beat_cutter", file_name: "ai_auto_beat_cutter.py", relative_path: "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/ai_auto_beat_cutter.py", category: "16_comfyui_and_automation_workflows", asset_type: "cli_script_python", summary_zh: "读取 beatgrid_*.json 与素材目录自动生成卡点 .edit.json", summary_en: "Auto beat-synced timeline builder from 31_ beatgrid JSON", contains_people: false, contains_vocals: false, mood_tags: ["自动化流水线"], compositing: { mode: "pipeline_tool", ffmpeg_snippet: "python3 ai_auto_beat_cutter.py --help" }, measured_tech: { aspect_ratio: "9:16" } }
+];
+
+function normRecord(raw) {
+  const comp = raw.compositing || {};
+  const mt = raw.measured_tech || {};
+  return {
+    raw,
+    asset_id: raw.asset_id || raw.file_name || "unknown",
+    category: raw.category || (raw.relative_path || "").split("/")[0] || "",
+    mode: raw.compositing_mode || comp.mode || "",
+    aspect: raw.aspect_ratio || mt.aspect_ratio || "",
+    contains_people: Boolean(raw.contains_people),
+    contains_vocals: Boolean(raw.contains_vocals),
+    summary_zh: raw.summary_zh || "",
+    summary_en: raw.summary_en || "",
+    relative_path: raw.relative_path || "",
+    snippet: comp.ffmpeg_snippet || "",
+    tags: [...(raw.mood_tags || []), ...(raw.scene_tags || []), ...(raw.genre_fit || [])],
+    schemaOk: Boolean(raw.asset_id && raw.relative_path && (raw.compositing_mode || comp.mode))
+  };
+}
+
+function rebuildSelects() {
+  const cats = [...new Set(allItems.map((x) => x.category).filter(Boolean))].sort();
+  const modes = [...new Set(allItems.map((x) => x.mode).filter(Boolean))].sort();
+  $("fCat").innerHTML = '<option value="">全部类目 (' + cats.length + ')</option>' + cats.map((c) => `<option value="${c}">${c.slice(0, 32)}</option>`).join("");
+  $("fMode").innerHTML = '<option value="">全部 mode (' + modes.length + ')</option>' + modes.map((m) => `<option value="${m}">${m}</option>`).join("");
+}
+
+function applyFilter() {
+  const q = $("q").value.trim().toLowerCase();
+  const cat = $("fCat").value, mode = $("fMode").value, asp = $("fAspect").value;
+  const np = $("noPeople").checked, nv = $("noVocals").checked;
+  filtered = allItems.filter((it) => {
+    if (cat && it.category !== cat) return false;
+    if (mode && it.mode !== mode) return false;
+    if (asp && it.aspect !== asp) return false;
+    if (np && it.contains_people) return false;
+    if (nv && it.contains_vocals) return false;
+    if (q) {
+      const hay = `${it.asset_id} ${it.relative_path} ${it.summary_zh} ${it.summary_en} ${it.tags.join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  $("countInfo").textContent = `${filtered.length} / ${allItems.length} items`;
+  selIdx = Math.min(selIdx, Math.max(0, filtered.length - 1));
+  renderTable();
+  renderDetail();
+}
+
+function renderTable() {
+  const tb = $("tbody"); tb.innerHTML = "";
+  filtered.slice(0, 300).forEach((it, i) => {
+    const tr = document.createElement("tr");
+    if (i === selIdx) tr.className = "active";
+    tr.innerHTML = `<td><code>${it.asset_id.slice(0, 28)}</code></td><td>${it.category.slice(0, 18)}</td><td>${it.mode}</td><td>${it.aspect || "—"}</td><td>${it.schemaOk ? '<span class="pill-ok">OK</span>' : '<span class="pill-bad">CHK</span>'}</td><td>${it.summary_zh.slice(0, 38)}</td>`;
+    tr.onclick = () => { selIdx = i; renderTable(); renderDetail(); };
+    tb.appendChild(tr);
+  });
+}
+
+function renderDetail() {
+  const d = $("detail"), it = filtered[selIdx];
+  if (!it) { d.innerHTML = '<div style="color:#94a3b8;font-size:12px">无匹配记录</div>'; return; }
+  d.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong style="color:#7dd3fc;font-size:13px">${it.asset_id}</strong>
+      <span class="${it.schemaOk ? 'pill-ok' : 'pill-bad'}">${it.schemaOk ? 'Schema OK' : 'Incomplete'}</span>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;word-break:break-all">${it.relative_path}</div>
+    <div style="font-size:12px;line-height:1.5">${it.summary_zh}<br><span style="color:#94a3b8">${it.summary_en}</span></div>
+    <div>${it.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:11px;color:#93c5fd">FFmpeg / CLI 片段</span>
+      <button id="btnCopySnip">复制片段</button>
+    </div>
+    <pre>${it.snippet || "# No ffmpeg_snippet in catalog record (load full .meta.json)"}</pre>
+    <div style="font-size:11px;color:#93c5fd">完整 JSON 原文</div>
+    <pre>${JSON.stringify(it.raw, null, 2)}</pre>
+  `;
+  const btn = $("btnCopySnip");
+  if (btn) btn.onclick = () => navigator.clipboard && navigator.clipboard.writeText(it.snippet || it.relative_path);
+}
+
+async function ingestFiles(fileList) {
+  const loaded = [];
+  for (const f of fileList) {
+    const txt = await f.text();
+    if (f.name.endsWith(".jsonl")) {
+      txt.split("\n").forEach((ln) => { if (ln.trim()) { try { loaded.push(normRecord(JSON.parse(ln))); } catch (_) {} } });
+    } else {
+      try {
+        const obj = JSON.parse(txt);
+        if (Array.isArray(obj)) obj.forEach((x) => loaded.push(normRecord(x)));
+        else loaded.push(normRecord(obj));
+      } catch (_) {}
+    }
+  }
+  if (loaded.length) { allItems = loaded; selIdx = 0; rebuildSelects(); applyFilter(); }
+}
+
+$("fileIn").onchange = (e) => ingestFiles(e.target.files);
+$("dropZone").ondragover = (e) => e.preventDefault();
+$("dropZone").ondrop = (e) => { e.preventDefault(); ingestFiles(e.dataTransfer.files); };
+$("btnDemo").onclick = () => { allItems = DEMO.map(normRecord); selIdx = 0; rebuildSelects(); applyFilter(); };
+["q","fCat","fMode","fAspect","noPeople","noVocals"].forEach((id) => $(id).addEventListener("input", applyFilter));
+$("btnExportJson").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(filtered.map((x) => x.raw), null, 2) + "\n"], { type: "application/json" }));
+  a.download = "filtered_meta_assets.json"; a.click();
+};
+$("btnExportCsv").onclick = () => {
+  const hdr = "asset_id,category,mode,aspect,relative_path,summary_zh\n";
+  const body = filtered.map((x) => [x.asset_id, x.category, x.mode, x.aspect, x.relative_path, x.summary_zh].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([hdr + body + "\n"], { type: "text/csv;charset=utf-8" }));
+  a.download = "filtered_meta_assets.csv"; a.click();
+};
+allItems = DEMO.map(normRecord); rebuildSelects(); applyFilter();
+</script>
+</body>
+</html>

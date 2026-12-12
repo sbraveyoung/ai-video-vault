@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 136 · 多集 .edit.json 系列剧批量编排与壳脚本渲染调度台 (.sh / concat / JSON) · Batch Edit JSON Playlist Runner</title>
+<style>
+:root{--bg:#070a11;--p:#111724;--ln:#232f46;--t:#e6eef8;--m:#899ab8;--a:#38bdf8;--ok:#34d399;--g:#f59e0b;--r:#fb7185}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC",sans-serif;background:var(--bg);color:var(--t);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--p);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.16);color:var(--a);border:1px solid rgba(56,189,248,.42)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#192338;color:var(--t);border:1px solid #2d3c5a;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--a);background:#24324f}
+button.primary{background:linear-gradient(135deg,#0284c7,#059669);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:325px 1fr;min-height:0}
+aside{background:var(--p);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:#0c111c;border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:7px}
+.card h3{font-size:11px;color:var(--a);letter-spacing:.7px;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--m)}
+select,input[type=text]{width:100%;background:#151d2e;color:var(--t);border:1px solid #2a3752;border-radius:6px;padding:4px 6px;font-size:12px}
+.drop{border:1.5px dashed #344b72;border-radius:7px;padding:9px;text-align:center;font-size:11.5px;color:var(--m);cursor:pointer;background:#080c15}
+.drop.over{border-color:var(--a);color:#fff;background:rgba(56,189,248,.12)}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:5px}.presets button{font-size:11px;padding:5px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.st{background:var(--p);border:1px solid var(--ln);border-radius:8px;padding:7px 10px}
+.st .k{font-size:11px;color:var(--m)}.st .v{font-size:13px;font-weight:700;font-family:monospace;color:var(--a);margin-top:2px}
+.work{flex:1;display:grid;grid-template-rows:1fr 122px 170px;gap:8px;min-height:0}
+.tbl-wrap{background:#0b101b;border:1px solid var(--ln);border-radius:9px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{padding:6px 8px;border-bottom:1px solid #1b2538;text-align:left}
+th{background:#111827;color:var(--m);position:sticky;top:0;font-size:11px}
+td input[type=number]{width:58px;background:#151e30;color:#fff;border:1px solid #2b3a55;border-radius:4px;padding:2px 4px}
+.mini-btn{padding:2px 6px;font-size:11px;margin-right:2px}
+#chart{width:100%;height:100%;background:#060a12;border:1px solid var(--ln);border-radius:9px;display:block}
+pre{background:#060910;border:1px solid var(--ln);border-radius:9px;padding:9px;font-size:11px;line-height:1.45;color:#cbd5e1;overflow:auto;font-family:ui-monospace,monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 136 · 多集 .edit.json 系列剧批量编排与壳脚本渲染调度台</span>
+    <span class="tag">搭配 26_ 自动剪辑引擎 · 时长预算甘特图 · 批量 .sh / concat.txt 直出</span>
+  </div>
+  <div class="btns">
+    <button id="btnAdd">+ 添加空剧集</button>
+    <button id="btnSh" class="primary">⬇ 导出批量渲染 .sh</button>
+    <button id="btnConcat" class="ok">⬇ 导出 concat.txt</button>
+    <button id="btnJson">⬇ 导出片单 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>拖入本地 .edit.json 配方 <span>DROP RECIPES</span></h3>
+      <div class="drop" id="dropZone">拖入一个或多个 26_ .edit.json 文件<br>自动解析镜头数、画幅与预估时长</div>
+      <input id="fileIn" type="file" accept=".json" multiple style="display:none">
+    </div>
+    <div class="card">
+      <h3>快速载入系列样板 <span>SERIES PRESETS</span></h3>
+      <div class="presets">
+        <button data-p="drama5">5集竖屏悬疑短剧</button>
+        <button data-p="doc4">4集横屏纪录片季</button>
+        <button data-p="mixed">横竖双版宣发矩阵</button>
+        <button data-p="clear">清空列表</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>渲染管线路径配置 <span>PIPELINE CONFIG</span></h3>
+      <div class="row"><label>剧集目录根</label><input id="rootDir" type="text" value="/Users/sbraveyoung/Downloads/AI/video"></div>
+      <div class="row"><label>输出交付目录</label><input id="outDir" type="text" value="/tmp/series_render_out"></div>
+      <div class="row"><label>响度标准</label><select id="lufsPreset">
+        <option value="douyin">douyin (-14 LUFS 竖屏爆款)</option>
+        <option value="bilibili">bilibili (-14 LUFS 横屏高码)</option>
+        <option value="cinema">cinema (-16 LUFS 纪录片)</option>
+      </select></div>
+      <div class="row"><label>末尾拼接合集</label><select id="doConcat">
+        <option value="1">自动 FFmpeg concat 合集总片</option>
+        <option value="0">仅逐集独立输出</option>
+      </select></div>
+      <div class="row"><label>干跑校验优先</label><select id="dryFirst">
+        <option value="1">渲染前先跑 --dry-run 校验</option>
+        <option value="0">直接正式渲染</option>
+      </select></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="hud">
+      <div class="st"><div class="k">启用剧集数 / 总镜头</div><div class="v" id="outEp">0 集</div></div>
+      <div class="st"><div class="k">全季总时长预算</div><div class="v" id="outDur" style="color:var(--ok)">00:00</div></div>
+      <div class="st"><div class="k">预估本机渲染耗时</div><div class="v" id="outEta" style="color:var(--g)">0s</div></div>
+      <div class="st"><div class="k">预估磁盘占用</div><div class="v" id="outDisk" style="color:var(--r)">0 MB</div></div>
+    </div>
+    <div class="work">
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>启用</th><th>#</th><th>剧集名称 / 配方路径</th><th>画幅</th><th>镜头</th><th>时长(s)</th><th>操作</th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+      <canvas id="chart" width="1060" height="130"></canvas>
+      <pre id="shBox"></pre>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const RDIR='26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/';
+const mkEp=(n,f,a,c,d)=>({on:true,name:n,file:RDIR+f,aspect:a,clips:c,dur:d});
+const PRESETS={
+  drama5:[mkEp('EP01_雨夜钩子','recipe_01.edit.json','9:16',6,18),mkEp('EP02_线索推进','recipe_02.edit.json','9:16',8,24),mkEp('EP03_情绪反转','recipe_03.edit.json','9:16',9,28),mkEp('EP04_双屏高潮','recipe_04.edit.json','9:16',7,22),mkEp('EP05_悬念收束','recipe_05.edit.json','9:16',6,20)],
+  doc4:[mkEp('CH01_山河序幕','recipe_11.edit.json','16:9',10,45),mkEp('CH02_工坊器物','recipe_12.edit.json','16:9',12,52),mkEp('CH03_光影流变','recipe_13.edit.json','16:9',11,48),mkEp('CH04_时间尾声','recipe_14.edit.json','16:9',9,40)],
+  mixed:[mkEp('TRAILER_横屏主预告','recipe_11.edit.json','16:9',8,30),mkEp('TEASER_竖屏抖音版','recipe_01.edit.json','9:16',6,18),mkEp('DEEP_横屏完整拆解','recipe_15.edit.json','16:9',14,65)]
+};
+let list=JSON.parse(JSON.stringify(PRESETS.drama5)),curSh='',curConcat='';
+function renderAll(){
+  const tb=$('tb');tb.innerHTML='';
+  list.forEach((ep,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><input type="checkbox" ${ep.on?'checked':''} data-i="${i}" class="chk"></td>`+
+      `<td style="font-family:monospace;color:var(--m)">${String(i+1).padStart(2,'0')}</td>`+
+      `<td><b>${ep.name}</b><div style="font-size:10.5px;color:var(--m);font-family:monospace">${ep.file}</div></td>`+
+      `<td style="font-family:monospace;color:${ep.aspect==='9:16'?'#38bdf8':'#34d399'}">${ep.aspect}</td>`+
+      `<td style="font-family:monospace">${ep.clips}</td>`+
+      `<td><input type="number" min="4" max="600" value="${ep.dur}" data-i="${i}" class="durIn"></td>`+
+      `<td><button class="mini-btn" data-act="up" data-i="${i}">↑</button><button class="mini-btn" data-act="dn" data-i="${i}">↓</button><button class="mini-btn" data-act="del" data-i="${i}">✕</button></td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('.chk').forEach(el=>el.onchange=()=>{list[+el.dataset.i].on=el.checked;updateBudget();});
+  tb.querySelectorAll('.durIn').forEach(el=>el.oninput=()=>{list[+el.dataset.i].dur=Math.max(1,+el.value||1);updateBudget();});
+  tb.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,a=b.dataset.act;
+    if(a==='del')list.splice(i,1);
+    else if(a==='up'&&i>0)[list[i-1],list[i]]=[list[i],list[i-1]];
+    else if(a==='dn'&&i<list.length-1)[list[i+1],list[i]]=[list[i],list[i+1]];
+    renderAll();
+  });
+  updateBudget();
+}
+function updateBudget(){
+  const active=list.filter(x=>x.on);
+  const totSec=active.reduce((s,x)=>s+x.dur,0);
+  const totClips=active.reduce((s,x)=>s+x.clips,0);
+  const etaSec=Math.round(totSec*0.65+active.length*3);
+  const diskMb=totSec*1.65;
+  $('outEp').textContent=`${active.length} 集 / ${totClips} 镜`;
+  $('outDur').textContent=`${String(Math.floor(totSec/60)).padStart(2,'0')}:${String(Math.round(totSec%60)).padStart(2,'0')} (${totSec}s)`;
+  $('outEta').textContent=`~${etaSec}s (Apple Silicon)`;
+  $('outDisk').textContent=`${diskMb.toFixed(1)} MB`;
+  // Draw stacked budget bar chart
+  const cv=$('chart'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+  ctx.fillStyle='#060a12';ctx.fillRect(0,0,W,H);
+  const cols=['#0ea5e9','#8b5cf6','#10b981','#f59e0b','#ec4899','#22d3ee'];
+  if(active.length&&totSec>0){
+    let x=20;const barW=W-40;
+    active.forEach((ep,i)=>{
+      const w=Math.max(12,(ep.dur/totSec)*barW);
+      ctx.fillStyle=cols[i%cols.length];
+      ctx.fillRect(x,28,w-3,54);
+      ctx.fillStyle='#070a11';ctx.font='700 11px monospace';
+      if(w>56)ctx.fillText(`#${i+1} ${ep.dur}s`,x+6,59);
+      ctx.fillStyle='#94a3b8';ctx.font='10px monospace';
+      if(w>70)ctx.fillText(ep.aspect,x+6,102);
+      x+=w;
+    });
+    ctx.fillStyle='#cbd5e1';ctx.font='700 11px monospace';
+    ctx.fillText(`SERIES RUNTIME ALLOCATION BAR · TOTAL ${totSec}s (${active.length} EPISODES)`,20,18);
+  }
+  // Build runnable shell script & concat manifest
+  const root=$('rootDir').value.trim(),outD=$('outDir').value.trim(),lufs=$('lufsPreset').value;
+  const lines=['#!/usr/bin/env bash','set -euo pipefail',`ROOT="${root}"`,`OUT="${outD}"`,'PY="/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python"','REN="$ROOT/26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py"','mkdir -p "$OUT"',''];
+  const cLines=[];
+  active.forEach((ep,idx)=>{
+    const tag=`ep_${String(idx+1).padStart(2,'0')}_${ep.name.replace(/[^\w\u4e00-\u9fff-]+/g,'_')}.mp4`;
+    const recPath=ep.file.startsWith('/')?ep.file:`$ROOT/${ep.file}`;
+    if($('dryFirst').value==='1')lines.push(`"$PY" -B "$REN" "${recPath}" --out "$OUT/${tag}" --dry-run`);
+    lines.push(`"$PY" -B "$REN" "${recPath}" --out "$OUT/${tag}"`);
+    cLines.push(`file '${outD}/${tag}'`);
+  });
+  if($('doConcat').value==='1'&&active.length>1){
+    lines.push('','cat <<\'EOF\' > "$OUT/concat.txt"',...cLines,'EOF');
+    lines.push(`ffmpeg -y -f concat -safe 0 -i "$OUT/concat.txt" -c:v libx264 -profile:v high -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -ar 48000 -ac 2 -movflags +faststart "$OUT/series_full_master_${lufs}.mp4"`);
+  }
+  lines.push('echo "✓ Studio 136 batch render finished -> $OUT"');
+  curSh=lines.join('\n')+'\n';
+  curConcat=cLines.join('\n')+'\n';
+  $('shBox').textContent=curSh;
+}
+function parseDroppedFiles(files){
+  [...files].forEach(f=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      try{
+        const j=JSON.parse(e.target.result);
+        const clips=Array.isArray(j.clips)?j.clips.length:(Array.isArray(j.timeline)?j.timeline.length:5);
+        const dur=j.duration_sec||(Array.isArray(j.clips)?j.clips.reduce((s,c)=>s+(c.duration_sec||c.duration||3),0):20);
+        const w=j.width||(j.canvas&&j.canvas.width)||1080,h=j.height||(j.canvas&&j.canvas.height)||1920;
+        list.push({on:true,name:f.name.replace(/\.edit\.json$|\.json$/i,''),file:f.name,aspect:w>=h?'16:9':'9:16',clips,dur:Math.round(dur)});
+        renderAll();
+      }catch(err){console.error(err);}
+    };
+    r.readAsText(f);
+  });
+}
+const dz=$('dropZone');
+dz.onclick=()=>$('fileIn').click();
+$('fileIn').onchange=e=>parseDroppedFiles(e.target.files);
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('over');};
+dz.ondragleave=()=>dz.classList.remove('over');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');parseDroppedFiles(e.dataTransfer.files);};
+$('btnAdd').onclick=()=>{list.push({on:true,name:`EP${String(list.length+1).padStart(2,'0')}_新剧集`,file:`26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_0${(list.length%9)+1}.edit.json`,aspect:'9:16',clips:6,dur:20});renderAll();};
+function dl(n,t,m){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click();}
+$('btnSh').onclick=()=>dl('studio_136_batch_render.sh',curSh,'text/x-shellscript');
+$('btnConcat').onclick=()=>dl('studio_136_concat.txt',curConcat,'text/plain');
+$('btnJson').onclick=()=>dl('studio_136_series_playlist.json',JSON.stringify({studio:'studio_136',root:$('rootDir').value,out_dir:$('outDir').value,episodes:list},null,2),'application/json');
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.p;list=k==='clear'?[]:JSON.parse(JSON.stringify(PRESETS[k]));renderAll();
+});
+['rootDir','outDir','lufsPreset','doConcat','dryFirst'].forEach(id=>$(id).addEventListener('input',updateBudget));
+renderAll();
+</script>
+</body>
+</html>

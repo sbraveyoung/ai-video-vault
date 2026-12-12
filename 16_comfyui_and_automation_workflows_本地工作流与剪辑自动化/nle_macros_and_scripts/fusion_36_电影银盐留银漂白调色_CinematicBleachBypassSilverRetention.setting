@@ -1,0 +1,96 @@
+{
+	Tools = ordered() {
+		CinematicBleachBypassSilverRetention = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "GradeInPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "SilverRetentionMix", Source = "Blend", Name = "Bleach-Bypass Silver Amount", Default = 0.58 },
+				Input2 = InstanceInput { SourceOp = "OriginalDesat", Source = "MasterRGBSaturation", Name = "Base Chroma Retention", Default = 0.72 },
+				Input3 = InstanceInput { SourceOp = "SilverContrastCurve", Source = "Contrast", Name = "Silver Halide S-Contrast", Default = 0.24 },
+				Input4 = InstanceInput { SourceOp = "CoolShadowSplitTone", Source = "ShadowsRGBBlue", Name = "Steel Shadow Tint", Default = 0.04 },
+				Input5 = InstanceInput { SourceOp = "HighlightBloomSoft", Source = "Gain", Name = "Silver Highlight Bloom", Default = 0.32 },
+				Input6 = InstanceInput { SourceOp = "MasterLookBlend", Source = "Blend", Name = "Master Look Intensity", Default = 0.90 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "MasterLookBlend", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				GradeInPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 110 } },
+				},
+				OriginalDesat = ColorCorrector {
+					Inputs = {
+						Input = Input { SourceOp = "GradeInPipe", Source = "Output" },
+						MasterRGBSaturation = Input { Value = 0.72 },
+						MasterRGBContrast = Input { Value = 1.06 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 300, 110 } },
+				},
+				SilverMonochromeExtract = ColorCorrector {
+					Inputs = {
+						Input = Input { SourceOp = "GradeInPipe", Source = "Output" },
+						MasterRGBSaturation = Input { Value = 0.0 },
+						WheelTintLength1 = Input { Value = 0.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 300, 270 } },
+				},
+				SilverContrastCurve = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "SilverMonochromeExtract", Source = "Output" },
+						Contrast = Input { Value = 0.24 },
+						Lift = Input { Value = -0.04 },
+						Gain = Input { Value = 1.12 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 500, 270 } },
+				},
+				SilverRetentionMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "OriginalDesat", Source = "Output" },
+						Foreground = Input { SourceOp = "SilverContrastCurve", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Overlay" } },
+						Blend = Input { Value = 0.58 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 720, 110 } },
+				},
+				CoolShadowSplitTone = ColorCorrector {
+					Inputs = {
+						Input = Input { SourceOp = "SilverRetentionMix", Source = "Output" },
+						ColorRanges = Input {
+							Value = ColorCurves {
+								Curves = {
+									{ Points = { { 0, 1 }, { 0.4, 0.2 }, { 0.6, 0 }, { 1, 0 } } },
+									{ Points = { { 0, 0 }, { 0.4, 0 }, { 0.6, 0.2 }, { 1, 1 } } },
+								},
+							},
+						},
+						ShadowsRGBRed = Input { Value = -0.025 },
+						ShadowsRGBGreen = Input { Value = 0.005 },
+						ShadowsRGBBlue = Input { Value = 0.04 },
+						HighlightsRGBRed = Input { Value = 0.02 },
+						HighlightsRGBGreen = Input { Value = 0.015 },
+						HighlightsRGBBlue = Input { Value = -0.01 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 930, 110 } },
+				},
+				HighlightBloomSoft = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "CoolShadowSplitTone", Source = "Output" },
+						Threshold = Input { Value = 0.78 },
+						Gain = Input { Value = 0.32 },
+						XGlowSize = Input { Value = 14.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1140, 110 } },
+				},
+				MasterLookBlend = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "GradeInPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "HighlightBloomSoft", Source = "Output" },
+						Blend = Input { Value = 0.90 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1340, 110 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "CinematicBleachBypassSilverRetention",
+}

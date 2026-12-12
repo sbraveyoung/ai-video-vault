@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_37_volumetriccrepusculargodrays",
+  "file_name": "fusion_37_体积丁达尔耶稣光柱_VolumetricCrepuscularGodRays.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_37_体积丁达尔耶稣光柱_VolumetricCrepuscularGodRays.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 体积光效宏 `VolumetricCrepuscularGodRays`（「体积丁达尔耶稣光柱」）：亮度键控提取窗隙高光点、微尘雾气噪声调制、径向缩放光束扫描、暖金偏色散射与 Screen 合成。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'VolumetricCrepuscularGodRays' extracting high-luma window/sky emitters, modulating them with drifting atmospheric dust noise, projecting zoom directional light shafts, and warming them into a Screen composite.",
+  "ai_director_notes_zh": "把 Light Source Origin 拖至画面窗户、云隙或树冠亮源上方，DustMoteHaze 会让光束产生真实流动呼吸感，避免死板静止的贴片光柱感。",
+  "when_to_use_zh": "大教堂穹顶、森林晨光、古风宫殿窗棂、禅意茶室或建筑空间美学长镜头需要营造圣洁与空气纵深时使用。",
+  "avoid_when_zh": "纯平低反差灰雾画面缺少亮区发射源时效果不明显，请先将 Emitter Luma Threshold 适当下调至 0.45。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["圣洁宏大", "空气丁达尔", "暖金晨光", "电影氛围"],
+  "scene_tags": [
+    "教堂光柱",
+    "森林晨曦",
+    "窗隙透光",
+    "建筑美学",
+    "丁达尔光柱",
+    "耶稣光",
+    "体积光",
+    "空气微尘",
+    "窗光氛围",
+    "达芬奇宏",
+    "volumetric god rays",
+    "crepuscular light shafts",
+    "Tyndall beams",
+    "atmospheric haze",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["建筑散文", "治愈纪录片", "古风仙侠", "高端广告"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_37_体积丁达尔耶稣光柱_VolumetricCrepuscularGodRays.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'VolumetricCrepuscularGodRays'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4006,
+    "line_count": 97,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "VolumetricCrepuscularGodRays",
+    "exposed_parameters": [
+      "Light Source Origin",
+      "Shaft Reach Length",
+      "Emitter Luma Threshold",
+      "Golden Shaft Warmth",
+      "Atmospheric Dust Drift",
+      "Volumetric Ray Intensity"
+    ],
+    "internal_nodes": [
+      "RaysInputPipe",
+      "HighlightThresholdKey",
+      "DustMoteHaze",
+      "HazeModulateEmitters",
+      "CrepuscularRaySweep",
+      "SecondaryRayScatter",
+      "ShaftWarmTint",
+      "FinalGodRaysComp"
+    ]
+  }
+}

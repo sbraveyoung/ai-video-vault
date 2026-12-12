@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_13_9x16_json_3540",
+  "file_name": "preset_13_电商红金促销角标_9x16.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_13_电商红金促销角标_9x16.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化字幕/烧录样式规范「电商红金促销角标字幕（9:16 竖屏）」，键集 preset_id, title, resolution, typography, colors, layout，供自动化脚本与程序化排版直接解析。",
+  "summary_en": "Structured JSON subtitle/burn-in style spec (preset_13_电商红金促销角标_9x16, keys: preset_id, title, resolution, typography, colors, layout).",
+  "ai_director_notes_zh": "完整定义字号、色值、描边、安全边距或 FFmpeg 一键合成配方，供 AI Agent 与 Python CLI 零手工配置读取。",
+  "when_to_use_zh": "程序化生成 ASS/Remotion 字幕样式或批量读取「电商红金促销角标字幕（9:16 竖屏）」设计 Token 时加载。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，需通过脚本转译为 ASS 或滤镜参数。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["字幕排版", "视觉强调", "高奢", "精致", "商业质感"],
+  "scene_tags": ["产品展示", "品牌片头", "直播包装"],
+  "genre_fit": ["电商带货", "美妆种草", "品牌TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_13_电商红金促销角标_9x16.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1112,
+    "top_level_keys": ["preset_id", "title", "resolution", "typography", "colors", "layout", "kinetic_ass_override", "companion_files", "usage_zh"],
+    "title": "电商红金促销角标字幕（9:16 竖屏）",
+    "preset_id": "preset_13",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "typography": {
+      "font_primary": "PingFang SC",
+      "font_fallbacks": ["STHeiti", "Source Han Sans CN Heavy", "Microsoft YaHei Bold"],
+      "font_size_px": 72,
+      "bold": true,
+      "letter_spacing_px": 2
+    },
+    "colors": {
+      "primary_hex": "#FFE27A",
+      "secondary_hex": "#FFFFFF",
+      "outline_hex": "#B8141E",
+      "shadow_hex": "#8E0D1520"
+    }
+  }
+}

@@ -1,0 +1,3627 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "script_pack_04_scifi_noir",
+  "category": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库",
+  "genre_slug": "scifi_neo_noir",
+  "genre_zh": "科幻新黑色惊悚",
+  "genre_en": "Sci-Fi & Neo-Noir Thriller",
+  "aspect_ratio": "9:16",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "compiler_compatibility": {
+    "timeline_renderer": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py",
+    "timeline_schema": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/schemas/timeline_edit_schema.json",
+    "schema_version": "1.0"
+  },
+  "default_score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_03_cyberpunk_neon_drive.json",
+  "episode_count": 4,
+  "total_shot_count": 41,
+  "total_duration_sec": 214.0,
+  "episodes": [
+    {
+      "episode_id": "script_13",
+      "script_number": 13,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_13_scifi_noir_vault_door_09_breach.md",
+      "title_en": "Vault Door 09 Breach",
+      "title_zh": "九号金库钢门失守",
+      "logline_zh": "地下六层的九号量子冷库拥有十二吨合金圆门与三重光学激光网，系统日志却在凌晨三点零一分显示“无入侵、无开门、零气压波动”——然而库内核心密钥槽的重量传感器减轻了整整四十二克。镜头顺着金库密码轮、深度扫描网与雨夜轻轨切入：窃贼从未撬开门锁，而是利用共振声波改写了气压校准芯片，让金库自己判定“大门仍处于闭合状态”。",
+      "logline_en": "Six levels underground, Vault 09's twelve-ton steel wheel logs zero door movement and zero barometric drift at 03:01 AM—yet its optical cradle is forty-two grams lighter. Through cold steel symmetry, decryption HUDs, and resonant acoustic sweeps, the audit discovers the door was never forced; its calibration sensor was spoofed from inside the cooling loop.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 54.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_116_银行金库冷钢硬核调_BankVaultColdSteel.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_07_赛博夜景霓虹增强_CyberNeonNight.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_01_65mm大画幅细腻电影胶片颗粒_65mmFineGrain_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_16_科技全息青色扫描_9x16.ass",
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_24_赛博扫描故障花字_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_03_cyberpunk_neon_drive.json",
+        "score_suite_id": "score_03_cyberpunk_neon_drive",
+        "bpm": 120,
+        "musical_key": "Fm",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_18_bank_vault_steel_door_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_10_steel_bank_vault_2.10s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_09_星际科幻128BPM故障微粒跃迁_SciFi128WarpGrid_30s_9x16.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 4.5,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 4.5,
+            "end_sec": 10.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 10.0,
+            "end_sec": 15.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 15.5,
+            "end_sec": 21.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 21.0,
+            "end_sec": 26.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 26.5,
+            "end_sec": 32.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 32.0,
+            "end_sec": 37.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 37.5,
+            "end_sec": 43.5,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 43.5,
+            "end_sec": 49.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 49.5,
+            "end_sec": 54.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.7,
+          "end_sec": 4.1,
+          "direction": "Clinical cyber-noir voice",
+          "script_line_zh": "十二吨重的九号量子金库钢门一整夜纹丝未动，可里面的核心密匙已经凭空消失。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 5.1,
+          "end_sec": 9.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "三重虹膜锁、热成像与气压平衡阀全部亮着绿灯，审计日志里找不到任何入侵记录。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 10.6,
+          "end_sec": 15.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "唯一露出破绽的，是冷媒管线上一个延迟了零点零四秒的声呐回波。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 16.1,
+          "end_sec": 20.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "把零点零四秒换算成金属传声距离，正好等于主轴背面那条被遗忘的机械检修暗栓。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 21.6,
+          "end_sec": 25.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "对方没有破解防火墙，而是提前在压力校准芯片里写入了一段三分钟的循环假心跳。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 27.1,
+          "end_sec": 31.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "当全城安保盯着屏幕上完美的绿色曲线时，真正开启的钢门已经把数据匣送上了凌晨三点的货运轻轨。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 32.6,
+          "end_sec": 36.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "而唯一能把假心跳注入底层固件的端口，只存在于金库内部的总控台。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 38.2,
+          "end_sec": 43.0,
+          "direction": "Stark revelation",
+          "script_line_zh": "九号金库从来没有被外部攻破——因为下达自检屏蔽指令的，正是系统最高管理员本身。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 44.1,
+          "end_sec": 48.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "四十二克的密钥已在雨夜出城，而封锁警报，此刻才刚刚拉响。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 50.2,
+          "end_sec": 53.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "下集，拦截三号货运轻轨。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 4.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_18_bank_vault_steel_door_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Vertical centered push straight into massive titanium vault wheel",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_03_黑金机械虹膜金库解锁_GoldenVaultIris_9x16_3s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.7,
+            "end_sec": 4.1,
+            "direction": "Clinical cyber-noir voice",
+            "script_line_zh": "十二吨重的九号量子金库钢门一整夜纹丝未动，可里面的核心密匙已经凭空消失。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 4.5,
+          "end_sec": 10.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_89_全息蓝金未来数据中枢_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_10_cctv_micro_jitter_lock.json",
+          "framing_notes": "Center crop watching pulsing blue-gold telemetry columns",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_21_机械金库密码轮解密环_VaultDecryptionWheel_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 5.1,
+            "end_sec": 9.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "三重虹膜锁、热成像与气压平衡阀全部亮着绿灯，审计日志里找不到任何入侵记录。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 10.0,
+          "end_sec": 15.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Vertical crop pushing down gleaming clean-room cryo manifold",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_17_赛博光学深度激光扫描网_OpticalDepthLaserGrid_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_16_赛博霓虹工业_CyberpunkIndustrial_124bpm_low_subkick.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 10.6,
+            "end_sec": 15.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "唯一露出破绽的，是冷媒管线上一个延迟了零点零四秒的声呐回波。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 15.5,
+          "end_sec": 21.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_28_antique_brass_padlock_chain_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Macro focus drift across mechanical backup bypass bolt",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_09_环形AI扫描进度瞄准镜_CircularAiScanReticle_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 16.1,
+            "end_sec": 20.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "把零点零四秒换算成金属传声距离，正好等于主轴背面那条被遗忘的机械检修暗栓。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 21.0,
+          "end_sec": 26.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_16_竖屏赛博暗紫虚拟舱呼吸_CyberPodBreath_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+          "framing_notes": "Breathing cyber pod lighting simulating sensor spoofing loop",
+          "transition_path": "03_transitions_视频转场/trans_111_赛博扫描块故障擦除遮罩_CyberScanBlockGlitch_LumaMatte_9x16.mp4",
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_15_地震声呐双通道频谱扫频_SeismicSonarSpectrum_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_04_赛博数字故障蓄能_CyberDigitalGlitchBuildup_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 21.6,
+            "end_sec": 25.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "对方没有破解防火墙，而是提前在压力校准芯片里写入了一段三分钟的循环假心跳。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 26.5,
+          "end_sec": 32.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_84_赛博雨夜高架轻轨霓虹_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_03_whip_pan_right_snap.json",
+          "framing_notes": "Whip-pan to neon elevated monorail slicing rain sky",
+          "transition_path": null,
+          "overlay_paths": [
+            "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_01_变形镜头青蓝光斑横扫_AnamorphicCyanStreak_9x16.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_18_赛博霓虹工业_CyberpunkIndustrial_124bpm_high_tick_hat.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 27.1,
+            "end_sec": 31.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "当全城安保盯着屏幕上完美的绿色曲线时，真正开启的钢门已经把数据匣送上了凌晨三点的货运轻轨。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 32.0,
+          "end_sec": 37.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_10_locked_antique_iron_chest_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+          "framing_notes": "Rapid punch-in onto cold steel latch & empty cradle slot",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_14_警报合成器临界截断_SirenSynthCriticalCutoff_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 32.6,
+            "end_sec": 36.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "而唯一能把假心跳注入底层固件的端口，只存在于金库内部的总控台。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 37.5,
+          "end_sec": 43.5,
+          "duration_sec": 6.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_18_bank_vault_steel_door_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+          "framing_notes": "Hard slam zoom as red alert lights flood titanium vault door",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_17_战术警示脉冲边框_TacticalWarningFrame_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_28_金属巨门轰鸣撞击_MetallicTitanBoom_3p5s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 38.2,
+            "end_sec": 43.0,
+            "direction": "Stark revelation",
+            "script_line_zh": "九号金库从来没有被外部攻破——因为下达自检屏蔽指令的，正是系统最高管理员本身。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 43.5,
+          "end_sec": 49.5,
+          "duration_sec": 6.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_123_赛博霓虹粉青斜雨轻轨_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Neon slanted rain receding over speeding monorail",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_09_星际曲速流光拉伸套件_WarpStreakJump_9x16_60fps.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 44.1,
+            "end_sec": 48.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "四十二克的密钥已在雨夜出城，而封锁警报，此刻才刚刚拉响。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 49.5,
+          "end_sec": 54.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_07_赛博故障能量开场面板_CyberGlitchOpener_9x16_3.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Locked cyber glitch panel (tail hold)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 50.2,
+            "end_sec": 53.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "下集，拦截三号货运轻轨。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_13",
+        "title_zh": "九号金库钢门失守",
+        "title_en": "Vault Door 09 Breach",
+        "genre": "scifi_neo_noir",
+        "description_zh": "地下六层的九号量子冷库拥有十二吨合金圆门与三重光学激光网，系统日志却在凌晨三点零一分显示“无入侵、无开门、零气压波动”——然而库内核心密钥槽的重量传感器减轻了整整四十二克。镜头顺着金库密码轮、深度扫描网与雨夜轻轨切入：窃贼从未撬开门锁，而是利用共振声波改写了气压校准芯片，让金库自己判定“大门仍处于闭合状态”。",
+        "description_en": "Six levels underground, Vault 09's twelve-ton steel wheel logs zero door movement and zero barometric drift at 03:01 AM—yet its optical cradle is forty-two grams lighter. Through cold steel symmetry, decryption HUDs, and resonant acoustic sweeps, the audit discovers the door was never forced; its calibration sensor was spoofed from inside the cooling loop.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_116_银行金库冷钢硬核调_BankVaultColdSteel.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_18_bank_vault_steel_door_16x9.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical centered push straight into massive titanium vault wheel"
+          },
+          {
+            "id": "S02",
+            "path": "08_broll_videos_动态自然空镜视频/broll_89_全息蓝金未来数据中枢_16x9_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Center crop watching pulsing blue-gold telemetry columns"
+          },
+          {
+            "id": "S03",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical crop pushing down gleaming clean-room cryo manifold"
+          },
+          {
+            "id": "S04",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_28_antique_brass_padlock_chain_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Macro focus drift across mechanical backup bypass bolt",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_111_赛博扫描块故障擦除遮罩_CyberScanBlockGlitch_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S05",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_16_竖屏赛博暗紫虚拟舱呼吸_CyberPodBreath_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Breathing cyber pod lighting simulating sensor spoofing loop"
+          },
+          {
+            "id": "S06",
+            "path": "08_broll_videos_动态自然空镜视频/broll_84_赛博雨夜高架轻轨霓虹_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Whip-pan to neon elevated monorail slicing rain sky"
+          },
+          {
+            "id": "S07",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_10_locked_antique_iron_chest_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Rapid punch-in onto cold steel latch & empty cradle slot"
+          },
+          {
+            "id": "S08",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_18_bank_vault_steel_door_16x9.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Hard slam zoom as red alert lights flood titanium vault door",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_09_星际曲速流光拉伸套件_WarpStreakJump_9x16_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_123_赛博霓虹粉青斜雨轻轨_9x16_6s.mp4",
+            "duration": 6.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Neon slanted rain receding over speeding monorail"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_07_赛博故障能量开场面板_CyberGlitchOpener_9x16_3.5s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Locked cyber glitch panel (tail hold)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_03_黑金机械虹膜金库解锁_GoldenVaultIris_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_21_机械金库密码轮解密环_VaultDecryptionWheel_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 4.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_17_赛博光学深度激光扫描网_OpticalDepthLaserGrid_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 10.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_09_环形AI扫描进度瞄准镜_CircularAiScanReticle_9x16.webm",
+            "mode": "auto",
+            "start": 15.5,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_15_地震声呐双通道频谱扫频_SeismicSonarSpectrum_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 21.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_01_变形镜头青蓝光斑横扫_AnamorphicCyanStreak_9x16.mp4",
+            "mode": "auto",
+            "start": 26.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm",
+            "mode": "auto",
+            "start": 32.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_17_战术警示脉冲边框_TacticalWarningFrame_9x16.webm",
+            "mode": "auto",
+            "start": 37.5,
+            "duration": 4.0,
+            "opacity": 0.85
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.7,
+                "end": 4.1,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 5.1,
+                "end": 9.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 10.6,
+                "end": 15.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 16.1,
+                "end": 20.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 21.6,
+                "end": 25.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 27.1,
+                "end": 31.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 32.6,
+                "end": 36.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 38.2,
+                "end": 43.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_18_bank_vault_steel_door_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_16_赛博霓虹工业_CyberpunkIndustrial_124bpm_low_subkick.wav",
+              "at": 10.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_04_赛博数字故障蓄能_CyberDigitalGlitchBuildup_2s.wav",
+              "at": 21.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_18_赛博霓虹工业_CyberpunkIndustrial_124bpm_high_tick_hat.wav",
+              "at": 26.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_14_警报合成器临界截断_SirenSynthCriticalCutoff_120bpm_4s.wav",
+              "at": 32.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_28_金属巨门轰鸣撞击_MetallicTitanBoom_3p5s.wav",
+              "at": 37.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_16_科技全息青色扫描_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.7,
+              "end": 4.1,
+              "text": "十二吨重的九号量子金库钢门一整夜纹丝未动，可里面的核心密匙已经凭空消失。",
+              "style": "Main"
+            },
+            {
+              "start": 5.1,
+              "end": 9.5,
+              "text": "三重虹膜锁、热成像与气压平衡阀全部亮着绿灯，审计日志里找不到任何入侵记录。",
+              "style": "Main"
+            },
+            {
+              "start": 10.6,
+              "end": 15.0,
+              "text": "唯一露出破绽的，是冷媒管线上一个延迟了零点零四秒的声呐回波。",
+              "style": "Main"
+            },
+            {
+              "start": 16.1,
+              "end": 20.4,
+              "text": "把零点零四秒换算成金属传声距离，正好等于主轴背面那条被遗忘的机械检修暗栓。",
+              "style": "Main"
+            },
+            {
+              "start": 21.6,
+              "end": 25.9,
+              "text": "对方没有破解防火墙，而是提前在压力校准芯片里写入了一段三分钟的循环假心跳。",
+              "style": "Main"
+            },
+            {
+              "start": 27.1,
+              "end": 31.4,
+              "text": "当全城安保盯着屏幕上完美的绿色曲线时，真正开启的钢门已经把数据匣送上了凌晨三点的货运轻轨。",
+              "style": "Main"
+            },
+            {
+              "start": 32.6,
+              "end": 36.8,
+              "text": "而唯一能把假心跳注入底层固件的端口，只存在于金库内部的总控台。",
+              "style": "Main"
+            },
+            {
+              "start": 38.2,
+              "end": 43.0,
+              "text": "九号金库从来没有被外部攻破——因为下达自检屏蔽指令的，正是系统最高管理员本身。",
+              "style": "Main"
+            },
+            {
+              "start": 44.1,
+              "end": 48.9,
+              "text": "四十二克的密钥已在雨夜出城，而封锁警报，此刻才刚刚拉响。",
+              "style": "Main"
+            },
+            {
+              "start": 50.2,
+              "end": 53.2,
+              "text": "下集，拦截三号货运轻轨。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_09_星际科幻128BPM故障微粒跃迁_SciFi128WarpGrid_30s_9x16.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_116_银行金库冷钢硬核调_BankVaultColdSteel.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_07_赛博夜景霓虹增强_CyberNeonNight.cube",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_01_变形镜头青蓝光斑横扫_AnamorphicCyanStreak_9x16.mp4",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_01_65mm大画幅细腻电影胶片颗粒_65mmFineGrain_9x16_4s.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_16_科技全息青色扫描_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_03_cyberpunk_neon_drive.json",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_drums.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_bass.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_harmony_pad.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_lead_melody.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_18_bank_vault_steel_door_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_10_steel_bank_vault_2.10s.wav",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_18_bank_vault_steel_door_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_03_黑金机械虹膜金库解锁_GoldenVaultIris_9x16_3s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm",
+        "08_broll_videos_动态自然空镜视频/broll_89_全息蓝金未来数据中枢_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_10_cctv_micro_jitter_lock.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_21_机械金库密码轮解密环_VaultDecryptionWheel_9x16_4s.mp4",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_17_赛博光学深度激光扫描网_OpticalDepthLaserGrid_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_16_赛博霓虹工业_CyberpunkIndustrial_124bpm_low_subkick.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_28_antique_brass_padlock_chain_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_09_环形AI扫描进度瞄准镜_CircularAiScanReticle_9x16.webm",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_16_竖屏赛博暗紫虚拟舱呼吸_CyberPodBreath_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+        "03_transitions_视频转场/trans_111_赛博扫描块故障擦除遮罩_CyberScanBlockGlitch_LumaMatte_9x16.mp4",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_15_地震声呐双通道频谱扫频_SeismicSonarSpectrum_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_04_赛博数字故障蓄能_CyberDigitalGlitchBuildup_2s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_84_赛博雨夜高架轻轨霓虹_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_03_whip_pan_right_snap.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_18_赛博霓虹工业_CyberpunkIndustrial_124bpm_high_tick_hat.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_10_locked_antique_iron_chest_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_14_警报合成器临界截断_SirenSynthCriticalCutoff_120bpm_4s.wav",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_24_赛博扫描故障花字_9x16.ass",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_17_战术警示脉冲边框_TacticalWarningFrame_9x16.webm",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_28_金属巨门轰鸣撞击_MetallicTitanBoom_3p5s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_123_赛博霓虹粉青斜雨轻轨_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_09_星际曲速流光拉伸套件_WarpStreakJump_9x16_60fps.mp4",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_07_赛博故障能量开场面板_CyberGlitchOpener_9x16_3.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_14",
+      "script_number": 14,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_14_scifi_noir_subway_platform_frequency.md",
+      "title_en": "Subway Platform Frequency",
+      "title_zh": "午夜地铁站台的异常频率",
+      "logline_zh": "每晚零点四十二分，末班地铁收车后的空荡站台会自动响起一段 `19.2 Hz` 的次声波共振——人耳几乎无法察觉，却让站台顶灯与轨道积水同时泛起规则涟漪。当声呐频谱仪锁定第三根钢柱后方的屏蔽门，一段来自地下废弃环线的加密时间信标正在逐帧回传七年后的天气坐标。",
+      "logline_en": "At 00:42 every night after the final train departs, a deserted sodium-lit subway platform vibrates with an inaudible `19.2 Hz` infrasound pulse, rippling trackside puddles in geometric rings. Dual-channel sonar HUDs trace the resonance behind Platform Pillar Three—unlocking an anomalous broadcast arriving from a closed loop seven years ahead of schedule.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 52.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_124_午夜地铁钠灯黄绿影调_MidnightSubwaySodiumVapor.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_14_赛博紫青高饱和夜景_CyberVioletCyan.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_15_复古VHS水平追踪扫描飘移_VHSTrackingShimmer_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_03_赛博科幻青紫发光扫描_9x16.ass",
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_24_赛博扫描故障花字_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_03_cyberpunk_neon_drive.json",
+        "score_suite_id": "score_03_cyberpunk_neon_drive",
+        "bpm": 120,
+        "musical_key": "Fm",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_26_subway_platform_night_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_11_subway_tunnel_2.40s.wav"
+        ],
+        "pacing_reference_paths": [
+          "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_06_赛博雨夜暗黑成套配乐包_CyberpunkRainNoirKit.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 5.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 5.0,
+            "end_sec": 10.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 10.0,
+            "end_sec": 15.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 15.5,
+            "end_sec": 21.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 21.0,
+            "end_sec": 26.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 26.5,
+            "end_sec": 31.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 31.5,
+            "end_sec": 37.5,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 37.5,
+            "end_sec": 43.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 43.0,
+            "end_sec": 48.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 48.0,
+            "end_sec": 52.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.7,
+          "end_sec": 4.5,
+          "direction": "Low, hypnotic sci-fi narrator",
+          "script_line_zh": "末班车停运十七分钟后，四号线地下站台却总会准时迎来一阵谁也看不见的列车风。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 5.6,
+          "end_sec": 9.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "声学工程师在轨道积水旁架起探头，测到了精确到小数点后两位的十九点二赫兹脉冲。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 10.6,
+          "end_sec": 15.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "这个频率既不是盾构机震动，也不是变电站电流——它的波形呈现标准的二进制摩斯间隔。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 16.1,
+          "end_sec": 20.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "解码器连续运算六小时，把声波还原成三组冷冰冰的经纬度与海平面气压值。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 21.6,
+          "end_sec": 25.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "最令人背脊发凉的不是信号来源——屏蔽门外侧的隧道早在十年前就已经用混凝土彻底封死。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 27.1,
+          "end_sec": 30.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "而那组气压数据后面的年份时间戳，赫然写着七年之后的今天。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 32.2,
+          "end_sec": 37.0,
+          "direction": "Electrifying sci-fi twist",
+          "script_line_zh": "整条废弃隧道成了天然的时间波导——未来的调度中心，正在沿着钢铁轨道向我们发送预警。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 38.1,
+          "end_sec": 42.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "明晚零点四十二分，信号将进入第二段频率——而且这次，它要求站台回传应答。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 43.6,
+          "end_sec": 47.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "如果你在末班车后听见铁轨轻鸣，别急着离开站台。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 48.6,
+          "end_sec": 51.3,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "也许下一趟车，来自七年后。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 5.0,
+          "duration_sec": 5.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_26_subway_platform_night_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_10_cctv_micro_jitter_lock.json",
+          "framing_notes": "Surveillance lock looking down empty sodium-lit platform",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_05_赛博霓虹矩阵光速隧道_CyberMatrixTunnel_9x16_3s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.7,
+            "end_sec": 4.5,
+            "direction": "Low, hypnotic sci-fi narrator",
+            "script_line_zh": "末班车停运十七分钟后，四号线地下站台却总会准时迎来一阵谁也看不见的列车风。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 5.0,
+          "end_sec": 10.0,
+          "duration_sec": 5.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_19_neon_rain_puddle_ripples_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Center crop tracking rhythmic ripples across dark wet tile",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_15_地震声呐双通道频谱扫频_SeismicSonarSpectrum_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 5.6,
+            "end_sec": 9.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "声学工程师在轨道积水旁架起探头，测到了精确到小数点后两位的十九点二赫兹脉冲。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 10.0,
+          "end_sec": 15.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_60_暗夜霓虹赛博脉冲港风_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+          "framing_notes": "Pulsing neon reflections flickering along wet concrete archway",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_03_超低频滑音爬升_SubPitchGlideRiser_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 10.6,
+            "end_sec": 15.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "这个频率既不是盾构机震动，也不是变电站电流——它的波形呈现标准的二进制摩斯间隔。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 15.5,
+          "end_sec": 21.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_11_竖屏深空蓝霓虹直播间循环_NeonStreamWall_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Slow glide across pulsing signal telemetry grid",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_05_全息雷达目标瞄准环_HolographicRadarReticle_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_17_赛博霓虹工业_CyberpunkIndustrial_124bpm_mid_taiko_snare.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 16.1,
+            "end_sec": 20.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "解码器连续运算六小时，把声波还原成三组冷冰冰的经纬度与海平面气压值。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 21.0,
+          "end_sec": 26.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_26_subway_platform_night_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Vertigo zoom down third steel pillar toward dark closed tunnel mouth",
+          "transition_path": "03_transitions_视频转场/trans_111_赛博扫描块故障擦除遮罩_CyberScanBlockGlitch_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 21.6,
+            "end_sec": 25.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "最令人背脊发凉的不是信号来源——屏蔽门外侧的隧道早在十年前就已经用混凝土彻底封死。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 26.5,
+          "end_sec": 31.5,
+          "duration_sec": 5.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_14_crystal_hourglass_sand_macro_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_22_horror_twitch_glitch_jolt.json",
+          "framing_notes": "Glitch micro-jolt on suspended hourglass grains defying tempo",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_23_精密毫秒计时器表盘扫针_PrecisionChronometerDial_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_15_霓虹电弧过载急停_NeonArcOverloadCutoff_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 27.1,
+            "end_sec": 30.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "而那组气压数据后面的年份时间戳，赫然写着七年之后的今天。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 31.5,
+          "end_sec": 37.5,
+          "duration_sec": 6.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_123_赛博霓虹粉青斜雨轻轨_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+          "framing_notes": "Kinetic trauma shake as violet-cyan futuristic rail flashes by",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_29_电脉冲震荡低频轰击_CyberEMPSubDrop_3s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 32.2,
+            "end_sec": 37.0,
+            "direction": "Electrifying sci-fi twist",
+            "script_line_zh": "整条废弃隧道成了天然的时间波导——未来的调度中心，正在沿着钢铁轨道向我们发送预警。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 37.5,
+          "end_sec": 43.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_84_赛博雨夜高架轻轨霓虹_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+          "framing_notes": "Punch-in on glowing rail horizon",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 38.1,
+            "end_sec": 42.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "明晚零点四十二分，信号将进入第二段频率——而且这次，它要求站台回传应答。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 43.0,
+          "end_sec": 48.0,
+          "duration_sec": 5.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_26_subway_platform_night_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Pull back into silent sodium tunnel as lamps steady",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 43.6,
+            "end_sec": 47.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "如果你在末班车后听见铁轨轻鸣，别急着离开站台。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 48.0,
+          "end_sec": 52.0,
+          "duration_sec": 4.0,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_08_AI矩阵脉冲片头定版卡_AIMatrixIdentCard_9x16_3.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Locked AI matrix pulse card (fade)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 48.6,
+            "end_sec": 51.3,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "也许下一趟车，来自七年后。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_14",
+        "title_zh": "午夜地铁站台的异常频率",
+        "title_en": "Subway Platform Frequency",
+        "genre": "scifi_neo_noir",
+        "description_zh": "每晚零点四十二分，末班地铁收车后的空荡站台会自动响起一段 `19.2 Hz` 的次声波共振——人耳几乎无法察觉，却让站台顶灯与轨道积水同时泛起规则涟漪。当声呐频谱仪锁定第三根钢柱后方的屏蔽门，一段来自地下废弃环线的加密时间信标正在逐帧回传七年后的天气坐标。",
+        "description_en": "At 00:42 every night after the final train departs, a deserted sodium-lit subway platform vibrates with an inaudible `19.2 Hz` infrasound pulse, rippling trackside puddles in geometric rings. Dual-channel sonar HUDs trace the resonance behind Platform Pillar Three—unlocking an anomalous broadcast arriving from a closed loop seven years ahead of schedule.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_124_午夜地铁钠灯黄绿影调_MidnightSubwaySodiumVapor.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_26_subway_platform_night_9x16.png",
+            "duration": 5.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Surveillance lock looking down empty sodium-lit platform"
+          },
+          {
+            "id": "S02",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_19_neon_rain_puddle_ripples_16x9.png",
+            "duration": 5.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Center crop tracking rhythmic ripples across dark wet tile"
+          },
+          {
+            "id": "S03",
+            "path": "08_broll_videos_动态自然空镜视频/broll_60_暗夜霓虹赛博脉冲港风_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Pulsing neon reflections flickering along wet concrete archway"
+          },
+          {
+            "id": "S04",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_11_竖屏深空蓝霓虹直播间循环_NeonStreamWall_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Slow glide across pulsing signal telemetry grid",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_111_赛博扫描块故障擦除遮罩_CyberScanBlockGlitch_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S05",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_26_subway_platform_night_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertigo zoom down third steel pillar toward dark closed tunnel mouth"
+          },
+          {
+            "id": "S06",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_14_crystal_hourglass_sand_macro_9x16.png",
+            "duration": 5.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Glitch micro-jolt on suspended hourglass grains defying tempo"
+          },
+          {
+            "id": "S07",
+            "path": "08_broll_videos_动态自然空镜视频/broll_123_赛博霓虹粉青斜雨轻轨_9x16_6s.mp4",
+            "duration": 6.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Kinetic trauma shake as violet-cyan futuristic rail flashes by"
+          },
+          {
+            "id": "S08",
+            "path": "08_broll_videos_动态自然空镜视频/broll_84_赛博雨夜高架轻轨霓虹_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Punch-in on glowing rail horizon"
+          },
+          {
+            "id": "S09",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_26_subway_platform_night_9x16.png",
+            "duration": 5.0,
+            "loop": false,
+            "ken_burns": "zoom_out",
+            "zoom_amount": 0.1,
+            "notes": "Pull back into silent sodium tunnel as lamps steady"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_08_AI矩阵脉冲片头定版卡_AIMatrixIdentCard_9x16_3.5s.mp4",
+            "duration": 4.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Locked AI matrix pulse card (fade)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_05_赛博霓虹矩阵光速隧道_CyberMatrixTunnel_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_15_地震声呐双通道频谱扫频_SeismicSonarSpectrum_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 5.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_05_全息雷达目标瞄准环_HolographicRadarReticle_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 15.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_23_精密毫秒计时器表盘扫针_PrecisionChronometerDial_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 26.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm",
+            "mode": "auto",
+            "start": 37.5,
+            "duration": 4.0,
+            "opacity": 0.85
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.7,
+                "end": 4.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 5.6,
+                "end": 9.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 10.6,
+                "end": 15.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 16.1,
+                "end": 20.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 21.6,
+                "end": 25.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 27.1,
+                "end": 30.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 32.2,
+                "end": 37.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 38.1,
+                "end": 42.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_26_subway_platform_night_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_03_超低频滑音爬升_SubPitchGlideRiser_2s.wav",
+              "at": 10.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_17_赛博霓虹工业_CyberpunkIndustrial_124bpm_mid_taiko_snare.wav",
+              "at": 15.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_15_霓虹电弧过载急停_NeonArcOverloadCutoff_120bpm_4s.wav",
+              "at": 26.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_29_电脉冲震荡低频轰击_CyberEMPSubDrop_3s.wav",
+              "at": 31.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_03_赛博科幻青紫发光扫描_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.7,
+              "end": 4.5,
+              "text": "末班车停运十七分钟后，四号线地下站台却总会准时迎来一阵谁也看不见的列车风。",
+              "style": "Main"
+            },
+            {
+              "start": 5.6,
+              "end": 9.5,
+              "text": "声学工程师在轨道积水旁架起探头，测到了精确到小数点后两位的十九点二赫兹脉冲。",
+              "style": "Main"
+            },
+            {
+              "start": 10.6,
+              "end": 15.0,
+              "text": "这个频率既不是盾构机震动，也不是变电站电流——它的波形呈现标准的二进制摩斯间隔。",
+              "style": "Main"
+            },
+            {
+              "start": 16.1,
+              "end": 20.4,
+              "text": "解码器连续运算六小时，把声波还原成三组冷冰冰的经纬度与海平面气压值。",
+              "style": "Main"
+            },
+            {
+              "start": 21.6,
+              "end": 25.9,
+              "text": "最令人背脊发凉的不是信号来源——屏蔽门外侧的隧道早在十年前就已经用混凝土彻底封死。",
+              "style": "Main"
+            },
+            {
+              "start": 27.1,
+              "end": 30.9,
+              "text": "而那组气压数据后面的年份时间戳，赫然写着七年之后的今天。",
+              "style": "Main"
+            },
+            {
+              "start": 32.2,
+              "end": 37.0,
+              "text": "整条废弃隧道成了天然的时间波导——未来的调度中心，正在沿着钢铁轨道向我们发送预警。",
+              "style": "Main"
+            },
+            {
+              "start": 38.1,
+              "end": 42.5,
+              "text": "明晚零点四十二分，信号将进入第二段频率——而且这次，它要求站台回传应答。",
+              "style": "Main"
+            },
+            {
+              "start": 43.6,
+              "end": 47.5,
+              "text": "如果你在末班车后听见铁轨轻鸣，别急着离开站台。",
+              "style": "Main"
+            },
+            {
+              "start": 48.6,
+              "end": 51.3,
+              "text": "也许下一趟车，来自七年后。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_06_赛博雨夜暗黑成套配乐包_CyberpunkRainNoirKit.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_124_午夜地铁钠灯黄绿影调_MidnightSubwaySodiumVapor.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_14_赛博紫青高饱和夜景_CyberVioletCyan.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_15_复古VHS水平追踪扫描飘移_VHSTrackingShimmer_9x16_4s.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_03_赛博科幻青紫发光扫描_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_03_cyberpunk_neon_drive.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_26_subway_platform_night_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_11_subway_tunnel_2.40s.wav",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_26_subway_platform_night_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_10_cctv_micro_jitter_lock.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_05_赛博霓虹矩阵光速隧道_CyberMatrixTunnel_9x16_3s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_19_neon_rain_puddle_ripples_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_15_地震声呐双通道频谱扫频_SeismicSonarSpectrum_9x16_4s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_60_暗夜霓虹赛博脉冲港风_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_03_超低频滑音爬升_SubPitchGlideRiser_2s.wav",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_11_竖屏深空蓝霓虹直播间循环_NeonStreamWall_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_05_全息雷达目标瞄准环_HolographicRadarReticle_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_17_赛博霓虹工业_CyberpunkIndustrial_124bpm_mid_taiko_snare.wav",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "03_transitions_视频转场/trans_111_赛博扫描块故障擦除遮罩_CyberScanBlockGlitch_LumaMatte_9x16.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_14_crystal_hourglass_sand_macro_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_22_horror_twitch_glitch_jolt.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_23_精密毫秒计时器表盘扫针_PrecisionChronometerDial_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_15_霓虹电弧过载急停_NeonArcOverloadCutoff_120bpm_4s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_123_赛博霓虹粉青斜雨轻轨_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_24_赛博扫描故障花字_9x16.ass",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_29_电脉冲震荡低频轰击_CyberEMPSubDrop_3s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_84_赛博雨夜高架轻轨霓虹_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_08_AI矩阵脉冲片头定版卡_AIMatrixIdentCard_9x16_3.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_15",
+      "script_number": 15,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_15_scifi_noir_hologram_prism_anomaly.md",
+      "title_en": "The Hologram Prism Anomaly",
+      "title_zh": "全息棱镜折射异象",
+      "logline_zh": "洁净光学科研室的防震台上，一块纯度 `99.999%` 的单晶石英棱镜正接受单色激光标定。按照斯涅尔折射定律，出射光谱应该精确分成七条稳定色带——可就在实验室主灯熄灭的瞬间，监控画面捕捉到了第八道不属于可见光谱的偏移折射角，它在白墙上投出了整座实验室四十分钟前的建筑轮廓。",
+      "logline_en": "On an isolation bench inside an empty optical lab, a monochromatic laser passes through a hyper-pure quartz prism. Snell's law predicts seven clean spectral bands—yet the moment overhead lights shut down, an eighth impossible angle refracts across the wall, projecting the laboratory's exact spatial state from forty minutes earlier.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 50.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_111_科幻实验室纯净青蓝调_SciFiLabCleanCyan.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_14_赛博紫青高饱和夜景_CyberVioletCyan.cube"
+        ],
+        "film_grain_paths": [],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_16_科技全息青色扫描_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_03_cyberpunk_neon_drive.json",
+        "score_suite_id": "score_03_cyberpunk_neon_drive",
+        "bpm": 120,
+        "musical_key": "Fm",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_04_modern_apartment_0.65s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_09_星际科幻128BPM故障微粒跃迁_SciFi128WarpGrid_30s_9x16.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 4.5,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 4.5,
+            "end_sec": 10.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 10.0,
+            "end_sec": 15.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 15.0,
+            "end_sec": 20.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 20.0,
+            "end_sec": 25.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 25.5,
+            "end_sec": 30.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 30.5,
+            "end_sec": 36.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 36.0,
+            "end_sec": 41.5,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 41.5,
+            "end_sec": 46.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 46.0,
+            "end_sec": 50.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.7,
+          "end_sec": 4.1,
+          "direction": "Crisp scientific thriller narrator",
+          "script_line_zh": "所有光学教科书都写着，一束白光穿过三棱镜，只会分出七道顺向光谱。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 5.1,
+          "end_sec": 9.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "但在三号无尘光室里，这块新烧结的合成晶体却在零点关灯后给出了第八个折射角。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 10.6,
+          "end_sec": 14.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "那道光束并非向前发散，而是违背常理地折回入射面，延迟了整整两千四百秒。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 15.6,
+          "end_sec": 19.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "也就是说，晶体内部囚禁了光子整整四十分钟——像一只用玻璃制成的光学黑匣子。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 20.6,
+          "end_sec": 25.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "用相位反演算法把那道慢光重新展开，全息墙上居然浮现出清场前实验室的立体光影。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 26.1,
+          "end_sec": 29.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "实验台明明在十一点就被彻底擦空，可被晶体留住的四十分钟前画面里——"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 31.2,
+          "end_sec": 35.5,
+          "direction": "Awe-struck revelation",
+          "script_line_zh": "桌角清晰映出一份早被焚毁的核心公式原稿——光替人类记住了所有被抹去的证据。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 36.6,
+          "end_sec": 41.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "这不是光学故障，这是人类第一次在室温下捕获了具备记忆能力的固态光晶。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 42.1,
+          "end_sec": 45.6,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "从此以后，任何经过这间实验室的一束光，都不会再真正消失。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 46.6,
+          "end_sec": 49.3,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "下一集，回放四十分钟前的最后一帧。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 4.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_94_水晶棱镜彩虹折射展台_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Floating macro focus over luminous crystal prism & spectrum arc",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_01_棱镜碎裂传送门爆发_GlassPrismBurst_9x16_3s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.7,
+            "end_sec": 4.1,
+            "direction": "Crisp scientific thriller narrator",
+            "script_line_zh": "所有光学教科书都写着，一束白光穿过三棱镜，只会分出七道顺向光谱。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 4.5,
+          "end_sec": 10.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Center crop gliding along spotless glass research bench",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_17_科技渐变动态折角标_TechGradientCornerTag_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 5.1,
+            "end_sec": 9.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "但在三号无尘光室里，这块新烧结的合成晶体却在零点关灯后给出了第八个折射角。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 10.0,
+          "end_sec": 15.0,
+          "duration_sec": 5.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_22_optical_prism_rainbow_beam_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Vertical crop pushing tightly onto sharp spectral edge",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_17_赛博光学深度激光扫描网_OpticalDepthLaserGrid_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 10.6,
+            "end_sec": 14.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "那道光束并非向前发散，而是违背常理地折回入射面，延迟了整整两千四百秒。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 15.0,
+          "end_sec": 20.0,
+          "duration_sec": 5.0,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_16_竖屏赛博暗紫虚拟舱呼吸_CyberPodBreath_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+          "framing_notes": "Punch-in into dark holographic chamber projection",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_07_棱镜彩虹折射横扫套件_PrismRainbowSweep_9x16_60fps.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 15.6,
+            "end_sec": 19.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "也就是说，晶体内部囚禁了光子整整四十分钟——像一只用玻璃制成的光学黑匣子。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 20.0,
+          "end_sec": 25.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_89_全息蓝金未来数据中枢_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+          "framing_notes": "Vertical crop scanning holographic reconstruction mesh",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_11_神经网络突触信号传播图_NeuralSynapseGraph_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_04_赛博数字故障蓄能_CyberDigitalGlitchBuildup_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 20.6,
+            "end_sec": 25.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "用相位反演算法把那道慢光重新展开，全息墙上居然浮现出清场前实验室的立体光影。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 25.5,
+          "end_sec": 30.5,
+          "duration_sec": 5.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_94_水晶棱镜彩虹折射展台_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Macro pulse on refracted internal crystal facet",
+          "transition_path": null,
+          "overlay_paths": [
+            "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_07_棱镜边缘色散脉冲光晕_PrismaticChromaticPulse_9x16.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_19_科幻跃迁充能截断_SciFiWarpChargeCutoff_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 26.1,
+            "end_sec": 29.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "实验台明明在十一点就被彻底擦空，可被晶体留住的四十分钟前画面里——"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 30.5,
+          "end_sec": 36.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_22_optical_prism_rainbow_beam_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+          "framing_notes": "Impact flash revealing second phantom prism shadow",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_29_电脉冲震荡低频轰击_CyberEMPSubDrop_3s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 31.2,
+            "end_sec": 35.5,
+            "direction": "Awe-struck revelation",
+            "script_line_zh": "桌角清晰映出一份早被焚毁的核心公式原稿——光替人类记住了所有被抹去的证据。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 36.0,
+          "end_sec": 41.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_11_竖屏深空蓝霓虹直播间循环_NeonStreamWall_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Ascending reveal across illuminated telemetry beams",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_07_棱镜彩虹折射横扫套件_PrismRainbowSweep_9x16_60fps.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 36.6,
+            "end_sec": 41.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "这不是光学故障，这是人类第一次在室温下捕获了具备记忆能力的固态光晶。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 41.5,
+          "end_sec": 46.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Pull back across empty cleanroom bench into cool silence",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 42.1,
+            "end_sec": 45.6,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "从此以后，任何经过这间实验室的一束光，都不会再真正消失。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 46.0,
+          "end_sec": 50.0,
+          "duration_sec": 4.0,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_08_AI矩阵脉冲片头定版卡_AIMatrixIdentCard_9x16_3.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Locked matrix bumper (fade)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 46.6,
+            "end_sec": 49.3,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "下一集，回放四十分钟前的最后一帧。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_15",
+        "title_zh": "全息棱镜折射异象",
+        "title_en": "The Hologram Prism Anomaly",
+        "genre": "scifi_neo_noir",
+        "description_zh": "洁净光学科研室的防震台上，一块纯度 `99.999%` 的单晶石英棱镜正接受单色激光标定。按照斯涅尔折射定律，出射光谱应该精确分成七条稳定色带——可就在实验室主灯熄灭的瞬间，监控画面捕捉到了第八道不属于可见光谱的偏移折射角，它在白墙上投出了整座实验室四十分钟前的建筑轮廓。",
+        "description_en": "On an isolation bench inside an empty optical lab, a monochromatic laser passes through a hyper-pure quartz prism. Snell's law predicts seven clean spectral bands—yet the moment overhead lights shut down, an eighth impossible angle refracts across the wall, projecting the laboratory's exact spatial state from forty minutes earlier.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_111_科幻实验室纯净青蓝调_SciFiLabCleanCyan.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "08_broll_videos_动态自然空镜视频/broll_94_水晶棱镜彩虹折射展台_9x16_6s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Floating macro focus over luminous crystal prism & spectrum arc"
+          },
+          {
+            "id": "S02",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Center crop gliding along spotless glass research bench"
+          },
+          {
+            "id": "S03",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_22_optical_prism_rainbow_beam_16x9.png",
+            "duration": 5.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical crop pushing tightly onto sharp spectral edge",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_07_棱镜彩虹折射横扫套件_PrismRainbowSweep_9x16_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S04",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_16_竖屏赛博暗紫虚拟舱呼吸_CyberPodBreath_9x16_6s.mp4",
+            "duration": 5.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Punch-in into dark holographic chamber projection"
+          },
+          {
+            "id": "S05",
+            "path": "08_broll_videos_动态自然空镜视频/broll_89_全息蓝金未来数据中枢_16x9_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Vertical crop scanning holographic reconstruction mesh"
+          },
+          {
+            "id": "S06",
+            "path": "08_broll_videos_动态自然空镜视频/broll_94_水晶棱镜彩虹折射展台_9x16_6s.mp4",
+            "duration": 5.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Macro pulse on refracted internal crystal facet"
+          },
+          {
+            "id": "S07",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_22_optical_prism_rainbow_beam_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Impact flash revealing second phantom prism shadow",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_07_棱镜彩虹折射横扫套件_PrismRainbowSweep_9x16_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S08",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_11_竖屏深空蓝霓虹直播间循环_NeonStreamWall_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Ascending reveal across illuminated telemetry beams"
+          },
+          {
+            "id": "S09",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_out",
+            "zoom_amount": 0.1,
+            "notes": "Pull back across empty cleanroom bench into cool silence"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_08_AI矩阵脉冲片头定版卡_AIMatrixIdentCard_9x16_3.5s.mp4",
+            "duration": 4.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Locked matrix bumper (fade)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_01_棱镜碎裂传送门爆发_GlassPrismBurst_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_17_科技渐变动态折角标_TechGradientCornerTag_9x16.webm",
+            "mode": "auto",
+            "start": 4.5,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_17_赛博光学深度激光扫描网_OpticalDepthLaserGrid_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 10.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_11_神经网络突触信号传播图_NeuralSynapseGraph_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 20.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_07_棱镜边缘色散脉冲光晕_PrismaticChromaticPulse_9x16.mp4",
+            "mode": "auto",
+            "start": 25.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm",
+            "mode": "auto",
+            "start": 30.5,
+            "duration": 4.0,
+            "opacity": 0.85
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.7,
+                "end": 4.1,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 5.1,
+                "end": 9.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 10.6,
+                "end": 14.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 15.6,
+                "end": 19.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 20.6,
+                "end": 25.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 26.1,
+                "end": 29.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 31.2,
+                "end": 35.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 36.6,
+                "end": 41.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 0.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav",
+              "at": 10.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_04_赛博数字故障蓄能_CyberDigitalGlitchBuildup_2s.wav",
+              "at": 20.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_19_科幻跃迁充能截断_SciFiWarpChargeCutoff_120bpm_4s.wav",
+              "at": 25.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_29_电脉冲震荡低频轰击_CyberEMPSubDrop_3s.wav",
+              "at": 30.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_16_科技全息青色扫描_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.7,
+              "end": 4.1,
+              "text": "所有光学教科书都写着，一束白光穿过三棱镜，只会分出七道顺向光谱。",
+              "style": "Main"
+            },
+            {
+              "start": 5.1,
+              "end": 9.5,
+              "text": "但在三号无尘光室里，这块新烧结的合成晶体却在零点关灯后给出了第八个折射角。",
+              "style": "Main"
+            },
+            {
+              "start": 10.6,
+              "end": 14.5,
+              "text": "那道光束并非向前发散，而是违背常理地折回入射面，延迟了整整两千四百秒。",
+              "style": "Main"
+            },
+            {
+              "start": 15.6,
+              "end": 19.5,
+              "text": "也就是说，晶体内部囚禁了光子整整四十分钟——像一只用玻璃制成的光学黑匣子。",
+              "style": "Main"
+            },
+            {
+              "start": 20.6,
+              "end": 25.0,
+              "text": "用相位反演算法把那道慢光重新展开，全息墙上居然浮现出清场前实验室的立体光影。",
+              "style": "Main"
+            },
+            {
+              "start": 26.1,
+              "end": 29.9,
+              "text": "实验台明明在十一点就被彻底擦空，可被晶体留住的四十分钟前画面里——",
+              "style": "Main"
+            },
+            {
+              "start": 31.2,
+              "end": 35.5,
+              "text": "桌角清晰映出一份早被焚毁的核心公式原稿——光替人类记住了所有被抹去的证据。",
+              "style": "Main"
+            },
+            {
+              "start": 36.6,
+              "end": 41.0,
+              "text": "这不是光学故障，这是人类第一次在室温下捕获了具备记忆能力的固态光晶。",
+              "style": "Main"
+            },
+            {
+              "start": 42.1,
+              "end": 45.6,
+              "text": "从此以后，任何经过这间实验室的一束光，都不会再真正消失。",
+              "style": "Main"
+            },
+            {
+              "start": 46.6,
+              "end": 49.3,
+              "text": "下一集，回放四十分钟前的最后一帧。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_09_星际科幻128BPM故障微粒跃迁_SciFi128WarpGrid_30s_9x16.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_111_科幻实验室纯净青蓝调_SciFiLabCleanCyan.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_14_赛博紫青高饱和夜景_CyberVioletCyan.cube",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_07_棱镜边缘色散脉冲光晕_PrismaticChromaticPulse_9x16.mp4",
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_07_棱镜彩虹折射横扫套件_PrismRainbowSweep_9x16_60fps.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_16_科技全息青色扫描_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_03_cyberpunk_neon_drive.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_04_modern_apartment_0.65s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_94_水晶棱镜彩虹折射展台_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_01_棱镜碎裂传送门爆发_GlassPrismBurst_9x16_3s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_17_科技渐变动态折角标_TechGradientCornerTag_9x16.webm",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_22_optical_prism_rainbow_beam_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_17_赛博光学深度激光扫描网_OpticalDepthLaserGrid_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_16_竖屏赛博暗紫虚拟舱呼吸_CyberPodBreath_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+        "08_broll_videos_动态自然空镜视频/broll_89_全息蓝金未来数据中枢_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_11_神经网络突触信号传播图_NeuralSynapseGraph_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_04_赛博数字故障蓄能_CyberDigitalGlitchBuildup_2s.wav",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_19_科幻跃迁充能截断_SciFiWarpChargeCutoff_120bpm_4s.wav",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_29_电脉冲震荡低频轰击_CyberEMPSubDrop_3s.wav",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_11_竖屏深空蓝霓虹直播间循环_NeonStreamWall_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_08_AI矩阵脉冲片头定版卡_AIMatrixIdentCard_9x16_3.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_16",
+      "script_number": 16,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_16_scifi_noir_deep_space_signal_decay.md",
+      "title_en": "Deep Space Signal Decay",
+      "title_zh": "深空信标衰减记录",
+      "logline_zh": "距地球十二亿公里的深空信标“远航七号”，按设计寿命本应在三年前耗尽同位素电池。可就在轨道中继站准备注销频段的最后一小时，深空阵列收到了一段逐秒衰减的微弱心跳脉冲——它并非在坠向沉默，而是每隔十一秒把自身最后百分之一的算力折叠成一组坐标，指向木卫二冰壳下方一处温度反常的蓝光裂谷。",
+      "logline_en": "Twelve hundred million kilometers from Earth, deep-space beacon Relay-07 should have gone dark three years ago. In the final hour before orbital control retires its frequency, a decaying telemetry heartbeat arrives—sacrificing its last one percent of battery every eleven seconds to transmit coordinates for a thermal rift glowing beneath an icy moon.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 58.0,
+      "shot_count": 11,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_18_深海静谧冷蓝_DeepOceanBlue.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_14_赛博紫青高饱和夜景_CyberVioletCyan.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_01_65mm大画幅细腻电影胶片颗粒_65mmFineGrain_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_16_科技全息青色扫描_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_03_cyberpunk_neon_drive.json",
+        "score_suite_id": "score_03_cyberpunk_neon_drive",
+        "bpm": 120,
+        "musical_key": "Fm",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_10_private_jet_cabin_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_16_grand_cathedral_canyon_4.20s.wav"
+        ],
+        "pacing_reference_paths": [
+          "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_13_星际宇宙科幻成套配乐包_CosmicSciFiKit.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 5.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 5.0,
+            "end_sec": 10.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 10.5,
+            "end_sec": 15.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 15.5,
+            "end_sec": 21.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 21.0,
+            "end_sec": 26.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 26.5,
+            "end_sec": 32.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 32.0,
+            "end_sec": 37.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 37.5,
+            "end_sec": 43.5,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 43.5,
+            "end_sec": 48.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 48.5,
+            "end_sec": 53.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S11",
+            "start_sec": 53.5,
+            "end_sec": 58.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.8,
+          "end_sec": 4.5,
+          "direction": "Solemn cosmic log voice",
+          "script_line_zh": "十二亿公里外，一枚本该在三年前彻底休眠的深空信标，今夜突然恢复了回波。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 5.6,
+          "end_sec": 9.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "近地轨道接收站距离注销它的频段只剩五十八分钟，信号强度却低到几乎淹没在宇宙微波底噪里。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 11.1,
+          "end_sec": 15.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "它每隔十一秒发射一次脉冲，而每发完一次，剩余电量就不可逆地跌落零点二个百分点。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 16.2,
+          "end_sec": 20.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "这不像自动巡检报错——它正在主动关闭加热器、姿态陀螺与全部冗余模块，只为省下最后一口气。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 21.6,
+          "end_sec": 25.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "第四次脉冲抵达地球时，数据包终于拼出了一幅外太阳系冰卫的高程热力图。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 27.1,
+          "end_sec": 31.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "在零下两百度的冰盖深处，信标用最后一道红外镜头扫到了持续喷涌的温热羽流。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 32.6,
+          "end_sec": 36.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "液态水、热源与有机分子光谱同时命中——电量表此时跳到了最后的零点一。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 38.2,
+          "end_sec": 43.0,
+          "direction": "Awe and gratitude",
+          "script_line_zh": "远航七号在坠入冰暗引力井前的最后一秒，把这串坐标送回了人类怀里。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 44.1,
+          "end_sec": 48.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "十一秒过去，再没有下一次脉冲——但它的任务，已经完成了。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 49.1,
+          "end_sec": 52.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "而远航八号的发射倒计时，正在今夜重新点亮。"
+        },
+        {
+          "slot_id": "VO_SLOT_11",
+          "start_sec": 54.2,
+          "end_sec": 57.1,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "致敬每一位驶向深空的无声信使。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 5.0,
+          "duration_sec": 5.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_29_深空宇宙紫蓝星云星尘_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Slow drift into vast violet-blue interstellar dust clouds",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_23_宇宙星云超新星曲速跃迁_CosmicSupernovaWarp_9x16_3s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.8,
+            "end_sec": 4.5,
+            "direction": "Solemn cosmic log voice",
+            "script_line_zh": "十二亿公里外，一枚本该在三年前彻底休眠的深空信标，今夜突然恢复了回波。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 5.0,
+          "end_sec": 10.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_88_太空空间站舷窗蔚蓝地球_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+          "framing_notes": "Center crop floating past curved blue Earth limb through viewport",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_09_卫星轨道坐标锁定扫描_OrbitalGpsCrosshairSweep_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 5.6,
+            "end_sec": 9.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "近地轨道接收站距离注销它的频段只剩五十八分钟，信号强度却低到几乎淹没在宇宙微波底噪里。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 10.5,
+          "end_sec": 15.5,
+          "duration_sec": 5.0,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_11_竖屏深空蓝霓虹直播间循环_NeonStreamWall_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_10_cctv_micro_jitter_lock.json",
+          "framing_notes": "Locked telemetry screen scrolling decaying signal-to-noise bars",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_15_地震声呐双通道频谱扫频_SeismicSonarSpectrum_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 11.1,
+            "end_sec": 15.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "它每隔十一秒发射一次脉冲，而每发完一次，剩余电量就不可逆地跌落零点二个百分点。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 15.5,
+          "end_sec": 21.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_119_宽银幕235极光银河星云宇宙_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Vertical crop pushing deep into luminous galactic band",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_09_星际曲速流光拉伸套件_WarpStreakJump_9x16_60fps.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 16.2,
+            "end_sec": 20.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "这不像自动巡检报错——它正在主动关闭加热器、姿态陀螺与全部冗余模块，只为省下最后一口气。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 21.0,
+          "end_sec": 26.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_89_全息蓝金未来数据中枢_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Vertical pulse across golden-blue telemetry nodes",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_09_环形AI扫描进度瞄准镜_CircularAiScanReticle_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_03_超低频滑音爬升_SubPitchGlideRiser_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 21.6,
+            "end_sec": 25.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "第四次脉冲抵达地球时，数据包终于拼出了一幅外太阳系冰卫的高程热力图。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 26.5,
+          "end_sec": 32.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_16_冰川蓝洞极境晶莹光晕_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Glacial blue ice cavern symbolizing sub-surface frozen moon ocean",
+          "transition_path": "03_transitions_视频转场/trans_109_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 27.1,
+            "end_sec": 31.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "在零下两百度的冰盖深处，信标用最后一道红外镜头扫到了持续喷涌的温热羽流。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 32.0,
+          "end_sec": 37.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_38_神秘溶洞荧光蓝潭水滴_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+          "framing_notes": "Bioluminescent cyan underground pool glistening in total darkness",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_22_深空超新星蓄能攀升_DeepSpaceSupernovaRiser_120bpm_8s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 32.6,
+            "end_sec": 36.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "液态水、热源与有机分子光谱同时命中——电量表此时跳到了最后的零点一。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 37.5,
+          "end_sec": 43.5,
+          "duration_sec": 6.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_29_深空宇宙紫蓝星云星尘_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+          "framing_notes": "Sweeping cosmic flare as final coordinate packet locks in",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 38.2,
+            "end_sec": 43.0,
+            "direction": "Awe and gratitude",
+            "script_line_zh": "远航七号在坠入冰暗引力井前的最后一秒，把这串坐标送回了人类怀里。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 43.5,
+          "end_sec": 48.5,
+          "duration_sec": 5.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_88_太空空间站舷窗蔚蓝地球_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Gentle pull-out framing luminous blue Earth hanging in black void",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_09_星际曲速流光拉伸套件_WarpStreakJump_9x16_60fps.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 44.1,
+            "end_sec": 48.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "十一秒过去，再没有下一次脉冲——但它的任务，已经完成了。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 48.5,
+          "end_sec": 53.5,
+          "duration_sec": 5.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_06_极光雪原银河漫天飘雪_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Rising tilt toward shimmering polar aurora & Milky Way",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 49.1,
+            "end_sec": 52.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "而远航八号的发射倒计时，正在今夜重新点亮。"
+          }
+        },
+        {
+          "shot_id": "S11",
+          "start_sec": 53.5,
+          "end_sec": 58.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_08_AI矩阵脉冲片头定版卡_AIMatrixIdentCard_9x16_3.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Locked cosmic telemetry endcard (hold)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_11",
+            "start_sec": 54.2,
+            "end_sec": 57.1,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "致敬每一位驶向深空的无声信使。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_16",
+        "title_zh": "深空信标衰减记录",
+        "title_en": "Deep Space Signal Decay",
+        "genre": "scifi_neo_noir",
+        "description_zh": "距地球十二亿公里的深空信标“远航七号”，按设计寿命本应在三年前耗尽同位素电池。可就在轨道中继站准备注销频段的最后一小时，深空阵列收到了一段逐秒衰减的微弱心跳脉冲——它并非在坠向沉默，而是每隔十一秒把自身最后百分之一的算力折叠成一组坐标，指向木卫二冰壳下方一处温度反常的蓝光裂谷。",
+        "description_en": "Twelve hundred million kilometers from Earth, deep-space beacon Relay-07 should have gone dark three years ago. In the final hour before orbital control retires its frequency, a decaying telemetry heartbeat arrives—sacrificing its last one percent of battery every eleven seconds to transmit coordinates for a thermal rift glowing beneath an icy moon.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_18_深海静谧冷蓝_DeepOceanBlue.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "08_broll_videos_动态自然空镜视频/broll_29_深空宇宙紫蓝星云星尘_9x16_6s.mp4",
+            "duration": 5.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Slow drift into vast violet-blue interstellar dust clouds"
+          },
+          {
+            "id": "S02",
+            "path": "08_broll_videos_动态自然空镜视频/broll_88_太空空间站舷窗蔚蓝地球_16x9_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Center crop floating past curved blue Earth limb through viewport"
+          },
+          {
+            "id": "S03",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_11_竖屏深空蓝霓虹直播间循环_NeonStreamWall_9x16_6s.mp4",
+            "duration": 5.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Locked telemetry screen scrolling decaying signal-to-noise bars",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_09_星际曲速流光拉伸套件_WarpStreakJump_9x16_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S04",
+            "path": "08_broll_videos_动态自然空镜视频/broll_119_宽银幕235极光银河星云宇宙_16x9_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Vertical crop pushing deep into luminous galactic band"
+          },
+          {
+            "id": "S05",
+            "path": "08_broll_videos_动态自然空镜视频/broll_89_全息蓝金未来数据中枢_16x9_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Vertical pulse across golden-blue telemetry nodes",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_109_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S06",
+            "path": "08_broll_videos_动态自然空镜视频/broll_16_冰川蓝洞极境晶莹光晕_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Glacial blue ice cavern symbolizing sub-surface frozen moon ocean"
+          },
+          {
+            "id": "S07",
+            "path": "08_broll_videos_动态自然空镜视频/broll_38_神秘溶洞荧光蓝潭水滴_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Bioluminescent cyan underground pool glistening in total darkness"
+          },
+          {
+            "id": "S08",
+            "path": "08_broll_videos_动态自然空镜视频/broll_29_深空宇宙紫蓝星云星尘_9x16_6s.mp4",
+            "duration": 6.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Sweeping cosmic flare as final coordinate packet locks in",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_09_星际曲速流光拉伸套件_WarpStreakJump_9x16_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_88_太空空间站舷窗蔚蓝地球_16x9_6s.mp4",
+            "duration": 5.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Gentle pull-out framing luminous blue Earth hanging in black void"
+          },
+          {
+            "id": "S10",
+            "path": "08_broll_videos_动态自然空镜视频/broll_06_极光雪原银河漫天飘雪_9x16_6s.mp4",
+            "duration": 5.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Rising tilt toward shimmering polar aurora & Milky Way"
+          },
+          {
+            "id": "S11",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_08_AI矩阵脉冲片头定版卡_AIMatrixIdentCard_9x16_3.5s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Locked cosmic telemetry endcard (hold)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_23_宇宙星云超新星曲速跃迁_CosmicSupernovaWarp_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_09_卫星轨道坐标锁定扫描_OrbitalGpsCrosshairSweep_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 5.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_15_地震声呐双通道频谱扫频_SeismicSonarSpectrum_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 10.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_09_环形AI扫描进度瞄准镜_CircularAiScanReticle_9x16.webm",
+            "mode": "auto",
+            "start": 21.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm",
+            "mode": "auto",
+            "start": 32.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.8,
+                "end": 4.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 5.6,
+                "end": 9.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 11.1,
+                "end": 15.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 16.2,
+                "end": 20.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 21.6,
+                "end": 25.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 27.1,
+                "end": 31.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 32.6,
+                "end": 36.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 38.2,
+                "end": 43.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_03_cyberpunk_neon_drive_120bpm_Fm_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_10_private_jet_cabin_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav",
+              "at": 10.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_03_超低频滑音爬升_SubPitchGlideRiser_2s.wav",
+              "at": 21.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_22_深空超新星蓄能攀升_DeepSpaceSupernovaRiser_120bpm_8s.wav",
+              "at": 32.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav",
+              "at": 37.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_16_科技全息青色扫描_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.8,
+              "end": 4.5,
+              "text": "十二亿公里外，一枚本该在三年前彻底休眠的深空信标，今夜突然恢复了回波。",
+              "style": "Main"
+            },
+            {
+              "start": 5.6,
+              "end": 9.9,
+              "text": "近地轨道接收站距离注销它的频段只剩五十八分钟，信号强度却低到几乎淹没在宇宙微波底噪里。",
+              "style": "Main"
+            },
+            {
+              "start": 11.1,
+              "end": 15.0,
+              "text": "它每隔十一秒发射一次脉冲，而每发完一次，剩余电量就不可逆地跌落零点二个百分点。",
+              "style": "Main"
+            },
+            {
+              "start": 16.2,
+              "end": 20.4,
+              "text": "这不像自动巡检报错——它正在主动关闭加热器、姿态陀螺与全部冗余模块，只为省下最后一口气。",
+              "style": "Main"
+            },
+            {
+              "start": 21.6,
+              "end": 25.9,
+              "text": "第四次脉冲抵达地球时，数据包终于拼出了一幅外太阳系冰卫的高程热力图。",
+              "style": "Main"
+            },
+            {
+              "start": 27.1,
+              "end": 31.4,
+              "text": "在零下两百度的冰盖深处，信标用最后一道红外镜头扫到了持续喷涌的温热羽流。",
+              "style": "Main"
+            },
+            {
+              "start": 32.6,
+              "end": 36.9,
+              "text": "液态水、热源与有机分子光谱同时命中——电量表此时跳到了最后的零点一。",
+              "style": "Main"
+            },
+            {
+              "start": 38.2,
+              "end": 43.0,
+              "text": "远航七号在坠入冰暗引力井前的最后一秒，把这串坐标送回了人类怀里。",
+              "style": "Main"
+            },
+            {
+              "start": 44.1,
+              "end": 48.0,
+              "text": "十一秒过去，再没有下一次脉冲——但它的任务，已经完成了。",
+              "style": "Main"
+            },
+            {
+              "start": 49.1,
+              "end": 52.9,
+              "text": "而远航八号的发射倒计时，正在今夜重新点亮。",
+              "style": "Main"
+            },
+            {
+              "start": 54.2,
+              "end": 57.1,
+              "text": "致敬每一位驶向深空的无声信使。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_13_星际宇宙科幻成套配乐包_CosmicSciFiKit.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_18_深海静谧冷蓝_DeepOceanBlue.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_14_赛博紫青高饱和夜景_CyberVioletCyan.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_01_65mm大画幅细腻电影胶片颗粒_65mmFineGrain_9x16_4s.mp4",
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_09_星际曲速流光拉伸套件_WarpStreakJump_9x16_60fps.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_16_科技全息青色扫描_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_03_cyberpunk_neon_drive.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_10_private_jet_cabin_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_16_grand_cathedral_canyon_4.20s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_29_深空宇宙紫蓝星云星尘_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_23_宇宙星云超新星曲速跃迁_CosmicSupernovaWarp_9x16_3s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_03_赛博青霓虹切角HUD条_CyberNeonHudStrip_9x16.webm",
+        "08_broll_videos_动态自然空镜视频/broll_88_太空空间站舷窗蔚蓝地球_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_09_卫星轨道坐标锁定扫描_OrbitalGpsCrosshairSweep_9x16_4s.mp4",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_11_竖屏深空蓝霓虹直播间循环_NeonStreamWall_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_10_cctv_micro_jitter_lock.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_15_地震声呐双通道频谱扫频_SeismicSonarSpectrum_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav",
+        "08_broll_videos_动态自然空镜视频/broll_119_宽银幕235极光银河星云宇宙_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "08_broll_videos_动态自然空镜视频/broll_89_全息蓝金未来数据中枢_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_09_环形AI扫描进度瞄准镜_CircularAiScanReticle_9x16.webm",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_03_超低频滑音爬升_SubPitchGlideRiser_2s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_16_冰川蓝洞极境晶莹光晕_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "03_transitions_视频转场/trans_109_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_9x16.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_38_神秘溶洞荧光蓝潭水滴_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_22_深空超新星蓄能攀升_DeepSpaceSupernovaRiser_120bpm_8s.wav",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "08_broll_videos_动态自然空镜视频/broll_06_极光雪原银河漫天飘雪_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_08_AI矩阵脉冲片头定版卡_AIMatrixIdentCard_9x16_3.5s.mp4"
+      ]
+    }
+  ]
+}

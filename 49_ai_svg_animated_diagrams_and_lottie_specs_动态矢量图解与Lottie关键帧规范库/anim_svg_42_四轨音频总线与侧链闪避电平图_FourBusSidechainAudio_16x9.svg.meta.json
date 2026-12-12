@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_42_fourbussidechainaudio_16x9",
+  "file_name": "anim_svg_42_四轨音频总线与侧链闪避电平图_FourBusSidechainAudio_16x9.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_42_四轨音频总线与侧链闪避电平图_FourBusSidechainAudio_16x9.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「四轨音频总线与侧链闪避电平图」（16:9 横屏，viewBox `0 0 1920 1080`），含 21 个原生 SMIL 动画节点与 51 个矢量图元。横屏 DAW 音频信号路由与侧链压缩矩阵：左列四路水平波形总线汇聚至中部配乐侧链压缩膝点模块，实时压缩增益并输出至右侧双指针 VU 表与立体声相位仪。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Four-Bus Audio Signal Flow and Sidechain Ducking Meter' (16:9, viewBox '0 0 1920 1080', 21 SMIL animation elements, 51 vector primitives). Widescreen DAW routing diagram: 4 horizontal source buses feeding a central BGM sidechain compressor matrix, summing into dual analog VU arc gauges and stereo phase Lissajous scope.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1920 1080`，21 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 16:9 主轨。",
+  "when_to_use_zh": "用于横屏混音与母带制作课程、广播工程科普、影视声音设计拆解。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "animated_audio_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "专业音频", "声学精密", "暗黑霓虹", "工程教学"],
+  "scene_tags": ["四轨混音", "侧链闪避", "响度母带", "16:9 横屏包装"],
+  "genre_fit": ["剪辑教程", "音频科普", "科技评测", "知识口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_16x9.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1920:1080[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_42.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 10323,
+    "viewBox": "0 0 1920 1080",
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "animation_element_count": 21,
+    "smil_tag_breakdown": {
+      "animate": 15,
+      "animateTransform": 2,
+      "animateMotion": 4
+    },
+    "element_count": 51,
+    "vector_element_count": 51,
+    "total_xml_nodes": 105,
+    "dominant_hex_colors": ["#38BDF8", "#FACC15", "#2DD4BF", "#A855F7", "#18181B", "#111113"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

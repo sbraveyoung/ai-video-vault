@@ -1,0 +1,68 @@
+{
+	Tools = ordered() {
+		SplitScreen3ColGrid = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "MergeMid", Source = "Background", Name = "Left Column Media" },
+				MainInput2 = InstanceInput { SourceOp = "MidTransform", Source = "Input", Name = "Center Column Media" },
+				MainInput3 = InstanceInput { SourceOp = "RightTransform", Source = "Input", Name = "Right Column Media" },
+				Input1 = InstanceInput { SourceOp = "DividerLeft", Source = "Width", Name = "Divider Thickness", Default = 0.004 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "MergeDividers", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				MidMask = RectangleMask {
+					Inputs = { Center = Input { Value = { 0.5, 0.5 } }, Width = Input { Value = 0.333 }, Height = Input { Value = 1.0 } },
+				},
+				RightMask = RectangleMask {
+					Inputs = { Center = Input { Value = { 0.833, 0.5 } }, Width = Input { Value = 0.334 }, Height = Input { Value = 1.0 } },
+				},
+				MidTransform = Transform {
+					Inputs = { EffectMask = Input { SourceOp = "MidMask", Source = "Mask" }, Size = Input { Value = 1.0 } },
+				},
+				RightTransform = Transform {
+					Inputs = { EffectMask = Input { SourceOp = "RightMask", Source = "Mask" }, Size = Input { Value = 1.0 } },
+				},
+				MergeMid = Merge {
+					Inputs = { Foreground = Input { SourceOp = "MidTransform", Source = "Output" } },
+				},
+				MergeRight = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "MergeMid", Source = "Output" },
+						Foreground = Input { SourceOp = "RightTransform", Source = "Output" },
+					},
+				},
+				DividerLeft = RectangleMask {
+					Inputs = { Center = Input { Value = { 0.333, 0.5 } }, Width = Input { Value = 0.004 }, Height = Input { Value = 1.0 } },
+				},
+				DividerRight = RectangleMask {
+					Inputs = {
+						EffectMask = Input { SourceOp = "DividerLeft", Source = "Mask" },
+						PaintMode = Input { Value = FuID { "Add" } },
+						Center = Input { Value = { 0.666, 0.5 } },
+						Width = Input { Value = 0.004 },
+						Height = Input { Value = 1.0 },
+					},
+				},
+				DividerBars = Background {
+					Inputs = {
+						Width = Input { Value = 1920 },
+						Height = Input { Value = 1080 },
+						TopLeftRed = Input { Value = 0.92 },
+						TopLeftGreen = Input { Value = 0.86 },
+						TopLeftBlue = Input { Value = 0.72 },
+						EffectMask = Input { SourceOp = "DividerRight", Source = "Mask" },
+					},
+				},
+				MergeDividers = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "MergeRight", Source = "Output" },
+						Foreground = Input { SourceOp = "DividerBars", Source = "Output" },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "SplitScreen3ColGrid",
+}

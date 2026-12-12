@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_vault_36_film_halation_130luts_md",
+  "file_name": "vault_36_34胶片颗粒红光晕gbrp滤色与06_130套3DLUT电影质感调色流程.md",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_36_34胶片颗粒红光晕gbrp滤色与06_130套3DLUT电影质感调色流程.md",
+  "category": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典",
+  "subcategory": "prompt_vault_md",
+  "asset_type": "prompt_vault_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "title_zh": "Vault 36 — 34_ 胶片颗粒、红光晕（gbrp 滤色）与 06_ 130 套 3D LUT 电影质感调色流程",
+  "title_en": "Vault 36 — 34_ Film Grain, gbrp Crimson Halation & 06_ 130-LUT Cinema Grading Pipeline",
+  "summary_zh": "AI 视频工业化实战操作手册《Vault 36 — 34_ 胶片颗粒、红光晕（gbrp 滤色）与 06_ 130 套 3D LUT 电影质感调色流程》，含 8 个章节、69 行与 2 组实测工程命令（覆盖 26_-37_ 新类目实盘资产）。",
+  "summary_en": "Bilingual AI-editing operational playbook (Vault 36 — 34_ Film Grain, gbrp Crimson Halation & 06_ 130-LUT Cinema Grading Pipeline), 8 headings, 69 lines, 2 verified command/code blocks.",
+  "ai_director_notes_zh": "核心章节：Vault 36 — `34_` 胶片颗粒、红光晕（`gbrp` 滤色）与 `06_` 130 套 3D LUT 电影质感调色流程 / Film Emulation (`34_`), Crimson Halation (`gbrp` Screen) & 130-LUT Grading Pipeline (`06_`) / 一、六阶电影胶片化管线数学原理（Why `gbrp` Matters） / 二、`34_` 八大开箱即用电影胶片调色脚本（`grade_pipe_01..08`） / 三、`06_` 新增 30 套场景专属 3D LUT（`lut_101..130`）全索引 / 四、一键调用与自定义片门画框叠加工艺。内含实盘路径对照表与可直接执行的 FFmpeg/Python 合成管线，严格零人物/零人声合规。",
+  "when_to_use_zh": "执行「Vault 36 — 34_ 胶片颗粒、红光晕（gbrp 滤色）与 06_ 130 套 3D LUT 电影质感调色流程」对应的剪辑编排、声画合成、调色、运镜或提示词工程任务时作为权威技术手册查阅。",
+  "avoid_when_zh": "本文件为工程操作与分镜规范手册，非直接可播放媒体轨，执行命令前请确认工作目录为素材库根目录。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["电影质感", "复古胶片", "色彩科学"],
+  "scene_tags": ["胶片颗粒", "绯红高光晕光", "3D_LUT调色", "操作手册", "零人物合规", "operational_playbook", "ffmpeg_workflow"],
+  "genre_fit": ["cinematic_grading", "short_drama_9x16", "documentary_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Operational playbook (15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_36_34胶片颗粒红光晕gbrp滤色与06_130套3DLUT电影质感调色流程.md); inspect outline via: grep '^#' '15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_36_34胶片颗粒红光晕gbrp滤色与06_130套3DLUT电影质感调色流程.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6850,
+    "line_count": 69,
+    "char_count": 4512,
+    "heading_count": 8,
+    "title": "Vault 36 — 34_ 胶片颗粒、红光晕（gbrp 滤色）与 06_ 130 套 3D LUT 电影质感调色流程",
+    "top_headings": [
+      "Vault 36 — `34_` 胶片颗粒、红光晕（`gbrp` 滤色）与 `06_` 130 套 3D LUT 电影质感调色流程",
+      "Film Emulation (`34_`), Crimson Halation (`gbrp` Screen) & 130-LUT Grading Pipeline (`06_`)",
+      "一、六阶电影胶片化管线数学原理（Why `gbrp` Matters）",
+      "二、`34_` 八大开箱即用电影胶片调色脚本（`grade_pipe_01..08`）",
+      "三、`06_` 新增 30 套场景专属 3D LUT（`lut_101..130`）全索引",
+      "四、一键调用与自定义片门画框叠加工艺",
+      "1. 直接运行 `grade_pipe_01`（自动识别横竖屏并加载对应颗粒）",
+      "2. 叠加 `gate_01..16` 齿孔/圆角胶片片门画框（RGBA `alpha_over`）"
+    ],
+    "table_rows": 17,
+    "code_blocks": 2,
+    "verified_disk_ref_count": 2
+  }
+}

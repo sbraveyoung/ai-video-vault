@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_02_palace_intrigue_cold_9x16",
+  "title_zh": "古风宫斗冷峻旁白韵律参数包",
+  "title_en": "Palace Intrigue Cold Narration Prosody Profile (9:16)",
+  "genre_zh": "古风宫廷权谋冷峻旁白",
+  "genre_en": "Historical Palace Intrigue Cold Narration",
+  "aspect_ratio": "9:16",
+  "target_duration_sec": 50.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [205, 235],
+  "cpm_zh_target": 220,
+  "wpm_en_range": [120, 140],
+  "wpm_en_target": 130,
+  "ssml_rate": "-12%",
+  "ssml_pitch_st": -1.0,
+  "ssml_pitch_str": "-1.0st",
+  "pause_budget_ms": {
+    "comma": 230,
+    "period": 440,
+    "paragraph": 900,
+    "twist_silence": 1000,
+    "breath_in": 260
+  },
+  "voice_ducking_db": -10.0,
+  "sidechain_dynamics": {
+    "attack_ms": 35,
+    "release_ms": 320,
+    "bgm_bed_lufs": -20.0,
+    "twist_silence_bgm_db": -32.0
+  },
+  "target_voice_lufs": -15.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.12,
+    "predelay_ms": 25,
+    "highpass_hz": 90
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 10,
+    "max_chars_en_per_line": 34,
+    "min_cue_sec": 1.0,
+    "max_cue_sec": 3.8,
+    "clear_during_twist_silence": true
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_04_古风宫廷权谋人声槽混音_AncientPalaceVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_04_古风宫廷权谋成套配乐包_AncientPalaceKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_02_historical_palace_drama.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_15_ancient_palace_courtyard_2.90s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_20_古风金墨卷轴_9x16.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_26_四十五秒古风权谋反转_PalaceDramaTwist_45s_9x16.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_26_宫廷大锣与丰润五度推升_ImperialPalaceGongLushFifthSwell.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_02_palace_intrigue_cold_narration.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_25_history_civilization_chapter_narration.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_15_ancient_palace_courtyard_2.90s.wav' -filter_complex \"[0]highpass=f=90[dry];[dry][1]afir=dry=10:wet=2,adelay=25|25[wet];[dry][wet]amix=2:weights='1 0.12',loudnorm=I=-15:TP=-1.5:LRA=7\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_chronicle_open",
+      "start_sec": 0.0,
+      "end_sec": 4.8,
+      "section": "chronicle_header",
+      "cpm_zh": 210,
+      "wpm_en": 122,
+      "score_state": "intro_hook",
+      "tags": ["[PAUSE_350MS]", "[EMPHASIS_DOWN]"],
+      "text_zh": "承平十七年，冬。宫里的灯，一夜灭了三盏。",
+      "text_en": "Winter, Year Seventeen of Peace. Three palace lamps died in one night.",
+      "ssml_zh": "<speak><prosody rate=\"-14%\" pitch=\"-1st\">承平十七年，<break time=\"350ms\"/>冬。<break time=\"440ms\"/>宫里的灯，一夜灭了<prosody pitch=\"-2st\" volume=\"+2dB\">三盏</prosody>。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-12%\" pitch=\"-1st\">Winter, Year Seventeen of Peace.<break time=\"440ms\"/> Three palace lamps died in one night.</prosody></speak>"
+    },
+    {
+      "cue_id": "c02_symmetric_factions",
+      "start_sec": 5.0,
+      "end_sec": 14.0,
+      "section": "faction_symmetry",
+      "cpm_zh": 225,
+      "wpm_en": 132,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[PAUSE_350MS]"],
+      "text_zh": "东宫掌印，素来不言。西殿新宠，笑里藏针。",
+      "text_en": "The east-wing keeper never speaks. The west-hall favorite hides a needle in her smile.",
+      "ssml_zh": "<speak><prosody rate=\"-10%\" pitch=\"-1st\">东宫掌印，<break time=\"180ms\"/>素来不言。<break time=\"350ms\"/>西殿新宠，<break time=\"180ms\"/>笑里藏针。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-10%\" pitch=\"-1st\">The east-wing keeper never speaks.<break time=\"350ms\"/> The west-hall favorite hides a needle in her smile.</prosody></speak>"
+    },
+    {
+      "cue_id": "c03_broken_jade",
+      "start_sec": 25.6,
+      "end_sec": 30.4,
+      "section": "undercurrent_clue",
+      "cpm_zh": 200,
+      "wpm_en": 118,
+      "score_state": "tension_build",
+      "tags": ["[DROP_TO_WHISPER_PACE]", "[PAUSE_900MS]"],
+      "text_zh": "可汤碗底下，压着半枚断玉。",
+      "text_en": "Yet beneath the broth bowl lies half a broken jade.",
+      "ssml_zh": "<speak><prosody rate=\"-20%\" pitch=\"-1.5st\" volume=\"-4dB\">可汤碗底下，<break time=\"230ms\"/>压着半枚断玉。</prosody><break time=\"900ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-18%\" pitch=\"-1.5st\" volume=\"-4dB\">Yet beneath the broth bowl lies half a broken jade.</prosody><break time=\"900ms\"/></speak>"
+    },
+    {
+      "cue_id": "c04_verdict_reveal",
+      "start_sec": 35.6,
+      "end_sec": 43.4,
+      "section": "cold_verdict",
+      "cpm_zh": 200,
+      "wpm_en": 118,
+      "score_state": "climax_drop",
+      "tags": ["[TWIST_SILENCE_1000MS]", "[EMPHASIS_DOWN]", "[EMPHASIS_UP]"],
+      "text_zh": "这一局，从一开始，就不是为了争宠。是为了，翻一桩旧案。",
+      "text_en": "This game was never about favor. It was to reopen an old case.",
+      "ssml_zh": "<speak><break time=\"1000ms\"/><prosody rate=\"-18%\" pitch=\"-2st\">这一局，<break time=\"220ms\"/>从一开始，<break time=\"220ms\"/>就不是为了争宠。<break time=\"440ms\"/>是为了，<emphasis level=\"strong\">翻一桩旧案</emphasis>。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><break time=\"1000ms\"/><prosody rate=\"-16%\" pitch=\"-2st\">This game was never about favor.<break time=\"440ms\"/> It was to reopen an <emphasis level=\"strong\">old case</emphasis>.</prosody></speak>"
+    },
+    {
+      "cue_id": "c05_snow_coda",
+      "start_sec": 44.0,
+      "end_sec": 47.0,
+      "section": "coda_space",
+      "cpm_zh": 180,
+      "wpm_en": 105,
+      "score_state": "outro_resolve",
+      "tags": ["[HOLD_VOWEL]"],
+      "text_zh": "雪，还没停。",
+      "text_en": "The snow has not stopped.",
+      "ssml_zh": "<speak><prosody rate=\"-26%\" pitch=\"-1.5st\">雪，<break time=\"350ms\"/>还没停。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-24%\" pitch=\"-1.5st\">The snow has not stopped.</prosody></speak>"
+    }
+  ]
+}

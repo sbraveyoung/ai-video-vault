@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 科技极客终端等宽字幕（16:9 横屏）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Hiragino Sans GB,46,&H00B0FF5F,&H00FFE838,&H00121308,&H33161407,-1,0,0,0,100,100,3,0,3,10,0,2,110,110,78,1
+Style: Sub,Hiragino Sans GB,32,&H00FFE838,&H00B0FF5F,&H00121308,&H44161407,0,0,0,0,100,100,4,0,3,8,0,2,110,110,36,1
+Style: Accent,Hiragino Sans GB,50,&H00FFE838,&H00B0FF5F,&H00121308,&H28161407,-1,0,0,0,100,100,4,0,3,12,0,2,110,110,78,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:03.00,Accent,,0,0,0,,{\fad(90,110)\fsp8\t(0,180,\fsp4)}[SYS::INIT] 神经网络推理管线已就绪 _
+Dialogue: 0,0:00:03.20,0:00:06.30,Main,,0,0,0,,{\fad(80,100)\blur1.5\t(0,140,\blur0)}>> 吞吐延迟压降至 14.2ms，显存占用稳定
+Dialogue: 0,0:00:06.50,0:00:09.60,Sub,,0,0,0,,{\fad(80,100)}PIPELINE: FP16_MPS // FPS=60.0 // STATUS=OK
+Dialogue: 0,0:00:09.85,0:00:12.90,Main,,0,0,0,,{\fad(80,100)\blur1.5\t(0,140,\blur0)}>> 自动化部署校验全部通过，零异常告警
+Dialogue: 0,0:00:13.15,0:00:15.00,Accent,,0,0,0,,{\fad(80,150)}[EXEC::DONE] BUILD VERIFIED 100%

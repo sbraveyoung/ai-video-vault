@@ -1,0 +1,58 @@
+{
+  "preset_id": "preset_43",
+  "slug": "cinemascope_bilingual_whitespace",
+  "title": "电影宽银幕双语留白字幕（16:9 横屏）",
+  "title_en": "CinemaScope Bilingual Whitespace Subtitle (16:9)",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "typography": {
+    "font_primary": "Songti SC",
+    "font_fallbacks": [
+      "Hiragino Sans GB",
+      "STHeiti Medium"
+    ],
+    "font_size_px": 44,
+    "sub_font_size_px": 25,
+    "bold": false,
+    "letter_spacing_px": 8
+  },
+  "colors": {
+    "primary_hex": "#F7F4F2",
+    "secondary_hex": "#F8E6D4",
+    "outline_hex": "#100C0ABB",
+    "shadow_hex": "#08060588"
+  },
+  "layout": {
+    "border_style": "stroke_and_shadow",
+    "outline_px": 2,
+    "shadow_px": 2.5,
+    "ass_alignment": 2,
+    "safe_margins_px": {
+      "left": 180,
+      "right": 180,
+      "bottom": 92,
+      "sub_bottom": 44
+    }
+  },
+  "animation_tags": [
+    "\\fad(360,340)",
+    "\\move(960,996,960,988,0,420)",
+    "\\bord3->2.2",
+    "\\shad4->3",
+    "cinemascope_bilingual_float"
+  ],
+  "kinetic_ass_override": "{\\fad(360,340)\\move(960,996,960,988,0,420)\\bord3\\t(0,420,\\bord2.2)\\shad4\\t(0,420,\\shad3)}",
+  "recommended_genres": [
+    "剧情电影",
+    "宽银幕短片",
+    "旅拍影像",
+    "人文纪录片"
+  ],
+  "companion_files": {
+    "ass": "preset_43_电影宽银幕双语留白_16x9.ass"
+  },
+  "usage_zh": "适配 2.39:1 遮幅黑边或宽银幕 16:9 影视短片，上行宽字距中文宋体配下行克制英文无衬线，180px 大留白配合 360ms 柔缓上浮淡入。",
+  "usage_en": "Widescreen 16:9 CinemaScope bilingual suite pairing wide-tracked Songti SC Chinese over crisp Hiragino Sans GB English with generous 180px margins and slow float fades."
+}

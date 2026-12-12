@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat23_fg_15_carvedwoodlattice_9x16_png_f10d",
+  "file_name": "fg_15_古风木雕冰裂花窗前景_CarvedWoodLattice_9x16.png",
+  "relative_path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_15_古风木雕冰裂花窗前景_CarvedWoodLattice_9x16.png",
+  "category": "23_foreground_bokeh_and_lens_overlays",
+  "subcategory": "foreground_bokeh_rgba",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）RGBA 透明前景虚化/光学遮挡层「古风木雕冰裂花窗前景」，透明视窗比例 69.3%，主体无遮挡窗口 [144, 436, 792, 1048]。",
+  "summary_en": "1080x1920 (9:16) RGBA foreground bokeh/optical lens overlay (Carved Wood Lattice), transparent ratio 69.3%, clear viewport [144, 436, 792, 1048].",
+  "ai_director_notes_zh": "透明占比 69.3%，实测无遮挡安全视窗 transparent_viewport_bbox=[144, 436, 792, 1048] (x=144, y=436, w=792, h=1048)，不透明装饰区 opaque_bbox=[0, 0, 1080, 1920]。 叠加于主镜头上方并施加比背景快 1.3–1.8x 的轻微水平漂移，即可低成本构建电影级前后景视差（Parallax）。",
+  "when_to_use_zh": "叠加在空镜或实拍人物镜头最前景，赋予画面「古风木雕冰裂花窗前景」电影大光圈纵深感或 POV 主观视角。",
+  "avoid_when_zh": "避免前景枝叶/百叶窗实心边缘遮挡主体人脸关键部位，请核对 `transparent_viewport_bbox` 后再定位主体。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_occluding_subject_or_text"],
+  "narrative_role": "foreground_depth_parallax",
+  "mood_tags": ["景深层次", "前景虚化", "国风", "雅致", "东方美学"],
+  "scene_tags": ["镜头光学遮挡", "古风场景", "传统文化", "东方叙事"],
+  "genre_fit": ["古风仙侠", "国潮短剧", "文化纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i main.mp4 -loop 1 -i '23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_15_古风木雕冰裂花窗前景_CarvedWoodLattice_9x16.png' -filter_complex \"[1:v]scale=1080:1920[fg];[0:v][fg]overlay=0:0:shortest=1\" -c:v libx264 -pix_fmt yuv420p depth_parallax_out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 110458,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGBA",
+    "has_alpha": true,
+    "dominant_hex_colors": ["#281808", "#482818", "#684828", "#886828"],
+    "mean_luma": 0.126,
+    "transparent_ratio": 0.6929,
+    "opaque_bbox": [0, 0, 1080, 1920],
+    "transparent_viewport_bbox": [144, 436, 792, 1048]
+  }
+}

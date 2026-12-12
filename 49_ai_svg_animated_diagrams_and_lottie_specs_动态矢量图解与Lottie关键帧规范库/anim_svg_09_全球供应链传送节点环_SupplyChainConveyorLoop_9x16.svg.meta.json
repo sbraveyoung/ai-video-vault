@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_09_supplychainconveyorloop_9x16",
+  "file_name": "anim_svg_09_全球供应链传送节点环_SupplyChainConveyorLoop_9x16.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_09_全球供应链传送节点环_SupplyChainConveyorLoop_9x16.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「全球供应链传送节点闭环」（9:16 竖屏，viewBox `0 0 1080 1920`），含 20 个原生 SMIL 动画节点与 43 个矢量图元。竖向跑道式传送带连接制造、仓储、港口吊装与终端配送四大脉冲节点，货运箱沿轨匀速流转，适合竖屏商业物流拆解。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Global Supply-Chain Conveyor Node Loop' (9:16 vertical, viewBox '0 0 1080 1920', 20 SMIL animation elements, 43 vector primitives). Vertical conveyor racetrack linking factory, warehouse, port crane, and distribution nodes with rotating central telemetry hub for 9:16 logistics explainers.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1080 1920`，20 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 9:16 主轨。",
+  "when_to_use_zh": "用于全球供应链分析、跨境电商物流、制造业流程闭环、商业模式拆解与地缘贸易科普。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "animated_process_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "高效运转", "全球视野", "商业理性", "秩序互联"],
+  "scene_tags": ["物流供应链", "商业模式", "国际贸易", "产业分析", "9:16 竖屏包装"],
+  "genre_fit": ["商业财经", "行业分析", "知识中视频", "企业宣传"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_9x16.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1080:1920[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_09.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6545,
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "animation_element_count": 20,
+    "smil_tag_breakdown": {
+      "animate": 12,
+      "animateTransform": 2,
+      "animateMotion": 6
+    },
+    "vector_element_count": 43,
+    "total_xml_nodes": 103,
+    "dominant_hex_colors": ["#38BDF8", "#0F172A", "#9A3412", "#F97316", "#A3E635", "#FDBA74"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

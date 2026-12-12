@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 158 · EBU R128 响度表与真峰值限制器可视化校准台 (WAV/JSON) · EBU R128 Loudness &amp; True-Peak WebAudio</title>
+<style>
+:root{--bg:#05080f;--pn:#0e1424;--cd:#090e1a;--ln:#1f2b47;--tx:#edf2fc;--mt:#8897ba;--ac:#22d3ee;--ok:#34d399;--gd:#fbbf24;--ht:#f43f5e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:46px;padding:0 12px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.4)}
+.btns{display:flex;gap:5px}
+button{background:#162038;color:var(--tx);border:1px solid #2b3c64;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:600;cursor:pointer}
+button.pri{background:linear-gradient(135deg,#0891b2,#059669);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:334px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:9px;display:flex;flex-direction:column;gap:7px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.card h3{font-size:11px;color:var(--ac);display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pre button{font-size:11px;padding:4px}
+.row{display:grid;grid-template-columns:92px 1fr 48px;align-items:center;gap:5px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px;font-family:monospace}
+select,input{width:100%;accent-color:var(--ac);font-size:11px}
+select{background:#121b31;color:var(--tx);border:1px solid #2a3a61;border-radius:5px;padding:4px 6px;font-size:12px}
+.stage{display:flex;flex-direction:column;padding:9px;gap:7px;min-width:0;min-height:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kb{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:6px 9px}
+.kb .k{font-size:10px;color:var(--mt)}.kb .v{font-size:15px;font-weight:700;font-family:monospace}
+.vp{flex:1;background:#04070e;border:1px solid var(--ln);border-radius:9px;padding:7px;display:flex;min-height:0}
+#cv{width:100%;height:100%;border-radius:4px}
+.bar{display:flex;justify-content:space-between;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 158 · EBU R128 响度表与真峰值限制器可视化校准台</span><span class="tag">BS.1770 K-Weighting · LUFS · True-Peak · WAV/JSON</span></div>
+  <div class="btns">
+    <button id="btnRun" class="pri">▶ 启动校准</button>
+    <button id="btnReset">↺ 重置</button>
+    <button id="btnWav" class="ok">⬇ 母带 WAV</button>
+    <button id="btnJson">⬇ JSON 报告</button>
+    <button id="btnSh">⬇ FFmpeg</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>发布平台响度目标 <span>TARGETS</span></h3><div class="pre">
+      <button data-p="douyin">抖音/B站 (-14)</button><button data-p="ebu">广播电视 (-23)</button>
+      <button data-p="cinema">流媒体影院 (-16)</button><button data-p="podcast">播客中视频 (-18)</button>
+    </div></div>
+    <div class="card"><h3>信号源与限制器 <span>SOURCE &amp; LIMITER</span></h3>
+      <div class="row"><label>内置测试源</label><select id="srcType"><option value="program" selected>动态合成节目总线</option><option value="pink">标准粉红噪声</option><option value="pulse">瞬态冲击脉冲</option></select><span>SRC</span></div>
+      <div class="row"><label>本地音频</label><input id="fileIn" type="file" accept="audio/*"><span>WAV</span></div>
+      <div class="row"><label>目标响度</label><input id="targetI" type="range" min="-24" max="-11" step="0.5" value="-14"><span id="vTi">-14.0</span></div>
+      <div class="row"><label>峰值上限</label><input id="tpCap" type="range" min="-3.0" max="-0.5" step="0.1" value="-1.5"><span id="vTp">-1.5dB</span></div>
+      <div class="row"><label>输入增益</label><input id="inGain" type="range" min="-12" max="12" step="0.5" value="0"><span id="vIg">0.0dB</span></div>
+      <div class="row"><label>限制阈值</label><input id="limTh" type="range" min="-12" max="-0.5" step="0.5" value="-2.0"><span id="vLt">-2.0dB</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="kpis">
+      <div class="kb"><div class="k">Momentary (400ms)</div><div id="mMom" class="v" style="color:var(--ac)">-inf</div></div>
+      <div class="kb"><div class="k">Short-Term (3s)</div><div id="mSht" class="v" style="color:var(--gd)">-inf</div></div>
+      <div class="kb"><div class="k">Integrated (I)</div><div id="mInt" class="v" style="color:var(--ok)">-inf</div></div>
+      <div class="kb"><div class="k">True Peak</div><div id="mTp" class="v" style="color:var(--ht)">-inf</div></div>
+    </div>
+    <div class="vp"><canvas id="cv" width="1200" height="440"></canvas></div>
+    <div class="bar"><span id="passTxt" style="color:var(--ok)">50_ COMPLIANCE · TARGET -14.0 LUFS / -1.5 dBTP</span><span id="st" style="color:var(--ac)">STANDBY</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),db2g=d=>Math.pow(10,d/20);
+const PRE={douyin:{targetI:-14,tpCap:-1.5,inGain:1.5,limTh:-1.8},ebu:{targetI:-23,tpCap:-1,inGain:-7.5,limTh:-2},cinema:{targetI:-16,tpCap:-1.5,inGain:-.5,limTh:-2},podcast:{targetI:-18,tpCap:-1.5,inGain:-2.5,limTh:-2}};
+let ac=null,run=false,srcN=null,gN=null,cN=null,anR=null,anK=null,uBuf=null;
+let hist=[],ring=[],iSum=0,iCnt=0,maxTp=-99,mL=-60,sL=-60,iL=-60;
+function sync(){
+  $('vTi').textContent=(+$('targetI').value).toFixed(1);$('vTp').textContent=(+$('tpCap').value).toFixed(1)+'dB';
+  $('vIg').textContent=(+$('inGain').value).toFixed(1)+'dB';$('vLt').textContent=(+$('limTh').value).toFixed(1)+'dB';
+  if(gN&&ac)gN.gain.setTargetAtTime(db2g(+$('inGain').value),ac.currentTime,.03);
+  if(cN&&ac)cN.threshold.setTargetAtTime(+$('limTh').value,ac.currentTime,.03);
+}
+function synth(c,dur,k){
+  const sr=c.sampleRate,n=Math.floor(sr*dur),b=c.createBuffer(2,n,sr);let b0=0,b1=0,b2=0;
+  for(let ch=0;ch<2;ch++){
+    const d=b.getChannelData(ch);
+    for(let i=0;i<n;i++){
+      const t=i/sr,w=Math.random()*2-1;b0=.997*b0+w*.029;b1=.985*b1+w*.032;b2=.95*b2+w*.048;
+      const pk=(b0+b1+b2+w*.02)*1.6;
+      if(k==='pink')d[i]=pk*.24;
+      else if(k==='pulse')d[i]=(Math.sin(6.283*180*t)*.55+pk*.35)*Math.exp(-(t%.5)*14)*.72;
+      else d[i]=((Math.sin(6.283*110*t)+.6*Math.sin(6.283*220*t)+.35*Math.sin(6.283*330*t))*.14+pk*.18+Math.exp(-(t%.6)*11)*Math.sin(6.283*68*t)*.32)*(.45+.4*Math.sin(t*1.1)+.15*Math.sin(t*3.7));
+    }
+  }
+  return b;
+}
+function reset(){hist=[];ring=[];iSum=0;iCnt=0;maxTp=-99;mL=-60;sL=-60;iL=-60;}
+function stop(){if(srcN){try{srcN.stop();}catch(e){}srcN=null;}run=false;$('btnRun').textContent='▶ 启动校准';$('st').textContent='STOPPED';}
+function start(){
+  if(run){stop();return;}
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();reset();
+  srcN=ac.createBufferSource();srcN.buffer=uBuf||synth(ac,6,$('srcType').value);srcN.loop=true;
+  gN=ac.createGain();gN.gain.value=db2g(+$('inGain').value);
+  cN=ac.createDynamicsCompressor();cN.threshold.value=+$('limTh').value;cN.knee.value=1;cN.ratio.value=20;cN.attack.value=.002;cN.release.value=.08;
+  const ks=ac.createBiquadFilter(),kh=ac.createBiquadFilter();
+  ks.type='highshelf';ks.frequency.value=1681;ks.gain.value=4;kh.type='highpass';kh.frequency.value=38;kh.Q.value=.5;
+  anR=ac.createAnalyser();anR.fftSize=2048;anK=ac.createAnalyser();anK.fftSize=2048;
+  srcN.connect(gN);gN.connect(cN);cN.connect(anR);anR.connect(ac.destination);cN.connect(ks);ks.connect(kh);kh.connect(anK);
+  srcN.start();run=true;$('btnRun').textContent='⏹ 停止';$('st').textContent='● METERING BS.1770';
+}
+function tick(){
+  if(run&&anR&&anK){
+    const raw=new Float32Array(anR.fftSize),kw=new Float32Array(anK.fftSize);anR.getFloatTimeDomainData(raw);anK.getFloatTimeDomainData(kw);
+    let sq=0,pk=0;
+    for(let i=0;i<raw.length;i++){sq+=kw[i]*kw[i];const a=Math.abs(raw[i]);if(a>pk)pk=a;if(i){const m=Math.abs((raw[i]+raw[i-1])*.55);if(m>pk)pk=m;}}
+    const ms=sq/kw.length;ring.push(ms);if(ring.length>180)ring.shift();
+    const mw=ring.slice(-24),ma=mw.reduce((a,b)=>a+b,0)/Math.max(1,mw.length),sa=ring.reduce((a,b)=>a+b,0)/Math.max(1,ring.length);
+    mL=Math.max(-60,-.691+10*Math.log10(Math.max(1e-9,ma)));sL=Math.max(-60,-.691+10*Math.log10(Math.max(1e-9,sa)));
+    if(mL>-70){iSum+=ms;iCnt++;iL=Math.max(-60,-.691+10*Math.log10(Math.max(1e-9,iSum/iCnt)));}
+    const tp=20*Math.log10(Math.max(1e-6,pk));if(tp>maxTp)maxTp=tp;
+    hist.push({m:mL,s:sL});if(hist.length>240)hist.shift();
+    $('mMom').textContent=mL.toFixed(1)+' LUFS';$('mSht').textContent=sL.toFixed(1)+' LUFS';$('mInt').textContent=iL.toFixed(1)+' LUFS';$('mTp').textContent=maxTp.toFixed(2)+' dBTP';
+    const ti=+$('targetI').value,tc=+$('tpCap').value,ok=Math.abs(iL-ti)<=1.5&&maxTp<=tc+.15;
+    $('passTxt').style.color=ok?'var(--ok)':'var(--gd)';$('passTxt').textContent=`${ok?'✓ PASS':'⚠ ADJUST'} · DELTA ${(iL-ti>=0?'+':'')+(iL-ti).toFixed(1)} LU · TP ${maxTp.toFixed(2)}/${tc.toFixed(1)}`;
+  }
+  const W=cv.width,H=cv.height,ti=+$('targetI').value,tc=+$('tpCap').value,yo=d=>20+((-d)/48)*(H-44);
+  ctx.fillStyle='#04070e';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#152038';ctx.fillStyle='#64748b';ctx.font='11px monospace';
+  [0,-6,-12,-14,-18,-23,-30,-42].forEach(d=>{const y=yo(d);ctx.beginPath();ctx.moveTo(46,y);ctx.lineTo(W-126,y);ctx.stroke();ctx.fillText(d+' LU',6,y+4);});
+  ctx.fillStyle='rgba(52,211,153,.12)';ctx.fillRect(46,yo(ti+1),W-172,yo(ti-1)-yo(ti+1));
+  ctx.strokeStyle='#34d399';ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(46,yo(ti));ctx.lineTo(W-126,yo(ti));ctx.stroke();ctx.setLineDash([]);
+  if(hist.length>1){
+    [[p=>p.m,'rgba(34,211,238,.85)',1.8],[p=>p.s,'#fbbf24',2.4]].forEach(([fn,cl,lw])=>{
+      ctx.strokeStyle=cl;ctx.lineWidth=lw;ctx.beginPath();hist.forEach((pt,i)=>{const x=46+(i/240)*(W-172),y=Math.max(16,Math.min(H-24,yo(fn(pt))));i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+    });
+  }
+  [['M',mL,'#22d3ee',W-108],['S',sL,'#fbbf24',W-74],['TP',Math.max(-48,maxTp),maxTp>tc?'#f43f5e':'#34d399',W-40]].forEach(([lb,v,cl,bx])=>{
+    ctx.fillStyle='#0d1528';ctx.fillRect(bx,20,22,H-54);const y=Math.max(20,Math.min(H-34,yo(v)));
+    ctx.fillStyle=cl;ctx.fillRect(bx,y,22,(H-34)-y);ctx.fillStyle='#e2e8f0';ctx.fillText(lb,bx+4,H-14);
+  });
+  requestAnimationFrame(tick);
+}
+async function expWav(){
+  const sr=48000,dur=6,n=sr*dur,off=new OfflineAudioContext(2,n,sr),s=off.createBufferSource(),g=off.createGain(),c=off.createDynamicsCompressor();
+  s.buffer=uBuf||synth(off,dur,$('srcType').value);g.gain.value=db2g(+$('inGain').value);c.threshold.value=+$('limTh').value;c.ratio.value=20;c.attack.value=.002;c.release.value=.08;
+  s.connect(g);g.connect(c);c.connect(off.destination);s.start(0);
+  const b=await off.startRendering(),by=b.length*4,ab=new ArrayBuffer(44+by),v=new DataView(ab),ws=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i));};
+  ws(0,'RIFF');v.setUint32(4,36+by,true);ws(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,by,true);
+  const L=b.getChannelData(0),R=b.getChannelData(1),cap=db2g(+$('tpCap').value);let p=44;
+  for(let i=0;i<b.length;i++){v.setInt16(p,Math.max(-cap,Math.min(cap,L[i]))*32767,true);p+=2;v.setInt16(p,Math.max(-cap,Math.min(cap,R[i]))*32767,true);p+=2;}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ab],{type:'audio/wav'}));a.download=`studio_158_master_${$('targetI').value}lufs.wav`;a.click();$('st').textContent='✓ MASTER WAV EXPORTED';
+}
+$('fileIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();uBuf=await ac.decodeAudioData(await f.arrayBuffer());$('st').textContent='✓ '+f.name;if(run){stop();start();}};
+$('btnRun').onclick=start;$('btnReset').onclick=reset;$('btnWav').onclick=expWav;
+$('btnJson').onclick=()=>{const rep={studio:'studio_158',target_lufs:+$('targetI').value,tp_cap_dbtp:+$('tpCap').value,integrated_lufs:+iL.toFixed(2),short_term_lufs:+sL.toFixed(2),true_peak_dbtp:+maxTp.toFixed(2),pass:Math.abs(iL-+$('targetI').value)<=1.5&&maxTp<=+$('tpCap').value+.15};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(rep,null,2)],{type:'application/json'}));a.download='studio_158_r128_report.json';a.click();};
+$('btnSh').onclick=()=>{const sh=`#!/usr/bin/env bash\n/opt/homebrew/bin/ffmpeg -y -i input.wav -af "loudnorm=I=${$('targetI').value}:TP=${$('tpCap').value}:LRA=11" -ar 48000 -ac 2 mastered_r128.wav\n`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sh],{type:'text/plain'}));a.download='studio_158_loudnorm.sh';a.click();};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);sync();});
+['targetI','tpCap','inGain','limTh'].forEach(id=>$(id).addEventListener('input',sync));
+sync();requestAnimationFrame(tick);
+</script>
+</body>
+</html>

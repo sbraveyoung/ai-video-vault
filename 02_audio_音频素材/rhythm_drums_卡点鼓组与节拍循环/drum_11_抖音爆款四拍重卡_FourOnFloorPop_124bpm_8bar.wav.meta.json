@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "02_drum_11",
+  "file_name": "drum_11_抖音爆款四拍重卡_FourOnFloorPop_124bpm_8bar.wav",
+  "relative_path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_11_抖音爆款四拍重卡_FourOnFloorPop_124bpm_8bar.wav",
+  "category": "02_audio_音频素材",
+  "subcategory": "rhythm_drums_卡点鼓组与节拍循环",
+  "asset_type": "audio_drum_loop",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "纯打击乐卡点鼓组循环「抖音爆款四拍重卡·FourOnFloorPop」（15.484s，124 BPM，每小节 1.9355s），实测 RMS -15.46 dBFS / 峰值 -1.5 dBFS，主能量峰位于 10.665s，零旋律冲突。",
+  "summary_en": "Loopable percussion & drum beat (plot twist, Four On Floor Pop, 15.484s, 124 BPM, bar 1.9355s); measured RMS -15.46 dBFS, peak -1.5 dBFS at 10.665s, pure rhythm no melody.",
+  "ai_director_notes_zh": "卡点剪辑节拍骨架（推荐增益 -14.0 dB）：按单拍 0.484s 或半小节 0.968s 精准切镜，可直接叠在纯氛围 Pad/环境音或无鼓 BGM 上拉升紧迫感，无需担心调性冲突。",
+  "when_to_use_zh": "抖音极速卡点变装/武器展示/爽剧打斗/悬疑追逐快剪，或为静态空镜快速赋予律动推进力。",
+  "avoid_when_zh": "避免与已含重型鼓组的满编 BGM 同轨叠加导致低频相撞浑浊；抒情慢镜头中慎用高 BPM 鼓组。",
+  "avoid_tags": [],
+  "narrative_role": "beat_drum_loop",
+  "mood_tags": ["戏剧爆发", "音画同步", "四轨标准", "即插即用"],
+  "scene_tags": ["高能反转", "rhythm", "后期混音", "情绪渲染"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "fast_cut_montage"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "audio_bus",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": -14.0,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i video.mp4 -stream_loop -1 -i '02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_11_抖音爆款四拍重卡_FourOnFloorPop_124bpm_8bar.wav' -filter_complex \"[1:a]volume=-14.0dB,afade=t=in:st=0:d=0.3[bed];[0:a][bed]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map 0:v -map '[aout]' -c:v copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2972948,
+    "duration_sec": 15.484,
+    "sample_rate": 48000,
+    "channels": 2,
+    "audio_codec": "pcm_s16le",
+    "rms_db": -15.46,
+    "peak_db": -1.5,
+    "sync_peak_sec": 10.665,
+    "bpm": 124,
+    "bar_duration_sec": 1.9355,
+    "section_cues_sec": null
+  }
+}

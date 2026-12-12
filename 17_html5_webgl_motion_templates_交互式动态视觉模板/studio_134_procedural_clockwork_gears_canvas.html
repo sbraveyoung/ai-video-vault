@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 134 · 参数化渐开线黄铜齿轮系与擒纵钟摆动效生成器 (WebM / PNG / SVG) · Procedural Clockwork Gears Canvas</title>
+<style>
+:root{--bg:#08080b;--panel:#13131b;--line:#282838;--txt:#efe9dd;--muted:#9b9588;--acc:#eab308;--cyan:#22d3ee;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(234,179,8,.16);color:#facc15;border:1px solid rgba(234,179,8,.42)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#1d1d29;color:var(--txt);border:1px solid #323248;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#282838}
+button.primary{background:linear-gradient(135deg,#b45309,#eab308);border:none;color:#111}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:335px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0d0d14;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:#facc15;letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range],input[type=color]{width:100%;accent-color:var(--acc)}
+select{background:#171724;color:var(--txt);border:1px solid #2e2e44;border-radius:6px;padding:5px 7px;font-size:12px}
+input[type=color]{height:26px;border:1px solid #2e2e44;border-radius:6px;background:#171724;padding:2px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.vp{flex:1;background:#000;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:6px}
+.bar{display:flex;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 134 · 参数化渐开线黄铜齿轮系与擒纵钟摆动效生成器</span>
+    <span class="tag">精确分度圆啮合传动 · 机械钟摆 · WebM / RGBA PNG / 矢量 SVG</span>
+  </div>
+  <div class="btns">
+    <button id="btnPlay" class="primary">⏸ 暂停机芯</button>
+    <button id="btnWebm" class="ok">● 录制 6s 齿轮 WebM</button>
+    <button id="btnPng">⬇ 导出透明 PNG</button>
+    <button id="btnSvg">⬇ 导出精密 .svg</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>四大机械机芯材质 <span>HOROLOGY PRESETS</span></h3>
+      <div class="presets">
+        <button data-p="brass">瑞士拉丝黄铜怀表</button>
+        <button data-p="blueprint">工程青蓝线框蓝图</button>
+        <button data-p="silver">黑曜石精钢陀飞轮</button>
+        <button data-p="noir">纯黑金线 screen_blend</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>齿轮啮合运动学 <span>GEAR KINEMATICS</span></h3>
+      <div class="row"><label>画幅规格</label><select id="aspect">
+        <option value="1280x720">16:9 横屏 (1280×720)</option>
+        <option value="720x1280">9:16 竖屏 (720×1280)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>驱动转速 RPM</label><input id="rpm" type="range" min="2" max="36" step="1" value="10"><span id="vRpm">10</span></div>
+      <div class="row"><label>模数缩放 Mod</label><input id="mod" type="range" min="7" max="15" step="0.5" value="11"><span id="vMod">11.0</span></div>
+      <div class="row"><label>擒纵步进模式</label><select id="tickMode">
+        <option value="smooth">丝滑连续运转</option>
+        <option value="step">机械每秒步进 (1Hz 擒纵)</option>
+      </select><span>ESC</span></div>
+      <div class="row"><label>显示底部钟摆</label><select id="pend">
+        <option value="1">开启对称黄铜钟摆</option>
+        <option value="0">仅齿轮机芯</option>
+      </select><span>PEND</span></div>
+    </div>
+    <div class="card">
+      <h3>表面工艺与底色 <span>FINISH &amp; ALPHA</span></h3>
+      <div class="row"><label>渲染模式</label><select id="style">
+        <option value="solid">拉丝金属实心镂空</option>
+        <option value="wire">纯发光工程线框</option>
+      </select><span>MODE</span></div>
+      <div class="row"><label>主金属色</label><input id="c1" type="color" value="#d4a348"><span>PRI</span></div>
+      <div class="row"><label>次齿轮/精钢色</label><input id="c2" type="color" value="#94a3b8"><span>SEC</span></div>
+      <div class="row"><label>合成背景模式</label><select id="bgMode">
+        <option value="black">纯黑底 (screen_blend)</option>
+        <option value="alpha">全透明底 (alpha_over)</option>
+      </select><span>BG</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv" width="1280" height="720"></canvas></div>
+    <div class="bar">
+      <span id="ratioTxt" style="color:#facc15">GEAR TRAIN: 24T → 16T → 30T → 12T → 20T · EXACT PITCH MESHING</span>
+      <span id="recTxt" style="color:var(--ok)">READY</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const SVG_NS=['ht','tp://www.w3.org/2000/svg'].join('');
+const cv=$('cv'),ctx=cv.getContext('2d');
+const PRESETS={
+  brass:{rpm:10,mod:11,tickMode:'smooth',pend:'1',style:'solid',c1:'#d4a348',c2:'#b87333',bgMode:'black'},
+  blueprint:{rpm:12,mod:11,tickMode:'smooth',pend:'1',style:'wire',c1:'#22d3ee',c2:'#818cf8',bgMode:'black'},
+  silver:{rpm:8,mod:11.5,tickMode:'step',pend:'1',style:'solid',c1:'#cbd5e1',c2:'#64748b',bgMode:'alpha'},
+  noir:{rpm:14,mod:12,tickMode:'smooth',pend:'0',style:'wire',c1:'#facc15',c2:'#fb923c',bgMode:'black'}
+};
+let playing=true,simT=0,lastTs=0;
+// Exact pitch-circle interlocking gear train layout relative to center
+function buildTrain(W,H,m){
+  const cx=W*0.5,cy=H*0.44;
+  const g0={z:24,spokes:6,col:1,x:cx,y:cy,dir:1,ratio:1,phase:0};
+  const place=(parent,z,angDeg,spokes,col)=>{
+    const dist=((parent.z+z)*m)/2,a=(angDeg*Math.PI)/180;
+    const x=parent.x+Math.cos(a)*dist,y=parent.y+Math.sin(a)*dist;
+    const ratio=parent.ratio*(parent.z/z);
+    // Exact tooth-meshing phase offset along line-of-centers angle `a`
+    const phase=a+Math.PI-(parent.phase-a)*(parent.z/z)+Math.PI/z;
+    return {z,spokes,col,x,y,dir:-parent.dir,ratio,phase};
+  };
+  const g1=place(g0,16,-24,5,2);
+  const g2=place(g1,28,32,6,1);
+  const g3=place(g0,18,154,5,2);
+  const g4=place(g3,12,222,4,1);
+  const g5=place(g3,26,96,6,1);
+  return [g0,g1,g2,g3,g4,g5];
+}
+function gearPoly(g,m,theta){
+  const rp=(g.z*m)/2,ra=rp+m*0.86,rf=rp-m*1.08,pts=[];
+  const step=(Math.PI*2)/g.z;
+  for(let i=0;i<g.z;i++){
+    const a0=theta+i*step;
+    const p=(r,da)=>[g.x+Math.cos(a0+da)*r,g.y+Math.sin(a0+da)*r];
+    pts.push(p(rf,0),p(rf,step*0.16),p(rp,step*0.24),p(ra,step*0.33),p(ra,step*0.57),p(rp,step*0.66),p(rf,step*0.74));
+  }
+  return {pts,rp,rf};
+}
+function drawGear(g,m,theta,col,wire){
+  const {pts,rp,rf}=gearPoly(g,m,theta);
+  ctx.save();
+  ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
+  // Cutout circular rim spokes for authentic clockwork skeletonization
+  const rimIn=rf*0.74,hub=rf*0.28;
+  if(!wire){
+    const gr=ctx.createRadialGradient(g.x-rp*0.25,g.y-rp*0.25,hub*0.3,g.x,g.y,rp*1.1);
+    gr.addColorStop(0,'#fff8e1');gr.addColorStop(0.28,col);gr.addColorStop(1,'#291d0e');
+    ctx.fillStyle=gr;ctx.fill();
+  }
+  ctx.strokeStyle=col;ctx.lineWidth=wire?2.2:1.6;
+  if(wire){ctx.shadowColor=col;ctx.shadowBlur=10;}
+  ctx.stroke();
+  // Skeleton spokes cutouts
+  if(rimIn>hub+8){
+    for(let s=0;s<g.spokes;s++){
+      const a1=theta+(s/g.spokes)*Math.PI*2+0.12,a2=theta+((s+1)/g.spokes)*Math.PI*2-0.12;
+      ctx.beginPath();ctx.arc(g.x,g.y,rimIn,a1,a2);ctx.arc(g.x,g.y,hub,a2,a1,true);ctx.closePath();
+      if(!wire){
+        ctx.save();ctx.globalCompositeOperation=$('bgMode').value==='alpha'?'destination-out':'source-over';
+        ctx.fillStyle='#000';ctx.fill();ctx.restore();
+      }
+      ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.stroke();
+    }
+  }
+  // Center jewel bushing
+  ctx.beginPath();ctx.arc(g.x,g.y,hub*0.42,0,Math.PI*2);
+  ctx.fillStyle=wire?'transparent':'#7f1d1d';ctx.fill();ctx.strokeStyle=col;ctx.stroke();
+  ctx.restore();
+}
+function render(ts){
+  if(!lastTs)lastTs=ts;
+  const dt=Math.min(0.05,(ts-lastTs)/1000);lastTs=ts;
+  if(playing)simT+=dt;
+  const W=cv.width,H=cv.height,m=+$('mod').value,rpm=+$('rpm').value,wire=$('style').value==='wire';
+  const c1=$('c1').value,c2=$('c2').value;
+  ctx.clearRect(0,0,W,H);
+  if($('bgMode').value==='black'){ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);}
+  let effT=simT;
+  if($('tickMode').value==='step'){
+    const f=Math.floor(simT),r=simT-f;
+    effT=f+Math.min(1,r*5.5)*(1-0.08*Math.sin(r*Math.PI));
+  }
+  const baseAng=(effT*rpm*Math.PI*2)/60;
+  // Optional pendulum behind central arbor
+  if($('pend').value==='1'){
+    const px=W*0.5,py=H*0.44,plen=H*0.44,swing=Math.sin(simT*Math.PI)*0.24;
+    const bx=px+Math.sin(swing)*plen,by=py+Math.cos(swing)*plen;
+    ctx.save();ctx.strokeStyle=c1;ctx.lineWidth=4;if(wire){ctx.shadowColor=c1;ctx.shadowBlur=10;}
+    ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(bx,by);ctx.stroke();
+    ctx.beginPath();ctx.arc(bx,by,28,0,Math.PI*2);
+    ctx.fillStyle=wire?'transparent':c1;ctx.fill();ctx.lineWidth=3;ctx.stroke();
+    ctx.restore();
+  }
+  const train=buildTrain(W,H,m);
+  train.forEach(g=>{
+    const th=g.phase+g.dir*baseAng*g.ratio;
+    drawGear(g,m,th,g.col===1?c1:c2,wire);
+  });
+  requestAnimationFrame(render);
+}
+function exportSvg(){
+  const W=cv.width,H=cv.height,m=+$('mod').value,c1=$('c1').value,c2=$('c2').value;
+  const train=buildTrain(W,H,m);
+  let out=`<svg xmlns="${SVG_NS}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+  if($('bgMode').value==='black')out+=`<rect width="${W}" height="${H}" fill="#000"/>`;
+  train.forEach(g=>{
+    const {pts,rf}=gearPoly(g,m,g.phase),col=g.col===1?c1:c2;
+    const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')+'Z';
+    out+=`<path d="${d}" fill="${$('style').value==='wire'?'none':col}" fill-opacity="0.24" stroke="${col}" stroke-width="2"/>`;
+    out+=`<circle cx="${g.x.toFixed(1)}" cy="${g.y.toFixed(1)}" r="${(rf*0.26).toFixed(1)}" fill="none" stroke="${col}" stroke-width="2"/>`;
+  });
+  out+=`</svg>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'image/svg+xml'}));a.download='studio_134_clockwork_gears.svg';a.click();
+}
+function sync(){$('vRpm').textContent=$('rpm').value;$('vMod').textContent=(+$('mod').value).toFixed(1);}
+$('aspect').onchange=()=>{const [w,h]=$('aspect').value.split('x').map(Number);cv.width=w;cv.height=h;};
+$('btnPlay').onclick=()=>{playing=!playing;$('btnPlay').textContent=playing?'⏸ 暂停机芯':'▶ 继续机芯';};
+$('btnPng').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='studio_134_clockwork.png';a.click();});
+$('btnSvg').onclick=exportSvg;
+$('btnWebm').onclick=()=>{
+  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:7500000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:mime}));a.download='studio_134_clockwork_6s.webm';a.click();$('recTxt').textContent='✓ WebM 完成';};
+  $('recTxt').textContent='● 录制 6.0s 中...';rec.start();setTimeout(()=>rec.stop(),6000);
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);sync();
+});
+['rpm','mod'].forEach(id=>$(id).addEventListener('input',sync));
+sync();requestAnimationFrame(render);
+</script>
+</body>
+</html>

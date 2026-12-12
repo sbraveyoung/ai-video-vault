@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_22_auto_build_4stem_score_comp_from_40_bundle",
+  "file_name": "ae_22_auto_build_4stem_score_comp_from_40_bundle.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_22_auto_build_4stem_score_comp_from_40_bundle.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_22_auto_build_4stem_score_comp_from_40_bundle.jsx`（严格 ES3/ES5）：读取 40_ `bundle_*.json` 四轨分轨配乐清单，自动导入 drums/bass/harmony_pad/lead_melody 四条循环分轨，生成 4 小节 BPM 节拍标记、渐进式进轨音量包络与人声闪避控制空对象。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) parsing category 40_ bundle_*.json multitrack score manifests to build sample-accurate 4-stem comps (harmony_pad, bass, drums, lead_melody) with BPM bar markers, progressive build-up volume envelopes, and a voiceover ducking control null.",
+  "ai_director_notes_zh": "内置 Intro(Pad) → Bar5(+Bass) → Bar9(+Drums) → Loop2(+Lead) 经典四阶段情绪爬升包络，并按 40_ 清单的 bar_duration_sec 精确标注每 4 小节切点，直接拖入主合成即当动态母带配乐轨使用。",
+  "when_to_use_zh": "需要把 40_/bundle_01..12_*.json 快速组装成可随时静音任意声部、按剧情起伏开关鼓组与主旋律的 AE 配乐预合成时运行。",
+  "avoid_when_zh": "切勿将 bundle_*.json 与对应 score_*_*.wav 分开搬迁至不同目录结构，以免脚本找不到同级分轨音频。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["四轨编曲", "情绪递进", "音频工程", "自动化流水线"],
+  "scene_tags": [
+    "分轨配乐",
+    "BPM小节标尺",
+    "动态闪避",
+    "AE音频预合成",
+    "After Effects",
+    "ExtendScript",
+    "40_四轨分轨配乐",
+    "bundle清单",
+    "动态编曲",
+    "BPM标记",
+    "4-stem score builder",
+    "category 40 bundle",
+    "dynamic audio mix",
+    "BPM markers"
+  ],
+  "genre_fit": ["AI短剧", "纪录片", "预告片", "商业广告"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_22_auto_build_4stem_score_comp_from_40_bundle.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6890,
+    "line_count": 164,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库",
+    "functions": ["parseJsonSafe", "readTextFile", "resolveStemFile", "applyDynamicEnvelope", "buildFourStemScoreComp"]
+  }
+}

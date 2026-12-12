@@ -1,0 +1,19 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 古风仙侠衬线烫金柔光（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Songti SC,64,&H009CE2F8,&H00EAF6FF,&H00182236,&H900A0C12,0,0,0,0,100,100,8,0,1,3,3,2,64,64,380,1
+Style: Sub,Songti SC,55,&H00EAF6FF,&H009CE2F8,&H00182236,&H900A0C12,0,0,0,0,100,100,7,0,1,2,3,2,64,64,380,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:03.40,Main,,0,0,0,,{\fad(360,280)\blur1.8\t(0,360,\blur0.3)}[古风仙侠章节卷首占位]
+Dialogue: 0,0:00:03.60,0:00:07.00,Sub,,0,0,0,,{\fad(240,220)}[诗词意境旁白字幕占位文本]
+Dialogue: 0,0:00:07.20,0:00:10.60,Main,,0,0,0,,{\fad(280,320)\blur1.4\t(0,280,\blur0.2)}[宿命转折金句字幕占位文本]

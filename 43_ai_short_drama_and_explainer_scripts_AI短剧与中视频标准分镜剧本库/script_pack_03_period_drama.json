@@ -1,0 +1,3519 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "script_pack_03_period_drama",
+  "category": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库",
+  "genre_slug": "republic_period_drama",
+  "genre_zh": "民国年代与胶片悬疑剧",
+  "genre_en": "Republic & Period Drama",
+  "aspect_ratio": "9:16",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "compiler_compatibility": {
+    "timeline_renderer": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py",
+    "timeline_schema": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/schemas/timeline_edit_schema.json",
+    "schema_version": "1.0"
+  },
+  "default_score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+  "episode_count": 4,
+  "total_shot_count": 40,
+  "total_duration_sec": 217.0,
+  "episodes": [
+    {
+      "episode_id": "script_09",
+      "script_number": 9,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_09_period_drama_last_tram_rainy_boulevard.md",
+      "title_en": "Last Tram on the Rainy Boulevard",
+      "title_zh": "雨夜林荫道的末班电车",
+      "logline_zh": "一九三七年的秋雨打湿了梧桐大道的铁轨，十一点四十分的末班有轨电车从未在第三站停靠——可彩绘玻璃沙龙里的老留声机却准点放完了那首三分钟的华尔兹。顺着唱片纹路尽头的细微刻痕、老式拨盘电话与锁在书房抽屉里的旧车票，一场隔着雨幕的隐秘告别缓缓显影。",
+      "logline_en": "Autumn rain glazes the tram rails of a 1930s boulevard as the 23:40 last tram rolls past Stop Three without braking. Inside an empty stained-glass salon, a gramophone needle reaches the run-out groove—where a tiny etched notch, a brass telephone, and an unpunched ticket unveil a coded midnight departure.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 54.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_09_复古柯达2383暖调胶片_Kodak2383WarmFilm.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_113_复古图书馆明暗对照调_VintageLibraryChiaroscuro.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_13_超8毫米放映机尘埃划痕_Super8DustScratches_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_03_16mm圆角投影片门遮幅_16mmRoundedGate_9x16.png"
+        ],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+        "score_suite_id": "score_04_emotional_piano_strings",
+        "bpm": 75,
+        "musical_key": "C",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_14_mahogany_study_library_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav"
+        ],
+        "pacing_reference_paths": [
+          "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_14_复古港风霓虹成套配乐包_RetroHongKongKit.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 5.5,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 5.5,
+            "end_sec": 11.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 11.0,
+            "end_sec": 16.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 16.5,
+            "end_sec": 22.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 22.0,
+            "end_sec": 27.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 27.5,
+            "end_sec": 33.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 33.0,
+            "end_sec": 38.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 38.5,
+            "end_sec": 44.5,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 44.5,
+            "end_sec": 49.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 49.5,
+            "end_sec": 54.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.8,
+          "end_sec": 4.9,
+          "direction": "Warm, nostalgic narrator",
+          "script_line_zh": "那年深秋每逢暴雨，十一点四十分的末班电车总会在梧桐路口慢半拍。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 6.1,
+          "end_sec": 10.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "乘客们以为是积水打滑，只有街角二楼的灯影知道，那是留给一个暗号的十五秒。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 11.6,
+          "end_sec": 15.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "只要窗台上的铜留声机唱到第三段副歌，电车铃声就会连响两下，不停站直接驶往码头。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 17.1,
+          "end_sec": 21.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "直到十一月十二日夜里，唱针落进了空白纹路，整条林荫道却再也没响起那两声清铃。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 22.6,
+          "end_sec": 26.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "电话听筒斜搁在紫檀桌上，线路另一头早已被总机掐断。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 28.1,
+          "end_sec": 32.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "所有人都以为联络站失守了，却没人注意书架最底层压着一只老式八音盒。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 33.6,
+          "end_sec": 37.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "滚筒上缺掉的七枚铜针，拼出的并不是曲谱，而是新一班轮渡的起航经纬。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 39.2,
+          "end_sec": 44.0,
+          "direction": "Bittersweet triumph",
+          "script_line_zh": "末班电车没有晚点——它把最后一份底片安全送出了封锁线，而空沙龙成了最温柔的盾牌。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 45.1,
+          "end_sec": 49.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "许多年后铁轨被柏油覆盖，可每逢秋雨，仍像能听见那两声越过夜色的电车铃。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 50.2,
+          "end_sec": 53.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "下集，追踪那张未打孔的车票。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 5.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_01_shanghai_rainy_tram_street_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Slow push down rain-drenched tram tracks under amber streetlamps",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_21_胶片场记闪光快门定格_FilmShutterSnap_9x16_3s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.8,
+            "end_sec": 4.9,
+            "direction": "Warm, nostalgic narrator",
+            "script_line_zh": "那年深秋每逢暴雨，十一点四十分的末班电车总会在梧桐路口慢半拍。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 5.5,
+          "end_sec": 11.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_01_1930s_shanghai_rainy_tram_street_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_18_train_rail_cadence_bob.json",
+          "framing_notes": "Subtle rhythmic rail-cadence bounce across gleaming iron tracks",
+          "transition_path": "03_transitions_视频转场/trans_115_胶片灼烧毛边斜向擦除遮罩_FilmBurnRaggedStrip_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 6.1,
+            "end_sec": 10.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "乘客们以为是积水打滑，只有街角二楼的灯影知道，那是留给一个暗号的十五秒。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 11.0,
+          "end_sec": 16.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_04_1920s_gramophone_salon_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Warm stained-glass glow swaying over silent gramophone parlor",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_10_黑胶加速旋起膨胀_VinylSpinUpSwell_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 11.6,
+            "end_sec": 15.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "只要窗台上的铜留声机唱到第三段副歌，电车铃声就会连响两下，不停站直接驶往码头。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 16.5,
+          "end_sec": 22.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_15_vinyl_turntable_needle_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Vertical crop hovering above brass stylus skating on black shellac",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_15_复古拱门钥匙孔虹膜揭幕遮罩_AntiqueKeyholeArchIris_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 17.1,
+            "end_sec": 21.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "直到十一月十二日夜里，唱针落进了空白纹路，整条林荫道却再也没响起那两声清铃。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 22.0,
+          "end_sec": 27.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_06_brass_rotary_phone_noir_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Tight vertical push on silent brass telephone handset off its cradle",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 22.6,
+            "end_sec": 26.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "电话听筒斜搁在紫檀桌上，线路另一头早已被总机掐断。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 27.5,
+          "end_sec": 33.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_14_mahogany_study_library_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Slow uneasy push across tall mahogany bookshelves",
+          "transition_path": "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 28.1,
+            "end_sec": 32.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "所有人都以为联络站失守了，却没人注意书架最底层压着一只老式八音盒。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 33.0,
+          "end_sec": 38.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_32_brass_music_box_cylinder_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Macro sweep along golden brass pins on music-box cylinder",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 33.6,
+            "end_sec": 37.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "滚筒上缺掉的七枚铜针，拼出的并不是曲谱，而是新一班轮渡的起航经纬。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 38.5,
+          "end_sec": 44.5,
+          "duration_sec": 6.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_07_1920s_stained_glass_gramophone_salon_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Rising camera lifting toward rain-streaked stained glass catching dawn blue",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 39.2,
+            "end_sec": 44.0,
+            "direction": "Bittersweet triumph",
+            "script_line_zh": "末班电车没有晚点——它把最后一份底片安全送出了封锁线，而空沙龙成了最温柔的盾牌。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 44.5,
+          "end_sec": 49.5,
+          "duration_sec": 5.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_08_暗夜暴雨霓虹细雨淅沥_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Receding rain streaks dissolving golden streetlamps",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 45.1,
+            "end_sec": 49.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "许多年后铁轨被柏油覆盖，可每逢秋雨，仍像能听见那两声越过夜色的电车铃。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 49.5,
+          "end_sec": 54.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_04_暗金宿命反转定格边框_GoldTwistCliffhanger_9x16_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Locked gold period-drama outro card",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 50.2,
+            "end_sec": 53.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "下集，追踪那张未打孔的车票。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_09",
+        "title_zh": "雨夜林荫道的末班电车",
+        "title_en": "Last Tram on the Rainy Boulevard",
+        "genre": "republic_period_drama",
+        "description_zh": "一九三七年的秋雨打湿了梧桐大道的铁轨，十一点四十分的末班有轨电车从未在第三站停靠——可彩绘玻璃沙龙里的老留声机却准点放完了那首三分钟的华尔兹。顺着唱片纹路尽头的细微刻痕、老式拨盘电话与锁在书房抽屉里的旧车票，一场隔着雨幕的隐秘告别缓缓显影。",
+        "description_en": "Autumn rain glazes the tram rails of a 1930s boulevard as the 23:40 last tram rolls past Stop Three without braking. Inside an empty stained-glass salon, a gramophone needle reaches the run-out groove—where a tiny etched notch, a brass telephone, and an unpunched ticket unveil a coded midnight departure.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_09_复古柯达2383暖调胶片_Kodak2383WarmFilm.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_01_shanghai_rainy_tram_street_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Slow push down rain-drenched tram tracks under amber streetlamps",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_115_胶片灼烧毛边斜向擦除遮罩_FilmBurnRaggedStrip_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S02",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_01_1930s_shanghai_rainy_tram_street_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Subtle rhythmic rail-cadence bounce across gleaming iron tracks"
+          },
+          {
+            "id": "S03",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_04_1920s_gramophone_salon_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Warm stained-glass glow swaying over silent gramophone parlor"
+          },
+          {
+            "id": "S04",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_15_vinyl_turntable_needle_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical crop hovering above brass stylus skating on black shellac"
+          },
+          {
+            "id": "S05",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_06_brass_rotary_phone_noir_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Tight vertical push on silent brass telephone handset off its cradle",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S06",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_14_mahogany_study_library_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Slow uneasy push across tall mahogany bookshelves"
+          },
+          {
+            "id": "S07",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_32_brass_music_box_cylinder_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Macro sweep along golden brass pins on music-box cylinder"
+          },
+          {
+            "id": "S08",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_07_1920s_stained_glass_gramophone_salon_9x16.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "pan_up",
+            "zoom_amount": 0.1,
+            "notes": "Rising camera lifting toward rain-streaked stained glass catching dawn blue"
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_08_暗夜暴雨霓虹细雨淅沥_9x16_6s.mp4",
+            "duration": 5.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Receding rain streaks dissolving golden streetlamps"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_04_暗金宿命反转定格边框_GoldTwistCliffhanger_9x16_4.5s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Locked gold period-drama outro card"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_21_胶片场记闪光快门定格_FilmShutterSnap_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_15_复古拱门钥匙孔虹膜揭幕遮罩_AntiqueKeyholeArchIris_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 16.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+            "mode": "auto",
+            "start": 33.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.8,
+                "end": 4.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 6.1,
+                "end": 10.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 11.6,
+                "end": 15.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 17.1,
+                "end": 21.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 22.6,
+                "end": 26.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 28.1,
+                "end": 32.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 33.6,
+                "end": 37.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 39.2,
+                "end": 44.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_10_黑胶加速旋起膨胀_VinylSpinUpSwell_2s.wav",
+              "at": 11.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+              "at": 22.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 33.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.8,
+              "end": 4.9,
+              "text": "那年深秋每逢暴雨，十一点四十分的末班电车总会在梧桐路口慢半拍。",
+              "style": "Main"
+            },
+            {
+              "start": 6.1,
+              "end": 10.4,
+              "text": "乘客们以为是积水打滑，只有街角二楼的灯影知道，那是留给一个暗号的十五秒。",
+              "style": "Main"
+            },
+            {
+              "start": 11.6,
+              "end": 15.9,
+              "text": "只要窗台上的铜留声机唱到第三段副歌，电车铃声就会连响两下，不停站直接驶往码头。",
+              "style": "Main"
+            },
+            {
+              "start": 17.1,
+              "end": 21.4,
+              "text": "直到十一月十二日夜里，唱针落进了空白纹路，整条林荫道却再也没响起那两声清铃。",
+              "style": "Main"
+            },
+            {
+              "start": 22.6,
+              "end": 26.9,
+              "text": "电话听筒斜搁在紫檀桌上，线路另一头早已被总机掐断。",
+              "style": "Main"
+            },
+            {
+              "start": 28.1,
+              "end": 32.4,
+              "text": "所有人都以为联络站失守了，却没人注意书架最底层压着一只老式八音盒。",
+              "style": "Main"
+            },
+            {
+              "start": 33.6,
+              "end": 37.9,
+              "text": "滚筒上缺掉的七枚铜针，拼出的并不是曲谱，而是新一班轮渡的起航经纬。",
+              "style": "Main"
+            },
+            {
+              "start": 39.2,
+              "end": 44.0,
+              "text": "末班电车没有晚点——它把最后一份底片安全送出了封锁线，而空沙龙成了最温柔的盾牌。",
+              "style": "Main"
+            },
+            {
+              "start": 45.1,
+              "end": 49.0,
+              "text": "许多年后铁轨被柏油覆盖，可每逢秋雨，仍像能听见那两声越过夜色的电车铃。",
+              "style": "Main"
+            },
+            {
+              "start": 50.2,
+              "end": 53.2,
+              "text": "下集，追踪那张未打孔的车票。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_14_复古港风霓虹成套配乐包_RetroHongKongKit.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_09_复古柯达2383暖调胶片_Kodak2383WarmFilm.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_113_复古图书馆明暗对照调_VintageLibraryChiaroscuro.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_13_超8毫米放映机尘埃划痕_Super8DustScratches_9x16_4s.mp4",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_03_16mm圆角投影片门遮幅_16mmRoundedGate_9x16.png",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_bass.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_lead_melody.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_14_mahogany_study_library_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_01_shanghai_rainy_tram_street_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_21_胶片场记闪光快门定格_FilmShutterSnap_9x16_3s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_01_1930s_shanghai_rainy_tram_street_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_18_train_rail_cadence_bob.json",
+        "03_transitions_视频转场/trans_115_胶片灼烧毛边斜向擦除遮罩_FilmBurnRaggedStrip_LumaMatte_9x16.mp4",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_04_1920s_gramophone_salon_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_10_黑胶加速旋起膨胀_VinylSpinUpSwell_2s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_15_vinyl_turntable_needle_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_15_复古拱门钥匙孔虹膜揭幕遮罩_AntiqueKeyholeArchIris_9x16_4s.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_06_brass_rotary_phone_noir_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_14_mahogany_study_library_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_32_brass_music_box_cylinder_16x9.png",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_07_1920s_stained_glass_gramophone_salon_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "08_broll_videos_动态自然空镜视频/broll_08_暗夜暴雨霓虹细雨淅沥_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_04_暗金宿命反转定格边框_GoldTwistCliffhanger_9x16_4.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_10",
+      "script_number": 10,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_10_period_drama_compartment_seven_secret_letter.md",
+      "title_en": "Compartment No. 7 Secret Letter",
+      "title_zh": "七号卧铺车厢密信",
+      "logline_zh": "开往北平的夜班特快穿过风雪山谷，七号包厢门锁着，窗帘半垂。小几上的红蜡信封盖着外交邮戳，旁边却并排躺着一支拔了帽的钢笔与一张只写了日期的空白信笺。当火车在雪夜小站短暂停靠两分钟，包厢茶盘底下的黄铜罗盘揭示了一个惊人事实：真正的密信从不写在正面，而是压印在第二张空白纸的凹凸痕里。",
+      "logline_en": "On a snowbound midnight express, Sleeper Compartment No. 7 stays locked from inside. On its mahogany fold-table sit an unopened crimson wax envelope, an uncapped fountain pen, and a blank parchment sheet—until a two-minute stop at a snowy platform reveals that the true dispatch lives in the colorless blind embossing pressed beneath the blank page.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 56.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_122_古董旧书店琥珀暖影调_AntiqueBookstoreAmber.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_117_冬雪站台冷冽冰蓝调_SnowyWinterPlatformIce.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_05_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_19_悬疑打字机解密_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_01_urban_suspense_noir.json",
+        "score_suite_id": "score_01_urban_suspense_noir",
+        "bpm": 96,
+        "musical_key": "Dm",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_09_highspeed_train_cabin_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_19_snowy_train_platform_night_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_02_car_interior_0.40s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_04_都市悬疑112BPM短剧反转阶梯_UrbanSuspense112Stair_30s_9x16.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 5.5,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 5.5,
+            "end_sec": 11.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 11.0,
+            "end_sec": 16.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 16.5,
+            "end_sec": 22.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 22.0,
+            "end_sec": 28.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 28.0,
+            "end_sec": 33.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 33.5,
+            "end_sec": 39.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 39.5,
+            "end_sec": 45.5,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 45.5,
+            "end_sec": 51.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 51.5,
+            "end_sec": 56.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.8,
+          "end_sec": 4.9,
+          "direction": "Hushed espionage tone",
+          "script_line_zh": "凌晨一点二十分，过境夜车驶入雪谷，七号卧铺车厢的铜锁从里面反扣着。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 6.1,
+          "end_sec": 10.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "列车长用备用钥匙推开门，行李架空空如也，只有壁灯下留着一封完好的火漆信。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 11.6,
+          "end_sec": 15.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "盘查官拆开火漆，里面却是一份毫无机密价值的普通茶叶账单。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 17.1,
+          "end_sec": 21.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "所有人都盯紧了红蜡信封，却忽略了压在茶杯底下那张没写半个字的空白信纸。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 22.7,
+          "end_sec": 27.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "二十分钟前列车曾在荒雪小站加水两分钟，风雪吹过车窗，七号窗帘只晃动了一瞬。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 28.6,
+          "end_sec": 32.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "把壁灯压低到与桌面平齐，空白纸面上赫然浮出一整行无墨钢笔压出的深痕。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 34.1,
+          "end_sec": 38.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "那不是告别信，而是汇丰金库七号保险箱的转移口令——真正的红蜡信封，从一开始就是诱饵。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 40.2,
+          "end_sec": 45.0,
+          "direction": "Electrifying twist",
+          "script_line_zh": "在检查官搜遍整节车厢时，接应人早就在雪站接过那张‘废纸’，坐上了反方向的货车。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 46.1,
+          "end_sec": 50.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "暴风雪埋平了铁道旁的脚印，七号车厢只留下一缕尚未散尽的雪松墨香。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 52.2,
+          "end_sec": 55.1,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "天亮开行时，谁会去取走七号箱？"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 5.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_09_vintage_sleeper_train_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_18_train_rail_cadence_bob.json",
+          "framing_notes": "Center crop rocking gently with rhythmic rail joints",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_21_胶片场记闪光快门定格_FilmShutterSnap_9x16_3s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.8,
+            "end_sec": 4.9,
+            "direction": "Hushed espionage tone",
+            "script_line_zh": "凌晨一点二十分，过境夜车驶入雪谷，七号卧铺车厢的铜锁从里面反扣着。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 5.5,
+          "end_sec": 11.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_02_vintage_sleeper_train_compartment_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Vertical crop pushing down sunlit-amber reading lamp over empty berth",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 6.1,
+            "end_sec": 10.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "列车长用备用钥匙推开门，行李架空空如也，只有壁灯下留着一封完好的火漆信。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 11.0,
+          "end_sec": 16.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_02_crimson_wax_sealed_envelope_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Double-pulse macro focus on pristine crimson wax crest",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_01_刑侦红线线索节点网_DetectiveRedThreadWeb_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 11.6,
+            "end_sec": 15.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "盘查官拆开火漆，里面却是一份毫无机密价值的普通茶叶账单。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 16.5,
+          "end_sec": 22.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_24_fountain_pen_blank_parchment_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Macro sweep over dry gold nib and untouched cream parchment",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_03_动态圆形聚光追随遮罩_CircularSpotlightFollow_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 17.1,
+            "end_sec": 21.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "所有人都盯紧了红蜡信封，却忽略了压在茶杯底下那张没写半个字的空白信纸。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 22.0,
+          "end_sec": 28.0,
+          "duration_sec": 6.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_19_snowy_train_platform_night_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Cold icy zoom down empty snow-covered midnight whistle-stop platform",
+          "transition_path": "03_transitions_视频转场/trans_115_胶片灼烧毛边斜向擦除遮罩_FilmBurnRaggedStrip_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 22.7,
+            "end_sec": 27.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "二十分钟前列车曾在荒雪小站加水两分钟，风雪吹过车窗，七号窗帘只晃动了一瞬。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 28.0,
+          "end_sec": 33.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_12_brass_compass_blank_parchment_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+          "framing_notes": "Vertical punch-in onto brass compass resting on faint embossed paper grooves",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_05_突发新闻绯红强调条_BreakingCrimsonRibbon_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_03_黑色侦探脉冲_NoirDetective_90bpm_high_tick_hat.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 28.6,
+            "end_sec": 32.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "把壁灯压低到与桌面平齐，空白纸面上赫然浮出一整行无墨钢笔压出的深痕。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 33.5,
+          "end_sec": 39.5,
+          "duration_sec": 6.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_19_vintage_marble_bank_hall_brass_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+          "framing_notes": "Vertical crop sliding past grand 1930s marble bank brass teller grilles",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_03_历史时间轴脉冲标尺_TimelineScrubberRuler_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_11_极速悬念截断爬升_SuspenseRazorCutoffRiser_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 34.1,
+            "end_sec": 38.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "那不是告别信，而是汇丰金库七号保险箱的转移口令——真正的红蜡信封，从一开始就是诱饵。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 39.5,
+          "end_sec": 45.5,
+          "duration_sec": 6.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_01_antique_pocket_watch_velvet_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+          "framing_notes": "Trauma jolt onto chiming antique pocket watch snapping shut",
+          "transition_path": "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_28_金属巨门轰鸣撞击_MetallicTitanBoom_3p5s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 40.2,
+            "end_sec": 45.0,
+            "direction": "Electrifying twist",
+            "script_line_zh": "在检查官搜遍整节车厢时，接应人早就在雪站接过那张‘废纸’，坐上了反方向的货车。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 45.5,
+          "end_sec": 51.5,
+          "duration_sec": 6.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_19_snowy_train_platform_night_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Pull back as snow covers every trace along the dark rails",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 46.1,
+            "end_sec": 50.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "暴风雪埋平了铁道旁的脚印，七号车厢只留下一缕尚未散尽的雪松墨香。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 51.5,
+          "end_sec": 56.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_04_暗金宿命反转定格边框_GoldTwistCliffhanger_9x16_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Locked gold-noir twist bumper",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 52.2,
+            "end_sec": 55.1,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "天亮开行时，谁会去取走七号箱？"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_10",
+        "title_zh": "七号卧铺车厢密信",
+        "title_en": "Compartment No. 7 Secret Letter",
+        "genre": "republic_period_drama",
+        "description_zh": "开往北平的夜班特快穿过风雪山谷，七号包厢门锁着，窗帘半垂。小几上的红蜡信封盖着外交邮戳，旁边却并排躺着一支拔了帽的钢笔与一张只写了日期的空白信笺。当火车在雪夜小站短暂停靠两分钟，包厢茶盘底下的黄铜罗盘揭示了一个惊人事实：真正的密信从不写在正面，而是压印在第二张空白纸的凹凸痕里。",
+        "description_en": "On a snowbound midnight express, Sleeper Compartment No. 7 stays locked from inside. On its mahogany fold-table sit an unopened crimson wax envelope, an uncapped fountain pen, and a blank parchment sheet—until a two-minute stop at a snowy platform reveals that the true dispatch lives in the colorless blind embossing pressed beneath the blank page.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_122_古董旧书店琥珀暖影调_AntiqueBookstoreAmber.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_09_vintage_sleeper_train_16x9_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Center crop rocking gently with rhythmic rail joints"
+          },
+          {
+            "id": "S02",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_02_vintage_sleeper_train_compartment_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical crop pushing down sunlit-amber reading lamp over empty berth"
+          },
+          {
+            "id": "S03",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_02_crimson_wax_sealed_envelope_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Double-pulse macro focus on pristine crimson wax crest"
+          },
+          {
+            "id": "S04",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_24_fountain_pen_blank_parchment_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Macro sweep over dry gold nib and untouched cream parchment",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_115_胶片灼烧毛边斜向擦除遮罩_FilmBurnRaggedStrip_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S05",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_19_snowy_train_platform_night_9x16.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Cold icy zoom down empty snow-covered midnight whistle-stop platform"
+          },
+          {
+            "id": "S06",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_12_brass_compass_blank_parchment_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical punch-in onto brass compass resting on faint embossed paper grooves"
+          },
+          {
+            "id": "S07",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_19_vintage_marble_bank_hall_brass_16x9.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical crop sliding past grand 1930s marble bank brass teller grilles",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S08",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_01_antique_pocket_watch_velvet_9x16.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Trauma jolt onto chiming antique pocket watch snapping shut"
+          },
+          {
+            "id": "S09",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_19_snowy_train_platform_night_9x16.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "zoom_out",
+            "zoom_amount": 0.1,
+            "notes": "Pull back as snow covers every trace along the dark rails"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_04_暗金宿命反转定格边框_GoldTwistCliffhanger_9x16_4.5s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Locked gold-noir twist bumper"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_21_胶片场记闪光快门定格_FilmShutterSnap_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_01_刑侦红线线索节点网_DetectiveRedThreadWeb_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 11.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_03_动态圆形聚光追随遮罩_CircularSpotlightFollow_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 16.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_05_突发新闻绯红强调条_BreakingCrimsonRibbon_9x16.webm",
+            "mode": "auto",
+            "start": 28.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_03_历史时间轴脉冲标尺_TimelineScrubberRuler_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 33.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.8,
+                "end": 4.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 6.1,
+                "end": 10.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 11.6,
+                "end": 15.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 17.1,
+                "end": 21.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 22.7,
+                "end": 27.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 28.6,
+                "end": 32.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 34.1,
+                "end": 38.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 40.2,
+                "end": 45.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_09_highspeed_train_cabin_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav",
+              "at": 11.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav",
+              "at": 22.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_03_黑色侦探脉冲_NoirDetective_90bpm_high_tick_hat.wav",
+              "at": 28.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_11_极速悬念截断爬升_SuspenseRazorCutoffRiser_120bpm_4s.wav",
+              "at": 33.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_28_金属巨门轰鸣撞击_MetallicTitanBoom_3p5s.wav",
+              "at": 39.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_19_悬疑打字机解密_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.8,
+              "end": 4.9,
+              "text": "凌晨一点二十分，过境夜车驶入雪谷，七号卧铺车厢的铜锁从里面反扣着。",
+              "style": "Main"
+            },
+            {
+              "start": 6.1,
+              "end": 10.4,
+              "text": "列车长用备用钥匙推开门，行李架空空如也，只有壁灯下留着一封完好的火漆信。",
+              "style": "Main"
+            },
+            {
+              "start": 11.6,
+              "end": 15.9,
+              "text": "盘查官拆开火漆，里面却是一份毫无机密价值的普通茶叶账单。",
+              "style": "Main"
+            },
+            {
+              "start": 17.1,
+              "end": 21.4,
+              "text": "所有人都盯紧了红蜡信封，却忽略了压在茶杯底下那张没写半个字的空白信纸。",
+              "style": "Main"
+            },
+            {
+              "start": 22.7,
+              "end": 27.4,
+              "text": "二十分钟前列车曾在荒雪小站加水两分钟，风雪吹过车窗，七号窗帘只晃动了一瞬。",
+              "style": "Main"
+            },
+            {
+              "start": 28.6,
+              "end": 32.9,
+              "text": "把壁灯压低到与桌面平齐，空白纸面上赫然浮出一整行无墨钢笔压出的深痕。",
+              "style": "Main"
+            },
+            {
+              "start": 34.1,
+              "end": 38.8,
+              "text": "那不是告别信，而是汇丰金库七号保险箱的转移口令——真正的红蜡信封，从一开始就是诱饵。",
+              "style": "Main"
+            },
+            {
+              "start": 40.2,
+              "end": 45.0,
+              "text": "在检查官搜遍整节车厢时，接应人早就在雪站接过那张‘废纸’，坐上了反方向的货车。",
+              "style": "Main"
+            },
+            {
+              "start": 46.1,
+              "end": 50.8,
+              "text": "暴风雪埋平了铁道旁的脚印，七号车厢只留下一缕尚未散尽的雪松墨香。",
+              "style": "Main"
+            },
+            {
+              "start": 52.2,
+              "end": 55.1,
+              "text": "天亮开行时，谁会去取走七号箱？",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_04_都市悬疑112BPM短剧反转阶梯_UrbanSuspense112Stair_30s_9x16.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_122_古董旧书店琥珀暖影调_AntiqueBookstoreAmber.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_117_冬雪站台冷冽冰蓝调_SnowyWinterPlatformIce.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_05_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_9x16_4s.mp4",
+        "03_transitions_视频转场/trans_115_胶片灼烧毛边斜向擦除遮罩_FilmBurnRaggedStrip_LumaMatte_9x16.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_19_悬疑打字机解密_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_01_urban_suspense_noir.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_09_highspeed_train_cabin_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_19_snowy_train_platform_night_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_02_car_interior_0.40s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_09_vintage_sleeper_train_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_18_train_rail_cadence_bob.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_21_胶片场记闪光快门定格_FilmShutterSnap_9x16_3s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_02_vintage_sleeper_train_compartment_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_02_crimson_wax_sealed_envelope_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_01_刑侦红线线索节点网_DetectiveRedThreadWeb_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_24_fountain_pen_blank_parchment_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_03_动态圆形聚光追随遮罩_CircularSpotlightFollow_9x16_4s.mp4",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_19_snowy_train_platform_night_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_12_brass_compass_blank_parchment_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_05_突发新闻绯红强调条_BreakingCrimsonRibbon_9x16.webm",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_03_黑色侦探脉冲_NoirDetective_90bpm_high_tick_hat.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_19_vintage_marble_bank_hall_brass_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_03_历史时间轴脉冲标尺_TimelineScrubberRuler_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_11_极速悬念截断爬升_SuspenseRazorCutoffRiser_120bpm_4s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_01_antique_pocket_watch_velvet_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+        "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_28_金属巨门轰鸣撞击_MetallicTitanBoom_3p5s.wav",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_04_暗金宿命反转定格边框_GoldTwistCliffhanger_9x16_4.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_11",
+      "script_number": 11,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_11_period_drama_clockmaker_stopped_pendulum.md",
+      "title_en": "The Clockmaker's Stopped Pendulum",
+      "title_zh": "钟表匠停摆的钟摆",
+      "logline_zh": "老街钟表铺里三十八座西洋挂钟向来误差不超过两秒，唯独工作台正上方那座紫铜落地大钟停在清晨六点十五分，整整停了十年。老匠人从未修过它——直到铺子清点旧账那天，打开摆锤背面的暗舱，里面不是配重铅块，而是一张被折成方寸的旧书店收据与一枚编号刻反的黄铜齿轮。原来他停住的不是时间，而是一段等待归人的约定。",
+      "logline_en": "Thirty-eight antique clocks tick in flawless unison across a brass clockmaker's workshop—all except the grand pendulum frozen at 06:15 for a decade. When the brass bob is finally unscrewed, inside lies no lead weight, but a folded bookstore receipt and a reverse-stamped gear preserving a ten-year promise.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 52.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_122_古董旧书店琥珀暖影调_AntiqueBookstoreAmber.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_09_复古柯达2383暖调胶片_Kodak2383WarmFilm.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_13_超8毫米放映机尘埃划痕_Super8DustScratches_9x16_4s.mp4",
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_05_超8毫米单齿孔复古片门_Super8SingleSprocket_9x16.png"
+        ],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+        "score_suite_id": "score_04_emotional_piano_strings",
+        "bpm": 75,
+        "musical_key": "C",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_24_vintage_bookstore_aisle_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_14_mahogany_study_library_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav"
+        ],
+        "pacing_reference_paths": [
+          "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_14_复古港风霓虹成套配乐包_RetroHongKongKit.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 5.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 5.0,
+            "end_sec": 9.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 9.5,
+            "end_sec": 15.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 15.0,
+            "end_sec": 20.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 20.5,
+            "end_sec": 26.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 26.0,
+            "end_sec": 31.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 31.5,
+            "end_sec": 36.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 36.5,
+            "end_sec": 42.5,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 42.5,
+            "end_sec": 47.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 47.5,
+            "end_sec": 52.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.7,
+          "end_sec": 4.5,
+          "direction": "Gentle, reflective",
+          "script_line_zh": "全城最准的钟表铺里，有三十八座挂钟齐声报时，唯独正中那座铜摆停了整整十年。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 5.5,
+          "end_sec": 9.1,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "学徒们问过无数次，老师傅只笑笑说——少了一枚配不上的游丝。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 10.1,
+          "end_sec": 14.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "其实铺子抽屉里备着整整十二枚同规格发条，他从没打算让六点十五分往前再走一格。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 15.6,
+          "end_sec": 19.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "直到老铺拆迁前夜，拧开黄铜摆锤背面的螺盖，掉出来的根本不是铅块。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 21.1,
+          "end_sec": 25.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "那是一截刻着反向编号的八音盒铜芯，和一张旧书店十年前的寄售回执。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 26.6,
+          "end_sec": 30.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "顺着回执上的架位号，在老书店顶层找到一本从未有人借阅的拉丁文天文学图谱。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 32.1,
+          "end_sec": 35.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "扉页上写着一行小字：‘清晨六点十五分潮落之时，用这把钥匙替我把家书交回故园’。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 37.2,
+          "end_sec": 42.0,
+          "direction": "Warm, moving realization",
+          "script_line_zh": "原来老匠人每天擦拭那只停摆的铜钟，不是为了留住过去，而是把一个没说出口的承诺，守成了全城最准的刻度。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 43.1,
+          "end_sec": 47.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "当那把钥匙重新转动时，整间铺子的钟摆，终于迎来了六点十六分。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 48.2,
+          "end_sec": 51.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "你心里，也有一座停在某个清晨的钟吗？"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 5.0,
+          "duration_sec": 5.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_10_antique_clockmaker_workshop_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Center crop gliding across warm brass gears & workbench loupes",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_23_精密毫秒计时器表盘扫针_PrecisionChronometerDial_9x16_4s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_09_机械发条加速爬升_ClockworkAccelerationRiser_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.7,
+            "end_sec": 4.5,
+            "direction": "Gentle, reflective",
+            "script_line_zh": "全城最准的钟表铺里，有三十八座挂钟齐声报时，唯独正中那座铜摆停了整整十年。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 5.0,
+          "end_sec": 9.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_04_antique_brass_clockmaker_workshop_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Slow upward drift across gleaming brass escapements & suspended pendulums",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 5.5,
+            "end_sec": 9.1,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "学徒们问过无数次，老师傅只笑笑说——少了一枚配不上的游丝。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 9.5,
+          "end_sec": 15.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_01_antique_pocket_watch_velvet_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Macro zoom into open gold pocket watch frozen at dawn",
+          "transition_path": "03_transitions_视频转场/trans_105_径向钟表光圈扫掠遮罩_RadialClockIris_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_03_黑色侦探脉冲_NoirDetective_90bpm_high_tick_hat.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 10.1,
+            "end_sec": 14.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "其实铺子抽屉里备着整整十二枚同规格发条，他从没打算让六点十五分往前再走一格。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 15.0,
+          "end_sec": 20.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_14_crystal_hourglass_sand_macro_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Vertical macro following final golden grains settling in glass bulb",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_15_复古拱门钥匙孔虹膜揭幕遮罩_AntiqueKeyholeArchIris_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 15.6,
+            "end_sec": 19.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "直到老铺拆迁前夜，拧开黄铜摆锤背面的螺盖，掉出来的根本不是铅块。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 20.5,
+          "end_sec": 26.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_32_brass_music_box_cylinder_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+          "framing_notes": "Center push onto tiny engraved brass cylinder teeth",
+          "transition_path": null,
+          "overlay_paths": [
+            "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 21.1,
+            "end_sec": 25.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "那是一截刻着反向编号的八音盒铜芯，和一张旧书店十年前的寄售回执。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 26.0,
+          "end_sec": 31.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_24_vintage_bookstore_aisle_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Golden afternoon shafts angling down tall wooden bookstore aisle",
+          "transition_path": "03_transitions_视频转场/trans_115_胶片灼烧毛边斜向擦除遮罩_FilmBurnRaggedStrip_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 26.6,
+            "end_sec": 30.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "顺着回执上的架位号，在老书店顶层找到一本从未有人借阅的拉丁文天文学图谱。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 31.5,
+          "end_sec": 36.5,
+          "duration_sec": 5.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_16_golden_antique_skeleton_key_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Slow dramatic zoom on antique skeleton key tucked inside book spine",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 32.1,
+            "end_sec": 35.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "扉页上写着一行小字：‘清晨六点十五分潮落之时，用这把钥匙替我把家书交回故园’。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 36.5,
+          "end_sec": 42.5,
+          "duration_sec": 6.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_03_1980s_sunlit_brick_courtyard_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Warm sunlit courtyard bricks catching early golden morning light",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 37.2,
+            "end_sec": 42.0,
+            "direction": "Warm, moving realization",
+            "script_line_zh": "原来老匠人每天擦拭那只停摆的铜钟，不是为了留住过去，而是把一个没说出口的承诺，守成了全城最准的刻度。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 42.5,
+          "end_sec": 47.5,
+          "duration_sec": 5.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_02_1980s_sunlit_brick_courtyard_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Sunlit courtyard leaves trembling gently in morning breeze",
+          "transition_path": null,
+          "overlay_paths": [
+            "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_05_超8毫米单齿孔复古片门_Super8SingleSprocket_9x16.png"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 43.1,
+            "end_sec": 47.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "当那把钥匙重新转动时，整间铺子的钟摆，终于迎来了六点十六分。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 47.5,
+          "end_sec": 52.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_12_柔和光晕治愈收尾底卡_HealingGlowOutro_9x16_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Soft warm glow outro card",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 48.2,
+            "end_sec": 51.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "你心里，也有一座停在某个清晨的钟吗？"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_11",
+        "title_zh": "钟表匠停摆的钟摆",
+        "title_en": "The Clockmaker's Stopped Pendulum",
+        "genre": "republic_period_drama",
+        "description_zh": "老街钟表铺里三十八座西洋挂钟向来误差不超过两秒，唯独工作台正上方那座紫铜落地大钟停在清晨六点十五分，整整停了十年。老匠人从未修过它——直到铺子清点旧账那天，打开摆锤背面的暗舱，里面不是配重铅块，而是一张被折成方寸的旧书店收据与一枚编号刻反的黄铜齿轮。原来他停住的不是时间，而是一段等待归人的约定。",
+        "description_en": "Thirty-eight antique clocks tick in flawless unison across a brass clockmaker's workshop—all except the grand pendulum frozen at 06:15 for a decade. When the brass bob is finally unscrewed, inside lies no lead weight, but a folded bookstore receipt and a reverse-stamped gear preserving a ten-year promise.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_122_古董旧书店琥珀暖影调_AntiqueBookstoreAmber.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_10_antique_clockmaker_workshop_16x9_6s.mp4",
+            "duration": 5.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Center crop gliding across warm brass gears & workbench loupes"
+          },
+          {
+            "id": "S02",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_04_antique_brass_clockmaker_workshop_16x9.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Slow upward drift across gleaming brass escapements & suspended pendulums",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_105_径向钟表光圈扫掠遮罩_RadialClockIris_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S03",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_01_antique_pocket_watch_velvet_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Macro zoom into open gold pocket watch frozen at dawn"
+          },
+          {
+            "id": "S04",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_14_crystal_hourglass_sand_macro_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical macro following final golden grains settling in glass bulb"
+          },
+          {
+            "id": "S05",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_32_brass_music_box_cylinder_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Center push onto tiny engraved brass cylinder teeth",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_115_胶片灼烧毛边斜向擦除遮罩_FilmBurnRaggedStrip_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S06",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_24_vintage_bookstore_aisle_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Golden afternoon shafts angling down tall wooden bookstore aisle"
+          },
+          {
+            "id": "S07",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_16_golden_antique_skeleton_key_9x16.png",
+            "duration": 5.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Slow dramatic zoom on antique skeleton key tucked inside book spine"
+          },
+          {
+            "id": "S08",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_03_1980s_sunlit_brick_courtyard_9x16.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "pan_up",
+            "zoom_amount": 0.1,
+            "notes": "Warm sunlit courtyard bricks catching early golden morning light"
+          },
+          {
+            "id": "S09",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_02_1980s_sunlit_brick_courtyard_9x16_6s.mp4",
+            "duration": 5.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Sunlit courtyard leaves trembling gently in morning breeze"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_12_柔和光晕治愈收尾底卡_HealingGlowOutro_9x16_4.5s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Soft warm glow outro card"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_23_精密毫秒计时器表盘扫针_PrecisionChronometerDial_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_15_复古拱门钥匙孔虹膜揭幕遮罩_AntiqueKeyholeArchIris_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 15.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 20.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+            "mode": "auto",
+            "start": 31.5,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_05_超8毫米单齿孔复古片门_Super8SingleSprocket_9x16.png",
+            "mode": "auto",
+            "start": 42.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.7,
+                "end": 4.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 5.5,
+                "end": 9.1,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 10.1,
+                "end": 14.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 15.6,
+                "end": 19.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 21.1,
+                "end": 25.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 26.6,
+                "end": 30.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 32.1,
+                "end": 35.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 37.2,
+                "end": 42.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_24_vintage_bookstore_aisle_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_09_机械发条加速爬升_ClockworkAccelerationRiser_2s.wav",
+              "at": 0.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_03_黑色侦探脉冲_NoirDetective_90bpm_high_tick_hat.wav",
+              "at": 9.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 20.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+              "at": 31.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.7,
+              "end": 4.5,
+              "text": "全城最准的钟表铺里，有三十八座挂钟齐声报时，唯独正中那座铜摆停了整整十年。",
+              "style": "Main"
+            },
+            {
+              "start": 5.5,
+              "end": 9.1,
+              "text": "学徒们问过无数次，老师傅只笑笑说——少了一枚配不上的游丝。",
+              "style": "Main"
+            },
+            {
+              "start": 10.1,
+              "end": 14.4,
+              "text": "其实铺子抽屉里备着整整十二枚同规格发条，他从没打算让六点十五分往前再走一格。",
+              "style": "Main"
+            },
+            {
+              "start": 15.6,
+              "end": 19.9,
+              "text": "直到老铺拆迁前夜，拧开黄铜摆锤背面的螺盖，掉出来的根本不是铅块。",
+              "style": "Main"
+            },
+            {
+              "start": 21.1,
+              "end": 25.4,
+              "text": "那是一截刻着反向编号的八音盒铜芯，和一张旧书店十年前的寄售回执。",
+              "style": "Main"
+            },
+            {
+              "start": 26.6,
+              "end": 30.9,
+              "text": "顺着回执上的架位号，在老书店顶层找到一本从未有人借阅的拉丁文天文学图谱。",
+              "style": "Main"
+            },
+            {
+              "start": 32.1,
+              "end": 35.9,
+              "text": "扉页上写着一行小字：‘清晨六点十五分潮落之时，用这把钥匙替我把家书交回故园’。",
+              "style": "Main"
+            },
+            {
+              "start": 37.2,
+              "end": 42.0,
+              "text": "原来老匠人每天擦拭那只停摆的铜钟，不是为了留住过去，而是把一个没说出口的承诺，守成了全城最准的刻度。",
+              "style": "Main"
+            },
+            {
+              "start": 43.1,
+              "end": 47.0,
+              "text": "当那把钥匙重新转动时，整间铺子的钟摆，终于迎来了六点十六分。",
+              "style": "Main"
+            },
+            {
+              "start": 48.2,
+              "end": 51.2,
+              "text": "你心里，也有一座停在某个清晨的钟吗？",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_14_复古港风霓虹成套配乐包_RetroHongKongKit.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_122_古董旧书店琥珀暖影调_AntiqueBookstoreAmber.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_09_复古柯达2383暖调胶片_Kodak2383WarmFilm.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_13_超8毫米放映机尘埃划痕_Super8DustScratches_9x16_4s.mp4",
+        "03_transitions_视频转场/trans_105_径向钟表光圈扫掠遮罩_RadialClockIris_LumaMatte_9x16.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_24_vintage_bookstore_aisle_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_14_mahogany_study_library_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_10_antique_clockmaker_workshop_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_23_精密毫秒计时器表盘扫针_PrecisionChronometerDial_9x16_4s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_15_奢华香槟金细线底板_LuxuryChampagnePlate_9x16.webm",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_09_机械发条加速爬升_ClockworkAccelerationRiser_2s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_04_antique_brass_clockmaker_workshop_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_01_antique_pocket_watch_velvet_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_03_黑色侦探脉冲_NoirDetective_90bpm_high_tick_hat.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_14_crystal_hourglass_sand_macro_9x16.png",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_15_复古拱门钥匙孔虹膜揭幕遮罩_AntiqueKeyholeArchIris_9x16_4s.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_32_brass_music_box_cylinder_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_24_vintage_bookstore_aisle_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "03_transitions_视频转场/trans_115_胶片灼烧毛边斜向擦除遮罩_FilmBurnRaggedStrip_LumaMatte_9x16.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_16_golden_antique_skeleton_key_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_03_1980s_sunlit_brick_courtyard_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_02_1980s_sunlit_brick_courtyard_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_05_超8毫米单齿孔复古片门_Super8SingleSprocket_9x16.png",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_12_柔和光晕治愈收尾底卡_HealingGlowOutro_9x16_4.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_12",
+      "script_number": 12,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_12_period_drama_red_safelight_truth.md",
+      "title_en": "Red Safelight Truth",
+      "title_zh": "暗房红灯下的真相",
+      "logline_zh": "报馆地下室的暗房里，红钨丝安全灯把显影盘照成一片血色静水。一卷标着“废片作废”的 `35mm` 银盐底片刚浸入药液三十秒，黑白颗粒深处便浮出一座老银行金库外墙的清晰倒影——报纸头版刊登的典礼照片被裁掉了左角，而在那被切掉的三厘米阴影里，藏着整场失火案真正的点火时刻。",
+      "logline_en": "Beneath a crimson safelight, a discarded 35mm negative strip hits the developer tray. As silver-halide grain emerges across the wet print, a cropped three-centimeter edge of a 1930s marble bank hall reappears—proving the front-page celebration photo was trimmed to conceal the exact minute the archive fire began.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 55.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_129_微距悬疑烛光暗暖调_MacroMysteryCandlelight.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_19_黑白高反差纪实_MonochromeNoir.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_07_16mm粗犷黑白纪实银盐颗粒_16mmGrittyMono_9x16_4s.mp4",
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_01_35mm齿孔胶片片门画框_35mmSprocketGate_9x16.png"
+        ],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_22_纪实罪案涂黑高亮_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_01_urban_suspense_noir.json",
+        "score_suite_id": "score_01_urban_suspense_noir",
+        "bpm": 96,
+        "musical_key": "Dm",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_01_tight_closet_0.35s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_04_都市悬疑112BPM短剧反转阶梯_UrbanSuspense112Stair_30s_9x16.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 5.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 5.0,
+            "end_sec": 10.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 10.5,
+            "end_sec": 16.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 16.0,
+            "end_sec": 21.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 21.5,
+            "end_sec": 27.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 27.5,
+            "end_sec": 33.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 33.0,
+            "end_sec": 39.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 39.0,
+            "end_sec": 45.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 45.0,
+            "end_sec": 50.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 50.5,
+            "end_sec": 55.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.7,
+          "end_sec": 4.5,
+          "direction": "Intense investigative voice",
+          "script_line_zh": "一卷三十六张的胶卷，报社总编只印了前三十五张，把最后一张直接丢进了废液桶。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 5.6,
+          "end_sec": 9.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "红灯底下，把被剪掉的那截底片放回显影盘，只需四十秒，银盐便开始吐露真话。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 11.1,
+          "end_sec": 15.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "头版新闻说银行档案库失火于午夜十一点，当时所有高层都在大剧院出席晚宴。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 16.6,
+          "end_sec": 20.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "大剧院的礼堂照片天衣无缝，可那张被切掉的底片左缘，却把落地玻璃反光拍得一清二楚。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 22.1,
+          "end_sec": 26.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "放大八倍后，玻璃倒影里的钟楼大表指着九点四十分——而银行顶窗已经冒出了第一缕浓烟。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 28.2,
+          "end_sec": 32.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "失火根本不是午夜的意外，早在晚宴开场前一个半小时，旧账册就已经化成了灰烬。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 33.6,
+          "end_sec": 38.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "而亲自下令裁掉底片左角、并在停印单上签字的，正是那家银行最大的抵押担保人。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 39.7,
+          "end_sec": 44.5,
+          "direction": "Commanding press-room climax",
+          "script_line_zh": "他们烧掉了五百本账簿，却漏算了暗房里这最后三厘米的银盐颗粒。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 45.6,
+          "end_sec": 49.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "清晨五点，加印的早报将把被裁掉的那一角，贴满全城每一座电车站。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 51.2,
+          "end_sec": 54.1,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "真相不怕黑，只怕没人敢开红灯。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 5.0,
+          "duration_sec": 5.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_23_vintage_red_safelight_darkroom_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Slow crimson push across hanging wet film strips & developer trays",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_21_胶片场记闪光快门定格_FilmShutterSnap_9x16_3s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_05_突发新闻绯红强调条_BreakingCrimsonRibbon_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.7,
+            "end_sec": 4.5,
+            "direction": "Intense investigative voice",
+            "script_line_zh": "一卷三十六张的胶卷，报社总编只印了前三十五张，把最后一张直接丢进了废液桶。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 5.0,
+          "end_sec": 10.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_23_vintage_35mm_film_reel_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Vertical crop floating over coiled silver 35mm film perforations",
+          "transition_path": null,
+          "overlay_paths": [
+            "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 5.6,
+            "end_sec": 9.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "红灯底下，把被剪掉的那截底片放回显影盘，只需四十秒，银盐便开始吐露真话。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 10.5,
+          "end_sec": 16.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_15_vintage_marble_bank_hall_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Monochrome high-contrast crop into grand marble bank hall",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 11.1,
+            "end_sec": 15.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "头版新闻说银行档案库失火于午夜十一点，当时所有高层都在大剧院出席晚宴。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 16.0,
+          "end_sec": 21.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_14_gilded_vintage_opera_theater_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+          "framing_notes": "Center tilted pan across gilded opera balconies in monochrome",
+          "transition_path": "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 16.6,
+            "end_sec": 20.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "大剧院的礼堂照片天衣无缝，可那张被切掉的底片左缘，却把落地玻璃反光拍得一清二楚。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 21.5,
+          "end_sec": 27.5,
+          "duration_sec": 6.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_23_vintage_red_safelight_darkroom_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Tight safelight crimson pulse over enlarging easel",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_01_动态目标框引线标注_TargetBracketCallout_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 22.1,
+            "end_sec": 26.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "放大八倍后，玻璃倒影里的钟楼大表指着九点四十分——而银行顶窗已经冒出了第一缕浓烟。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 27.5,
+          "end_sec": 33.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+          "framing_notes": "Sudden red-hot ember punch-in symbolizing ledger destruction",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_01_对角利刃分屏滑入_DiagonalRazorSplitSlide_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_26_深渊超重低音坠落_AbyssSubBassDrop_3p5s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 28.2,
+            "end_sec": 32.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "失火根本不是午夜的意外，早在晚宴开场前一个半小时，旧账册就已经化成了灰烬。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 33.0,
+          "end_sec": 39.0,
+          "duration_sec": 6.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_13_dripping_red_wax_candle_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Vertigo lock onto crimson wax burning down to the holder",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_13_暗夜心跳高压攀升_DarkHeartbeatTensionCutoff_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 33.6,
+            "end_sec": 38.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "而亲自下令裁掉底片左角、并在停印单上签字的，正是那家银行最大的抵押担保人。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 39.0,
+          "end_sec": 45.0,
+          "duration_sec": 6.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_19_vintage_marble_bank_hall_brass_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+          "framing_notes": "High-contrast flash into silent marble hall",
+          "transition_path": "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_05_突发新闻绯红强调条_BreakingCrimsonRibbon_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 39.7,
+            "end_sec": 44.5,
+            "direction": "Commanding press-room climax",
+            "script_line_zh": "他们烧掉了五百本账簿，却漏算了暗房里这最后三厘米的银盐颗粒。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 45.0,
+          "end_sec": 50.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_23_vintage_red_safelight_darkroom_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Slow pull-out as red safelight flickers steady over drying prints",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 45.6,
+            "end_sec": 49.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "清晨五点，加印的早报将把被裁掉的那一角，贴满全城每一座电车站。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 50.5,
+          "end_sec": 55.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_03_猩红悬念定格脉冲边框_CrimsonCliffhangerPulse_9x16_4s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Locked crimson darkroom cliffhanger frame (fade)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 51.2,
+            "end_sec": 54.1,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "真相不怕黑，只怕没人敢开红灯。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_12",
+        "title_zh": "暗房红灯下的真相",
+        "title_en": "Red Safelight Truth",
+        "genre": "republic_period_drama",
+        "description_zh": "报馆地下室的暗房里，红钨丝安全灯把显影盘照成一片血色静水。一卷标着“废片作废”的 `35mm` 银盐底片刚浸入药液三十秒，黑白颗粒深处便浮出一座老银行金库外墙的清晰倒影——报纸头版刊登的典礼照片被裁掉了左角，而在那被切掉的三厘米阴影里，藏着整场失火案真正的点火时刻。",
+        "description_en": "Beneath a crimson safelight, a discarded 35mm negative strip hits the developer tray. As silver-halide grain emerges across the wet print, a cropped three-centimeter edge of a 1930s marble bank hall reappears—proving the front-page celebration photo was trimmed to conceal the exact minute the archive fire began.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_129_微距悬疑烛光暗暖调_MacroMysteryCandlelight.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_23_vintage_red_safelight_darkroom_9x16.png",
+            "duration": 5.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Slow crimson push across hanging wet film strips & developer trays"
+          },
+          {
+            "id": "S02",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_23_vintage_35mm_film_reel_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical crop floating over coiled silver 35mm film perforations"
+          },
+          {
+            "id": "S03",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_15_vintage_marble_bank_hall_16x9_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Monochrome high-contrast crop into grand marble bank hall",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S04",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_14_gilded_vintage_opera_theater_16x9_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Center tilted pan across gilded opera balconies in monochrome"
+          },
+          {
+            "id": "S05",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_23_vintage_red_safelight_darkroom_9x16.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Tight safelight crimson pulse over enlarging easel"
+          },
+          {
+            "id": "S06",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Sudden red-hot ember punch-in symbolizing ledger destruction"
+          },
+          {
+            "id": "S07",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_13_dripping_red_wax_candle_9x16.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertigo lock onto crimson wax burning down to the holder",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S08",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_19_vintage_marble_bank_hall_brass_16x9.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "High-contrast flash into silent marble hall"
+          },
+          {
+            "id": "S09",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_23_vintage_red_safelight_darkroom_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_out",
+            "zoom_amount": 0.1,
+            "notes": "Slow pull-out as red safelight flickers steady over drying prints"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_03_猩红悬念定格脉冲边框_CrimsonCliffhangerPulse_9x16_4s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Locked crimson darkroom cliffhanger frame (fade)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_21_胶片场记闪光快门定格_FilmShutterSnap_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 5.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_01_动态目标框引线标注_TargetBracketCallout_9x16.webm",
+            "mode": "auto",
+            "start": 21.5,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_01_对角利刃分屏滑入_DiagonalRazorSplitSlide_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 27.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_05_突发新闻绯红强调条_BreakingCrimsonRibbon_9x16.webm",
+            "mode": "auto",
+            "start": 39.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.7,
+                "end": 4.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 5.6,
+                "end": 9.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 11.1,
+                "end": 15.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 16.6,
+                "end": 20.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 22.1,
+                "end": 26.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 28.2,
+                "end": 32.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 33.6,
+                "end": 38.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 39.7,
+                "end": 44.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_01_urban_suspense_noir_96bpm_Dm_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav",
+              "at": 10.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav",
+              "at": 21.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_26_深渊超重低音坠落_AbyssSubBassDrop_3p5s.wav",
+              "at": 27.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_13_暗夜心跳高压攀升_DarkHeartbeatTensionCutoff_120bpm_4s.wav",
+              "at": 33.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav",
+              "at": 39.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_22_纪实罪案涂黑高亮_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.7,
+              "end": 4.5,
+              "text": "一卷三十六张的胶卷，报社总编只印了前三十五张，把最后一张直接丢进了废液桶。",
+              "style": "Main"
+            },
+            {
+              "start": 5.6,
+              "end": 9.9,
+              "text": "红灯底下，把被剪掉的那截底片放回显影盘，只需四十秒，银盐便开始吐露真话。",
+              "style": "Main"
+            },
+            {
+              "start": 11.1,
+              "end": 15.4,
+              "text": "头版新闻说银行档案库失火于午夜十一点，当时所有高层都在大剧院出席晚宴。",
+              "style": "Main"
+            },
+            {
+              "start": 16.6,
+              "end": 20.9,
+              "text": "大剧院的礼堂照片天衣无缝，可那张被切掉的底片左缘，却把落地玻璃反光拍得一清二楚。",
+              "style": "Main"
+            },
+            {
+              "start": 22.1,
+              "end": 26.9,
+              "text": "放大八倍后，玻璃倒影里的钟楼大表指着九点四十分——而银行顶窗已经冒出了第一缕浓烟。",
+              "style": "Main"
+            },
+            {
+              "start": 28.2,
+              "end": 32.5,
+              "text": "失火根本不是午夜的意外，早在晚宴开场前一个半小时，旧账册就已经化成了灰烬。",
+              "style": "Main"
+            },
+            {
+              "start": 33.6,
+              "end": 38.2,
+              "text": "而亲自下令裁掉底片左角、并在停印单上签字的，正是那家银行最大的抵押担保人。",
+              "style": "Main"
+            },
+            {
+              "start": 39.7,
+              "end": 44.5,
+              "text": "他们烧掉了五百本账簿，却漏算了暗房里这最后三厘米的银盐颗粒。",
+              "style": "Main"
+            },
+            {
+              "start": 45.6,
+              "end": 49.9,
+              "text": "清晨五点，加印的早报将把被裁掉的那一角，贴满全城每一座电车站。",
+              "style": "Main"
+            },
+            {
+              "start": 51.2,
+              "end": 54.1,
+              "text": "真相不怕黑，只怕没人敢开红灯。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_04_都市悬疑112BPM短剧反转阶梯_UrbanSuspense112Stair_30s_9x16.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_129_微距悬疑烛光暗暖调_MacroMysteryCandlelight.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_19_黑白高反差纪实_MonochromeNoir.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_07_16mm粗犷黑白纪实银盐颗粒_16mmGrittyMono_9x16_4s.mp4",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_01_35mm齿孔胶片片门画框_35mmSprocketGate_9x16.png",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_22_纪实罪案涂黑高亮_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_01_urban_suspense_noir.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_01_tight_closet_0.35s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_23_vintage_red_safelight_darkroom_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_21_胶片场记闪光快门定格_FilmShutterSnap_9x16_3s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_05_突发新闻绯红强调条_BreakingCrimsonRibbon_9x16.webm",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_23_vintage_35mm_film_reel_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_15_vintage_marble_bank_hall_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_14_gilded_vintage_opera_theater_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+        "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_01_动态目标框引线标注_TargetBracketCallout_9x16.webm",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_20_glowing_fireplace_embers_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_01_对角利刃分屏滑入_DiagonalRazorSplitSlide_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_26_深渊超重低音坠落_AbyssSubBassDrop_3p5s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_13_dripping_red_wax_candle_9x16.png",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_13_暗夜心跳高压攀升_DarkHeartbeatTensionCutoff_120bpm_4s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_19_vintage_marble_bank_hall_brass_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_03_猩红悬念定格脉冲边框_CrimsonCliffhangerPulse_9x16_4s.mp4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 117 · WebGL2 Voronoi 玻璃碎裂与寒霜冰晶特效生成器 (WebM + PNG) · Voronoi Glass Shatter VFX</title>
+<style>
+:root{--bg:#06090f;--panel:#101622;--line:#222d42;--txt:#e6edf7;--muted:#8a99b5;--acc:#38bdf8;--ice:#a5f3fc;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.16);color:var(--acc);border:1px solid rgba(56,189,248,.4)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#1b2335;color:var(--txt);border:1px solid #2e3b56;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#243047}
+button.primary{background:linear-gradient(135deg,#0284c7,#06b6d4);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:330px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0c111b;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range],input[type=color]{width:100%;accent-color:var(--acc)}
+select{background:#161e2e;color:var(--txt);border:1px solid #2b374e;border-radius:6px;padding:5px 7px;font-size:12px}
+input[type=color]{height:27px;border:1px solid #2b374e;border-radius:6px;background:#161e2e;padding:2px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.vp{flex:1;background:#04060a;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+.vp.checker{background:repeating-conic-gradient(#171d29 0% 25%,#222a3b 0% 50%) 50%/26px 26px}
+#gl{max-width:100%;max-height:100%;border-radius:6px;cursor:crosshair}
+.bar{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.bar input{flex:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 117 · WebGL2 Voronoi 玻璃碎裂与寒霜冰晶特效生成器</span>
+    <span class="tag">screen_blend 黑底 / Alpha 透明 · 点击画布触发震中</span>
+  </div>
+  <div class="btns">
+    <button id="btnTrigger" class="primary">💥 触发爆裂 / 蔓延</button>
+    <button id="btnPng">⬇ 导出特效帧 PNG</button>
+    <button id="btnWebm" class="ok">● 录制 60fps 特效 WebM</button>
+    <button id="btnJson">⬇ 导出 VFX 侧车 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>特效预设 <span>VFX PRESETS</span></h3>
+      <div class="presets">
+        <button data-p="shatter">撞击玻璃碎裂</button>
+        <button data-p="frost">极寒冰霜边缘蔓延</button>
+        <button data-p="prism">棱镜晶格折射光</button>
+        <button data-p="goldCrack">鎏金裂纹冲击波</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>物理与合成通道 <span>ENGINE</span></h3>
+      <div class="row"><label>画幅比例</label><select id="aspect">
+        <option value="16:9">16:9 横屏 (1280×720)</option>
+        <option value="9:16">9:16 竖屏 (720×1280)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>特效模式</label><select id="mode">
+        <option value="0">Glass Shatter 撞击碎裂</option>
+        <option value="1">Frost Creep 寒霜冰晶蔓延</option>
+        <option value="2">Prism Facets 棱镜悬浮碎片</option>
+      </select><span>VFX</span></div>
+      <div class="row"><label>输出底通道</label><select id="bgMode">
+        <option value="black">纯黑底 (screen_blend 直叠)</option>
+        <option value="alpha">透明底 (alpha_over 导出)</option>
+      </select><span>BLEND</span></div>
+      <div class="row"><label>动画总时长</label><input id="dur" type="range" min="1.2" max="4.5" step="0.1" value="2.4"><span id="vDur">2.4s</span></div>
+    </div>
+    <div class="card">
+      <h3>Voronoi 晶格与色散 <span>SHARDS</span></h3>
+      <div class="row"><label>碎片网格密度</label><input id="cells" type="range" min="4" max="20" step="0.5" value="9.5"><span id="vCells">9.5</span></div>
+      <div class="row"><label>裂纹辉光宽度</label><input id="crackW" type="range" min="0.01" max="0.12" step="0.005" value="0.045"><span id="vCrack">0.045</span></div>
+      <div class="row"><label>冲击飞散力度</label><input id="force" type="range" min="0" max="1.8" step="0.05" value="0.95"><span id="vForce">0.95</span></div>
+      <div class="row"><label>棱镜 RGB 色散</label><input id="disp" type="range" min="0" max="1.5" step="0.05" value="0.85"><span id="vDisp">0.85</span></div>
+      <div class="row"><label>晶面高光反射</label><input id="glint" type="range" min="0.2" max="2.0" step="0.05" value="1.15"><span id="vGlint">1.15</span></div>
+      <div class="row"><label>晶体主色调</label><input id="tint" type="color" value="#7dd3fc"><span>TINT</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp" id="vp"><canvas id="gl" width="1280" height="720"></canvas></div>
+    <div class="bar">
+      <span>进度控制 (点击画布设置震中)</span>
+      <input id="scrub" type="range" min="0" max="1" step="0.002" value="0.38">
+      <span id="timeTxt" style="width:105px;text-align:right;font-family:monospace">0.91s / 2.40s</span>
+      <span id="statusTxt" style="color:var(--ok)">震中: (0.50, 0.50)</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('gl'),gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:false,preserveDrawingBuffer:true});
+const PRESETS={
+  shatter:{mode:0,cells:9.5,crackW:0.045,force:1.05,disp:0.9,glint:1.2,tint:'#7dd3fc',dur:2.4},
+  frost:{mode:1,cells:13.0,crackW:0.065,force:0.45,disp:0.65,glint:1.35,tint:'#bae6fd',dur:3.2},
+  prism:{mode:2,cells:8.0,crackW:0.04,force:0.7,disp:1.35,glint:1.5,tint:'#c084fc',dur:3.0},
+  goldCrack:{mode:0,cells:11.0,crackW:0.055,force:0.85,disp:0.45,glint:1.4,tint:'#fcd34d',dur:2.2}
+};
+const VS=`#version 300 es
+in vec2 aPos;out vec2 vUv;
+void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}`;
+const FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 fragColor;
+uniform vec2 uRes,uHit;
+uniform float uProg,uCells,uCrackW,uForce,uDisp,uGlint;
+uniform int uMode,uAlpha;
+uniform vec3 uTint;
+
+vec2 hash2(vec2 p){
+  p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));
+  return fract(sin(p)*43758.5453);
+}
+// Returns vec4(edgeDist, cellRandX, cellRandY, cellDistToHit)
+vec4 voronoi(vec2 x,vec2 hitPt){
+  vec2 n=floor(x),f=fract(x);
+  vec2 mg,mr,bestId=vec2(0.0);
+  float md=8.0;
+  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
+    vec2 g=vec2(float(i),float(j));
+    vec2 o=hash2(n+g);
+    vec2 r=g+o-f;
+    float d=dot(r,r);
+    if(d<md){md=d;mr=r;mg=g;bestId=n+g;}
+  }
+  float edge=8.0;
+  for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){
+    vec2 g=mg+vec2(float(i),float(j));
+    vec2 o=hash2(n+g);
+    vec2 r=g+o-f;
+    if(dot(mr-r,mr-r)>0.0001){
+      edge=min(edge,dot(0.5*(mr+r),normalize(r-mr)));
+    }
+  }
+  vec2 cellCenter=bestId+hash2(bestId);
+  return vec4(edge,hash2(bestId+7.3),length(cellCenter-hitPt));
+}
+
+void main(){
+  float asp=uRes.x/uRes.y;
+  vec2 uv=(vUv-0.5)*vec2(asp,1.0);
+  vec2 hit=(uHit-0.5)*vec2(asp,1.0);
+  vec2 p=uv*uCells;
+  vec2 hitP=hit*uCells;
+  float distHit=length(uv-hit);
+
+  vec4 v0=voronoi(p,hitP);
+  vec2 cid=v0.yz;
+  float burstT=clamp((uProg-0.08)/0.92,0.0,1.0);
+  float easeOut=1.0-pow(1.0-burstT,3.0);
+
+  vec3 col=vec3(0.0);
+  float alpha=0.0;
+
+  if(uMode==0){
+    // Glass shatter: crack wave -> shard outward offset + facet glint
+    vec2 dir=normalize(uv-hit+0.0001);
+    float shardOff=easeOut*uForce*(0.28+0.55*cid.x)*exp(-distHit*0.85);
+    vec2 pMoved=(uv-dir*shardOff*0.24)*uCells;
+    vec4 v=voronoi(pMoved,hitP);
+    float waveFront=uProg*2.35;
+    float revealed=smoothstep(waveFront+0.12,waveFront-0.18,distHit);
+    float fadeOut=1.0-smoothstep(0.68,1.0,uProg);
+
+    float crack=1.0-smoothstep(0.0,uCrackW,v.x);
+    float crackR=1.0-smoothstep(0.0,uCrackW*1.3,voronoi(pMoved+vec2(0.03*uDisp,0.0),hitP).x);
+    float crackB=1.0-smoothstep(0.0,uCrackW*1.3,voronoi(pMoved-vec2(0.03*uDisp,0.0),hitP).x);
+    vec3 rim=vec3(crackR,crack,crackB)*mix(vec3(1.0),uTint,0.55)*1.45;
+
+    float ang=v.y*6.283+uProg*(2.5+v.z*3.5);
+    float spec=pow(max(0.0,sin(ang)*cos(ang*0.7+v.z*4.0)),5.0)*uGlint;
+    vec3 shardBody=uTint*(0.16+0.32*v.y)+vec3(1.0)*spec*0.9;
+    float shardMask=smoothstep(uCrackW*0.4,uCrackW*1.6,v.x)*smoothstep(0.08,0.22,uProg)*0.75;
+    float flash=exp(-distHit*9.0)*exp(-uProg*11.0)*2.2;
+
+    col=(rim+shardBody*shardMask+vec3(flash))*revealed*fadeOut;
+    alpha=clamp((max(max(col.r,col.g),col.b))*1.25,0.0,1.0);
+  }else if(uMode==1){
+    // Crystalline frost creep from borders inward
+    float edgeDist=min(min(vUv.x,1.0-vUv.x),min(vUv.y,1.0-vUv.y));
+    float noiseJag=v0.y*0.14+v0.z*0.09;
+    float front=uProg*0.56-edgeDist+noiseJag;
+    float mask=smoothstep(0.0,0.14,front);
+    float vein=1.0-smoothstep(0.0,uCrackW*1.6,v0.x);
+    float sparkle=pow(max(0.0,sin(v0.y*40.0+uProg*8.0)*cos(v0.z*35.0-uProg*6.0)),8.0)*uGlint;
+    vec3 iceCol=mix(uTint,vec3(0.95,0.99,1.0),vein*0.75+sparkle*0.5);
+    col=iceCol*(0.38+0.68*vein+sparkle*0.9)*mask;
+    alpha=clamp(mask*(0.45+0.55*vein+sparkle*0.4),0.0,1.0);
+  }else{
+    // Floating rotating prism mirror shards
+    float t=uProg*6.28318;
+    vec2 drift=vec2(cos(t+cid.x*6.28),sin(t+cid.y*6.28))*0.06*uForce;
+    vec4 v=voronoi(p+drift*uCells,hitP);
+    float rim=1.0-smoothstep(0.0,uCrackW*1.2,v.x);
+    float prism=0.5+0.5*sin(v.y*9.0+t);
+    vec3 dispCol=vec3(0.5+0.5*cos(prism*6.28),0.5+0.5*cos(prism*6.28+2.09),0.5+0.5*cos(prism*6.28+4.18));
+    vec3 facet=mix(uTint,dispCol,0.5*uDisp)*(0.22+0.55*pow(prism,3.0)*uGlint);
+    col=facet+mix(vec3(1.0),dispCol,0.5)*rim*1.15;
+    alpha=clamp(rim*0.95+pow(prism,2.0)*0.65,0.0,1.0);
+  }
+  col=clamp(col,0.0,1.0);
+  fragColor=vec4(col,uAlpha==1?alpha:1.0);
+}`;
+
+function mkSh(tp,src){const s=gl.createShader(tp);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+const prog=gl.createProgram();
+gl.attachShader(prog,mkSh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,mkSh(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);gl.useProgram(prog);
+const vbo=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(prog,'aPos');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+
+function hexRgb(h){return [parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];}
+let hitX=0.5,hitY=0.5,uProg=0.38,playing=false,lastTs=0;
+
+function render(p){
+  const aspect=$('aspect').value,W=aspect==='16:9'?1280:720,H=aspect==='16:9'?720:1280;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  const isAlp=$('bgMode').value==='alpha';
+  $('vp').className='vp'+(isAlp?' checker':'');
+  gl.viewport(0,0,W,H);
+  gl.clearColor(0,0,0,isAlp?0:1);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform2f(gl.getUniformLocation(prog,'uRes'),W,H);
+  gl.uniform2f(gl.getUniformLocation(prog,'uHit'),hitX,hitY);
+  gl.uniform1f(gl.getUniformLocation(prog,'uProg'),p);
+  gl.uniform1f(gl.getUniformLocation(prog,'uCells'),+$('cells').value);
+  gl.uniform1f(gl.getUniformLocation(prog,'uCrackW'),+$('crackW').value);
+  gl.uniform1f(gl.getUniformLocation(prog,'uForce'),+$('force').value);
+  gl.uniform1f(gl.getUniformLocation(prog,'uDisp'),+$('disp').value);
+  gl.uniform1f(gl.getUniformLocation(prog,'uGlint'),+$('glint').value);
+  gl.uniform1i(gl.getUniformLocation(prog,'uMode'),+$('mode').value);
+  gl.uniform1i(gl.getUniformLocation(prog,'uAlpha'),isAlp?1:0);
+  gl.uniform3fv(gl.getUniformLocation(prog,'uTint'),hexRgb($('tint').value));
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  const dur=+$('dur').value;
+  $('timeTxt').textContent=`${(p*dur).toFixed(2)}s / ${dur.toFixed(2)}s`;
+}
+
+function syncUI(){
+  $('vDur').textContent=(+$('dur').value).toFixed(1)+'s';
+  $('vCells').textContent=(+$('cells').value).toFixed(1);
+  $('vCrack').textContent=(+$('crackW').value).toFixed(3);
+  $('vForce').textContent=(+$('force').value).toFixed(2);
+  $('vDisp').textContent=(+$('disp').value).toFixed(2);
+  $('vGlint').textContent=(+$('glint').value).toFixed(2);
+}
+function tick(ts){
+  if(!playing)return;
+  if(!lastTs)lastTs=ts;
+  const dt=(ts-lastTs)/1000;lastTs=ts;
+  uProg+=dt/(+$('dur').value);
+  if(uProg>=1){uProg=1;playing=false;}
+  $('scrub').value=uProg;render(uProg);
+  if(playing)requestAnimationFrame(tick);
+}
+function dl(b,n){const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);}
+
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect();
+  hitX=(e.clientX-r.left)/r.width;hitY=1-(e.clientY-r.top)/r.height;
+  $('statusTxt').textContent=`震中已定位: (${hitX.toFixed(2)}, ${hitY.toFixed(2)})`;
+  uProg=0;playing=true;lastTs=0;requestAnimationFrame(tick);
+});
+$('btnTrigger').onclick=()=>{uProg=0;playing=true;lastTs=0;requestAnimationFrame(tick);};
+$('scrub').oninput=e=>{playing=false;uProg=+e.target.value;render(uProg);};
+$('btnPng').onclick=()=>cv.toBlob(b=>dl(b,`voronoi_vfx_m${$('mode').value}.png`),'image/png');
+$('btnJson').onclick=()=>{
+  const dur=+$('dur').value;
+  dl(new Blob([JSON.stringify({studio:'studio_117_voronoi_glass_shatter_vfx_webgl2',compositing_mode:$('bgMode').value==='alpha'?'alpha_over':'screen_blend',duration_sec:dur,visual_cut_peak_sec:+(dur*0.22).toFixed(3),epicenter:[+hitX.toFixed(3),+hitY.toFixed(3)]},null,2)],{type:'application/json'}),'voronoi_vfx_cue.json');
+};
+$('btnWebm').onclick=()=>{
+  playing=false;const dur=+$('dur').value;
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(60),{mimeType:mime,videoBitsPerSecond:10000000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{dl(new Blob(ch,{type:'video/webm'}),`voronoi_vfx_m${$('mode').value}_${$('bgMode').value}.webm`);$('statusTxt').textContent='60fps 特效 WebM 已导出';render(uProg);};
+  $('statusTxt').textContent='正在录制 60fps 特效 WebM...';rec.start();
+  const t0=performance.now();
+  const step=now=>{
+    const p=Math.min(1,(now-t0)/(dur*1000));
+    render(p);
+    if(p<1)requestAnimationFrame(step);
+    else setTimeout(()=>rec.stop(),80);
+  };
+  requestAnimationFrame(step);
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];
+  Object.keys(p).forEach(k=>{if($(k))$(k).value=p[k];});
+  syncUI();uProg=0;playing=true;lastTs=0;requestAnimationFrame(tick);
+});
+document.querySelectorAll('select,input:not(#scrub)').forEach(el=>el.addEventListener('input',()=>{syncUI();render(uProg);}));
+syncUI();render(uProg);
+</script>
+</body>
+</html>

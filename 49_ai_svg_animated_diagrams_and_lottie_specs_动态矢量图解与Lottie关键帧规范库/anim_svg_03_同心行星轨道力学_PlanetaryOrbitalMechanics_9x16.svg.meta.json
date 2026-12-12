@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_03_planetaryorbitalmechanics_9x16",
+  "file_name": "anim_svg_03_同心行星轨道力学_PlanetaryOrbitalMechanics_9x16.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_03_同心行星轨道力学_PlanetaryOrbitalMechanics_9x16.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「同心行星轨道力学图解」（9:16 竖屏，viewBox `0 0 1080 1920`），含 17 个原生 SMIL 动画节点与 41 个矢量图元。俯视四层同心行星轨道系统，含日冕脉冲、公转卫星与底部同步轨道周期进度条，适合竖屏天文与物理科普。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Concentric Planetary Orbital Mechanics Diagram' (9:16 vertical, viewBox '0 0 1080 1920', 17 SMIL animation elements, 41 vector primitives). Top-down 4-orbit heliocentric mechanics diagram with pulsing corona, orbiting moon, and synced orbital-period gauges for 9:16 science shorts.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1080 1920`，17 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 9:16 主轨。",
+  "when_to_use_zh": "用于天体力学、太阳系科普、周期循环比喻、时间规律与宇宙宏观叙事中的动态图解叠加。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "animated_science_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "深邃宇宙", "精密秩序", "科普严谨", "宏大宁静"],
+  "scene_tags": ["天文科普", "科学课堂", "宇宙探索", "宏观叙事", "9:16 竖屏包装"],
+  "genre_fit": ["硬核科普", "文化纪录片", "知识中视频", "教育课件"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_9x16.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1080:1920[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_03.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5751,
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "animation_element_count": 17,
+    "smil_tag_breakdown": {
+      "animate": 11,
+      "animateTransform": 2,
+      "animateMotion": 4
+    },
+    "vector_element_count": 41,
+    "total_xml_nodes": 96,
+    "dominant_hex_colors": ["#FDBA3B", "#FFF7D6", "#E8590C", "#BFE3FF", "#1D4ED8", "#FFD0B5"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_09_knowledge_explainer_fast_9x16",
+  "title_zh": "知识科普痛点拆解快节奏韵律参数包",
+  "title_en": "Fast-Paced Knowledge & Gadget Explainer Prosody Profile (9:16)",
+  "genre_zh": "30秒知识科普与数码三亮点口播",
+  "genre_en": "30s Pain-Point Knowledge & Gadget Three-Highlight Explainer",
+  "aspect_ratio": "9:16",
+  "target_duration_sec": 30.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [290, 325],
+  "cpm_zh_target": 305,
+  "wpm_en_range": [170, 190],
+  "wpm_en_target": 180,
+  "ssml_rate": "+22%",
+  "ssml_pitch_st": 0.5,
+  "ssml_pitch_str": "+0.5st",
+  "pause_budget_ms": {
+    "comma": 120,
+    "period": 240,
+    "paragraph": 350,
+    "twist_silence": 200,
+    "list_tick": 120
+  },
+  "voice_ducking_db": -9.0,
+  "sidechain_dynamics": {
+    "attack_ms": 15,
+    "release_ms": 160,
+    "bgm_bed_lufs": -20.0,
+    "buzzer_gap_bgm_db": -26.0
+  },
+  "target_voice_lufs": -14.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.05,
+    "predelay_ms": 5,
+    "highpass_hz": 100
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 12,
+    "max_chars_en_per_line": 40,
+    "min_cue_sec": 0.6,
+    "max_cue_sec": 2.2,
+    "clear_during_twist_silence": false
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_11_轻喜剧综艺快剪人声槽混音_ComedyFastCutVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_11_轻喜剧综艺快剪成套配乐包_ComedyFastCutKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_12_lighthearted_pizzicato_explainer.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_11_university_classroom_sunset_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_18_综艺弹跳圆角描边_9x16.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_07_抖音124BPM四拍潮流种草节奏_Pop124FourOnFloor_30s_9x16.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_09_明亮界面火花三和弦_BrightUISparkTriad.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_09_knowledge_pain_point_explainer_30s.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_11_gadget_three_highlight_burst.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav' -filter_complex \"[0]highpass=f=100,equalizer=f=3200:t=q:w=1.4:g=1.5[dry];[dry][1]afir=dry=10:wet=2[wet];[dry][wet]amix=2:weights='1 0.05',loudnorm=I=-14:TP=-1.5:LRA=6\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_pain_question",
+      "start_sec": 0.0,
+      "end_sec": 3.0,
+      "section": "pain_hook",
+      "cpm_zh": 300,
+      "wpm_en": 175,
+      "score_state": "intro_hook",
+      "tags": ["[KEYWORD_PUNCH]"],
+      "text_zh": "你是不是每晚都把手机充到百分之百？",
+      "text_en": "Do you charge your phone to one hundred percent every night?",
+      "ssml_zh": "<speak><prosody rate=\"+22%\" pitch=\"+0.5st\">你是不是每晚都把手机充到<emphasis>百分之百</emphasis>？</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+20%\" pitch=\"+0.5st\">Do you charge your phone to <emphasis>one hundred percent</emphasis> every night?</prosody></speak>"
+    },
+    {
+      "cue_id": "c02_myth_bust",
+      "start_sec": 3.0,
+      "end_sec": 8.0,
+      "section": "myth_correction",
+      "cpm_zh": 310,
+      "wpm_en": 182,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[MYTH_BUZZER_200MS]", "[KEYWORD_PUNCH]"],
+      "text_zh": "很多人觉得，充满才安心。其实，这恰恰是电池老得快的原因之一。",
+      "text_en": "Many think full means safe. Actually, that is one reason batteries age fast.",
+      "ssml_zh": "<speak><prosody rate=\"+22%\">很多人觉得，充满才安心。<break time=\"200ms\"/>其实，这恰恰是电池<emphasis level=\"strong\">老得快</emphasis>的原因之一。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+20%\">Many think full means safe.<break time=\"200ms\"/> Actually, that is one reason batteries <emphasis level=\"strong\">age fast</emphasis>.</prosody></speak>"
+    },
+    {
+      "cue_id": "c03_three_tips",
+      "start_sec": 17.0,
+      "end_sec": 25.6,
+      "section": "actionable_list",
+      "cpm_zh": 320,
+      "wpm_en": 188,
+      "score_state": "tension_build",
+      "tags": ["[LIST_TICK]"],
+      "text_zh": "第一，日常保持在两成到八成。第二，打开优化充电。第三，别边充边玩重度游戏。",
+      "text_en": "One: stay between twenty and eighty percent. Two: enable optimized charging. Three: avoid heavy games while charging.",
+      "ssml_zh": "<speak><prosody rate=\"+26%\">第一，<break time=\"120ms\"/>日常保持在两成到八成。<break time=\"200ms\"/>第二，<break time=\"120ms\"/>打开优化充电。<break time=\"200ms\"/>第三，<break time=\"120ms\"/>别边充边玩重度游戏。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+24%\">One:<break time=\"120ms\"/> stay between twenty and eighty percent.<break time=\"200ms\"/> Two:<break time=\"120ms\"/> enable optimized charging.<break time=\"200ms\"/> Three:<break time=\"120ms\"/> avoid heavy games while charging.</prosody></speak>"
+    },
+    {
+      "cue_id": "c04_mnemonic_rhyme",
+      "start_sec": 26.0,
+      "end_sec": 29.2,
+      "section": "takeaway_rhyme",
+      "cpm_zh": 270,
+      "wpm_en": 158,
+      "score_state": "outro_resolve",
+      "tags": ["[SMILE_TONE]", "[SLOW_DOWN_85]"],
+      "text_zh": "记住口诀：不满不空，电池轻松。",
+      "text_en": "Remember the rule: not full, not empty, easy battery.",
+      "ssml_zh": "<speak><prosody rate=\"+8%\" pitch=\"+0.8st\">记住口诀：<break time=\"180ms\"/>不满不空，<break time=\"200ms\"/>电池轻松。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+6%\" pitch=\"+0.8st\">Remember the rule:<break time=\"180ms\"/> not full, not empty,<break time=\"200ms\"/> easy battery.</prosody></speak>"
+    }
+  ]
+}

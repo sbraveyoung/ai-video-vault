@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Beatgrid 120BPM Phase-Lock Metronome Ring (9x16)</title>
+  <defs>
+    <linearGradient id="bpmBg63" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D0B1E" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#04030B" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="phaseSweep63" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <filter id="beatGlow63" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Vertical Rhythm Phase-Lock Console -->
+  <rect x="85" y="95" width="910" height="1730" rx="44" fill="url(#bpmBg63)" stroke="#312E81" stroke-width="4"/>
+
+  <!-- Upper Radial 4/4 Bar Clock (120 BPM = 0.5s per beat, 2.0s per full 360-deg bar) -->
+  <g transform="translate(540 720)">
+    <circle r="395" fill="#070514" stroke="#312E81" stroke-width="5"/>
+    <!-- 16th-Note Subdivision Outer Tick Ring -->
+    <circle r="355" fill="none" stroke="#4C1D95" stroke-width="14" stroke-dasharray="6 133.4"/>
+    <circle r="315" fill="none" stroke="#1E1B4B" stroke-width="22"/>
+    <circle r="315" fill="none" stroke="url(#phaseSweep63)" stroke-width="6" stroke-dasharray="1980" stroke-dashoffset="1980">
+      <animate attributeName="stroke-dashoffset" values="1980;0" dur="2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Expanding Downbeat Shockwave Ring (Fires Every 0.5s = 120 BPM) -->
+    <circle r="90" fill="none" stroke="#F43F5E" stroke-width="6" filter="url(#beatGlow63)">
+      <animate attributeName="r" values="90;345" dur="0.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.95;0" dur="0.5s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 4 Quarter-Note Cardinal Phase-Lock Pips (Beat 1, 2, 3, 4) -->
+    <g filter="url(#beatGlow63)">
+      <!-- Beat 1 (Downbeat Top 12 o'clock) -->
+      <circle cx="0" cy="-315" r="24" fill="#F43F5E">
+        <animate attributeName="r" values="30;18;18;18;30" keyTimes="0;0.15;0.5;0.95;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Beat 2 (3 o'clock) -->
+      <circle cx="315" cy="0" r="20" fill="#A855F7">
+        <animate attributeName="r" values="16;28;16;16;16" keyTimes="0;0.25;0.4;0.8;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Beat 3 (6 o'clock) -->
+      <circle cx="0" cy="315" r="20" fill="#38BDF8">
+        <animate attributeName="r" values="16;16;28;16;16" keyTimes="0;0.45;0.5;0.65;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Beat 4 (9 o'clock) -->
+      <circle cx="-315" cy="0" r="20" fill="#22D3EE">
+        <animate attributeName="r" values="16;16;16;28;16" keyTimes="0;0.7;0.74;0.75;0.92" dur="2s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Continuous 120BPM Bar-Phase Sweep Hand (2.0s Revolution) -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2s" repeatCount="indefinite"/>
+      <line x1="0" y1="35" x2="0" y2="-335" stroke="#F8FAFC" stroke-width="7" stroke-linecap="round" filter="url(#beatGlow63)"/>
+      <circle cx="0" cy="-315" r="12" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Core Tempo Pulse Hub -->
+    <circle r="76" fill="#1E1B4B" stroke="#F43F5E" stroke-width="6">
+      <animate attributeName="r" values="84;70;84" dur="0.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="28" fill="#F43F5E" filter="url(#beatGlow63)">
+      <animate attributeName="opacity" values="1;0.45;1" dur="0.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Lower Section: 16-Step Linear Sequencer Beatgrid Matrix -->
+  <g transform="translate(155 1295)">
+    <rect x="0" y="0" width="770" height="390" rx="28" fill="#070514" stroke="#312E81" stroke-width="3.5"/>
+    <!-- 4-Beat Sequencer Columns -->
+    <g>
+      <rect x="44" y="68" width="150" height="254" rx="16" fill="#F43F5E" opacity="0.24" stroke="#F43F5E" stroke-width="3">
+        <animate attributeName="opacity" values="0.9;0.2;0.2;0.2" keyTimes="0;0.25;0.5;1" dur="2s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="220" y="68" width="150" height="254" rx="16" fill="#A855F7" opacity="0.24" stroke="#A855F7" stroke-width="3">
+        <animate attributeName="opacity" values="0.2;0.9;0.2;0.2" keyTimes="0;0.25;0.5;1" dur="2s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="396" y="68" width="150" height="254" rx="16" fill="#38BDF8" opacity="0.24" stroke="#38BDF8" stroke-width="3">
+        <animate attributeName="opacity" values="0.2;0.2;0.9;0.2" keyTimes="0;0.49;0.5;0.75" dur="2s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="572" y="68" width="150" height="254" rx="16" fill="#22D3EE" opacity="0.24" stroke="#22D3EE" stroke-width="3">
+        <animate attributeName="opacity" values="0.2;0.2;0.2;0.9" keyTimes="0;0.5;0.74;0.75" dur="2s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <!-- Sync Playhead Sweeping Left-to-Right in Exact 2.0s Bar Cycle -->
+    <line x1="44" y1="36" x2="44" y2="354" stroke="#FFFFFF" stroke-width="6" filter="url(#beatGlow63)">
+      <animate attributeName="x1" values="44;722" dur="2s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="44;722" dur="2s" repeatCount="indefinite"/>
+    </line>
+  </g>
+</svg>

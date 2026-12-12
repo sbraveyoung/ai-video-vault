@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Supply-Chain 4-Node Logistics Pulse Diagram (16x9)</title>
+  <defs>
+    <linearGradient id="netBg55" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1220" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#040812" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="spineGrad55" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="35%" stop-color="#0EA5E9"/>
+      <stop offset="70%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="pulseGlow55" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Network Telemetry Console -->
+  <rect x="65" y="70" width="1790" height="940" rx="36" fill="url(#netBg55)" stroke="#1E3A5F" stroke-width="4"/>
+
+  <!-- Subtle Orthogonal Routing Grid -->
+  <g stroke="#1E293B" stroke-width="1.5" opacity="0.55">
+    <path d="M120 260 H1800 M120 510 H1800 M120 760 H1800"/>
+    <path d="M295 140 V920 M735 140 V920 M1185 140 V920 M1625 140 V920"/>
+  </g>
+
+  <!-- Primary Forward Freight Spine & Return Telemetry Bypass Arc -->
+  <path d="M295 510 H1625" fill="none" stroke="url(#spineGrad55)" stroke-width="10" stroke-linecap="round" opacity="0.45"/>
+  <path d="M295 510 H1625" fill="none" stroke="#E0F2FE" stroke-width="3.5" stroke-dasharray="24 20">
+    <animate attributeName="stroke-dashoffset" from="88" to="0" dur="1.5s" repeatCount="indefinite"/>
+  </path>
+  <path d="M1625 415 C1400 220 520 220 295 415" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="14 14" opacity="0.6">
+    <animate attributeName="stroke-dashoffset" from="0" to="56" dur="2.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- 4 Geometric Logistics Hub Nodes -->
+  <!-- Node 1: Origin Manufacturing Plant -->
+  <g transform="translate(295 510)">
+    <circle r="118" fill="none" stroke="#10B981" stroke-width="3" opacity="0.35">
+      <animate attributeName="r" values="105;138;105" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.65;0.1;0.65" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="94" fill="#064E3B" stroke="#34D399" stroke-width="5"/>
+    <!-- Pure Geometric Factory Sawtooth Icon -->
+    <polygon points="-44,32 -44,-14 -16,6 -16,-14 14,6 14,-28 44,-28 44,32" fill="#A7F3D0"/>
+    <!-- Throughput Meter Bar Below -->
+    <rect x="-78" y="155" width="156" height="20" rx="10" fill="#1E293B"/>
+    <rect x="-78" y="155" width="110" height="20" rx="10" fill="#10B981">
+      <animate attributeName="width" values="92;142;92" dur="3.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Node 2: Port Container Consolidation Hub -->
+  <g transform="translate(735 510)">
+    <circle r="118" fill="none" stroke="#0EA5E9" stroke-width="3" opacity="0.35">
+      <animate attributeName="r" values="105;138;105" begin="0.8s" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.65;0.1;0.65" begin="0.8s" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="94" fill="#0C4A6E" stroke="#38BDF8" stroke-width="5"/>
+    <!-- Geometric Stacked Containers Icon -->
+    <rect x="-46" y="4" width="42" height="28" rx="4" fill="#BAE6FD"/>
+    <rect x="4" y="4" width="42" height="28" rx="4" fill="#7DD3FC"/>
+    <rect x="-22" y="-30" width="44" height="28" rx="4" fill="#E0F2FE"/>
+    <rect x="-78" y="155" width="156" height="20" rx="10" fill="#1E293B"/>
+    <rect x="-78" y="155" width="124" height="20" rx="10" fill="#0EA5E9">
+      <animate attributeName="width" values="104;148;104" begin="0.8s" dur="3.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Node 3: Regional Automated Sorting Matrix -->
+  <g transform="translate(1185 510)">
+    <circle r="118" fill="none" stroke="#6366F1" stroke-width="3" opacity="0.35">
+      <animate attributeName="r" values="105;138;105" begin="1.6s" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.65;0.1;0.65" begin="1.6s" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="94" fill="#312E81" stroke="#818CF8" stroke-width="5"/>
+    <!-- Geometric 2x2 Sorting Grid Icon -->
+    <rect x="-38" y="-38" width="32" height="32" rx="6" fill="#C7D2FE"/>
+    <rect x="6" y="-38" width="32" height="32" rx="6" fill="#A5B4FC"/>
+    <rect x="-38" y="6" width="32" height="32" rx="6" fill="#A5B4FC"/>
+    <rect x="6" y="6" width="32" height="32" rx="6" fill="#E0E7FF"/>
+    <rect x="-78" y="155" width="156" height="20" rx="10" fill="#1E293B"/>
+    <rect x="-78" y="155" width="132" height="20" rx="10" fill="#6366F1">
+      <animate attributeName="width" values="98;150;98" begin="1.6s" dur="3.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Node 4: Last-Mile Delivery Fulfilment Terminal -->
+  <g transform="translate(1625 510)">
+    <circle r="118" fill="none" stroke="#F59E0B" stroke-width="3" opacity="0.35">
+      <animate attributeName="r" values="105;138;105" begin="2.4s" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.65;0.1;0.65" begin="2.4s" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="94" fill="#78350F" stroke="#FBBF24" stroke-width="5"/>
+    <!-- Geometric Isometric Cube Parcel Icon -->
+    <polygon points="0,-44 40,-20 0,4 -40,-20" fill="#FEF3C7"/>
+    <polygon points="-40,-20 0,4 0,46 -40,22" fill="#FCD34D"/>
+    <polygon points="40,-20 0,4 0,46 40,22" fill="#F59E0B"/>
+    <rect x="-78" y="155" width="156" height="20" rx="10" fill="#1E293B"/>
+    <rect x="-78" y="155" width="118" height="20" rx="10" fill="#F59E0B">
+      <animate attributeName="width" values="110;154;110" begin="2.4s" dur="3.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Moving Freight Pulses & Return Data Sync Packet -->
+  <g filter="url(#pulseGlow55)">
+    <circle r="14" fill="#34D399"><animateMotion path="M295 510 L735 510 L1185 510 L1625 510" dur="3.6s" repeatCount="indefinite"/></circle>
+    <circle r="12" fill="#38BDF8"><animateMotion path="M295 510 L735 510 L1185 510 L1625 510" begin="1.2s" dur="3.6s" repeatCount="indefinite"/></circle>
+    <circle r="12" fill="#FBBF24"><animateMotion path="M295 510 L735 510 L1185 510 L1625 510" begin="2.4s" dur="3.6s" repeatCount="indefinite"/></circle>
+    <circle r="10" fill="#7DD3FC"><animateMotion path="M1625 415 C1400 220 520 220 295 415" dur="3.6s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- Bottom Aggregate Throughput Timeline Wave -->
+  <path d="M165 865 Q385 815 605 860 T1045 845 T1485 865 T1755 835" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" opacity="0.8">
+    <animate attributeName="d" values="M165 865 Q385 815 605 860 T1045 845 T1485 865 T1755 835;M165 845 Q385 885 605 835 T1045 875 T1485 835 T1755 860;M165 865 Q385 815 605 860 T1045 845 T1485 865 T1755 835" dur="4s" repeatCount="indefinite"/>
+  </path>
+</svg>

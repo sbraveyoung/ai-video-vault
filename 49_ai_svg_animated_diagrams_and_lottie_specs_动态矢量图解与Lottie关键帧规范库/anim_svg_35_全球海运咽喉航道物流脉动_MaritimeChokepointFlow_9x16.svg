@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Global Maritime Trade Chokepoint Shipping-Lane Flow (9x16)</title>
+  <defs>
+    <linearGradient id="oceanBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#042F2E" stop-opacity="0.93"/>
+      <stop offset="50%" stop-color="#0C4A6E" stop-opacity="0.94"/>
+      <stop offset="100%" stop-color="#082F49" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="landGeo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="laneGold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="laneCyan" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <filter id="navGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Main Vertical Nautical Chart Frame -->
+  <rect x="85" y="90" width="910" height="1740" rx="42" fill="url(#oceanBg)" stroke="#0284C7" stroke-width="4"/>
+  <!-- Latitude / Longitude Nautical Grid -->
+  <g stroke="#38BDF8" stroke-width="1.2" opacity="0.2">
+    <path d="M120 320 H960 M120 560 H960 M120 800 H960 M120 1040 H960 M120 1280 H960 M120 1520 H960"/>
+    <path d="M270 120 V1800 M450 120 V1800 M630 120 V1800 M810 120 V1800"/>
+  </g>
+
+  <!-- Bathymetric Shelf Contours -->
+  <g fill="none" stroke="#22D3EE" stroke-width="2" opacity="0.25">
+    <path d="M100 500 Q340 620 430 920 Q340 1210 100 1350"/>
+    <path d="M980 480 Q740 620 650 920 Q740 1220 980 1360"/>
+  </g>
+
+  <!-- Geometric Abstract Peninsula Landmasses Framing the Chokepoint Strait -->
+  <path d="M88 450 L270 500 L395 690 L442 865 L442 985 L370 1160 L235 1310 L88 1365 Z" fill="url(#landGeo)" stroke="#475569" stroke-width="4"/>
+  <path d="M106 500 L245 540 L355 710 L396 870 L396 978 L330 1130 L215 1265 L106 1310" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="8 8"/>
+
+  <path d="M992 430 L805 495 L685 690 L638 865 L638 985 L712 1170 L840 1320 L992 1380 Z" fill="url(#landGeo)" stroke="#475569" stroke-width="4"/>
+  <path d="M974 480 L830 535 L725 710 L682 870 L682 978 L750 1140 L860 1275 L974 1325" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="8 8"/>
+
+  <!-- Chokepoint Sonar Bottleneck Radar Ring -->
+  <g transform="translate(540 925)">
+    <circle r="115" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="14 10" opacity="0.75">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="48" fill="none" stroke="#F59E0B" stroke-width="3">
+      <animate attributeName="r" values="40;165" dur="3.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.9;0" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="48" fill="none" stroke="#38BDF8" stroke-width="2.5">
+      <animate attributeName="r" values="40;165" begin="1.8s" dur="3.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.8;0" begin="1.8s" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Strait Gate Markers -->
+    <rect x="-102" y="-12" width="16" height="24" rx="4" fill="#EF4444" filter="url(#navGlow)">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="1.6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="86" y="-12" width="16" height="24" rx="4" fill="#EF4444" filter="url(#navGlow)">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="1.6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Shipping Lane Corridor Paths (Southbound Gold & Northbound Cyan) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M270 185 C390 430 508 690 508 925 C508 1170 390 1420 265 1625" stroke="url(#laneGold)" stroke-width="6" stroke-dasharray="18 16" opacity="0.78">
+      <animate attributeName="stroke-dashoffset" values="340;0" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M510 185 C512 430 526 690 526 925 C526 1170 500 1420 495 1625" stroke="url(#laneGold)" stroke-width="4" stroke-dasharray="12 16" opacity="0.58">
+      <animate attributeName="stroke-dashoffset" values="280;0" dur="3.5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M815 1625 C695 1410 572 1170 572 925 C572 690 695 430 810 185" stroke="url(#laneCyan)" stroke-width="6" stroke-dasharray="18 16" opacity="0.78">
+      <animate attributeName="stroke-dashoffset" values="340;0" dur="4.2s" repeatCount="indefinite"/>
+    </path>
+    <path d="M595 1625 C588 1410 554 1170 554 925 C554 690 580 430 585 185" stroke="url(#laneCyan)" stroke-width="4" stroke-dasharray="12 16" opacity="0.58">
+      <animate attributeName="stroke-dashoffset" values="280;0" dur="3.7s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Animated Geometric Container Vessels Gliding Through Chokepoint -->
+  <g filter="url(#navGlow)">
+    <polygon points="18,0 -14,-10 -8,0 -14,10" fill="#FDE047" stroke="#78350F" stroke-width="2">
+      <animateMotion path="M270 185 C390 430 508 690 508 925 C508 1170 390 1420 265 1625" dur="7s" repeatCount="indefinite" rotate="auto"/>
+    </polygon>
+    <polygon points="16,0 -12,-9 -7,0 -12,9" fill="#F59E0B" stroke="#78350F" stroke-width="2">
+      <animateMotion path="M270 185 C390 430 508 690 508 925 C508 1170 390 1420 265 1625" begin="3.5s" dur="7s" repeatCount="indefinite" rotate="auto"/>
+    </polygon>
+    <polygon points="15,0 -12,-8 -7,0 -12,8" fill="#FBBF24">
+      <animateMotion path="M510 185 C512 430 526 690 526 925 C526 1170 500 1420 495 1625" begin="1.4s" dur="6.2s" repeatCount="indefinite" rotate="auto"/>
+    </polygon>
+    <polygon points="18,0 -14,-10 -8,0 -14,10" fill="#67E8F9" stroke="#0C4A6E" stroke-width="2">
+      <animateMotion path="M815 1625 C695 1410 572 1170 572 925 C572 690 695 430 810 185" dur="7.2s" repeatCount="indefinite" rotate="auto"/>
+    </polygon>
+    <polygon points="16,0 -12,-9 -7,0 -12,9" fill="#38BDF8" stroke="#0C4A6E" stroke-width="2">
+      <animateMotion path="M815 1625 C695 1410 572 1170 572 925 C572 690 695 430 810 185" begin="3.6s" dur="7.2s" repeatCount="indefinite" rotate="auto"/>
+    </polygon>
+    <polygon points="15,0 -12,-8 -7,0 -12,8" fill="#A5F3FC">
+      <animateMotion path="M595 1625 C588 1410 554 1170 554 925 C554 690 580 430 585 185" begin="2.1s" dur="6.4s" repeatCount="indefinite" rotate="auto"/>
+    </polygon>
+  </g>
+
+  <!-- Port Hub Beacon Nodes (4 Corners of Trade Basins) -->
+  <g>
+    <g transform="translate(270 185)"><circle r="22" fill="#0F172A" stroke="#FDE047" stroke-width="4"/><circle r="8" fill="#FDE047"/></g>
+    <g transform="translate(810 185)"><circle r="22" fill="#0F172A" stroke="#38BDF8" stroke-width="4"/><circle r="8" fill="#38BDF8"/></g>
+    <g transform="translate(265 1625)"><circle r="22" fill="#0F172A" stroke="#F59E0B" stroke-width="4"/><circle r="8" fill="#F59E0B"/></g>
+    <g transform="translate(815 1625)"><circle r="22" fill="#0F172A" stroke="#22D3EE" stroke-width="4"/><circle r="8" fill="#22D3EE"/></g>
+  </g>
+
+  <!-- Bottom Throughput & Congestion Telemetry Bar -->
+  <g transform="translate(540 1735)">
+    <rect x="-360" y="-42" width="720" height="84" rx="22" fill="#020617" fill-opacity="0.92" stroke="#0284C7" stroke-width="3"/>
+    <!-- Northbound / Southbound Flow Meters -->
+    <rect x="-320" y="-20" width="290" height="14" rx="7" fill="#1E293B"/>
+    <rect x="-320" y="-20" width="120" height="14" rx="7" fill="#F59E0B">
+      <animate attributeName="width" values="120;275;190;260;120" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="-320" y="8" width="290" height="14" rx="7" fill="#1E293B"/>
+    <rect x="-320" y="8" width="160" height="14" rx="7" fill="#22D3EE">
+      <animate attributeName="width" values="160;280;140;250;160" dur="5.5s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Compass Rose Mini-Dial -->
+    <g transform="translate(285 0)">
+      <circle r="28" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+      <polygon points="0,-22 7,0 0,22 -7,0" fill="#F59E0B">
+        <animateTransform attributeName="transform" type="rotate" values="-18;18;-18" dur="5s" repeatCount="indefinite"/>
+      </polygon>
+    </g>
+  </g>
+</svg>

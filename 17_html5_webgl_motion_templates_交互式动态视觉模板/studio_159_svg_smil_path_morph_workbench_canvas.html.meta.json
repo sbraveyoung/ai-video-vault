@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_159",
+  "file_name": "studio_159_svg_smil_path_morph_workbench_canvas.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_159_svg_smil_path_morph_workbench_canvas.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas2d_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线矢量 SVG SMIL 路径变形与虚线描边工坊《Studio 159 · 矢量 SVG SMIL 路径变形与虚线描边工坊》：锁定 48 顶点等拓扑采样实现六边形/圆环/菱形/三叶结与星芒/谐波/几何玫瑰之间的平滑形态插值，叠加多层缩放渐变描边与 stroke-dasharray 动态行进，一键导出 49_ 兼容的零脚本原生 SMIL <animate> 动态 SVG、PNG 与 60fps WebM。",
+  "summary_en": "Zero-CDN offline animated SVG SMIL path-morphing and stroke-dasharray workbench (Studio 159): 48-vertex locked topology morphing between geometric primitives, multi-ring gradient strokes, animated stroke-dashoffset marching, exporting 49_-compatible standalone zero-JS SMIL <animate> SVG, PNG, and 60fps WebM.",
+  "ai_director_notes_zh": "导出的动态 SVG 仅依赖标准 W3C SMIL <animate> 标签，无需任何外部 JS 即可在浏览器或现代设计管线中循环播放，亦可直接录制 WebM 叠入视频。",
+  "when_to_use_zh": "科技科普图解、品牌几何图标动效、UI 微交互演示或 49_ 动态矢量图解库扩展需要无损路径变形与流光虚线描边资产时使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出对应媒体/规范文件，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["几何极简", "矢量流畅", "未来科技"],
+  "scene_tags": ["SVG路径变形", "虚线流光描边", "动态矢量图标"],
+  "genre_fit": ["科技科普", "UI产品宣传", "品牌视觉包装"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_159_svg_smil_path_morph_workbench_canvas.html' locally to export 49_-compatible standalone SMIL animated SVG or 60fps WebM."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12541,
+    "line_count": 182,
+    "html_title": "Studio 159 · 矢量 SVG SMIL 路径变形与虚线描边工坊 (49_ 兼容 SVG/WebM) · Animated SVG SMIL Path-Morph Workbench",
+    "render_engine": "Canvas2D + SMIL SVG Export",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 8,
+    "sample_buttons": ["⏸ 暂停循环", "⬇ 导出动态 SMIL SVG", "⬇ PNG", "● 录制 WebM", "六边形→星芒脉冲", "盾徽→谐波环"],
+    "export_capabilities": ["Standalone SMIL Animated SVG (49_-Compatible)", "60fps Seamless Loop WebM", "Vector Preview PNG"]
+  }
+}

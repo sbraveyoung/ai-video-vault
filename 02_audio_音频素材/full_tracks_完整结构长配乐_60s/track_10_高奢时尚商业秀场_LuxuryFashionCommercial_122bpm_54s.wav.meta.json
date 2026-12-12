@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "02_track_10_wav",
+  "file_name": "track_10_高奢时尚商业秀场_LuxuryFashionCommercial_122bpm_54s.wav",
+  "relative_path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_10_高奢时尚商业秀场_LuxuryFashionCommercial_122bpm_54s.wav",
+  "category": "02_audio_音频素材",
+  "subcategory": "full_tracks_完整结构长配乐_60s",
+  "asset_type": "audio_score_60s",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "60s 级五段完整结构纯音乐配乐「高奢时尚商业秀场·LuxuryFashionCommercial」（无损母带 WAV，54.0s，122 BPM，每小节 1.9672s），实测响度 RMS -17.5 dBFS / 峰值 -1.5 dBFS，能量峰值位于 35.43s；含 Intro(0.0-7.87s)/Groove/Breakdown/Climax(35.41-49.18s)/Outro 完整起承转合。",
+  "summary_en": "Full 5-section instrumental score (Luxury Fashion Commercial, WAV, 54.0s, 122 BPM, bar 1.9672s); measured RMS -17.5 dBFS, peak -1.5 dBFS at 35.43s, no vocals.",
+  "ai_director_notes_zh": "四轨混音归入配乐总线（推荐增益 -20.0 dB）：将剧情开场钩子对齐 Intro，叙事铺陈落入 Groove，对话反转对齐 Breakdown(23.61s)，情绪爆发或爽点落入 Climax(35.41s)，人声对白出现时使用侧链压缩闪避 4-6 dB。",
+  "when_to_use_zh": "单集 45-60 秒 AI 短剧整集一轨到底配乐、中视频叙事起承转合、高能预告片完整情绪曲线铺底。",
+  "avoid_when_zh": "非无缝循环素材，请勿直接粗暴首尾循环（如需延展请在 Outro 前交叉淡化）；对白密集段落切勿高于 -18 dB 掩盖人声清晰度。",
+  "avoid_tags": ["avoid_looping_as_bed"],
+  "narrative_role": "score_60s",
+  "mood_tags": ["音画同步", "四轨标准", "即插即用"],
+  "scene_tags": ["full", "后期混音", "情绪渲染"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "episode_narrative_60s"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "audio_bus",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -20.0,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i video.mp4 -i '02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_10_高奢时尚商业秀场_LuxuryFashionCommercial_122bpm_54s.wav' -filter_complex \"[1:a]volume=-20.0dB,afade=t=in:st=0:d=0.4,afade=t=out:st=52.5:d=1.5[bgm];[0:a][bgm]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map 0:v -map '[aout]' -c:v copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 10368044,
+    "duration_sec": 54.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "audio_codec": "pcm_s16le",
+    "rms_db": -17.5,
+    "peak_db": -1.5,
+    "sync_peak_sec": 35.43,
+    "bpm": 122,
+    "bar_duration_sec": 1.9672,
+    "section_cues_sec": {
+      "intro": [0.0, 7.87],
+      "groove": [7.87, 23.61],
+      "breakdown": [23.61, 35.41],
+      "climax": [35.41, 49.18],
+      "outro": [49.18, 54.0]
+    },
+    "companion_audio_path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_10_高奢时尚商业秀场_LuxuryFashionCommercial_122bpm_54s.mp3"
+  }
+}

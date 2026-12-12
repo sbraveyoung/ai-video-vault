@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_35",
+  "file_name": "ffpreset_35_slowmo_optical_frame_blend_dream.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_35_slowmo_optical_frame_blend_dream.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「慢动作光流帧融合梦境」（ffpreset_35_slowmo_optical_frame_blend_dream.sh）：2 倍时间拉伸配合连续帧均值融合（tblend=average）与轻柔高光雾晕，并自动检测音轨同步施加 atempo 减速。 用法：`./ffpreset_35_slowmo_optical_frame_blend_dream.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Slow-Motion Optical Frame-Blend Dream' (ffpreset_35_slowmo_optical_frame_blend_dream.sh): Half-speed dreamy slow-motion using 2x PTS stretch, successive tblend averaging, subtle highlight veil, and automatic audio atempo sync. Usage: ./ffpreset_35_slowmo_optical_frame_blend_dream.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, setpts, fps, tblend, format, split, curves, gblur, blend, atempo），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, FFPROBE_BIN, SLOW_FACTOR, OUT_FPS, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「慢动作光流帧融合梦境」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["诗意慢镜", "梦境叠影", "命令行滤镜", "抒情氛围"],
+  "scene_tags": ["情绪高光慢镜", "雨滴烟雾", "回忆慢放", "慢动作", "帧融合", "tblend", "梦境慢放", "slow-motion", "frame-blend", "dreamy"],
+  "genre_fit": ["微电影", "情感短片", "文艺MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_35_slowmo_optical_frame_blend_dream.sh' input.mp4 output.mp4  # ./ffpreset_35_slowmo_optical_frame_blend_dream.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2354,
+    "line_count": 54,
+    "description": "Slow-Motion Optical Frame-Blend Dream (慢动作光流帧融合梦境)",
+    "cli_usage": "./ffpreset_35_slowmo_optical_frame_blend_dream.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "FFPROBE_BIN", "SLOW_FACTOR", "OUT_FPS", "CRF"],
+    "ffmpeg_filters": ["scale", "setpts", "fps", "tblend", "format", "split", "curves", "gblur", "blend", "atempo"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

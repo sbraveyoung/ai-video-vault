@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_93_steel_vault_heist_trailer_16x9",
+  "title_zh": "精钢金库盗宝预告（16:9）",
+  "title_en": "Steel Vault Heist Trailer (16:9)",
+  "genre": "heist_thriller_16x9",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「精钢金库盗宝预告（16:9）」（16:9，约 14.68s），联动 20 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Steel Vault Heist Trailer (16:9)' (16:9, ~14.68s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_116_银行金库冷钢硬核调_BankVaultColdSteel.cube",
+    "intensity": 0.6
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_04_黑金机械虹膜金库解锁_GoldenVaultIris_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_30_横屏鎏金虹膜金库锁合闪切套件_GoldIrisVaultLock_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_181_重型精钢银行金库大门空镜_16x9_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_04_拉丝钢金库机械快门_BrushedSteelVaultShutter_16x9.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_15_vintage_marble_bank_hall_16x9_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_18_旋转菱形光圈展开遮罩_RotatingDiamondAperture_16x9_4s.mp4",
+        "duration": 0.9
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_28_antique_brass_padlock_chain_16x9.png",
+      "duration": 3.0,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_16_横屏预告黑场三连重击边框_TrailerTriplePulse_16x9_4s.mp4",
+      "duration": 3.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_05_纪录片极简REC取景边框_DocumentaryRECBorder_16x9.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.68,
+      "opacity": 0.8,
+      "loop": true
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_22_机械金库密码轮解密环_VaultDecryptionWheel_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 3.2,
+      "end": 7.2,
+      "opacity": 0.55
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_18_科技渐变动态折角标_TechGradientCornerTag_16x9.webm",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.4,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_08_卷宗物证框印章定格动效_CaseFileStampFrame_16x9.webm",
+      "mode": "auto",
+      "start": 7.4,
+      "end": 11.4,
+      "opacity": 0.95
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_10_高感电影彩色乳剂噪点颗粒_HighISOChromaGrain_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.68,
+      "opacity": 0.2,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_16_史诗大片预告人声槽混音_EpicTrailerVoiceBed_60s.wav",
+      "gain_db": -1.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_25_动作预告重踏_ActionTrailer_140bpm_low_subkick.wav",
+      "gain_db": -7.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_18_bank_vault_steel_door_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_10_金库钢轮旋钮卡扣_VaultSteelWheelSpinLatch.wav",
+        "at": 3.4,
+        "align_peak": false,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_79_银行金库液压锁解锁_BankVaultHydraulicDisengage.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_28_金属巨门轰鸣撞击_MetallicTitanBoom_3p5s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_08_厚重黄铜挂锁扣合_HeavyBrassPadlockSnap.wav",
+        "at": 11.0,
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_17_戏剧金库重门闭合余震_DramaticVaultSlamResonantResolve.wav",
+        "at": 13.38,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_17_影评黑底金框章节卡_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.59,
+        "style": "Main",
+        "text": "金库虹膜 · 解锁倒计时"
+      },
+      {
+        "start": 3.94,
+        "end": 7.14,
+        "style": "Main",
+        "text": "精钢大门 · 无人生还"
+      },
+      {
+        "start": 7.49,
+        "end": 10.69,
+        "style": "Main",
+        "text": "大理石银行 · 一场豪赌"
+      },
+      {
+        "start": 11.04,
+        "end": 14.23,
+        "style": "Main",
+        "text": "锁链落地 · 即将上映"
+      }
+    ]
+  }
+}

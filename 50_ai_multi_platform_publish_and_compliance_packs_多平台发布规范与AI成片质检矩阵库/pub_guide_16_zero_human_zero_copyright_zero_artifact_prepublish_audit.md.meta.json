@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_16_md",
+  "file_name": "pub_guide_16_zero_human_zero_copyright_zero_artifact_prepublish_audit.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_16_zero_human_zero_copyright_zero_artifact_prepublish_audit.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零真人/零版权/零生成瑕疵发布前审计清单：侧车 contains_people 自动阻断、人工逐镜审计、素材来源白名单、AI 生成瑕疵抽检项、审计记录模板与一票否决项。",
+  "summary_en": "Zero-human / zero-copyright / zero-artifact pre-publish audit: sidecar auto-block, manual shot audit, asset source whitelist, AI artifact checks, audit record template and hard stops.",
+  "ai_director_notes_zh": "核心章节：1. 三个“零”的定义 / The Three Zeros / 2. A 段：零真人审计 / Zero-Human Audit / A1 自动检查 / 成片侧车标记（若存在 <video>.meta.json） / 素材清单中所有引用路径的侧车标记 / A2 人工审计（逐项打勾）。含具体编码参数表、安全区像素坐标、可直接执行的 FFmpeg/CLI 命令与验收清单，可与同目录 pub_profile_*.json 和 4 个 CLI 配套使用。",
+  "when_to_use_zh": "任何成片发布前的最终合规审计环节使用。",
+  "avoid_when_zh": "本文件为发布规范手册，不含媒体素材；平台规则动态调整，上传前以官方后台实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["全平台交付", "合规审计", "AI短剧"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_16_zero_human_zero_copyright_zero_artifact_prepublish_audit.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6799,
+    "line_count": 126,
+    "char_count": 4128,
+    "heading_count": 16,
+    "title": "Pub Guide 16 — 零真人 / 零版权风险 / 零生成瑕疵 发布前审计清单",
+    "top_headings": [
+      "Pub Guide 16 — 零真人 / 零版权风险 / 零生成瑕疵 发布前审计清单",
+      "Zero-Human / Zero-Copyright / Zero-Artifact Pre-Publish Audit Checklist",
+      "1. 三个“零”的定义 / The Three Zeros",
+      "2. A 段：零真人审计 / Zero-Human Audit",
+      "A1 自动检查",
+      "成片侧车标记（若存在 <video>.meta.json）",
+      "素材清单中所有引用路径的侧车标记",
+      "A2 人工审计（逐项打勾）"
+    ],
+    "table_rows": 21,
+    "code_blocks": 4,
+    "language": "zh-Hans+en"
+  }
+}

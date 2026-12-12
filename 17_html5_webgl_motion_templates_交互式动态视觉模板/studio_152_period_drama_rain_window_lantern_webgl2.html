@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 152 · WebGL2 古风纸窗雨滴摇曳竹影与灯火氛围生成台 · Period Drama Rain Paper Window &amp; Lantern Flicker WebGL2</title>
+<style>
+:root{--bg:#090706;--pn:#16110e;--cd:#100c0a;--ln:#32261e;--tx:#f5ece1;--mt:#a69280;--ac:#f59e0b;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans GB","Songti SC",serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:48px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#231a14;color:var(--tx);border:1px solid #453427;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ac);background:#33251c}
+button.pri{background:linear-gradient(135deg,#b45309,#d97706);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:330px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;font-family:-apple-system,"Hiragino Sans GB",sans-serif}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:11px;color:var(--ac);letter-spacing:.5px;display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pre button{font-size:11px;padding:5px}
+.row{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px;font-family:monospace}
+select,input{width:100%;accent-color:var(--ac)}
+select{background:#1c1410;color:var(--tx);border:1px solid #443326;border-radius:5px;padding:4px 6px;font-size:12px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.vp{flex:1;background:#040302;border:1px solid var(--ln);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#gl{max-width:100%;max-height:100%;border-radius:5px}
+.bar{display:flex;justify-content:space-between;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 152 · WebGL2 古风纸窗雨滴摇曳竹影与灯火氛围生成台</span><span class="tag">宣纸透光 · 窗棂剪影 · 窗外雨丝 · 竹影 · 油灯微光</span></div>
+  <div class="btns">
+    <button id="btnGust" class="pri">💨 触发阵风闪烛</button>
+    <button id="btnPause">⏸ 暂停</button>
+    <button id="btnPng">⬇ PNG</button>
+    <button id="btnWebm" class="ok">● 录制 6s WebM</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>古装与年代氛围预设 <span>PRESETS</span></h3><div class="pre">
+      <button data-p="nightRain">深夜孤灯雨打竹窗</button><button data-p="storm">雷雨夜风吹纸窗</button>
+      <button data-p="warmTea">暖烛茶室小雨</button><button data-p="moonFrost">冷月清霜疏竹影</button>
+    </div></div>
+    <div class="card"><h3>画幅与传统窗棂 <span>LATTICE</span></h3>
+      <div class="row"><label>画幅比例</label><select id="aspect"><option value="1280x720" selected>16:9 横屏 (1280×720)</option><option value="720x1280">9:16 竖屏 (720×1280)</option></select><span>RES</span></div>
+      <div class="row"><label>窗棂花格</label><select id="lattice"><option value="0" selected>经典方格书斋棂</option><option value="1">复古菱花斜交棂</option><option value="2">回字步步锦窗棂</option></select><span>GRID</span></div>
+      <div class="row"><label>窗格密度</label><input id="gridScale" type="range" min="3" max="9" step="1" value="5"><span id="vGr">5</span></div>
+    </div>
+    <div class="card"><h3>灯火雨滴与风竹参数 <span>ATMOSPHERE</span></h3>
+      <div class="row"><label>窗外雨量</label><input id="rainAmt" type="range" min="0" max="1.6" step="0.05" value="1.0"><span id="vRn">1.00</span></div>
+      <div class="row"><label>灯火暖度</label><input id="lantern" type="range" min="0.1" max="1.8" step="0.05" value="1.15"><span id="vLn">1.15</span></div>
+      <div class="row"><label>烛火摇曳</label><input id="flicker" type="range" min="0" max="1.5" step="0.05" value="0.72"><span id="vFl">0.72</span></div>
+      <div class="row"><label>窗外冷月</label><input id="moon" type="range" min="0" max="1.5" step="0.05" value="0.58"><span id="vMn">0.58</span></div>
+      <div class="row"><label>竹影浓淡</label><input id="bamboo" type="range" min="0" max="1.4" step="0.05" value="0.88"><span id="vBm">0.88</span></div>
+      <div class="row"><label>夜风强度</label><input id="wind" type="range" min="0.1" max="2.5" step="0.05" value="0.85"><span id="vWd">0.85</span></div>
+      <div class="row"><label>宣纸纤维</label><input id="paper" type="range" min="0.1" max="1.2" step="0.05" value="0.65"><span id="vPp">0.65</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="gl" width="1280" height="720"></canvas></div>
+    <div class="bar"><span style="color:var(--ac)">38_ PERIOD DRAMA · RICE PAPER SUBSURFACE + RAIN RIVULETS + BAMBOO SHADOW</span><span id="stTxt" style="color:var(--ok)">READY · WebGL2</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('gl'),gl=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:true});
+const PRE={
+  nightRain:{lattice:'0',gridScale:5,rainAmt:1.05,lantern:1.15,flicker:.72,moon:.58,bamboo:.9,wind:.85,paper:.65},
+  storm:{lattice:'1',gridScale:6,rainAmt:1.55,lantern:.85,flicker:1.35,moon:.95,bamboo:1.2,wind:2.1,paper:.75},
+  warmTea:{lattice:'2',gridScale:4,rainAmt:.55,lantern:1.55,flicker:.42,moon:.25,bamboo:.6,wind:.45,paper:.7},
+  moonFrost:{lattice:'0',gridScale:6,rainAmt:.35,lantern:.32,flicker:.25,moon:1.35,bamboo:1.05,wind:.6,paper:.55}
+};
+const VS=`#version 300 es\nin vec2 aPos;out vec2 vUv;void main(){vUv=aPos*.5+.5;gl_Position=vec4(aPos,0.,1.);}`;
+const FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 fragColor;
+uniform vec2 uRes;uniform float uTime,uLat,uGrid,uRain,uLantern,uFlicker,uMoon,uBamboo,uWind,uPaper,uGust;
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float nz(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*nz(p);p*=2.05;a*=.5;}return v;}
+float rainL(vec2 uv,float sc,float t){
+  vec2 st=uv*vec2(sc*1.6,sc*.45);st.y+=t*.38;vec2 id=floor(st),gv=fract(st)-.5;
+  float h=h21(id),ph=t*(1.4+h*1.8)+h*6.28,y=-sin(ph+sin(ph)*.5)*.38,x=(h-.5)*.6+sin(uv.y*12.+h*9.)*.08;
+  float dr=smoothstep(.11,.02,length((gv-vec2(x,y))*vec2(1.,2.3)));
+  float tr=smoothstep(.055,0.,abs(gv.x-x))*smoothstep(y,y+.48,gv.y)*smoothstep(.5,y+.02,gv.y)*.55;
+  return max(dr,tr);
+}
+float latMask(vec2 p,float g,float md){
+  vec2 q=p*g,f=abs(fract(q)-.5);float m=smoothstep(.055,.07,min(f.x,f.y));
+  if(md>.5&&md<1.5){vec2 fd=abs(fract(vec2(q.x+q.y,q.x-q.y)*.707)-.5);m*=smoothstep(.042,.058,min(fd.x,fd.y));}
+  else if(md>=1.5){vec2 c=abs(fract(q)-.5);m*=smoothstep(.03,.045,abs(max(abs(c.x-.25),abs(c.y-.25))-.14));}
+  return m*smoothstep(.04,.06,vUv.x)*smoothstep(.04,.06,1.-vUv.x)*smoothstep(.05,.07,vUv.y)*smoothstep(.05,.07,1.-vUv.y);
+}
+float bamSh(vec2 p,float t,float wd){
+  float sh=0.;
+  for(int i=0;i<3;i++){
+    float fi=float(i),bx=-.38+fi*.36,sw=sin(t*(1.1+fi*.35)*wd+p.y*2.2+fi)*.07*(p.y+.6)*(.7+uGust);
+    sh=max(sh,smoothstep(.028,.008,abs(p.x-bx-sw))*.72);
+    for(int j=0;j<4;j++){
+      float fj=float(j),ly=-.32+fj*.24+fi*.05,sd=(mod(fi+fj,2.)>.5)?1.:-1.,a=sd*(.45+.25*sin(t*1.9*wd+fj*2.1+fi));
+      vec2 rl=mat2(cos(a),-sin(a),sin(a),cos(a))*(p-vec2(bx+sw+sd*.11,ly));
+      sh=max(sh,smoothstep(.16,.02,length(rl*vec2(.85,4.6)))*.65);
+    }
+  }
+  return sh;
+}
+void main(){
+  float ar=uRes.x/uRes.y;vec2 p=(vUv-.5)*vec2(ar,1.);
+  float pg=mix(1.,.78+.32*(fbm(vUv*vec2(26.,18.))+.45*fbm(vUv*vec2(85.,60.))),uPaper);
+  float wet=clamp((rainL(vUv,10.,uTime*1.1)+rainL(vUv+vec2(.37,.19),17.,uTime*1.45)*.75)*uRain,0.,1.5);
+  float flk=1.+uFlicker*(.14*sin(uTime*7.3)+.09*sin(uTime*17.1)+.06*cos(uTime*29.)+.28*uGust);
+  float wg=exp(-length((p-vec2(.18*sin(uTime*.35),-.22))*vec2(.82,1.1))*1.65)*uLantern*flk;
+  vec3 mCol=vec3(.24,.38,.58)*uMoon*(smoothstep(-.6,.7,p.y)*.75+.25)*(1.+uGust*1.4);
+  vec3 lCol=vec3(1.,.56,.2)*wg;
+  float bm=bamSh(p,uTime,uWind)*uBamboo;
+  vec3 pane=(mCol*(1.-bm*.72)+lCol*(1.-bm*.28))*pg;
+  pane=mix(pane,pane*1.38+vec3(.12,.18,.26)*uMoon,clamp(wet*.55,0.,.75));
+  vec3 col=mix(vec3(.055,.036,.024)*(.7+.5*wg),pane,latMask(p,uGrid,uLat));
+  col*=mix(1.,.62,smoothstep(.45,1.25,length(p)));col=col/(1.+col*.32);
+  fragColor=vec4(clamp(col,0.,1.),1.);
+}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const aL=gl.getAttribLocation(pr,'aPos');gl.enableVertexAttribArray(aL);gl.vertexAttribPointer(aL,2,gl.FLOAT,false,0,0);
+const U={};['uRes','uTime','uLat','uGrid','uRain','uLantern','uFlicker','uMoon','uBamboo','uWind','uPaper','uGust'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+let paused=false,simT=0,lastTs=0,gust=0;
+function sync(){
+  $('vGr').textContent=$('gridScale').value;$('vRn').textContent=(+$('rainAmt').value).toFixed(2);
+  $('vLn').textContent=(+$('lantern').value).toFixed(2);$('vFl').textContent=(+$('flicker').value).toFixed(2);
+  $('vMn').textContent=(+$('moon').value).toFixed(2);$('vBm').textContent=(+$('bamboo').value).toFixed(2);
+  $('vWd').textContent=(+$('wind').value).toFixed(2);$('vPp').textContent=(+$('paper').value).toFixed(2);
+}
+function render(ts){
+  if(!lastTs)lastTs=ts;const dt=Math.min(.05,(ts-lastTs)/1000);lastTs=ts;
+  if(!paused)simT+=dt;gust=Math.max(0,gust-dt*1.35);
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform1f(U.uTime,simT);gl.uniform1f(U.uLat,+$('lattice').value);
+  gl.uniform1f(U.uGrid,+$('gridScale').value);gl.uniform1f(U.uRain,+$('rainAmt').value);
+  gl.uniform1f(U.uLantern,+$('lantern').value);gl.uniform1f(U.uFlicker,+$('flicker').value);
+  gl.uniform1f(U.uMoon,+$('moon').value);gl.uniform1f(U.uBamboo,+$('bamboo').value);
+  gl.uniform1f(U.uWind,+$('wind').value);gl.uniform1f(U.uPaper,+$('paper').value);gl.uniform1f(U.uGust,gust);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(render);
+}
+$('aspect').onchange=()=>{const[w,h]=$('aspect').value.split('x').map(Number);cv.width=w;cv.height=h;};
+$('btnGust').onclick=()=>{gust=1;$('stTxt').textContent='💨 GUST PULSE TRIGGERED';};
+$('btnPause').onclick=()=>{paused=!paused;$('btnPause').textContent=paused?'▶ 继续':'⏸ 暂停';};
+$('btnPng').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='studio_152_rain_paper_window.png';a.click();$('stTxt').textContent='✓ PNG EXPORTED';});
+$('btnWebm').onclick=()=>{
+  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:8000000}),ch=[];
+  rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:mime}));a.download='studio_152_rain_window_6s.webm';a.click();$('stTxt').textContent='✓ 6S WEBM EXPORTED';};
+  $('stTxt').textContent='● RECORDING 6.0s @30fps...';rec.start();setTimeout(()=>rec.stop(),6050);
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);sync();});
+['lattice','gridScale','rainAmt','lantern','flicker','moon','bamboo','wind','paper'].forEach(id=>$(id).addEventListener('input',sync));
+sync();requestAnimationFrame(render);
+</script>
+</body>
+</html>

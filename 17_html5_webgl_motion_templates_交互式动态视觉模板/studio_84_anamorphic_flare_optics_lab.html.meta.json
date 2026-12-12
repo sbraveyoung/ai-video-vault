@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_84",
+  "file_name": "studio_84_anamorphic_flare_optics_lab.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_84_anamorphic_flare_optics_lab.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_webgl_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 交互式视觉工作室《Studio 84 · WebGL2 变形宽银幕眩光光学实验室 · Anamorphic Flare Lab》：WebGL2 变形宽银幕拉丝眩光、棱镜色散与六边形光圈散景光学实验室，直出纯黑底滤色 WebM/PNG 叠层。",
+  "summary_en": "Zero-CDN offline WebGL2 interactive studio (Studio 84 · WebGL2 变形宽银幕眩光光学实验室 · Anamorphic Flare Lab): WebGL2 real-time anamorphic lens streak, chromatic dispersion and hexagonal bokeh aperture lab exporting screen-blend WebM and PNG.",
+  "ai_director_notes_zh": "内置 7 个调参控件与 6 个操作按钮（如：科幻青蓝拉丝, 电影琥珀暖光, 霓虹紫红棱镜, 自动扫光: 开, 导出 PNG, 录制黑底 WebM），支持 WebM Video (MediaRecorder), PNG Snapshot。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 84 · WebGL2 变形宽银幕眩光光学实验室 · Anamorphic Flare Lab」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["电影质感", "科幻光效", "零CDN离线"],
+  "scene_tags": ["变形宽银幕眩光", "光学转场", "滤色叠层"],
+  "genre_fit": ["品牌TVC", "AI短剧", "科幻短片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_84_anamorphic_flare_optics_lab.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 9385,
+    "line_count": 183,
+    "html_title": "Studio 84 · WebGL2 变形宽银幕眩光光学实验室 · Anamorphic Flare Lab",
+    "render_engine": "WebGL2",
+    "zero_cdn_offline": true,
+    "control_input_count": 7,
+    "button_count": 6,
+    "sample_buttons": ["科幻青蓝拉丝", "电影琥珀暖光", "霓虹紫红棱镜", "自动扫光: 开", "导出 PNG", "录制黑底 WebM"],
+    "export_capabilities": ["WebM Video (MediaRecorder)", "PNG Snapshot"]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_13_md",
+  "file_name": "pub_guide_13_multiplatform_single_master_auto_reframing.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_13_multiplatform_single_master_auto_reframing.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "单母版多平台自动重构图 SOP：crop / blur_pad / pad_black 三模式算法、1/4 降采样模糊加速、比例换算表、2.39 遮幅 active_image_bbox 实现与人工重构图判据。",
+  "summary_en": "Single-master multi-platform auto-reframing SOP: crop / blur_pad / pad_black algorithms, quarter-res blur speed-up, aspect math table, 2.39 active-image matte and manual reframe criteria.",
+  "ai_director_notes_zh": "核心章节：1. 单母版原则 / One Master, Many Deliverables / 2. 三种适配模式 / Three Fit Modes / blur_pad 性能设计 / 3. 比例换算表 / Aspect Math / 4. 2.39:1 遮幅的实现 / Scope Matte / 5. 何时必须人工重构图 / When to Reframe Manually。含具体编码参数表、安全区像素坐标、可直接执行的 FFmpeg/CLI 命令与验收清单，可与同目录 pub_profile_*.json 和 4 个 CLI 配套使用。",
+  "when_to_use_zh": "同一母版需要同时产出 16:9、9:16、3:4、2.39 遮幅版本时查阅。",
+  "avoid_when_zh": "本文件为发布规范手册，不含媒体素材；平台规则动态调整，上传前以官方后台实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["多平台分发", "画幅适配", "AI剪辑"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_13_multiplatform_single_master_auto_reframing.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5293,
+    "line_count": 93,
+    "char_count": 3533,
+    "heading_count": 13,
+    "title": "Pub Guide 13 — 单母版多平台自动重构图（16:9 ⇄ 9:16 ⇄ 3:4）SOP",
+    "top_headings": [
+      "Pub Guide 13 — 单母版多平台自动重构图（16:9 ⇄ 9:16 ⇄ 3:4）SOP",
+      "Multi-Platform Single-Master Auto-Reframing SOP",
+      "1. 单母版原则 / One Master, Many Deliverables",
+      "2. 三种适配模式 / Three Fit Modes",
+      "blur_pad 性能设计",
+      "3. 比例换算表 / Aspect Math",
+      "4. 2.39:1 遮幅的实现 / Scope Matte",
+      "5. 何时必须人工重构图 / When to Reframe Manually"
+    ],
+    "table_rows": 14,
+    "code_blocks": 2,
+    "language": "zh-Hans+en"
+  }
+}

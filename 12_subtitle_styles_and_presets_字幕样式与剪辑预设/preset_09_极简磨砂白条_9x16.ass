@@ -1,0 +1,19 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 极简磨砂白条字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,PingFang SC,58,&H00241E1A,&H0056463A,&H00FAF5F2,&H26FAF5F2,-1,0,0,0,100,100,3,0,3,14,0,2,64,64,420,1
+Style: Sub,PingFang SC,46,&H0056463A,&H00241E1A,&H00FAF5F2,&H26FAF5F2,0,0,0,0,100,100,2,0,3,12,0,2,64,64,420,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:02.80,Main,,0,0,0,,{\fad(140,120)\move(540,1520,540,1500,0,180)}[字幕占位文本：极简磨砂白条开场主句]
+Dialogue: 0,0:00:03.00,0:00:06.20,Sub,,0,0,0,,{\fad(140,120)\move(540,1520,540,1500,0,180)}[字幕占位文本：高级感都市空镜解说文本]
+Dialogue: 0,0:00:06.40,0:00:09.60,Main,,0,0,0,,{\fad(140,120)\move(540,1520,540,1500,0,180)}[字幕占位文本：干净留白结尾总结金句]

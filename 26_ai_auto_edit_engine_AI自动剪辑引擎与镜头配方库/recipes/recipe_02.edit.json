@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_02_suspense_cliffhanger",
+  "title_zh": "悬疑集尾高能卡点（9:16 竖屏）",
+  "title_en": "Suspense Cliffhanger Impact Cut (9:16)",
+  "genre": "short_drama_9x16",
+  "description_zh": "3镜递进紧张节奏，融合真实Luma Matte黑白擦除转场、高速节拍鼓组、VP9透明通道特效层与集尾悬念重击定格。",
+  "description_en": "Escalating three-shot vertical cliffhanger featuring a real Luma Matte wipe, dark rhythm percussion, VP9 alpha VFX layer, and peak-aligned sub-boom finale.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.35,
+    "fade_out": 0.6
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_03_悬疑冷调高反差_ThrillerColdNoir.cube",
+    "intensity": 0.78
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_131_同机位延时晴朗海岸转雷暴雨夜_9x16_6s.mp4",
+      "duration": 4.8,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "03_transitions_视频转场/trans_74_水墨泼洒竖向擦除遮罩_InkSplashVertWipe_LumaMatte_9x16_60fps.mp4",
+        "duration": 0.9
+      }
+    },
+    {
+      "id": "s2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_08_暗夜暴雨霓虹细雨淅沥_9x16_6s.mp4",
+      "duration": 4.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fadeblack",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "s3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_41_暗夜暴雨城市俯瞰雨丝_9x16_6s.mp4",
+      "duration": 4.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "04_animations_动画特效/anim_62_璀璨钻石星芒闪烁叠加_透明通道_9x16_5s.webm",
+      "mode": "alpha_over",
+      "start": 4.0,
+      "end": 9.0,
+      "opacity": 0.85
+    },
+    {
+      "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_17_鎏金双段信息标注锚点_CalloutPinGold_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 8.5,
+      "end": 12.2,
+      "opacity": 0.95
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_13_悬疑探案滴答推理_MysteryInvestigationTicking_108bpm_56s.wav",
+      "trim_start": 8.0,
+      "gain_db": -17.0
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_05_雷雨交加远处闷雷_10s.wav",
+      "gain_db": -24.0,
+      "loop": true
+    },
+    "rhythm": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_02_暗黑808重击卡点_DarkTrap808Bounce_135bpm_8bar.wav",
+      "gain_db": -15.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_105_火把呼啸挥过转场_FireTorchWhoosh.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_01_集尾悬念深渊重击_CliffhangerSubBoom_4s.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -7.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 10.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_03_赛博科幻青紫发光扫描_9x16.ass",
+    "lines": [
+      {
+        "start": 1.0,
+        "end": 3.8,
+        "style": "Main",
+        "text": "高能预警 · 反转倒计时"
+      },
+      {
+        "start": 9.0,
+        "end": 12.3,
+        "style": "Main",
+        "text": "未完待续 · 下集揭晓"
+      }
+    ]
+  }
+}

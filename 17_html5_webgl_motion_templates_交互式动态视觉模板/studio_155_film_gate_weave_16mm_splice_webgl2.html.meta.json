@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_155",
+  "file_name": "studio_155_film_gate_weave_16mm_splice_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_155_film_gate_weave_16mm_splice_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl2_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 16mm 片门抖动、胶片接头闪帧与齿孔叠层生成台《Studio 155 · 16mm 片门抖动、胶片接头闪帧与齿孔叠层生成台》：按 18fps / 24fps 电影帧率量化生成片门机械偏移、16mm 两侧齿孔轨道光框、胶片有机颗粒、纵向放映划痕、片边暖红光晕与可手动/随机触发的胶片接头闪白，纯黑底输出适配 34_ screen_blend 叠层。",
+  "summary_en": "Zero-CDN offline WebGL2 16mm film gate-weave, splice-frame flash, and sprocket jitter overlay studio (Studio 155): quantized 18/24fps mechanical gate drift, illuminated sprocket border rails, organic celluloid grain clumping, vertical projector scratches, edge halation, and splice flash bursts exporting pure-black screen_blend WebM/PNG.",
+  "ai_director_notes_zh": "内置 16mm 独立电影、高频接头爆闪、Super-8 怀旧与 35mm 细腻颗粒 4 套预设，导出纯黑底素材直接以 FFmpeg format=gbrp screen_blend 叠于实拍或 AI 生成画面。",
+  "when_to_use_zh": "复古胶片短片、独立纪录片、怀旧转场或年代感混剪需要可控强度的 16mm 齿孔、片门微抖与胶片接头闪帧叠层时使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出对应媒体/规范文件，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["胶片复古", "粗糙真实", "放映机质感"],
+  "scene_tags": ["16mm齿孔边框", "胶片接头闪帧", "片门抖动叠层"],
+  "genre_fit": ["复古短片", "人文纪录片", "音乐MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_155_film_gate_weave_16mm_splice_webgl2.html' locally to export 24fps pure-black 16mm gate-weave & splice flash WebM for format=gbrp screen_blend."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12990,
+    "line_count": 191,
+    "html_title": "Studio 155 · WebGL2 16mm 片门抖动、胶片接头闪帧与齿孔叠层生成台 (screen_blend WebM) · Film Gate Weave & Splice Flash WebGL2",
+    "render_engine": "WebGL2 (GLSL ES 3.00)",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 8,
+    "sample_buttons": ["⚡ 触发接头闪帧", "⬇ 导出 PNG", "● 录制 4s WebM", "⬇ FFmpeg 叠层脚本", "16mm 独立电影片门", "高频接头爆闪转场"],
+    "export_capabilities": ["24fps Pure-Black 16mm Gate Overlay WebM", "Film Overlay PNG", "FFmpeg screen_blend SH"]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "02_sting_52",
+  "file_name": "sting_52_深宫诏书玉磬定音_ImperialDecreeChime_4.2s.wav",
+  "relative_path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_52_深宫诏书玉磬定音_ImperialDecreeChime_4.2s.wav",
+  "category": "02_audio_音频素材",
+  "subcategory": "stingers_and_logos_片头片尾音效标识",
+  "asset_type": "audio_stinger",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "片头/片尾/集尾重音标识「深宫诏书玉磬定音·ImperialDecreeChime」（4.2s），实测主冲击峰值精准位于 1.045s，RMS -13.81 dBFS / 峰值 -1.5 dBFS，自带自然混响拖尾。",
+  "summary_en": "Impact stinger / audio logo (Imperial Decree Chime, 4.2s) with measured sync peak at 1.045s; RMS -13.81 dBFS, peak -1.5 dBFS, natural decay tail.",
+  "ai_director_notes_zh": "帧级对齐指令（推荐增益 -10.0 dB）：将本文件 1.045s 处峰值严格对齐黑屏切点、片名 Logo 弹出帧或『未完待续』印章落定帧，计算公式 adelay = max(0, (目标切点秒数 - 1.045) * 1000) ms，并让原 BGM 在切点前 0.2s 骤停留出尾音空间。",
+  "when_to_use_zh": "短剧每集结尾悬念黑屏定格、品牌片头 Logo 揭晓、重大反转揭示与章节大标题转场。",
+  "avoid_when_zh": "不可用于循环背景铺底；切勿在未对齐 sync_peak_sec 的情况下随便放置，也不要截断尾部混响衰减。",
+  "avoid_tags": [],
+  "narrative_role": "cliffhanger_stinger",
+  "mood_tags": ["音画同步", "四轨标准", "即插即用"],
+  "scene_tags": ["stingers", "后期混音", "情绪渲染"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "episode_cliffhanger"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "audio_bus",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -10.0,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i video.mp4 -i '02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_52_深宫诏书玉磬定音_ImperialDecreeChime_4.2s.wav' -filter_complex \"[1:a]adelay=1955|1955,volume=-10.0dB[fx];[0:a][fx]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map 0:v -map '[aout]' -c:v copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 806444,
+    "duration_sec": 4.2,
+    "sample_rate": 48000,
+    "channels": 2,
+    "audio_codec": "pcm_s16le",
+    "rms_db": -13.81,
+    "peak_db": -1.5,
+    "sync_peak_sec": 1.045,
+    "bpm": null,
+    "bar_duration_sec": null,
+    "section_cues_sec": null
+  }
+}

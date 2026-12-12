@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_67",
+  "file_name": "shader_67_cinematic_teal_orange_3d_matrix_sculpt.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_67_cinematic_teal_orange_3d_matrix_sculpt.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「电影青橙三维色域矩阵精雕」（shader_67_cinematic_teal_orange_3d_matrix_sculpt.glsl）：好莱坞 DI 级 3x3 胶片串色矩阵配分亮度青暗橙亮双色调雕刻、暗部饱和保护与 Kodak 风格 Filmic S 曲线滚降。 暴露 7 个 Uniform（sampler2D u_tex, vec2 u_resolution, float u_time, float u_split_amt, float u_contrast, float u_sat_bias, float u_shadow_toe）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Cinematic Teal-Orange 3D Matrix Color Sculpt' (shader_67_cinematic_teal_orange_3d_matrix_sculpt.glsl): Hollywood DI-grade 3x3 film-print crosstalk matrix with luminance-stratified teal-orange split toning, shadow purity guard, and Filmic S-curve. Exposes 7 uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_split_amt, float u_contrast, float u_sat_bias, float u_shadow_toe.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「电影青橙三维色域矩阵精雕」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["院线大片", "青橙对比", "GPU着色器", "电影色彩"],
+  "scene_tags": ["都市夜景", "动作场景", "叙事主镜", "青橙色调", "三维矩阵", "电影调色", "胶片S曲线", "teal-orange", "3d-matrix", "filmic-grade", "split-tone"],
+  "genre_fit": ["商业短片", "动作剪辑", "旅行大片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_67_cinematic_teal_orange_3d_matrix_sculpt.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2 u_resolution, float u_time, float u_split_amt, float u_contrast, float u_sat_bias, float u_shadow_toe"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4759,
+    "line_count": 107,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_67: Cinematic Teal-Orange 3D Matrix Color Sculpt (电影青橙三维色域矩阵精雕) | Algorithm: Hollywood DI-grade 3D tetrahedral color matrix & split-tone",
+    "uniforms": ["sampler2D u_tex", "vec2 u_resolution", "float u_time", "float u_split_amt", "float u_contrast", "float u_sat_bias", "float u_shadow_toe"],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

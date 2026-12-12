@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_151",
+  "file_name": "studio_151_anamorphic_lens_flare_breathing_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_151_anamorphic_lens_flare_breathing_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl2_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 宽银幕变形镜头眩光与呼吸效应生成台《Studio 151 · 宽银幕变形镜头眩光与呼吸效应生成台》：实时生成 2x 变形水平拉丝镀膜眩光、对称内部镜片鬼影环、多叶片星芒衍射、RGB 阿贝色散与镜筒焦距呼吸畸变，支持画布拖动光源与纯黑 0.0 底层，一键导出 60fps screen_blend WebM、PNG 与 FFmpeg RGB 叠层脚本。",
+  "summary_en": "Zero-CDN offline WebGL2 anamorphic lens flare and focus-breathing generator (Studio 151): real-time 2x horizontal coating streaks, symmetric internal iris ghost rings, aperture blade starbursts, RGB Abbe dispersion, barrel focus breathing, interactive light dragging, and exact 0.0 black floor for RGB screen_blend WebM/PNG export.",
+  "ai_director_notes_zh": "内置经典蓝青、暖金复古、赛博青紫与极简柔焦呼吸 4 套变形镜片预设，支持 16:9 / 2.39:1 / 9:16 画幅切换与交互式鼠标拖动定位光源。",
+  "when_to_use_zh": "为电影片头、科技产品发布会镜头、音乐卡点高潮或宽银幕空镜叠加真实 2x 变形镜头光学眩光与呼吸光环时使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出对应媒体/规范文件，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["电影质感", "光学眩光", "宽银幕史诗"],
+  "scene_tags": ["变形镜头光斑", "RGB screen_blend叠层", "产品高光氛围"],
+  "genre_fit": ["电影预告", "科技发布会", "商业TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_151_anamorphic_lens_flare_breathing_webgl2.html' locally to export 60fps pure-black anamorphic flare WebM for FFmpeg format=gbrp screen_blend."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13953,
+    "line_count": 163,
+    "html_title": "Studio 151 · WebGL2 宽银幕变形镜头眩光与呼吸效应生成台 (screen_blend WebM) · Anamorphic Lens Flare & Breathing WebGL2",
+    "render_engine": "WebGL2 (GLSL ES 3.00)",
+    "zero_cdn_offline": true,
+    "control_input_count": 12,
+    "button_count": 8,
+    "sample_buttons": ["⟳ 自动扫光: 开", "⬇ PNG", "● 录制 4s WebM", "⬇ FFmpeg 脚本", "经典蓝青变形眩光", "暖金复古电影拉伸"],
+    "export_capabilities": ["60fps Pure-Black Anamorphic Flare WebM", "Flare Plate PNG", "FFmpeg format=gbrp screen_blend SH"]
+  }
+}

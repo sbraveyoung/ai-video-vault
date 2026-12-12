@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Concentric Sound-Wave Reverberation Decay Diagram (16x9)</title>
+  <defs>
+    <radialGradient id="reverbCore53" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#0284C7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panelBg53" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.97"/>
+    </linearGradient>
+    <linearGradient id="decayGrad53" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="40%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="glow53" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Main Studio Acoustics Frame -->
+  <rect x="70" y="70" width="1780" height="940" rx="36" fill="url(#panelBg53)" stroke="#1E3A5F" stroke-width="4"/>
+
+  <!-- Left Chamber: Concentric Sound-Wave Propagation & Room Reflection Rings -->
+  <g transform="translate(520 540)">
+    <circle r="380" fill="url(#reverbCore53)"/>
+    <g fill="none" stroke="#1E293B" stroke-width="2">
+      <circle r="350"/><circle r="275"/><circle r="200"/><circle r="125"/><circle r="55"/>
+      <path d="M-370 0 H370 M0 -370 V370 M-262 -262 L262 262 M262 -262 L-262 262"/>
+    </g>
+    <!-- Boundary Absorption Wall Octagon -->
+    <polygon points="0,-365 258,-258 365,0 258,258 0,365 -258,258 -365,0 -258,-258" fill="none" stroke="#334155" stroke-width="4" stroke-dasharray="22 10"/>
+
+    <!-- Expanding Primary & Reverberant Wavefronts -->
+    <g fill="none" filter="url(#glow53)">
+      <circle r="36" stroke="#F59E0B" stroke-width="6">
+        <animate attributeName="r" values="30;355" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.98;0" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-width" values="7;1.5" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="36" stroke="#38BDF8" stroke-width="5">
+        <animate attributeName="r" values="30;355" begin="0.9s" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.88;0" begin="0.9s" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-width" values="6;1.5" begin="0.9s" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="36" stroke="#22D3EE" stroke-width="4.5">
+        <animate attributeName="r" values="30;355" begin="1.8s" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.72;0" begin="1.8s" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-width" values="5;1" begin="1.8s" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="36" stroke="#818CF8" stroke-width="4">
+        <animate attributeName="r" values="30;355" begin="2.7s" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.58;0" begin="2.7s" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Inward Echo Reflection Arcs -->
+    <g fill="none" stroke="#67E8F9" stroke-width="2.5" stroke-dasharray="14 14">
+      <circle r="340">
+        <animate attributeName="r" values="350;110" begin="1.2s" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0.55;0" begin="1.2s" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Point Impulse Emitter Node -->
+    <circle r="22" fill="#F59E0B" filter="url(#glow53)">
+      <animate attributeName="r" values="18;28;18" dur="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="9" fill="#FEF3C7"/>
+  </g>
+
+  <!-- Right Panel: RT60 Logarithmic Reverberation Decay Envelope -->
+  <g transform="translate(970 150)">
+    <rect x="0" y="0" width="810" height="780" rx="28" fill="#020617" stroke="#1E3A5F" stroke-width="3"/>
+    <!-- dB & Time Reference Grid -->
+    <g stroke="#1E293B" stroke-width="1.5">
+      <path d="M55 120 H765 M55 240 H765 M55 360 H765 M55 480 H765 M55 600 H765 M55 700 H765"/>
+      <path d="M55 90 V710 M195 90 V710 M335 90 V710 M475 90 V710 M615 90 V710 M755 90 V710"/>
+    </g>
+    <!-- -60dB RT60 Floor Threshold Dashed Line -->
+    <line x1="55" y1="600" x2="765" y2="600" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="12 10" opacity="0.75"/>
+
+    <!-- Impulse & Early Reflection Vertical Spikes -->
+    <g stroke-linecap="round">
+      <line x1="88" y1="700" x2="88" y2="115" stroke="#F59E0B" stroke-width="10" filter="url(#glow53)">
+        <animate attributeName="y2" values="115;160;115" dur="1.8s" repeatCount="indefinite"/>
+      </line>
+      <line x1="145" y1="700" x2="145" y2="215" stroke="#38BDF8" stroke-width="7">
+        <animate attributeName="y2" values="250;195;250" dur="2.4s" repeatCount="indefinite"/>
+      </line>
+      <line x1="195" y1="700" x2="195" y2="270" stroke="#38BDF8" stroke-width="6">
+        <animate attributeName="y2" values="300;250;300" begin="0.3s" dur="2.4s" repeatCount="indefinite"/>
+      </line>
+      <line x1="255" y1="700" x2="255" y2="335" stroke="#22D3EE" stroke-width="5">
+        <animate attributeName="y2" values="360;315;360" begin="0.6s" dur="2.4s" repeatCount="indefinite"/>
+      </line>
+      <line x1="330" y1="700" x2="330" y2="405" stroke="#22D3EE" stroke-width="4.5">
+        <animate attributeName="y2" values="425;385;425" begin="0.9s" dur="2.4s" repeatCount="indefinite"/>
+      </line>
+      <line x1="420" y1="700" x2="420" y2="480" stroke="#818CF8" stroke-width="4">
+        <animate attributeName="y2" values="495;460;495" begin="1.2s" dur="2.4s" repeatCount="indefinite"/>
+      </line>
+      <line x1="530" y1="700" x2="530" y2="555" stroke="#818CF8" stroke-width="3.5"/>
+      <line x1="650" y1="700" x2="650" y2="625" stroke="#6366F1" stroke-width="3"/>
+    </g>
+
+    <!-- Logarithmic Decay Envelope Curve -->
+    <path d="M88 125 C175 245 310 430 490 545 C585 605 680 650 755 678" fill="none" stroke="url(#decayGrad53)" stroke-width="6" stroke-linecap="round" filter="url(#glow53)" stroke-dasharray="920" stroke-dashoffset="920">
+      <animate attributeName="stroke-dashoffset" values="920;0;0" keyTimes="0;0.75;1" dur="3.6s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Energy Packet Tracing the RT60 Decay Curve -->
+    <circle r="11" fill="#FEF3C7" stroke="#F59E0B" stroke-width="4" filter="url(#glow53)">
+      <animateMotion path="M88 125 C175 245 310 430 490 545 C585 605 680 650 755 678" dur="3.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0.9;0.2" dur="3.6s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

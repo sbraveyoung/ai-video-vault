@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080x1920p30" frameDuration="100/3000s" width="1080" height="1920" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="broll_01_日照金山云海流光空镜_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r3" name="broll_02_迷雾森林丁达尔晨光鸟鸣_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_02_迷雾森林丁达尔晨光鸟鸣_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r4" name="insert_01_antique_pocket_watch_velvet_9x16.png" start="0s" duration="30000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/27_story_clue_inserts_短剧关键线索道具特写/insert_01_antique_pocket_watch_velvet_9x16.png"/>
+    </asset>
+    <asset id="r5" name="bumper_03_猩红悬念定格脉冲边框_CrimsonCliffhangerPulse_9x16_4s.mp4" start="0s" duration="12000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_03_猩红悬念定格脉冲边框_CrimsonCliffhangerPulse_9x16_4s.mp4"/>
+    </asset>
+    <asset id="r6" name="film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4" start="0s" duration="12000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4"/>
+    </asset>
+    <asset id="r7" name="mix_01_都市悬疑人声槽混音_UrbanSuspenseVoiceBed_60s.wav" start="0s" duration="180000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_01_都市悬疑人声槽混音_UrbanSuspenseVoiceBed_60s.wav"/>
+    </asset>
+    <asset id="r8" name="amb_02_温柔细雨淅沥环境音_10s.wav" start="0s" duration="30000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/02_audio_音频素材/ambience_自然环境底噪/amb_02_温柔细雨淅沥环境音_10s.wav"/>
+    </asset>
+    <asset id="r9" name="riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav" start="0s" duration="6000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav"/>
+    </asset>
+    <asset id="r10" name="sting_01_集尾悬念深渊重击_CliffhangerSubBoom_4s.wav" start="0s" duration="12000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_01_集尾悬念深渊重击_CliffhangerSubBoom_4s.wav"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="NLE_14_ShortDrama60s3Act4Bus">
+      <project name="NLE_14_竖屏60秒三幕悬疑短剧四轨骨架_9x16">
+        <sequence format="r1" duration="180000/3000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip name="Act1_OpeningEstablish_12s" ref="r2" offset="0s" duration="36000/3000s" start="0s" role="video">
+              <marker start="0s" duration="100/3000s" value="ACT1_INCITING_HOOK_00S"/>
+              <asset-clip name="Bus1_DialoguePlaceholder_VoicePocket" ref="r8" lane="-1" offset="0s" duration="30000/3000s" start="0s" role="dialogue">
+                <adjust-volume amount="-96dB"/>
+              </asset-clip>
+              <asset-clip name="Bus2_VoicePocketScore_60s" ref="r7" lane="-2" offset="0s" duration="180000/3000s" start="0s" role="music">
+                <adjust-volume amount="0dB"/>
+              </asset-clip>
+              <asset-clip name="Bus3_RainRoomtoneAmb_LoopA" ref="r8" lane="-3" offset="0s" duration="30000/3000s" start="0s" role="ambience">
+                <adjust-volume amount="-26dB"/>
+              </asset-clip>
+              <asset-clip name="FilmGrain35mm_Pass1" ref="r6" lane="2" offset="0s" duration="12000/3000s" start="0s" role="video.texture">
+                <adjust-blend mode="overlay" amount="0.35"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Act1_ClueInsertReveal_6s" ref="r4" offset="36000/3000s" duration="18000/3000s" start="0s" role="video">
+              <marker start="0s" duration="100/3000s" value="ACT1_CLUE_DISCOVERY_12S"/>
+            </asset-clip>
+            <asset-clip name="Act2_EscalationSceneA_12s" ref="r3" offset="54000/3000s" duration="36000/3000s" start="0s" role="video">
+              <marker start="0s" duration="100/3000s" value="ACT2_CONFLICT_ESCALATION_18S"/>
+              <asset-clip name="Bus3_RainRoomtoneAmb_LoopB" ref="r8" lane="-3" offset="0s" duration="30000/3000s" start="0s" role="ambience">
+                <adjust-volume amount="-26dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Act2_MidpointTwist_12s" ref="r2" offset="90000/3000s" duration="36000/3000s" start="0s" role="video">
+              <marker start="0s" duration="100/3000s" value="ACT2_MIDPOINT_REVERSAL_30S"/>
+              <asset-clip name="Bus4_TensionRiser_PreAct3" ref="r9" lane="-4" offset="30000/3000s" duration="6000/3000s" start="0s" role="effects">
+                <adjust-volume amount="-10dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Act3_ClimaxConfrontation_14s" ref="r3" offset="126000/3000s" duration="42000/3000s" start="0s" role="video">
+              <marker start="0s" duration="100/3000s" value="ACT3_CLIMAX_CONFRONTATION_42S"/>
+            </asset-clip>
+            <asset-clip name="Act3_CliffhangerFreeze_4s" ref="r4" offset="168000/3000s" duration="12000/3000s" start="0s" role="video">
+              <marker start="0s" duration="100/3000s" value="ACT3_CLIFFHANGER_OUTRO_56S"/>
+              <asset-clip name="CrimsonCliffhangerFrame" ref="r5" lane="1" offset="0s" duration="12000/3000s" start="0s" role="video.overlay">
+                <adjust-blend mode="screen" amount="1.0"/>
+              </asset-clip>
+              <asset-clip name="Bus4_CliffhangerSubBoom" ref="r10" lane="-4" offset="0s" duration="12000/3000s" start="0s" role="effects">
+                <adjust-volume amount="-8dB"/>
+              </asset-clip>
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

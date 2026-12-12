@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_46_ass",
+  "file_name": "preset_46_科普光学蓝白高亮词_16x9.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_46_科普光学蓝白高亮词_16x9.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「科普光学蓝白高亮词」，画布 1920x1080，含 3 套样式（Main/Sub/Accent，主字体 Hiragino Sans GB 46px）与 5 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'science_optics_blue_white_keyword' (preset_46_科普光学蓝白高亮词_16x9), PlayRes 1920x1080, 3 styles (Hiragino Sans GB 46px), 5 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：科普光学蓝白高亮词字幕（16:9 横屏）。支持直接传给 ai_timeline_renderer.py subtitles.path（Pillow RGBA 叠层与 libass 均兼容）或供 srt_to_ass_kinetic_upgrader.py 复用样式与动效标签。",
+  "when_to_use_zh": "适配物理科普、光学原理演示与理工课程 16:9 横屏，纯净光学白字身内嵌天蓝关键词行内高亮标签（\\c），深海蓝描边与聚焦收边动效强化知识要点。",
+  "avoid_when_zh": "画布锁定为 16:9（1920x1080），烧录前确认目标画幅匹配且本机可用 Hiragino Sans GB 字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["光学蓝白", "科普高亮词", "理性清晰", "实验精准"],
+  "scene_tags": ["字幕动效", "16:9", "science_optics_blue_white_keyword"],
+  "genre_fit": ["硬核科普", "光学摄影", "物理实验", "理工教程"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -y -i '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_46_科普光学蓝白高亮词_16x9.ass' -c:s copy /tmp/preset_46_sub.mkv"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1850,
+    "comment_title": "Universal Kinetic Subtitle Preset: 科普光学蓝白高亮词字幕（16:9 横屏）",
+    "slug": "science_optics_blue_white_keyword",
+    "play_res_x": 1920,
+    "play_res_y": 1080,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "Hiragino Sans GB",
+        "fontsize": "46",
+        "primary_colour": "&H00FFFDF8",
+        "outline_colour": "&H1A3B1F0A",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "Hiragino Sans GB",
+        "fontsize": "28",
+        "primary_colour": "&H00F8D88A",
+        "outline_colour": "&H283B1F0A",
+        "alignment": "2"
+      },
+      {
+        "name": "Accent",
+        "font": "Hiragino Sans GB",
+        "fontsize": "50",
+        "primary_colour": "&H00FFC438",
+        "outline_colour": "&H143B1F0A",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 5
+  }
+}

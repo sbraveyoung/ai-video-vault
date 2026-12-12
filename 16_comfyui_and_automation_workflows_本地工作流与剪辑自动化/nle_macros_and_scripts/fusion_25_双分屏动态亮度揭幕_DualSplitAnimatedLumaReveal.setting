@@ -1,0 +1,88 @@
+{
+	Tools = ordered() {
+		DualSplitAnimatedLumaReveal = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "ShotAPipe", Source = "Input", Name = "Shot A (Base)" },
+				MainInput2 = InstanceInput { SourceOp = "ShotBPipe", Source = "Input", Name = "Shot B (Reveal)" },
+				Input1 = InstanceInput { SourceOp = "SplitWipeMask", Source = "Center", Name = "Split Position (X,Y)" },
+				Input2 = InstanceInput { SourceOp = "SplitWipeMask", Source = "Angle", Name = "Diagonal Split Angle", Default = -12.0 },
+				Input3 = InstanceInput { SourceOp = "SplitWipeMask", Source = "SoftEdge", Name = "Luma Edge Feather", Default = 0.015 },
+				Input4 = InstanceInput { SourceOp = "SeamLineMask", Source = "Width", Name = "Seam Line Thickness", Default = 0.004 },
+				Input5 = InstanceInput { SourceOp = "SeamGlow", Source = "Gain", Name = "Seam Luminous Glow", Default = 1.4 },
+				Input6 = InstanceInput { SourceOp = "SeamOverlay", Source = "Blend", Name = "Seam Visibility", Default = 0.85 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "SeamOverlay", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				ShotAPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 100, 80 } },
+				},
+				ShotBPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 100, 210 } },
+				},
+				SplitWipeMask = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.75, 0.5 } },
+						Width = Input { Value = 1.0 },
+						Height = Input { Value = 2.0 },
+						Angle = Input { Value = -12.0 },
+						SoftEdge = Input { Value = 0.015 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 300, 285 } },
+				},
+				SplitComposite = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "ShotAPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "ShotBPipe", Source = "Output" },
+						EffectMask = Input { SourceOp = "SplitWipeMask", Source = "Mask" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 480, 120 } },
+				},
+				SeamLineMask = RectangleMask {
+					Inputs = {
+						Center = Input {
+							Value = { 0.25, 0.5 },
+							Expression = "Point(SplitWipeMask.Center.X - 0.5*cos(rad(SplitWipeMask.Angle)), SplitWipeMask.Center.Y - 0.5*sin(rad(SplitWipeMask.Angle)))",
+						},
+						Width = Input { Value = 0.004 },
+						Height = Input { Value = 2.0 },
+						Angle = Input { Expression = "SplitWipeMask.Angle" },
+						SoftEdge = Input { Value = 0.002 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 480, 285 } },
+				},
+				SeamColorBg = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "SeamLineMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.88 },
+						TopLeftGreen = Input { Value = 0.96 },
+						TopLeftBlue = Input { Value = 1.0 },
+						TopLeftAlpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 650, 240 } },
+				},
+				SeamGlow = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "SeamColorBg", Source = "Output" },
+						Threshold = Input { Value = 0.1 },
+						Gain = Input { Value = 1.4 },
+						XGlowSize = Input { Value = 8.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 810, 240 } },
+				},
+				SeamOverlay = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "SplitComposite", Source = "Output" },
+						Foreground = Input { SourceOp = "SeamGlow", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.85 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 980, 120 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "DualSplitAnimatedLumaReveal",
+}

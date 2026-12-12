@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_50_cinema239softedgematte",
+  "file_name": "fusion_50_239电影宽银幕柔边遮幅_Cinema239SoftEdgeMatte.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_50_239电影宽银幕柔边遮幅_Cinema239SoftEdgeMatte.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 电影画幅宏 `Cinema239SoftEdgeMatte`（「2.39电影宽银幕柔边遮幅」）：精确锁定 0.743 有效高度比例（16:9 容器内标准 2.39:1 CinemaScope），自带胶片放映片门微圆角、0.0022 柔边防锯齿与可开关香槟金极细界线。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'Cinema239SoftEdgeMatte' rendering a true 2.39:1 CinemaScope theatrical matte (0.743 active height) inside 16:9 timelines with subtle projector-gate corner rounding, optical edge anti-aliasing feather, and an optional champagne hairline accent.",
+  "ai_director_notes_zh": "纯程序化生成适配任意 1080p/4K/8K 16:9 工程无损清晰，微微抬升至 0.006 的胶片黑电平搭配 0.0022 柔边消除数码硬切黑边的生硬感；将 Accent Hairline Opacity 归零即切换为纯粹院线黑边。",
+  "when_to_use_zh": "为电影感预告片、微电影、高奢品牌片或年代剧横屏成片一键施加带放映片门质感的 2.39:1 遮幅时使用。",
+  "avoid_when_zh": "严禁直接套用在 9:16 竖屏工程上（竖屏请先改 Height 参数或保持原生满屏构图）。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["宽银幕电影", "放映片门", "优雅香槟细线", "院线仪式感"],
+  "scene_tags": [
+    "2.39遮幅",
+    "片头预告",
+    "商业大片",
+    "横屏成片",
+    "2.39宽银幕遮幅",
+    "柔边片门",
+    "CinemaScope",
+    "香槟金细线",
+    "20_遮幅配套",
+    "达芬奇宏",
+    "2.39 cinema soft-edge matte",
+    "CinemaScope letterbox",
+    "projector gate corners",
+    "champagne hairline",
+    "DaVinci Fusion macro"
+  ],
+  "genre_fit": ["电影预告", "微电影", "高端TVC", "音乐MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_50_239电影宽银幕柔边遮幅_Cinema239SoftEdgeMatte.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'Cinema239SoftEdgeMatte'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3504,
+    "line_count": 83,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "Cinema239SoftEdgeMatte",
+    "exposed_parameters": [
+      "Active 2.39 Aperture Height",
+      "Optical Gate Edge Feather",
+      "Projector Gate Corner Radius",
+      "Matte Black Lift Red",
+      "Optional Accent Hairline",
+      "Accent Hairline Opacity"
+    ],
+    "internal_nodes": [
+      "MatteBgPipe",
+      "ScopeApertureMask",
+      "LetterboxBlackFill",
+      "ScopeLetterboxMerge",
+      "GoldenHairlineMask",
+      "HairlineTintFill",
+      "HairlineAccentMerge"
+    ]
+  }
+}

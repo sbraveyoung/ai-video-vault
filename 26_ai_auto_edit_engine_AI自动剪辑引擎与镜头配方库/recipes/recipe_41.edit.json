@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_41_noir_interrogation_pocketwatch_9x16",
+  "title_zh": "深夜审讯室与失落怀表悬疑短剧（9:16）",
+  "title_en": 14.0,
+  "genre": "suspense_short_drama_9x16",
+  "description_zh": "Wave 2/3 全新资产联动配方：深夜审讯室与失落怀表悬疑短剧（9:16），深度串联实景空镜(01_/08_)、线索特写(27_)、虚拟台面(19_)、帧级音画转场(31_)、光学取景(32_)、张力爬升与鼓组(33_)、胶片颗粒片门(34_)及动态字幕(12_)。",
+  "description_en": "Wave 2/3 showcase timeline '14.0' combining drama sets (01_/08_), clue inserts (27_), studio plates (19_), AV transitions (31_), lens FX/viewfinders (32_), tension risers/stems (33_), film grain/gates (34_), and kinetic subtitles (12_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_03_悬疑冷调高反差_ThrillerColdNoir.cube",
+    "intensity": 0.65
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_167_冷峻暗黑审讯室悬疑空镜_9x16_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_01_极速光刃闪白冲击套件_LaserBladeFlash_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -10.5
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_04_noir_interrogation_room_9x16.png",
+      "duration": 3.4,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_185_天鹅绒古董怀表特写_9x16_6s.mp4",
+      "duration": 4.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_04_胶片过曝灼烧闪切套件_FilmBurnFlashCut_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -10.5
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_03_猩红悬念定格脉冲边框_CrimsonCliffhangerPulse_9x16_4s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_01_antique_pocket_watch_velvet_9x16.png",
+      "mode": "direct_track",
+      "start": 7.0,
+      "end": 10.6,
+      "x": 60,
+      "y": 140,
+      "width": 960,
+      "height": 790,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_04_noir_interrogation_room_9x16.png",
+      "mode": "direct_track",
+      "start": 7.0,
+      "end": 10.6,
+      "x": 60,
+      "y": 990,
+      "width": 960,
+      "height": 790,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_01_竖屏上下双拼霓虹流光框_Vert2PanelNeonSplit_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 7.0,
+      "end": 10.6,
+      "opacity": 0.96,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_02_监控CCTV角标呼吸红点_SurveillanceCCTVFrame_9x16.webm",
+      "mode": "auto",
+      "start": 0.5,
+      "end": 10.8,
+      "opacity": 0.85,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_05_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.0,
+      "opacity": 0.35,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_01_35mm齿孔胶片片门画框_35mmSprocketGate_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.0,
+      "opacity": 0.88,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_01_都市悬疑人声槽混音_UrbanSuspenseVoiceBed_60s.wav",
+      "trim_start": 4.0,
+      "gain_db": -4.0,
+      "fade_in": 0.35,
+      "fade_out": 0.85,
+      "duck_windows": [
+        {
+          "start": 6.6,
+          "end": 10.4,
+          "duck_db": -3.5
+        }
+      ]
+    },
+    "sfx": [
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_11_极速悬念截断爬升_SuspenseRazorCutoffRiser_120bpm_4s.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -10.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_26_深渊超重低音坠落_AbyssSubBassDrop_3p5s.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -10.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -2.5,
+      "lra": 11.0
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav",
+      "gain_db": -16.0,
+      "loop": true,
+      "fade_in": 0.4,
+      "fade_out": 0.8
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_19_悬疑打字机解密_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.0,
+        "style": "Main",
+        "text": "档案 0427 · 深夜审讯室"
+      },
+      {
+        "start": 7.2,
+        "end": 10.4,
+        "style": "Accent",
+        "text": "午夜停摆怀表 · 关键物证锁定"
+      }
+    ]
+  }
+}

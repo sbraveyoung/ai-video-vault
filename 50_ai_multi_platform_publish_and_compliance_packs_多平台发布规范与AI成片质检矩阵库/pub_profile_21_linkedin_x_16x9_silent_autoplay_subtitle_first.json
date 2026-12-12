@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "pub_profile_21_linkedin_x_16x9_silent_autoplay_subtitle_first",
+  "platform": "linkedin_x",
+  "platform_zh": "LinkedIn / X 静音字幕优先",
+  "title_zh": "LinkedIn / X (Twitter) 16:9 静音自动播放字幕优先交付档",
+  "title_en": "LinkedIn & X 16:9 Silent-Autoplay Subtitle-First Delivery",
+  "use_case_zh": "海外 B2B 产品发布、技术趋势拆解、数据观点卡片在静音信息流中 0 秒抓眼传播",
+  "use_case_en": "B2B product launches, data insights, and tech explainers engineered for muted desktop/mobile autoplay",
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9"
+  },
+  "fps": 30,
+  "fps_mode": "cfr",
+  "container": "mp4",
+  "faststart": true,
+  "codec": "h264",
+  "encoder": "libx264",
+  "codec_profile": "high",
+  "codec_level": "4.1",
+  "pix_fmt": "yuv420p",
+  "color_space": "bt709",
+  "color_primaries": "bt709",
+  "color_trc": "bt709",
+  "color_range": "tv",
+  "rate_control": {
+    "mode": "crf_capped_vbv",
+    "crf": 19,
+    "preset": "slow"
+  },
+  "target_video_bitrate_kbps": 6000,
+  "maxrate_kbps": 9000,
+  "bufsize_kbps": 18000,
+  "gop": {
+    "keyint_frames": 60,
+    "min_keyint_frames": 30,
+    "keyint_sec": 2.0,
+    "closed_gop": true,
+    "bframes": 2
+  },
+  "audio_codec": "aac",
+  "audio_profile": "LC",
+  "audio_sr_hz": 48000,
+  "audio_channels": 2,
+  "audio_bitrate_kbps": 192,
+  "target_lufs": -14.0,
+  "lufs_tolerance_lu": 1.0,
+  "true_peak_dbtp": -1.5,
+  "lra_max_lu": 9,
+  "min_duration_sec": 3,
+  "max_duration_sec": 600,
+  "max_file_size_mb": 512,
+  "active_image_bbox_px": null,
+  "ui_safe_bbox_px": [
+    120,
+    90,
+    1680,
+    820
+  ],
+  "ui_danger_zones_px": [
+    {
+      "label": "bottom_autoplay_mute_and_scrubber",
+      "bbox": [
+        0,
+        910,
+        1920,
+        170
+      ]
+    }
+  ],
+  "safezone_guide_assets": [
+    "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_10_YouTube与通用16比9缩略图安全区_YouTubeThumb_16x9.png"
+  ],
+  "cover_spec": {
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "format": "jpg",
+    "max_kb": 2048,
+    "title_safe_bbox_px": [
+      120,
+      90,
+      1680,
+      820
+    ],
+    "secondary_crops": [],
+    "frame_template_assets": [
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_38_财经深蓝鎏金顶栏边框_FinanceNavyGold_16x9.png",
+      "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_42_突发快讯黄黑高对比边框_BreakingNewsYellowBlack_16x9.png"
+    ],
+    "min_title_px": 72
+  },
+  "subtitle_policy": {
+    "preferred": "hard_burn_ass_high_contrast_box",
+    "font_px": 72,
+    "max_chars_per_line_zh": 14,
+    "max_lines": 2,
+    "baseline_y_px": 880,
+    "outline_px": 4,
+    "notes_zh": "80%+ 用户静音刷 LinkedIn/X：强制使用 WCAG AAA (>=7:1) 深色半透明底盒大字硬烧，且基线抬高至 y<=880 避开静音键与进度条。"
+  },
+  "title_spec": {
+    "max_chars_zh": 100,
+    "max_chars_en": 280,
+    "max_hashtags": 3,
+    "recommended_chars_zh": 40
+  },
+  "chapter_spec": {
+    "supported": false,
+    "format": null,
+    "notes_zh": "在视频顶部左侧常驻进度章节胶囊（如 01/03 Architecture）替代原生章节。"
+  },
+  "qc_thresholds": {
+    "bitrate_ceiling_kbps": 12000,
+    "bitrate_floor_kbps": 2000,
+    "fps_tolerance": 0.02,
+    "max_keyint_sec": 2.15,
+    "require_faststart": true,
+    "require_bt709_tv": true,
+    "reject_full_range_yuvj": true
+  },
+  "compliance": {
+    "contains_people_allowed": false,
+    "contains_vocals_in_library_assets": false,
+    "zero_copyright_audio_required": true,
+    "no_fake_brand_or_efficacy_claims": true,
+    "ai_generated_label_required": true
+  },
+  "ffmpeg_args": [
+    "-c:v",
+    "libx264",
+    "-profile:v",
+    "high",
+    "-level:v",
+    "4.1",
+    "-preset",
+    "slow",
+    "-crf",
+    "19",
+    "-maxrate",
+    "9000k",
+    "-bufsize",
+    "18000k",
+    "-g",
+    "60",
+    "-keyint_min",
+    "30",
+    "-bf",
+    "2",
+    "-flags",
+    "+cgop",
+    "-pix_fmt",
+    "yuv420p",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-colorspace",
+    "bt709",
+    "-color_range",
+    "tv",
+    "-r",
+    "30",
+    "-fps_mode",
+    "cfr",
+    "-c:a",
+    "aac",
+    "-b:a",
+    "192k",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    "-movflags",
+    "+faststart"
+  ],
+  "ffmpeg_vf_reference": "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709",
+  "ffmpeg_af_single_pass_reference": "loudnorm=I=-14.0:TP=-1.5:LRA=9,aresample=48000",
+  "ffmpeg_cmd_example": "/opt/homebrew/bin/ffmpeg -y -i master_16x9.mp4 -vf \"scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,crop=1920:1080,setsar=1,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709\" -af \"loudnorm=I=-14.0:TP=-1.5:LRA=9,aresample=48000\" -c:v libx264 -profile:v high -level:v 4.1 -preset slow -crf 19 -maxrate 9000k -bufsize 18000k -g 60 -keyint_min 30 -bf 2 -flags +cgop -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -r 30 -fps_mode cfr -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart out_linkedin_x_16x9_silent_first.mp4",
+  "notes_zh": "严控 512 MB 内兼容 X 非会员上传限制；第 0.0 秒必须出现高对比视觉大字钩子，确保静音信息流不点开也能看懂核心观点。",
+  "notes_en": "Kept under 512 MB for broad X/LinkedIn compatibility; frame 0 must display a high-contrast visual hook for muted autoplay feeds.",
+  "disclaimer_zh": "平台规则动态调整：本档为本库内部交付基线（2026-12 复核），上传前以平台官方创作者后台实时说明为准；本文件不代表任何平台官方背书。",
+  "disclaimer_en": "House delivery baseline (reviewed 2026-12). Platform rules change; always confirm in the official creator console. Not endorsed by any platform."
+}

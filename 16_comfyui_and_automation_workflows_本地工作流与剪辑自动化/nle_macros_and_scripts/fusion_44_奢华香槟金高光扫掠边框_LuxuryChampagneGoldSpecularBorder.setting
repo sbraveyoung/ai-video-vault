@@ -1,0 +1,119 @@
+{
+	Tools = ordered() {
+		LuxuryChampagneGoldSpecularBorder = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "FrameBgPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "OuterGoldFrameMask", Source = "Width", Name = "Outer Frame Width", Default = 0.91 },
+				Input2 = InstanceInput { SourceOp = "OuterGoldFrameMask", Source = "Height", Name = "Outer Frame Height", Default = 0.88 },
+				Input3 = InstanceInput { SourceOp = "OuterGoldFrameMask", Source = "BorderWidth", Name = "Gold Hairline Thickness", Default = 0.0028 },
+				Input4 = InstanceInput { SourceOp = "OuterGoldFrameMask", Source = "CornerRadius", Name = "Corner Chamfer Radius", Default = 0.02 },
+				Input5 = InstanceInput { SourceOp = "GlintBloomPass", Source = "Gain", Name = "Specular Star Glint Gain", Default = 1.65 },
+				Input6 = InstanceInput { SourceOp = "FinalGoldBorderComp", Source = "Blend", Name = "Border Opacity", Default = 0.92 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FinalGoldBorderComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				FrameBgPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 100 } },
+				},
+				OuterGoldFrameMask = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 0.91 },
+						Height = Input { Value = 0.88 },
+						CornerRadius = Input { Value = 0.02 },
+						Solid = Input { Value = 0 },
+						BorderWidth = Input { Value = 0.0028 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 240, 270 } },
+				},
+				InnerFineFrameMask = RectangleMask {
+					Inputs = {
+						EffectMask = Input { SourceOp = "OuterGoldFrameMask", Source = "Mask" },
+						PaintMode = Input { Value = FuID { "Add" } },
+						Center = Input { Expression = "OuterGoldFrameMask.Center" },
+						Width = Input { Expression = "OuterGoldFrameMask.Width - 0.018" },
+						Height = Input { Expression = "OuterGoldFrameMask.Height - 0.022" },
+						CornerRadius = Input { Expression = "OuterGoldFrameMask.CornerRadius" },
+						Solid = Input { Value = 0 },
+						BorderWidth = Input { Value = 0.0014 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 430, 270 } },
+				},
+				ChampagneMetalBase = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "InnerFineFrameMask", Source = "Mask" },
+						Type = Input { Value = FuID { "Gradient" } },
+						Start = Input { Value = { 0.05, 0.95 } },
+						End = Input { Value = { 0.95, 0.05 } },
+						Gradient = Input {
+							Value = Gradient {
+								Colors = {
+									[0.0] = { 0.78, 0.62, 0.34, 1.0 },
+									[0.35] = { 0.98, 0.88, 0.62, 1.0 },
+									[0.65] = { 0.68, 0.52, 0.26, 1.0 },
+									[1.0] = { 0.96, 0.84, 0.55, 1.0 },
+								},
+							},
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 650, 270 } },
+				},
+				SpecularBeamMask = RectangleMask {
+					Inputs = {
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(-0.1 + 1.2 * ((time % 105) / 105), 0.5)",
+						},
+						Width = Input { Value = 0.12 },
+						Height = Input { Value = 1.6 },
+						Angle = Input { Value = -32.0 },
+						SoftEdge = Input { Value = 0.08 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 430, 440 } },
+				},
+				SpecularHotspotFill = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "SpecularBeamMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 1.0 },
+						TopLeftGreen = Input { Value = 0.96 },
+						TopLeftBlue = Input { Value = 0.78 },
+						TopLeftAlpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 650, 440 } },
+				},
+				MaskedSpecularSweep = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "ChampagneMetalBase", Source = "Output" },
+						Foreground = Input { SourceOp = "SpecularHotspotFill", Source = "Output" },
+						EffectMask = Input { SourceOp = "InnerFineFrameMask", Source = "Mask" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.90 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 880, 270 } },
+				},
+				GlintBloomPass = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "MaskedSpecularSweep", Source = "Output" },
+						Threshold = Input { Value = 0.62 },
+						Gain = Input { Value = 1.65 },
+						XGlowSize = Input { Value = 12.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1090, 270 } },
+				},
+				FinalGoldBorderComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "FrameBgPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "GlintBloomPass", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.92 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1300, 100 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "LuxuryChampagneGoldSpecularBorder",
+}

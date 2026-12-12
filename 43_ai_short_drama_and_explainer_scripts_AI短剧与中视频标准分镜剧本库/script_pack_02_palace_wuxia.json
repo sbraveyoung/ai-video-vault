@@ -1,0 +1,3578 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "script_pack_02_palace_wuxia",
+  "category": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库",
+  "genre_slug": "historical_palace_wuxia",
+  "genre_zh": "古风宫廷与武侠悬疑",
+  "genre_en": "Historical Palace & Wuxia Mystery",
+  "aspect_ratio": "9:16",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "compiler_compatibility": {
+    "timeline_renderer": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py",
+    "timeline_schema": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/schemas/timeline_edit_schema.json",
+    "schema_version": "1.0"
+  },
+  "default_score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_02_historical_palace_drama.json",
+  "episode_count": 4,
+  "total_shot_count": 41,
+  "total_duration_sec": 220.0,
+  "episodes": [
+    {
+      "episode_id": "script_05",
+      "script_number": 5,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_05_palace_wuxia_jade_seal_missing_wax.md",
+      "title_en": "The Jade Seal's Missing Wax",
+      "title_zh": "玉玺残蜡之谜",
+      "logline_zh": "大雪封宫的寅时三刻，藏诏阁紫檀案上的传国玉玺原封不动地卧在印匣中，朱砂印泥也平整如镜。可当微距镜头逼近玉玺底角，一粒半寸长的暗红残蜡正卡在篆文刻痕里——宫中只用蜂蜡封军报，唯有北境急递才掺松脂火漆。无人踏雪入殿，是谁在更鼓停歇的两刻钟里偷盖了调兵虎符？",
+      "logline_en": "At the third watch on a snow-locked palace night, the imperial jade seal rests undisturbed inside its glowing box with spotless cinnabar paste—until macro light catches a sliver of pine-resin crimson wax lodged inside a carved corner stroke. No footsteps crossed the courtyard snow; someone stamped a garrison decree from inside the archive itself.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 56.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_115_朱红丝绸宫廷夜宴调_CrimsonSilkPalaceNight.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_129_微距悬疑烛光暗暖调_MacroMysteryCandlelight.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_05_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_9x16_4s.mp4",
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_10_国风朱砂竖排印章_9x16.ass",
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_20_古风金墨卷轴_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_02_historical_palace_drama.json",
+        "score_suite_id": "score_02_historical_palace_drama",
+        "bpm": 80,
+        "musical_key": "Am pentatonic",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_30_traditional_apothecary_hall_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_15_ancient_palace_courtyard_2.90s.wav"
+        ],
+        "pacing_reference_paths": [
+          "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_04_古风宫廷权谋成套配乐包_AncientPalaceKit.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 5.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 5.0,
+            "end_sec": 10.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 10.5,
+            "end_sec": 16.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 16.0,
+            "end_sec": 22.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 22.0,
+            "end_sec": 28.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 28.0,
+            "end_sec": 33.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 33.5,
+            "end_sec": 39.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 39.0,
+            "end_sec": 44.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 44.5,
+            "end_sec": 51.5,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 51.5,
+            "end_sec": 56.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.8,
+          "end_sec": 4.5,
+          "direction": "Measured classical narrator",
+          "script_line_zh": "一场鹅毛大雪封死了九重宫门，整夜没有半枚脚印落入御书房院。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 5.6,
+          "end_sec": 9.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "可天亮后八百里加急却传回密报——北境边军昨夜竟收到了盖着御宝的撤防密诏。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 11.1,
+          "end_sec": 15.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "值守的司印官发誓印匣铜锁寸步未离视线，里面朱砂印泥更是平整如新。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 16.6,
+          "end_sec": 21.3,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "直到验印老匠把玉匣侧倾三十度，借着油灯逆光，在玉钮阴刻纹里看见了一抹异色。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 22.7,
+          "end_sec": 27.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "那不是朱砂，而是一粒融化后又凝住的松脂红蜡——恰巧卡在‘受命’二字的折角里。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 28.6,
+          "end_sec": 32.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "宫中封诏从来只用澄黄蜂蜡，掺进松脂防潮的暗红火漆，全城只有太医院药库备存。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 34.1,
+          "end_sec": 38.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "而每逢大雪封殿，唯一被允许连夜入藏诏阁送炭熏潮的，正是东厢药局的暗道提篮。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 39.6,
+          "end_sec": 43.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "偷印的人根本没有偷走玉玺——他只是用热蜡拓下阴模，再把真玺原样放回印泥之上。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 45.2,
+          "end_sec": 50.8,
+          "direction": "Commanding, chilling",
+          "script_line_zh": "半寸残蜡，保住了三万边军的性命——也把那只藏在帷幕后的手，钉死在了药局名册第三页。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 52.3,
+          "end_sec": 55.1,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "下一回，开柜验方。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 5.0,
+          "duration_sec": 5.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_14_古风朱红宫墙漫天飞雪_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Snowflakes drifting past towering silent vermilion walls",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.8,
+            "end_sec": 4.5,
+            "direction": "Measured classical narrator",
+            "script_line_zh": "一场鹅毛大雪封死了九重宫门，整夜没有半枚脚印落入御书房院。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 5.0,
+          "end_sec": 10.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_11_tang_vermilion_throne_hall_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Center crop sweeping upward along crimson pillars",
+          "transition_path": "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 5.6,
+            "end_sec": 9.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "可天亮后八百里加急却传回密报——北境边军昨夜竟收到了盖着御宝的撤防密诏。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 10.5,
+          "end_sec": 16.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_55_古风藏书阁烛光老胶片_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Flickering candlelight gliding across silent archive shelves",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 11.1,
+            "end_sec": 15.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "值守的司印官发誓印匣铜锁寸步未离视线，里面朱砂印泥更是平整如新。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 16.0,
+          "end_sec": 22.0,
+          "duration_sec": 6.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_04_glowing_jade_treasure_box_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Slow hover over luminous open jade casket",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_03_动态圆形聚光追随遮罩_CircularSpotlightFollow_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 16.6,
+            "end_sec": 21.3,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "直到验印老匠把玉匣侧倾三十度，借着油灯逆光，在玉钮阴刻纹里看见了一抹异色。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 22.0,
+          "end_sec": 28.0,
+          "duration_sec": 6.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_31_jade_imperial_seal_cinnabar_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+          "framing_notes": "Sudden punch-in onto carved jade base and cinnabar glow",
+          "transition_path": null,
+          "overlay_paths": [
+            "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 22.7,
+            "end_sec": 27.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "那不是朱砂，而是一粒融化后又凝住的松脂红蜡——恰巧卡在‘受命’二字的折角里。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 28.0,
+          "end_sec": 33.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_13_dripping_red_wax_candle_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Macro pulse on crimson wax bead dripping down dark candle",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 28.6,
+            "end_sec": 32.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "宫中封诏从来只用澄黄蜂蜡，掺进松脂防潮的暗红火漆，全城只有太医院药库备存。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 33.5,
+          "end_sec": 39.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_30_traditional_apothecary_hall_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+          "framing_notes": "Canted slow push across towering medicine cabinet drawers",
+          "transition_path": "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_22_古风武侠战鼓_WuxiaWarDrums_132bpm_low_subkick.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 34.1,
+            "end_sec": 38.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "而每逢大雪封殿，唯一被允许连夜入藏诏阁送炭熏潮的，正是东厢药局的暗道提篮。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 39.0,
+          "end_sec": 44.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_07_ancient_bronze_oil_lamp_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+          "framing_notes": "Sharp impact push as bronze wick flares in shadow",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 39.6,
+            "end_sec": 43.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "偷印的人根本没有偷走玉玺——他只是用热蜡拓下阴模，再把真玺原样放回印泥之上。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 44.5,
+          "end_sec": 51.5,
+          "duration_sec": 7.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_99_宫墙雪夜温暖烛火散景_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Pull back as palace lanterns shimmer through falling snow",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 45.2,
+            "end_sec": 50.8,
+            "direction": "Commanding, chilling",
+            "script_line_zh": "半寸残蜡，保住了三万边军的性命——也把那只藏在帷幕后的手，钉死在了药局名册第三页。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 51.5,
+          "end_sec": 56.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Ink-and-vermilion seal chapter wipe hold",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 52.3,
+            "end_sec": 55.1,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "下一回，开柜验方。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_05",
+        "title_zh": "玉玺残蜡之谜",
+        "title_en": "The Jade Seal's Missing Wax",
+        "genre": "historical_palace_wuxia",
+        "description_zh": "大雪封宫的寅时三刻，藏诏阁紫檀案上的传国玉玺原封不动地卧在印匣中，朱砂印泥也平整如镜。可当微距镜头逼近玉玺底角，一粒半寸长的暗红残蜡正卡在篆文刻痕里——宫中只用蜂蜡封军报，唯有北境急递才掺松脂火漆。无人踏雪入殿，是谁在更鼓停歇的两刻钟里偷盖了调兵虎符？",
+        "description_en": "At the third watch on a snow-locked palace night, the imperial jade seal rests undisturbed inside its glowing box with spotless cinnabar paste—until macro light catches a sliver of pine-resin crimson wax lodged inside a carved corner stroke. No footsteps crossed the courtyard snow; someone stamped a garrison decree from inside the archive itself.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_115_朱红丝绸宫廷夜宴调_CrimsonSilkPalaceNight.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "08_broll_videos_动态自然空镜视频/broll_14_古风朱红宫墙漫天飞雪_9x16_6s.mp4",
+            "duration": 5.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Snowflakes drifting past towering silent vermilion walls",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S02",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_11_tang_vermilion_throne_hall_16x9_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Center crop sweeping upward along crimson pillars"
+          },
+          {
+            "id": "S03",
+            "path": "08_broll_videos_动态自然空镜视频/broll_55_古风藏书阁烛光老胶片_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Flickering candlelight gliding across silent archive shelves"
+          },
+          {
+            "id": "S04",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_04_glowing_jade_treasure_box_9x16.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Slow hover over luminous open jade casket"
+          },
+          {
+            "id": "S05",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_31_jade_imperial_seal_cinnabar_9x16.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Sudden punch-in onto carved jade base and cinnabar glow"
+          },
+          {
+            "id": "S06",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_13_dripping_red_wax_candle_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Macro pulse on crimson wax bead dripping down dark candle",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S07",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_30_traditional_apothecary_hall_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Canted slow push across towering medicine cabinet drawers"
+          },
+          {
+            "id": "S08",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_07_ancient_bronze_oil_lamp_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Sharp impact push as bronze wick flares in shadow"
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_99_宫墙雪夜温暖烛火散景_9x16_6s.mp4",
+            "duration": 7.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Pull back as palace lanterns shimmer through falling snow"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Ink-and-vermilion seal chapter wipe hold"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_03_动态圆形聚光追随遮罩_CircularSpotlightFollow_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 16.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 22.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+            "mode": "auto",
+            "start": 28.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.8,
+                "end": 4.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 5.6,
+                "end": 9.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 11.1,
+                "end": 15.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 16.6,
+                "end": 21.3,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 22.7,
+                "end": 27.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 28.6,
+                "end": 32.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 34.1,
+                "end": 38.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 39.6,
+                "end": 43.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav",
+              "at": 10.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav",
+              "at": 22.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_22_古风武侠战鼓_WuxiaWarDrums_132bpm_low_subkick.wav",
+              "at": 33.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+              "at": 39.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav",
+              "at": 44.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_10_国风朱砂竖排印章_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.8,
+              "end": 4.5,
+              "text": "一场鹅毛大雪封死了九重宫门，整夜没有半枚脚印落入御书房院。",
+              "style": "Main"
+            },
+            {
+              "start": 5.6,
+              "end": 9.9,
+              "text": "可天亮后八百里加急却传回密报——北境边军昨夜竟收到了盖着御宝的撤防密诏。",
+              "style": "Main"
+            },
+            {
+              "start": 11.1,
+              "end": 15.4,
+              "text": "值守的司印官发誓印匣铜锁寸步未离视线，里面朱砂印泥更是平整如新。",
+              "style": "Main"
+            },
+            {
+              "start": 16.6,
+              "end": 21.3,
+              "text": "直到验印老匠把玉匣侧倾三十度，借着油灯逆光，在玉钮阴刻纹里看见了一抹异色。",
+              "style": "Main"
+            },
+            {
+              "start": 22.7,
+              "end": 27.4,
+              "text": "那不是朱砂，而是一粒融化后又凝住的松脂红蜡——恰巧卡在‘受命’二字的折角里。",
+              "style": "Main"
+            },
+            {
+              "start": 28.6,
+              "end": 32.9,
+              "text": "宫中封诏从来只用澄黄蜂蜡，掺进松脂防潮的暗红火漆，全城只有太医院药库备存。",
+              "style": "Main"
+            },
+            {
+              "start": 34.1,
+              "end": 38.5,
+              "text": "而每逢大雪封殿，唯一被允许连夜入藏诏阁送炭熏潮的，正是东厢药局的暗道提篮。",
+              "style": "Main"
+            },
+            {
+              "start": 39.6,
+              "end": 43.8,
+              "text": "偷印的人根本没有偷走玉玺——他只是用热蜡拓下阴模，再把真玺原样放回印泥之上。",
+              "style": "Main"
+            },
+            {
+              "start": 45.2,
+              "end": 50.8,
+              "text": "半寸残蜡，保住了三万边军的性命——也把那只藏在帷幕后的手，钉死在了药局名册第三页。",
+              "style": "Main"
+            },
+            {
+              "start": 52.3,
+              "end": 55.1,
+              "text": "下一回，开柜验方。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_04_古风宫廷权谋成套配乐包_AncientPalaceKit.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_115_朱红丝绸宫廷夜宴调_CrimsonSilkPalaceNight.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_129_微距悬疑烛光暗暖调_MacroMysteryCandlelight.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_05_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_9x16_4s.mp4",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_10_国风朱砂竖排印章_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_02_historical_palace_drama.json",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_bass.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_lead_melody.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_30_traditional_apothecary_hall_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_15_ancient_palace_courtyard_2.90s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_14_古风朱红宫墙漫天飞雪_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_11_tang_vermilion_throne_hall_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_55_古风藏书阁烛光老胶片_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_04_glowing_jade_treasure_box_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_03_动态圆形聚光追随遮罩_CircularSpotlightFollow_9x16_4s.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_31_jade_imperial_seal_cinnabar_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_13_dripping_red_wax_candle_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_30_traditional_apothecary_hall_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_22_古风武侠战鼓_WuxiaWarDrums_132bpm_low_subkick.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_07_ancient_bronze_oil_lamp_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_20_古风金墨卷轴_9x16.ass",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_99_宫墙雪夜温暖烛火散景_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_27_院线铜管震撼重锤_CinematicBraaamImpact_4s.wav",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_06",
+      "script_number": 6,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_06_palace_wuxia_rain_over_crimson_courtyard.md",
+      "title_en": "Rain Over the Crimson Courtyard",
+      "title_zh": "朱墙夜雨",
+      "logline_zh": "大婚前夕，深院红绸在骤雨中浸透成暗沉的绛色。檐下青瓷茶盏还冒着细微热气，门槛内侧却散落着一串绷断的南海东珠——珍珠滚落的方向，并非朝向内室，而是整齐地指向通往梅园月洞门的水渠石缝。一局原本要嫁祸给深院旧人的毒茶案，被一串散珠的方向彻底改写。",
+      "logline_en": "On the eve of an imperial union, sudden rain darkens the crimson silk canopies of an empty courtyard. Beneath the eaves, a celadon teacup still steams while a snapped pearl necklace scatters across silk—every pearl rolling not inward toward the chamber, but straight toward the drainage grate beneath the plum-garden moon gate.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 54.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_115_朱红丝绸宫廷夜宴调_CrimsonSilkPalaceNight.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_12_江南水墨青灰低饱和_InkWashDesat.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4",
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_17_湿版火棉胶银盐边缘微光_WetPlateCollodionShimmer_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_20_古风金墨卷轴_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_02_historical_palace_drama.json",
+        "score_suite_id": "score_02_historical_palace_drama",
+        "bpm": 80,
+        "musical_key": "Am pentatonic",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_15_ancient_palace_courtyard_2.90s.wav"
+        ],
+        "pacing_reference_paths": [
+          "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_04_古风宫廷权谋成套配乐包_AncientPalaceKit.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 5.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 5.0,
+            "end_sec": 10.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 10.5,
+            "end_sec": 16.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 16.0,
+            "end_sec": 21.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 21.5,
+            "end_sec": 27.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 27.0,
+            "end_sec": 32.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 32.5,
+            "end_sec": 38.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 38.5,
+            "end_sec": 44.5,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 44.5,
+            "end_sec": 49.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 49.5,
+            "end_sec": 54.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.8,
+          "end_sec": 4.5,
+          "direction": "Poetic, tense",
+          "script_line_zh": "喜绸挂满西院那夜，一场急雨把朱砂灯笼淋得像将熄的炭火。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 5.5,
+          "end_sec": 9.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "檐下石桌上摆着一盏刚沏好的雨前茶，茶面浮沫还未散尽，院里却已空无一人。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 11.2,
+          "end_sec": 15.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "唯一凌乱的，是散在绛色锦缎上的十八颗南海珠——丝线断口平齐，像是被利刃一刀挑断。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 16.5,
+          "end_sec": 20.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "内侍都说这是主人仓皇逃离时扯断的珠链，可顺着青石板上的落花往回找——"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 22.1,
+          "end_sec": 26.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "内室门槛干爽得没有半点泥水，倒像是有人刻意把珍珠撒在廊下，引走巡夜侍卫的目光。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 27.6,
+          "end_sec": 31.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "真正失踪的并非茶室里的主客，而是那封藏在东珠夹层里的和亲密约。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 33.1,
+          "end_sec": 37.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "数一数锦缎上的珠子：整串原为十九颗，唯独少了最中间那枚空心金珠。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 39.2,
+          "end_sec": 44.0,
+          "direction": "Resolute reveal",
+          "script_line_zh": "雨夜落珠不是惊慌失措，而是一场借雨声掩盖的绝地换信。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 45.1,
+          "end_sec": 49.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "天亮之前，整座深宫还以为这只是一场寻常的春雨。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 50.2,
+          "end_sec": 53.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "可梅园外的快马，已经踏出三百里了。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 5.0,
+          "duration_sec": 5.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_16_red_silk_festive_courtyard_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Slow solemn push through rain-darkened silk banners",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_07_绯红丝绸帷幕剧场拉开_CrimsonSilkCurtain_9x16_3s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.8,
+            "end_sec": 4.5,
+            "direction": "Poetic, tense",
+            "script_line_zh": "喜绸挂满西院那夜，一场急雨把朱砂灯笼淋得像将熄的炭火。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 5.0,
+          "end_sec": 10.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_09_steaming_celadon_teacup_rain_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Macro focus drift across rising mist above celadon porcelain rim",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 5.5,
+            "end_sec": 9.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "檐下石桌上摆着一盏刚沏好的雨前茶，茶面浮沫还未散尽，院里却已空无一人。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 10.5,
+          "end_sec": 16.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_18_spilled_pearl_necklace_silk_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+          "framing_notes": "Sharp punch-in onto severed silk thread & rolling luminous pearls",
+          "transition_path": "03_transitions_视频转场/trans_109_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 11.2,
+            "end_sec": 15.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "唯一凌乱的，是散在绛色锦缎上的十八颗南海珠——丝线断口平齐，像是被利刃一刀挑断。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 16.0,
+          "end_sec": 21.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_11_crimson_rose_petals_wet_stone_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+          "framing_notes": "Wet courtyard stone strewn with crushed dark crimson petals",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_21_正弦液态波浪分屏遮罩_SinusoidalLiquidDivider_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 16.5,
+            "end_sec": 20.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "内侍都说这是主人仓皇逃离时扯断的珠链，可顺着青石板上的落花往回找——"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 21.5,
+          "end_sec": 27.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_13_zen_bamboo_tea_room_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Quiet bamboo-screen chamber with spotless dry floor",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 22.1,
+            "end_sec": 26.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "内室门槛干爽得没有半点泥水，倒像是有人刻意把珍珠撒在廊下，引走巡夜侍卫的目光。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 27.0,
+          "end_sec": 32.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_22_moongate_snowy_plum_garden_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Slow hypnotic glide through stone moon gate into cold plum garden",
+          "transition_path": "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 27.6,
+            "end_sec": 31.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "真正失踪的并非茶室里的主客，而是那封藏在东珠夹层里的和亲密约。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 32.5,
+          "end_sec": 38.5,
+          "duration_sec": 6.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_08_moongate_snowy_plum_garden_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Subtle heartbeat zoom on drifting petals & chill mist beyond moon gate",
+          "transition_path": null,
+          "overlay_paths": [
+            "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_17_湿版火棉胶银盐边缘微光_WetPlateCollodionShimmer_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 33.1,
+            "end_sec": 37.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "数一数锦缎上的珠子：整串原为十九颗，唯独少了最中间那枚空心金珠。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 38.5,
+          "end_sec": 44.5,
+          "duration_sec": 6.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_07_ancient_bronze_oil_lamp_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+          "framing_notes": "Dramatic flare jolt as bronze lamp illuminates water reflections",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 39.2,
+            "end_sec": 44.0,
+            "direction": "Resolute reveal",
+            "script_line_zh": "雨夜落珠不是惊慌失措，而是一场借雨声掩盖的绝地换信。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 44.5,
+          "end_sec": 49.5,
+          "duration_sec": 5.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_77_朱红宫墙飞雪傲梅古韵_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Receding view of red palace walls & cold plum blossoms",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 45.1,
+            "end_sec": 49.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "天亮之前，整座深宫还以为这只是一场寻常的春雨。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 49.5,
+          "end_sec": 54.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Locked ink-seal chapter card",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 50.2,
+            "end_sec": 53.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "可梅园外的快马，已经踏出三百里了。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_06",
+        "title_zh": "朱墙夜雨",
+        "title_en": "Rain Over the Crimson Courtyard",
+        "genre": "historical_palace_wuxia",
+        "description_zh": "大婚前夕，深院红绸在骤雨中浸透成暗沉的绛色。檐下青瓷茶盏还冒着细微热气，门槛内侧却散落着一串绷断的南海东珠——珍珠滚落的方向，并非朝向内室，而是整齐地指向通往梅园月洞门的水渠石缝。一局原本要嫁祸给深院旧人的毒茶案，被一串散珠的方向彻底改写。",
+        "description_en": "On the eve of an imperial union, sudden rain darkens the crimson silk canopies of an empty courtyard. Beneath the eaves, a celadon teacup still steams while a snapped pearl necklace scatters across silk—every pearl rolling not inward toward the chamber, but straight toward the drainage grate beneath the plum-garden moon gate.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_115_朱红丝绸宫廷夜宴调_CrimsonSilkPalaceNight.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_16_red_silk_festive_courtyard_9x16.png",
+            "duration": 5.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Slow solemn push through rain-darkened silk banners"
+          },
+          {
+            "id": "S02",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_09_steaming_celadon_teacup_rain_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Macro focus drift across rising mist above celadon porcelain rim",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_109_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S03",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_18_spilled_pearl_necklace_silk_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Sharp punch-in onto severed silk thread & rolling luminous pearls"
+          },
+          {
+            "id": "S04",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_11_crimson_rose_petals_wet_stone_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Wet courtyard stone strewn with crushed dark crimson petals"
+          },
+          {
+            "id": "S05",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_13_zen_bamboo_tea_room_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Quiet bamboo-screen chamber with spotless dry floor",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S06",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_22_moongate_snowy_plum_garden_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Slow hypnotic glide through stone moon gate into cold plum garden"
+          },
+          {
+            "id": "S07",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_08_moongate_snowy_plum_garden_9x16_6s.mp4",
+            "duration": 6.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Subtle heartbeat zoom on drifting petals & chill mist beyond moon gate"
+          },
+          {
+            "id": "S08",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_07_ancient_bronze_oil_lamp_9x16.png",
+            "duration": 6.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Dramatic flare jolt as bronze lamp illuminates water reflections"
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_77_朱红宫墙飞雪傲梅古韵_9x16_6s.mp4",
+            "duration": 5.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Receding view of red palace walls & cold plum blossoms"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Locked ink-seal chapter card"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_07_绯红丝绸帷幕剧场拉开_CrimsonSilkCurtain_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+            "mode": "auto",
+            "start": 5.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_21_正弦液态波浪分屏遮罩_SinusoidalLiquidDivider_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 16.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_17_湿版火棉胶银盐边缘微光_WetPlateCollodionShimmer_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 32.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+            "mode": "auto",
+            "start": 38.5,
+            "duration": 4.0,
+            "opacity": 0.85
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.8,
+                "end": 4.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 5.5,
+                "end": 9.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 11.2,
+                "end": 15.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 16.5,
+                "end": 20.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 22.1,
+                "end": 26.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 27.6,
+                "end": 31.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 33.1,
+                "end": 37.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 39.2,
+                "end": 44.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 10.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav",
+              "at": 21.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+              "at": 32.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav",
+              "at": 38.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.8,
+              "end": 4.5,
+              "text": "喜绸挂满西院那夜，一场急雨把朱砂灯笼淋得像将熄的炭火。",
+              "style": "Main"
+            },
+            {
+              "start": 5.5,
+              "end": 9.9,
+              "text": "檐下石桌上摆着一盏刚沏好的雨前茶，茶面浮沫还未散尽，院里却已空无一人。",
+              "style": "Main"
+            },
+            {
+              "start": 11.2,
+              "end": 15.4,
+              "text": "唯一凌乱的，是散在绛色锦缎上的十八颗南海珠——丝线断口平齐，像是被利刃一刀挑断。",
+              "style": "Main"
+            },
+            {
+              "start": 16.5,
+              "end": 20.9,
+              "text": "内侍都说这是主人仓皇逃离时扯断的珠链，可顺着青石板上的落花往回找——",
+              "style": "Main"
+            },
+            {
+              "start": 22.1,
+              "end": 26.4,
+              "text": "内室门槛干爽得没有半点泥水，倒像是有人刻意把珍珠撒在廊下，引走巡夜侍卫的目光。",
+              "style": "Main"
+            },
+            {
+              "start": 27.6,
+              "end": 31.9,
+              "text": "真正失踪的并非茶室里的主客，而是那封藏在东珠夹层里的和亲密约。",
+              "style": "Main"
+            },
+            {
+              "start": 33.1,
+              "end": 37.8,
+              "text": "数一数锦缎上的珠子：整串原为十九颗，唯独少了最中间那枚空心金珠。",
+              "style": "Main"
+            },
+            {
+              "start": 39.2,
+              "end": 44.0,
+              "text": "雨夜落珠不是惊慌失措，而是一场借雨声掩盖的绝地换信。",
+              "style": "Main"
+            },
+            {
+              "start": 45.1,
+              "end": 49.0,
+              "text": "天亮之前，整座深宫还以为这只是一场寻常的春雨。",
+              "style": "Main"
+            },
+            {
+              "start": 50.2,
+              "end": 53.2,
+              "text": "可梅园外的快马，已经踏出三百里了。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_04_古风宫廷权谋成套配乐包_AncientPalaceKit.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_115_朱红丝绸宫廷夜宴调_CrimsonSilkPalaceNight.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_12_江南水墨青灰低饱和_InkWashDesat.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_02_historical_palace_drama.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_15_ancient_palace_courtyard_2.90s.wav",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_16_red_silk_festive_courtyard_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_07_绯红丝绸帷幕剧场拉开_CrimsonSilkCurtain_9x16_3s.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_09_steaming_celadon_teacup_rain_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_18_spilled_pearl_necklace_silk_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+        "03_transitions_视频转场/trans_109_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_9x16.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_11_crimson_rose_petals_wet_stone_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_21_正弦液态波浪分屏遮罩_SinusoidalLiquidDivider_9x16_4s.mp4",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_13_zen_bamboo_tea_room_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_22_moongate_snowy_plum_garden_9x16.png",
+        "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_08_moongate_snowy_plum_garden_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_17_湿版火棉胶银盐边缘微光_WetPlateCollodionShimmer_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_07_ancient_bronze_oil_lamp_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_77_朱红宫墙飞雪傲梅古韵_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_20_古风金墨卷轴_9x16.ass",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_07",
+      "script_number": 7,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_07_palace_wuxia_sword_in_mossy_cliff.md",
+      "title_en": "The Sword in the Mossy Cliff",
+      "title_zh": "青苔绝壁断剑",
+      "logline_zh": "云海深处的青苔绝壁石缝间，插着半截锈蚀却未卷刃的青铜断剑，剑柄缠绳早在十年前风化殆尽。江湖传言十年前崖顶双雄同归于尽，但当镜头沿索桥、残阶与青苔间的银锁一路追索，石壁上那道自下而上的剑痕揭穿了真相：那一剑不是为了杀敌，而是为了斩断追兵索道、护住山谷里最后一枚平安符。",
+      "logline_en": "Half-buried in a moss-draped cliff fissure above the clouds sits a bronze sword hilt whose blade never dulled. Legend claims two rivals perished atop the summit ten years ago—until canyon bridges, temple ruins, and an upward-carved gouge in wet stone prove the final stroke severed the pursuers' bridge to save a hidden relic below.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 52.0,
+      "shot_count": 10,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_112_禅意竹林翡翠薄雾调_ZenBambooJadeMist.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_20_古风金墨卷轴_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_07_wuxia_epic_battle.json",
+        "score_suite_id": "score_07_wuxia_epic_battle",
+        "bpm": 128,
+        "musical_key": "Em pentatonic",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_16_grand_cathedral_canyon_4.20s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_08_国风武侠136BPM急促战鼓连斩_Wuxia136BattleCut_30s_9x16.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 4.5,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 4.5,
+            "end_sec": 10.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 10.0,
+            "end_sec": 15.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 15.5,
+            "end_sec": 21.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 21.0,
+            "end_sec": 26.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 26.5,
+            "end_sec": 32.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 32.0,
+            "end_sec": 37.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 37.5,
+            "end_sec": 43.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 43.0,
+            "end_sec": 48.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 48.0,
+            "end_sec": 52.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.7,
+          "end_sec": 4.1,
+          "direction": "Gritty martial-arts storyteller",
+          "script_line_zh": "十年前断云崖一役，江湖人只记得崖顶折了半柄青铜剑。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 5.2,
+          "end_sec": 9.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "十年风雨把剑穗吹成了青苔，可石缝里的刃口却至今亮得照人。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 10.6,
+          "end_sec": 15.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "说书人总讲这是两位宗师争锋失手留下的败笔，可真正懂剑的人只看一眼就沉默了。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 16.1,
+          "end_sec": 20.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "崖壁上那道三尺深痕，起势在低处，收锋却指着半空中的吊桥主缆。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 21.6,
+          "end_sec": 25.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "那根本不是决斗的招式——那是借山风回身一记断桥截路，把百名追兵拦在了绝壁之外。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 27.1,
+          "end_sec": 31.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "顺着断缆垂落的石窝往下寻三丈，青苔盖着一枚从未打开过的旧银锁。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 32.6,
+          "end_sec": 36.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "当年背剑上崖的人从未败给对手，他只是把生路留给了山谷里的渡舟，自己把剑永远钉在了云端。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 38.2,
+          "end_sec": 42.5,
+          "direction": "Heroic resonance",
+          "script_line_zh": "青铜会生锈，铁索会断绝，唯有那一剑护下的山河无恙。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 43.6,
+          "end_sec": 47.5,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "十年后云海再起，终于有人读懂了石壁上的那道逆痕。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 48.6,
+          "end_sec": 51.3,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "而银锁里的地契，指向了下一座孤城。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 4.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_24_cliffside_stone_pagoda_steps_clouds_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Ascending tilt up cloud-wrapped stone steps",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_24_国风雷霆蓄势高潮_GuofengThunderBuildRiser_120bpm_8s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.7,
+            "end_sec": 4.1,
+            "direction": "Gritty martial-arts storyteller",
+            "script_line_zh": "十年前断云崖一役，江湖人只记得崖顶折了半柄青铜剑。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 4.5,
+          "end_sec": 10.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_17_bronze_sword_hilt_stone_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_11_wuxia_sword_clash_shockwave.json",
+          "framing_notes": "Vertical crop slamming onto bronze sword hilt embedded in rock",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_01_极速光刃闪白冲击套件_LaserBladeFlash_9x16_60fps.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 5.2,
+            "end_sec": 9.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "十年风雨把剑穗吹成了青苔，可石缝里的刃口却至今亮得照人。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 10.0,
+          "end_sec": 15.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_06_bamboo_canyon_bridge_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Swaying fog across narrow bamboo canyon suspension bridge",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_22_古风武侠战鼓_WuxiaWarDrums_132bpm_low_subkick.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 10.6,
+            "end_sec": 15.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "说书人总讲这是两位宗师争锋失手留下的败笔，可真正懂剑的人只看一眼就沉默了。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 15.5,
+          "end_sec": 21.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_15_翡翠竹海石阶流动白雾_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Mist gliding over damp emerald stone steps",
+          "transition_path": "03_transitions_视频转场/trans_07_云雾缭绕穿云遮罩_CloudMistWipe_LumaMatte_1080p60.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 16.1,
+            "end_sec": 20.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "崖壁上那道三尺深痕，起势在低处，收锋却指着半空中的吊桥主缆。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 21.0,
+          "end_sec": 26.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_15_mossy_sunken_stone_temple_ruins_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_21_reveal_crane_descend.json",
+          "framing_notes": "Vertical crane descend into forgotten sunken stone ruins",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_01_对角利刃分屏滑入_DiagonalRazorSplitSlide_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_23_古风武侠战鼓_WuxiaWarDrums_132bpm_mid_taiko_snare.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 21.6,
+            "end_sec": 25.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "那根本不是决斗的招式——那是借山风回身一记断桥截路，把百名追兵拦在了绝壁之外。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 26.5,
+          "end_sec": 32.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_26_silver_locket_mossy_stone_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Tender macro hover over tarnished silver locket nestled in damp moss",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 27.1,
+            "end_sec": 31.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "顺着断缆垂落的石窝往下寻三丈，青苔盖着一枚从未打开过的旧银锁。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 32.0,
+          "end_sec": 37.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_82_翠竹林海雾霭石阶古刹_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_03_whip_pan_right_snap.json",
+          "framing_notes": "Fast bamboo wind rush transitioning toward dusk cliff",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 32.6,
+            "end_sec": 36.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "当年背剑上崖的人从未败给对手，他只是把生路留给了山谷里的渡舟，自己把剑永远钉在了云端。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 37.5,
+          "end_sec": 43.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_79_悬崖古松残阳叠嶂暖金_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_11_wuxia_sword_clash_shockwave.json",
+          "framing_notes": "Golden sunset ridge reveal over ancient cliff pine",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 38.2,
+            "end_sec": 42.5,
+            "direction": "Heroic resonance",
+            "script_line_zh": "青铜会生锈，铁索会断绝，唯有那一剑护下的山河无恙。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 43.0,
+          "end_sec": 48.0,
+          "duration_sec": 5.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_76_仙侠云海浮峰飞瀑亭台_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Sweeping pull-out over sunlit cloud peaks & waterfalls",
+          "transition_path": "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 43.6,
+            "end_sec": 47.5,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "十年后云海再起，终于有人读懂了石壁上的那道逆痕。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 48.0,
+          "end_sec": 52.0,
+          "duration_sec": 4.0,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_06_仙侠玉光流云章节卡_XianxiaCloudChapter_9x16_3.8s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Locked jade cloud chapter card (fade)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 48.6,
+            "end_sec": 51.3,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "而银锁里的地契，指向了下一座孤城。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_07",
+        "title_zh": "青苔绝壁断剑",
+        "title_en": "The Sword in the Mossy Cliff",
+        "genre": "historical_palace_wuxia",
+        "description_zh": "云海深处的青苔绝壁石缝间，插着半截锈蚀却未卷刃的青铜断剑，剑柄缠绳早在十年前风化殆尽。江湖传言十年前崖顶双雄同归于尽，但当镜头沿索桥、残阶与青苔间的银锁一路追索，石壁上那道自下而上的剑痕揭穿了真相：那一剑不是为了杀敌，而是为了斩断追兵索道、护住山谷里最后一枚平安符。",
+        "description_en": "Half-buried in a moss-draped cliff fissure above the clouds sits a bronze sword hilt whose blade never dulled. Legend claims two rivals perished atop the summit ten years ago—until canyon bridges, temple ruins, and an upward-carved gouge in wet stone prove the final stroke severed the pursuers' bridge to save a hidden relic below.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_112_禅意竹林翡翠薄雾调_ZenBambooJadeMist.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_24_cliffside_stone_pagoda_steps_clouds_9x16.png",
+            "duration": 4.5,
+            "loop": false,
+            "ken_burns": "pan_up",
+            "zoom_amount": 0.1,
+            "notes": "Ascending tilt up cloud-wrapped stone steps",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_01_极速光刃闪白冲击套件_LaserBladeFlash_9x16_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S02",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_17_bronze_sword_hilt_stone_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical crop slamming onto bronze sword hilt embedded in rock"
+          },
+          {
+            "id": "S03",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_06_bamboo_canyon_bridge_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Swaying fog across narrow bamboo canyon suspension bridge",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_07_云雾缭绕穿云遮罩_CloudMistWipe_LumaMatte_1080p60.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S04",
+            "path": "08_broll_videos_动态自然空镜视频/broll_15_翡翠竹海石阶流动白雾_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Mist gliding over damp emerald stone steps"
+          },
+          {
+            "id": "S05",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_15_mossy_sunken_stone_temple_ruins_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "pan_down",
+            "zoom_amount": 0.1,
+            "notes": "Vertical crane descend into forgotten sunken stone ruins"
+          },
+          {
+            "id": "S06",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_26_silver_locket_mossy_stone_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Tender macro hover over tarnished silver locket nestled in damp moss"
+          },
+          {
+            "id": "S07",
+            "path": "08_broll_videos_动态自然空镜视频/broll_82_翠竹林海雾霭石阶古刹_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Fast bamboo wind rush transitioning toward dusk cliff"
+          },
+          {
+            "id": "S08",
+            "path": "08_broll_videos_动态自然空镜视频/broll_79_悬崖古松残阳叠嶂暖金_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Golden sunset ridge reveal over ancient cliff pine",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_76_仙侠云海浮峰飞瀑亭台_9x16_6s.mp4",
+            "duration": 5.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Sweeping pull-out over sunlit cloud peaks & waterfalls"
+          },
+          {
+            "id": "S10",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_06_仙侠玉光流云章节卡_XianxiaCloudChapter_9x16_3.8s.mp4",
+            "duration": 4.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Locked jade cloud chapter card (fade)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+            "mode": "auto",
+            "start": 10.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_01_对角利刃分屏滑入_DiagonalRazorSplitSlide_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 21.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.7,
+                "end": 4.1,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 5.2,
+                "end": 9.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 10.6,
+                "end": 15.0,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 16.1,
+                "end": 20.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 21.6,
+                "end": 25.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 27.1,
+                "end": 31.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 32.6,
+                "end": 36.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 38.2,
+                "end": 42.5,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_24_国风雷霆蓄势高潮_GuofengThunderBuildRiser_120bpm_8s.wav",
+              "at": 0.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav",
+              "at": 4.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_22_古风武侠战鼓_WuxiaWarDrums_132bpm_low_subkick.wav",
+              "at": 10.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_23_古风武侠战鼓_WuxiaWarDrums_132bpm_mid_taiko_snare.wav",
+              "at": 21.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+              "at": 32.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_20_古风金墨卷轴_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.7,
+              "end": 4.1,
+              "text": "十年前断云崖一役，江湖人只记得崖顶折了半柄青铜剑。",
+              "style": "Main"
+            },
+            {
+              "start": 5.2,
+              "end": 9.5,
+              "text": "十年风雨把剑穗吹成了青苔，可石缝里的刃口却至今亮得照人。",
+              "style": "Main"
+            },
+            {
+              "start": 10.6,
+              "end": 15.0,
+              "text": "说书人总讲这是两位宗师争锋失手留下的败笔，可真正懂剑的人只看一眼就沉默了。",
+              "style": "Main"
+            },
+            {
+              "start": 16.1,
+              "end": 20.4,
+              "text": "崖壁上那道三尺深痕，起势在低处，收锋却指着半空中的吊桥主缆。",
+              "style": "Main"
+            },
+            {
+              "start": 21.6,
+              "end": 25.9,
+              "text": "那根本不是决斗的招式——那是借山风回身一记断桥截路，把百名追兵拦在了绝壁之外。",
+              "style": "Main"
+            },
+            {
+              "start": 27.1,
+              "end": 31.5,
+              "text": "顺着断缆垂落的石窝往下寻三丈，青苔盖着一枚从未打开过的旧银锁。",
+              "style": "Main"
+            },
+            {
+              "start": 32.6,
+              "end": 36.9,
+              "text": "当年背剑上崖的人从未败给对手，他只是把生路留给了山谷里的渡舟，自己把剑永远钉在了云端。",
+              "style": "Main"
+            },
+            {
+              "start": 38.2,
+              "end": 42.5,
+              "text": "青铜会生锈，铁索会断绝，唯有那一剑护下的山河无恙。",
+              "style": "Main"
+            },
+            {
+              "start": 43.6,
+              "end": 47.5,
+              "text": "十年后云海再起，终于有人读懂了石壁上的那道逆痕。",
+              "style": "Main"
+            },
+            {
+              "start": 48.6,
+              "end": 51.3,
+              "text": "而银锁里的地契，指向了下一座孤城。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_08_国风武侠136BPM急促战鼓连斩_Wuxia136BattleCut_30s_9x16.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_112_禅意竹林翡翠薄雾调_ZenBambooJadeMist.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_03_35mm日光250D银盐胶片颗粒_35mm250DDaylight_9x16_4s.mp4",
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_01_极速光刃闪白冲击套件_LaserBladeFlash_9x16_60fps.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_20_古风金墨卷轴_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_07_wuxia_epic_battle.json",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_drums.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_bass.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_harmony_pad.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_07_wuxia_epic_battle_128bpm_Em_lead_melody.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_16_grand_cathedral_canyon_4.20s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_24_cliffside_stone_pagoda_steps_clouds_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_24_国风雷霆蓄势高潮_GuofengThunderBuildRiser_120bpm_8s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_17_bronze_sword_hilt_stone_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_11_wuxia_sword_clash_shockwave.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_06_bamboo_canyon_bridge_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_22_古风武侠战鼓_WuxiaWarDrums_132bpm_low_subkick.wav",
+        "08_broll_videos_动态自然空镜视频/broll_15_翡翠竹海石阶流动白雾_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "03_transitions_视频转场/trans_07_云雾缭绕穿云遮罩_CloudMistWipe_LumaMatte_1080p60.mp4",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_15_mossy_sunken_stone_temple_ruins_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_21_reveal_crane_descend.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_01_对角利刃分屏滑入_DiagonalRazorSplitSlide_9x16_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_23_古风武侠战鼓_WuxiaWarDrums_132bpm_mid_taiko_snare.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_26_silver_locket_mossy_stone_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "08_broll_videos_动态自然空镜视频/broll_82_翠竹林海雾霭石阶古刹_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_03_whip_pan_right_snap.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_16_古风战鼓滚奏急刹_WuxiaWarDrumRollCutoff_120bpm_4s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_79_悬崖古松残阳叠嶂暖金_9x16_6s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_76_仙侠云海浮峰飞瀑亭台_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_06_仙侠玉光流云章节卡_XianxiaCloudChapter_9x16_3.8s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_08",
+      "script_number": 8,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_08_palace_wuxia_midnight_lanterns_jiangnan_bridge.md",
+      "title_en": "Midnight Lanterns at the Jiangnan Bridge",
+      "title_zh": "江南石桥子夜灯",
+      "logline_zh": "烟雨江南的青石拱桥，每逢子夜三更便会亮起七盏临水孤灯，唯独中拱石阶下空着第八盏灯钩。运河乌篷茶栈的油灯彻夜未熄，一只折得工整的素纸船顺暗流漂过桥洞，船底压着半枚泛黄的茶引铜牌。顺着七明一暗的灯阵排布，尘封二十年的漕运沉银案终于浮出水面。",
+      "logline_en": "At the stroke of midnight, seven lanterns flicker along a misty Jiangnan stone arch bridge while the eighth iron hook beneath the center span stays dark. From the riverside tea dock, a folded paper boat drifts through the canal carrying a brass canal-pass token—deciphering a twenty-year salt-and-silver shipment cipher hidden in lantern light.",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920",
+      "fps": 30,
+      "total_duration_sec": 58.0,
+      "shot_count": 11,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_12_江南水墨青灰低饱和_InkWashDesat.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_17_湿版火棉胶银盐边缘微光_WetPlateCollodionShimmer_9x16_4s.mp4",
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_05_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_9x16_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_10_国风朱砂竖排印章_9x16.ass",
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_02_historical_palace_drama.json",
+        "score_suite_id": "score_02_historical_palace_drama",
+        "bpm": 80,
+        "musical_key": "Am pentatonic",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_07_bamboo_tea_pavilion_1.10s.wav"
+        ],
+        "pacing_reference_paths": [
+          "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_04_古风宫廷权谋成套配乐包_AncientPalaceKit.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 5.5,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 5.5,
+            "end_sec": 11.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 11.0,
+            "end_sec": 16.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 16.5,
+            "end_sec": 22.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 22.0,
+            "end_sec": 27.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 27.5,
+            "end_sec": 33.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 33.0,
+            "end_sec": 38.5,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 38.5,
+            "end_sec": 43.5,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 43.5,
+            "end_sec": 49.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 49.0,
+            "end_sec": 53.5,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S11",
+            "start_sec": 53.5,
+            "end_sec": 58.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.8,
+          "end_sec": 4.9,
+          "direction": "Hushed, lyrical",
+          "script_line_zh": "水乡老人常叮嘱，子夜路过永宁石桥，切莫去数桥洞下挂着几盏灯。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 6.1,
+          "end_sec": 10.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "八个铁钩永远只点亮七盏，空出哪一盏，夜里的乌篷船便往哪条暗汊靠岸。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 11.6,
+          "end_sec": 15.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "二十年前沉在运河底的十万两漕银，案卷里只留下一句——‘七星缺位，渡口自明’。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 17.1,
+          "end_sec": 21.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "今夜三更，茶栈阶下忽然漂来一只未湿船底的素纸船，顺着回流精准停在空钩下方。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 22.6,
+          "end_sec": 26.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "展开船折，内页没有半个字，只有七个针眼刺出的北斗阵位。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 28.1,
+          "end_sec": 32.4,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "把针眼倒映在桥洞水面，第八个缺口对准的根本不是河岸，而是水下那口废弃的石闸。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 33.6,
+          "end_sec": 37.9,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "当年守桥的老茶博士每晚少挂一盏灯，整整二十年，只为提醒后来人潮退三尺见真章。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 39.1,
+          "end_sec": 42.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "沉银从未沉入江心，它就锁在整座江南城最喧闹的石桥底下。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 44.2,
+          "end_sec": 48.5,
+          "direction": "Resonant epiphany",
+          "script_line_zh": "就在今夜落潮之时，那枚空了二十年的铁钩，终于等来了第八盏灯。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 49.6,
+          "end_sec": 53.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "雨停之前，石闸的铁链缓缓绷紧。"
+        },
+        {
+          "slot_id": "VO_SLOT_11",
+          "start_sec": 54.3,
+          "end_sec": 57.1,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "下一集，潜入桥洞。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 5.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_03_misty_jiangnan_arch_bridge_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Slow glide toward mist-veiled stone arch bridge",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.8,
+            "end_sec": 4.9,
+            "direction": "Hushed, lyrical",
+            "script_line_zh": "水乡老人常叮嘱，子夜路过永宁石桥，切莫去数桥洞下挂着几盏灯。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 5.5,
+          "end_sec": 11.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_78_江南烟雨灯笼青石古巷_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_17_ship_deck_ocean_sway.json",
+          "framing_notes": "Gentle boat-point-of-view sway along wet lantern alley",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 6.1,
+            "end_sec": 10.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "八个铁钩永远只点亮七盏，空出哪一盏，夜里的乌篷船便往哪条暗汊靠岸。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 11.0,
+          "end_sec": 16.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_07_lantern_riverside_tea_dock_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Quiet lantern glow reflecting across wooden tea dock",
+          "transition_path": "03_transitions_视频转场/trans_109_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 11.6,
+            "end_sec": 15.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "二十年前沉在运河底的十万两漕银，案卷里只留下一句——‘七星缺位，渡口自明’。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 16.5,
+          "end_sec": 22.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_30_folded_paper_boat_dark_water_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Vertical crop tracking pale paper boat across midnight ink water",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_29_同心涟漪光环扩散遮罩_ConcentricRippleRingMask_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 17.1,
+            "end_sec": 21.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "今夜三更，茶栈阶下忽然漂来一只未湿船底的素纸船，顺着回流精准停在空钩下方。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 22.0,
+          "end_sec": 27.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_09_steaming_celadon_teacup_rain_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+          "framing_notes": "Warm celadon cup beside damp bamboo railing",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 22.6,
+            "end_sec": 26.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "展开船折，内页没有半个字，只有七个针眼刺出的北斗阵位。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 27.5,
+          "end_sec": 33.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_06_misty_jiangnan_stone_arch_bridge_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Vertigo lock onto bridge arch reflection forming a complete circle",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_01_刑侦红线线索节点网_DetectiveRedThreadWeb_9x16_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 28.1,
+            "end_sec": 32.4,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "把针眼倒映在桥洞水面，第八个缺口对准的根本不是河岸，而是水下那口废弃的石闸。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 33.0,
+          "end_sec": 38.5,
+          "duration_sec": 5.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_121_古风香炉青烟禅意竹刹_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+          "framing_notes": "Swirling incense smoke inside quiet dockside shrine",
+          "transition_path": "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 33.6,
+            "end_sec": 37.9,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "当年守桥的老茶博士每晚少挂一盏灯，整整二十年，只为提醒后来人潮退三尺见真章。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 38.5,
+          "end_sec": 43.5,
+          "duration_sec": 5.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_16_golden_antique_skeleton_key_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+          "framing_notes": "Rapid punch-in onto ancient brass sluice key revealed inside paper fold",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_12_反转寂静真空急刹_PlotTwistVacuumCutoff_120bpm_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 39.1,
+            "end_sec": 42.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "沉银从未沉入江心，它就锁在整座江南城最喧闹的石桥底下。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 43.5,
+          "end_sec": 49.0,
+          "duration_sec": 5.5,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_20_lantern_lit_riverside_tea_dock_9x16.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+          "framing_notes": "Warm lantern glow flares over silent dark river",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_26_深渊超重低音坠落_AbyssSubBassDrop_3p5s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 44.2,
+            "end_sec": 48.5,
+            "direction": "Resonant epiphany",
+            "script_line_zh": "就在今夜落潮之时，那枚空了二十年的铁钩，终于等来了第八盏灯。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 49.0,
+          "end_sec": 53.5,
+          "duration_sec": 4.5,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_98_古风竹海流沙笔韵禅烟_9x16_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Dissolving misty brush-ink bamboo vista",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 49.6,
+            "end_sec": 53.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "雨停之前，石闸的铁链缓缓绷紧。"
+          }
+        },
+        {
+          "shot_id": "S11",
+          "start_sec": 53.5,
+          "end_sec": 58.0,
+          "duration_sec": 4.5,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Locked vermilion-ink chapter bumper",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_11",
+            "start_sec": 54.3,
+            "end_sec": 57.1,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "下一集，潜入桥洞。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_08",
+        "title_zh": "江南石桥子夜灯",
+        "title_en": "Midnight Lanterns at the Jiangnan Bridge",
+        "genre": "historical_palace_wuxia",
+        "description_zh": "烟雨江南的青石拱桥，每逢子夜三更便会亮起七盏临水孤灯，唯独中拱石阶下空着第八盏灯钩。运河乌篷茶栈的油灯彻夜未熄，一只折得工整的素纸船顺暗流漂过桥洞，船底压着半枚泛黄的茶引铜牌。顺着七明一暗的灯阵排布，尘封二十年的漕运沉银案终于浮出水面。",
+        "description_en": "At the stroke of midnight, seven lanterns flicker along a misty Jiangnan stone arch bridge while the eighth iron hook beneath the center span stays dark. From the riverside tea dock, a folded paper boat drifts through the canal carrying a brass canal-pass token—deciphering a twenty-year salt-and-silver shipment cipher hidden in lantern light.",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_12_江南水墨青灰低饱和_InkWashDesat.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_03_misty_jiangnan_arch_bridge_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Slow glide toward mist-veiled stone arch bridge"
+          },
+          {
+            "id": "S02",
+            "path": "08_broll_videos_动态自然空镜视频/broll_78_江南烟雨灯笼青石古巷_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Gentle boat-point-of-view sway along wet lantern alley",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_109_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S03",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_07_lantern_riverside_tea_dock_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Quiet lantern glow reflecting across wooden tea dock"
+          },
+          {
+            "id": "S04",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_30_folded_paper_boat_dark_water_16x9.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertical crop tracking pale paper boat across midnight ink water"
+          },
+          {
+            "id": "S05",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_09_steaming_celadon_teacup_rain_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Warm celadon cup beside damp bamboo railing"
+          },
+          {
+            "id": "S06",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_06_misty_jiangnan_stone_arch_bridge_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Vertigo lock onto bridge arch reflection forming a complete circle",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S07",
+            "path": "08_broll_videos_动态自然空镜视频/broll_121_古风香炉青烟禅意竹刹_9x16_6s.mp4",
+            "duration": 5.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Swirling incense smoke inside quiet dockside shrine"
+          },
+          {
+            "id": "S08",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_16_golden_antique_skeleton_key_9x16.png",
+            "duration": 5.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Rapid punch-in onto ancient brass sluice key revealed inside paper fold"
+          },
+          {
+            "id": "S09",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_20_lantern_lit_riverside_tea_dock_9x16.png",
+            "duration": 5.5,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Warm lantern glow flares over silent dark river"
+          },
+          {
+            "id": "S10",
+            "path": "08_broll_videos_动态自然空镜视频/broll_98_古风竹海流沙笔韵禅烟_9x16_6s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Dissolving misty brush-ink bamboo vista"
+          },
+          {
+            "id": "S11",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4",
+            "duration": 4.5,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Locked vermilion-ink chapter bumper"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_29_同心涟漪光环扩散遮罩_ConcentricRippleRingMask_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 16.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_01_刑侦红线线索节点网_DetectiveRedThreadWeb_9x16_4s.mp4",
+            "mode": "auto",
+            "start": 27.5,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+            "mode": "auto",
+            "start": 38.5,
+            "duration": 4.0,
+            "opacity": 0.85
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.8,
+                "end": 4.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 6.1,
+                "end": 10.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 11.6,
+                "end": 15.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 17.1,
+                "end": 21.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 22.6,
+                "end": 26.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 28.1,
+                "end": 32.4,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 33.6,
+                "end": 37.9,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 39.1,
+                "end": 42.8,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 22.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav",
+              "at": 33.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_12_反转寂静真空急刹_PlotTwistVacuumCutoff_120bpm_4s.wav",
+              "at": 38.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_26_深渊超重低音坠落_AbyssSubBassDrop_3p5s.wav",
+              "at": 43.5,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_10_国风朱砂竖排印章_9x16.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.8,
+              "end": 4.9,
+              "text": "水乡老人常叮嘱，子夜路过永宁石桥，切莫去数桥洞下挂着几盏灯。",
+              "style": "Main"
+            },
+            {
+              "start": 6.1,
+              "end": 10.4,
+              "text": "八个铁钩永远只点亮七盏，空出哪一盏，夜里的乌篷船便往哪条暗汊靠岸。",
+              "style": "Main"
+            },
+            {
+              "start": 11.6,
+              "end": 15.9,
+              "text": "二十年前沉在运河底的十万两漕银，案卷里只留下一句——‘七星缺位，渡口自明’。",
+              "style": "Main"
+            },
+            {
+              "start": 17.1,
+              "end": 21.4,
+              "text": "今夜三更，茶栈阶下忽然漂来一只未湿船底的素纸船，顺着回流精准停在空钩下方。",
+              "style": "Main"
+            },
+            {
+              "start": 22.6,
+              "end": 26.9,
+              "text": "展开船折，内页没有半个字，只有七个针眼刺出的北斗阵位。",
+              "style": "Main"
+            },
+            {
+              "start": 28.1,
+              "end": 32.4,
+              "text": "把针眼倒映在桥洞水面，第八个缺口对准的根本不是河岸，而是水下那口废弃的石闸。",
+              "style": "Main"
+            },
+            {
+              "start": 33.6,
+              "end": 37.9,
+              "text": "当年守桥的老茶博士每晚少挂一盏灯，整整二十年，只为提醒后来人潮退三尺见真章。",
+              "style": "Main"
+            },
+            {
+              "start": 39.1,
+              "end": 42.8,
+              "text": "沉银从未沉入江心，它就锁在整座江南城最喧闹的石桥底下。",
+              "style": "Main"
+            },
+            {
+              "start": 44.2,
+              "end": 48.5,
+              "text": "就在今夜落潮之时，那枚空了二十年的铁钩，终于等来了第八盏灯。",
+              "style": "Main"
+            },
+            {
+              "start": 49.6,
+              "end": 53.0,
+              "text": "雨停之前，石闸的铁链缓缓绷紧。",
+              "style": "Main"
+            },
+            {
+              "start": 54.3,
+              "end": 57.1,
+              "text": "下一集，潜入桥洞。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_04_古风宫廷权谋成套配乐包_AncientPalaceKit.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_12_江南水墨青灰低饱和_InkWashDesat.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_17_湿版火棉胶银盐边缘微光_WetPlateCollodionShimmer_9x16_4s.mp4",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_05_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_9x16_4s.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_10_国风朱砂竖排印章_9x16.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_02_historical_palace_drama.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_13_zen_bamboo_tea_room_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_07_bamboo_tea_pavilion_1.10s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_03_misty_jiangnan_arch_bridge_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_11_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_9x16_3s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_07_国风玉翠水墨卷轴标_JadeInkScrollTab_9x16.webm",
+        "08_broll_videos_动态自然空镜视频/broll_78_江南烟雨灯笼青石古巷_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_17_ship_deck_ocean_sway.json",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_07_lantern_riverside_tea_dock_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "03_transitions_视频转场/trans_109_同心水波涟漪扩散遮罩_ConcentricWaterRipple_LumaMatte_9x16.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_30_folded_paper_boat_dark_water_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_29_同心涟漪光环扩散遮罩_ConcentricRippleRingMask_9x16_4s.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_09_steaming_celadon_teacup_rain_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_06_heartbeat_double_pulse_zoom.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_06_misty_jiangnan_stone_arch_bridge_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_01_刑侦红线线索节点网_DetectiveRedThreadWeb_9x16_4s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_121_古风香炉青烟禅意竹刹_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_13_dutch_angle_tension_tilt.json",
+        "03_transitions_视频转场/trans_101_水墨晕染蔓延遮罩_InkBleedBloom_LumaMatte_9x16.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_16_golden_antique_skeleton_key_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_14_crash_zoom_punch_in.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_12_反转寂静真空急刹_PlotTwistVacuumCutoff_120bpm_4s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_20_lantern_lit_riverside_tea_dock_9x16.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_26_深渊超重低音坠落_AbyssSubBassDrop_3p5s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_98_古风竹海流沙笔韵禅烟_9x16_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4"
+      ]
+    }
+  ]
+}

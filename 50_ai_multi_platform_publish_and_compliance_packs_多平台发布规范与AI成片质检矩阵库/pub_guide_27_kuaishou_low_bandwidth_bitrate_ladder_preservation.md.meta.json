@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_27_md",
+  "file_name": "pub_guide_27_kuaishou_low_bandwidth_bitrate_ladder_preservation.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_27_kuaishou_low_bandwidth_bitrate_ladder_preservation.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "快手弱网多码率阶梯保真与暗部防块效应规范：30 CFR 单帧比特保底、降高频无效噪点、本地 720p@1.5Mbps 模拟压测（SSIM >= 0.91）与单声道相位校验。",
+  "summary_en": "Kuaishou low-bandwidth ABR ladder preservation SOP: 30 CFR bit efficiency, noise hygiene, local 720p@1.5Mbps stress test (SSIM >= 0.91), and mono compatibility check.",
+  "ai_director_notes_zh": "核心章节：1. 弱网 ABR 阶梯压缩下的画质杀手 / What Breaks First Under Low-Bitrate ABR / 2. 弱网友好型编码与预处理参数表 / Low-Bandwidth-Resilient Encoding Spec / 3. 本地模拟弱网 1.5 Mbps 压力测试命令 / Local 1.5 Mbps ABR Stress Simulation / ① 生产版干净源输出（Profile 12 + QC） / ② 本地弱网 720p@1.5Mbps 模拟压力测试（仅检验，不上传此模拟片！）。含具体参数表、可直接执行的 FFmpeg/Python CLI 命令、验收清单与排坑指引，可与同目录 pub_profile_*.json 及 4 个自动化 CLI 配套调用。",
+  "when_to_use_zh": "面向快手广域弱网与中低端机型交付，确保低码率 ABR 档依然画面清晰、字幕不崩时查阅。",
+  "avoid_when_zh": "本文件为发布与质检规范手册，不含媒体素材；各平台后台规则会动态调整，上传前请以官方实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["快手短视频", "弱网保真", "防块效应"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_27_kuaishou_low_bandwidth_bitrate_ladder_preservation.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6479,
+    "line_count": 79,
+    "char_count": 3749,
+    "heading_count": 11,
+    "title": "Pub Guide 27 — 快手弱网多码率阶梯保真与暗部防块效应规范",
+    "top_headings": [
+      "Pub Guide 27 — 快手弱网多码率阶梯保真与暗部防块效应规范",
+      "Kuaishou Low-Bandwidth Bitrate-Ladder Preservation & Anti-Blocking SOP",
+      "1. 弱网 ABR 阶梯压缩下的画质杀手 / What Breaks First Under Low-Bitrate ABR",
+      "2. 弱网友好型编码与预处理参数表 / Low-Bandwidth-Resilient Encoding Spec",
+      "3. 本地模拟弱网 1.5 Mbps 压力测试命令 / Local 1.5 Mbps ABR Stress Simulation",
+      "① 生产版干净源输出（Profile 12 + QC）",
+      "② 本地弱网 720p@1.5Mbps 模拟压力测试（仅检验，不上传此模拟片！）",
+      "③ 测算弱网模拟片与清晰源的 SSIM（健康线：>= 0.91）"
+    ],
+    "table_rows": 14,
+    "code_blocks": 1,
+    "language": "zh-Hans+en"
+  }
+}

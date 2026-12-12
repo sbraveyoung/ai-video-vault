@@ -1,0 +1,51 @@
+{
+	Tools = ordered() {
+		FrostVignetteBorder = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "FrostPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "FrostBlur", Source = "XBlurSize", Name = "Frost Blur Radius", Default = 14.0 },
+				Input2 = InstanceInput { SourceOp = "VignetteRing", Source = "Width", Name = "Clear Inner Width", Default = 0.78 },
+				Input3 = InstanceInput { SourceOp = "VignetteRing", Source = "SoftEdge", Name = "Frost Feather", Default = 0.18 },
+				Input4 = InstanceInput { SourceOp = "FrostMerge", Source = "Blend", Name = "Frost Opacity", Default = 0.82 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FrostMerge", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				FrostPipe = PipeRouter {},
+				VignetteRing = EllipseMask {
+					Inputs = {
+						Invert = Input { Value = 1 },
+						Width = Input { Value = 0.78 },
+						Height = Input { Value = 0.82 },
+						SoftEdge = Input { Value = 0.18 },
+					},
+				},
+				FrostBlur = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "FrostPipe", Source = "Output" },
+						XBlurSize = Input { Value = 14.0 },
+						EffectMask = Input { SourceOp = "VignetteRing", Source = "Mask" },
+					},
+				},
+				FrostTint = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "FrostBlur", Source = "Output" },
+						Gain = Input { Value = 1.08 },
+						Saturation = Input { Value = 0.72 },
+						EffectMask = Input { SourceOp = "VignetteRing", Source = "Mask" },
+					},
+				},
+				FrostMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "FrostPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "FrostTint", Source = "Output" },
+						Blend = Input { Value = 0.82 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "FrostVignetteBorder",
+}

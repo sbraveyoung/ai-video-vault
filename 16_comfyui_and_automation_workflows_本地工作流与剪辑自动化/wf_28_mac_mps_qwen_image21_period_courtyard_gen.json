@@ -1,0 +1,162 @@
+{
+  "last_node_id": 12,
+  "last_link_id": 15,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 60],
+      "size": [380, 58],
+      "title": "Mac MPS 推荐：Qwen-Image-2.1 GGUF Q8_0",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Qwen/Qwen-Image-2.1-Q8_0.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [460, 60],
+      "size": [260, 58],
+      "title": "Qwen-Image-2.1 流匹配 Shift=3.1",
+      "properties": {"Node name for S&R": "ModelSamplingAuraFlow"},
+      "inputs": [{"name": "model", "type": "MODEL", "link": 1}],
+      "widgets_values": [3.1],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [40, 160],
+      "size": [380, 82],
+      "properties": {"Node name for S&R": "CLIPLoader"},
+      "widgets_values": ["Qwen/qwen_2.5_vl_7b_fp16.safetensors", "qwen_image"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [3, 4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [40, 280],
+      "size": [380, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["Qwen/qwen_image_vae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [460, 155],
+      "size": [470, 150],
+      "title": "正向年代剧历史空镜庭院提示词（38_ 风格/零人物/零招牌文字）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["Cinematic empty 1930s Republic-era Jiangnan timber-and-gray-brick inner courtyard after autumn rain; weathered blue stone flagstones glistening with shallow puddle reflections, carved lattice wooden veranda doors slightly ajar, muted amber paper lantern glowing softly under dark clay tile eaves, misty white courtyard wall with moss patina, shot on 35mm cinema film 250D, symmetrical architectural framing, strictly empty set, no people, no figures, no readable calligraphy or shop signs."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [6], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [460, 330],
+      "size": [470, 100],
+      "title": "负向过滤（零人物/零现代元素/零文字）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 4}],
+      "widgets_values": ["people, human, pedestrians, silhouettes, animals, modern air conditioners, power wires, cars, readable Chinese text, plaques with writing, neon lights, plastic, cartoon, watermark"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "EmptySD3LatentImage",
+      "pos": [460, 460],
+      "size": [300, 106],
+      "title": "16:9 电影空镜画幅 (1344x768, 32倍数)",
+      "properties": {"Node name for S&R": "EmptySD3LatentImage"},
+      "widgets_values": [1344, 768, 1],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "KSampler",
+      "pos": [980, 60],
+      "size": [320, 262],
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 2},
+        {"name": "positive", "type": "CONDITIONING", "link": 6},
+        {"name": "negative", "type": "CONDITIONING", "link": 7},
+        {"name": "latent_image", "type": "LATENT", "link": 8}
+      ],
+      "widgets_values": [28391044, "randomize", 30, 4.0, "euler", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "VAEDecodeTiled",
+      "pos": [1340, 60],
+      "size": [250, 150],
+      "title": "MPS 分块解码高分辨率建筑纹理",
+      "properties": {"Node name for S&R": "VAEDecodeTiled"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 9},
+        {"name": "vae", "type": "VAE", "link": 5}
+      ],
+      "widgets_values": [512, 64, 64, 8],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [10, 11], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "ImageScale",
+      "pos": [1630, 60],
+      "size": [260, 130],
+      "title": "标准 1920x1080 成片底板输出",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 10}],
+      "widgets_values": ["lanczos", 1920, 1080, "disabled"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "SaveImage",
+      "pos": [1930, 60],
+      "size": [320, 260],
+      "title": "保存 38_ 风格年代剧庭院空镜 PNG",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 12}],
+      "widgets_values": ["mac_mps_qwen21_era_courtyard_16x9"]
+    },
+    {
+      "id": 12,
+      "type": "PreviewImage",
+      "pos": [1630, 230],
+      "size": [260, 210],
+      "title": "原始 1344x768 构图与砖瓦细节检查",
+      "properties": {"Node name for S&R": "PreviewImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 11}]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"],
+    [2, 2, 0, 8, 0, "MODEL"],
+    [3, 3, 0, 5, 0, "CLIP"],
+    [4, 3, 0, 6, 0, "CLIP"],
+    [5, 4, 0, 9, 1, "VAE"],
+    [6, 5, 0, 8, 1, "CONDITIONING"],
+    [7, 6, 0, 8, 2, "CONDITIONING"],
+    [8, 7, 0, 8, 3, "LATENT"],
+    [9, 8, 0, 9, 0, "LATENT"],
+    [10, 9, 0, 10, 0, "IMAGE"],
+    [11, 9, 0, 12, 0, "IMAGE"],
+    [12, 10, 0, 11, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_28 Mac Apple Silicon (MPS) Qwen-Image-2.1 年代剧古风空镜庭院生成工作流 (38_风格)",
+      "bounding": [20, 15, 2260, 580],
+      "color": "#4c3b2c"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Qwen-Image-2.1 GGUF Q8_0 period drama empty courtyard plate generator aligned with category 38_ visual language. Strictly unpopulated architectural set with MPS tiled VAE decode."
+  },
+  "version": 0.4
+}

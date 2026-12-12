@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_17_16x9_ass_bb92",
+  "file_name": "preset_17_影评黑底金框章节卡_16x9.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_17_影评黑底金框章节卡_16x9.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「影评黑底金框章节卡」，画布 1920x1080，含 2 套样式（主字体 Songti SC 62px）与 3 条示例对白。",
+  "summary_en": "ASS kinetic subtitle preset (preset_17_影评黑底金框章节卡_16x9), PlayRes 1920x1080, 2 styles (Songti SC 62px), 3 sample lines.",
+  "ai_director_notes_zh": "标题说明：Universal Kinetic Subtitle Preset: 影评黑底金框章节卡字幕（16:9 横屏）。支持直接替换 [Events] 对白或用 16_/tools/srt_to_ass_kinetic_upgrader.py 批量升级任意 SRT。",
+  "when_to_use_zh": "需要用 FFmpeg 硬件/软件烧录「影评黑底金框章节卡」高辨识度描边或动态字效时直接调用。",
+  "avoid_when_zh": "烧录前确保目标视频分辨率与 PlayRes 比例一致（9:16 或 16:9），且本机已安装对应中文字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["字幕排版", "视觉强调"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -vf \"ass='12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_17_影评黑底金框章节卡_16x9.ass'\" -c:v libx264 -pix_fmt yuv420p -c:a copy sub_burned.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1212,
+    "comment_title": "Universal Kinetic Subtitle Preset: 影评黑底金框章节卡字幕（16:9 横屏）",
+    "play_res_x": 1920,
+    "play_res_y": 1080,
+    "style_count": 2,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "Songti SC",
+        "fontsize": "62",
+        "primary_colour": "&H0076C4E7",
+        "outline_colour": "&H000E1012",
+        "alignment": "5"
+      },
+      {
+        "name": "Sub",
+        "font": "Songti SC",
+        "fontsize": "38",
+        "primary_colour": "&H00E6EFF4",
+        "outline_colour": "&H000E1012",
+        "alignment": "5"
+      }
+    ],
+    "dialogue_line_count": 3
+  }
+}

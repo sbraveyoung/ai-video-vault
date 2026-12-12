@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Deep-Ocean Bathymetric Sonar Depth-Contour Sweep (9x16)</title>
+  <defs>
+    <linearGradient id="abyssCol" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#083344" stop-opacity="0.94"/>
+      <stop offset="45%" stop-color="#0C4A6E" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="sonarFan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.48"/>
+      <stop offset="65%" stop-color="#0EA5E9" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="seabedRidge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="45%" stop-color="#134E4A"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </linearGradient>
+    <filter id="sonarGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Vertical Abyssal Bathymetry Console Enclosure -->
+  <rect x="85" y="90" width="910" height="1740" rx="42" fill="url(#abyssCol)" stroke="#0891B2" stroke-width="4"/>
+
+  <!-- Depth Strata Horizontal Reference Lines & Left Depth Ruler Ticks -->
+  <g stroke="#22D3EE" stroke-width="1.5" opacity="0.28">
+    <path d="M135 420 H945 M135 680 H945 M135 940 H945 M135 1200 H945 M135 1460 H945"/>
+    <path d="M120 300 H152 M120 420 H164 M120 550 H152 M120 680 H164 M120 810 H152 M120 940 H164 M120 1070 H152 M120 1200 H164 M120 1330 H152 M120 1460 H164"/>
+  </g>
+
+  <!-- Surface Acoustic Transducer Vessel Module (Pure Geometric Hull) -->
+  <g transform="translate(540 230)">
+    <path d="M-135 -24 H135 L105 26 H-105 Z" fill="#1E293B" stroke="#67E8F9" stroke-width="3.5"/>
+    <rect x="-46" y="-56" width="92" height="32" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="3"/>
+    <circle cx="0" cy="26" r="16" fill="#22D3EE" filter="url(#sonarGlow)">
+      <animate attributeName="r" values="12;20;12" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Sweeping Multi-Beam Acoustic Sonar Fan Cone -->
+  <g transform="translate(540 256)">
+    <polygon points="0,0 -340,1260 340,1260" fill="url(#sonarFan)">
+      <animate attributeName="opacity" values="0.35;0.85;0.35" dur="5s" repeatCount="indefinite"/>
+    </polygon>
+    <!-- Oscillating High-Resolution Narrow Acoustic Beam Ray -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="-16;16;-16" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" dur="6s" repeatCount="indefinite"/>
+      <polygon points="0,0 -44,1240 44,1240" fill="#67E8F9" opacity="0.24" filter="url(#sonarGlow)"/>
+      <line x1="0" y1="0" x2="0" y2="1245" stroke="#A5F3FC" stroke-width="3.5" stroke-dasharray="18 14" filter="url(#sonarGlow)"/>
+    </g>
+    <!-- Expanding Downward Acoustic Ping Arcs -->
+    <g fill="none" stroke="#67E8F9" stroke-width="4" filter="url(#sonarGlow)">
+      <path d="M-40 100 Q0 125 40 100"><animate attributeName="d" values="M-40 100 Q0 125 40 100;M-330 1210 Q0 1320 330 1210" dur="3.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.95;0" dur="3.5s" repeatCount="indefinite"/></path>
+      <path d="M-40 100 Q0 125 40 100"><animate attributeName="d" values="M-40 100 Q0 125 40 100;M-330 1210 Q0 1320 330 1210" begin="1.15s" dur="3.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.95;0" begin="1.15s" dur="3.5s" repeatCount="indefinite"/></path>
+      <path d="M-40 100 Q0 125 40 100"><animate attributeName="d" values="M-40 100 Q0 125 40 100;M-330 1210 Q0 1320 330 1210" begin="2.3s" dur="3.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.95;0" begin="2.3s" dur="3.5s" repeatCount="indefinite"/></path>
+    </g>
+  </g>
+
+  <!-- Mid-Water Bathymetric Topographic Iso-Depth Contour Rings Illuminating on Ping -->
+  <g transform="translate(540 960)" fill="none">
+    <ellipse rx="320" ry="155" stroke="#0891B2" stroke-width="3" opacity="0.45">
+      <animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.5s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse rx="245" ry="116" stroke="#22D3EE" stroke-width="3.5" stroke-dasharray="16 10" opacity="0.5">
+      <animate attributeName="opacity" values="0.25;0.95;0.25" begin="0.4s" dur="3.5s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse rx="170" ry="78" stroke="#67E8F9" stroke-width="3.5" opacity="0.55">
+      <animate attributeName="opacity" values="0.25;0.95;0.25" begin="0.8s" dur="3.5s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse rx="96" ry="44" stroke="#2DD4BF" stroke-width="4" filter="url(#sonarGlow)">
+      <animate attributeName="opacity" values="0.25;1;0.25" begin="1.2s" dur="3.5s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
+  <!-- Abyssal Trench & Oceanic Ridge Cross-Section Profile -->
+  <path d="M90 1445 L210 1380 L315 1475 L415 1545 L505 1660 L585 1645 L675 1510 L790 1395 L885 1455 L990 1420 V1790 Q990 1828 950 1828 H130 Q90 1828 90 1790 Z" fill="url(#seabedRidge)" stroke="#2DD4BF" stroke-width="4"/>
+  <!-- Glowing Bathymetric Ridge Echo Highlight Line -->
+  <path d="M90 1445 L210 1380 L315 1475 L415 1545 L505 1660 L585 1645 L675 1510 L790 1395 L885 1455 L990 1420" fill="none" stroke="#5EEAD4" stroke-width="6" filter="url(#sonarGlow)">
+    <animate attributeName="opacity" values="0.45;1;0.45" dur="3.5s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Echo Return Acoustic Particles Rising from Trench Floor to Transducer -->
+  <g filter="url(#sonarGlow)">
+    <circle r="9" fill="#5EEAD4"><animateMotion path="M540 1650 L540 260" dur="3.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0.8;0" dur="3.5s" repeatCount="indefinite"/></circle>
+    <circle r="8" fill="#67E8F9"><animateMotion path="M315 1475 L540 260" begin="1.2s" dur="3.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0.8;0" begin="1.2s" dur="3.5s" repeatCount="indefinite"/></circle>
+    <circle r="8" fill="#22D3EE"><animateMotion path="M790 1395 L540 260" begin="2.3s" dur="3.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0.8;0" begin="2.3s" dur="3.5s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>

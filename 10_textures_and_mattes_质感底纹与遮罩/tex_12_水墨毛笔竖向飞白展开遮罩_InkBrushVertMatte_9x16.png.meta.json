@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_12_inkbrushvertmatte_9x16_png_b3dd",
+  "file_name": "tex_12_水墨毛笔竖向飞白展开遮罩_InkBrushVertMatte_9x16.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_12_水墨毛笔竖向飞白展开遮罩_InkBrushVertMatte_9x16.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "luma_matte",
+  "asset_type": "image_matte",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）高清 PNG「水墨毛笔竖向飞白展开遮罩」，推荐合成模式 luma_matte，实测平均亮度 0.45，主色调 #080808, #F8F8F8, #C8C8C8。",
+  "summary_en": "1080x1920 (9:16) PNG texture/matte (Ink Brush Vert Matte); recommended compositing mode: luma_matte, measured mean luma 0.45.",
+  "ai_director_notes_zh": "分辨率 1080x1920（9:16），无透明通道（RGB），需通过 luma_matte 通道混合接入时间线；无缝或静帧循环均可直接 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "用作亮度遮罩（白显黑隐）实现「水墨毛笔竖向飞白展开遮罩」分屏、异形视窗或笔刷揭幕合成。",
+  "avoid_when_zh": "不可用普通 overlay 直接覆盖在主画面上（无 Alpha 通道会遮挡全屏），必须配合 alphamerge 或 NLE 亮度键/轨道遮罩。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_direct_visual_overlay", "avoid_occluding_subject_or_text"],
+  "narrative_role": "luma_wipe_matte",
+  "mood_tags": ["图形遮罩", "国风", "雅致", "东方美学"],
+  "scene_tags": ["古风场景", "传统文化", "东方叙事"],
+  "genre_fit": ["古风仙侠", "国潮短剧", "文化纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "luma_matte",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i clip_top.mp4 -loop 1 -i '10_textures_and_mattes_质感底纹与遮罩/tex_12_水墨毛笔竖向飞白展开遮罩_InkBrushVertMatte_9x16.png' -i clip_bg.mp4 -filter_complex \"[1:v]scale=1080:1920,format=gray[m];[0:v]scale=1080:1920,format=rgba[t];[t][m]alphamerge[fg];[2:v]scale=1080:1920[bg];[bg][fg]overlay=shortest=1\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 245748,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#080808", "#F8F8F8", "#C8C8C8", "#A8A8A8"],
+    "mean_luma": 0.4513
+  }
+}

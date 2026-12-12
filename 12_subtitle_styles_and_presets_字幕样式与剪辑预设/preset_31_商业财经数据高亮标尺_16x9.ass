@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 商业财经数据高亮标尺字幕（16:9 横屏）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Hiragino Sans GB,46,&H00FAFCFE,&H0026B8F5,&H2624130A,&H2624130A,-1,0,0,0,100,100,2,0,3,11,0,2,120,120,76,1
+Style: Sub,Hiragino Sans GB,32,&H00F5C242,&H00FAFCFE,&H3824130A,&H3824130A,0,0,0,0,100,100,3,0,3,8,0,2,120,120,34,1
+Style: Accent,Hiragino Sans GB,50,&H0026B8F5,&H00FAFCFE,&H1E24130A,&H1E24130A,-1,0,0,0,100,100,3,0,3,12,0,2,120,120,76,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:03.20,Accent,,0,0,0,,{\fad(120,140)\fsp6\t(0,220,\fsp3)}核心增速 +28.4%  |  季度现金流创历史新高
+Dialogue: 0,0:00:03.40,0:00:06.60,Main,,0,0,0,,{\fad(120,120)}拆解财报三张主表，看懂毛利率跃升的底层拐点
+Dialogue: 0,0:00:06.85,0:00:09.90,Sub,,0,0,0,,{\fad(120,120)}Q3 BENCHMARK  ·  GROSS MARGIN 42.6%  ·  YOY +6.1pp
+Dialogue: 0,0:00:10.15,0:00:13.10,Main,,0,0,0,,{\fad(120,120)}研发投入占比连续四个季度维持在行业前十区间
+Dialogue: 0,0:00:13.30,0:00:15.00,Accent,,0,0,0,,{\fad(120,180)}商业周期洞察 · 深度数据复盘

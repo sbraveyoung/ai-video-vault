@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 108 · WebGL2 四联屏调色与 LUT 实时对比器 (.cube + PNG) · Quad LUT Color Comparator</title>
+<style>
+:root{--bg:#090b10;--panel:#121620;--line:#242c3e;--txt:#e6edf7;--muted:#8a98b3;--acc:#fb923c;--cyan:#38bdf8;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(251,146,60,.16);color:var(--acc);border:1px solid rgba(251,146,60,.4)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button,label.upbtn{background:#1b2233;color:var(--txt);border:1px solid #2e3a52;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center}
+button:hover,label.upbtn:hover{border-color:var(--acc);background:#252f45}
+button.primary{background:linear-gradient(135deg,#ea580c,#db2777);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:345px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0d111a;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:var(--acc);letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.qtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.qtabs button{padding:6px 4px;font-size:11px}
+.qtabs button.active{background:var(--acc);color:#111;border-color:var(--acc)}
+.row{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range]{width:100%;accent-color:var(--acc)}
+select{background:#171e2d;color:var(--txt);border:1px solid #2b374e;border-radius:6px;padding:5px 6px;font-size:12px}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.vp{flex:1;background:#06080c;border:1px solid var(--line);border-radius:12px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#gl{max-width:100%;max-height:100%;cursor:crosshair;border-radius:4px}
+.q-badge{position:absolute;font-size:11px;font-family:monospace;padding:3px 7px;border-radius:5px;background:rgba(9,11,16,.78);border:1px solid rgba(255,255,255,.2);pointer-events:none}
+.scope-bar{height:84px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 10px;display:flex;align-items:center;gap:12px}
+#hist{flex:1;height:68px;background:#070a10;border-radius:6px}
+.hint{font-size:11px;color:var(--muted);width:170px;line-height:1.45}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 108 · WebGL2 四联屏调色与 LUT 实时对比器</span>
+    <span class="tag">WebGL2 2×2 Split · 可拖动十字擦除 · .cube 导出</span>
+  </div>
+  <div class="btns">
+    <label class="upbtn">📁 载入本地画面<input id="fileIn" type="file" accept="image/*" hidden></label>
+    <button id="btnResetSplit">⊞ 居中十字</button>
+    <button id="btnPng" class="primary">⬇ 导出四联对比 PNG</button>
+    <button id="btnCube" class="ok">⬇ 导出当前象限 .cube</button>
+    <button id="btnJson">⬇ 导出调色 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>测试源与布局 <span>SOURCE &amp; LAYOUT</span></h3>
+      <div class="row"><label>合成测试图</label><select id="pattern">
+        <option value="macbeth">24色校准卡 + 灰阶楔</option>
+        <option value="sunset">海岸日落广色域渐变</option>
+        <option value="neon">霓虹暗场高光测试</option>
+        <option value="arch">暖冷光建筑几何色块</option>
+      </select><span>SRC</span></div>
+      <div class="row"><label>对比布局</label><select id="layout">
+        <option value="quad">2×2 拖拽十字四分屏</option>
+        <option value="wipe">左 Q1 / 右 Q2 擦除</option>
+        <option value="single">单屏全览当前象限</option>
+      </select><span>VIEW</span></div>
+      <div class="row"><label>胶片颗粒</label><input id="grain" type="range" min="0" max="0.18" step="0.01" value="0.03"><span id="vGrain">3%</span></div>
+    </div>
+    <div class="card">
+      <h3>编辑象限参数 <span>QUADRANT GRADE</span></h3>
+      <div class="qtabs" id="qtabs">
+        <button data-q="0" class="active">Q1 左上</button>
+        <button data-q="1">Q2 右上</button>
+        <button data-q="2">Q3 左下</button>
+        <button data-q="3">Q4 右下</button>
+      </div>
+      <div class="row"><label>预设风格</label><select id="lookPreset">
+        <option value="rec709">Rec.709 原始中性</option>
+        <option value="tealOrange">Teal &amp; Orange 院线大片</option>
+        <option value="kodak2383">Kodak 2383 暖调胶片</option>
+        <option value="fujiEterna">Fuji Eterna 冷清低饱和</option>
+        <option value="cyber">Cyberpunk 赛博霓虹</option>
+        <option value="bleach">Bleach Bypass 漂白银盐</option>
+        <option value="golden">Golden Hour 日落暖金</option>
+        <option value="noir">Noir 高反差黑白</option>
+      </select><span>LUT</span></div>
+      <div class="row"><label>曝光 Exposure</label><input id="exp" type="range" min="-1.5" max="1.5" step="0.05" value="0"><span id="vExp">0.00</span></div>
+      <div class="row"><label>反差 Contrast</label><input id="con" type="range" min="0.5" max="1.8" step="0.02" value="1"><span id="vCon">1.00</span></div>
+      <div class="row"><label>饱和 Sat</label><input id="sat" type="range" min="0" max="2.0" step="0.02" value="1"><span id="vSat">1.00</span></div>
+      <div class="row"><label>色温 Temp</label><input id="temp" type="range" min="-0.6" max="0.6" step="0.02" value="0"><span id="vTemp">0.00</span></div>
+      <div class="row"><label>色调 Tint</label><input id="tint" type="range" min="-0.5" max="0.5" step="0.02" value="0"><span id="vTint">0.00</span></div>
+      <div class="row"><label>暗部偏冷暖</label><input id="shd" type="range" min="-0.5" max="0.5" step="0.02" value="0"><span id="vShd">0.00</span></div>
+      <div class="row"><label>高光偏暖冷</label><input id="hil" type="range" min="-0.5" max="0.5" step="0.02" value="0"><span id="vHil">0.00</span></div>
+      <div class="row"><label>暗角 Vignette</label><input id="vig" type="range" min="0" max="0.8" step="0.02" value="0.12"><span id="vVig">0.12</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp" id="vp">
+      <canvas id="gl" width="1280" height="720"></canvas>
+      <div class="q-badge" style="left:14px;top:12px" id="b0">Q1 · Rec.709</div>
+      <div class="q-badge" style="right:14px;top:12px" id="b1">Q2 · Teal &amp; Orange</div>
+      <div class="q-badge" style="left:14px;bottom:12px" id="b2">Q3 · Kodak 2383</div>
+      <div class="q-badge" style="right:14px;bottom:12px" id="b3">Q4 · Fuji Eterna</div>
+    </div>
+    <div class="scope-bar">
+      <div class="hint"><strong style="color:var(--txt)">实时 RGB 亮度示波</strong><br>在画布上按住拖动即可实时移动 2×2 十字分割线对比同一像素。</div>
+      <canvas id="hist" width="540" height="68"></canvas>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const LOOKS={
+  rec709:{name:'Rec.709',exp:0,con:1.0,sat:1.0,temp:0,tint:0,shd:0,hil:0,vig:0.05},
+  tealOrange:{name:'Teal & Orange',exp:0.05,con:1.18,sat:1.18,temp:0.08,tint:-0.04,shd:-0.32,hil:0.28,vig:0.24},
+  kodak2383:{name:'Kodak 2383',exp:0.06,con:1.14,sat:1.08,temp:0.14,tint:0.04,shd:-0.12,hil:0.22,vig:0.22},
+  fujiEterna:{name:'Fuji Eterna',exp:-0.04,con:0.92,sat:0.78,temp:-0.12,tint:0.06,shd:-0.16,hil:0.05,vig:0.14},
+  cyber:{name:'Cyberpunk',exp:0.04,con:1.28,sat:1.38,temp:-0.22,tint:0.26,shd:-0.38,hil:-0.15,vig:0.30},
+  bleach:{name:'Bleach Bypass',exp:-0.06,con:1.42,sat:0.42,temp:-0.05,tint:0,shd:-0.08,hil:0.08,vig:0.32},
+  golden:{name:'Golden Hour',exp:0.12,con:1.08,sat:1.16,temp:0.32,tint:0.05,shd:0.08,hil:0.34,vig:0.20},
+  noir:{name:'Noir B&W',exp:0.02,con:1.45,sat:0.0,temp:0,tint:0,shd:0,hil:0,vig:0.40}
+};
+const quads=[
+  {...LOOKS.rec709,preset:'rec709'},{...LOOKS.tealOrange,preset:'tealOrange'},
+  {...LOOKS.kodak2383,preset:'kodak2383'},{...LOOKS.fujiEterna,preset:'fujiEterna'}
+];
+let activeQ=0,splitX=0.5,splitY=0.5,dragging=false,customImg=null;
+const srcCv=document.createElement('canvas');srcCv.width=1280;srcCv.height=720;
+const sctx=srcCv.getContext('2d');
+
+function drawPattern(kind){
+  const W=1280,H=720;sctx.clearRect(0,0,W,H);
+  if(kind==='macbeth'){
+    sctx.fillStyle='#16181f';sctx.fillRect(0,0,W,H);
+    const cols=['#735244','#c29682','#627a9d','#576c43','#8580b1','#67bdaa',
+      '#d67e2c','#505ba6','#c15a63','#5e3c6c','#9dbc40','#e0a32e',
+      '#383d96','#469449','#af363c','#e7c71f','#bb5695','#0885a1',
+      '#f3f3f2','#c8c8c8','#a0a0a0','#7a7a7a','#555555','#343434'];
+    const pw=176,ph=126,gap=18,ox=(W-(6*pw+5*gap))/2,oy=52;
+    cols.forEach((c,i)=>{
+      const r=Math.floor(i/6),cl=i%6;
+      sctx.fillStyle=c;sctx.fillRect(ox+cl*(pw+gap),oy+r*(ph+gap),pw,ph);
+    });
+    const gr=sctx.createLinearGradient(ox,0,W-ox,0);
+    gr.addColorStop(0,'#000');gr.addColorStop(0.5,'#808080');gr.addColorStop(1,'#fff');
+    sctx.fillStyle=gr;sctx.fillRect(ox,H-78,W-ox*2,44);
+  }else if(kind==='sunset'){
+    const g=sctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#0b1d3a');g.addColorStop(0.35,'#3b2d5f');g.addColorStop(0.62,'#d95f43');
+    g.addColorStop(0.74,'#f6b756');g.addColorStop(0.75,'#15293b');g.addColorStop(1,'#071019');
+    sctx.fillStyle=g;sctx.fillRect(0,0,W,H);
+    const sun=sctx.createRadialGradient(W*0.5,H*0.64,10,W*0.5,H*0.64,220);
+    sun.addColorStop(0,'#fff8e1');sun.addColorStop(0.3,'rgba(255,180,80,0.85)');sun.addColorStop(1,'rgba(255,120,60,0)');
+    sctx.fillStyle=sun;sctx.fillRect(0,0,W,H);
+    for(let i=0;i<22;i++){
+      sctx.fillStyle=`rgba(255,210,130,${0.32-i*0.012})`;
+      sctx.fillRect(W*0.5-150+i*5,H*0.76+i*8,300-i*10,3);
+    }
+  }else if(kind==='neon'){
+    sctx.fillStyle='#070914';sctx.fillRect(0,0,W,H);
+    const glow=(x,y,r,c)=>{const g=sctx.createRadialGradient(x,y,5,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');sctx.fillStyle=g;sctx.fillRect(0,0,W,H);};
+    glow(W*0.28,H*0.42,320,'rgba(34,211,238,0.85)');glow(W*0.72,H*0.46,340,'rgba(236,72,153,0.85)');glow(W*0.5,H*0.78,260,'rgba(245,158,11,0.75)');
+    sctx.strokeStyle='rgba(255,255,255,0.22)';sctx.lineWidth=2;
+    for(let x=0;x<W;x+=64){sctx.beginPath();sctx.moveTo(x,0);sctx.lineTo(x,H);sctx.stroke();}
+    for(let y=0;y<H;y+=64){sctx.beginPath();sctx.moveTo(0,y);sctx.lineTo(W,y);sctx.stroke();}
+  }else{
+    sctx.fillStyle='#1c2430';sctx.fillRect(0,0,W,H);
+    sctx.fillStyle='#e2d6c3';sctx.fillRect(80,60,520,600);
+    sctx.fillStyle='#2a4b6c';sctx.fillRect(620,60,580,290);
+    sctx.fillStyle='#b85a3a';sctx.fillRect(620,370,280,290);
+    sctx.fillStyle='#4f6d5a';sctx.fillRect(920,370,280,290);
+    const sh=sctx.createLinearGradient(80,60,600,660);
+    sh.addColorStop(0,'rgba(255,255,255,0.25)');sh.addColorStop(1,'rgba(0,0,0,0.45)');
+    sctx.fillStyle=sh;sctx.fillRect(80,60,1120,600);
+  }
+}
+
+const glCv=$('gl'),gl=glCv.getContext('webgl2',{preserveDrawingBuffer:true});
+const VS=`#version 300 es
+in vec2 aPos;out vec2 vUv;
+void main(){vUv=aPos*0.5+0.5;vUv.y=1.0-vUv.y;gl_Position=vec4(aPos,0.0,1.0);}`;
+const FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 fragColor;
+uniform sampler2D uTex;
+uniform vec2 uSplit;
+uniform int uLayout,uActive;
+uniform float uGrain;
+uniform vec4 uP1[4]; // exp, con, sat, temp
+uniform vec4 uP2[4]; // tint, shd, hil, vig
+
+vec3 grade(vec3 c,vec4 p1,vec4 p2,vec2 uv){
+  c*=exp2(p1.x);
+  c=(c-0.5)*p1.y+0.5;
+  c.r+=p1.w*0.22;c.b-=p1.w*0.22;
+  c.g-=p2.x*0.18;c.r+=p2.x*0.09;c.b+=p2.x*0.09;
+  float luma=dot(c,vec3(0.2126,0.7152,0.0722));
+  vec3 shdTint=vec3(p2.y*0.25,p2.y*0.06,-p2.y*0.25);
+  vec3 hilTint=vec3(p2.z*0.25,p2.z*0.10,-p2.z*0.22);
+  c+=shdTint*(1.0-smoothstep(0.0,0.55,luma))+hilTint*smoothstep(0.45,1.0,luma);
+  luma=dot(c,vec3(0.2126,0.7152,0.0722));
+  c=mix(vec3(luma),c,p1.z);
+  float d=length(uv-0.5)*1.414;
+  c*=1.0-p2.w*smoothstep(0.35,1.05,d);
+  return clamp(c,0.0,1.0);
+}
+void main(){
+  vec3 src=texture(uTex,vUv).rgb;
+  int q=uActive;
+  if(uLayout==0){q=(vUv.x>uSplit.x?1:0)+(vUv.y>uSplit.y?2:0);}
+  else if(uLayout==1){q=(vUv.x>uSplit.x?1:0);}
+  vec3 outC=grade(src,uP1[q],uP2[q],vUv);
+  float n=fract(sin(dot(vUv*vec2(1280.0,720.0),vec2(12.9898,78.233)))*43758.5453)-0.5;
+  outC=clamp(outC+n*uGrain,0.0,1.0);
+  // Crisp divider lines
+  if(uLayout==0&&(abs(vUv.x-uSplit.x)<0.0018||abs(vUv.y-uSplit.y)<0.003))outC=vec3(0.98,0.62,0.22);
+  if(uLayout==1&&abs(vUv.x-uSplit.x)<0.002)outC=vec3(0.98,0.62,0.22);
+  fragColor=vec4(outC,1.0);
+}`;
+
+function mkSh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;}
+const prog=gl.createProgram();
+gl.attachShader(prog,mkSh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,mkSh(gl.FRAGMENT_SHADER,FS));
+gl.linkProgram(prog);gl.useProgram(prog);
+const vbo=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(prog,'aPos');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+
+function uploadSource(){
+  if(customImg){
+    sctx.fillStyle='#000';sctx.fillRect(0,0,1280,720);
+    const s=Math.max(1280/customImg.width,720/customImg.height);
+    const w=customImg.width*s,h=customImg.height*s;
+    sctx.drawImage(customImg,(1280-w)/2,(720-h)/2,w,h);
+  }else drawPattern($('pattern').value);
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,srcCv);
+  renderGL();
+}
+
+function renderGL(){
+  gl.viewport(0,0,1280,720);
+  const lay=$('layout').value==='quad'?0:$('layout').value==='wipe'?1:2;
+  gl.uniform2f(gl.getUniformLocation(prog,'uSplit'),splitX,splitY);
+  gl.uniform1i(gl.getUniformLocation(prog,'uLayout'),lay);
+  gl.uniform1i(gl.getUniformLocation(prog,'uActive'),activeQ);
+  gl.uniform1f(gl.getUniformLocation(prog,'uGrain'),+$('grain').value);
+  const p1=new Float32Array(16),p2=new Float32Array(16);
+  quads.forEach((q,i)=>{
+    p1[i*4]=q.exp;p1[i*4+1]=q.con;p1[i*4+2]=q.sat;p1[i*4+3]=q.temp;
+    p2[i*4]=q.tint;p2[i*4+1]=q.shd;p2[i*4+2]=q.hil;p2[i*4+3]=q.vig;
+    $('b'+i).textContent=`Q${i+1} · ${q.name}`;
+    $('b'+i).style.display=(lay===0||(lay===1&&i<2)||(lay===2&&i===activeQ))?'block':'none';
+  });
+  gl.uniform4fv(gl.getUniformLocation(prog,'uP1'),p1);
+  gl.uniform4fv(gl.getUniformLocation(prog,'uP2'),p2);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  drawHistogram();
+}
+
+function gradeCPU(r,g,b,q){
+  const m=Math.pow(2,q.exp);
+  r=Math.max(0,Math.min(1,(r*m-0.5)*q.con+0.5+q.temp*0.22+q.tint*0.09));
+  g=Math.max(0,Math.min(1,(g*m-0.5)*q.con+0.5-q.tint*0.18));
+  b=Math.max(0,Math.min(1,(b*m-0.5)*q.con+0.5-q.temp*0.22+q.tint*0.09));
+  let l=0.2126*r+0.7152*g+0.0722*b;
+  const sW=1-Math.min(1,l/0.55),hW=Math.max(0,Math.min(1,(l-0.45)/0.55));
+  r+=q.shd*0.25*sW+q.hil*0.25*hW;g+=q.shd*0.06*sW+q.hil*0.10*hW;b+=-q.shd*0.25*sW-q.hil*0.22*hW;
+  l=0.2126*r+0.7152*g+0.0722*b;
+  return [
+    Math.max(0,Math.min(1,l+(r-l)*q.sat)),
+    Math.max(0,Math.min(1,l+(g-l)*q.sat)),
+    Math.max(0,Math.min(1,l+(b-l)*q.sat))
+  ];
+}
+
+function drawHistogram(){
+  const hc=$('hist'),g=hc.getContext('2d'),W=hc.width,H=hc.height;
+  g.fillStyle='#070a10';g.fillRect(0,0,W,H);
+  const d=sctx.getImageData(0,0,1280,720).data,q=quads[activeQ];
+  const bins=64,hr=new Float32Array(bins),hg=new Float32Array(bins),hb=new Float32Array(bins);
+  for(let y=0;y<720;y+=16)for(let x=0;x<1280;x+=16){
+    const i=(y*1280+x)*4;
+    const [r,gr,b]=gradeCPU(d[i]/255,d[i+1]/255,d[i+2]/255,q);
+    hr[Math.min(bins-1,Math.floor(r*bins))]++;
+    hg[Math.min(bins-1,Math.floor(gr*bins))]++;
+    hb[Math.min(bins-1,Math.floor(b*bins))]++;
+  }
+  const mx=Math.max(1,...hr,...hg,...hb);
+  const plot=(arr,col)=>{
+    g.strokeStyle=col;g.lineWidth=1.8;g.beginPath();
+    for(let i=0;i<bins;i++){const x=(i/(bins-1))*W,y=H-(arr[i]/mx)*(H-8)-4;i?g.lineTo(x,y):g.moveTo(x,y);}
+    g.stroke();
+  };
+  plot(hr,'rgba(248,113,113,0.9)');plot(hg,'rgba(52,211,153,0.9)');plot(hb,'rgba(56,189,248,0.9)');
+}
+
+function loadQControls(){
+  const q=quads[activeQ];
+  $('lookPreset').value=q.preset||'rec709';
+  ['exp','con','sat','temp','tint','shd','hil','vig'].forEach(k=>$(k).value=q[k]);
+  syncLabels();
+}
+function syncLabels(){
+  const q=quads[activeQ];
+  $('vExp').textContent=q.exp.toFixed(2);$('vCon').textContent=q.con.toFixed(2);
+  $('vSat').textContent=q.sat.toFixed(2);$('vTemp').textContent=q.temp.toFixed(2);
+  $('vTint').textContent=q.tint.toFixed(2);$('vShd').textContent=q.shd.toFixed(2);
+  $('vHil').textContent=q.hil.toFixed(2);$('vVig').textContent=q.vig.toFixed(2);
+  $('vGrain').textContent=Math.round((+$('grain').value)*100)+'%';
+}
+function dl(blob,name){
+  const a=document.createElement('a'),u=URL.createObjectURL(blob);
+  a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+
+$('qtabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  activeQ=+b.dataset.q;
+  $('qtabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',+x.dataset.q===activeQ));
+  loadQControls();renderGL();
+});
+$('lookPreset').onchange=e=>{
+  const p=e.target.value;quads[activeQ]={...LOOKS[p],preset:p};loadQControls();renderGL();
+};
+['exp','con','sat','temp','tint','shd','hil','vig'].forEach(k=>$(k).oninput=e=>{
+  quads[activeQ][k]=+e.target.value;syncLabels();renderGL();
+});
+$('grain').oninput=()=>{syncLabels();renderGL();};
+$('pattern').onchange=()=>{customImg=null;uploadSource();};
+$('layout').onchange=renderGL;
+$('btnResetSplit').onclick=()=>{splitX=0.5;splitY=0.5;renderGL();};
+$('fileIn').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{customImg=img;URL.revokeObjectURL(u);uploadSource();};
+  img.src=u;
+};
+const updateSplit=e=>{
+  const r=glCv.getBoundingClientRect();
+  splitX=Math.max(0.05,Math.min(0.95,(e.clientX-r.left)/r.width));
+  splitY=Math.max(0.05,Math.min(0.95,(e.clientY-r.top)/r.height));
+  renderGL();
+};
+glCv.addEventListener('pointerdown',e=>{dragging=true;updateSplit(e);});
+window.addEventListener('pointermove',e=>{if(dragging)updateSplit(e);});
+window.addEventListener('pointerup',()=>dragging=false);
+
+$('btnPng').onclick=()=>glCv.toBlob(b=>dl(b,'quad_lut_comparison_1080p.png'),'image/png');
+$('btnCube').onclick=()=>{
+  const q=quads[activeQ],N=17;
+  let txt=`TITLE "Studio108_Q${activeQ+1}_${q.name.replace(/\s+/g,'_')}"\nLUT_3D_SIZE ${N}\nDOMAIN_MIN 0.0 0.0 0.0\nDOMAIN_MAX 1.0 1.0 1.0\n`;
+  for(let b=0;b<N;b++)for(let g=0;g<N;g++)for(let r=0;r<N;r++){
+    const [ro,go,bo]=gradeCPU(r/(N-1),g/(N-1),b/(N-1),q);
+    txt+=`${ro.toFixed(6)} ${go.toFixed(6)} ${bo.toFixed(6)}\n`;
+  }
+  dl(new Blob([txt],{type:'text/plain'}),`studio108_Q${activeQ+1}_${q.preset}.cube`);
+};
+$('btnJson').onclick=()=>dl(new Blob([JSON.stringify({studio:'studio_108_quad_lut_color_comparator_webgl2',quads},null,2)],{type:'application/json'}),'quad_lut_grades.json');
+loadQControls();uploadSource();
+</script>
+</body>
+</html>

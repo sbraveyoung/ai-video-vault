@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_21_batch_import_align_41_prop_foley_markers",
+  "file_name": "ae_21_batch_import_align_41_prop_foley_markers.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_21_batch_import_align_41_prop_foley_markers.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_21_batch_import_align_41_prop_foley_markers.jsx`（严格 ES3/ES5）：根据活动合成上的动作标记关键词自动匹配并批量导入 41_ 道具拟音 WAV，读取同名 .meta.json 的 sync_peak_sec 与 recommended_gain_db，帧级提前对齐每个瞬态峰值并打上校验标记。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) batch-importing category 41_ prop foley WAVs matched to active composition markers, hydrating sibling .meta.json sync_peak_sec and recommended_gain_db to pre-align every transient impact peak to exact frame markers.",
+  "ai_director_notes_zh": "自动拆解合成标记注释（中英文分词）匹配最贴切的 41_ 拟音文件并按 max(0, t_marker - sync_peak_sec) 落位，免除手动放大波形找木槌落锤、封蜡脆裂与茶杯落碟瞬态点的重复劳动。",
+  "when_to_use_zh": "在 AE 剪辑好短剧画面并在道具触发点打完 Comp Marker 后，一键批量铺设并帧级对点 41_ 道具拟音时运行。",
+  "avoid_when_zh": "运行前请先确保目标合成处于激活状态，且所选 41_ 目录保留完整的 .wav.meta.json 侧车文件以读取精确峰值。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["帧级对点", "拟音自动化", "声画同步", "工程提效"],
+  "scene_tags": [
+    "道具拟音",
+    "动作标记",
+    "声音后期",
+    "AE工作流",
+    "After Effects",
+    "ExtendScript",
+    "41_道具拟音",
+    "sync_peak_sec对齐",
+    "合成标记",
+    "声音对点",
+    "prop foley aligner",
+    "sync_peak_sec",
+    "comp markers",
+    "category 41 companion"
+  ],
+  "genre_fit": ["AI短剧", "影视后期", "声音设计", "动态包装"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_21_batch_import_align_41_prop_foley_markers.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6369,
+    "line_count": 175,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库",
+    "functions": ["parseJsonSafe", "readTextFile", "readFoleySidecar", "collectCompMarkers", "findBestFoleyForComment", "runFoleyBatchAligner"]
+  }
+}

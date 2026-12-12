@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_122",
+  "file_name": "studio_122_smil_animated_svg_composer.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_122_smil_animated_svg_composer.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_svg_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线无损动态矢量图解合成室《Studio 122 · 无损 SMIL 动态矢量图解合成工作室 (.svg / PNG / Lottie JSON) · SMIL Animated SVG Composer》：与 49_ 动态矢量图解库配套，提供 AI 管线脉冲流、同心环轨协同、动态增长柱与矩阵信号网 4 大原生 SMIL 矢量动效原型，支持 16:9 / 9:16 / 1:1 画幅与透明底直出独立动画 .svg、RGBA PNG 及关键帧规范 JSON。",
+  "summary_en": "Zero-CDN offline animated vector studio (Studio 122 · SMIL Animated SVG Composer): Pairs with category 49_ animated SVG/Lottie specs, offering 4 resolution-independent SMIL motion archetypes (pipeline pulse flow, orbital rings, kinetic bars, signal matrix) exporting standalone animated .svg, transparent PNG snapshots, and keyframe JSON specs.",
+  "ai_director_notes_zh": "内置 10 个拓扑与配色控件及 7 个操作按钮，导出 .svg 内嵌原生 <animate>/<animateTransform>/<animateMotion> 标签，任意放大不糊且零外部脚本依赖，适合科普讲解与科技片头矢量叠层。",
+  "when_to_use_zh": "需要快速定制无限清晰度的动态矢量流程图、数据柱或系统环轨动画，用于网页演示、AE/剪映矢量叠层或扩展 49_ 矢量图解库时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["无损动态矢量", "SMIL动画", "零CDN离线"],
+  "scene_tags": ["AI管线图解", "同心环轨系统", "矩阵信号流"],
+  "genre_fit": ["科技科普", "商业架构讲解", "产品发布会"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_122_smil_animated_svg_composer.html' locally to export standalone SMIL-animated .svg diagrams, RGBA PNG stills, and 49_ keyframe JSON specs."
+  },
+  "measured_tech": {
+    "file_size_bytes": 15197,
+    "line_count": 193,
+    "html_title": "Studio 122 · 无损 SMIL 动态矢量图解合成工作室 (.svg / PNG / Lottie JSON) · SMIL Animated SVG Composer",
+    "render_engine": "HTML5 Inline SVG + SMIL",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 7,
+    "sample_buttons": ["⬇ 导出动态 .svg", "⬇ 导出透明 PNG 静帧", "⬇ 导出关键帧规范 JSON", "AI 管线脉冲流", "环形轨道协同图", "动态数据增长柱"],
+    "export_capabilities": ["Standalone SMIL-Animated .svg", "Transparent RGBA PNG Still", "49_ Keyframe Spec JSON"]
+  }
+}

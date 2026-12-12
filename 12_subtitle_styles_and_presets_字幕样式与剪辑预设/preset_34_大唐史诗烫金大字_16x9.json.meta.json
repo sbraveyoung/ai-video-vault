@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_34_json",
+  "file_name": "preset_34_大唐史诗烫金大字_16x9.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_34_大唐史诗烫金大字_16x9.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「大唐史诗烫金大字字幕（16:9 横屏）」（slug: tang_epic_gold_foil），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'tang_epic_gold_foil' (Tang Dynasty Epic Gold-Foil Display Subtitle (16:9)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_34_大唐史诗烫金大字_16x9.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "适配盛唐历史纪录片、国风大剧片头与古建文旅 16:9 横屏，鎏金粗宋体配玄漆重描边与宽字距缓缓收束动效。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["盛唐气派", "鎏金典雅", "史诗厚重", "庄严仪式"],
+  "scene_tags": ["样式规范", "16:9", "tang_epic_gold_foil"],
+  "genre_fit": ["历史纪录片", "古风大片", "文旅宣传", "博物馆导览"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_34_大唐史诗烫金大字_16x9.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1629,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "大唐史诗烫金大字字幕（16:9 横屏）",
+    "preset_id": "preset_34",
+    "slug": "tang_epic_gold_foil",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "typography": {
+      "font_primary": "Songti SC",
+      "font_fallbacks": ["STSong", "Hiragino Sans GB", "STHeiti Medium"],
+      "font_size_px": 54,
+      "sub_font_size_px": 34,
+      "bold": true,
+      "letter_spacing_px": 10
+    },
+    "colors": {
+      "primary_hex": "#F6D379",
+      "secondary_hex": "#E8A849",
+      "outline_hex": "#1A100BF0",
+      "shadow_hex": "#24140AA6"
+    },
+    "recommended_genres": ["历史纪录片", "古风大片", "文旅宣传", "博物馆导览"]
+  }
+}

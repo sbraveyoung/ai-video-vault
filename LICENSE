@@ -1,0 +1,79 @@
+# Dual-Tier Open-Source License & Media Terms
+
+This repository ("AI Video Asset Vault") uses a clear dual-tier licensing structure
+so engineering teams, researchers, and AI agents can inspect every asset's exact
+license via the `license_tier` field inside each co-located `*.meta.json` sidecar.
+
+---
+
+## 1. Code, Engines, Workflows, Shaders, Studios, Docs & Sidecars — MIT License
+
+Applies to all assets tagged `"license_tier": "MIT-Code-And-Docs"` as well as all
+repository tooling, scripts, MCP servers, skills, schemas, recipes, ComfyUI JSON
+workflows, GLSL shaders, FFmpeg filter scripts, HTML5/WebGL motion templates, NLE
+macros/XML/JSX, subtitle styles/presets, prompt/storyboard guides, indexes, and
+`*.meta.json` sidecar metadata files.
+
+Copyright (c) 2026 AI Video Asset Vault Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 2. Procedurally Synthesized Media Assets — CC0 1.0 Universal (Public Domain)
+
+Applies to all procedurally generated audio, video, image, SVG, 3D model, and LUT
+assets tagged `"license_tier": "CC0-1.0-Procedural"` (synthesized locally via
+Python/NumPy/SciPy/Pillow/FFmpeg without third-party copyrighted media).
+
+To the extent possible under law, the authors have waived all copyright and
+related or neighboring rights to these procedurally synthesized media assets
+under the Creative Commons CC0 1.0 Universal Public Domain Dedication.
+
+Full legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+Summary: You may copy, modify, distribute, and perform these works, even for
+commercial purposes, all without asking permission. Provided "AS IS" without
+warranty of any kind.
+
+---
+
+## 3. AI-Generated Still Images — Model Terms Notice (`AI-Generated-NanoBanana3`)
+
+Applies to still images tagged `"license_tier": "AI-Generated-NanoBanana3"`
+(`"source_model": "gemini-nano-banana-3"`, primarily in categories `01_`, `18_`,
+`27_`, and `38_`).
+
+These images were generated using Google Gemini image generation models
+(`gemini-nano-banana-3`). Use, modification, and commercial redistribution of
+these files are subject to the applicable Google Gemini / Generative AI Terms of
+Service and Prohibited Use Policy in effect at the time of generation and use.
+Downstream users are responsible for verifying compliance with provider terms and
+applicable jurisdictional rules regarding AI-generated visual content.
+
+---
+
+## 4. Legacy V1 Reference Samples (`Legacy-V1-Sample`)
+
+Applies to the small set of legacy V1 sample files tagged
+`"license_tier": "Legacy-V1-Sample"` (`contains_people: true` or
+`contains_vocals: true`). These files are excluded by default in retrieval tools
+(`--no-people --no-vocals`) and are retained solely for internal pipeline testing
+and regression reference; do not redistribute them as standalone stock footage or
+voice samples.

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_91",
+  "file_name": "studio_91_luma_matte_wipe_choreographer.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_91_luma_matte_wipe_choreographer.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 交互式视觉工作室《Studio 91 · 60fps Luma Matte 几何遮罩转场编舞台 · Luma Wipe Choreographer》：60fps Luma Matte 几何遮罩转场编舞台，支持线性斜切、光圈、百叶窗、泰森多边形、时钟扫描与菱形阵列，实时输出 visual_cut_peak_sec 与高对比黑白遮罩 WebM/PNG。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 91 · 60fps Luma Matte 几何遮罩转场编舞台 · Luma Wipe Choreographer): 60fps procedural luma-matte split-screen and geometric wipe designer (Linear, Iris, Venetian, Voronoi, Clock, Diamond) with easing curves, cut-peak readout and grayscale WebM/PNG export.",
+  "ai_director_notes_zh": "内置 10 个调参控件与 6 个操作按钮（如：斜切百叶窗, 电影柔焦光圈, 泰森碎晶揭示, 循环播放: 开, 导出 Matte PNG, 录制 60fps WebM），支持 60fps Grayscale WebM Matte, Luma Matte PNG Snapshot。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 91 · 60fps Luma Matte 几何遮罩转场编舞台 · Luma Wipe Choreographer」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["节奏切镜", "几何转场", "零CDN离线"],
+  "scene_tags": ["Luma遮罩转场", "黑白遮罩", "alphamerge合成"],
+  "genre_fit": ["AI短剧", "抖音短视频", "品牌TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_91_luma_matte_wipe_choreographer.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12436,
+    "line_count": 267,
+    "html_title": "Studio 91 · 60fps Luma Matte 几何遮罩转场编舞台 · Luma Wipe Choreographer",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 6,
+    "sample_buttons": ["斜切百叶窗", "电影柔焦光圈", "泰森碎晶揭示", "循环播放: 开", "导出 Matte PNG", "录制 60fps WebM"],
+    "export_capabilities": ["60fps Grayscale WebM Matte", "Luma Matte PNG Snapshot"]
+  }
+}

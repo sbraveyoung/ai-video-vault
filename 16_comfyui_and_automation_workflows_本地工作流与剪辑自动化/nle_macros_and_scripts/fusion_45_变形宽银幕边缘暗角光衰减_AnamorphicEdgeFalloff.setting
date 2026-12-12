@@ -1,0 +1,80 @@
+{
+	Tools = ordered() {
+		AnamorphicEdgeFalloff = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "InputPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "AnamorphicEllipseMask", Source = "Width", Name = "Horizontal Sweet-Spot Width", Default = 0.86 },
+				Input2 = InstanceInput { SourceOp = "AnamorphicEllipseMask", Source = "Height", Name = "Vertical Sweet-Spot Height", Default = 0.94 },
+				Input3 = InstanceInput { SourceOp = "AnamorphicEllipseMask", Source = "SoftEdge", Name = "Optical Edge Feather", Default = 0.24 },
+				Input4 = InstanceInput { SourceOp = "EdgeOpticalSoften", Source = "XBlurSize", Name = "Anamorphic Horizontal Edge Softness", Default = 4.2 },
+				Input5 = InstanceInput { SourceOp = "EdgeVignetteGrade", Source = "Gain", Name = "Corner Falloff Gain", Default = 0.62 },
+				Input6 = InstanceInput { SourceOp = "AnamorphicFalloffMix", Source = "Blend", Name = "Effect Intensity", Default = 0.88 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "AnamorphicFalloffMix", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				InputPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 60, 120 } },
+				},
+				AnamorphicEllipseMask = EllipseMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 0.86 },
+						Height = Input { Value = 0.94 },
+						SoftEdge = Input { Value = 0.24 },
+						Invert = Input { Value = 1 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 310 } },
+				},
+				EdgeOpticalSoften = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "InputPipe", Source = "Output" },
+						LockXY = Input { Value = 0 },
+						XBlurSize = Input { Value = 4.2 },
+						YBlurSize = Input { Value = 1.6 },
+						EffectMask = Input { SourceOp = "AnamorphicEllipseMask", Source = "Mask" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 300, 120 } },
+				},
+				EdgeChromaMicroShift = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "EdgeOpticalSoften", Source = "Output" },
+						Size = Input { Value = 1.004 },
+						Edges = Input { Value = 1 },
+						EffectMask = Input { SourceOp = "AnamorphicEllipseMask", Source = "Mask" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 520, 120 } },
+				},
+				EdgeVignetteGrade = ColorCorrector {
+					Inputs = {
+						Input = Input { SourceOp = "EdgeChromaMicroShift", Source = "Output" },
+						WheelSaturation1 = Input { Value = 0.92 },
+						MasterRGBGain = Input { Value = 0.62 },
+						MasterRGBGamma = Input { Value = 0.88 },
+						ColorRanges = Input {
+							Value = ColorCurves {
+								Curves = {
+									{ Points = { { 0, 1 }, { 0.4, 0.2 }, { 0.6, 0 }, { 1, 0 } } },
+									{ Points = { { 0, 0 }, { 0.4, 0 }, { 0.6, 0.2 }, { 1, 1 } } },
+								},
+							},
+						},
+						EffectMask = Input { SourceOp = "AnamorphicEllipseMask", Source = "Mask" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 760, 120 } },
+				},
+				AnamorphicFalloffMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "InputPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "EdgeVignetteGrade", Source = "Output" },
+						Blend = Input { Value = 0.88 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1010, 120 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "AnamorphicEdgeFalloff",
+}

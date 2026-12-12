@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat20_matte_17_235_vert235window_1080x1920_png_545d",
+  "file_name": "matte_17_竖屏居中235电影视窗遮幅_Vert235Window_1080x1920.png",
+  "relative_path": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_17_竖屏居中235电影视窗遮幅_Vert235Window_1080x1920.png",
+  "category": "20_color_charts_and_aspect_mattes",
+  "subcategory": "aspect_ratio_matte",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920 RGBA 透明中心电影画幅遮幅「竖屏居中235电影视窗遮幅」，透明视窗比例 23.8%，主画面安全视窗 [0, 732, 1080, 456]。",
+  "summary_en": "1080x1920 RGBA cinema aspect-ratio matte (Vert235Window), transparent ratio 23.8%, unobstructed viewport bbox [0, 732, 1080, 456].",
+  "ai_director_notes_zh": "透明占比 23.8%，实测无遮挡安全视窗 transparent_viewport_bbox=[0, 732, 1080, 456] (x=0, y=732, w=1080, h=456)，不透明装饰区 opaque_bbox=[0, 0, 1080, 1920]。 将主体画面焦点与字幕严格约束在 `transparent_viewport_bbox` 内，直接顶轨 Alpha 覆盖即可秒出院线/胶片画幅感。",
+  "when_to_use_zh": "叠加在时间线最顶层，快速赋予成片「竖屏居中235电影视窗遮幅」电影宽银幕、胶片片门或竖屏分格画幅边界。",
+  "avoid_when_zh": "请勿将重要人物双眼或核心字幕排布在透明视窗之外，以免被黑边/片门遮挡。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_occluding_subject_or_text"],
+  "narrative_role": "aspect_framing_matte",
+  "mood_tags": ["电影遮幅", "画幅包装", "电影感", "复古胶片", "叙事张力"],
+  "scene_tags": ["宽银幕压黑边", "院线片头", "回忆闪回", "情绪空镜"],
+  "genre_fit": ["影视混剪", "微电影", "文艺Vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -i '20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_17_竖屏居中235电影视窗遮幅_Vert235Window_1080x1920.png' -filter_complex \"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920[bg];[bg][1:v]overlay=0:0\" -c:v libx264 -pix_fmt yuv420p letterboxed_out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 10712,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGBA",
+    "has_alpha": true,
+    "dominant_hex_colors": ["#080808", "#D8B868"],
+    "mean_luma": 0.0019,
+    "transparent_ratio": 0.2385,
+    "opaque_bbox": [0, 0, 1080, 1920],
+    "transparent_viewport_bbox": [0, 732, 1080, 456]
+  }
+}

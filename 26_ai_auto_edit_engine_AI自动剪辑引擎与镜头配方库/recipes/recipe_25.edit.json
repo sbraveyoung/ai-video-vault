@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_25_storm_sakura_daynight_cinema",
+  "title_zh": "竖屏风暴海岸与樱花暮雨昼夜对照（9:16）",
+  "title_en": "Vertical Coast Storm & Sakura Dusk Matched Pairs (9:16)",
+  "genre": "emotional_timelapse_9x16",
+  "description_zh": "18_海岸晴空至雷暴惊涛与樱花古道至暮光雨巷双组对照，叠加20_竖屏2.35电影视窗遮幅、23_樱花与雨窗前景、30_治愈收尾与28_情感人声槽混音。",
+  "description_en": "Dual matched scene pairs (18_ coast storm + sakura dusk), vertical 2.35 cinema matte (20_), sakura/raindrop foregrounds (23_), healing outro (30_), emotional voice-pocket mix (28_), and aurora AV transition (31_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_21_柯达Portra暖肤胶片_KodakPortra400.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "c_day",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_03a_蔚蓝海岸晴空碧浪_9x16.png",
+      "duration": 3.2,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.9
+      }
+    },
+    {
+      "id": "c_storm",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_03b_同机位海岸雷暴雨夜惊涛_9x16.png",
+      "duration": 3.4,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_10_冰晶极光柔光幕帘套件_AuroraCrystalVeil_9x16_60fps.mp4",
+        "micro_xfade": 0.12,
+        "use_audio": true
+      }
+    },
+    {
+      "id": "s_day",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_04a_春日樱花晴光古道_9x16.png",
+      "duration": 3.2,
+      "ken_burns": "zoom_out",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.9
+      }
+    },
+    {
+      "id": "s_dusk",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_04b_同机位樱花落日暮光雨巷_9x16.png",
+      "duration": 3.4,
+      "ken_burns": "zoom_out",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "end",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_12_柔和光晕治愈收尾底卡_HealingGlowOutro_9x16_4.5s.mp4",
+      "duration": 3.2
+    }
+  ],
+  "overlays": [
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_03_柔焦樱花枝条虚化前景_SakuraBranchBokeh_9x16.png",
+      "mode": "alpha_over",
+      "start": 5.5,
+      "end": 8.8,
+      "opacity": 0.68
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_09_雨滴窗台玻璃边缘前景_RainyWindowSill_9x16.png",
+      "mode": "alpha_over",
+      "start": 8.6,
+      "end": 11.4,
+      "opacity": 0.65
+    },
+    {
+      "path": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_17_竖屏居中235电影视窗遮幅_Vert235Window_1080x1920.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 11.5,
+      "opacity": 0.92
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_03_医院情感催泪人声槽混音_HospitalEmotionalVoiceBed_60s.wav",
+      "trim_start": 4.0,
+      "gain_db": -4.0
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_05_雷雨交加远处闷雷_10s.wav",
+      "gain_db": -25.0,
+      "loop": true
+    },
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  }
+}

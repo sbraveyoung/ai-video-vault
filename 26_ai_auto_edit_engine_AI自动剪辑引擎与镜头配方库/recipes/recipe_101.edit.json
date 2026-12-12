@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_101_darkroom_forensic_dossier_9x16",
+  "title_zh": "红灯暗房刑侦卷宗（9:16）",
+  "title_en": "Forensic Red-Safelight Darkroom Dossier (9:16)",
+  "genre": "crime_investigation_9x16",
+  "description_zh": "Wave 9 120配方里程碑全链路配方「红灯暗房刑侦卷宗（9:16）」（9:16，约 13.73s），联动 20 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、新字幕预设与四轨广播音频总线。",
+  "description_en": "Wave 9 120-recipe milestone pipeline 'Forensic Red-Safelight Darkroom Dossier (9:16)' (9:16, ~13.73s) combining 20 categories: sets/b-roll, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, caption boxes, new subtitle presets and 4-track audio.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.2,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_76_冷峻刑侦法医临床低饱和调_ColdForensicClinical.cube",
+    "intensity": 0.56
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_09_红色警戒战术雷达锁定_RedAlertRadarLock_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.5,
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_37_精密雷达声呐脉冲扫掠套件_RadarPulseSonarPing_9x16_60fps.mp4"
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_23_vintage_red_safelight_darkroom_9x16.png",
+      "duration": 2.9,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_27_战术哑光板岩镜头光圈叶片_TacticalIrisAperture_9x16.webm"
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_185_天鹅绒古董怀表特写_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "luma_matte",
+        "duration": 0.85,
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/depthmatte_07_对角分焦双焦点平面遮罩_DiagonalSplitDiopterPlane_9x16.png"
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_25_broken_wristwatch_midnight_9x16.png",
+      "duration": 2.7,
+      "ken_burns": "pan_up",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.4
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_03_猩红悬念定格脉冲边框_CrimsonCliffhangerPulse_9x16_4s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_188_雨夜车镜散景水珠特写_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 3.2,
+      "end": 6.4,
+      "opacity": 1.0,
+      "x": 676,
+      "y": 160,
+      "width": 344,
+      "height": 540,
+      "scale_mode": "cover",
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_05_竖屏右上角流光画中画框_VertPIPTopRightGlow_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 3.2,
+      "end": 6.4,
+      "opacity": 0.95,
+      "loop": true
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_01_刑侦红线线索节点网_DetectiveRedThreadWeb_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.4,
+      "end": 4.2,
+      "opacity": 0.72
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_13_黑色纪录片石板竖标_NoirDocSlateStrip_9x16.webm",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.2,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_07_卷宗物证框印章定格动效_CaseFileStampFrame_9x16.webm",
+      "mode": "auto",
+      "start": 7.2,
+      "end": 11.2,
+      "opacity": 0.95
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_17_战术警示脉冲边框_TacticalWarningFrame_9x16.webm",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.73,
+      "opacity": 0.82,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_09_高感电影彩色乳剂噪点颗粒_HighISOChromaGrain_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 13.73,
+      "opacity": 0.22,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_12_悬疑探案推理人声槽混音_MysteryInvestigationVoiceBed_60s.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_01_黑色侦探脉冲_NoirDetective_90bpm_low_subkick.wav",
+      "gain_db": -6.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_04_noir_interrogation_room_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_61_单反相机快门清脆单拍_DSLRCameraShutterSnap.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_15_机械腕表上链咔哒_MechanicalWristwatchWindTick.wav",
+        "at": 6.0,
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_13_暗夜心跳高压攀升_DarkHeartbeatTensionCutoff_120bpm_4s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_04_精装硬壳书猛合_HardcoverSlamShut.wav",
+        "at": 10.2,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_12_黑色电影颤音琴悬念刺音_NoirVibraphoneSuspenseSting.wav",
+        "at": 12.48,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_33_刑侦卷宗打字高亮_9x16.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 3.32,
+        "style": "Main",
+        "text": "暗房红灯 · 底片显影"
+      },
+      {
+        "start": 3.57,
+        "end": 6.54,
+        "style": "Main",
+        "text": "零点怀表 · 停摆疑点"
+      },
+      {
+        "start": 6.79,
+        "end": 9.76,
+        "style": "Main",
+        "text": "物证比对 · 锁定线索"
+      },
+      {
+        "start": 10.01,
+        "end": 12.98,
+        "style": "Main",
+        "text": "卷宗归档 · 真相待揭"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_95",
+  "file_name": "shader_95_cinema_halation_dual_radius_kernel.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_95_cinema_halation_dual_radius_kernel.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「35mm 电影胶片双半径红晕」（shader_95_cinema_halation_dual_radius_kernel.glsl）：物理启发式 35mm 电影胶片防光晕层反射散射模型：线性光提取过曝高光后经窄半径暖橙内核与宽半径深红散射双核卷积，柔和滤色回叠画面。 暴露 7 个 Uniform（sampler2D u_tex, vec2  u_resolution, float u_time, float u_threshold, float u_inner_radius, float u_outer_radius, float u_intensity）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Cinema Halation Dual-Radius Emulsion Kernel' (shader_95_cinema_halation_dual_radius_kernel.glsl): Physically inspired 35mm film-base halation extracting linear specular highlights through a tight amber inner ring and wide crimson outer scatter kernel blended softly back. Exposes 7 uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_threshold, float u_inner_radius, float u_outer_radius, float u_intensity.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「35mm 电影胶片双半径红晕」光学、胶片或视觉后处理效果时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["胶片温暖", "电影光影", "高光柔美"],
+  "scene_tags": ["夜景霓虹", "逆光轮廓", "复古电影感", "胶片红晕", "双半径散射", "35mm质感", "高光溢色", "cinema-halation", "dual-radius", "35mm-emulsion", "specular-bleed"],
+  "genre_fit": ["电影短片", "夜景混剪", "独立MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_95_cinema_halation_dual_radius_kernel.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_threshold, float u_inner_radius, float u_outer_radius, float u_intensity"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3491,
+    "line_count": 80,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_95: Cinema Halation Dual-Radius Emulsion Kernel (35mm 电影胶片双半径红晕)",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2  u_resolution",
+      "float u_time",
+      "float u_threshold",
+      "float u_inner_radius",
+      "float u_outer_radius",
+      "float u_intensity"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

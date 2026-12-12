@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_138",
+  "file_name": "studio_138_three_strip_technicolor_grader_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_138_three_strip_technicolor_grader_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl2_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 经典胶片光学印片调色台《Studio 138 · WebGL2 三条带特艺彩/留银漂白/硒调光学调色台 (.cube LUT / PNG) · Three-Strip Technicolor Grader WebGL2》：通过 GLSL ES 3.00 实时模拟 1954 三条带特艺彩染料转印、黑色电影留银漂白与暗房硒调冷暖单色工艺，内置无人物光学测试板与本地静帧导入分屏对比，1:1 导出标准 33³ / 17³ Adobe .cube 3D LUT 与调色 PNG。",
+  "summary_en": "Zero-CDN offline WebGL2 photochemical film grader (Studio 138 · Three-Strip Technicolor Grader WebGL2): Real-time GLSL ES 3.00 3-Strip Technicolor dye transfer, Silver-Retention Bleach-Bypass, and darkroom Selenium split-tone monochrome grading with built-in test plates, split wipe compare, and 1:1 33³ .cube 3D LUT + PNG export.",
+  "ai_director_notes_zh": "内置 11 个光学密度与分屏控件及 7 个操作按钮（含 1954 三条带特艺彩、黑色电影留银漂白、暗房硒调单色、复古胶片暖调 4 套工艺预设），导出的 .cube 可直接供 06_ LUT 库与 FFmpeg lut3d 节点复用。",
+  "when_to_use_zh": "需要为年代剧、悬疑黑色电影、复古纪录片实时调制三条带特艺彩、留银漂白或硒调黑白风格，并生成 1:1 匹配的 .cube 3D LUT 时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 .cube / PNG 产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["三条带特艺彩", "留银漂白", "硒调单色"],
+  "scene_tags": ["WebGL2光学调色", "33阶CUBE导出", "复古胶片印片"],
+  "genre_fit": ["年代剧与复古片", "悬疑黑色电影", "人文艺术纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_138_three_strip_technicolor_grader_webgl2.html' locally to grade plates and export 33x33x33 .cube 3D LUT for FFmpeg lut3d."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13809,
+    "line_count": 162,
+    "html_title": "Studio 138 · WebGL2 三条带特艺彩/留银漂白/硒调光学调色台 (.cube LUT / PNG) · Three-Strip Technicolor Grader WebGL2",
+    "render_engine": "WebGL2 (GLSL ES 3.00) + .cube 3D LUT Compiler",
+    "zero_cdn_offline": true,
+    "control_input_count": 11,
+    "button_count": 7,
+    "sample_buttons": ["🎨 切换测试板", "⬇ 导出 .cube LUT", "⬇ 导出 PNG", "1954 三条带特艺彩", "黑色电影留银漂白", "暗房硒调单色"],
+    "export_capabilities": ["Standard 33x33x33 / 17x17x17 Adobe .cube 3D LUT", "Graded Still Frame PNG"]
+  }
+}

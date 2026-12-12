@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "platform": "macOS (Apple Silicon / Homebrew)",
+  "default_ffmpeg_bin": "/opt/homebrew/bin/ffmpeg",
+  "total_recipes": 20,
+  "recipes": [
+    {
+      "id": "ffmpeg_01",
+      "script_file": "ffmpeg_01_ebu_r128_loudness_14lufs.sh",
+      "title_zh": "EBU R128 双遍响度标准化 (-14 LUFS)",
+      "title_en": "EBU R128 Two-Pass Loudness Normalization (-14 LUFS)",
+      "category": "Audio Mastering",
+      "ffmpeg_filters": [
+        "loudnorm"
+      ],
+      "usage": "./ffmpeg_01_ebu_r128_loudness_14lufs.sh <input.mp4|wav> <output.mp4|wav>"
+    },
+    {
+      "id": "ffmpeg_02",
+      "script_file": "ffmpeg_02_60fps_smooth_interpolation.sh",
+      "title_zh": "60fps 光流丝滑补帧插值",
+      "title_en": "60fps Smooth Motion-Compensated Interpolation",
+      "category": "Frame Rate & Time",
+      "ffmpeg_filters": [
+        "minterpolate"
+      ],
+      "usage": "./ffmpeg_02_60fps_smooth_interpolation.sh <input.mp4> <output_60fps.mp4>"
+    },
+    {
+      "id": "ffmpeg_03",
+      "script_file": "ffmpeg_03_lut_grain_halation_chain.sh",
+      "title_zh": "3D LUT + 红橙光晕 Halation + 胶片颗粒链",
+      "title_en": "3D LUT + Film Halation + Organic Grain Chain",
+      "category": "Color & Film Look",
+      "ffmpeg_filters": [
+        "lut3d",
+        "gblur",
+        "colorchannelmixer",
+        "blend",
+        "noise"
+      ],
+      "usage": "./ffmpeg_03_lut_grain_halation_chain.sh <input.mp4> <grade.cube> <output.mp4> [grain_strength=8]"
+    },
+    {
+      "id": "ffmpeg_04",
+      "script_file": "ffmpeg_04_split_screen_montage_2_4panel.sh",
+      "title_zh": "2分屏 / 4宫格蒙太奇动态拼接",
+      "title_en": "2-Panel or 4-Panel Split-Screen Montage",
+      "category": "Layout & Compositing",
+      "ffmpeg_filters": [
+        "scale",
+        "crop",
+        "hstack",
+        "xstack"
+      ],
+      "usage": "./ffmpeg_04_split_screen_montage_2_4panel.sh <out.mp4> <clip1> <clip2> [clip3 clip4]"
+    },
+    {
+      "id": "ffmpeg_05",
+      "script_file": "ffmpeg_05_rounded_pip_overlay.sh",
+      "title_zh": "圆角画中画 PIP 悬浮叠层",
+      "title_en": "Rounded-Corner Picture-in-Picture (PIP) Overlay",
+      "category": "Layout & Compositing",
+      "ffmpeg_filters": [
+        "scale",
+        "format",
+        "geq",
+        "overlay"
+      ],
+      "usage": "./ffmpeg_05_rounded_pip_overlay.sh <main.mp4> <pip.mp4> <out.mp4> [pip_w=480] [radius=28]"
+    },
+    {
+      "id": "ffmpeg_06",
+      "script_file": "ffmpeg_06_audio_waveform_overlay.sh",
+      "title_zh": "透明音频动态波形条叠加",
+      "title_en": "Dynamic Audio Waveform Strip Overlay",
+      "category": "Audio Visualization",
+      "ffmpeg_filters": [
+        "showwaves",
+        "colorkey",
+        "overlay"
+      ],
+      "usage": "./ffmpeg_06_audio_waveform_overlay.sh <video.mp4> <audio_or_same> <out.mp4> [hex_color=0x38bdf8]"
+    },
+    {
+      "id": "ffmpeg_07",
+      "script_file": "ffmpeg_07_reframe_9x16_frosted_blur.sh",
+      "title_zh": "横屏转9比16竖屏毛玻璃背景重构",
+      "title_en": "Landscape to 9:16 Vertical Frosted-Blur Reframe",
+      "category": "Aspect & Platform Delivery",
+      "ffmpeg_filters": [
+        "split",
+        "scale",
+        "crop",
+        "gblur",
+        "overlay"
+      ],
+      "usage": "./ffmpeg_07_reframe_9x16_frosted_blur.sh <landscape_16x9.mp4> <vertical_9x16.mp4>"
+    },
+    {
+      "id": "ffmpeg_08",
+      "script_file": "ffmpeg_08_fast_cut_xfade_concat.sh",
+      "title_zh": "多段快剪平滑 xfade 转场拼接",
+      "title_en": "Fast-Cut Multi-Clip xfade Transition Concat",
+      "category": "Editing & Transitions",
+      "ffmpeg_filters": [
+        "xfade",
+        "acrossfade",
+        "scale"
+      ],
+      "usage": "./ffmpeg_08_fast_cut_xfade_concat.sh <out.mp4> <fade_sec> <transition> <clip1> <clip2> [clip3 ...]"
+    },
+    {
+      "id": "ffmpeg_09",
+      "script_file": "ffmpeg_09_reverse_boomerang_loop.sh",
+      "title_zh": "正放倒放无缝回旋 Boomerang 循环",
+      "title_en": "Forward-Reverse Seamless Boomerang Loop",
+      "category": "Loops & Motion",
+      "ffmpeg_filters": [
+        "split",
+        "reverse",
+        "concat"
+      ],
+      "usage": "./ffmpeg_09_reverse_boomerang_loop.sh <input.mp4> <out_boomerang.mp4> [repeats=2]"
+    },
+    {
+      "id": "ffmpeg_10",
+      "script_file": "ffmpeg_10_speed_ramp_slowmo.sh",
+      "title_zh": "分段变速慢动作 Speed-Ramp 曲线",
+      "title_en": "Piecewise Speed-Ramp Slow-Motion Curve",
+      "category": "Frame Rate & Time",
+      "ffmpeg_filters": [
+        "trim",
+        "setpts",
+        "minterpolate",
+        "concat"
+      ],
+      "usage": "./ffmpeg_10_speed_ramp_slowmo.sh <input.mp4> <out.mp4> [slow_start=2.0] [slow_end=4.0] [slow_factor=0.35]"
+    },
+    {
+      "id": "ffmpeg_11",
+      "script_file": "ffmpeg_11_seamless_crossfade_loop.sh",
+      "title_zh": "首尾叠化无缝循环背景制作器",
+      "title_en": "Seamless Head-Tail Crossfade Loop Maker",
+      "category": "Loops & Motion",
+      "ffmpeg_filters": [
+        "trim",
+        "xfade"
+      ],
+      "usage": "./ffmpeg_11_seamless_crossfade_loop.sh <input.mp4> <out_loop.mp4> [overlap_sec=1.0]"
+    },
+    {
+      "id": "ffmpeg_12",
+      "script_file": "ffmpeg_12_black_screen_transition_overlay.sh",
+      "title_zh": "黑底特效滤色 Screen 叠加合成",
+      "title_en": "Black-Screen Light/Particle Screen Blend Overlay",
+      "category": "Layout & Compositing",
+      "ffmpeg_filters": [
+        "scale",
+        "blend"
+      ],
+      "usage": "./ffmpeg_12_black_screen_transition_overlay.sh <base.mp4> <black_fx.mp4> <out.mp4> [opacity=0.95]"
+    },
+    {
+      "id": "ffmpeg_13",
+      "script_file": "ffmpeg_13_alpha_webm_to_prores4444.sh",
+      "title_zh": "透明通道 WebM 转苹果 ProRes 4444 MOV",
+      "title_en": "Alpha-Channel WebM to Apple ProRes 4444 (.mov)",
+      "category": "Format & NLE Interchange",
+      "ffmpeg_filters": [
+        "format"
+      ],
+      "usage": "./ffmpeg_13_alpha_webm_to_prores4444.sh <alpha_input.webm> <output_prores4444.mov>"
+    },
+    {
+      "id": "ffmpeg_14",
+      "script_file": "ffmpeg_14_safe_zone_preview_stamper.sh",
+      "title_zh": "抖音/视频号安全区红线质检预览叠印",
+      "title_en": "Platform Safe-Zone QC Guide Overlay Stamper",
+      "category": "Aspect & Platform Delivery",
+      "ffmpeg_filters": [
+        "drawbox"
+      ],
+      "usage": "./ffmpeg_14_safe_zone_preview_stamper.sh <input.mp4> <out_qc.mp4> [mode=9x16|16x9]"
+    },
+    {
+      "id": "ffmpeg_15",
+      "script_file": "ffmpeg_15_batch_contact_sheet.sh",
+      "title_zh": "4x4 视频抽帧预览拼图 Contact Sheet",
+      "title_en": "4x4 Video Thumbnail Contact Sheet Generator",
+      "category": "QC & Inspection",
+      "ffmpeg_filters": [
+        "fps",
+        "scale",
+        "tile"
+      ],
+      "usage": "./ffmpeg_15_batch_contact_sheet.sh <input.mp4> <contact_sheet.png> [cols=4] [rows=4]"
+    },
+    {
+      "id": "ffmpeg_16",
+      "script_file": "ffmpeg_16_beat_synced_slideshow.sh",
+      "title_zh": "BPM 节拍卡点图片慢推轮播合成",
+      "title_en": "BPM Beat-Synced Ken Burns Slideshow Builder",
+      "category": "Editing & Transitions",
+      "ffmpeg_filters": [
+        "zoompan",
+        "scale",
+        "concat"
+      ],
+      "usage": "./ffmpeg_16_beat_synced_slideshow.sh <out.mp4> <bgm.wav|mp3> <bpm=120> <beats_per_slide=4> <img1> <img2> [...]"
+    },
+    {
+      "id": "ffmpeg_17",
+      "script_file": "ffmpeg_17_ass_subtitle_burn_in.sh",
+      "title_zh": "ASS 样式化字幕硬压制 (macOS 字体支持)",
+      "title_en": "Styled ASS Subtitle Hard Burn-In (macOS Fonts)",
+      "category": "Subtitles & Graphics",
+      "ffmpeg_filters": [
+        "ass"
+      ],
+      "usage": "./ffmpeg_17_ass_subtitle_burn_in.sh <input.mp4> <subs.ass> <out.mp4> [fonts_dir=/System/Library/Fonts]"
+    },
+    {
+      "id": "ffmpeg_18",
+      "script_file": "ffmpeg_18_day_to_night_filter.sh",
+      "title_zh": "电影级日转夜月光冷蓝调滤镜",
+      "title_en": "Cinematic Day-for-Night Moonlit Filter",
+      "category": "Color & Film Look",
+      "ffmpeg_filters": [
+        "eq",
+        "colorbalance",
+        "curves",
+        "vignette"
+      ],
+      "usage": "./ffmpeg_18_day_to_night_filter.sh <day_input.mp4> <night_output.mp4>"
+    },
+    {
+      "id": "ffmpeg_19",
+      "script_file": "ffmpeg_19_sidechain_audio_ducking.sh",
+      "title_zh": "BGM 侧链自动闪避混音 (Sidechain Ducking)",
+      "title_en": "Sidechain Audio Ducking Mixer (BGM under Lead Stem)",
+      "category": "Audio Mastering",
+      "ffmpeg_filters": [
+        "sidechaincompress",
+        "amix",
+        "alimiter"
+      ],
+      "usage": "./ffmpeg_19_sidechain_audio_ducking.sh <bgm.wav|mp3> <lead_stem.wav> <out_mix.wav>"
+    },
+    {
+      "id": "ffmpeg_20",
+      "script_file": "ffmpeg_20_4k_lanczos_upscale.sh",
+      "title_zh": "4K UHD Lanczos 高精度超分锐化母版",
+      "title_en": "4K UHD Lanczos Upscale + Detail Unsharp Master",
+      "category": "Format & NLE Interchange",
+      "ffmpeg_filters": [
+        "scale",
+        "unsharp",
+        "noise"
+      ],
+      "usage": "./ffmpeg_20_4k_lanczos_upscale.sh <input_1080p.mp4> <out_4k_uhd.mp4>"
+    }
+  ]
+}

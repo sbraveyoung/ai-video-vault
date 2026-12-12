@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_ui_27",
+  "file_name": "ui_27_黄金螺旋构图参考线_1920x1080.png",
+  "relative_path": "01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_27_黄金螺旋构图参考线_1920x1080.png",
+  "category": "01_images_图片素材",
+  "subcategory": "overlays_UI贴纸与字幕条_透明PNG",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "原生 RGBA 透明通道 UI 叠加层「黄金螺旋构图参考线」（1920x1080 / 16:9），透明区域占比 92.0%，实测有效实体位于 [0, 0, 1920, 1080]，最大纯净透明视窗为 [240,672,488,360]，图形呈偏暖色调、中等明度层次（平均亮度 104.5，主色 #867544/#6C5E36/#42351C）。",
+  "summary_en": "Transparent RGBA PNG overlay (1920x1080, 16:9, 92.0% transparent) featuring transparent UI overlay graphic; primary transparent viewport [240,672,488,360], dominant tones #867544/#6C5E36/#42351C.",
+  "ai_director_notes_zh": "排版校准专用透明参考层：将此层以 35%-50% 透明度叠于预览画布顶层，检查字幕、角标与主体是否落在安全构图区 [240,672,488,360] 内；仅用于剪辑质检阶段。",
+  "when_to_use_zh": "剪辑前期字幕安全区校对、抖音/视频号界面遮挡预检、黄金构图或三分法构图校验。",
+  "avoid_when_zh": "严禁在最终成片导出时保留本图层（必须关闭或移除参考线），且 9:16 与 16:9 网格不可混用跨画幅校验。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_exceeding_safe_area"],
+  "narrative_role": "overlay_ui",
+  "mood_tags": ["清晰包装", "透明叠加", "信息增强"],
+  "scene_tags": ["UI贴片", "16:9包装", "后期合成"],
+  "genre_fit": ["wechat_mid_16x9", "bilibili_16x9", "youtube_16x9", "documentary_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i input.mp4 -i '01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_27_黄金螺旋构图参考线_1920x1080.png' -filter_complex \"[1:v]format=rgba,colorchannelmixer=aa=0.45[g];[0:v][g]overlay=0:0:shortest=1\" -c:a copy qa_preview.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 314638,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGBA",
+    "dominant_hex_colors": ["#867544", "#6C5E36", "#42351C", "#B09C5D"],
+    "mean_luma": 104.5,
+    "color_temp_feel": "warm",
+    "transparent_ratio": 0.9196,
+    "opaque_bbox": [0, 0, 1920, 1080],
+    "transparent_viewport_bbox": [240, 672, 488, 360],
+    "is_reference_guide": true
+  }
+}

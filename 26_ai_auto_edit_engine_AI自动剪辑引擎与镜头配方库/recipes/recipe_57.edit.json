@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_57_bank_vault_locked_chest_heist_16x9",
+  "title_zh": "银行金库精钢大门与古董铁箱盗宝预告（16:9）",
+  "title_en": 14.6,
+  "genre": "heist_thriller_16x9",
+  "description_zh": "Wave 2/3 全新资产联动配方：银行金库精钢大门与古董铁箱盗宝预告（16:9），深度串联实景空镜(01_/08_)、线索特写(27_)、虚拟台面(19_)、帧级音画转场(31_)、光学取景(32_)、张力爬升与鼓组(33_)、胶片颗粒片门(34_)及动态字幕(12_)。",
+  "description_en": "Wave 2/3 showcase timeline '14.6' combining drama sets (01_/08_), clue inserts (27_), studio plates (19_), AV transitions (31_), lens FX/viewfinders (32_), tension risers/stems (33_), film grain/gates (34_), and kinetic subtitles (12_).",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_93_深海幽蓝潜渊冷峻影调_DeepOceanAbyss.cube",
+    "intensity": 0.62
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_181_重型精钢银行金库大门空镜_16x9_6s.mp4",
+      "duration": 3.9,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_11_横屏变形镜头蓝光横扫套件_AnamorphicFlareSweep_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_196_黄铜罗盘空白羊皮纸特写_16x9_6s.mp4",
+      "duration": 3.9,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_18_横屏双侧能量幕帘对撞套件_DualCurtainCollide_16x9_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_18_bank_vault_steel_door_16x9.png",
+      "duration": 4.0,
+      "ken_burns": "zoom_out",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_16_横屏预告黑场三连重击边框_TrailerTriplePulse_16x9_4s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_18_bank_vault_steel_door_16x9.png",
+      "mode": "direct_track",
+      "start": 7.5,
+      "end": 11.0,
+      "x": 72,
+      "y": 54,
+      "width": 868,
+      "height": 468,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_10_locked_antique_iron_chest_16x9.png",
+      "mode": "direct_track",
+      "start": 7.5,
+      "end": 11.0,
+      "x": 980,
+      "y": 54,
+      "width": 868,
+      "height": 468,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_28_antique_brass_padlock_chain_16x9.png",
+      "mode": "direct_track",
+      "start": 7.5,
+      "end": 11.0,
+      "x": 72,
+      "y": 558,
+      "width": 868,
+      "height": 468,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_12_brass_compass_blank_parchment_16x9.png",
+      "mode": "direct_track",
+      "start": 7.5,
+      "end": 11.0,
+      "x": 980,
+      "y": 558,
+      "width": 868,
+      "height": 468,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_15_横屏2x2四屏监控多视角框_Horiz2x2QuadGrid_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 7.5,
+      "end": 11.0,
+      "opacity": 0.96,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_12_横屏极速甩镜光影流线_WhipPanDirectionalBlur_16x9.mp4",
+      "mode": "auto",
+      "start": 3.6,
+      "end": 7.2,
+      "opacity": 0.5,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_01_16mm电影取景器十字准星_Cinema16mmViewfinder_16x9.webm",
+      "mode": "auto",
+      "start": 0.4,
+      "end": 11.2,
+      "opacity": 0.8,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_08_16mm粗犷黑白纪实银盐颗粒_16mmGrittyMono_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.6,
+      "opacity": 0.36,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_06_超8毫米单齿孔复古片门_Super8SingleSprocket_16x9.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.6,
+      "opacity": 0.88,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_01_都市悬疑人声槽混音_UrbanSuspenseVoiceBed_60s.wav",
+      "trim_start": 8.0,
+      "gain_db": -3.5,
+      "fade_in": 0.35,
+      "fade_out": 0.85,
+      "duck_windows": [
+        {
+          "start": 6.6,
+          "end": 10.4,
+          "duck_db": -3.5
+        }
+      ]
+    },
+    "sfx": [
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_21_院线预告片史诗攀升_TrailerEpicHybridRiser_120bpm_8s.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_28_金属巨门轰鸣撞击_MetallicTitanBoom_3p5s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_28_极速蒙太奇冲刺_HyperCutMontage_150bpm_low_subkick.wav",
+      "gain_db": -14.5,
+      "loop": true,
+      "fade_in": 0.4,
+      "fade_out": 0.8
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_21_财经彭博数据条_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.2,
+        "style": "Accent",
+        "text": "VAULT BREACH │ 三重精钢防线倒计时"
+      },
+      {
+        "start": 7.7,
+        "end": 10.8,
+        "style": "Main",
+        "text": "四路密码铁箱与黄铜链锁同步监控"
+      }
+    ]
+  }
+}

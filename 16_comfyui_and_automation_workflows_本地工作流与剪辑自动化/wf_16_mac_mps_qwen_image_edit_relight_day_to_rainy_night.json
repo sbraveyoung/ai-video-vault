@@ -1,0 +1,193 @@
+{
+  "last_node_id": 13,
+  "last_link_id": 19,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 80],
+      "size": [360, 58],
+      "title": "Mac MPS 推荐：Qwen-Image-Edit GGUF Q8_0",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Qwen/Qwen-Image-Edit-Q8_0.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [440, 80],
+      "size": [260, 58],
+      "properties": {"Node name for S&R": "ModelSamplingAuraFlow"},
+      "inputs": [{"name": "model", "type": "MODEL", "link": 1}],
+      "widgets_values": [3.1],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [40, 180],
+      "size": [360, 82],
+      "properties": {"Node name for S&R": "CLIPLoader"},
+      "widgets_values": ["Qwen/qwen_2.5_vl_7b_fp16.safetensors", "qwen_image"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [3, 4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [40, 300],
+      "size": [360, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["Qwen/qwen_image_vae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [5, 6, 7, 15], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "LoadImage",
+      "pos": [40, 400],
+      "size": [340, 220],
+      "title": "输入日光空镜室内图（严格保留建筑结构）",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["empty_daylight_modern_room_16x9.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [8], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 6,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [440, 450],
+      "size": [260, 82],
+      "title": "归一化至 1.0 MP 兼顾 MPS 速度与细节",
+      "properties": {"Node name for S&R": "ImageScaleToTotalPixels"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 8}],
+      "widgets_values": ["lanczos", 1.0],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [9, 10, 11, 17], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "TextEncodeQwenImageEdit",
+      "pos": [750, 120],
+      "size": [420, 150],
+      "title": "正向重打光编辑指令（白昼 -> 暴雨暗夜室内）",
+      "properties": {"Node name for S&R": "TextEncodeQwenImageEdit"},
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 3},
+        {"name": "vae", "type": "VAE", "link": 5},
+        {"name": "image", "type": "IMAGE", "link": 9}
+      ],
+      "widgets_values": ["Relight this exact empty room from bright daytime into a moody rainy midnight atmosphere: deep slate-blue thunderstorm exterior with rain droplets and wet streaks running down the window glass, soft cool cyan moonlight spilling across the hardwood floor, one warm 2700K amber table lamp turned on casting soft practical shadows; keep all walls, window frames, and furniture geometry 100% unchanged, strictly no people."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "TextEncodeQwenImageEdit",
+      "pos": [750, 310],
+      "size": [420, 110],
+      "title": "负向约束（禁止改结构/禁止人物）",
+      "properties": {"Node name for S&R": "TextEncodeQwenImageEdit"},
+      "inputs": [
+        {"name": "clip", "type": "CLIP", "link": 4},
+        {"name": "vae", "type": "VAE", "link": 6},
+        {"name": "image", "type": "IMAGE", "link": 10}
+      ],
+      "widgets_values": ["people, human, hands, pets, altered room geometry, added furniture, daylight sunshine, text, watermark, logo, cartoon"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "VAEEncode",
+      "pos": [750, 460],
+      "size": [220, 50],
+      "properties": {"Node name for S&R": "VAEEncode"},
+      "inputs": [
+        {"name": "pixels", "type": "IMAGE", "link": 11},
+        {"name": "vae", "type": "VAE", "link": 7}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "KSampler",
+      "pos": [1220, 80],
+      "size": [320, 262],
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 2},
+        {"name": "positive", "type": "CONDITIONING", "link": 12},
+        {"name": "negative", "type": "CONDITIONING", "link": 13},
+        {"name": "latent_image", "type": "LATENT", "link": 14}
+      ],
+      "widgets_values": [66194208, "randomize", 24, 4.0, "euler", "simple", 0.78],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [16], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "VAEDecode",
+      "pos": [1580, 80],
+      "size": [210, 46],
+      "properties": {"Node name for S&R": "VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 16},
+        {"name": "vae", "type": "VAE", "link": 15}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [18], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "ImageBlend",
+      "pos": [1830, 120],
+      "size": [250, 106],
+      "title": "8% 细节锚定防墙面纹理偏移",
+      "properties": {"Node name for S&R": "ImageBlend"},
+      "inputs": [
+        {"name": "image1", "type": "IMAGE", "link": 18},
+        {"name": "image2", "type": "IMAGE", "link": 17}
+      ],
+      "widgets_values": [0.08, "normal"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [19], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "SaveImage",
+      "pos": [2120, 80],
+      "size": [310, 260],
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 19}],
+      "widgets_values": ["mac_mps_qwen_edit_relight_rainy_night"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"],
+    [2, 2, 0, 10, 0, "MODEL"],
+    [3, 3, 0, 7, 0, "CLIP"],
+    [4, 3, 0, 8, 0, "CLIP"],
+    [5, 4, 0, 7, 1, "VAE"],
+    [6, 4, 0, 8, 1, "VAE"],
+    [7, 4, 0, 9, 1, "VAE"],
+    [8, 5, 0, 6, 0, "IMAGE"],
+    [9, 6, 0, 7, 2, "IMAGE"],
+    [10, 6, 0, 8, 2, "IMAGE"],
+    [11, 6, 0, 9, 0, "IMAGE"],
+    [12, 7, 0, 10, 1, "CONDITIONING"],
+    [13, 8, 0, 10, 2, "CONDITIONING"],
+    [14, 9, 0, 10, 3, "LATENT"],
+    [15, 4, 0, 11, 1, "VAE"],
+    [16, 10, 0, 11, 0, "LATENT"],
+    [17, 6, 0, 12, 1, "IMAGE"],
+    [18, 11, 0, 12, 0, "IMAGE"],
+    [19, 12, 0, 13, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_16 Mac Apple Silicon (MPS) Qwen-Image-Edit 空镜室内白昼转暴雨夜景重打光工作流",
+      "bounding": [20, 20, 2430, 620],
+      "color": "#324a5f"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Uses Qwen-Image-Edit GGUF Q8_0 (zero CUDA/quantized-kernel lock-in) to relight empty architectural rooms from daylight to rainy night while preserving structural geometry."
+  },
+  "version": 0.4
+}

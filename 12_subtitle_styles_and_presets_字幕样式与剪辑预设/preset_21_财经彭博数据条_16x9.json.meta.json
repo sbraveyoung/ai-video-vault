@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_21_json",
+  "file_name": "preset_21_财经彭博数据条_16x9.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_21_财经彭博数据条_16x9.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「财经彭博数据条字幕（16:9 横屏）」（slug: finance_ticker_bar），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'finance_ticker_bar' (Finance Bloomberg Ticker Bar Subtitle (16:9)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_21_财经彭博数据条_16x9.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "适配财经科普、宏观复盘与商业访谈 16:9 横屏，深海蓝黑不透明数据底条配彭博琥珀金关键数字高亮。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["财经数据", "彭博终端", "权威专业", "信息密度"],
+  "scene_tags": ["样式规范", "16:9", "finance_ticker_bar"],
+  "genre_fit": ["财经深度", "商业复盘", "宏观洞察", "行业研报"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_21_财经彭博数据条_16x9.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1530,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "财经彭博数据条字幕（16:9 横屏）",
+    "preset_id": "preset_21",
+    "slug": "finance_ticker_bar",
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "typography": {
+      "font_primary": "Hiragino Sans GB",
+      "font_fallbacks": ["STHeiti Medium", "PingFang SC", "Helvetica Neue"],
+      "font_size_px": 46,
+      "sub_font_size_px": 34,
+      "bold": true,
+      "letter_spacing_px": 2
+    },
+    "colors": {
+      "primary_hex": "#F4F7FB",
+      "secondary_hex": "#FFB020",
+      "outline_hex": "#0B1324",
+      "shadow_hex": "#0B1324D8"
+    },
+    "recommended_genres": ["财经深度", "商业复盘", "宏观洞察", "行业研报"]
+  }
+}

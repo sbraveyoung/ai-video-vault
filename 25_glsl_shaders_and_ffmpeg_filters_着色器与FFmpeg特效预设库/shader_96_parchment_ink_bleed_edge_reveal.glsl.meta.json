@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_96",
+  "file_name": "shader_96_parchment_ink_bleed_edge_reveal.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_96_parchment_ink_bleed_edge_reveal.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「宣纸水墨晕染边缘显现遮罩」（shader_96_parchment_ink_bleed_edge_reveal.glsl）：基于域扭曲五层 FBM 宣纸纤维毛细渗透场，沿可控进度展开带有湿润松烟墨浸润深边的水墨晕染显现边界，柔和过渡至古纸底色与实景画面。 暴露 7 个 Uniform（sampler2D u_tex, vec2  u_resolution, float u_time, float u_progress, float u_bleed_scale, float u_edge_width, float u_paper_warmth）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Parchment Ink-Bleed Edge Reveal' (shader_96_parchment_ink_bleed_edge_reveal.glsl): Domain-warped 5-octave FBM paper-capillary diffusion reveal with dark wet-ink soaking edge rim transitioning smoothly between aged parchment and footage. Exposes 7 uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_progress, float u_bleed_scale, float u_edge_width, float u_paper_warmth.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「宣纸水墨晕染边缘显现遮罩」光学、胶片或视觉后处理效果时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["东方诗意", "水墨古韵", "雅致转场"],
+  "scene_tags": ["古风片头", "历史转场", "书画显现", "水墨晕染", "宣纸显现", "毛细扩散", "国风转场", "ink-bleed", "parchment-reveal", "fbm-capillary", "chinese-ink"],
+  "genre_fit": ["古装短剧", "文化纪录片", "国风宣传"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_96_parchment_ink_bleed_edge_reveal.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_progress, float u_bleed_scale, float u_edge_width, float u_paper_warmth"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3927,
+    "line_count": 98,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_96: Parchment Ink-Bleed Edge Reveal (宣纸水墨晕染边缘显现遮罩)",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2  u_resolution",
+      "float u_time",
+      "float u_progress",
+      "float u_bleed_scale",
+      "float u_edge_width",
+      "float u_paper_warmth"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

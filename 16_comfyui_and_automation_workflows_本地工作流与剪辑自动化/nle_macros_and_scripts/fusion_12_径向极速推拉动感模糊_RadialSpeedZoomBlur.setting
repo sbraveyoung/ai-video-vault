@@ -1,0 +1,43 @@
+{
+	Tools = ordered() {
+		RadialSpeedZoomBlur = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "ZoomBlurCore", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "ZoomBlurCore", Source = "Length", Name = "Zoom Blur Amount", Default = 0.045 },
+				Input2 = InstanceInput { SourceOp = "ZoomBlurCore", Source = "Center", Name = "Focal Point" },
+				Input3 = InstanceInput { SourceOp = "EdgeMask", Source = "SoftEdge", Name = "Center Sharpness Feather", Default = 0.28 },
+				Input4 = InstanceInput { SourceOp = "ZoomPunch", Source = "Size", Name = "Impact Punch Scale", Default = 1.06 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "ZoomPunch", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				EdgeMask = EllipseMask {
+					Inputs = {
+						Invert = Input { Value = 1 },
+						Width = Input { Value = 0.58 },
+						Height = Input { Value = 0.58 },
+						SoftEdge = Input { Value = 0.28 },
+					},
+				},
+				ZoomBlurCore = DirectionalBlur {
+					Inputs = {
+						Type = Input { Value = 2 },
+						Length = Input { Value = 0.045 },
+						Center = Input { Value = { 0.5, 0.5 } },
+						EffectMask = Input { SourceOp = "EdgeMask", Source = "Mask" },
+					},
+				},
+				ZoomPunch = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "ZoomBlurCore", Source = "Output" },
+						Size = Input { Value = 1.06 },
+						Edges = Input { Value = 3 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "RadialSpeedZoomBlur",
+}

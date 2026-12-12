@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_68_crime_clue_macro_montage_9x16",
+  "title_zh": "刑侦档案微距线索蒙太奇配方（9:16）",
+  "title_en": "True-Crime Macro Clue Insert Montage (9:16)",
+  "genre": "crime_investigation_9x16",
+  "description_zh": "Wave 2-7 全链路长片展示配方「刑侦线索特写蒙太奇」（9:16，约 22.25s），联动年代/日常实景、微距线索、黄金三秒片头、帧级音画转场、动态分屏遮罩、HUD/栏目包装、四轨分轨配乐、匹配空间底噪与道具拟音。",
+  "description_en": "Wave 2-7 long-form showcase recipe 'True-Crime Macro Clue Insert Montage (9:16)' (9:16, ~22.25s) combining drama sets, macro clue inserts, 3s hook openers, AV transitions, animated luma mattes, broadcast lower-thirds, 4-stem score/voice-pocket mixes, matched roomtones, and prop foley.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_103_暗黑审讯室钨丝灯影调_NoirInterrogationTungsten.cube",
+    "intensity": 0.68
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_21_胶片场记闪光快门定格_FilmShutterSnap_9x16_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_04_胶片过曝灼烧闪切套件_FilmBurnFlashCut_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_04_noir_interrogation_room_9x16.png",
+      "duration": 3.0,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_07_三格斜切漫画分镜遮罩_SlantedMangaThreePanel_9x16_4s.mp4",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_185_天鹅绒古董怀表特写_9x16_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_01_极速光刃闪白冲击套件_LaserBladeFlash_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_187_微光碧玉珍宝匣特写_9x16_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "wipeleft",
+        "duration": 0.35
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_11_crimson_rose_petals_wet_stone_9x16.png",
+      "duration": 3.0,
+      "ken_burns": "zoom_out",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_04_胶片过曝灼烧闪切套件_FilmBurnFlashCut_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_26_silver_locket_mossy_stone_9x16.png",
+      "duration": 3.0,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.35
+      }
+    },
+    {
+      "id": "shot_7",
+      "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_24_fountain_pen_blank_parchment_9x16.png",
+      "duration": 3.0,
+      "ken_burns": "pan_down",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.35
+      }
+    },
+    {
+      "id": "shot_8",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_01_暗夜磨砂玻璃章节开场卡_DarkGlassChapter_9x16_4s.mp4",
+      "duration": 3.2
+    }
+  ],
+  "overlays": [
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_01_刑侦红线线索节点网_DetectiveRedThreadWeb_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 2.9,
+      "end": 9.5,
+      "opacity": 0.65,
+      "loop": true
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_01_动态目标框引线标注_TargetBracketCallout_9x16.webm",
+      "mode": "auto",
+      "start": 6.0,
+      "end": 12.5,
+      "opacity": 0.92,
+      "loop": true
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_04_实验室显微镜圆形准星遮罩_MicroscopeOpticalReticle_9x16.webm",
+      "mode": "auto",
+      "start": 12.2,
+      "end": 18.2,
+      "opacity": 0.88,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_23_抖音黑黄高反差撞色条_DouyinYellowBlackBar_9x16.webm",
+      "mode": "auto",
+      "start": 10.0,
+      "end": 14.0,
+      "opacity": 0.94
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_07_16mm粗犷黑白纪实银盐颗粒_16mmGrittyMono_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 22.25,
+      "opacity": 0.25,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/gate_15_双联35mm接触印相底片框_DualStripContactSheet_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 22.25,
+      "opacity": 0.78,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_09_true_crime_investigation_100bpm_Fsharpm_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 4.0,
+          "end": 8.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_09_true_crime_investigation_100bpm_Fsharpm_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_04_noir_interrogation_room_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_09_true_crime_investigation_100bpm_Fsharpm_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 22.25
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_09_true_crime_investigation_100bpm_Fsharpm_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 22.25
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_61_单反相机快门清脆单拍_DSLRCameraShutterSnap.wav",
+        "at": 0.5,
+        "align_peak": true,
+        "gain_db": -8.0
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_02_金属弓弦刮擦攀升_MetallicBowScrapeSwell_2s.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_07_古董铁钥匙插入转动_AntiqueIronKeyInsertTurn.wav",
+        "at": 8.0,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_15_机械腕表上链咔哒_MechanicalWristwatchWindTick.wav",
+        "at": 12.0,
+        "align_peak": false,
+        "gain_db": -8.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_09_机械发条加速爬升_ClockworkAccelerationRiser_2s.wav",
+        "at": "cut:5",
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_66_落地摆钟深沉单响报时_GrandfatherClockDeepChime.wav",
+        "at": 17.8,
+        "align_peak": false,
+        "gain_db": -8.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_22_纪实罪案涂黑高亮_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 2.8,
+        "style": "Main",
+        "text": "档案编号 #047 · 关键证物清单"
+      },
+      {
+        "start": 3.4,
+        "end": 6.8,
+        "style": "Main",
+        "text": "物证一：停在午夜的古董怀表"
+      },
+      {
+        "start": 8.2,
+        "end": 11.6,
+        "style": "Main",
+        "text": "物证二：微光碧玉匣与残落花瓣"
+      },
+      {
+        "start": 13.0,
+        "end": 17.8,
+        "style": "Main",
+        "text": "物证三：苔石银坠与未寄出的钢笔信"
+      },
+      {
+        "start": 19.0,
+        "end": 22.0,
+        "style": "Main",
+        "text": "线索闭环 · 案件重审"
+      }
+    ]
+  }
+}

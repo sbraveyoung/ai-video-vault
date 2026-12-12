@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat18_pair_08a_9x16_png_9409",
+  "file_name": "pair_08a_仙侠云海白昼晴峰_9x16.png",
+  "relative_path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_08a_仙侠云海白昼晴峰_9x16.png",
+  "category": "18_matched_scene_pairs",
+  "subcategory": "matched_pair_state_a_base",
+  "asset_type": "image_plate",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "同机位昼夜/气象对照图（A 态基准机位（初始昼/晴态））「仙侠云海白昼晴峰」，1080x1920（9:16），配对镜像：pair_08b_同机位仙侠幽蓝月夜星穹_9x16.png。",
+  "summary_en": "Locked-camera matched scene pair (state_a_base: 仙侠云海白昼晴峰), 1080x1920 (9:16); paired counterpart: 18_matched_scene_pairs_同机位昼夜气象对照场景/pair_08b_同机位仙侠幽蓝月夜星穹_9x16.png.",
+  "ai_director_notes_zh": "像素级锁定机位构图，平均亮度 0.46，主色 #F8F8E8, #586868, #384848。强烈推荐与配对图 `18_matched_scene_pairs_同机位昼夜气象对照场景/pair_08b_同机位仙侠幽蓝月夜星穹_9x16.png` 作为 MiniMax H3 / LTX / Seedance 的 FL2V 首尾帧，或在时间线做同机位硬切/叠化表示时间流逝与情绪陡转。",
+  "when_to_use_zh": "作为时间流逝、昼夜交替、晴雨切换、回忆反转的同机位起始帧使用。",
+  "avoid_when_zh": "与配对图拼接时避免对单侧做不同比例缩放或 Ken Burns 偏移，否则会破坏像素级锁定机位错觉。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_asymmetric_pair_transform"],
+  "narrative_role": "time_lapse_before_after_anchor",
+  "mood_tags": ["同机位对照", "延时变幻", "国风", "雅致", "东方美学", "温暖"],
+  "scene_tags": ["首尾帧FL2V", "古风场景", "传统文化", "东方叙事", "自然风光", "情绪空镜"],
+  "genre_fit": ["古风仙侠", "国潮短剧", "文化纪录片", "旅拍Vlog", "治愈短片", "生活方式"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -loop 1 -t 3.5 -i '18_matched_scene_pairs_同机位昼夜气象对照场景/pair_08a_仙侠云海白昼晴峰_9x16.png' -loop 1 -t 3.5 -i '18_matched_scene_pairs_同机位昼夜气象对照场景/pair_08b_同机位仙侠幽蓝月夜星穹_9x16.png' -filter_complex \"[0:v][1:v]xfade=transition=fade:duration=1.2:offset=2.3,format=yuv420p\" -r 30 -c:v libx264 pair_08_day_to_night.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3209594,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#F8F8E8", "#586868", "#384848", "#181818"],
+    "mean_luma": 0.4635,
+    "pair_group_id": "pair_08",
+    "pair_role": "state_a_base",
+    "paired_counterpart_path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_08b_同机位仙侠幽蓝月夜星穹_9x16.png"
+  }
+}

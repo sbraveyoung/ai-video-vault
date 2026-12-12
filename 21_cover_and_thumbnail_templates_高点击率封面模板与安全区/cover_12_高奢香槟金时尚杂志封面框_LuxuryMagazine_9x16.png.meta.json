@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat21_cover_12_luxurymagazine_9x16_png_eb5e",
+  "file_name": "cover_12_高奢香槟金时尚杂志封面框_LuxuryMagazine_9x16.png",
+  "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_12_高奢香槟金时尚杂志封面框_LuxuryMagazine_9x16.png",
+  "category": "21_cover_and_thumbnail_templates",
+  "subcategory": "cover_frame_rgba",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）RGBA 高点击率无字空白封面装饰框「高奢香槟金时尚杂志封面框」，中心留白视窗 [48, 408, 984, 1100]，可直接叠底图与标题。",
+  "summary_en": "1080x1920 (9:16) RGBA text-free cover/thumbnail frame (Luxury Magazine), central clear viewport bbox [48, 408, 984, 1100].",
+  "ai_director_notes_zh": "透明占比 57.2%，实测无遮挡安全视窗 transparent_viewport_bbox=[48, 408, 984, 1100] (x=48, y=408, w=984, h=1100)，不透明装饰区 opaque_bbox=[0, 0, 1080, 1920]。 主色 #080808, #F8E8C8, #E8C878；AI 封面合成器可直接将主体画面铺在底层并将大字标题排版于 `transparent_viewport_bbox` 内。",
+  "when_to_use_zh": "用于批量生成「高奢香槟金时尚杂志封面框」风格短视频封面、专栏头图与剧集海报，无需手工抠边。",
+  "avoid_when_zh": "标题字号过大超出 `transparent_viewport_bbox` 会压到边框纹饰；若画幅与底图不一致请先裁切底图匹配分辨率。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "thumbnail_packaging_frame",
+  "mood_tags": ["封面包装", "高奢", "精致", "商业质感", "高点击率", "强节奏"],
+  "scene_tags": ["产品展示", "品牌片头", "直播包装", "短视频封面", "信息标注", "节奏转场"],
+  "genre_fit": ["电商带货", "美妆种草", "品牌TVC", "抖音短视频", "微信视频号", "知识口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i bg_keyframe.png -i '21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_12_高奢香槟金时尚杂志封面框_LuxuryMagazine_9x16.png' -filter_complex \"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920[bg];[bg][1:v]overlay=0:0\" cover_composed.png"
+  },
+  "measured_tech": {
+    "file_size_bytes": 14675,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGBA",
+    "has_alpha": true,
+    "dominant_hex_colors": ["#080808", "#F8E8C8", "#E8C878"],
+    "mean_luma": 0.0646,
+    "transparent_ratio": 0.5723,
+    "opaque_bbox": [0, 0, 1080, 1920],
+    "transparent_viewport_bbox": [48, 408, 984, 1100]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_tool_ai_broll_kenburns_batch",
+  "file_name": "ai_broll_kenburns_batch.py",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/ai_broll_kenburns_batch.py",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Python AI 剪辑自动化 CLI 工具 `ai_broll_kenburns_batch.py`：批量将静帧目录转化为 BT.709 TV yuv420p H.264 High 1080p 动态空镜视频，支持经典 Ken Burns 或 32_ camcurve_*.json 运镜曲线及可选环境音床。",
+  "summary_en": "Python AI-editing automation CLI (ai_broll_kenburns_batch.py): Batch convert still-image folders into BT.709 TV yuv420p H.264 High 1080p dynamic B-rolls using Ken Burns or 32_ camcurve_*.json plus optional stereo ambience.",
+  "ai_director_notes_zh": "核心函数：build_classic_filter, load_camcurve_filter, build_cmd, parse_args, main；CLI 参数：--input-dir, --out-dir, --aspect, --duration, --fps, --motion, --zoom, --camcurve, --ambience, --ambience-db, --crf, --limit, --ffmpeg, --dry-run。支持 --help 与 --dry-run，可直接由 AI Agent 命令行批量调度。",
+  "when_to_use_zh": "需要把一批 AI 生图空镜或道具静帧批量转为带运镜与音轨的广播级动态 B-Roll MP4 时调用。",
+  "avoid_when_zh": "执行批量写入前建议先加 `--dry-run` 预检参数与路径，避免覆盖原始母带文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "AI剪辑自动化", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号", "知识中视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/ai_broll_kenburns_batch.py' --help  # Key flags: --input-dir --out-dir --aspect --duration --fps --motion"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7687,
+    "line_count": 179,
+    "docstring_summary": "Batch convert still images into BT.709 TV yuv420p H.264 High 1080p dynamic B-rolls with Ken Burns or 32_ camcurve presets.",
+    "cli_flags": [
+      "--input-dir",
+      "--out-dir",
+      "--aspect",
+      "--duration",
+      "--fps",
+      "--motion",
+      "--zoom",
+      "--camcurve",
+      "--ambience",
+      "--ambience-db",
+      "--crf",
+      "--limit",
+      "--ffmpeg",
+      "--dry-run"
+    ],
+    "top_functions": ["build_classic_filter", "load_camcurve_filter", "build_cmd", "parse_args", "main"]
+  }
+}

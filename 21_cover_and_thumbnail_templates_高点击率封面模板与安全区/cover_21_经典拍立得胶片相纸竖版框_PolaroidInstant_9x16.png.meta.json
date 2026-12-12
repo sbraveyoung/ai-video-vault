@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat21_cover_21_polaroidinstant_9x16_png_5600",
+  "file_name": "cover_21_经典拍立得胶片相纸竖版框_PolaroidInstant_9x16.png",
+  "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_21_经典拍立得胶片相纸竖版框_PolaroidInstant_9x16.png",
+  "category": "21_cover_and_thumbnail_templates",
+  "subcategory": "cover_frame_rgba",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）RGBA 高点击率无字空白封面装饰框「经典拍立得胶片相纸竖版框」，中心留白视窗 [80, 96, 924, 1480]，可直接叠底图与标题。",
+  "summary_en": "1080x1920 (9:16) RGBA text-free cover/thumbnail frame (Polaroid Instant), central clear viewport bbox [80, 96, 924, 1480].",
+  "ai_director_notes_zh": "透明占比 66.3%，实测无遮挡安全视窗 transparent_viewport_bbox=[80, 96, 924, 1480] (x=80, y=96, w=924, h=1480)，不透明装饰区 opaque_bbox=[0, 0, 1080, 1920]。 主色 #F8F8F8, #B8A8A8；AI 封面合成器可直接将主体画面铺在底层并将大字标题排版于 `transparent_viewport_bbox` 内。",
+  "when_to_use_zh": "用于批量生成「经典拍立得胶片相纸竖版框」风格短视频封面、专栏头图与剧集海报，无需手工抠边。",
+  "avoid_when_zh": "标题字号过大超出 `transparent_viewport_bbox` 会压到边框纹饰；若画幅与底图不一致请先裁切底图匹配分辨率。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "thumbnail_packaging_frame",
+  "mood_tags": ["封面包装", "电影感", "复古胶片", "叙事张力", "高点击率", "强节奏"],
+  "scene_tags": ["院线片头", "回忆闪回", "情绪空镜", "短视频封面", "信息标注", "节奏转场"],
+  "genre_fit": ["影视混剪", "微电影", "文艺Vlog", "抖音短视频", "微信视频号", "知识口播"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i bg_keyframe.png -i '21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_21_经典拍立得胶片相纸竖版框_PolaroidInstant_9x16.png' -filter_complex \"[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920[bg];[bg][1:v]overlay=0:0\" cover_composed.png"
+  },
+  "measured_tech": {
+    "file_size_bytes": 11552,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGBA",
+    "has_alpha": true,
+    "dominant_hex_colors": ["#F8F8F8", "#B8A8A8"],
+    "mean_luma": 0.9628,
+    "transparent_ratio": 0.663,
+    "opaque_bbox": [0, 0, 1080, 1920],
+    "transparent_viewport_bbox": [80, 96, 924, 1480]
+  }
+}

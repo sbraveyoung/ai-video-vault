@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_39_yieldcurveliquiditywave_9x16",
+  "file_name": "anim_svg_39_主权债收益率曲线与流动性波动_YieldCurveLiquidityWave_9x16.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_39_主权债收益率曲线与流动性波动_YieldCurveLiquidityWave_9x16.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「主权债收益率曲线与流动性波动」（9:16 竖屏，viewBox `0 0 1080 1920`），含 27 个原生 SMIL 动画节点与 30 个矢量图元。竖屏宏观固收收益率曲线与流动性周期图：曲线在正常陡峭、平坦、倒挂形态间平滑变形，联动中部利差指针盘与底部双谐波流动性波形及八期限柱状图。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Sovereign Debt Yield-Curve and Liquidity Wave Oscillation' (9:16, viewBox '0 0 1080 1920', 27 SMIL animation elements, 30 vector primitives). Portrait macro-finance telemetry: morphing sovereign yield curve across steep/flat/inverted regimes, linked spread pendulum gauge, dual liquidity wave harmonics, and 8-tenor bars.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1080 1920`，27 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 9:16 主轨。",
+  "when_to_use_zh": "用于宏观利率周期分析、美债收益率倒挂解读、央行流动性观察与财经深度短视频。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "animated_finance_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "宏观财经", "周期波动", "金融暗金", "数据严谨"],
+  "scene_tags": ["债市收益率", "宏观流动性", "利率周期", "9:16 竖屏包装"],
+  "genre_fit": ["财经分析", "商业深度", "投资科普", "新闻解读"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_9x16.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1080:1920[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_39.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 9675,
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "animation_element_count": 27,
+    "smil_tag_breakdown": {
+      "animate": 26,
+      "animateTransform": 1,
+      "animateMotion": 0
+    },
+    "element_count": 30,
+    "vector_element_count": 30,
+    "total_xml_nodes": 87,
+    "dominant_hex_colors": ["#10B981", "#1E293B", "#F43F5E", "#F59E0B", "#38BDF8", "#020617"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

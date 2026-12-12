@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "bench_id": "bench_01_retrieval_latency_sla",
+  "title_zh": "素材检索毫秒级延迟 SLA",
+  "title_en": "Retrieval Latency SLA",
+  "suite": "retrieval",
+  "description_zh": "ai_asset_retriever.py 在 ai_catalog_index.jsonl 上的单次检索墙钟延迟必须 < 200ms（目标 < 50ms），默认强制 no_people/no_vocals。",
+  "runner": {
+    "regression_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --quick",
+    "full_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --full --json"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "sla": {
+    "per_query_ms_lt": 200.0,
+    "target_ms": 50.0,
+    "index_load_ms_lt": 1500.0,
+    "default_filters": [
+      "no_people",
+      "no_vocals"
+    ]
+  },
+  "tools": [
+    "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py",
+    "ai_catalog_index.jsonl"
+  ],
+  "matrix": [
+    {
+      "case_id": "q01_cat08",
+      "category": "08",
+      "aspect": "9:16",
+      "query": "雨夜 霓虹",
+      "top_k": 5,
+      "cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --category 08 --aspect 9:16 --query \"雨夜 霓虹\" --top-k 5 --compact"
+    },
+    {
+      "case_id": "q02_cat28",
+      "category": "28",
+      "aspect": null,
+      "query": "悬疑",
+      "top_k": 5,
+      "cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --category 28 --query \"悬疑\" --top-k 5 --compact"
+    },
+    {
+      "case_id": "q03_cat29",
+      "category": "29",
+      "aspect": "9:16",
+      "query": null,
+      "top_k": 5,
+      "cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --category 29 --aspect 9:16 --top-k 5 --compact"
+    },
+    {
+      "case_id": "q04_cat30",
+      "category": "30",
+      "aspect": "16:9",
+      "query": null,
+      "top_k": 5,
+      "cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --category 30 --aspect 16:9 --top-k 5 --compact"
+    },
+    {
+      "case_id": "q05_cat03",
+      "category": "03",
+      "aspect": null,
+      "query": null,
+      "top_k": 5,
+      "cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --category 03 --top-k 5 --compact"
+    },
+    {
+      "case_id": "q06_cat38",
+      "category": "38",
+      "aspect": null,
+      "query": null,
+      "top_k": 5,
+      "cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --category 38 --top-k 5 --compact"
+    },
+    {
+      "case_id": "q07_cat40",
+      "category": "40",
+      "aspect": null,
+      "query": null,
+      "top_k": 5,
+      "cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --category 40 --top-k 5 --compact"
+    },
+    {
+      "case_id": "q08_cat41",
+      "category": "41",
+      "aspect": null,
+      "query": null,
+      "top_k": 5,
+      "cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --category 41 --top-k 5 --compact"
+    },
+    {
+      "case_id": "q09_cat42",
+      "category": "42",
+      "aspect": "9:16",
+      "query": null,
+      "top_k": 5,
+      "cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --category 42 --aspect 9:16 --top-k 5 --compact"
+    },
+    {
+      "case_id": "q10_cat44",
+      "category": "44",
+      "aspect": "16:9",
+      "query": null,
+      "top_k": 5,
+      "cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --category 44 --aspect 16:9 --top-k 5 --compact"
+    },
+    {
+      "case_id": "q11_cat45",
+      "category": "45",
+      "aspect": null,
+      "query": null,
+      "top_k": 5,
+      "cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --category 45 --top-k 5 --compact"
+    },
+    {
+      "case_id": "q12_cat46",
+      "category": "46",
+      "aspect": "9:16",
+      "query": null,
+      "top_k": 5,
+      "cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --category 46 --aspect 9:16 --top-k 5 --compact"
+    }
+  ],
+  "asset_refs_verified_on_disk": 1
+}

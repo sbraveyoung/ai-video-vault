@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_63",
+  "file_name": "ffpreset_63_day_to_night_cross_dissolve_timelapse.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_63_day_to_night_cross_dissolve_timelapse.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「18_ 同机位昼夜对照场景无缝延时叠化生成管线」（ffpreset_63_day_to_night_cross_dissolve_timelapse.sh）：专为 18_ 同机位昼夜/四季对照静帧对打造：零拉伸裁切对齐分辨率后，经 FFmpeg xfade 平滑叠化生成电影级昼夜交替延时视频，输出 BT.709 TV yuv420p。 用法：`./ffpreset_63_day_to_night_cross_dissolve_timelapse.sh <day.png> <night.png> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script '18_ Matched Day-to-Night Cross-Dissolve Timelapse Builder' (ffpreset_63_day_to_night_cross_dissolve_timelapse.sh): Built for category 18_ pixel-aligned day/night still pairs: aspect-safe scale+crop and smooth FFmpeg xfade cross-dissolve timelapse output in BT.709 TV yuv420p H.264 High. Usage: ./ffpreset_63_day_to_night_cross_dissolve_timelapse.sh <day.png> <night.png> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 macOS FFmpeg 9.0.1 滤镜链（scale, crop, setsar, fps, format, settb, xfade, setparams），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, WIDTH, HEIGHT, FPS, HOLD_SEC, FADE_SEC, TRANSITION, CRF），已实测通过并输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「18_ 同机位昼夜对照场景无缝延时叠化生成管线」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["时光流逝", "电影空镜", "平滑过渡"],
+  "scene_tags": ["时间推移过场", "日落入夜转场", "四季变化", "昼夜延时", "同机位叠化", "18_对照图", "xfade转场", "day-to-night", "timelapse-dissolve", "matched-scene-pair", "xfade"],
+  "genre_fit": ["风光空镜", "短剧转场", "城市纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_63_day_to_night_cross_dissolve_timelapse.sh' # ./ffpreset_63_day_to_night_cross_dissolve_timelapse.sh <day.png> <night.png> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2201,
+    "line_count": 50,
+    "description": "18_ Matched Day-to-Night Cross-Dissolve Timelapse Builder (18_ 同机位昼夜对照场景无缝延时叠化生成管线)",
+    "cli_usage": "./ffpreset_63_day_to_night_cross_dissolve_timelapse.sh <day.png> <night.png> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "WIDTH", "HEIGHT", "FPS", "HOLD_SEC", "FADE_SEC", "TRANSITION", "CRF"],
+    "ffmpeg_filters": ["scale", "crop", "setsar", "fps", "format", "settb", "xfade", "setparams"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_57",
+  "file_name": "ffpreset_57_dynamic_pip_corner_slide_in_compositor.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_57_dynamic_pip_corner_slide_in_compositor.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「动态画中画角标滑入合成管线」（ffpreset_57_dynamic_pip_corner_slide_in_compositor.sh）：带三次方缓动滑入与白边投影边框的动态画中画合成器：支持单输入自动裁切 1.35x 细节特写画中画，也支持传入第 3 参数叠加外部画中画视频。 用法：`./ffpreset_57_dynamic_pip_corner_slide_in_compositor.sh <input.mp4> <output.mp4> [pip.mp4]`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Dynamic Picture-in-Picture Corner Slide-In Compositor' (ffpreset_57_dynamic_pip_corner_slide_in_compositor.sh): Cubic ease-out corner Picture-in-Picture compositor with crisp framed border and drop shadow; works standalone with auto detail-inset zoom or with an optional external PiP clip. Usage: ./ffpreset_57_dynamic_pip_corner_slide_in_compositor.sh <input.mp4> <output.mp4> [pip.mp4].",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, setsar, format, split, eq, unsharp, crop, pad, overlay, setparams），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, FFPROBE_BIN, PIP_INPUT, PIP_SCALE, SLIDE_DUR, MARGIN_PX, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「动态画中画角标滑入合成管线」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["干练现代", "信息清晰", "命令行滤镜", "多画面叙事"],
+  "scene_tags": [
+    "产品细节对比",
+    "教学演示",
+    "财经数据画中画",
+    "动态画中画",
+    "角标滑入",
+    "PiP合成",
+    "细节特写",
+    "dynamic-pip",
+    "corner-slide-in",
+    "picture-in-picture",
+    "overlay-compositor"
+  ],
+  "genre_fit": ["知识科普", "数码测评", "新闻资讯"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_57_dynamic_pip_corner_slide_in_compositor.sh' input.mp4 output.mp4  # ./ffpreset_57_dynamic_pip_corner_slide_in_compositor.sh <input.mp4> <output.mp4> [pip.mp4]"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4188,
+    "line_count": 84,
+    "description": "Dynamic Picture-in-Picture Corner Slide-In Compositor (动态画中画角标滑入合成管线)",
+    "cli_usage": "./ffpreset_57_dynamic_pip_corner_slide_in_compositor.sh <input.mp4> <output.mp4> [pip.mp4]",
+    "env_overrides": ["FFMPEG_BIN", "FFPROBE_BIN", "PIP_INPUT", "PIP_SCALE", "SLIDE_DUR", "MARGIN_PX", "CRF"],
+    "ffmpeg_filters": ["scale", "setsar", "format", "split", "eq", "unsharp", "crop", "pad", "overlay", "setparams"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

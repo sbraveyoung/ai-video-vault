@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>动态地图航线轨迹动画生成器 · Map Route Flyover Studio</title>
+<style>
+:root{--bg:#07090e;--panel:rgba(12,16,26,.82);--border:rgba(255,255,255,.14);--text:#eef3fb;--muted:#93a2b8;--accent:#38bdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;user-select:none}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#121827 0%,#05070b 100%)}
+#stageCanvas{display:block;max-width:100vw;max-height:100vh;background:#000;box-shadow:0 24px 80px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.08)}
+#stageCanvas.checker{background-image:linear-gradient(45deg,#1b2230 25%,transparent 25%),linear-gradient(-45deg,#1b2230 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b2230 75%),linear-gradient(-45deg,transparent 75%,#1b2230 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0;background-color:#101520}
+.panel{position:fixed;top:16px;right:16px;width:338px;max-height:calc(100vh - 32px);overflow-y:auto;padding:15px;border-radius:16px;background:var(--panel);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border);box-shadow:0 20px 50px rgba(0,0,0,.55);transition:opacity .22s,transform .22s;z-index:10}
+.panel.hidden{opacity:0;pointer-events:none;transform:translateX(24px)}
+.panel::-webkit-scrollbar{width:5px}.panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:9px}
+.title{font-size:15px;font-weight:700}.sub{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.35}
+.badge{font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35);white-space:nowrap}
+.sec{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08)}
+.lr{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:5px}
+.val{color:#7dd3fc;font-variant-numeric:tabular-nums;font-size:11px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg4{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.btn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:10px;padding:7px 8px;font-size:11.5px;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28)}
+.btn.active{background:rgba(56,189,248,.22);border-color:var(--accent);color:#e0f2fe}
+.pbtn{display:flex;align-items:center;gap:6px;text-align:left;padding:7px 8px;font-size:11px;border-radius:9px}
+.sw{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,.45)}
+.txt{width:100%;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(5,8,15,.72);color:var(--text);padding:6px 8px;font-size:12px;outline:none;user-select:text;font-family:inherit}
+.txt:focus{border-color:var(--accent)}
+textarea.txt{resize:vertical;min-height:46px;line-height:1.45}
+.hint{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.35}
+.swrap{margin-bottom:7px}
+input[type=range]{width:100%;height:5px;border-radius:999px;background:rgba(255,255,255,.14);outline:none;-webkit-appearance:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#38bdf8;border:2px solid #fff;cursor:pointer;box-shadow:0 0 8px rgba(56,189,248,.7)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.btn-rec{grid-column:1/-1;background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:rgba(255,255,255,.25);padding:9px 12px;font-size:12.5px}
+.btn-rec.recording{background:linear-gradient(135deg,#e11d48,#f97316);animation:pr 1.1s infinite}
+@keyframes pr{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.55)}50%{box-shadow:0 0 0 8px rgba(244,63,94,0)}}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:10px;color:var(--muted)}
+.pill{position:fixed;bottom:16px;right:16px;z-index:9;padding:7px 12px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(12,16,26,.68);color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.pill.show{opacity:.78;pointer-events:auto}.pill:hover{opacity:1}
+</style>
+</head>
+<body>
+<div class="stage"><canvas id="stageCanvas" width="1920" height="1080"></canvas></div>
+<aside id="panel" class="panel">
+  <div class="head">
+    <div><div class="title">动态地图航线轨迹动画生成器</div><div class="sub">Map Route Flyover Studio · 拓扑航图与伪3D地球航线</div></div>
+    <span class="badge">Studio 43</span>
+  </div>
+  <div class="sec">
+    <div class="lr"><span>画幅比例</span><span id="resLabel" class="val">1920 × 1080</span></div>
+    <div class="seg"><button id="btn916" class="btn" type="button">9:16 竖屏</button><button id="btn169" class="btn active" type="button">16:9 横屏</button></div>
+  </div>
+  <div class="sec">
+    <div class="lr"><span>画布背景 / 抠像</span><span id="bgLabel" class="val">影院暗底</span></div>
+    <div id="bgSeg" class="seg4"></div>
+  </div>
+  <div class="sec">
+    <div class="lr"><span>投影模式</span><span id="modeLabel" class="val">2D 拓扑航图</span></div>
+    <div id="modeSeg" class="seg"></div>
+  </div>
+  <div class="sec">
+    <div class="lr"><span>配色主题</span><span class="val">4 套预设</span></div>
+    <div id="presetList" class="seg"></div>
+  </div>
+  <div class="sec">
+    <div class="lr"><span>航线途经站点</span><span class="val">用 -> 分隔</span></div>
+    <input id="titleInp" class="txt" type="text" value="跨洲际航线飞行轨迹" style="margin-bottom:6px">
+    <textarea id="routeInp" class="txt">上海 -> 敦煌 -> 冰岛 -> 东京</textarea>
+    <div class="hint">内置30+热门地标，或自定义 名称:经度,纬度（如 极光营地:19.0,69.6）</div>
+  </div>
+  <div class="sec" id="sliderBox"></div>
+  <div class="sec">
+    <div class="actions">
+      <button id="btnRec" class="btn btn-rec" type="button">录制导出 WebM 视频</button>
+      <button id="btnReplay" class="btn" type="button">重播动画 (E)</button>
+      <button id="btnHide" class="btn" type="button">隐藏面板 (H)</button>
+      <button id="btnSnap" class="btn" type="button">保存当前帧 PNG</button>
+      <button id="btnPause" class="btn" type="button">暂停/继续 (Space)</button>
+      <button id="btnReset" class="btn" type="button" style="grid-column:1/-1">重置默认参数 (R)</button>
+    </div>
+  </div>
+  <div class="foot"><span id="fpsLabel">FPS: 60</span><span>H隐藏 · Space暂停 · E重播</span></div>
+</aside>
+<button id="restorePill" class="pill" type="button">按 H 或点击显示面板</button>
+<script>
+(function(){
+"use strict";
+const canvas=document.getElementById("stageCanvas"),ctx=canvas.getContext("2d",{alpha:true});
+const panel=document.getElementById("panel"),pill=document.getElementById("restorePill");
+const resLabel=document.getElementById("resLabel"),fpsLabel=document.getElementById("fpsLabel");
+const bgSeg=document.getElementById("bgSeg"),bgLabel=document.getElementById("bgLabel");
+const modeSeg=document.getElementById("modeSeg"),modeLabel=document.getElementById("modeLabel");
+const presetList=document.getElementById("presetList"),sliderBox=document.getElementById("sliderBox");
+const titleInp=document.getElementById("titleInp"),routeInp=document.getElementById("routeInp");
+const btn916=document.getElementById("btn916"),btn169=document.getElementById("btn169"),btnRec=document.getElementById("btnRec");
+
+const CITIES={"上海":[121.47,31.23],"北京":[116.4,39.9],"敦煌":[94.66,40.14],"成都":[104.07,30.67],"拉萨":[91.11,29.65],"香港":[114.17,22.32],"台北":[121.56,25.03],"乌鲁木齐":[87.62,43.82],"东京":[139.69,35.69],"首尔":[126.98,37.57],"新加坡":[103.82,1.35],"悉尼":[151.21,-33.87],"迪拜":[55.27,25.2],"冰岛":[-21.94,64.15],"雷克雅未克":[-21.94,64.15],"伦敦":[-0.12,51.51],"巴黎":[2.35,48.86],"罗马":[12.5,41.9],"苏黎世":[8.54,47.37],"莫斯科":[37.62,55.75],"开罗":[31.24,30.04],"纽约":[-74.01,40.71],"洛杉矶":[-118.24,34.05],"旧金山":[-122.42,37.77],"温哥华":[-123.12,49.28],"多伦多":[-79.38,43.65],"里约":[-43.17,-22.91],"开普敦":[18.42,-33.92],"曼谷":[100.5,13.76],"伊斯坦布尔":[28.98,41.01],"墨尔本":[144.96,-37.81]};
+
+const LAND=[
+  [[-168,66],[-140,70],[-95,70],[-60,52],[-75,35],[-82,25],[-98,20],[-105,22],[-124,42],[-136,57],[-162,56]],
+  [[-80,10],[-62,10],[-35,-6],[-42,-23],[-58,-38],[-69,-54],[-75,-45],[-71,-18],[-81,-4]],
+  [[-52,60],[-40,68],[-20,76],[-35,82],[-65,78],[-58,66]],
+  [[-24,65],[-14,66],[-13,64],[-22,63]],
+  [[-10,36],[0,43],[-5,48],[10,55],[28,70],[55,68],[42,50],[28,41],[14,40],[4,43]],
+  [[-16,15],[-8,35],[12,37],[33,31],[43,12],[51,11],[40,-15],[28,-33],[18,-34],[11,-17],[9,4],[-8,5]],
+  [[35,36],[58,24],[72,22],[78,8],[92,22],[102,14],[109,12],[121,25],[122,38],[132,43],[142,54],[168,65],[130,72],[85,72],[60,68],[45,45]],
+  [[130,32],[136,34],[141,38],[144,44],[140,42],[135,36]],
+  [[114,-22],[129,-14],[142,-11],[153,-28],[147,-38],[135,-35],[115,-34]]
+];
+
+const BG=[{id:"studio",l:"影院暗底"},{id:"black",l:"纯黑底"},{id:"green",l:"绿幕抠像"},{id:"alpha",l:"透明Alpha"}];
+const MODES=["2D 拓扑航图","伪3D 地球投影"];
+const PRESETS=[
+  {n:"Cyber Cyan",a:"#38bdf8",b:"#818cf8",c:"#2dd4bf",bg1:"#0e1b33",bg2:"#050914",land:"#162844",stroke:"rgba(56,189,248,.34)",grid:"rgba(125,211,252,.11)",txt:"#eef6ff",light:false},
+  {n:"Gold Atlas",a:"#fbbf24",b:"#f59e0b",c:"#fde68a",bg1:"#241a0d",bg2:"#0a0703",land:"#2e2110",stroke:"rgba(251,191,36,.36)",grid:"rgba(253,230,138,.1)",txt:"#fffbeb",light:false},
+  {n:"Emerald Topo",a:"#34d399",b:"#10b981",c:"#a7f3d0",bg1:"#0a241d",bg2:"#040f0c",land:"#11352b",stroke:"rgba(52,211,153,.36)",grid:"rgba(167,243,208,.11)",txt:"#ecfdf5",light:false},
+  {n:"Ink Parchment",a:"#b45309",b:"#dc2626",c:"#92400e",bg1:"#f0e5ce",bg2:"#d7c5a1",land:"#dfd0b0",stroke:"rgba(120,53,15,.44)",grid:"rgba(120,53,15,.14)",txt:"#291c0e",light:true}
+];
+const SLIDERS=[
+  {k:"speed",l:"飞行速度",min:.35,max:2.4,step:.05,v:1.0,d:2,u:"x"},
+  {k:"follow",l:"镜头跟随缩放",min:0,max:1,step:.05,v:.65,d:2,u:""},
+  {k:"arcH",l:"航线拱高",min:.12,max:.65,step:.02,v:.32,d:2,u:""},
+  {k:"glow",l:"光晕强度",min:4,max:32,step:1,v:18,d:0,u:"px"}
+];
+
+const st={aspect:"16:9",bg:"studio",mode:0,preset:0,paused:false,t:0,animT:0,p:{},title:"跨洲际航线飞行轨迹",route:"上海 -> 敦煌 -> 冰岛 -> 东京"};
+function resetState(){st.bg="studio";st.mode=0;st.preset=0;st.paused=false;st.animT=0;st.title="跨洲际航线飞行轨迹";st.route="上海 -> 敦煌 -> 冰岛 -> 东京";SLIDERS.forEach(s=>st.p[s.k]=s.v);titleInp.value=st.title;routeInp.value=st.route;}
+resetState();
+
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const easeIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function hexA(hex,a){const h=hex.replace("#","");const n=parseInt(h.length===3?h.replace(/./g,c=>c+c):h,16);return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;}
+function rrect(c,x,y,w,h,r){const rr=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+rr,y);c.arcTo(x+w,y,x+w,y+h,rr);c.arcTo(x+w,y+h,x,y+h,rr);c.arcTo(x,y+h,x,y,rr);c.arcTo(x,y,x+w,y,rr);c.closePath();}
+
+function parseStops(str){
+  const raw=str.split(/->|→|\n/).map(s=>s.trim()).filter(Boolean);
+  const out=[];
+  raw.forEach((item,idx)=>{
+    const m=item.match(/^([^:：]+)[:：]\s*(-?\d+(?:\.\d+)?)\s*[,，]\s*(-?\d+(?:\.\d+)?)$/);
+    if(m){out.push({name:m[1].trim(),lon:clamp(parseFloat(m[2]),-180,180),lat:clamp(parseFloat(m[3]),-82,82)});return;}
+    if(CITIES[item]){out.push({name:item,lon:CITIES[item][0],lat:CITIES[item][1]});return;}
+    const k=Object.keys(CITIES).find(ck=>item.indexOf(ck)>=0);
+    if(k){out.push({name:item,lon:CITIES[k][0],lat:CITIES[k][1]});return;}
+    out.push({name:item,lon:-90+(idx*65)%260,lat:20+((idx*19)%38)});
+  });
+  return out.length>=2?out:[{name:"上海",lon:121.47,lat:31.23},{name:"敦煌",lon:94.66,lat:40.14},{name:"冰岛",lon:-21.94,lat:64.15},{name:"东京",lon:139.69,lat:35.69}];
+}
+
+function fitCss(){const vw=innerWidth,vh=innerHeight,r=canvas.width/canvas.height;let cw=vw,ch=vw/r;if(ch>vh){ch=vh;cw=vh*r;}canvas.style.width=Math.round(cw)+"px";canvas.style.height=Math.round(ch)+"px";}
+function setAspect(a){st.aspect=a;canvas.width=a==="9:16"?1080:1920;canvas.height=a==="9:16"?1920:1080;resLabel.textContent=canvas.width+" × "+canvas.height;btn916.classList.toggle("active",a==="9:16");btn169.classList.toggle("active",a==="16:9");fitCss();}
+
+function renderUI(){
+  bgSeg.innerHTML="";BG.forEach(m=>{const b=document.createElement("button");b.type="button";b.className="btn"+(st.bg===m.id?" active":"");b.textContent=m.l;b.onclick=()=>{st.bg=m.id;bgLabel.textContent=m.l;canvas.classList.toggle("checker",m.id==="alpha");renderUI();};bgSeg.appendChild(b);});
+  bgLabel.textContent=(BG.find(m=>m.id===st.bg)||BG[0]).l;canvas.classList.toggle("checker",st.bg==="alpha");
+  modeSeg.innerHTML="";MODES.forEach((m,i)=>{const b=document.createElement("button");b.type="button";b.className="btn"+(st.mode===i?" active":"");b.textContent=m;b.onclick=()=>{st.mode=i;st.animT=0;renderUI();};modeSeg.appendChild(b);});
+  modeLabel.textContent=MODES[st.mode];
+  presetList.innerHTML="";PRESETS.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.className="btn pbtn"+(st.preset===i?" active":"");b.innerHTML=`<span class="sw" style="background:${p.a}"></span><span>${p.n}</span>`;b.onclick=()=>{st.preset=i;renderUI();};presetList.appendChild(b);});
+}
+const sEls={};
+function buildSliders(){
+  sliderBox.innerHTML="";
+  SLIDERS.forEach(s=>{
+    const w=document.createElement("div");w.className="swrap";
+    const fmt=v=>(s.d?v.toFixed(s.d):Math.round(v))+s.u;
+    w.innerHTML=`<div class="lr"><span>${s.l}</span><span class="val">${fmt(st.p[s.k])}</span></div><input type="range" min="${s.min}" max="${s.max}" step="${s.step}" value="${st.p[s.k]}">`;
+    const inp=w.querySelector("input"),vl=w.querySelector(".val");
+    inp.oninput=()=>{st.p[s.k]=parseFloat(inp.value);vl.textContent=fmt(st.p[s.k]);};
+    sliderBox.appendChild(w);sEls[s.k]={inp,vl,fmt};
+  });
+}
+function syncSliders(){SLIDERS.forEach(s=>{const e=sEls[s.k];if(e){e.inp.value=st.p[s.k];e.vl.textContent=e.fmt(st.p[s.k]);}});}
+
+function drawBg(w,h,pr){
+  ctx.clearRect(0,0,w,h);
+  if(st.bg==="alpha")return;
+  if(st.bg==="black"){ctx.fillStyle="#000";ctx.fillRect(0,0,w,h);return;}
+  if(st.bg==="green"){ctx.fillStyle="#00b140";ctx.fillRect(0,0,w,h);return;}
+  const g=ctx.createRadialGradient(w*.5,h*.45,w*.05,w*.5,h*.5,Math.max(w,h)*.85);
+  g.addColorStop(0,pr.bg1);g.addColorStop(.65,pr.bg2);g.addColorStop(1,pr.light?"#c8b38c":"#03060c");
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+}
+
+function drawChevron(x,y,ang,pr,sc){
+  ctx.save();ctx.translate(x,y);ctx.rotate(ang);ctx.scale(sc,sc);
+  ctx.shadowColor=pr.a;ctx.shadowBlur=st.p.glow*1.2;
+  ctx.fillStyle=pr.light&&st.bg==="studio"?"#7c2d12":"#ffffff";
+  ctx.beginPath();ctx.moveTo(22,0);ctx.lineTo(-14,-13);ctx.lineTo(-6,0);ctx.lineTo(-14,13);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=pr.a;ctx.lineWidth=2.5;ctx.stroke();
+  ctx.restore();
+}
+
+function drawBeacon(x,y,pr,pulse,active,name,idx,ink){
+  const r=active?9:6.5;
+  for(let k=0;k<2;k++){
+    const rp=((pulse+k*.5)%1);
+    ctx.beginPath();ctx.arc(x,y,r+rp*(active?42:22),0,Math.PI*2);
+    ctx.strokeStyle=hexA(active?pr.a:pr.c,(1-rp)*(active?.85:.38));
+    ctx.lineWidth=active?2.4:1.5;ctx.stroke();
+  }
+  ctx.save();ctx.shadowColor=pr.a;ctx.shadowBlur=st.p.glow;
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=active?"#fff":pr.a;ctx.fill();ctx.restore();
+  const tag=String(idx+1).padStart(2,"0")+" "+name;
+  ctx.font="700 22px -apple-system,'PingFang SC',sans-serif";
+  const tw=ctx.measureText(tag).width+26,th=36,bx=x+16,by=y-44;
+  ctx.save();rrect(ctx,bx,by,tw,th,9);
+  ctx.fillStyle=ink?"rgba(248,240,224,.9)":"rgba(8,14,26,.82)";ctx.fill();
+  ctx.strokeStyle=hexA(pr.a,active?.9:.42);ctx.lineWidth=1.6;ctx.stroke();
+  ctx.fillStyle=ink?"#2b1d0e":"#f8fafc";ctx.textBaseline="middle";ctx.fillText(tag,bx+13,by+th/2+1);ctx.restore();
+}
+
+function render2D(w,h,pr,stops,segIdx,segP,totalP){
+  const ink=pr.light&&st.bg==="studio";
+  const mapW=w*1.12,mapH=mapW*0.5;
+  const proj=(lon,lat)=>[(lon+180)/360*mapW,(90-lat)/180*mapH];
+  const pts=stops.map(s=>{const p=proj(s.lon,s.lat);return {x:p[0],y:p[1],lon:s.lon,lat:s.lat,name:s.name};});
+
+  function bezPt(p0,p1,u){
+    const dx=p1.x-p0.x,dy=p1.y-p0.y,dist=Math.hypot(dx,dy);
+    const lift=dist*st.p.arcH;
+    const cx1=p0.x+dx*.28,cy1=p0.y+dy*.28-lift;
+    const cx2=p0.x+dx*.72,cy2=p0.y+dy*.72-lift;
+    const m=1-u;
+    return {
+      x:m*m*m*p0.x+3*m*m*u*cx1+3*m*u*u*cx2+u*u*u*p1.x,
+      y:m*m*m*p0.y+3*m*m*u*cy1+3*m*u*u*cy2+u*u*u*p1.y,
+      cx1,cy1,cx2,cy2
+    };
+  }
+  const curA=pts[segIdx],curB=pts[Math.min(segIdx+1,pts.length-1)];
+  const head=bezPt(curA,curB,segP),headN=bezPt(curA,curB,Math.min(1,segP+.015));
+  let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  pts.forEach(p=>{minX=Math.min(minX,p.x);maxX=Math.max(maxX,p.x);minY=Math.min(minY,p.y);maxY=Math.max(maxY,p.y);});
+  const boxCX=(minX+maxX)/2,boxCY=(minY+maxY)/2;
+  const baseZ=clamp(Math.min((w*.78)/Math.max(280,maxX-minX+240),(h*.66)/Math.max(220,maxY-minY+220)),.65,1.85);
+  const f=st.p.follow;
+  const zoom=lerp(baseZ,clamp(baseZ*1.55,1.15,2.55),f);
+  const camX=lerp(boxCX,head.x,f),camY=lerp(boxCY,head.y,f);
+
+  ctx.save();
+  ctx.translate(w*.5,h*.52);ctx.scale(zoom,zoom);ctx.translate(-camX,-camY);
+
+  // Graticule
+  ctx.strokeStyle=pr.grid;ctx.lineWidth=1/zoom;
+  for(let lon=-180;lon<=180;lon+=20){const x=(lon+180)/360*mapW;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,mapH);ctx.stroke();}
+  for(let lat=-60;lat<=80;lat+=20){const y=(90-lat)/180*mapH;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(mapW,y);ctx.stroke();}
+
+  // Continents + topographic echoes
+  LAND.forEach(poly=>{
+    const coords=poly.map(c=>proj(c[0],c[1]));
+    ctx.beginPath();coords.forEach((c,i)=>i?ctx.lineTo(c[0],c[1]):ctx.moveTo(c[0],c[1]));ctx.closePath();
+    ctx.fillStyle=ink?pr.land:hexA(pr.land,st.bg==="alpha"?.55:.92);ctx.fill();
+    ctx.strokeStyle=pr.stroke;ctx.lineWidth=1.8/zoom;ctx.stroke();
+    // inner topo echo
+    let cx=0,cy=0;coords.forEach(c=>{cx+=c[0];cy+=c[1];});cx/=coords.length;cy/=coords.length;
+    ctx.beginPath();coords.forEach((c,i)=>{const tx=lerp(cx,c[0],.74),ty=lerp(cy,c[1],.74);i?ctx.lineTo(tx,ty):ctx.moveTo(tx,ty);});ctx.closePath();
+    ctx.strokeStyle=hexA(pr.c,.16);ctx.lineWidth=1.1/zoom;ctx.stroke();
+  });
+
+  // Dashed guide arcs
+  for(let i=0;i<pts.length-1;i++){
+    const bp=bezPt(pts[i],pts[i+1],0);
+    ctx.save();ctx.setLineDash([8/zoom,8/zoom]);ctx.strokeStyle=hexA(pr.c,.28);ctx.lineWidth=2/zoom;
+    ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.bezierCurveTo(bp.cx1,bp.cy1,bp.cx2,bp.cy2,pts[i+1].x,pts[i+1].y);ctx.stroke();ctx.restore();
+  }
+
+  // Active glowing traversed arcs
+  for(let i=0;i<=segIdx&&i<pts.length-1;i++){
+    const lim=i<segIdx?1:segP;
+    ctx.save();ctx.shadowColor=pr.a;ctx.shadowBlur=st.p.glow;
+    const g=ctx.createLinearGradient(pts[i].x,pts[i].y,pts[i+1].x,pts[i+1].y);
+    g.addColorStop(0,pr.b);g.addColorStop(.55,pr.a);g.addColorStop(1,pr.c);
+    ctx.strokeStyle=g;ctx.lineWidth=4.2/zoom;ctx.lineCap="round";
+    ctx.beginPath();
+    const steps=48;
+    for(let s=0;s<=steps;s++){const u=lim*(s/steps),q=bezPt(pts[i],pts[i+1],u);s?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}
+    ctx.stroke();ctx.restore();
+  }
+
+  // Waypoints
+  pts.forEach((p,i)=>{
+    const reached=i<=segIdx||(i===segIdx+1&&segP>.96);
+    ctx.save();ctx.translate(p.x,p.y);ctx.scale(1/zoom,1/zoom);
+    drawBeacon(0,0,pr,(st.t*.75+i*.27)%1,reached,p.name,i,ink);
+    ctx.restore();
+  });
+
+  // Aircraft chevron
+  const ang=Math.atan2(headN.y-head.y,headN.x-head.x);
+  drawChevron(head.x,head.y,ang,pr,1/zoom);
+  ctx.restore();
+}
+
+function ll2v(lon,lat){const la=lat*Math.PI/180,lo=lon*Math.PI/180;return [Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)];}
+function slerp(a,b,t){const d=clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1),om=Math.acos(d);if(om<1e-4)return a;const s=Math.sin(om),k0=Math.sin((1-t)*om)/s,k1=Math.sin(t*om)/s;return [a[0]*k0+b[0]*k1,a[1]*k0+b[1]*k1,a[2]*k0+b[2]*k1];}
+
+function renderGlobe(w,h,pr,stops,segIdx,segP){
+  const ink=pr.light&&st.bg==="studio";
+  const cx=w*.5,cy=h*.54,R=Math.min(w,h)*(h>w?.40:.37);
+  const sA=stops[segIdx],sB=stops[Math.min(segIdx+1,stops.length-1)];
+  const vA=ll2v(sA.lon,sA.lat),vB=ll2v(sB.lon,sB.lat),vHead=slerp(vA,vB,segP);
+  const headLon=Math.atan2(vHead[0],vHead[2])*180/Math.PI;
+  const headLat=Math.asin(clamp(vHead[1],-1,1))*180/Math.PI;
+  const rotLon=lerp(20,headLon,Math.max(.35,st.p.follow))*Math.PI/180;
+  const rotLat=lerp(24,headLat,Math.max(.35,st.p.follow))*Math.PI/180;
+
+  function proj3(v,elev){
+    const r=R*(1+(elev||0));
+    const x1=v[0]*Math.cos(-rotLon)+v[2]*Math.sin(-rotLon);
+    const z1=-v[0]*Math.sin(-rotLon)+v[2]*Math.cos(-rotLon);
+    const y2=v[1]*Math.cos(rotLat)-z1*Math.sin(rotLat);
+    const z2=v[1]*Math.sin(rotLat)+z1*Math.cos(rotLat);
+    return {x:cx+x1*r,y:cy-y2*r,z:z2};
+  }
+
+  // Atmospheric rim + sphere body
+  ctx.save();
+  ctx.shadowColor=pr.a;ctx.shadowBlur=48;
+  const sg=ctx.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R);
+  sg.addColorStop(0,ink?"#efe4cc":pr.bg1);sg.addColorStop(.75,ink?"#d2be96":pr.bg2);sg.addColorStop(1,ink?"#b89e70":"#02050c");
+  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=sg;ctx.fill();ctx.restore();
+
+  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();
+  // Lat/Lon grid on sphere
+  ctx.strokeStyle=pr.grid;ctx.lineWidth=1.2;
+  for(let lat=-60;lat<=60;lat+=30){
+    ctx.beginPath();let first=true;
+    for(let lon=-180;lon<=180;lon+=6){const p=proj3(ll2v(lon,lat),0);if(p.z>0){first?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);first=false;}else first=true;}
+    ctx.stroke();
+  }
+  for(let lon=-180;lon<180;lon+=30){
+    ctx.beginPath();let first=true;
+    for(let lat=-84;lat<=84;lat+=6){const p=proj3(ll2v(lon,lat),0);if(p.z>0){first?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);first=false;}else first=true;}
+    ctx.stroke();
+  }
+  // Landmass polygons (clamp back-hemisphere vertices to limb)
+  LAND.forEach(poly=>{
+    const raw=poly.map(c=>proj3(ll2v(c[0],c[1]),0));
+    if(!raw.some(p=>p.z>0.02))return;
+    const ps=raw.map(p=>{
+      if(p.z>=0)return p;
+      const dx=p.x-cx,dy=p.y-cy,d=Math.hypot(dx,dy)||1;
+      return {x:cx+dx/d*R,y:cy+dy/d*R,z:0};
+    });
+    ctx.beginPath();ps.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();
+    ctx.fillStyle=hexA(pr.land,.86);ctx.fill();ctx.strokeStyle=pr.stroke;ctx.lineWidth=1.6;ctx.stroke();
+  });
+  ctx.restore();
+
+  // Outer atmosphere stroke
+  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.strokeStyle=hexA(pr.a,.55);ctx.lineWidth=2.4;ctx.stroke();
+
+  // 3D elevated arcs
+  for(let i=0;i<stops.length-1;i++){
+    const a=ll2v(stops[i].lon,stops[i].lat),b=ll2v(stops[i+1].lon,stops[i+1].lat);
+    const lim=i<segIdx?1:(i===segIdx?segP:0);
+    // dashed guide
+    ctx.save();ctx.setLineDash([7,7]);ctx.strokeStyle=hexA(pr.c,.28);ctx.lineWidth=1.8;ctx.beginPath();let f=true;
+    for(let s=0;s<=36;s++){const u=s/36,p=proj3(slerp(a,b,u),Math.sin(u*Math.PI)*st.p.arcH*.45);if(p.z>-.1){f?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);f=false;}else f=true;}
+    ctx.stroke();ctx.restore();
+    if(lim>0){
+      ctx.save();ctx.shadowColor=pr.a;ctx.shadowBlur=st.p.glow;ctx.strokeStyle=pr.a;ctx.lineWidth=4.2;ctx.lineCap="round";ctx.beginPath();let f2=true;
+      for(let s=0;s<=44;s++){const u=lim*(s/44),p=proj3(slerp(a,b,u),Math.sin(u*Math.PI)*st.p.arcH*.45);if(p.z>-.1){f2?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);f2=false;}else f2=true;}
+      ctx.stroke();ctx.restore();
+    }
+  }
+  stops.forEach((s,i)=>{
+    const p=proj3(ll2v(s.lon,s.lat),0);
+    if(p.z>0.02)drawBeacon(p.x,p.y,pr,(st.t*.75+i*.25)%1,i<=segIdx,s.name,i,ink);
+  });
+  const pH=proj3(vHead,Math.sin(segP*Math.PI)*st.p.arcH*.45);
+  const pHN=proj3(slerp(vA,vB,Math.min(1,segP+.02)),Math.sin(Math.min(1,segP+.02)*Math.PI)*st.p.arcH*.45);
+  if(pH.z>-.15)drawChevron(pH.x,pH.y,Math.atan2(pHN.y-pH.y,pHN.x-pH.x),pr,1);
+}
+
+function renderFrame(){
+  const w=canvas.width,h=canvas.height,pr=PRESETS[st.preset],ink=pr.light&&st.bg==="studio";
+  drawBg(w,h,pr);
+  const stops=parseStops(st.route),segs=stops.length-1;
+  const segDur=2.6,hold=1.4,totalDur=segs*segDur+hold;
+  const ct=st.animT%totalDur;
+  const rawSeg=clamp(ct/segDur,0,segs);
+  const segIdx=Math.min(segs-1,Math.floor(rawSeg));
+  const segP=rawSeg>=segs?1:easeIO(rawSeg-segIdx);
+
+  if(st.mode===0)render2D(w,h,pr,stops,segIdx,segP,rawSeg/segs);
+  else renderGlobe(w,h,pr,stops,segIdx,segP);
+
+  // HUD Header & Telemetry
+  const pad=h>w?62:76,topY=h>w?94:72;
+  ctx.save();
+  ctx.fillStyle=ink?"#291c0e":"#ffffff";
+  ctx.font="700 "+(h>w?46:44)+"px -apple-system,'PingFang SC',sans-serif";
+  ctx.fillText(st.title||"航线轨迹动画",pad,topY);
+  const curStop=stops[segIdx],nxtStop=stops[Math.min(segIdx+1,stops.length-1)];
+  ctx.fillStyle=hexA(pr.a,ink?.92:.88);
+  ctx.font="600 22px monospace,'PingFang SC'";
+  ctx.fillText(`LEG 0${segIdx+1}/0${segs}  ·  ${curStop.name} → ${nxtStop.name}  ·  ${Math.round((rawSeg/segs)*100)}%`,pad,topY+38);
+  ctx.fillStyle=hexA(pr.a,.42);ctx.fillRect(pad,topY+54,320,2);
+  ctx.restore();
+}
+
+// Recorder
+let rec=null,chunks=[],recStart=0,recT=null;
+function pickMime(){const c=["video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];for(const m of c)if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m;return "";}
+function toggleRec(){
+  if(rec&&rec.state==="recording"){rec.stop();return;}
+  if(!canvas.captureStream||!window.MediaRecorder){alert("请使用 Chrome/Edge 导出 WebM");return;}
+  chunks=[];const mime=pickMime();
+  rec=new MediaRecorder(canvas.captureStream(60),mime?{mimeType:mime,videoBitsPerSecond:16000000}:{videoBitsPerSecond:16000000});
+  rec.ondataavailable=e=>{if(e.data&&e.data.size>0)chunks.push(e.data);};
+  rec.onstop=()=>{clearInterval(recT);btnRec.classList.remove("recording");btnRec.textContent="录制导出 WebM 视频";const u=URL.createObjectURL(new Blob(chunks,{type:mime||"video/webm"}));const a=document.createElement("a");a.href=u;a.download="studio_43_map_route_"+st.aspect.replace(":","x")+".webm";a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);};
+  rec.start(250);recStart=performance.now();btnRec.classList.add("recording");
+  recT=setInterval(()=>{const s=Math.floor((performance.now()-recStart)/1000);btnRec.textContent=`录制中 ${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")} · 点击停止导出`;},250);
+}
+
+titleInp.oninput=()=>{st.title=titleInp.value;};
+routeInp.oninput=()=>{st.route=routeInp.value;};
+btn916.onclick=()=>setAspect("9:16");btn169.onclick=()=>setAspect("16:9");btnRec.onclick=toggleRec;
+document.getElementById("btnReplay").onclick=()=>{st.animT=0;st.paused=false;};
+document.getElementById("btnPause").onclick=()=>{st.paused=!st.paused;};
+document.getElementById("btnHide").onclick=()=>{const h=panel.classList.toggle("hidden");pill.classList.toggle("show",h);};
+pill.onclick=()=>{panel.classList.remove("hidden");pill.classList.remove("show");};
+document.getElementById("btnReset").onclick=()=>{resetState();renderUI();syncSliders();};
+document.getElementById("btnSnap").onclick=()=>{const a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download="studio_43_map_"+st.aspect.replace(":","x")+".png";a.click();};
+addEventListener("resize",fitCss);
+addEventListener("keydown",e=>{const tg=(e.target&&e.target.tagName||"").toUpperCase();if(tg==="INPUT"||tg==="TEXTAREA")return;if(e.key==="h"||e.key==="H")document.getElementById("btnHide").click();else if(e.code==="Space"){e.preventDefault();st.paused=!st.paused;}else if(e.key==="e"||e.key==="E"){st.animT=0;st.paused=false;}else if(e.key==="r"||e.key==="R")document.getElementById("btnReset").click();});
+
+setAspect("16:9");renderUI();buildSliders();
+let last=performance.now(),fc=0,ft=last;
+(function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!st.paused){st.t+=dt;st.animT+=dt*st.p.speed;}
+  renderFrame();
+  fc++;if(now-ft>=500){fpsLabel.textContent="FPS: "+Math.round(fc*1000/(now-ft));fc=0;ft=now;}
+  requestAnimationFrame(loop);
+})(performance.now());
+})();
+</script>
+</body>
+</html>

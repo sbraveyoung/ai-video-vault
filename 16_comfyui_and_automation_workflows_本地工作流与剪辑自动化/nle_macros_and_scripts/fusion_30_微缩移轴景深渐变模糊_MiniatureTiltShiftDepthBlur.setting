@@ -1,0 +1,74 @@
+{
+	Tools = ordered() {
+		MiniatureTiltShiftDepthBlur = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "TiltPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "FocusBandMask", Source = "Center", Name = "Focus Plane Position (X,Y)" },
+				Input2 = InstanceInput { SourceOp = "FocusBandMask", Source = "Height", Name = "Sharp Focus Band Height", Default = 0.16 },
+				Input3 = InstanceInput { SourceOp = "FocusBandMask", Source = "Angle", Name = "Tilt Axis Angle (Deg)", Default = 0.0 },
+				Input4 = InstanceInput { SourceOp = "FocusBandMask", Source = "SoftEdge", Name = "Depth Falloff Gradient", Default = 0.18 },
+				Input5 = InstanceInput { SourceOp = "DepthVariBlur", Source = "XBlurSize", Name = "Max Defocus Blur Radius", Default = 16.0 },
+				Input6 = InstanceInput { SourceOp = "MiniatureGrade", Source = "Saturation", Name = "Miniature Color Pop", Default = 1.24 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "TiltShiftFinalComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				TiltPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 100, 82 } },
+				},
+				FocusBandMask = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 2.0 },
+						Height = Input { Value = 0.16 },
+						Angle = Input { Value = 0.0 },
+						SoftEdge = Input { Value = 0.18 },
+						Invert = Input { Value = 1 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 280, 220 } },
+				},
+				DepthMapBg = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "FocusBandMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 1.0 },
+						TopLeftGreen = Input { Value = 1.0 },
+						TopLeftBlue = Input { Value = 1.0 },
+						TopLeftAlpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 450, 220 } },
+				},
+				DepthVariBlur = VariBlur {
+					Inputs = {
+						Input = Input { SourceOp = "TiltPipe", Source = "Output" },
+						BlurImage = Input { SourceOp = "DepthMapBg", Source = "Output" },
+						Method = Input { Value = 2 },
+						XBlurSize = Input { Value = 16.0 },
+						YBlurSize = Input { Value = 16.0 },
+						Quality = Input { Value = 3 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 640, 130 } },
+				},
+				MiniatureGrade = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "DepthVariBlur", Source = "Output" },
+						Saturation = Input { Value = 1.24 },
+						Contrast = Input { Value = 0.08 },
+						Gamma = Input { Value = 1.03 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 820, 130 } },
+				},
+				TiltShiftFinalComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "TiltPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "MiniatureGrade", Source = "Output" },
+						Blend = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1000, 82 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "MiniatureTiltShiftDepthBlur",
+}

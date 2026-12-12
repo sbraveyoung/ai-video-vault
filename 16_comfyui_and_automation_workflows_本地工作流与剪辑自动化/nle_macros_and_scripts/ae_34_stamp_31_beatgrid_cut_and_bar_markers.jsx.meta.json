@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_34_stamp_31_beatgrid_cut_and_bar_markers",
+  "file_name": "ae_34_stamp_31_beatgrid_cut_and_bar_markers.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_34_stamp_31_beatgrid_cut_and_bar_markers.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_34_stamp_31_beatgrid_cut_and_bar_markers.jsx`（严格 ES3/ES5）：解析 31_ AI 卡点节奏网格 JSON（bpm、cuts 数组中每个小节拍点 time_sec、shot_duration_sec、shot_energy 与 camera_motion_hint），在合成上帧级打点全部小节卡点标记，并自动将当前选中的空镜图层依次裁切顺接锁定至精确节拍边界。",
+  "summary_en": "Adobe After Effects ExtendScript (strict ES3/ES5) importing category 31_ BPM beatgrid JSON files: stamps frame-snapped bar/energy/camera-hint markers across the active composition and optionally trims and sequences all selected footage layers onto exact beat-locked cut points.",
+  "ai_director_notes_zh": "把 8–12 支 08_ 空镜直接拖进合成并全选后运行本脚本，1 秒即可按 128/140 BPM 卡点网格完成所有镜头的起止点裁剪与小节标记注解，接着再运行 ae_30 即可一键铺满 44_ 真透明卡点转场。",
+  "when_to_use_zh": "制作抖音高能黄金钩子卡点混剪、产品快闪预告、音乐卡点 MV 或活动回顾片花时运行。",
+  "avoid_when_zh": "请先确认目标合成总时长不短于节拍表 target_duration_sec，以免末尾若干图层被合成长度截断。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["踩点极准", "高能快剪", "节拍驱动", "高效顺接"],
+  "scene_tags": [
+    "BPM卡点网格",
+    "小节标记",
+    "快剪混剪",
+    "AE脚本",
+    "After Effects",
+    "ExtendScript",
+    "31_卡点节奏网格",
+    "BPM自动剪辑",
+    "小节打点",
+    "镜头顺接",
+    "category 31 beatgrid",
+    "BPM beat sync",
+    "auto sequence layers"
+  ],
+  "genre_fit": ["抖音爆款卡点", "动作预告", "活动快闪", "音乐MV"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_34_stamp_31_beatgrid_cut_and_bar_markers.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4648,
+    "line_count": 119,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件",
+    "functions": ["parseJsonSafe", "readTextFile", "stampBeatgridAndSequenceLayers"]
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_04_cyber_scifi_decode_9x16",
+  "title_zh": "赛博科幻高速解码播报韵律参数包",
+  "title_en": "Cyber Sci-Fi High-Speed Decode Broadcast Prosody Profile (9:16)",
+  "genre_zh": "赛博科幻系统高速解码播报",
+  "genre_en": "Cyberpunk Sci-Fi System Decode Broadcast",
+  "aspect_ratio": "9:16",
+  "target_duration_sec": 40.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [300, 340],
+  "cpm_zh_target": 320,
+  "wpm_en_range": [175, 195],
+  "wpm_en_target": 185,
+  "ssml_rate": "+28%",
+  "ssml_pitch_st": 0.0,
+  "ssml_pitch_str": "+0.0st",
+  "pause_budget_ms": {
+    "comma": 110,
+    "period": 240,
+    "paragraph": 350,
+    "twist_silence": 800,
+    "packet_gap": 90
+  },
+  "voice_ducking_db": -8.0,
+  "sidechain_dynamics": {
+    "attack_ms": 15,
+    "release_ms": 160,
+    "bgm_bed_lufs": -20.0,
+    "twist_silence_bgm_db": -60.0
+  },
+  "target_voice_lufs": -14.5,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.1,
+    "predelay_ms": 5,
+    "highpass_hz": 120,
+    "bitcrush_bits": 10,
+    "bitcrush_mix": 0.12
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 10,
+    "max_chars_en_per_line": 32,
+    "min_cue_sec": 0.6,
+    "max_cue_sec": 1.6,
+    "clear_during_twist_silence": true
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_06_赛博雨夜暗黑人声槽混音_CyberpunkRainNoirVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_06_赛博雨夜暗黑成套配乐包_CyberpunkRainNoirKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_03_cyberpunk_neon_drive.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_02_car_interior_0.40s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_26_subway_platform_night_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_24_赛博扫描故障花字_9x16.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_09_星际科幻128BPM故障微粒跃迁_SciFi128WarpGrid_30s_9x16.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_03_赛博霓虹合成器收束_CyberNeonSynthResolve.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_04_cyber_scifi_high_speed_decode.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_02_car_interior_0.40s.wav' -filter_complex \"[0]highpass=f=120,equalizer=f=3000:t=q:w=1.5:g=2,acrusher=bits=10:mix=0.12[dry];[dry][1]afir=dry=10:wet=2[wet];[dry][wet]amix=2:weights='1 0.10',loudnorm=I=-14.5:TP=-1.5:LRA=5\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_system_boot",
+      "start_sec": 0.0,
+      "end_sec": 3.0,
+      "section": "system_boot",
+      "cpm_zh": 300,
+      "wpm_en": 175,
+      "score_state": "intro_hook",
+      "tags": ["[PACKET]"],
+      "text_zh": "系统上线。正在解码第零七区。",
+      "text_en": "System online. Decoding Sector Zero Seven.",
+      "ssml_zh": "<speak><prosody rate=\"+24%\" pitch=\"+0st\">系统上线。<break time=\"90ms\"/>正在解码第零七区。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+22%\" pitch=\"+0st\">System online.<break time=\"90ms\"/> Decoding Sector Zero Seven.</prosody></speak>"
+    },
+    {
+      "cue_id": "c02_telemetry_kv",
+      "start_sec": 3.0,
+      "end_sec": 7.4,
+      "section": "world_telemetry",
+      "cpm_zh": 330,
+      "wpm_en": 190,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[PACKET]"],
+      "text_zh": "人口：一千二百万。夜间时长：二十一小时。",
+      "text_en": "Population: twelve million. Night cycle: twenty-one hours.",
+      "ssml_zh": "<speak><prosody rate=\"+30%\">人口：<break time=\"120ms\"/>一千二百万。<break time=\"90ms\"/>夜间时长：<break time=\"120ms\"/>二十一小时。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+28%\">Population:<break time=\"120ms\"/> twelve million.<break time=\"90ms\"/> Night cycle:<break time=\"120ms\"/> twenty-one hours.</prosody></speak>"
+    },
+    {
+      "cue_id": "c03_anomaly_alert",
+      "start_sec": 24.0,
+      "end_sec": 31.0,
+      "section": "red_alert_sprint",
+      "cpm_zh": 345,
+      "wpm_en": 195,
+      "score_state": "climax_drop",
+      "tags": ["[GLITCH_STUTTER]", "[SPEED_UP_115]", "[SYSTEM_SILENCE_800MS]"],
+      "text_zh": "警—警告。未知信号正在接管主控。六十秒内全域重启。",
+      "text_en": "Wa—warning. Unknown signal seizing control. Full reboot in sixty seconds.",
+      "ssml_zh": "<speak><prosody rate=\"+34%\">警，<break time=\"60ms\"/>警告。<break time=\"90ms\"/>未知信号正在接管主控。<emphasis>六十秒</emphasis>内全域重启。</prosody><break time=\"800ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+32%\">Warning.<break time=\"90ms\"/> Unknown signal seizing control. Full reboot in <emphasis>sixty seconds</emphasis>.</prosody><break time=\"800ms\"/></speak>"
+    },
+    {
+      "cue_id": "c04_reboot_twist",
+      "start_sec": 32.0,
+      "end_sec": 39.5,
+      "section": "calm_twist_outro",
+      "cpm_zh": 260,
+      "wpm_en": 150,
+      "score_state": "outro_resolve",
+      "tags": ["[SLOW_DOWN_85]", "[DROP_TO_WHISPER_PACE]"],
+      "text_zh": "重启完成。只是，所有的广告屏，都在播放同一朵花。",
+      "text_en": "Reboot complete. Except every screen now shows the same flower.",
+      "ssml_zh": "<speak><prosody rate=\"+4%\">重启完成。<break time=\"240ms\"/></prosody><prosody rate=\"-12%\" volume=\"-6dB\">只是，所有的广告屏，都在播放同一朵花。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+2%\">Reboot complete.<break time=\"240ms\"/></prosody><prosody rate=\"-12%\" volume=\"-6dB\">Except every screen now shows the same flower.</prosody></speak>"
+    }
+  ]
+}

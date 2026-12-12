@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 91 · 60fps Luma Matte 几何遮罩转场编舞台 · Luma Wipe Choreographer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06080e;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#101624;border-bottom:1px solid #24334b;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#e2e8f0}
+.bar{display:flex;gap:7px;flex-wrap:wrap}
+button,select,input{background:#182235;color:#e6eef8;border:1px solid #2d3f5e;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#a78bfa}
+button.primary{background:#7c3aed;border-color:#a78bfa;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:300px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #24334b;background:#0c111e;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:9px}
+.val{color:#c4b5fd;font-family:monospace;float:right}
+canvas#mainC{border:1px solid #273754;border-radius:8px;max-width:100%;max-height:66vh;background:#000}
+canvas#curveC{width:100%;height:78px;background:#070b14;border:1px solid #24334b;border-radius:6px;margin-bottom:8px}
+.readout{width:100%;max-width:960px;background:#0e1526;border:1px solid #23334e;border-radius:8px;padding:8px 12px;font-family:monospace;font-size:11px;color:#cbd5e1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 91 · 60fps Luma Matte 几何遮罩转场编舞台 (黑白遮罩 PNG / WebM 直出)</h1>
+  <div class="bar">
+    <button id="pSlash">斜切百叶窗</button>
+    <button id="pIris">电影柔焦光圈</button>
+    <button id="pVoro">泰森碎晶揭示</button>
+    <button id="btnPlay">循环播放: 开</button>
+    <button id="btnPng">导出 Matte PNG</button>
+    <button id="btnRec" class="primary">录制 60fps WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>画幅比例 Aspect
+      <select id="aspect"><option value="16:9">16:9 (960×540)</option><option value="9:16">9:16 (540×960)</option></select>
+    </label>
+    <label>遮罩几何类型 Geometry
+      <select id="geom">
+        <option value="linear">线性斜切 Linear Wipe</option>
+        <option value="iris">光圈扩散 Iris Radial</option>
+        <option value="venetian">百叶窗条纹 Venetian</option>
+        <option value="voronoi">泰森多边形 Voronoi</option>
+        <option value="clock">时钟扫描 Clock Sweep</option>
+        <option value="diamond">菱形矩阵 Diamond Grid</option>
+      </select>
+    </label>
+    <label>预览模式 View Mode
+      <select id="viewMode">
+        <option value="matte">纯 Luma Matte 黑白遮罩 (导出用)</option>
+        <option value="ab">A/B 双画面转场预览</option>
+      </select>
+    </label>
+    <label>缓动曲线 Easing
+      <select id="ease">
+        <option value="cubic">EaseInOut Cubic</option>
+        <option value="expo">Expo Out 迅猛冲出</option>
+        <option value="linear">Linear 线性等速</option>
+        <option value="quint">Quintic 电影急停</option>
+      </select>
+    </label>
+    <canvas id="curveC" width="260" height="78"></canvas>
+    <label>角度 Angle <span class="val" id="vAng">28°</span><input id="ang" type="range" min="0" max="360" step="1" value="28"></label>
+    <label>羽化柔边 Feather <span class="val" id="vFea">0.12</span><input id="fea" type="range" min="0.005" max="0.45" step="0.005" value="0.12"></label>
+    <label>单元密度 Count <span class="val" id="vCnt">8</span><input id="cnt" type="range" min="2" max="24" step="1" value="8"></label>
+    <label>转场时长 Duration <span class="val" id="vDur">1.4s</span><input id="dur" type="range" min="0.5" max="4.0" step="0.1" value="1.4"></label>
+    <label>手动进度 Scrub <span class="val" id="vPrg">0.50</span><input id="prg" type="range" min="0" max="1" step="0.005" value="0.5"></label>
+    <label>反向遮罩 Invert
+      <select id="inv"><option value="0">黑 -> 白 (Shot A -> B)</option><option value="1">白 -> 黑 (反向揭示)</option></select>
+    </label>
+  </aside>
+  <section class="stage">
+    <canvas id="mainC" width="960" height="540"></canvas>
+    <div class="readout">
+      <span id="peakOut">visual_cut_peak_sec: 0.70s | 50% Luma Crossing</span>
+      <span id="ffCmd">FFmpeg: [shotB][matte]alphamerge[tr];[shotA][tr]overlay</span>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("mainC"), ctx = canvas.getContext("2d");
+const curveC = $("curveC"), cctx = curveC.getContext("2d");
+let playing = true, startT = performance.now(), rec = null, chunks = [];
+let imgData = null;
+
+// Deterministic Voronoi seeds
+const SEEDS = Array.from({ length: 48 }, (_, i) => {
+  const s1 = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  const s2 = Math.sin(i * 269.5 + 183.3) * 43758.5453;
+  return [s1 - Math.floor(s1), s2 - Math.floor(s2), (i % 13) / 13];
+});
+
+function easeFn(kind, t) {
+  t = Math.max(0, Math.min(1, t));
+  if (kind === "linear") return t;
+  if (kind === "expo") return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  if (kind === "quint") return t < 0.5 ? 16*t*t*t*t*t : 1 - Math.pow(-2*t + 2, 5) / 2;
+  return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+}
+
+function smoothstep(e0, e1, x) {
+  const t = Math.max(0, Math.min(1, (x - e0) / Math.max(1e-5, e1 - e0)));
+  return t * t * (3 - 2 * t);
+}
+
+function drawCurve(curT) {
+  const w = curveC.width, h = curveC.height, ek = $("ease").value;
+  cctx.fillStyle = "#070b14"; cctx.fillRect(0, 0, w, h);
+  cctx.strokeStyle = "#1e2c46"; cctx.beginPath();
+  cctx.moveTo(0, h * 0.5); cctx.lineTo(w, h * 0.5); cctx.stroke();
+  cctx.strokeStyle = "#a78bfa"; cctx.lineWidth = 2; cctx.beginPath();
+  for (let x = 0; x < w; x++) {
+    const y = h - 8 - easeFn(ek, x / (w - 1)) * (h - 16);
+    if (x === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+  }
+  cctx.stroke();
+  const px = curT * (w - 1), py = h - 8 - easeFn(ek, curT) * (h - 16);
+  cctx.fillStyle = "#facc15"; cctx.beginPath(); cctx.arc(px, py, 4, 0, Math.PI * 2); cctx.fill();
+}
+
+function computePeakSec() {
+  const dur = +$("dur").value, ek = $("ease").value;
+  let best = 0.5;
+  for (let i = 0; i <= 200; i++) {
+    const t = i / 200;
+    if (easeFn(ek, t) >= 0.5) { best = t; break; }
+  }
+  $("peakOut").textContent = `visual_cut_peak_sec: ${(best * dur).toFixed(3)}s | 50% Luma Crossing (${Math.round(best * 100)}%)`;
+}
+
+function renderFrame(rawT) {
+  const w = canvas.width, h = canvas.height;
+  // Render at half-res grid for crisp 60fps real-time Voronoi & scale cleanly
+  const rw = Math.floor(w / 2), rh = Math.floor(h / 2);
+  if (!imgData || imgData.width !== rw || imgData.height !== rh) {
+    imgData = ctx.createImageData(rw, rh);
+  }
+  const d = imgData.data;
+  const geom = $("geom").value;
+  const view = $("viewMode").value;
+  const p = easeFn($("ease").value, rawT);
+  const fea = +$("fea").value;
+  const ang = +$("ang").value * Math.PI / 180;
+  const ca = Math.cos(ang), sa = Math.sin(ang);
+  const cnt = +$("cnt").value;
+  const inv = $("inv").value === "1";
+  const asp = rw / rh;
+  const nSeeds = Math.min(SEEDS.length, Math.max(4, cnt * 2));
+
+  let idx = 0;
+  for (let y = 0; y < rh; y++) {
+    const ny = y / (rh - 1);
+    const cy = ny - 0.5;
+    for (let x = 0; x < rw; x++) {
+      const nx = x / (rw - 1);
+      const cx = (nx - 0.5) * asp;
+      let field = 0;
+      if (geom === "linear") {
+        field = ((nx - 0.5) * ca + (ny - 0.5) * sa) + 0.5;
+      } else if (geom === "iris") {
+        field = Math.hypot(cx, cy) / Math.hypot(0.5 * asp, 0.5);
+      } else if (geom === "venetian") {
+        const proj = ((nx - 0.5) * ca + (ny - 0.5) * sa) * cnt;
+        field = proj - Math.floor(proj);
+      } else if (geom === "clock") {
+        let a = Math.atan2(ny - 0.5, nx - 0.5) - ang;
+        a = ((a % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        field = a / (Math.PI * 2);
+      } else if (geom === "diamond") {
+        const gx = ((nx * cnt) % 1) - 0.5, gy = ((ny * cnt / asp) % 1) - 0.5;
+        field = (Math.abs(gx) + Math.abs(gy)) * 0.72 + nx * 0.28;
+      } else {
+        let md = 9, bestOrder = 0;
+        for (let k = 0; k < nSeeds; k++) {
+          const dx = nx - SEEDS[k][0], dy = ny - SEEDS[k][1];
+          const dd = dx * dx + dy * dy;
+          if (dd < md) { md = dd; bestOrder = SEEDS[k][2]; }
+        }
+        field = bestOrder * 0.75 + Math.sqrt(md) * 0.9;
+      }
+      const thresh = p * (1 + fea * 2) - fea;
+      let m = 1 - smoothstep(thresh - fea, thresh + fea, field);
+      if (inv) m = 1 - m;
+
+      if (view === "matte") {
+        const v = Math.round(m * 255);
+        d[idx++] = v; d[idx++] = v; d[idx++] = v; d[idx++] = 255;
+      } else {
+        // Plate A (Deep Navy Grid) vs Plate B (Warm Amber Stripes)
+        const aR = 14 + ((x ^ y) & 15), aG = 32 + ((y >> 2) & 31), aB = 72 + ((x >> 2) & 45);
+        const stripe = ((x + y) % 24 < 12) ? 34 : 0;
+        const bR = 196 + stripe, bG = 112 + (stripe >> 1), bB = 34;
+        d[idx++] = (aR * (1 - m) + bR * m) | 0;
+        d[idx++] = (aG * (1 - m) + bG * m) | 0;
+        d[idx++] = (aB * (1 - m) + bB * m) | 0;
+        d[idx++] = 255;
+      }
+    }
+  }
+  const off = renderFrame._off || (renderFrame._off = document.createElement("canvas"));
+  if (off.width !== rw || off.height !== rh) { off.width = rw; off.height = rh; }
+  off.getContext("2d").putImageData(imgData, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(off, 0, 0, w, h);
+  drawCurve(rawT);
+}
+
+function loop(now) {
+  $("vAng").textContent = $("ang").value + "°";
+  $("vFea").textContent = (+$("fea").value).toFixed(3);
+  $("vCnt").textContent = $("cnt").value;
+  $("vDur").textContent = (+$("dur").value).toFixed(1) + "s";
+  const durMs = +$("dur").value * 1000;
+  let t = +$("prg").value;
+  if (playing) {
+    t = ((now - startT) % durMs) / durMs;
+    $("prg").value = t.toFixed(3);
+  }
+  $("vPrg").textContent = t.toFixed(2);
+  renderFrame(t);
+  requestAnimationFrame(loop);
+}
+
+$("aspect").onchange = () => {
+  const v = $("aspect").value === "9:16";
+  canvas.width = v ? 540 : 960; canvas.height = v ? 960 : 540;
+};
+$("dur").oninput = computePeakSec; $("ease").onchange = computePeakSec;
+$("prg").oninput = () => { playing = false; $("btnPlay").textContent = "循环播放: 关"; };
+$("btnPlay").onclick = () => { playing = !playing; startT = performance.now(); $("btnPlay").textContent = "循环播放: " + (playing ? "开" : "关"); };
+$("pSlash").onclick = () => { $("geom").value="venetian"; $("ang").value=32; $("fea").value=0.06; $("cnt").value=10; $("ease").value="expo"; computePeakSec(); };
+$("pIris").onclick = () => { $("geom").value="iris"; $("fea").value=0.22; $("ease").value="cubic"; computePeakSec(); };
+$("pVoro").onclick = () => { $("geom").value="voronoi"; $("cnt").value=14; $("fea").value=0.09; $("ease").value="quint"; computePeakSec(); };
+
+$("btnPng").onclick = () => {
+  const a = document.createElement("a");
+  a.href = canvas.toDataURL("image/png");
+  a.download = `studio91_luma_${$("geom").value}.png`; a.click();
+};
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  $("viewMode").value = "matte"; playing = true; startT = performance.now();
+  chunks = [];
+  const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+  rec = new MediaRecorder(canvas.captureStream(60), { mimeType: mime, videoBitsPerSecond: 10000000 });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = `studio91_luma_${$("geom").value}_60fps.webm`; a.click();
+    $("btnRec").textContent = "录制 60fps WebM";
+  };
+  rec.start(); $("btnRec").textContent = "停止录制 WebM";
+};
+
+computePeakSec(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

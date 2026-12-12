@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 科幻全息青光扫描字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Hiragino Sans GB,54,&H00FFF8C8,&H00FFE522,&H33664E07,&H66291B04,-1,0,0,0,100,100,4,0,1,3,4,2,84,84,325,1
+Style: Sub,Hiragino Sans GB,34,&H00FFE522,&H00FFF8C8,&H40664E07,&H73291B04,0,0,0,0,100,100,5,0,1,2,3,2,84,84,258,1
+Style: Accent,Hiragino Sans GB,58,&H00FFE522,&H00FFF8C8,&H26664E07,&H59291B04,-1,0,0,0,100,100,5,0,1,4,4,2,84,84,325,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:03.20,Accent,,0,0,0,,{\fad(110,120)\blur3.2\t(0,220,\blur0.8)\fscx108\t(0,180,\fscx100)}[ ORBITAL SCAN ]  深空曲率信标完成相位校准
+Dialogue: 0,0:00:03.45,0:00:06.65,Main,,0,0,0,,{\fad(110,120)\blur2.8\t(0,200,\blur0.6)}引力透镜数据实时回传，光锥边界折射率稳定在临界值
+Dialogue: 0,0:00:06.90,0:00:09.90,Sub,,0,0,0,,{\fad(100,110)\blur1.6\t(0,160,\blur0.4)}TELEMETRY LINK  ·  PHASE LOCK 99.94%  ·  SECTOR 07
+Dialogue: 0,0:00:10.15,0:00:13.10,Main,,0,0,0,,{\fad(110,120)\blur2.8\t(0,200,\blur0.6)}全息矩阵切换至低噪态，准备启动下一轮星际跃迁窗口
+Dialogue: 0,0:00:13.35,0:00:15.00,Accent,,0,0,0,,{\fad(100,180)\blur2.4\t(0,180,\blur0.6)}星海坐标锁定 · 全频段畅通

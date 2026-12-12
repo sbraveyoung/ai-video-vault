@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_61",
+  "file_name": "ffpreset_61_cinema_239_letterbox_vignette.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_61_cinema_239_letterbox_vignette.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「2.39:1 宽银幕电影遮幅与光学暗角规范」（ffpreset_61_cinema_239_letterbox_vignette.sh）：自动探测输入视频分辨率并精确计算 2.39:1 DCI 宽银幕上下黑边高度，叠加柔和镜头暗角与纯黑遮幅条，封装 BT.709 TV yuv420p H.264 High +faststart。 用法：`./ffpreset_61_cinema_239_letterbox_vignette.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Cinema 2.39:1 Anamorphic Letterbox & Optical Vignette' (ffpreset_61_cinema_239_letterbox_vignette.sh): Auto-probes input resolution to compute even-aligned 2.39:1 DCI scope matte bars with subtle optical lens vignette, encoding BT.709 TV yuv420p H.264 High +faststart. Usage: ./ffpreset_61_cinema_239_letterbox_vignette.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 macOS FFmpeg 9.0.1 滤镜链（scale, setsar, vignette, drawbox, setparams, format），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, FFPROBE_BIN, SCOPE_RATIO, VIGNETTE_ANGLE, CRF），已实测通过并输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「2.39:1 宽银幕电影遮幅与光学暗角规范」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["电影史诗", "克制高级", "宽银幕"],
+  "scene_tags": ["横屏短剧", "旅拍大片", "电影预告", "2.39遮幅", "宽银幕电影感", "光学暗角", "BT.709母带", "letterbox-239", "cinema-scope", "vignette", "bt709-master"],
+  "genre_fit": ["影视短片", "人文纪录片", "商业TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_61_cinema_239_letterbox_vignette.sh' # ./ffpreset_61_cinema_239_letterbox_vignette.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2396,
+    "line_count": 57,
+    "description": "Cinema 2.39:1 Anamorphic Letterbox & Optical Vignette (2.39:1 宽银幕电影遮幅与光学暗角规范)",
+    "cli_usage": "./ffpreset_61_cinema_239_letterbox_vignette.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "FFPROBE_BIN", "SCOPE_RATIO", "VIGNETTE_ANGLE", "CRF"],
+    "ffmpeg_filters": ["scale", "setsar", "vignette", "drawbox", "setparams", "format"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

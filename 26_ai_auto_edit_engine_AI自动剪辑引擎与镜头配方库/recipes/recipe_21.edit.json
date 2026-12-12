@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_21_cyber_daynight_multiscreen",
+  "title_zh": "竖屏双屏对比赛博昼夜变幻（9:16）",
+  "title_en": "Vertical Dual-Screen Cyber Day-to-Night PIP (9:16)",
+  "genre": "cyberpunk_multiscreen_9x16",
+  "description_zh": "30_赛博故障开场卡+18_同机位黄昏至赛博雨夜变幻+29_上下双屏霓虹分屏实装双路素材+23_透明雨滴前景+30_下集预告片尾+28_赛博人声槽60s混音+31_帧级同步赛博转场。",
+  "description_en": "Cyber glitch opener (30_), matched dusk-to-neon city pair (18_), live 2-panel neon split rig (29_) with dual pixel-exact slot feeds, glass rain streaks (23_), Douyin next-ep endcard (30_), 60s voice-pocket bed (28_), and sub-frame AV transition (31_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_96_赛博朋克品红青蓝霓虹调_CyberpunkMagentaCyan.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "open",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_07_赛博故障能量开场面板_CyberGlitchOpener_9x16_3.5s.mp4",
+      "duration": 2.8,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_02_赛博故障RGB电弧冲击套件_CyberGlitchArc_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "dusk",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_07a_摩天楼幕墙黄昏实景_9x16.png",
+      "duration": 3.4,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.9
+      }
+    },
+    {
+      "id": "neon",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_07b_同机位赛博霓虹雨夜都会_9x16.png",
+      "duration": 4.4,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_01_极速光刃闪白冲击套件_LaserBladeFlash_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "outro",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_09_抖音竖屏下集预告双框片尾_DouyinNextEpOutro_9x16_4s.mp4",
+      "duration": 3.4
+    }
+  ],
+  "overlays": [
+    {
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_07a_摩天楼幕墙黄昏实景_9x16.png",
+      "mode": "direct_track",
+      "start": 6.4,
+      "end": 9.9,
+      "x": 60,
+      "y": 140,
+      "width": 960,
+      "height": 790,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "08_broll_videos_动态自然空镜视频/broll_123_赛博霓虹粉青斜雨轻轨_9x16_6s.mp4",
+      "mode": "direct_track",
+      "start": 6.4,
+      "end": 9.9,
+      "x": 60,
+      "y": 990,
+      "width": 960,
+      "height": 790,
+      "scale_mode": "cover",
+      "opacity": 1.0,
+      "loop": true
+    },
+    {
+      "path": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_01_竖屏上下双拼霓虹流光框_Vert2PanelNeonSplit_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 6.4,
+      "end": 9.9,
+      "opacity": 0.96,
+      "loop": true
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_04_玻璃雨滴滑落透明前景_GlassRainStreaks_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 2.8,
+      "end": 10.0,
+      "opacity": 0.72,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_06_赛博雨夜暗黑人声槽混音_CyberpunkRainNoirVoiceBed_60s.wav",
+      "trim_start": 4.0,
+      "gain_db": -4.0,
+      "duck_windows": [
+        {
+          "start": 0.6,
+          "end": 2.6,
+          "duck_db": -4.0
+        },
+        {
+          "start": 6.5,
+          "end": 9.6,
+          "duck_db": -4.0
+        }
+      ]
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_35_赛博故障能量标识_CyberGlitchLogo_3.5s.wav",
+        "at": 0.4,
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_07_数字故障电流_GlitchZap.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -10.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_03_赛博科幻青紫发光扫描_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 2.5,
+        "style": "Main",
+        "text": "霓虹都市 · 昼夜镜像"
+      },
+      {
+        "start": 6.6,
+        "end": 9.6,
+        "style": "Main",
+        "text": "同机位双屏对比 · 赛博降临"
+      }
+    ]
+  }
+}

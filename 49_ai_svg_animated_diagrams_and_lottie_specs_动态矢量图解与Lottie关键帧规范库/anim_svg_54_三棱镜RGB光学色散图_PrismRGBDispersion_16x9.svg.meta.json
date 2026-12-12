@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_54_prismrgbdispersion_16x9",
+  "file_name": "anim_svg_54_三棱镜RGB光学色散图_PrismRGBDispersion_16x9.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_54_三棱镜RGB光学色散图_PrismRGBDispersion_16x9.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「三棱镜RGB光学色散图」（16:9 横屏，viewBox `0 0 1920 1080`），含 16 个原生 SMIL 动画节点与 30 个矢量图元。16:9 光学色散图解：左侧准直光源射入等边晶体三棱镜，经折射分束为红绿蓝三波段光带与奔行光子脉冲，右侧三色光电传感器同步响应。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram '3-Strip Color Prism RGB Optical Dispersion Diagram' (16:9, viewBox '0 0 1920 1080', 16 SMIL animation elements, 30 vector primitives). Widescreen optical dispersion diagram showing a collimated white light beam refracted through an equilateral crystal prism into animated R/G/B spectral strips and detector sensors.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1920 1080`，16 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 16:9 主轨。",
+  "when_to_use_zh": "用于光学物理科普、色彩科学与显示技术评测、相机镜片色散讲解与视觉特效开场。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "animated_optics_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "光学棱镜", "三原色光", "实验精密"],
+  "scene_tags": ["三棱镜色散", "RGB光谱", "光学实验", "16:9 横屏包装"],
+  "genre_fit": ["硬核科普", "摄影教程", "显示评测", "科学教育"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_16x9.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1920:1080[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_54.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6639,
+    "viewBox": "0 0 1920 1080",
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "animation_element_count": 16,
+    "smil_tag_breakdown": {
+      "animate": 13,
+      "animateMotion": 3
+    },
+    "element_count": 30,
+    "vector_element_count": 30,
+    "total_xml_nodes": 70,
+    "dominant_hex_colors": ["#EF4444", "#22C55E", "#3B82F6", "#FFFFFF", "#1E293B", "#38BDF8"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

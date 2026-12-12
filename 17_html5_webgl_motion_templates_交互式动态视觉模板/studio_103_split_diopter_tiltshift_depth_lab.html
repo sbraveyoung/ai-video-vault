@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 103 · 移轴微缩与双焦景深灰度遮罩实验室 · Split-Diopter & Tilt-Shift Depth Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06080f;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#101625;border-bottom:1px solid #24334b;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#cbd5e1}
+.bar{display:flex;gap:7px;flex-wrap:wrap}
+button,select,input{background:#182235;color:#e6eef8;border:1px solid #2d3f5e;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#38bdf8}
+button.primary{background:#0284c7;border-color:#38bdf8;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:305px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #24334b;background:#0c111e;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:9px}
+.val{color:#7dd3fc;font-family:monospace;float:right}
+canvas{border:1px solid #263654;border-radius:8px;max-width:100%;max-height:70vh;cursor:crosshair;background:#000}
+.cmd{width:100%;max-width:960px;background:#0e1526;border:1px solid #23334e;border-radius:8px;padding:8px 12px;font-family:monospace;font-size:11px;color:#93c5fd;word-break:break-all}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 103 · 移轴微缩 (Tilt-Shift) 与双焦分镜 (Split-Diopter) 防断层景深遮罩台</h1>
+  <div class="bar">
+    <button id="pTilt">微缩城市移轴</button>
+    <button id="pSplit">双焦分镜悬疑</button>
+    <button id="pSpot">径向焦点聚焦</button>
+    <button id="btnRack">自动跟焦扫掠: 关</button>
+    <button id="btnPng" class="primary">导出防断层 PNG</button>
+    <button id="btnRec">录制跟焦 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>画幅比例 Aspect
+      <select id="aspect"><option value="16:9">16:9 (960×540)</option><option value="9:16">9:16 (540×960)</option></select>
+    </label>
+    <label>光学焦点模式 Optics Mode
+      <select id="mode">
+        <option value="tilt">移轴微缩焦带 (Tilt-Shift Band)</option>
+        <option value="split">双焦分镜接缝 (Split-Diopter Dual)</option>
+        <option value="radial">径向椭圆焦点 (Radial Lens)</option>
+        <option value="ramp">前景到远景 Z 渐变 (Linear Depth)</option>
+      </select>
+    </label>
+    <label>预览模式 View Mode
+      <select id="viewMode">
+        <option value="mask">纯灰度遮罩 (黑=清晰 · 白=虚化)</option>
+        <option value="bokeh">实时散景虚化模拟预览</option>
+      </select>
+    </label>
+    <label>焦点位置 Focus Center <span class="val" id="vPos">0.50</span><input id="pos" type="range" min="0.05" max="0.95" step="0.01" value="0.50"></label>
+    <label>清晰焦带宽度 Sharp Band <span class="val" id="vBand">0.18</span><input id="band" type="range" min="0.02" max="0.55" step="0.01" value="0.18"></label>
+    <label>柔化过渡羽化 Feather <span class="val" id="vFea">0.26</span><input id="fea" type="range" min="0.04" max="0.65" step="0.01" value="0.26"></label>
+    <label>焦带倾斜角度 Angle <span class="val" id="vAng">0°</span><input id="ang" type="range" min="-90" max="90" step="1" value="0"></label>
+    <label>灰度曲线 Gamma <span class="val" id="vGam">1.00</span><input id="gam" type="range" min="0.4" max="2.4" step="0.05" value="1.00"></label>
+    <label>三角抖动防断层 Anti-Banding TPDF
+      <select id="dither"><option value="1">开启 (消除 8-bit 灰阶色带)</option><option value="0">关闭 (纯数学平滑)</option></select>
+    </label>
+    <label>遮罩极性 Invert
+      <select id="inv"><option value="0">标准 (黑0=合焦清晰, 白255=背景虚化)</option><option value="1">反相 (白255=合焦, 黑0=虚化)</option></select>
+    </label>
+  </aside>
+  <section class="stage">
+    <canvas id="c" width="960" height="540"></canvas>
+    <div class="cmd" id="ffCmd">FFmpeg maskedblur: ffmpeg -i clip.mp4 -i studio103_depth_mask.png -filter_complex "[0:v]gblur=sigma=12[b];[0:v][b][1:v]maskedmerge" out.mp4</div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("c"), ctx = canvas.getContext("2d");
+let rackAuto = false, focusX = 0.5, focusY = 0.5, startT = performance.now(), rec = null, chunks = [];
+let sharpPlate = null, blurPlate = null;
+
+function buildPreviewPlates(w, h) {
+  sharpPlate = document.createElement("canvas"); sharpPlate.width = w; sharpPlate.height = h;
+  const g = sharpPlate.getContext("2d");
+  const bg = g.createLinearGradient(0, 0, 0, h);
+  bg.addColorStop(0, "#0f172a"); bg.addColorStop(0.55, "#1e293b"); bg.addColorStop(1, "#090d16");
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  // Crisp geometric perspective tiles & architectural columns (zero people/logos)
+  g.strokeStyle = "#38bdf8"; g.lineWidth = 1.2;
+  for (let i = 0; i <= 18; i++) {
+    const x = (i / 18) * w;
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke();
+  }
+  for (let j = 0; j <= 10; j++) {
+    const y = (j / 10) * h;
+    g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+  }
+  const blocks = [[0.14,0.22,0.16,0.58,"#f59e0b"],[0.42,0.34,0.16,0.44,"#34d399"],[0.70,0.18,0.16,0.62,"#a78bfa"]];
+  blocks.forEach(([bx,by,bw,bh,col]) => {
+    g.fillStyle = "#0b1324"; g.fillRect(bx*w, by*h, bw*w, bh*h);
+    g.strokeStyle = col; g.lineWidth = 3; g.strokeRect(bx*w, by*h, bw*w, bh*h);
+    for (let k = 0; k < 5; k++) {
+      g.fillStyle = col; g.fillRect(bx*w + 14, by*h + 22 + k * 34, bw*w - 28, 6);
+    }
+  });
+  blurPlate = document.createElement("canvas"); blurPlate.width = w; blurPlate.height = h;
+  const bgCtx = blurPlate.getContext("2d");
+  bgCtx.filter = "blur(10px)";
+  bgCtx.drawImage(sharpPlate, 0, 0);
+  bgCtx.filter = "none";
+}
+
+function smoothstep(e0, e1, x) {
+  const t = Math.max(0, Math.min(1, (x - e0) / Math.max(1e-5, e1 - e0)));
+  return t * t * (3 - 2 * t);
+}
+
+function render(now) {
+  const w = canvas.width, h = canvas.height;
+  if (!sharpPlate || sharpPlate.width !== w || sharpPlate.height !== h) buildPreviewPlates(w, h);
+  let pos = +$("pos").value;
+  if (rackAuto) {
+    pos = 0.5 + Math.sin((now - startT) * 0.0014) * 0.36;
+    $("pos").value = pos.toFixed(2);
+  }
+  const band = +$("band").value, fea = +$("fea").value, ang = +$("ang").value * Math.PI / 180;
+  const gam = +$("gam").value, dith = $("dither").value === "1", inv = $("inv").value === "1";
+  const mode = $("mode").value, view = $("viewMode").value;
+
+  $("vPos").textContent = pos.toFixed(2);
+  $("vBand").textContent = band.toFixed(2);
+  $("vFea").textContent = fea.toFixed(2);
+  $("vAng").textContent = $("ang").value + "°";
+  $("vGam").textContent = gam.toFixed(2);
+
+  const rw = Math.floor(w / 2), rh = Math.floor(h / 2);
+  const off = render._off || (render._off = document.createElement("canvas"));
+  if (off.width !== rw || off.height !== rh) { off.width = rw; off.height = rh; }
+  const octx = off.getContext("2d");
+  const img = octx.createImageData(rw, rh), d = img.data;
+
+  const sOff = render._sOff || (render._sOff = document.createElement("canvas"));
+  const bOff = render._bOff || (render._bOff = document.createElement("canvas"));
+  if (sOff.width !== rw || sOff.height !== rh) {
+    sOff.width = rw; sOff.height = rh; bOff.width = rw; bOff.height = rh;
+    sOff.getContext("2d").drawImage(sharpPlate, 0, 0, rw, rh);
+    bOff.getContext("2d").drawImage(blurPlate, 0, 0, rw, rh);
+  }
+  const sData = view === "bokeh" ? sOff.getContext("2d").getImageData(0, 0, rw, rh).data : null;
+  const bData = view === "bokeh" ? bOff.getContext("2d").getImageData(0, 0, rw, rh).data : null;
+
+  const ca = Math.cos(ang), sa = Math.sin(ang), asp = rw / rh;
+  let idx = 0;
+  for (let y = 0; y < rh; y++) {
+    const ny = y / (rh - 1);
+    for (let x = 0; x < rw; x++) {
+      const nx = x / (rw - 1);
+      let blurAmt = 0;
+      if (mode === "tilt") {
+        const proj = (nx - 0.5) * sa + (ny - pos) * ca;
+        blurAmt = smoothstep(band * 0.5, band * 0.5 + fea, Math.abs(proj));
+      } else if (mode === "split") {
+        // Split-Diopter: both left (x < pos) and right (x > pos) sharp, soft out-of-focus diopter seam along split
+        const seam = (nx - pos) * ca + (ny - 0.5) * sa;
+        const seamBlur = 1.0 - smoothstep(band * 0.25, band * 0.25 + fea * 0.7, Math.abs(seam));
+        const edgeBlur = smoothstep(0.42, 0.52 + fea * 0.4, Math.abs(ny - 0.5));
+        blurAmt = Math.min(1, seamBlur * 0.92 + edgeBlur * 0.35);
+      } else if (mode === "radial") {
+        const dist = Math.hypot((nx - focusX) * asp, ny - focusY);
+        blurAmt = smoothstep(band * 0.75, band * 0.75 + fea, dist);
+      } else {
+        const proj = (nx - 0.5) * sa + (ny - 0.5) * ca + 0.5;
+        blurAmt = smoothstep(pos - band * 0.5, pos + fea, proj);
+      }
+      blurAmt = Math.pow(Math.max(0, Math.min(1, blurAmt)), gam);
+      if (inv) blurAmt = 1 - blurAmt;
+
+      if (view === "mask") {
+        // Triangular PDF dithering (+/- 1 LSB) eliminates 8-bit grayscale banding
+        const noise = dith ? ((Math.random() + Math.random() - 1) * 1.1) : 0;
+        const v = Math.max(0, Math.min(255, Math.round(blurAmt * 255 + noise)));
+        d[idx++] = v; d[idx++] = v; d[idx++] = v; d[idx++] = 255;
+      } else {
+        const m = inv ? 1 - blurAmt : blurAmt;
+        d[idx]   = (sData[idx]   * (1 - m) + bData[idx]   * m) | 0;
+        d[idx+1] = (sData[idx+1] * (1 - m) + bData[idx+1] * m) | 0;
+        d[idx+2] = (sData[idx+2] * (1 - m) + bData[idx+2] * m) | 0;
+        d[idx+3] = 255; idx += 4;
+      }
+    }
+  }
+  octx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(off, 0, 0, w, h);
+  requestAnimationFrame(render);
+}
+
+canvas.onpointerdown = (e) => {
+  const r = canvas.getBoundingClientRect();
+  focusX = (e.clientX - r.left) / r.width;
+  focusY = (e.clientY - r.top) / r.height;
+  if ($("mode").value !== "radial") $("pos").value = ($("mode").value === "split" ? focusX : focusY).toFixed(2);
+};
+$("aspect").onchange = () => {
+  const v = $("aspect").value === "9:16";
+  canvas.width = v ? 540 : 960; canvas.height = v ? 960 : 540; sharpPlate = null;
+};
+$("btnRack").onclick = () => { rackAuto = !rackAuto; startT = performance.now(); $("btnRack").textContent = "自动跟焦扫掠: " + (rackAuto ? "开" : "关"); };
+$("pTilt").onclick  = () => { $("mode").value="tilt"; $("pos").value=0.52; $("band").value=0.16; $("fea").value=0.28; $("ang").value=-6; };
+$("pSplit").onclick = () => { $("mode").value="split"; $("pos").value=0.48; $("band").value=0.06; $("fea").value=0.18; $("ang").value=4; };
+$("pSpot").onclick  = () => { $("mode").value="radial"; focusX=0.5; focusY=0.48; $("band").value=0.20; $("fea").value=0.30; };
+
+$("btnPng").onclick = () => {
+  const prev = $("viewMode").value; $("viewMode").value = "mask";
+  render(performance.now());
+  const a = document.createElement("a"); a.href = canvas.toDataURL("image/png");
+  a.download = `studio103_depth_${$("mode").value}.png`; a.click();
+  $("viewMode").value = prev;
+};
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  $("viewMode").value = "mask"; rackAuto = true; startT = performance.now();
+  $("btnRack").textContent = "自动跟焦扫掠: 开"; chunks = [];
+  const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+  rec = new MediaRecorder(canvas.captureStream(60), { mimeType: mime, videoBitsPerSecond: 10000000 });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = `studio103_rackfocus_${$("mode").value}.webm`; a.click();
+    $("btnRec").textContent = "录制跟焦 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "停止录制 WebM";
+};
+
+requestAnimationFrame(render);
+</script>
+</body>
+</html>

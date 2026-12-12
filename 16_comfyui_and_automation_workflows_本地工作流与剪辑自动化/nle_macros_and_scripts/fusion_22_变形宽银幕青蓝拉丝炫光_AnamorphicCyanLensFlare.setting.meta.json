@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_22_anamorphiccyanlensflare",
+  "file_name": "fusion_22_变形宽银幕青蓝拉丝炫光_AnamorphicCyanLensFlare.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_22_变形宽银幕青蓝拉丝炫光_AnamorphicCyanLensFlare.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 节点宏 `AnamorphicCyanLensFlare`（「变形宽银幕青蓝拉丝炫光」）：分离 0.80 以上高光点光源，以非等比横向高宽比模糊与方向拉丝叠加青蓝镀膜炫光及中心光核。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'AnamorphicCyanLensFlare' generating authentic horizontal cyan-blue anamorphic streak flares from bright speculars using anisotropic blur, DirectionalBlur, ColorGain, and SoftGlow.",
+  "ai_director_notes_zh": "HorizAnamorphicBlur 解锁 XY 比例（X=115.0 / Y=1.4）再经 DirectionalStreakReinforce 强化两端衰减，避免普通模糊发虚；可搭配 20_ 2.35:1 电影遮幅使用。",
+  "when_to_use_zh": "为车灯、霓虹街景、赛博实验室、商业高奢金属高光增加变形电影镜头视觉冲击时套用。",
+  "avoid_when_zh": "自然光平淡阴天画面缺少点光源时会整体发青，建议将 Highlight Threshold 提至 0.88 以上。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["科幻视觉", "宽银幕电影", "光学炫光", "冷峻科技"],
+  "scene_tags": [
+    "城市夜景",
+    "点光源高光",
+    "科幻预告",
+    "商业TVC",
+    "变形宽银幕",
+    "青蓝炫光",
+    "水平拉丝",
+    "镜头镀膜",
+    "达芬奇宏",
+    "anamorphic lens flare",
+    "cyan horizontal streak",
+    "specular bloom",
+    "DaVinci Fusion",
+    "sci-fi optics"
+  ],
+  "genre_fit": ["科幻短剧", "汽车广告", "预告片", "赛博混剪"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_22_变形宽银幕青蓝拉丝炫光_AnamorphicCyanLensFlare.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'AnamorphicCyanLensFlare'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3426,
+    "line_count": 84,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "AnamorphicCyanLensFlare",
+    "exposed_parameters": ["Highlight Threshold", "Horizontal Streak Width", "Vertical Tightness", "Cyan-Blue Intensity", "Core Specular Bloom", "Master Flare Blend"],
+    "internal_nodes": [
+      "FlareSourcePipe",
+      "SpecularLumaGate",
+      "HorizAnamorphicBlur",
+      "DirectionalStreakReinforce",
+      "CyanOpticalTint",
+      "GhostCoreGlow",
+      "AnamorphicFlareMix"
+    ]
+  }
+}

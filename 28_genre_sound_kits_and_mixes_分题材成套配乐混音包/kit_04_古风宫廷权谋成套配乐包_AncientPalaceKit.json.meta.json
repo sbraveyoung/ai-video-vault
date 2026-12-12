@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat28_kit_04_ancientpalacekit_json_8648",
+  "file_name": "kit_04_古风宫廷权谋成套配乐包_AncientPalaceKit.json",
+  "relative_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_04_古风宫廷权谋成套配乐包_AncientPalaceKit.json",
+  "category": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包",
+  "subcategory": "genre_sound_kit_manifest_json",
+  "asset_type": "sound_kit_manifest",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "「古风宫廷权谋」一站式成套音频配方清单 JSON（92 BPM），绑定 60s -20 LUFS 人声槽混音底轨、3 条卡点鼓组、4 条转场/集尾标识及 10 条精选拟音音效（全部路径已磁盘核验）。",
+  "summary_en": "Turnkey 'Ancient Palace' genre sound-kit manifest JSON (92 BPM) linking 60s -20 LUFS voice-pocket submix (WAV+MP3), 3 drum loops, 4 stingers, and 10 curated SFX.",
+  "ai_director_notes_zh": "将 mix_04_古风宫廷权谋人声槽混音_AncientPalaceVoiceBed_60s.wav 直接铺入 BGM+环境底轨（已自带 1–3.5 kHz 人声凹槽与 -20 LUFS 响度），配音轨归一化至 -14 LUFS 即可免手动 EQ 直接贴合；转场与高潮卡点按 92 BPM 叠加配套鼓组与音效，片头/悬念收尾直接对齐 stingers 峰值。",
+  "when_to_use_zh": "AI 自动剪辑系统接到「古风宫廷权谋」题材脚本时，直接解析本清单即可一步挂载全套风格统一的配乐、鼓点、片头标识与拟音。",
+  "avoid_when_zh": "跨剧烈反差题材混用不同音色套件会破坏统一听感；请勿手动修改未核验的相对路径。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "genre_audio_kit_manifest",
+  "mood_tags": ["成套配乐", "人声友好", "国风", "雅致", "东方美学"],
+  "scene_tags": ["古风场景", "传统文化", "东方叙事"],
+  "genre_fit": ["古风宫廷权谋", "古风仙侠", "国潮短剧", "文化纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "manifest_recipe_json",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": 0.0,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i video.mp4 -i '28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_04_古风宫廷权谋人声槽混音_AncientPalaceVoiceBed_60s.wav' -filter_complex \"[0:a][1:a]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map 0:v -map '[aout]' -c:v copy out_kit.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3564,
+    "kit_id": "kit_04_ancientpalace",
+    "genre_zh": "古风宫廷权谋",
+    "genre_en": "Ancient Palace",
+    "bpm": 92,
+    "measured_lufs": -20.0,
+    "submix_wav": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_04_古风宫廷权谋人声槽混音_AncientPalaceVoiceBed_60s.wav",
+    "submix_mp3": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_04_古风宫廷权谋人声槽混音_AncientPalaceVoiceBed_60s.mp3",
+    "drum_count": 3,
+    "stinger_count": 4,
+    "sfx_count": 10,
+    "all_paths_verified_on_disk": true
+  }
+}

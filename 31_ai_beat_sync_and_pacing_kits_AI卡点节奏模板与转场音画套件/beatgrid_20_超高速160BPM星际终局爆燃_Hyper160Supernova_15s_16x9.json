@@ -1,0 +1,616 @@
+{
+  "schema_version": "1.0",
+  "grid_id": "beatgrid_20_hyper160supernova",
+  "title_zh": "超高速160BPM星际终局爆燃（160 BPM · 15s · 16:9）",
+  "title_en": "Hyper160Supernova Beat-Sync Cut Grid (160 BPM, 15s, 16:9)",
+  "platform_profile": "wechat_bilibili_16x9",
+  "aspect_ratio": "16:9",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "bpm": 160,
+  "time_signature": "4/4",
+  "sec_per_beat": 0.375,
+  "sec_per_bar": 1.5,
+  "target_duration_sec": 15,
+  "actual_grid_duration_sec": 15.0,
+  "pacing_curve": "hyper_montage_sprint",
+  "contains_people": false,
+  "contains_vocals": false,
+  "audio_backbone": {
+    "drum_loop": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_50_超高速预告片重击_Hyper160TrailerPulse_160bpm_8bar.wav",
+      "bpm": 160,
+      "duration_sec": 12.0,
+      "sync_peak_sec": 6.02,
+      "loop": true,
+      "recommended_gain_db": -14.0
+    },
+    "voice_pocket_submix_60s": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_13_星际宇宙科幻人声槽混音_CosmicSciFiVoiceBed_60s.wav",
+      "bpm": 90,
+      "measured_lufs": -20.0,
+      "recommended_gain_db": -2.0
+    }
+  },
+  "hero_presynced_av_transition": {
+    "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_20_横屏星云超新星震荡闪切套件_SupernovaShockCut_16x9_60fps.mp4",
+    "visual_cut_peak_sec": 0.783,
+    "sync_peak_sec": 0.792,
+    "av_sync_offset_ms": 9.0,
+    "mode": "screen_blend"
+  },
+  "cuts": [
+    {
+      "cut_index": 0,
+      "bar": 1,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 0.0,
+      "time_sec": 0.0,
+      "frame_30fps": 0,
+      "frame_60fps": 0,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "hook",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": null,
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 1,
+      "bar": 1,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 2.0,
+      "time_sec": 0.75,
+      "frame_30fps": 22,
+      "frame_60fps": 45,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "build",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 0.55,
+        "overlay_start_frame_30fps": 16,
+        "overlay_start_frame_60fps": 33,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_119_巨兽践踏次低音重击_TitanStompHit.wav",
+        "sync_peak_sec": 0.225,
+        "trigger_start_sec": 0.525,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 2,
+      "bar": 2,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 4.0,
+      "time_sec": 1.5,
+      "frame_30fps": 45,
+      "frame_60fps": 90,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "drop",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_20_横屏星云超新星震荡闪切套件_SupernovaShockCut_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 0.717,
+        "overlay_start_frame_30fps": 22,
+        "overlay_start_frame_60fps": 43,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 3,
+      "bar": 2,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 6.0,
+      "time_sec": 2.25,
+      "frame_30fps": 68,
+      "frame_60fps": 135,
+      "shot_duration_sec": 0.375,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_17_星际穿越星流拉伸_WarpSpeed_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.6,
+        "overlay_start_sec": 1.65,
+        "overlay_start_frame_30fps": 50,
+        "overlay_start_frame_60fps": 99,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_116_反向低音吸气冲击_ReverseBassSuck.wav",
+        "sync_peak_sec": 1.565,
+        "trigger_start_sec": 0.685,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 4,
+      "bar": 2,
+      "beat_in_bar": 4.0,
+      "cumulative_beat": 7.0,
+      "time_sec": 2.625,
+      "frame_30fps": 79,
+      "frame_60fps": 158,
+      "shot_duration_sec": 0.375,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 2.425,
+        "overlay_start_frame_30fps": 73,
+        "overlay_start_frame_60fps": 146,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_117_科幻超空间跃迁拉升_WarpDriveRiser.wav",
+        "sync_peak_sec": 2.365,
+        "trigger_start_sec": 0.26,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 5,
+      "bar": 3,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 8.0,
+      "time_sec": 3.0,
+      "frame_30fps": 90,
+      "frame_60fps": 180,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_27_极速中心缩放眩光_ZoomFlare_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 2.5,
+        "overlay_start_frame_30fps": 75,
+        "overlay_start_frame_60fps": 150,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_119_巨兽践踏次低音重击_TitanStompHit.wav",
+        "sync_peak_sec": 0.225,
+        "trigger_start_sec": 2.775,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 6,
+      "bar": 3,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 10.0,
+      "time_sec": 3.75,
+      "frame_30fps": 112,
+      "frame_60fps": 225,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_20_横屏星云超新星震荡闪切套件_SupernovaShockCut_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 2.967,
+        "overlay_start_frame_30fps": 89,
+        "overlay_start_frame_60fps": 178,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 7,
+      "bar": 4,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 12.0,
+      "time_sec": 4.5,
+      "frame_30fps": 135,
+      "frame_60fps": 270,
+      "shot_duration_sec": 1.5,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "outro",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 4.3,
+        "overlay_start_frame_30fps": 129,
+        "overlay_start_frame_60fps": 258,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_116_反向低音吸气冲击_ReverseBassSuck.wav",
+        "sync_peak_sec": 1.565,
+        "trigger_start_sec": 2.935,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 8,
+      "bar": 5,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 16.0,
+      "time_sec": 6.0,
+      "frame_30fps": 180,
+      "frame_60fps": 360,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "hook",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_27_极速中心缩放眩光_ZoomFlare_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 5.5,
+        "overlay_start_frame_30fps": 165,
+        "overlay_start_frame_60fps": 330,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_117_科幻超空间跃迁拉升_WarpDriveRiser.wav",
+        "sync_peak_sec": 2.365,
+        "trigger_start_sec": 3.635,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 9,
+      "bar": 5,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 18.0,
+      "time_sec": 6.75,
+      "frame_30fps": 202,
+      "frame_60fps": 405,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "build",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_17_星际穿越星流拉伸_WarpSpeed_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.6,
+        "overlay_start_sec": 6.15,
+        "overlay_start_frame_30fps": 184,
+        "overlay_start_frame_60fps": 369,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_119_巨兽践踏次低音重击_TitanStompHit.wav",
+        "sync_peak_sec": 0.225,
+        "trigger_start_sec": 6.525,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 10,
+      "bar": 6,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 20.0,
+      "time_sec": 7.5,
+      "frame_30fps": 225,
+      "frame_60fps": 450,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "drop",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_20_横屏星云超新星震荡闪切套件_SupernovaShockCut_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 6.717,
+        "overlay_start_frame_30fps": 202,
+        "overlay_start_frame_60fps": 403,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 11,
+      "bar": 6,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 22.0,
+      "time_sec": 8.25,
+      "frame_30fps": 248,
+      "frame_60fps": 495,
+      "shot_duration_sec": 0.375,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_27_极速中心缩放眩光_ZoomFlare_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 7.75,
+        "overlay_start_frame_30fps": 232,
+        "overlay_start_frame_60fps": 465,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_116_反向低音吸气冲击_ReverseBassSuck.wav",
+        "sync_peak_sec": 1.565,
+        "trigger_start_sec": 6.685,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 12,
+      "bar": 6,
+      "beat_in_bar": 4.0,
+      "cumulative_beat": 23.0,
+      "time_sec": 8.625,
+      "frame_30fps": 259,
+      "frame_60fps": 518,
+      "shot_duration_sec": 0.375,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_17_星际穿越星流拉伸_WarpSpeed_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.6,
+        "overlay_start_sec": 8.025,
+        "overlay_start_frame_30fps": 241,
+        "overlay_start_frame_60fps": 482,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_117_科幻超空间跃迁拉升_WarpDriveRiser.wav",
+        "sync_peak_sec": 2.365,
+        "trigger_start_sec": 6.26,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 13,
+      "bar": 7,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 24.0,
+      "time_sec": 9.0,
+      "frame_30fps": 270,
+      "frame_60fps": 540,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 8.8,
+        "overlay_start_frame_30fps": 264,
+        "overlay_start_frame_60fps": 528,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_119_巨兽践踏次低音重击_TitanStompHit.wav",
+        "sync_peak_sec": 0.225,
+        "trigger_start_sec": 8.775,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 14,
+      "bar": 7,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 26.0,
+      "time_sec": 9.75,
+      "frame_30fps": 292,
+      "frame_60fps": 585,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "climax",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_20_横屏星云超新星震荡闪切套件_SupernovaShockCut_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 8.967,
+        "overlay_start_frame_30fps": 269,
+        "overlay_start_frame_60fps": 538,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 15,
+      "bar": 8,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 28.0,
+      "time_sec": 10.5,
+      "frame_30fps": 315,
+      "frame_60fps": 630,
+      "shot_duration_sec": 1.5,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "outro",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_17_星际穿越星流拉伸_WarpSpeed_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.6,
+        "overlay_start_sec": 9.9,
+        "overlay_start_frame_30fps": 297,
+        "overlay_start_frame_60fps": 594,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_116_反向低音吸气冲击_ReverseBassSuck.wav",
+        "sync_peak_sec": 1.565,
+        "trigger_start_sec": 8.935,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 16,
+      "bar": 9,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 32.0,
+      "time_sec": 12.0,
+      "frame_30fps": 360,
+      "frame_60fps": 720,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "hook",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 11.8,
+        "overlay_start_frame_30fps": 354,
+        "overlay_start_frame_60fps": 708,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_117_科幻超空间跃迁拉升_WarpDriveRiser.wav",
+        "sync_peak_sec": 2.365,
+        "trigger_start_sec": 9.635,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 17,
+      "bar": 9,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 34.0,
+      "time_sec": 12.75,
+      "frame_30fps": 382,
+      "frame_60fps": 765,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "build",
+      "camera_motion_hint": "whip_pan",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_27_极速中心缩放眩光_ZoomFlare_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 12.25,
+        "overlay_start_frame_30fps": 368,
+        "overlay_start_frame_60fps": 735,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_119_巨兽践踏次低音重击_TitanStompHit.wav",
+        "sync_peak_sec": 0.225,
+        "trigger_start_sec": 12.525,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 18,
+      "bar": 10,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 36.0,
+      "time_sec": 13.5,
+      "frame_30fps": 405,
+      "frame_60fps": 810,
+      "shot_duration_sec": 0.75,
+      "shot_duration_beats": 2.0,
+      "shot_energy": "drop",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_20_横屏星云超新星震荡闪切套件_SupernovaShockCut_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.783,
+        "overlay_start_sec": 12.717,
+        "overlay_start_frame_30fps": 382,
+        "overlay_start_frame_60fps": 763,
+        "duration_sec": 1.6
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 19,
+      "bar": 10,
+      "beat_in_bar": 3.0,
+      "cumulative_beat": 38.0,
+      "time_sec": 14.25,
+      "frame_30fps": 428,
+      "frame_60fps": 855,
+      "shot_duration_sec": 0.375,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_09_中心冲击波扩散光环_ShockwaveRipple_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.2,
+        "overlay_start_sec": 14.05,
+        "overlay_start_frame_30fps": 422,
+        "overlay_start_frame_60fps": 843,
+        "duration_sec": 1.1
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_116_反向低音吸气冲击_ReverseBassSuck.wav",
+        "sync_peak_sec": 1.565,
+        "trigger_start_sec": 12.685,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 20,
+      "bar": 10,
+      "beat_in_bar": 4.0,
+      "cumulative_beat": 39.0,
+      "time_sec": 14.625,
+      "frame_30fps": 439,
+      "frame_60fps": 878,
+      "shot_duration_sec": 0.375,
+      "shot_duration_beats": 1.0,
+      "shot_energy": "rapid_burst",
+      "camera_motion_hint": "punch_cut",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_27_极速中心缩放眩光_ZoomFlare_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 14.125,
+        "overlay_start_frame_30fps": 424,
+        "overlay_start_frame_60fps": 848,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_117_科幻超空间跃迁拉升_WarpDriveRiser.wav",
+        "sync_peak_sec": 2.365,
+        "trigger_start_sec": 12.26,
+        "gain_db": -10.0
+      }
+    }
+  ]
+}

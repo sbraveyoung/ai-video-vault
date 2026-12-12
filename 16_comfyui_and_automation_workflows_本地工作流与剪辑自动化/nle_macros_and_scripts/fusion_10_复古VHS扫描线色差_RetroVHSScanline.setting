@@ -1,0 +1,86 @@
+{
+	Tools = ordered() {
+		RetroVHSScanline = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "ChromaBlur",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "ScanlineMerge",
+					Source = "Blend",
+					Name = "CRT Scanline Strength",
+					Default = 0.24,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "VHSShift",
+					Source = "Center",
+					Name = "VHS Chroma Shift",
+				},
+				Input3 = InstanceInput {
+					SourceOp = "VHSGrain",
+					Source = "MasterStrength",
+					Name = "Tape Noise Strength",
+					Default = 0.22,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "VHSGrain",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				ChromaBlur = DirectionalBlur {
+					Inputs = {
+						Length = Input { Value = 0.004 },
+						Angle = Input { Value = 0.0 },
+					},
+				},
+				VHSShift = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "ChromaBlur", Source = "Output" },
+						Center = Input { Value = { 0.5035, 0.5 } },
+					},
+				},
+				ChromaCombine = ChannelBooleans {
+					Inputs = {
+						Background = Input { SourceOp = "ChromaBlur", Source = "Output" },
+						Foreground = Input { SourceOp = "VHSShift", Source = "Output" },
+						ToRed = Input { Value = 0 },
+						ToGreen = Input { Value = 6 },
+						ToBlue = Input { Value = 7 },
+					},
+				},
+				ScanlinePattern = FastNoise {
+					Inputs = {
+						Width = Input { Value = 1920 },
+						Height = Input { Value = 1080 },
+						Detail = Input { Value = 1.0 },
+						Contrast = Input { Value = 4.5 },
+						XScale = Input { Value = 0.05 },
+						YScale = Input { Value = 260.0 },
+						SeetheRate = Input { Value = 0.35 },
+					},
+				},
+				ScanlineMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "ChromaCombine", Source = "Output" },
+						Foreground = Input { SourceOp = "ScanlinePattern", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Multiply" } },
+						Blend = Input { Value = 0.24 },
+					},
+				},
+				VHSGrain = FilmGrain {
+					Inputs = {
+						Input = Input { SourceOp = "ScanlineMerge", Source = "Output" },
+						MasterStrength = Input { Value = 0.22 },
+						MasterSize = Input { Value = 1.8 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "RetroVHSScanline",
+}

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmeml version="5">
+  <sequence id="seq-nle-03-vertsplit-compare">
+    <name>NLE_03_竖屏上下双栏对比分屏布局_9x16_6s</name>
+    <duration>180</duration>
+    <rate>
+      <timebase>30</timebase>
+      <ntsc>FALSE</ntsc>
+    </rate>
+    <media>
+      <video>
+        <format>
+          <samplecharacteristics>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <width>1080</width>
+            <height>1920</height>
+            <pixelaspectratio>square</pixelaspectratio>
+            <fielddominance>none</fielddominance>
+          </samplecharacteristics>
+        </format>
+        <track>
+          <clipitem id="split-top">
+            <name>Top_Panel_上半画幅 (Y=-25%, CropBottom=50%)</name>
+            <duration>180</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>0</start><end>180</end><in>0</in><out>180</out>
+            <file id="file-top-panel">
+              <name>broll_01_日照金山云海流光空镜_9x16_6s.mp4</name>
+              <pathurl>file://localhost/08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4</pathurl>
+            </file>
+            <filter>
+              <effect>
+                <name>Basic Motion</name><effectid>basic</effectid>
+                <parameter><name>Scale</name><value>100</value></parameter>
+                <parameter><name>Center</name><value><horiz>0</horiz><vert>-0.25</vert></value></parameter>
+              </effect>
+            </filter>
+            <filter>
+              <effect>
+                <name>Crop</name><effectid>crop</effectid>
+                <parameter><name>bottom</name><value>50</value></parameter>
+              </effect>
+            </filter>
+          </clipitem>
+        </track>
+        <track>
+          <clipitem id="split-bottom">
+            <name>Bottom_Panel_下半画幅 (Y=+25%, CropTop=50%)</name>
+            <duration>180</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>0</start><end>180</end><in>0</in><out>180</out>
+            <file id="file-bottom-panel">
+              <name>broll_06_极光雪原银河漫天飘雪_9x16_6s.mp4</name>
+              <pathurl>file://localhost/08_broll_videos_动态自然空镜视频/broll_06_极光雪原银河漫天飘雪_9x16_6s.mp4</pathurl>
+            </file>
+            <filter>
+              <effect>
+                <name>Basic Motion</name><effectid>basic</effectid>
+                <parameter><name>Scale</name><value>100</value></parameter>
+                <parameter><name>Center</name><value><horiz>0</horiz><vert>0.25</vert></value></parameter>
+              </effect>
+            </filter>
+            <filter>
+              <effect>
+                <name>Crop</name><effectid>crop</effectid>
+                <parameter><name>top</name><value>50</value></parameter>
+              </effect>
+            </filter>
+          </clipitem>
+        </track>
+      </video>
+      <audio>
+        <format><samplecharacteristics><samplerate>48000</samplerate><depth>16</depth></samplecharacteristics></format>
+        <track>
+          <clipitem id="split-amb">
+            <name>统一立体声自然底噪</name>
+            <duration>180</duration>
+            <rate><timebase>30</timebase><ntsc>FALSE</ntsc></rate>
+            <start>0</start><end>180</end><in>0</in><out>180</out>
+            <file id="file-amb-06">
+              <name>amb_06_高山峡谷凛冽寒风_10s.wav</name>
+              <pathurl>file://localhost/02_audio_音频素材/ambience_自然环境底噪/amb_06_高山峡谷凛冽寒风_10s.wav</pathurl>
+            </file>
+          </clipitem>
+        </track>
+      </audio>
+    </media>
+  </sequence>
+</xmeml>

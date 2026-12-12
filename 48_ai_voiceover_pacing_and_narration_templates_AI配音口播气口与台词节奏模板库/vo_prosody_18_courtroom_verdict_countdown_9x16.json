@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_18_courtroom_verdict_countdown_9x16",
+  "title_zh": "庭审律政倒计时与深夜都市独白韵律参数包",
+  "title_en": "Courtroom Verdict Countdown & Nocturnal Monologue Prosody Profile (9:16)",
+  "genre_zh": "庭审举证倒计时悬念与深夜都市独白",
+  "genre_en": "Courtroom Legal Verdict Countdown & Nocturnal Urban Monologue",
+  "aspect_ratio": "9:16",
+  "target_duration_sec": 60.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [240, 272],
+  "cpm_zh_target": 256,
+  "wpm_en_range": [145, 164],
+  "wpm_en_target": 154,
+  "cps_zh_target": 4.27,
+  "ssml_rate": "+2%",
+  "ssml_pitch_st": -1.0,
+  "ssml_pitch_str": "-1.0st",
+  "pause_budget_ms": {
+    "comma": 160,
+    "period": 400,
+    "paragraph": 550,
+    "countdown_tick": 360,
+    "twist_silence": 900,
+    "breath_in": 200
+  },
+  "wpm_cps_curve": [
+    {"section": "case_hook", "start_sec": 0.0, "end_sec": 8.0, "cpm_zh": 260, "cps_zh": 4.33, "wpm_en": 156},
+    {"section": "cross_exam_fast", "start_sec": 8.0, "end_sec": 22.0, "cpm_zh": 270, "cps_zh": 4.5, "wpm_en": 162},
+    {"section": "statute_cool", "start_sec": 22.0, "end_sec": 36.0, "cpm_zh": 218, "cps_zh": 3.63, "wpm_en": 132},
+    {"section": "countdown_321", "start_sec": 36.0, "end_sec": 48.8, "cpm_zh": 265, "cps_zh": 4.42, "wpm_en": 158},
+    {"section": "gavel_verdict", "start_sec": 49.8, "end_sec": 60.0, "cpm_zh": 232, "cps_zh": 3.87, "wpm_en": 140}
+  ],
+  "voice_ducking_db": -9.5,
+  "sidechain_dynamics": {
+    "attack_ms": 18,
+    "release_ms": 220,
+    "bgm_bed_lufs": -20.0,
+    "twist_silence_bgm_db": -36.0
+  },
+  "audio_bed_ducking_cues": [
+    {"start_sec": 0.0, "end_sec": 22.0, "bed_source": "28_voice_pocket_and_40_stems", "stem_state": "dialogue_voice_pocket", "duck_db": -9.0, "note": "Keep taut ostinato under cross-examination"},
+    {"start_sec": 22.0, "end_sec": 36.0, "bed_source": "40_stems_reduced", "stem_state": "pad_bass_only", "duck_db": -12.0, "note": "Strip percussion for cold statute reading"},
+    {"start_sec": 36.0, "end_sec": 48.8, "bed_source": "28_voice_pocket_and_40_stems", "stem_state": "halftime_tension_build", "duck_db": -8.0, "note": "Drive 3-2-1 countdown pulses"},
+    {"start_sec": 48.8, "end_sec": 49.8, "bed_source": "40_stems_mute", "stem_state": "gavel_silence_cut", "duck_db": -36.0, "note": "900ms total vacuum before verdict gavel"}
+  ],
+  "target_voice_lufs": -15.0,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.12,
+    "predelay_ms": 12,
+    "highpass_hz": 90
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 13,
+    "max_chars_en_per_line": 38,
+    "min_cue_sec": 0.8,
+    "max_cue_sec": 3.5,
+    "clear_during_twist_silence": true
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_02_法庭庭审悬疑人声槽混音_CourtroomTensionVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_02_法庭庭审悬疑成套配乐包_CourtroomTensionKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_09_true_crime_investigation.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_09_courthouse_hall_1.80s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_03_grand_courtroom_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_22_纪实罪案涂黑高亮_9x16.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_23_半拍悬疑陷阱重坠_HalftimeTrap140to70_30s_9x16.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_17_戏剧金库重门闭合余震_DramaticVaultSlamResonantResolve.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_36_courtroom_legal_verdict_countdown.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_39_nocturnal_urban_monologue_tempo.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_09_courthouse_hall_1.80s.wav' -filter_complex \"[0]highpass=f=90,acompressor=threshold=-18dB:ratio=3:attack=8:release=120[c];[c][1]afir=dry=10:wet=2[wet];[c][wet]amix=2:weights='1 0.12',loudnorm=I=-15.0:TP=-1.5:LRA=7\" vo_courtroom.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_case_hook",
+      "start_sec": 0.0,
+      "end_sec": 7.4,
+      "section": "case_hook",
+      "cpm_zh": 260,
+      "wpm_en": 156,
+      "score_state": "intro_hook",
+      "tags": ["[EMPHASIS_UP]"],
+      "text_zh": "离宣判只剩三分钟，一份迟到十天的附件，改写了整份裁决。",
+      "text_en": "Three minutes before the verdict, an annex ten days late rewrote the ruling.",
+      "ssml_zh": "<speak><prosody rate=\"+4%\" pitch=\"-1st\">离宣判只剩<emphasis level=\"strong\">三分钟</emphasis>，<break time=\"180ms\"/>一份迟到十天的附件，改写了整份裁决。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+4%\" pitch=\"-1st\"><emphasis level=\"strong\">Three minutes</emphasis> before the verdict,<break time=\"180ms\"/> an annex ten days late rewrote the ruling.</prosody></speak>"
+    },
+    {
+      "cue_id": "c02_cross_exam",
+      "start_sec": 8.0,
+      "end_sec": 15.0,
+      "section": "cross_exam_fast",
+      "cpm_zh": 270,
+      "wpm_en": 162,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[CROSS_EXAM_FAST]"],
+      "text_zh": "原告亮出签字原件、转账回单与公证记录，看上去无懈可击。",
+      "text_en": "The claimant showed signed originals, wire receipts, and notarized logs.",
+      "ssml_zh": "<speak><prosody rate=\"+8%\" pitch=\"-1st\">原告亮出签字原件、<break time=\"90ms\"/>转账回单与公证记录，看上去无懈可击。</prosody><break time=\"400ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+8%\" pitch=\"-1st\">The claimant showed signed originals,<break time=\"90ms\"/> wire receipts, and notarized logs.</prosody><break time=\"400ms\"/></speak>"
+    },
+    {
+      "cue_id": "c03_statute_cool",
+      "start_sec": 22.0,
+      "end_sec": 29.4,
+      "section": "statute_cool",
+      "cpm_zh": 218,
+      "wpm_en": 132,
+      "score_state": "pad_bass_only",
+      "tags": ["[STATUTE_COOL]"],
+      "text_zh": "但请看合同第七条第三款：生效前提，是双方同时回执确认。",
+      "text_en": "Yet read Clause 7.3: validity requires mutual receipt confirmation.",
+      "ssml_zh": "<speak><prosody rate=\"-14%\" pitch=\"-1st\">但请看合同第七条第三款：<break time=\"240ms\"/>生效前提，是双方同时回执确认。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-12%\" pitch=\"-1st\">Yet read Clause seven point three:<break time=\"240ms\"/> validity requires mutual receipt confirmation.</prosody></speak>"
+    },
+    {
+      "cue_id": "c04_countdown_three",
+      "start_sec": 36.0,
+      "end_sec": 40.0,
+      "section": "countdown_321",
+      "cpm_zh": 265,
+      "wpm_en": 158,
+      "score_state": "halftime_tension_build",
+      "tags": ["[COUNTDOWN_TICK]"],
+      "text_zh": "第三秒，回执发出于修改版之前。",
+      "text_en": "Three: the receipt left before the revision.",
+      "ssml_zh": "<speak><prosody rate=\"+6%\" pitch=\"-0.5st\">第三秒，<break time=\"160ms\"/>回执发出于修改版之前。</prosody><break time=\"360ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+6%\" pitch=\"-0.5st\">Three:<break time=\"160ms\"/> the receipt left before the revision.</prosody><break time=\"360ms\"/></speak>"
+    },
+    {
+      "cue_id": "c05_countdown_one_vacuum",
+      "start_sec": 44.5,
+      "end_sec": 49.7,
+      "section": "countdown_321",
+      "cpm_zh": 265,
+      "wpm_en": 158,
+      "score_state": "gavel_silence_cut",
+      "tags": ["[COUNTDOWN_TICK]", "[GAVEL_SILENCE_900MS]"],
+      "text_zh": "第一秒，签章页码跳过了空白附录。",
+      "text_en": "One: the seal skipped the blank appendix.",
+      "ssml_zh": "<speak><prosody rate=\"+6%\" pitch=\"+0st\">第一秒，<break time=\"160ms\"/>签章页码跳过了空白附录。</prosody><break time=\"900ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+6%\" pitch=\"+0st\">One:<break time=\"160ms\"/> the seal skipped the blank appendix.</prosody><break time=\"900ms\"/></speak>"
+    },
+    {
+      "cue_id": "c06_gavel_verdict",
+      "start_sec": 49.8,
+      "end_sec": 55.2,
+      "section": "gavel_verdict",
+      "cpm_zh": 232,
+      "wpm_en": 140,
+      "score_state": "outro_resolve",
+      "tags": ["[PAUSE_400MS]"],
+      "text_zh": "证据链在最关键的一环断裂，核心诉求不予支持。",
+      "text_en": "The chain broke at its core link; the main claim failed.",
+      "ssml_zh": "<speak><prosody rate=\"-7%\" pitch=\"-2st\">证据链在最关键的一环断裂，<break time=\"220ms\"/>核心诉求不予支持。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-7%\" pitch=\"-2st\">The chain broke at its core link;<break time=\"220ms\"/> the main claim failed.</prosody></speak>"
+    }
+  ]
+}

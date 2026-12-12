@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_12_documentary_nature",
+  "title_zh": "电影级自然风光人文纪录片（16:9 宽银幕）",
+  "title_en": "Cinematic Nature Documentary (16:9)",
+  "genre": "documentary_16x9",
+  "description_zh": "16:9横屏自然风光空镜配缓慢Ken Burns大景别推进，叠加2.35/2.0电影遮幅、柔和镜头光斑与木吉他钢琴纪录片长配乐。",
+  "description_en": "Widescreen nature documentary featuring sweeping 16:9 B-rolls, Ken Burns mountain vista, cinema aspect matte, warm documentary LUT, and acoustic score with forest ambience.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.35,
+    "fade_out": 0.6
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_08_纪录片清澈蓝天高透_CrispNatureDaylight.cube",
+    "intensity": 0.6
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_10_秋日红叶山谷晨光溪流_16x9_6s.mp4",
+      "duration": 5.5,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "s2",
+      "path": "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_26_川西雪山草甸溪流晴空_16x9.png",
+      "duration": 5.2,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "s3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_138_同机位延时秋日红叶转初冬大雪山谷_16x9_6s.mp4",
+      "duration": 5.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_09_电影对焦环呼吸拉焦光学层_CinemaRackFocus_16x9_4s.mp4",
+      "mode": "screen_blend",
+      "start": 0.0,
+      "end": 14.3,
+      "opacity": 0.35,
+      "loop": true
+    },
+    {
+      "path": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_04_235变形宽银幕电影遮幅_Anamorphic235_1920x1080.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 14.3,
+      "opacity": 1.0
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_09_治愈木吉他钢琴纪录片_HealingAcousticDocumentary_84bpm_60s.wav",
+      "trim_start": 0.0,
+      "gain_db": -16.5
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_07_山涧溪流潺潺流水_10s.wav",
+      "gain_db": -24.5,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_105_火把呼啸挥过转场_FireTorchWhoosh.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -14.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 12.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass",
+    "lines": [
+      {
+        "start": 1.2,
+        "end": 5.0,
+        "style": "Main",
+        "text": "山川湖海 · 四季光影纪实"
+      },
+      {
+        "start": 8.5,
+        "end": 13.0,
+        "style": "Main",
+        "text": "NATURE IN MOTION · 4K ARCHIVE"
+      }
+    ]
+  }
+}

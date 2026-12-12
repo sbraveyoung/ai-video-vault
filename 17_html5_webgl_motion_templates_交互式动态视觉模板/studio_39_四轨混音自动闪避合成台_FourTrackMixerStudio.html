@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>四轨混音自动闪避合成台 · Four-Track Ducking Mixer Studio</title>
+<style>
+  :root{--bg:#07090e;--card:rgba(13,18,30,.84);--border:rgba(255,255,255,.13);--text:#eef3fb;--muted:#93a2b8;--accent:#38bdf8;--ok:#34d399;--warn:#f59e0b;--danger:#f43f5e}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%;background:radial-gradient(circle at 30% 0%,#131b30 0%,#06080d 72%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;user-select:none}
+  .wrap{max-width:1280px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:13px 16px;border-radius:15px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(16px)}
+  .title{font-size:16px;font-weight:700}
+  .sub{font-size:11px;color:var(--muted);margin-top:2px}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .btn{border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);border-radius:10px;padding:7px 12px;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+  .btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+  .btn.active{background:rgba(56,189,248,.24);border-color:var(--accent);color:#e0f2fe}
+  .btn-play{background:linear-gradient(135deg,#0284c7,#7c3aed);border-color:rgba(255,255,255,.25);min-width:118px}
+  .btn-play.playing{background:linear-gradient(135deg,#e11d48,#f97316)}
+  .btn-wav{background:rgba(52,211,153,.18);border-color:rgba(52,211,153,.45);color:#a7f3d0}
+  .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+  @media(max-width:960px){.grid{grid-template-columns:1fr}}
+  .card{padding:14px 15px;border-radius:15px;background:var(--card);border:1px solid var(--border);backdrop-filter:blur(16px)}
+  .chd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .chd h2{font-size:13.5px;font-weight:700}
+  .pill{font-size:10.5px;padding:3px 9px;border-radius:99px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.32);font-variant-numeric:tabular-nums}
+  #vuCanvas{display:block;width:100%;height:230px;border-radius:10px;background:#05080f;border:1px solid rgba(255,255,255,.08)}
+  .duck-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+  .sbox{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:9px 10px}
+  .lrow{display:flex;justify-content:space-between;font-size:11px;color:#cbd5e1;margin-bottom:6px}
+  .val{color:#7dd3fc;font-variant-numeric:tabular-nums}
+  input[type="range"]{width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.15);outline:none;-webkit-appearance:none}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#38bdf8;border:2px solid #fff;cursor:pointer}
+  .tracks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:960px){.tracks{grid-template-columns:repeat(2,1fr)}}
+  .trk{padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
+  .t-head{display:flex;justify-content:space-between;align-items:center}
+  .t-name{font-size:13px;font-weight:700}
+  .t-tag{font-size:10px;padding:2px 7px;border-radius:99px;font-weight:700}
+  .t-src{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ms{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .b-m.on{background:rgba(244,63,94,.28);border-color:var(--danger);color:#fecdd3}
+  .b-s.on{background:rgba(245,158,11,.28);border-color:var(--warn);color:#fef08a}
+  .up-row{display:grid;grid-template-columns:1.4fr 1fr;gap:5px}
+  .up-row .btn{padding:5px 6px;font-size:10.5px;text-align:center}
+  .status{font-size:11px;color:#a7f3d0;min-height:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="title">四轨混音与自动闪避合成台</div>
+      <div class="sub">Four-Track Ducking Mixer · WebAudio 实时合成试听 / BGM 侧链闪避 / OfflineAudioContext 16-bit WAV 混音导出</div>
+    </div>
+    <div class="acts">
+      <button id="playBtn" class="btn btn-play" type="button">▶ 开始试听循环</button>
+      <button id="exportBtn" class="btn btn-wav" type="button">⬇ 导出 16-bit WAV 混音</button>
+    </div>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <div class="chd">
+        <h2>实时多轨 VU / 峰值电平与闪避压限表</h2>
+        <span class="pill" id="grPill">闪避衰减 GR: 0.0 dB</span>
+      </div>
+      <canvas id="vuCanvas"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="chd">
+        <h2>主控触发 → BGM 自动闪避引擎 (Sidechain Ducking)</h2>
+        <button id="duckToggle" class="btn active" style="padding:4px 10px;font-size:11px" type="button">自动闪避：开启</button>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);line-height:1.5">
+        实时监测 <strong>Track 1（主控信号总线）</strong> 电平。当电平超过触发阈值时，自动压低 <strong>Track 2（BGM 总线）</strong> 音量；信号间歇后按设定恢复时间平滑回弹。离线导出 WAV 将精确烘焙相同闪避包络。
+      </p>
+      <div class="duck-grid">
+        <div class="sbox">
+          <div class="lrow"><span>触发阈值</span><span class="val" id="thVal">-26 dB</span></div>
+          <input id="duckTh" type="range" min="-42" max="-6" step="1" value="-26">
+        </div>
+        <div class="sbox">
+          <div class="lrow"><span>闪避压低量</span><span class="val" id="rdVal">-14 dB</span></div>
+          <input id="duckRd" type="range" min="-28" max="0" step="1" value="-14">
+        </div>
+        <div class="sbox">
+          <div class="lrow"><span>恢复释放</span><span class="val" id="rlVal">320 ms</span></div>
+          <input id="duckRl" type="range" min="60" max="1200" step="20" value="320">
+        </div>
+      </div>
+      <div class="sbox" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div style="flex:1">
+          <div class="lrow"><span>主输出总线电平 (Master)</span><span class="val" id="mstVal">0.0 dB</span></div>
+          <input id="mstGain" type="range" min="-24" max="6" step="0.5" value="0">
+        </div>
+      </div>
+      <div class="status" id="statusMsg" style="margin-top:8px">内置 4 轨纯合成测试循环已就绪（零外部素材依赖），可直接点击试听或上传本地 WAV/MP3。</div>
+    </div>
+  </section>
+
+  <section class="tracks" id="tracksBox"></section>
+</div>
+
+<script>
+(() => {
+  const TRACK_META = [
+    {id:0, name:'Track 1 · 主控信号', tag:'触发源', color:'#38bdf8', db:0, pan:0, srcLabel:'内置合成：脉冲琶音测试信号 (8s)'},
+    {id:1, name:'Track 2 · BGM 配乐', tag:'受闪避', color:'#a78bfa', db:-3, pan:0, srcLabel:'内置合成：温暖和弦铺底循环 (8s)'},
+    {id:2, name:'Track 3 · 环境氛围', tag:'氛围层', color:'#34d399', db:-10, pan:0, srcLabel:'内置合成：柔风细雨粉噪织体 (8s)'},
+    {id:3, name:'Track 4 · 动效音效', tag:'点缀层', color:'#f59e0b', db:-6, pan:0, srcLabel:'内置合成：晶振转场与低音点缀 (8s)'}
+  ];
+
+  const tracks = TRACK_META.map(m => ({...m, mute:false, solo:false, customBuf:null, synthBuf:null, customName:''}));
+  const duck = {enabled:true, thDb:-26, redDb:-14, relMs:320, curGain:1, curGrDb:0};
+  let masterDb = 0;
+
+  let actx = null, playing = false, rafId = 0, lastFrame = 0;
+  let nodes = null;
+  const meter = {lvl:[0,0,0,0,0,0], peak:[0,0,0,0,0,0]};
+
+  const dbToLin = db => db <= -47.9 ? 0 : Math.pow(10, db / 20);
+  const linToDb = v => 20 * Math.log10(Math.max(v, 1e-5));
+
+  function ensureCtx() {
+    if (!actx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      actx = new AC();
+      buildSynthBuffers(actx.sampleRate);
+    }
+    return actx;
+  }
+
+  function buildSynthBuffers(sr) {
+    const dur = 8, len = Math.floor(sr * dur);
+    const mk = fn => {
+      const b = actx.createBuffer(2, len, sr);
+      const L = b.getChannelData(0), R = b.getChannelData(1);
+      for (let i = 0; i < len; i++) { const [l, r] = fn(i / sr, i); L[i] = l; R[i] = r; }
+      return b;
+    };
+    // Track 0: Lead arpeggio pulses active in [0.4..2.4s] and [4.4..6.4s] so BGM ducking is crystal clear
+    const arp = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+    tracks[0].synthBuf = mk(t => {
+      const ph = t % 4;
+      if (ph < 0.4 || ph > 2.4) return [0, 0];
+      const step = Math.floor((ph - 0.4) / 0.25);
+      const lt = (ph - 0.4) % 0.25;
+      const env = Math.exp(-lt * 10) * Math.min(1, lt * 120);
+      const f = arp[step % arp.length];
+      const s = (Math.sin(2*Math.PI*f*t) * 0.65 + Math.sin(2*Math.PI*f*2*t) * 0.22) * env * 0.62;
+      return [s * 0.95, s * 1.0];
+    });
+    // Track 1: Continuous warm BGM chord pad + gentle bass pulse
+    const chords = [[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66],[164.81,196,246.94]];
+    tracks[1].synthBuf = mk(t => {
+      const c = chords[Math.floor(t / 2) % 4];
+      const beat = t % 0.5;
+      const bassEnv = Math.exp(-beat * 5.5);
+      let l = Math.sin(2*Math.PI*(c[0]*0.5)*t) * bassEnv * 0.26;
+      let r = l;
+      c.forEach((f, k) => {
+        l += Math.sin(2*Math.PI*f*t + k*0.4) * 0.14;
+        r += Math.sin(2*Math.PI*(f*1.003)*t + k*0.7) * 0.14;
+      });
+      return [l * 0.85, r * 0.85];
+    });
+    // Track 2: Deterministic smooth pink-like wind/rain ambience
+    let b0=0, b1=0, b2=0, seed=1337;
+    tracks[2].synthBuf = mk(t => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      const w = (seed / 4294967296) * 2 - 1;
+      b0 = 0.99*b0 + w*0.04; b1 = 0.96*b1 + w*0.06; b2 = 0.85*b2 + w*0.08;
+      const swell = 0.65 + 0.35 * Math.sin(2*Math.PI*t/8);
+      const v = (b0 + b1 + b2) * 0.28 * swell;
+      return [v, v * 0.92 + (b1 - b2) * 0.08];
+    });
+    // Track 3: Periodic metallic chime + sub pulse accents at 0.2s, 3.8s, 6.8s
+    tracks[3].synthBuf = mk(t => {
+      let s = 0;
+      [0.2, 3.8, 6.8].forEach((hit, k) => {
+        const dt = t - hit;
+        if (dt >= 0 && dt < 0.9) {
+          const f = 980 + k * 240;
+          s += Math.sin(2*Math.PI*f*dt) * Math.exp(-dt*7) * 0.36;
+          s += Math.sin(2*Math.PI*(95 - dt*40)*dt) * Math.exp(-dt*10) * 0.4;
+        }
+      });
+      return [s * 0.85, s];
+    });
+  }
+
+  function effectiveGain(i) {
+    const anySolo = tracks.some(t => t.solo);
+    const t = tracks[i];
+    if (t.mute || (anySolo && !t.solo)) return 0;
+    return dbToLin(t.db);
+  }
+
+  function syncAudioParams() {
+    if (!nodes || !actx) return;
+    const now = actx.currentTime;
+    tracks.forEach((t, i) => {
+      nodes.gains[i].gain.setTargetAtTime(effectiveGain(i), now, 0.015);
+      nodes.panners[i].pan.setTargetAtTime(t.pan, now, 0.015);
+    });
+    nodes.master.gain.setTargetAtTime(dbToLin(masterDb), now, 0.015);
+  }
+
+  function stopPlayback() {
+    if (nodes) {
+      nodes.srcs.forEach(s => { try { s.stop(); } catch {} });
+      nodes = null;
+    }
+    playing = false;
+    duck.curGain = 1; duck.curGrDb = 0;
+    const btn = document.getElementById('playBtn');
+    btn.textContent = '▶ 开始试听循环'; btn.classList.remove('playing');
+  }
+
+  async function togglePlay() {
+    ensureCtx();
+    if (actx.state === 'suspended') await actx.resume();
+    if (playing) { stopPlayback(); return; }
+
+    const master = actx.createGain();
+    master.gain.value = dbToLin(masterDb);
+    const splitter = actx.createChannelSplitter(2);
+    const mAnL = actx.createAnalyser(), mAnR = actx.createAnalyser();
+    mAnL.fftSize = mAnR.fftSize = 512;
+    master.connect(actx.destination);
+    master.connect(splitter);
+    splitter.connect(mAnL, 0); splitter.connect(mAnR, 1);
+
+    const duckGain = actx.createGain();
+    duckGain.gain.value = 1;
+    const srcs = [], gains = [], panners = [], analysers = [];
+
+    tracks.forEach((t, i) => {
+      const src = actx.createBufferSource();
+      src.buffer = t.customBuf || t.synthBuf;
+      src.loop = true;
+      const g = actx.createGain(); g.gain.value = effectiveGain(i);
+      const p = actx.createStereoPanner(); p.pan.value = t.pan;
+      const an = actx.createAnalyser(); an.fftSize = 512;
+
+      src.connect(g); g.connect(p);
+      if (i === 1) { p.connect(duckGain); duckGain.connect(an); an.connect(master); }
+      else { p.connect(an); an.connect(master); }
+      src.start(0);
+      srcs.push(src); gains.push(g); panners.push(p); analysers.push(an);
+    });
+
+    nodes = {srcs, gains, panners, analysers, duckGain, master, mAnL, mAnR};
+    playing = true; lastFrame = performance.now();
+    const btn = document.getElementById('playBtn');
+    btn.textContent = '■ 停止试听'; btn.classList.add('playing');
+  }
+
+  const tmpBuf = new Float32Array(512);
+  function readRms(an) {
+    an.getFloatTimeDomainData(tmpBuf);
+    let sum = 0;
+    for (let i = 0; i < tmpBuf.length; i++) sum += tmpBuf[i] * tmpBuf[i];
+    return Math.sqrt(sum / tmpBuf.length);
+  }
+
+  function encodeWav(audioBuf) {
+    const ch = 2, len = audioBuf.length, sr = audioBuf.sampleRate;
+    const dataBytes = len * ch * 2;
+    const ab = new ArrayBuffer(44 + dataBytes);
+    const v = new DataView(ab);
+    const ws = (off, str) => { for (let i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i)); };
+    ws(0,'RIFF'); v.setUint32(4, 36 + dataBytes, true); ws(8,'WAVE'); ws(12,'fmt ');
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, ch, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * ch * 2, true);
+    v.setUint16(32, ch * 2, true); v.setUint16(34, 16, true);
+    ws(36,'data'); v.setUint32(40, dataBytes, true);
+    const L = audioBuf.getChannelData(0), R = audioBuf.getChannelData(1);
+    let pos = 44;
+    for (let i = 0; i < len; i++) {
+      const sl = Math.max(-1, Math.min(1, L[i]));
+      const srS = Math.max(-1, Math.min(1, R[i]));
+      v.setInt16(pos, sl < 0 ? sl * 32768 : sl * 32767, true); pos += 2;
+      v.setInt16(pos, srS < 0 ? srS * 32768 : srS * 32767, true); pos += 2;
+    }
+    return new Blob([ab], {type:'audio/wav'});
+  }
+
+  async function exportMixdown() {
+    ensureCtx();
+    const st = document.getElementById('statusMsg');
+    st.textContent = '正在使用 OfflineAudioContext 离线计算闪避包络并混音渲染 16-bit WAV…';
+    const sr = actx.sampleRate;
+    const maxDur = Math.min(90, Math.max(8, ...tracks.map(t => (t.customBuf || t.synthBuf).duration)));
+    const totalSamples = Math.floor(sr * maxDur);
+    const off = new OfflineAudioContext(2, totalSamples, sr);
+
+    const mGain = off.createGain(); mGain.gain.value = dbToLin(masterDb);
+    mGain.connect(off.destination);
+
+    const offDuck = off.createGain(); offDuck.gain.value = 1;
+    // Compute exact deterministic ducking curve from Track 0 buffer
+    const leadBuf = tracks[0].customBuf || tracks[0].synthBuf;
+    const leadEff = effectiveGain(0);
+    const leadCh = leadBuf.getChannelData(0);
+    const hop = Math.max(128, Math.floor(sr * 0.01));
+    let envGain = 1;
+    const redLin = dbToLin(duck.redDb);
+    const dt = hop / sr;
+    for (let s = 0; s < totalSamples; s += hop) {
+      let sq = 0;
+      for (let k = 0; k < hop; k++) {
+        const idx = (s + k) % leadBuf.length;
+        const val = leadCh[idx] * leadEff;
+        sq += val * val;
+      }
+      const rmsDb = linToDb(Math.sqrt(sq / hop));
+      const target = (duck.enabled && rmsDb > duck.thDb) ? redLin : 1;
+      const tau = target < envGain ? 0.025 : (duck.relMs / 1000);
+      envGain += (target - envGain) * (1 - Math.exp(-dt / Math.max(0.005, tau)));
+      offDuck.gain.setValueAtTime(envGain, s / sr);
+    }
+
+    tracks.forEach((t, i) => {
+      const src = off.createBufferSource();
+      src.buffer = t.customBuf || t.synthBuf;
+      src.loop = true;
+      const g = off.createGain(); g.gain.value = effectiveGain(i);
+      const p = off.createStereoPanner(); p.pan.value = t.pan;
+      src.connect(g); g.connect(p);
+      if (i === 1) { p.connect(offDuck); offDuck.connect(mGain); } else { p.connect(mGain); }
+      src.start(0); src.stop(maxDur);
+    });
+
+    const rendered = await off.startRendering();
+    const wav = encodeWav(rendered);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(wav);
+    a.download = `four_track_mix_${maxDur.toFixed(0)}s.wav`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    st.textContent = `混音导出完成：${(wav.size/1024).toFixed(1)} KB（16-bit PCM Stereo，${sr}Hz，${maxDur.toFixed(1)}s）`;
+  }
+
+  function renderTracksUI() {
+    const box = document.getElementById('tracksBox');
+    box.innerHTML = '';
+    tracks.forEach((t, i) => {
+      const el = document.createElement('div');
+      el.className = 'trk';
+      el.innerHTML = `
+        <div class="t-head">
+          <span class="t-name">${t.name}</span>
+          <span class="t-tag" style="background:${t.color}26;color:${t.color};border:1px solid ${t.color}66">${t.tag}</span>
+        </div>
+        <div class="t-src" id="srcLbl${i}">${t.customName || t.srcLabel}</div>
+        <div>
+          <div class="lrow"><span>推子电平</span><span class="val" id="dbV${i}">${t.db.toFixed(1)} dB</span></div>
+          <input type="range" min="-48" max="6" step="0.5" value="${t.db}" data-db="${i}">
+        </div>
+        <div>
+          <div class="lrow"><span>声像 Pan</span><span class="val" id="panV${i}">C</span></div>
+          <input type="range" min="-1" max="1" step="0.05" value="${t.pan}" data-pan="${i}">
+        </div>
+        <div class="ms">
+          <button class="btn b-m" data-m="${i}" type="button">Mute</button>
+          <button class="btn b-s" data-s="${i}" type="button">Solo</button>
+        </div>
+        <div class="up-row">
+          <label class="btn">上传音频<input type="file" accept="audio/*" data-f="${i}" hidden></label>
+          <button class="btn" data-rst="${i}" type="button">重置合成</button>
+        </div>`;
+      box.appendChild(el);
+    });
+
+    box.querySelectorAll('[data-db]').forEach(inp => inp.addEventListener('input', e => {
+      const i = Number(e.target.dataset.db);
+      tracks[i].db = Number(e.target.value);
+      document.getElementById('dbV' + i).textContent = tracks[i].db <= -47.9 ? '-∞ dB' : tracks[i].db.toFixed(1) + ' dB';
+      syncAudioParams();
+    }));
+    box.querySelectorAll('[data-pan]').forEach(inp => inp.addEventListener('input', e => {
+      const i = Number(e.target.dataset.pan);
+      tracks[i].pan = Number(e.target.value);
+      const v = tracks[i].pan;
+      document.getElementById('panV' + i).textContent = Math.abs(v) < 0.04 ? 'C' : (v < 0 ? 'L' + Math.round(-v*100) : 'R' + Math.round(v*100));
+      syncAudioParams();
+    }));
+    box.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
+      const i = Number(b.dataset.m); tracks[i].mute = !tracks[i].mute;
+      b.classList.toggle('on', tracks[i].mute); syncAudioParams();
+    }));
+    box.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => {
+      const i = Number(b.dataset.s); tracks[i].solo = !tracks[i].solo;
+      b.classList.toggle('on', tracks[i].solo); syncAudioParams();
+    }));
+    box.querySelectorAll('[data-f]').forEach(inp => inp.addEventListener('change', async e => {
+      const i = Number(e.target.dataset.f), f = e.target.files[0]; if (!f) return;
+      ensureCtx();
+      try {
+        const ab = await f.arrayBuffer();
+        tracks[i].customBuf = await actx.decodeAudioData(ab);
+        tracks[i].customName = `本地：${f.name} (${tracks[i].customBuf.duration.toFixed(1)}s)`;
+        document.getElementById('srcLbl' + i).textContent = tracks[i].customName;
+        if (playing) { stopPlayback(); togglePlay(); }
+      } catch {
+        document.getElementById('statusMsg').textContent = `音频解码失败：${f.name}`;
+      }
+    }));
+    box.querySelectorAll('[data-rst]').forEach(b => b.addEventListener('click', () => {
+      const i = Number(b.dataset.rst); tracks[i].customBuf = null; tracks[i].customName = '';
+      document.getElementById('srcLbl' + i).textContent = tracks[i].srcLabel;
+      if (playing) { stopPlayback(); togglePlay(); }
+    }));
+  }
+
+  const vu = document.getElementById('vuCanvas');
+  const vctx = vu.getContext('2d');
+  const LABELS = ['T1 主控','T2 BGM','T3 氛围','T4 音效','Master L','Master R'];
+  const COLORS = ['#38bdf8','#a78bfa','#34d399','#f59e0b','#22d3ee','#22d3ee'];
+
+  function tick(now) {
+    const dt = Math.min(0.1, (now - lastFrame) / 1000 || 0.016);
+    lastFrame = now;
+    if (playing && nodes) {
+      const raw = [...nodes.analysers.map(readRms), readRms(nodes.mAnL), readRms(nodes.mAnR)];
+      const leadDb = linToDb(raw[0]);
+      const target = (duck.enabled && leadDb > duck.thDb) ? dbToLin(duck.redDb) : 1;
+      const tau = target < duck.curGain ? 0.025 : (duck.relMs / 1000);
+      duck.curGain += (target - duck.curGain) * (1 - Math.exp(-dt / Math.max(0.005, tau)));
+      duck.curGrDb = linToDb(duck.curGain);
+      nodes.duckGain.gain.setTargetAtTime(duck.curGain, actx.currentTime, 0.012);
+      raw.forEach((v, i) => {
+        const norm = Math.max(0, Math.min(1, (linToDb(v) + 48) / 48));
+        meter.lvl[i] = norm;
+        meter.peak[i] = Math.max(norm, meter.peak[i] - dt * 0.45);
+      });
+    } else {
+      for (let i = 0; i < 6; i++) { meter.lvl[i] *= 0.85; meter.peak[i] *= 0.92; }
+    }
+    document.getElementById('grPill').textContent = `闪避衰减 GR: ${duck.curGrDb.toFixed(1)} dB`;
+    drawVU();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function drawVU() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.max(260, vu.clientWidth), H = vu.clientHeight || 230;
+    vu.width = Math.round(W * dpr); vu.height = Math.round(H * dpr);
+    vctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    vctx.clearRect(0, 0, W, H);
+
+    const padL = 36, padR = 64, padT = 16, padB = 28;
+    const mh = H - padT - padB;
+    [0, -6, -12, -24, -36, -48].forEach(db => {
+      const y = padT + mh * (1 - (db + 48) / 48);
+      vctx.strokeStyle = 'rgba(255,255,255,0.08)'; vctx.beginPath();
+      vctx.moveTo(padL, y); vctx.lineTo(W - padR, y); vctx.stroke();
+      vctx.fillStyle = '#64748b'; vctx.font = '600 10px -apple-system,sans-serif';
+      vctx.textAlign = 'right'; vctx.textBaseline = 'middle';
+      vctx.fillText(db + '', padL - 6, y);
+    });
+
+    const cols = 6, cw = (W - padL - padR) / cols, bw = Math.min(34, cw * 0.56);
+    for (let i = 0; i < cols; i++) {
+      const x = padL + i * cw + (cw - bw) / 2;
+      vctx.fillStyle = 'rgba(255,255,255,0.06)';
+      vctx.beginPath(); vctx.roundRect(x, padT, bw, mh, 5); vctx.fill();
+      const lh = mh * meter.lvl[i];
+      if (lh > 1) {
+        const g = vctx.createLinearGradient(0, padT + mh, 0, padT);
+        g.addColorStop(0, '#10b981'); g.addColorStop(0.72, COLORS[i]); g.addColorStop(0.92, '#f59e0b'); g.addColorStop(1, '#f43f5e');
+        vctx.fillStyle = g;
+        vctx.beginPath(); vctx.roundRect(x, padT + mh - lh, bw, lh, 4); vctx.fill();
+      }
+      const py = padT + mh * (1 - meter.peak[i]);
+      vctx.fillStyle = '#f8fafc'; vctx.fillRect(x, Math.min(padT + mh - 2, py), bw, 2.5);
+      vctx.fillStyle = '#cbd5e1'; vctx.font = '600 10.5px -apple-system,sans-serif';
+      vctx.textAlign = 'center'; vctx.fillText(LABELS[i], x + bw / 2, H - 10);
+    }
+
+    // Ducking GR bar on right
+    const gx = W - 44, gw = 22;
+    vctx.fillStyle = 'rgba(245,158,11,0.12)';
+    vctx.beginPath(); vctx.roundRect(gx, padT, gw, mh, 5); vctx.fill();
+    const grNorm = Math.min(1, Math.abs(duck.curGrDb) / 28);
+    if (grNorm > 0.01) {
+      vctx.fillStyle = '#f59e0b';
+      vctx.beginPath(); vctx.roundRect(gx, padT, gw, mh * grNorm, 4); vctx.fill();
+    }
+    vctx.fillStyle = '#fde68a'; vctx.font = '700 10px -apple-system,sans-serif';
+    vctx.textAlign = 'center'; vctx.fillText('GR', gx + gw / 2, H - 10);
+  }
+
+  document.getElementById('playBtn').addEventListener('click', togglePlay);
+  document.getElementById('exportBtn').addEventListener('click', exportMixdown);
+  document.getElementById('duckToggle').addEventListener('click', e => {
+    duck.enabled = !duck.enabled;
+    e.target.classList.toggle('active', duck.enabled);
+    e.target.textContent = duck.enabled ? '自动闪避：开启' : '自动闪避：关闭';
+  });
+  document.getElementById('duckTh').addEventListener('input', e => { duck.thDb = Number(e.target.value); document.getElementById('thVal').textContent = duck.thDb + ' dB'; });
+  document.getElementById('duckRd').addEventListener('input', e => { duck.redDb = Number(e.target.value); document.getElementById('rdVal').textContent = duck.redDb + ' dB'; });
+  document.getElementById('duckRl').addEventListener('input', e => { duck.relMs = Number(e.target.value); document.getElementById('rlVal').textContent = duck.relMs + ' ms'; });
+  document.getElementById('mstGain').addEventListener('input', e => { masterDb = Number(e.target.value); document.getElementById('mstVal').textContent = masterDb.toFixed(1) + ' dB'; syncAudioParams(); });
+
+  renderTracksUI();
+  rafId = requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

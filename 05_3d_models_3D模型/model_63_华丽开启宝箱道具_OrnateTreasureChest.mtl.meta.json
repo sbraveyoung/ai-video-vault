@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "model_63_mtl",
+  "file_name": "model_63_华丽开启宝箱道具_OrnateTreasureChest.mtl",
+  "relative_path": "05_3d_models_3D模型/model_63_华丽开启宝箱道具_OrnateTreasureChest.mtl",
+  "category": "05_3d_models_3D模型",
+  "subcategory": "wavefront_mtl_material",
+  "asset_type": "model_3d_mtl",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "Wavefront MTL 材质定义文件「华丽开启宝箱道具」（隶属主包 model_63_华丽开启宝箱道具_OrnateTreasureChest.glb），内含 1 个材质槽（漫反射主色 #E0D9CC），供同目录 OBJ 网格加载。",
+  "summary_en": "Wavefront MTL material library for 'Ornate Treasure Chest' (1 materials; paired with model_63_华丽开启宝箱道具_OrnateTreasureChest.obj and primary GLB 05_3d_models_3D模型/model_63_华丽开启宝箱道具_OrnateTreasureChest.glb).",
+  "ai_director_notes_zh": "作为 model_63_华丽开启宝箱道具_OrnateTreasureChest.obj 的配套材质说明文件，须与 OBJ 保持同级相对路径；若只需单文件即插即用请直接使用 05_3d_models_3D模型/model_63_华丽开启宝箱道具_OrnateTreasureChest.glb。",
+  "when_to_use_zh": "导入 model_63_华丽开启宝箱道具_OrnateTreasureChest.obj 到 Blender/C4D/Maya 时自动随同加载以还原「华丽开启宝箱道具」表面配色与高光参数。",
+  "avoid_when_zh": "不可独立渲染，也不应重命名（需与 OBJ 内 mtllib 字段严格一致）。",
+  "avoid_tags": [],
+  "narrative_role": "3d_material_companion",
+  "mood_tags": ["通用百搭", "节奏流畅", "影视质感", "专业制作"],
+  "scene_tags": ["通用短视频", "转场衔接", "画面氛围增强"],
+  "genre_fit": ["wechat_mid_16x9", "short_drama_9x16", "universal_overlay_1x1"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "3d_scene_import",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i base.mp4 -c:v libvpx-vp9 -i \"13_3d_turntables_3D模型动态旋转视频/turn_31_华丽开启宝箱360旋转_1080x1080_透明通道.webm\" -filter_complex \"[1:v]scale=540:540[p];[0:v][p]overlay=(W-w)/2:(H-h)/2:shortest=1:format=auto[v]\" -map \"[v]\" -c:v libx264 -pix_fmt yuv420p out_3d_prop.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 133,
+    "primary_bundle_glb": "05_3d_models_3D模型/model_63_华丽开启宝箱道具_OrnateTreasureChest.glb",
+    "mtl_material_count": 1,
+    "mtl_material_names": ["model_63_华丽开启宝箱道具_OrnateTreasureChest_mat"],
+    "mtl_diffuse_hex_colors": ["#E0D9CC"],
+    "vertex_count": 2284,
+    "triangle_count": 2336,
+    "mesh_count": 1,
+    "material_count": 1,
+    "bbox_min": [-0.72, -0.57, -0.7107],
+    "bbox_max": [0.72, 1.0526, 0.505],
+    "companion_files": {
+      "glb": "05_3d_models_3D模型/model_63_华丽开启宝箱道具_OrnateTreasureChest.glb",
+      "obj": "05_3d_models_3D模型/model_63_华丽开启宝箱道具_OrnateTreasureChest.obj",
+      "mtl": "05_3d_models_3D模型/model_63_华丽开启宝箱道具_OrnateTreasureChest.mtl",
+      "preview_png": "05_3d_models_3D模型/model_63_华丽开启宝箱道具_OrnateTreasureChest_preview.png",
+      "turntable_mp4": "13_3d_turntables_3D模型动态旋转视频/turn_31_华丽开启宝箱360旋转_1080x1080.mp4",
+      "turntable_webm": "13_3d_turntables_3D模型动态旋转视频/turn_31_华丽开启宝箱360旋转_1080x1080_透明通道.webm"
+    }
+  }
+}

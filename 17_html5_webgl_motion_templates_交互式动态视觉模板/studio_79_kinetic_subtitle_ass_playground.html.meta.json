@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_79",
+  "file_name": "studio_79_kinetic_subtitle_ass_playground.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_79_kinetic_subtitle_ass_playground.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D 交互式视觉工作室《Studio 79 · 动效花字与 .ass 字幕演练台 · Kinetic ASS Playground》：中英文动效花字字幕（Pop/打字机/卡拉OK/故障）实时演练台，导出标准 .ass 字幕文件与透明底 WebM/PNG。",
+  "summary_en": "Zero-CDN offline Canvas 2D interactive studio (Studio 79 · 动效花字与 .ass 字幕演练台 · Kinetic ASS Playground): Live kinetic Chinese/English subtitle animation playground (pop/typewriter/karaoke/glitch) exporting valid .ass blocks, WebM and PNG.",
+  "ai_director_notes_zh": "内置 11 个调参控件与 8 个操作按钮（如：抖音黄白爆款, 古风鎏金宋体, 赛博青紫故障, 透明底: 关, 录制 WebM, 导出 PNG），支持 ASS Subtitle (.ass), WebM Video (MediaRecorder), PNG Snapshot, Alpha / Transparent Background。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 79 · 动效花字与 .ass 字幕演练台 · Kinetic ASS Playground」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["高能吸睛", "交互实时渲染", "零CDN离线"],
+  "scene_tags": ["动效花字", "字幕样式", "口播包装"],
+  "genre_fit": ["抖音短视频", "微信视频号", "知识中视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_79_kinetic_subtitle_ass_playground.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 11697,
+    "line_count": 222,
+    "html_title": "Studio 79 · 动效花字与 .ass 字幕演练台 · Kinetic ASS Playground",
+    "render_engine": "Canvas 2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 11,
+    "button_count": 8,
+    "sample_buttons": ["抖音黄白爆款", "古风鎏金宋体", "赛博青紫故障", "透明底: 关", "录制 WebM", "导出 PNG", "导出 .ass 字幕", "复制 ASS"],
+    "export_capabilities": ["ASS Subtitle (.ass)", "WebM Video (MediaRecorder)", "PNG Snapshot", "Alpha / Transparent Background"]
+  }
+}

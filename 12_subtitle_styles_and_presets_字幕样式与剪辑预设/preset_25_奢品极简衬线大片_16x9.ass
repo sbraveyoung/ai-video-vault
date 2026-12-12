@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 奢品极简衬线大片字幕（16:9 横屏）
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Songti SC,52,&H00D5E6EF,&H006AAFD4,&H000B0F12,&H990B0F12,0,0,0,0,100,100,8,0,1,2,3,2,120,120,96,1
+Style: Sub,Songti SC,34,&H006AAFD4,&H00D5E6EF,&H000B0F12,&H990B0F12,0,0,0,0,100,100,7,0,1,2,3,2,120,120,96,1
+Style: Accent,Songti SC,56,&H006AAFD4,&H00D5E6EF,&H000B0F12,&H990B0F12,-1,0,0,0,100,100,9,0,1,2,3,2,120,120,96,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:03.20,Accent,,0,0,0,,{\fad(280,260)\fsp16\t(0,380,\fsp8)}ATELIER EDITION · 鎏光之境
+Dialogue: 0,0:00:03.50,0:00:06.60,Main,,0,0,0,,{\fad(260,240)\fsp14\t(0,340,\fsp8)}克制的建筑尺度，留给光影自由呼吸
+Dialogue: 0,0:00:06.90,0:00:09.90,Sub,,0,0,0,,{\fad(260,240)\fsp12\t(0,320,\fsp6)}CRAFTED IN SILENCE  ·  TIMELESS PROPORTION
+Dialogue: 0,0:00:10.20,0:00:13.10,Main,,0,0,0,,{\fad(260,240)\fsp14\t(0,340,\fsp8)}每一处温润材质，皆经时光反复打磨
+Dialogue: 0,0:00:13.35,0:00:15.00,Accent,,0,0,0,,{\fad(240,280)\fsp14\t(0,300,\fsp9)}PURE FORM · 2026 COLLECTION

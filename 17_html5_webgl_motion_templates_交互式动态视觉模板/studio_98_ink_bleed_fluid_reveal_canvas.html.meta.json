@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_98",
+  "file_name": "studio_98_ink_bleed_fluid_reveal_canvas.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_98_ink_bleed_fluid_reveal_canvas.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 交互式视觉工作室《Studio 98 · 水墨晕染与洒金宣纸流体揭示模拟器 · Ink Bleed Reveal》：程序化东方水墨毛细晕染与洒金宣纸流体揭示模拟器，支持点击落墨、宣纸浓墨洒金/纯黑白 Luma Matte 遮罩/黑底鎏金三模式，导出高质感国风转场 WebM/PNG。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 98 · 水墨晕染与洒金宣纸流体揭示模拟器 · Ink Bleed Reveal): Real-time procedural East Asian ink-wash capillary diffusion and gold-leaf Xuan paper reveal simulator supporting stylized paper, pure grayscale luma-matte and black-gold screen WebM/PNG exports.",
+  "ai_director_notes_zh": "内置 8 个调参控件与 6 个操作按钮（如：古韵洒金宣纸, 纯黑白 Luma Matte, 黑底金箔晕染, 重新落墨, 导出 PNG, 录制晕染 WebM），支持 Ink Reveal / Luma Matte WebM, PNG Snapshot。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 98 · 水墨晕染与洒金宣纸流体揭示模拟器 · Ink Bleed Reveal」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["东方意境", "水墨流韵", "零CDN离线"],
+  "scene_tags": ["水墨转场", "国风揭示遮罩", "洒金宣纸"],
+  "genre_fit": ["国风短片", "文化纪录片", "品牌TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_98_ink_bleed_fluid_reveal_canvas.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 10341,
+    "line_count": 227,
+    "html_title": "Studio 98 · 水墨晕染与洒金宣纸流体揭示模拟器 · Ink Bleed Reveal",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 6,
+    "sample_buttons": ["古韵洒金宣纸", "纯黑白 Luma Matte", "黑底金箔晕染", "重新落墨", "导出 PNG", "录制晕染 WebM"],
+    "export_capabilities": ["Ink Reveal / Luma Matte WebM", "PNG Snapshot"]
+  }
+}

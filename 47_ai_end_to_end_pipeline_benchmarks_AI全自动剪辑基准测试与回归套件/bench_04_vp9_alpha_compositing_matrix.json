@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "bench_id": "bench_04_vp9_alpha_compositing_matrix",
+  "title_zh": "VP9 真透明 Alpha 合成矩阵",
+  "title_en": "VP9 Alpha Compositing Matrix",
+  "suite": "alpha_compositing",
+  "description_zh": "所有 .webm 透明素材必须在 -i 前加 -c:v libvpx-vp9 解码为 yuva420p，再以 overlay 合成；禁止默认 vp9 解码器丢失 Alpha。",
+  "runner": {
+    "regression_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --quick",
+    "full_cli": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --full --json"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "rules": {
+    "decoder_flag_before_input": "-c:v libvpx-vp9",
+    "expected_decoded_pix_fmt": "yuva420p",
+    "compositing_mode": "alpha_over"
+  },
+  "matrix": [
+    {
+      "case_id": "alpha_01",
+      "asset": "22_infographic_and_data_videos_数据图表与科普动效视频/info_57_透明KPI环形进度甜甜圈_AlphaKpiDonutRing_9x16_4s.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '22_infographic_and_data_videos_数据图表与科普动效视频/info_57_透明KPI环形进度甜甜圈_AlphaKpiDonutRing_9x16_4s.webm' -frames:v 1 -vf showinfo -f null -"
+    },
+    {
+      "case_id": "alpha_02",
+      "asset": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_13_柔焦竹叶微风摆动前景_SwayingBambooLeavesAlpha_9x16_4s.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_13_柔焦竹叶微风摆动前景_SwayingBambooLeavesAlpha_9x16_4s.webm' -frames:v 1 -vf showinfo -f null -"
+    },
+    {
+      "case_id": "alpha_03",
+      "asset": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_05_竖屏右上角流光画中画框_VertPIPTopRightGlow_9x16_4s.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_05_竖屏右上角流光画中画框_VertPIPTopRightGlow_9x16_4s.webm' -frames:v 1 -vf showinfo -f null -"
+    },
+    {
+      "case_id": "alpha_04",
+      "asset": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_17_横屏右下角流光画中画框_HorizPIPBottomRight_16x9_4s.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板/rig_17_横屏右下角流光画中画框_HorizPIPBottomRight_16x9_4s.webm' -frames:v 1 -vf showinfo -f null -"
+    },
+    {
+      "case_id": "alpha_05",
+      "asset": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_01_暗夜磨砂玻璃章节开场卡_DarkGlassChapter_9x16_4s.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_01_暗夜磨砂玻璃章节开场卡_DarkGlassChapter_9x16_4s.webm' -frames:v 1 -vf showinfo -f null -"
+    },
+    {
+      "case_id": "alpha_06",
+      "asset": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_alpha_01_霓虹321圆形倒计时环_NeonCountdown321_9x16.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_alpha_01_霓虹321圆形倒计时环_NeonCountdown321_9x16.webm' -frames:v 1 -vf showinfo -f null -"
+    },
+    {
+      "case_id": "alpha_07",
+      "asset": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_11_动态横向章节进度条_DynamicChapterProgressBar_9x16.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_11_动态横向章节进度条_DynamicChapterProgressBar_9x16.webm' -frames:v 1 -vf showinfo -f null -"
+    },
+    {
+      "case_id": "alpha_08",
+      "asset": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_13_黑色纪录片石板竖标_NoirDocSlateStrip_9x16.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_13_黑色纪录片石板竖标_NoirDocSlateStrip_9x16.webm' -frames:v 1 -vf showinfo -f null -"
+    },
+    {
+      "case_id": "alpha_09",
+      "asset": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_14_黑色纪录片石板竖标_NoirDocSlateStrip_16x9.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_14_黑色纪录片石板竖标_NoirDocSlateStrip_16x9.webm' -frames:v 1 -vf showinfo -f null -"
+    },
+    {
+      "case_id": "alpha_10",
+      "asset": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_01_中式雕花宫门对开_ChinesePalaceDoors_9x16.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_01_中式雕花宫门对开_ChinesePalaceDoors_9x16.webm' -frames:v 1 -vf showinfo -f null -"
+    },
+    {
+      "case_id": "alpha_11",
+      "asset": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_20_复古35mm黑底胶片片头条_Vintage35mmFilmLeader_16x9.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_20_复古35mm黑底胶片片头条_Vintage35mmFilmLeader_16x9.webm' -frames:v 1 -vf showinfo -f null -"
+    },
+    {
+      "case_id": "alpha_12",
+      "asset": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_09_赛博全息信息面板展开_CyberHologramUnfold_9x16.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_09_赛博全息信息面板展开_CyberHologramUnfold_9x16.webm' -frames:v 1 -vf showinfo -f null -"
+    },
+    {
+      "case_id": "alpha_13",
+      "asset": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_10_赛博全息信息面板展开_CyberHologramUnfold_16x9.webm",
+      "probe_cmd": "/opt/homebrew/bin/ffmpeg -c:v libvpx-vp9 -i '46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_10_赛博全息信息面板展开_CyberHologramUnfold_16x9.webm' -frames:v 1 -vf showinfo -f null -"
+    }
+  ],
+  "asset_refs_verified_on_disk": 13
+}

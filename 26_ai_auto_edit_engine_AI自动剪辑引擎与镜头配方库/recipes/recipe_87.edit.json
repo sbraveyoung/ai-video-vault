@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_87_northern_snow_era_memory_9x16",
+  "title_zh": "北国雪夜年代记忆（9:16）",
+  "title_en": "Northern Snow Night Era Memory (9:16)",
+  "genre": "nostalgia_drama_9x16",
+  "description_zh": "Wave 8 百配方里程碑全链路配方「北国雪夜年代记忆（9:16）」（9:16，约 14.23s），联动 16 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、四轨分轨配乐、道具拟音与频道听觉锤。",
+  "description_en": "Wave 8 100-recipe milestone showcase 'Northern Snow Night Era Memory (9:16)' (9:16, ~14.23s) combining period/modern sets, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, glassmorphic caption boxes, 4-stem scores, prop foley and sonic logos.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_117_冬雪站台冷冽冰蓝调_SnowyWinterPlatformIce.cube",
+    "intensity": 0.55
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_05_snowy_northern_cabin_9x16_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_13_建筑木纹百叶窗开合_WoodenSlattedBlinds_9x16.webm",
+        "micro_xfade": 0.12,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_03_1980s_sunlit_brick_courtyard_9x16.png",
+      "duration": 3.0,
+      "ken_burns": "pan_up",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_27_斜向百叶窗叶片扫过遮罩_DiagonalBlindsLouverSweep_9x16_4s.mp4",
+        "duration": 0.9
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_02_1980s_sunlit_brick_courtyard_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_35_暖烛余烬柔光微风转场套件_CandleEmberSoftBloom_9x16_60fps.mp4",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_172_深夜大雪火车站台空镜_9x16_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_01_暗夜磨砂玻璃章节开场卡_DarkGlassChapter_9x16_4s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_01_极简白金双栏字幕条_EditorialWhiteGold_9x16.webm",
+      "mode": "auto",
+      "start": 0.4,
+      "end": 4.4,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_01_暗夜磨砂玻璃金句卡片_FrostedDarkGlassQuote_9x16.png",
+      "mode": "auto",
+      "start": 7.2,
+      "end": 10.4,
+      "opacity": 0.92
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_37_冬霜暗松针边角虚化前景_DarkPineFrostEdge_9x16.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.23,
+      "opacity": 0.8,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_13_超8毫米放映机尘埃划痕_Super8DustScratches_9x16_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.23,
+      "opacity": 0.22,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 3.5,
+          "end": 7.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_19_snowy_train_platform_night_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 14.23
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_04_emotional_piano_strings_75bpm_C_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 14.23
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_52_初冬新雪嘎吱踩踏_FootstepsFreshWinterSnow.wav",
+        "at": 3.4,
+        "align_peak": false,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_60_寒风呼啸掠过木檐_WindHowlingGustWoodenEaves.wav",
+        "at": 6.6,
+        "align_peak": false,
+        "gain_db": -10.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_35_金属水壶哨音微升_MetalKettleWhistleRise.wav",
+        "at": 9.6,
+        "align_peak": false,
+        "gain_db": -10.0
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_18_暮色大提琴暖垫苦甜尾声_TwilightCelloPadBittersweetCoda.wav",
+        "at": 12.93,
+        "align_peak": true,
+        "gain_db": -7.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_06_治愈系奶油柔和微阴影_9x16.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 3.48,
+        "style": "Main",
+        "text": "北国雪夜 · 木屋灯暖"
+      },
+      {
+        "start": 3.83,
+        "end": 6.92,
+        "style": "Main",
+        "text": "八十年代 · 红砖小院"
+      },
+      {
+        "start": 7.27,
+        "end": 10.35,
+        "style": "Main",
+        "text": "阳光照进旧时光"
+      },
+      {
+        "start": 10.7,
+        "end": 13.78,
+        "style": "Main",
+        "text": "站台大雪 · 归人未远"
+      }
+    ]
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "last_node_id": 15,
+  "last_link_id": 17,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [40, 130],
+      "size": [350, 210],
+      "title": "加载 19_ 俯拍影棚台面底板 (Carrara Marble)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_02_卡拉拉白玉大理石美妆台面_CarraraMarbleCounter_16x9.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1, 2, 3], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 410],
+      "size": [340, 82],
+      "title": "加载 FLUX.1-dev Q4_K_S GGUF (Apple Silicon MPS)",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["flux1-dev-Q4_K_S.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [4], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "DualCLIPLoader",
+      "pos": [40, 520],
+      "size": [340, 120],
+      "title": "双编码器 CLIP-L + T5-XXL Q5 (MPS 统一内存)",
+      "properties": {"Node name for S&R": "DualCLIPLoader"},
+      "widgets_values": ["clip_l.safetensors", "t5xxl_fp8_e4m3fn.safetensors", "flux", "default"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [5, 6], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [40, 670],
+      "size": [340, 68],
+      "title": "加载 FLUX 16通道 VAE (ae.safetensors)",
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["ae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [7, 8], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [440, 410],
+      "size": [370, 130],
+      "title": "正向提示词：阳光窗影水波焦散与香槟镜面高光 (零人物)",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 5}],
+      "widgets_values": ["overhead 90-degree flat-lay studio Carrara marble tabletop bathed in crisp morning window sunlight, delicate glass-refraction water caustic light patterns, soft diagonal window blind shadow falloff, crisp micro-specular mineral reflections, luxury commercial product backdrop, empty clean center surface, no people, no hands, no text, 8k photographic"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [440, 570],
+      "size": [370, 96],
+      "title": "负向提示词 (严格排除人物/手指/水印)",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 6}],
+      "widgets_values": ["human, hands, fingers, face, silhouette, cartoon, mascot, animal, text, watermark, logo, cluttered objects, distorted perspective"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "FluxGuidance",
+      "pos": [850, 410],
+      "size": [230, 68],
+      "title": "FLUX 引导系数 (guidance=3.0 保材质真实)",
+      "properties": {"Node name for S&R": "FluxGuidance"},
+      "inputs": [{"name": "conditioning", "type": "CONDITIONING", "link": 9}],
+      "widgets_values": [3.0],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "VAEEncodeTiled",
+      "pos": [440, 150],
+      "size": [270, 106],
+      "title": "分块 VAE 编码俯拍台面 (tile=512 防 MPS 爆内存)",
+      "properties": {"Node name for S&R": "VAEEncodeTiled"},
+      "inputs": [
+        {"name": "pixels", "type": "IMAGE", "link": 1},
+        {"name": "vae", "type": "VAE", "link": 7}
+      ],
+      "widgets_values": [512, 64],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "KSampler",
+      "pos": [1130, 360],
+      "size": [310, 260],
+      "title": "低去噪焦散光学重绘 (denoise=0.24 保原台面纹理)",
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 4},
+        {"name": "positive", "type": "CONDITIONING", "link": 11},
+        {"name": "negative", "type": "CONDITIONING", "link": 10},
+        {"name": "latent_image", "type": "LATENT", "link": 12}
+      ],
+      "widgets_values": [40192026, "fixed", 16, 1.0, "euler", "simple", 0.24],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "VAEDecodeTiled",
+      "pos": [1490, 360],
+      "size": [270, 106],
+      "title": "分块 VAE 解码焦散光照底板 (tile=512)",
+      "properties": {"Node name for S&R": "VAEDecodeTiled"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 13},
+        {"name": "vae", "type": "VAE", "link": 8}
+      ],
+      "widgets_values": [512, 64],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "ImageLuminanceThreshold",
+      "pos": [1490, 140],
+      "size": [270, 98],
+      "title": "提取焦散折射高光纹 (>0.82)",
+      "properties": {"Node name for S&R": "ImageLuminanceThreshold"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 14}],
+      "widgets_values": [0.82, 0.08],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "ImageBlend",
+      "pos": [1820, 150],
+      "size": [270, 106],
+      "title": "与原俯拍石纹安全融合 (Screen 0.35 保留石纹)",
+      "properties": {"Node name for S&R": "ImageBlend"},
+      "inputs": [
+        {"name": "image1", "type": "IMAGE", "link": 2},
+        {"name": "image2", "type": "IMAGE", "link": 15}
+      ],
+      "widgets_values": [0.35, "screen"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [16, 17], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "SaveImage",
+      "pos": [2140, 120],
+      "size": [310, 250],
+      "title": "导出焦散镜面高光俯拍台面底板",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 16}],
+      "widgets_values": ["mac_mps_19_overhead_flatlay_caustic"]
+    },
+    {
+      "id": 14,
+      "type": "PreviewImage",
+      "pos": [2140, 400],
+      "size": [290, 200],
+      "title": "产品中央落位区光照均匀度预览",
+      "properties": {"Node name for S&R": "PreviewImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 17}]
+    },
+    {
+      "id": 15,
+      "type": "PreviewImage",
+      "pos": [760, 120],
+      "size": [260, 180],
+      "title": "原始大理石底板比对窗",
+      "properties": {"Node name for S&R": "PreviewImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 3}]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 8, 0, "IMAGE"],
+    [2, 1, 0, 12, 0, "IMAGE"],
+    [3, 1, 0, 15, 0, "IMAGE"],
+    [4, 2, 0, 9, 0, "MODEL"],
+    [5, 3, 0, 5, 0, "CLIP"],
+    [6, 3, 0, 6, 0, "CLIP"],
+    [7, 4, 0, 8, 1, "VAE"],
+    [8, 4, 0, 10, 1, "VAE"],
+    [9, 5, 0, 7, 0, "CONDITIONING"],
+    [10, 6, 0, 9, 2, "CONDITIONING"],
+    [11, 7, 0, 9, 1, "CONDITIONING"],
+    [12, 8, 0, 9, 3, "LATENT"],
+    [13, 9, 0, 10, 0, "LATENT"],
+    [14, 10, 0, 11, 0, "IMAGE"],
+    [15, 11, 0, 12, 1, "IMAGE"],
+    [16, 12, 0, 13, 0, "IMAGE"],
+    [17, 12, 0, 14, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_40 Mac MPS 19_ 影棚俯拍台面光学焦散与镜面高光重绘工作流 (GGUF Q4 + Tiled VAE)",
+      "bounding": [20, 20, 2450, 730],
+      "color": "#5e503f"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Apple Silicon MPS GGUF workflow enhancing category 19_ overhead studio flat-lay plates with crisp window caustics and softbox specular shading at low denoise (0.24) using VAEEncodeTiled/VAEDecodeTiled to stay under unified memory limits."
+  },
+  "version": 0.4
+}

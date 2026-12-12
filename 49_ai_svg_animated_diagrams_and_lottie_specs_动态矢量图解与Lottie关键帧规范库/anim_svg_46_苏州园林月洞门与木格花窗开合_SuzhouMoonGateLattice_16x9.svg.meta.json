@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_46_suzhoumoongatelattice_16x9",
+  "file_name": "anim_svg_46_苏州园林月洞门与木格花窗开合_SuzhouMoonGateLattice_16x9.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_46_苏州园林月洞门与木格花窗开合_SuzhouMoonGateLattice_16x9.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「苏州园林月洞门与木格花窗开合」（16:9 横屏，viewBox `0 0 1920 1080`），含 16 个原生 SMIL 动画节点与 36 个矢量图元。横屏古典长廊粉墙黛瓦月洞门与双八角花窗图解：中部月洞门双扇木格花窗左右滑开，两侧八角窗格同步微旋，呈现借景框景的江南园林空间层次。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Traditional Suzhou Moon-Gate and Sliding Timber Lattice Reveal' (16:9, viewBox '0 0 1920 1080', 16 SMIL animation elements, 36 vector primitives). Widescreen Jiangnan veranda elevation: central moon-gate with sliding walnut lattice doors flanked by octagonal courtyard windows revealing nested arches and concentric pool ripples.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1920 1080`，16 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 16:9 主轨。",
+  "when_to_use_zh": "用于横屏古典建筑专题纪录片、东方美学品牌片、文化类节目片头与转场包装。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "animated_architecture_reveal",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "中式雅韵", "水墨建筑", "温润留白", "东方美学"],
+  "scene_tags": ["苏州园林", "古典建筑", "文化科普", "16:9 横屏包装"],
+  "genre_fit": ["人文纪录片", "国风美学", "文旅宣传", "知识解说"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_16x9.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1920:1080[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_46.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7483,
+    "viewBox": "0 0 1920 1080",
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "animation_element_count": 16,
+    "smil_tag_breakdown": {
+      "animate": 10,
+      "animateTransform": 4,
+      "animateMotion": 2
+    },
+    "element_count": 36,
+    "vector_element_count": 36,
+    "total_xml_nodes": 90,
+    "dominant_hex_colors": ["#B45309", "#D6A85C", "#271206", "#F59E0B", "#132A2E", "#27272A"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

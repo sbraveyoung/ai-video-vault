@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 150 · 50 类 AI 视频素材全库探索器与自动剪辑管线规划台 (.edit.json) · Fifty-Category Vault Dashboard Studio</title>
+<style>
+:root{--bg:#05070e;--pn:#0f1423;--cd:#0a0e1a;--ln:#202944;--tx:#eef2fc;--mt:#8896b8;--ac:#38bdf8;--gd:#facc15;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(250,204,21,.16);color:#fef08a;border:1px solid rgba(250,204,21,.45)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button,label.btn{background:#182036;color:var(--tx);border:1px solid #2e3b60;border-radius:6px;padding:5px 9px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center}
+button:hover,label.btn:hover{border-color:var(--ac);background:#222e4e}
+button.pri,label.pri{background:linear-gradient(135deg,#0284c7,#9333ea);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:305px 1fr 315px;min-height:0}
+aside,.rt{background:var(--pn);overflow-y:auto;padding:9px;display:flex;flex-direction:column;gap:8px}
+aside{border-right:1px solid var(--ln)}.rt{border-left:1px solid var(--ln)}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:11px;color:var(--ac);letter-spacing:.6px;display:flex;justify-content:space-between}
+input[type=text],select{width:100%;background:#141b2e;color:var(--tx);border:1px solid #2b385a;border-radius:5px;padding:4px 6px;font-size:12px}
+.chk{display:flex;gap:8px;font-size:11px;color:var(--mt)}
+.cg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.cb{padding:4px 2px;font-size:10px;font-family:monospace;text-align:center;border-radius:4px;background:#13192b;border:1px solid #232d4a;color:#cbd5e1;cursor:pointer}
+.cb.on{background:var(--ac);color:#050810;border-color:var(--ac);font-weight:700}
+.ctr{display:flex;flex-direction:column;padding:9px;gap:8px;min-width:0;min-height:0}
+.chb{height:132px;background:var(--pn);border:1px solid var(--ln);border-radius:9px;padding:7px;display:flex;flex-direction:column}
+#cv{width:100%;flex:1}
+.lw{flex:1;overflow-y:auto;background:var(--pn);border:1px solid var(--ln);border-radius:9px;padding:7px;display:flex;flex-direction:column;gap:5px}
+.it{background:#0b101d;border:1px solid #1e2842;border-radius:7px;padding:7px 9px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.it:hover,.it.on{border-color:var(--ac);background:#121b31}
+.it-t{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.bd{font-size:10px;padding:1px 5px;border-radius:4px;background:#1d2844;color:#7dd3fc;font-family:monospace}
+.mp{font-size:11px;font-family:monospace;color:#cbd5e1;background:#070b14;border:1px solid #1c253d;border-radius:6px;padding:7px;max-height:210px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.bi{display:flex;justify-content:space-between;align-items:center;font-size:11px;padding:4px 6px;background:#12182b;border:1px solid #232e4d;border-radius:5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span>STUDIO 150 · 50 类 AI 视频素材全库探索器与自动剪辑管线规划台</span><span class="tag">01_–50_ Vault · JSONL Index · .edit.json</span></div>
+  <div class="btns">
+    <label class="btn pri">📂 加载 ai_catalog_index.jsonl<input id="idxIn" type="file" accept=".jsonl,.json,.txt" hidden></label>
+    <button id="btnPre">⚡ 短剧示范篮</button>
+    <button id="btnEdit" class="ok">⬇ 导出 .edit.json</button>
+    <button id="btnCli">⬇ 检索 CLI</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>全库双语检索 <span>FILTER</span></h3>
+      <input id="q" type="text" placeholder="关键词 (雨夜/LUT/Lottie/128bpm...)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+        <select id="asp"><option value="">全部画幅</option><option value="9:16">9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option></select>
+        <select id="mode"><option value="">全部 Mode</option><option value="direct_track">direct_track</option><option value="screen_blend">screen_blend</option><option value="alpha_over">alpha_over</option><option value="lut3d_grade">lut3d_grade</option><option value="audio_bed_voice_pocket">voice_pocket</option><option value="browser_render_export">studio_html</option></select>
+      </div>
+      <div class="chk"><label><input id="noP" type="checkbox" checked> --no-people</label><label><input id="noV" type="checkbox" checked> --no-vocals</label></div>
+    </div>
+    <div class="card"><h3>50 类全目录 (01_–50_) <span id="cBd">ALL</span></h3><div id="cg" class="cg"></div><button id="btnAll" style="font-size:11px">显示全部 50 类</button></div>
+  </aside>
+  <section class="ctr">
+    <div class="chb"><div style="display:flex;justify-content:space-between;font-size:11px;font-family:monospace;margin-bottom:3px"><span style="color:var(--gd)">50-CATEGORY DISTRIBUTION (01_ → 50_)</span><span id="st" style="color:var(--ok)">50-CAT BUILT-IN · DROP JSONL</span></div><canvas id="cv" width="880" height="100"></canvas></div>
+    <div id="rl" class="lw"></div>
+  </section>
+  <section class="rt">
+    <div class="card"><h3>侧车元数据检查器 <span>SIDECAR</span></h3><div id="im" class="mp">点击任意素材查看侧车 JSON 与合成模式。</div><button id="btnAdd" class="pri">+ 加入管线制作篮</button></div>
+    <div class="card"><h3>26_ .edit.json 制作篮 <span id="bc">0</span></h3><div id="bl" style="display:flex;flex-direction:column;gap:4px;max-height:230px;overflow-y:auto"></div><button id="btnClr" style="font-size:11px">清空篮子</button></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+const C50='01:图片UI:direct_track|02:音频SFX:audio_bus|03:转场:screen_blend|04:特效:screen_blend|05:3D模型:3d_scene_import|06:LUT脚本:lut3d_grade|07:样片:reference_or_tool|08:动态空镜:direct_track|09:循环背景:direct_track|10:底纹遮罩:luma_matte|11:动态包装:alpha_over|12:字幕预设:subtitle_burn_in|13:3D旋转:alpha_over|14:矢量SVG:alpha_over|15:提示词典:reference_only|16:自动化:pipeline_tool|17:交互工作室:browser_render_export|18:昼夜对照:direct_track|19:虚拟影棚:direct_track|20:色卡遮幅:alpha_over|21:封面安全区:alpha_over|22:科普动效:alpha_over|23:前景散景:alpha_over|24:信息卡:alpha_over|25:着色滤镜:cli_filter_chain|26:剪辑引擎:pipeline_tool|27:线索特写:direct_track|28:人声混音:audio_bed_voice_pocket|29:多屏PiP:alpha_over|30:章节片尾:direct_track|31:卡点套件:beat_sync_grid_json|32:运镜曲线:camera_curve_json|33:情绪爬升:audio_bus|34:胶片颗粒:screen_blend|35:3秒钩子:screen_blend|36:空间底噪:convolution_ir_wav|37:科技HUD:alpha_over|38:古风空镜:direct_track|39:分屏遮罩:luma_matte|40:四轨配乐:audio_bus|41:道具拟音:audio_bus|42:字幕底板:alpha_over|43:分镜剧本:reference_only|44:Alpha转场:alpha_over|45:声音标识:audio_bus|46:信息气泡:alpha_over|47:回归基准:pipeline_tool|48:口播节奏:reference_only|49:Lottie规范:alpha_over|50:合规矩阵:reference_only'.split('|').map(x=>x.split(':'));
+let recs=C50.map(([c,zh,m],i)=>({asset_id:`cat${c}_sample_${String(i+1).padStart(2,'0')}`,category:`${c}_vault`,relative_path:`${c}_vault/sample_${c}.${m.includes('audio')||m.includes('ir')?'wav':(m==='lut3d_grade'?'cube':(m==='browser_render_export'?'html':'mp4'))}`,aspect_ratio:m.includes('audio')||m.includes('lut')||m.includes('ir')?null:(i%2?'16:9':'9:16'),compositing_mode:m,contains_people:false,contains_vocals:false,summary_zh:`类目 ${c}_ · ${zh} (${m}) — 拖入 ai_catalog_index.jsonl 查看全量资产`,mood_tags:[zh,m]}));
+let cat='',sel=null,bsk=[];
+function mkGrid(){
+  const g=$('cg');g.innerHTML='';
+  C50.forEach(([c,zh])=>{const b=document.createElement('button');b.className='cb'+(cat===c?' on':'');b.textContent=c;b.title=`${c}_ ${zh}`;b.onclick=()=>{cat=(cat===c?'':c);$('cBd').textContent=cat?`${cat}_ ${zh}`:'ALL';mkGrid();drawChart();list();};g.appendChild(b);});
+}
+function flt(){
+  const q=$('q').value.trim().toLowerCase(),a=$('asp').value,m=$('mode').value,np=$('noP').checked,nv=$('noV').checked;
+  return recs.filter(r=>(!np||!r.contains_people)&&(!nv||!r.contains_vocals)&&(!cat||(r.category||'').startsWith(cat+'_'))&&(!a||r.aspect_ratio===a)&&(!m||r.compositing_mode===m)&&(!q||`${r.asset_id} ${r.relative_path} ${r.summary_zh||''} ${r.summary_en||''} ${(r.mood_tags||[]).join(' ')}`.toLowerCase().includes(q)));
+}
+function drawChart(){
+  const W=cv.width,H=cv.height;ctx.fillStyle='#070b15';ctx.fillRect(0,0,W,H);
+  const cnt=C50.map(([c])=>recs.filter(r=>(r.category||'').startsWith(c+'_')).length),mx=Math.max(1,...cnt),bw=W/50;
+  cnt.forEach((n,i)=>{const c=C50[i][0],h=Math.max(4,(n/mx)*(H-20));ctx.fillStyle=cat===c?'#facc15':(n?'#38bdf8':'#1e293b');ctx.fillRect(i*bw+2,H-15-h,Math.max(2,bw-4),h);if(i%5===0){ctx.fillStyle='#64748b';ctx.font='9px monospace';ctx.fillText(c,i*bw+2,H-3);}});
+}
+function list(){
+  const a=flt(),bx=$('rl');$('st').textContent=`MATCHED ${a.length} / TOTAL ${recs.length}`;bx.innerHTML='';
+  a.slice(0,120).forEach(r=>{
+    const d=document.createElement('div');d.className='it'+(sel===r?' on':'');
+    d.innerHTML=`<div class="it-t"><span>${r.asset_id}</span><div><span class="bd">${r.compositing_mode||'n/a'}</span>${r.aspect_ratio?` <span class="bd" style="color:#fcd34d">${r.aspect_ratio}</span>`:''}</div></div><div style="font-size:11px;color:var(--mt)">${r.summary_zh||r.relative_path}</div>`;
+    d.onclick=()=>{sel=r;$('im').textContent=JSON.stringify(r,null,2);list();};bx.appendChild(d);
+  });
+}
+function uiBsk(){
+  $('bc').textContent=bsk.length;
+  $('bl').innerHTML=bsk.map((r,i)=>`<div class="bi"><span><b style="color:var(--gd)">${r.compositing_mode}</b> · ${r.asset_id}</span><button data-x="${i}" style="padding:1px 5px">×</button></div>`).join('');
+  $('bl').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{bsk.splice(+b.dataset.x,1);uiBsk();});
+}
+$('idxIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const out=[];String(rd.result).split(/\r?\n/).forEach(l=>{if(l.trim())try{out.push(JSON.parse(l));}catch(_){}});if(out.length){recs=out;drawChart();list();}};rd.readAsText(f);};
+$('btnAdd').onclick=()=>{if(sel&&!bsk.includes(sel)){bsk.push(sel);uiBsk();}};
+$('btnClr').onclick=()=>{bsk=[];uiBsk();};
+$('btnAll').onclick=()=>{cat='';$('cBd').textContent='ALL';mkGrid();drawChart();list();};
+$('btnPre').onclick=()=>{bsk=['08_','03_','06_','23_','28_'].map(p=>recs.find(r=>(r.category||'').startsWith(p))).filter(Boolean);uiBsk();};
+$('btnEdit').onclick=()=>{
+  const a=$('asp').value||'9:16',v=a==='9:16',sh=bsk.filter(r=>r.compositing_mode==='direct_track').map((r,i)=>({id:`s${i+1}`,path:r.relative_path,duration:4.5}));
+  const lut=bsk.find(r=>r.compositing_mode==='lut3d_grade'),bgm=bsk.find(r=>r.compositing_mode==='audio_bed_voice_pocket'||r.compositing_mode==='audio_bus');
+  const ov=bsk.filter(r=>['screen_blend','alpha_over','luma_matte'].includes(r.compositing_mode)).map(r=>({path:r.relative_path,mode:r.compositing_mode,start:0,end:9,opacity:.75}));
+  const ed={schema_version:'1.0',recipe_id:'studio150_starter',title_zh:'Studio 150 全库编排配方',title_en:'Studio 150 50-Cat Starter',canvas:{width:v?1080:1920,height:v?1920:1080,fps:30,aspect_ratio:a},video_master:{crf:18,preset:'medium',fade_in:.3,fade_out:.5},global_lut:lut?{path:lut.relative_path,intensity:.72}:null,shots:sh.length?sh:[{id:'s1',path:'08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4',duration:5}],overlays:ov,audio:bgm?{bgm:{path:bgm.relative_path,gain_db:bgm.compositing_mode==='audio_bed_voice_pocket'?0:-18}}:{}};
+  const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([JSON.stringify(ed,null,2)],{type:'application/json'}));el.download='studio_150_starter.edit.json';el.click();
+};
+$('btnCli').onclick=()=>{
+  const p=['/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B','"26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py"'];
+  if(cat)p.push('--category',cat);if($('asp').value)p.push('--aspect',$('asp').value);if($('mode').value)p.push('--compositing-mode',$('mode').value);if($('q').value.trim())p.push('--query',`"${$('q').value.trim()}"`);p.push('--top-k 8 --with-meta');
+  const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([p.join(' \\\n  ')+'\n'],{type:'text/plain'}));el.download='studio_150_query.sh';el.click();
+};
+['q','asp','mode','noP','noV'].forEach(id=>$(id).addEventListener('input',list));
+mkGrid();drawChart();list();uiBsk();
+</script>
+</body>
+</html>

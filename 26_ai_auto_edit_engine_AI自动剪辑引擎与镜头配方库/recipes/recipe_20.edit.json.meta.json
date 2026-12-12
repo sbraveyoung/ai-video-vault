@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "26_recipe_20_edit",
+  "file_name": "recipe_20.edit.json",
+  "relative_path": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_20.edit.json",
+  "category": "26_ai_auto_edit_engine",
+  "subcategory": "declarative_edit_recipes",
+  "asset_type": "edit_timeline_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可一键渲染 AI 剪辑配方「星际深空科幻纪元巡航（16:9 横屏）」（16:9，3 镜 / 2 叠层，约 14.8s）：光速星海穿梭引出太空地球全息扫描，叠全息光学层、星际奇观管弦配乐与深空低频共鸣，营造宏大宇宙叙事。",
+  "summary_en": "Ready-to-render AI edit recipe 'Cosmic Sci-Fi Deep-Space Odyssey (16:9)' (16:9, 3 shots, 2 overlays, ~14.8s): Deep-space cosmic voyage transitioning from star-warp nebula into holographic Earth orbit with anamorphic glow and cosmic wonder score.",
+  "ai_director_notes_zh": "可直接交给 ai_timeline_renderer.py 渲染，或替换 shots 中的镜头素材路径复用其转场节奏、LUT 与 4 轨混音架构（适配 16:9）。",
+  "when_to_use_zh": "制作 scifi_cosmic_16x9 / 16:9 成品短视频、片头或分镜样片时一键套用。",
+  "avoid_when_zh": "画幅锁定为 16:9，若目标画幅不同请同步替换对应画幅素材并更新 canvas。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["一键出片", "声明式配方", "scifi_cosmic_16x9"],
+  "scene_tags": ["16:9", "镜头配方", "多轨混音", "自动剪辑"],
+  "genre_fit": ["scifi_cosmic_16x9", "wechat_mid_16x9", "ai_pipeline"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -14.0,
+    "ffmpeg_snippet": "python 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_20.edit.json --out /tmp/recipe_20_cosmic_scifi.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3064,
+    "recipe_id": "recipe_20_cosmic_scifi",
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "fps": 30,
+    "duration_sec": 14.8,
+    "shot_count": 3,
+    "overlay_count": 2,
+    "sfx_count": 1,
+    "has_global_lut": true,
+    "has_subtitles": false
+  }
+}

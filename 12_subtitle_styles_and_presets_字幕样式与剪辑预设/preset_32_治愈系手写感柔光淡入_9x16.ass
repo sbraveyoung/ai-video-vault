@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 治愈系手写感柔光淡入字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Songti SC,54,&H00ECF7FF,&H00B5D3F7,&H333A4658,&H88262F3D,0,0,0,0,100,100,5,0,1,3,4,2,86,86,320,1
+Style: Sub,Songti SC,36,&H00C6E1F9,&H00ECF7FF,&H443A4658,&H99262F3D,0,0,0,0,100,100,6,0,1,2,3,2,86,86,255,1
+Style: Accent,Songti SC,58,&H00A8CCF5,&H00ECF7FF,&H333A4658,&H88262F3D,0,0,0,0,100,100,7,0,1,3,4,2,86,86,320,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:03.40,Accent,,0,0,0,,{\fad(360,340)\blur2.5\t(0,420,\blur0.6)}清晨六点半 · 窗边慢慢温热起来的阳光
+Dialogue: 0,0:00:03.70,0:00:06.90,Main,,0,0,0,,{\fad(340,320)\blur2.2\t(0,380,\blur0.5)}把匆忙按下暂停键，听听风拂过树叶的声音
+Dialogue: 0,0:00:07.20,0:00:10.10,Sub,,0,0,0,,{\fad(340,320)\blur1.8\t(0,340,\blur0.4)}SLOW MORNING DIARY  ·  WARM LIGHT NOTES
+Dialogue: 0,0:00:10.35,0:00:13.20,Main,,0,0,0,,{\fad(340,320)\blur2.2\t(0,380,\blur0.5)}不必急着奔赴远方，此刻的温柔本就足够珍贵
+Dialogue: 0,0:00:13.45,0:00:15.00,Accent,,0,0,0,,{\fad(320,380)\blur2.0\t(0,360,\blur0.5)}愿今天也被好天气轻轻拥抱

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>12-Band Reactive Audio Spectrum Equalizer Bars (9x16)</title>
+  <defs>
+    <linearGradient id="eq" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="720">
+      <stop offset="0" stop-color="#22C55E"/>
+      <stop offset="0.55" stop-color="#FACC15"/>
+      <stop offset="0.85" stop-color="#F97316"/>
+      <stop offset="1" stop-color="#EF4444"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF" stop-opacity="0.5"/>
+      <stop offset="0.6" stop-color="#FFF" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="refl" maskUnits="userSpaceOnUse" x="0" y="1200" width="1080" height="500">
+      <rect x="0" y="1200" width="1080" height="500" fill="url(#fade)"/>
+    </mask>
+    <filter id="bloom" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <rect x="60" y="300" width="960" height="1400" rx="44" fill="#07070D" fill-opacity="0.6" stroke="#27272A" stroke-width="3"/>
+  <g stroke="#1C1C24" stroke-width="2"><path d="M100 500H980M100 650H980M100 800H980M100 950H980M100 1100H980"/></g>
+
+  <g transform="translate(540 400)">
+    <circle r="50" fill="none" stroke="#22C55E" stroke-width="6">
+      <animate attributeName="r" values="40;62;40" dur="0.55s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="1;0.3;1" dur="0.55s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="22" fill="#FACC15"><animate attributeName="r" values="18;26;18" dur="0.55s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <g id="bars" fill="url(#eq)" filter="url(#bloom)">
+    <g transform="translate(105 1200) scale(1 -1)"><rect width="56" rx="6" height="520"><animate attributeName="height" values="520;680;300;610;420;520" dur="1.1s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(179 1200) scale(1 -1)"><rect width="56" rx="6" height="600"><animate attributeName="height" values="600;380;650;450;700;600" dur="1.3s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(253 1200) scale(1 -1)"><rect width="56" rx="6" height="420"><animate attributeName="height" values="420;640;520;300;580;420" dur="0.9s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(327 1200) scale(1 -1)"><rect width="56" rx="6" height="360"><animate attributeName="height" values="360;520;250;600;400;360" dur="1.2s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(401 1200) scale(1 -1)"><rect width="56" rx="6" height="480"><animate attributeName="height" values="480;300;560;380;520;480" dur="1s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(475 1200) scale(1 -1)"><rect width="56" rx="6" height="300"><animate attributeName="height" values="300;460;360;520;240;300" dur="1.4s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(549 1200) scale(1 -1)"><rect width="56" rx="6" height="260"><animate attributeName="height" values="260;420;300;200;380;260" dur="0.8s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(623 1200) scale(1 -1)"><rect width="56" rx="6" height="340"><animate attributeName="height" values="340;220;400;300;180;340" dur="1.15s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(697 1200) scale(1 -1)"><rect width="56" rx="6" height="200"><animate attributeName="height" values="200;360;260;320;150;200" dur="0.95s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(771 1200) scale(1 -1)"><rect width="56" rx="6" height="260"><animate attributeName="height" values="260;160;300;200;340;260" dur="1.25s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(845 1200) scale(1 -1)"><rect width="56" rx="6" height="150"><animate attributeName="height" values="150;280;200;120;240;150" dur="0.85s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(919 1200) scale(1 -1)"><rect width="56" rx="6" height="120"><animate attributeName="height" values="120;200;90;220;160;120" dur="1.05s" repeatCount="indefinite"/></rect></g>
+  </g>
+
+  <g fill="#F4F4F5">
+    <rect x="105" width="56" height="10" rx="5" y="660"><animate attributeName="y" values="490;490;560;880;640;640;660" keyTimes="0;0.2;0.4;0.6;0.75;0.9;1" dur="1.1s" repeatCount="indefinite"/></rect>
+    <rect x="179" width="56" height="10" rx="5" y="560"><animate attributeName="y" values="560;560;520;480;480;480;560" keyTimes="0;0.2;0.4;0.6;0.75;0.9;1" dur="1.3s" repeatCount="indefinite"/></rect>
+    <rect x="253" width="56" height="10" rx="5" y="540"><animate attributeName="y" values="740;540;600;680;600;690;740" keyTimes="0;0.2;0.4;0.6;0.75;0.9;1" dur="0.9s" repeatCount="indefinite"/></rect>
+    <rect x="401" width="56" height="10" rx="5" y="620"><animate attributeName="y" values="700;720;620;660;660;700;700" keyTimes="0;0.2;0.4;0.6;0.75;0.9;1" dur="1s" repeatCount="indefinite"/></rect>
+    <rect x="549" width="56" height="10" rx="5" y="760"><animate attributeName="y" values="920;760;800;880;800;900;920" keyTimes="0;0.2;0.4;0.6;0.75;0.9;1" dur="0.8s" repeatCount="indefinite"/></rect>
+    <rect x="697" width="56" height="10" rx="5" y="820"><animate attributeName="y" values="980;820;860;860;920;980;980" keyTimes="0;0.2;0.4;0.6;0.75;0.9;1" dur="0.95s" repeatCount="indefinite"/></rect>
+    <rect x="845" width="56" height="10" rx="5" y="900"><animate attributeName="y" values="1030;900;940;1000;940;1030;1030" keyTimes="0;0.2;0.4;0.6;0.75;0.9;1" dur="0.85s" repeatCount="indefinite"/></rect>
+  </g>
+
+  <path d="M90 1204 H990" stroke="#52525B" stroke-width="4"/>
+  <g mask="url(#refl)" opacity="0.45">
+    <use href="#bars" transform="matrix(1 0 0 -1 0 2412)"/>
+  </g>
+
+  <g fill="#3F3F46">
+    <circle cx="133" cy="1640" r="8"/><circle cx="207" cy="1640" r="8"/><circle cx="281" cy="1640" r="8"/><circle cx="355" cy="1640" r="8"/>
+    <circle cx="429" cy="1640" r="8"/><circle cx="503" cy="1640" r="8"/><circle cx="577" cy="1640" r="8"/><circle cx="651" cy="1640" r="8"/>
+    <circle cx="725" cy="1640" r="8"/><circle cx="799" cy="1640" r="8"/><circle cx="873" cy="1640" r="8"/><circle cx="947" cy="1640" r="8"/>
+  </g>
+  <circle cx="133" cy="1640" r="8" fill="#22C55E"><animate attributeName="cx" values="133;947;133" dur="4s" repeatCount="indefinite"/></circle>
+</svg>

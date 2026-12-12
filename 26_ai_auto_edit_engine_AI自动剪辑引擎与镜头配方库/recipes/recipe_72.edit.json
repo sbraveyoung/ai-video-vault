@@ -1,0 +1,265 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_72_day_night_weather_timelapse_16x9",
+  "title_zh": "同机位四季昼夜气象延时史诗配方（16:9）",
+  "title_en": "Day-to-Night Weather & Landscape Timelapse Epic (16:9)",
+  "genre": "nature_timelapse_16x9",
+  "description_zh": "Wave 2-7 全链路长片展示配方「昼夜气象延时奇观」（16:9，约 22.41s），联动年代/日常实景、微距线索、黄金三秒片头、帧级音画转场、动态分屏遮罩、HUD/栏目包装、四轨分轨配乐、匹配空间底噪与道具拟音。",
+  "description_en": "Wave 2-7 long-form showcase recipe 'Day-to-Night Weather & Landscape Timelapse Epic (16:9)' (16:9, ~22.41s) combining drama sets, macro clue inserts, 3s hook openers, AV transitions, animated luma mattes, broadcast lower-thirds, 4-stem score/voice-pocket mixes, matched roomtones, and prop foley.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_121_植物温室祖母绿通透调_BotanicalConservatoryEmerald.cube",
+    "intensity": 0.52
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_24_宇宙星云超新星曲速跃迁_CosmicSupernovaWarp_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_20_横屏星云超新星震荡闪切套件_SupernovaShockCut_16x9_60fps.mp4",
+        "micro_xfade": 0.12,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_213_川西雪山晴空转日照金山延时_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_22_正弦液态波浪分屏遮罩_SinusoidalLiquidDivider_16x9_4s.mp4",
+        "duration": 1.1
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_216_桂林山水晨雾转泼墨暴雨延时_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_210_红叶山谷深秋转初冬大雪延时_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_17_横屏仙侠玉光流云穿幕套件_JadeCloudFlash_16x9_60fps.mp4",
+        "micro_xfade": 0.12,
+        "use_audio": true,
+        "audio_gain_db": -9.0
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "08_broll_videos_动态自然空镜视频/broll_209_江南水巷白昼转夜雨暖灯延时_16x9_6s.mp4",
+      "duration": 3.6,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.5
+      }
+    },
+    {
+      "id": "shot_6",
+      "path": "08_broll_videos_动态自然空镜视频/broll_215_挪威峡湾晴日转极光星空延时_16x9_6s.mp4",
+      "duration": 3.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "shot_7",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4",
+      "duration": 3.6
+    }
+  ],
+  "overlays": [
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_alpha_05_纪录片极简REC取景边框_DocumentaryRECBorder_16x9.webm",
+      "mode": "auto",
+      "start": 2.9,
+      "end": 18.8,
+      "opacity": 0.86,
+      "loop": true
+    },
+    {
+      "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_16_顶部航向罗盘标尺条_CompassHeadingTapeHud_16x9.webm",
+      "mode": "auto",
+      "start": 3.2,
+      "end": 12.0,
+      "opacity": 0.85,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_14_黑色纪录片石板竖标_NoirDocSlateStrip_16x9.webm",
+      "mode": "auto",
+      "start": 6.5,
+      "end": 10.5,
+      "opacity": 0.94
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/titleplate_10_体积棱镜折射光条底板_VolumetricPrismGlow_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 13.5,
+      "end": 17.5,
+      "opacity": 0.72
+    },
+    {
+      "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_10_横屏浅景深散景呼吸光斑_DepthBokehFocusPull_16x9.mp4",
+      "mode": "auto",
+      "start": 12.0,
+      "end": 17.5,
+      "opacity": 0.34,
+      "loop": true
+    },
+    {
+      "path": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_02_65mm大画幅细腻电影胶片颗粒_65mmFineGrain_16x9_4s.mp4",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 22.41,
+      "opacity": 0.22,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_harmony_pad.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.3,
+      "fade_out": 0.65,
+      "duck_windows": [
+        {
+          "start": 4.0,
+          "end": 8.0,
+          "duck_db": -1.5
+        }
+      ]
+    },
+    "rhythm": {
+      "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_drums.wav",
+      "gain_db": -1.0,
+      "loop": true,
+      "fade_in": 0.35,
+      "fade_out": 0.65
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_23_botanical_glasshouse_morning_30s.wav",
+      "gain_db": -10.0,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.65
+    },
+    "sfx": [
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_bass.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": -2.0,
+        "duration": 22.41
+      },
+      {
+        "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_lead_melody.wav",
+        "at": 0.0,
+        "align_peak": false,
+        "gain_db": 0.5,
+        "duration": 22.41
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_60_寒风呼啸掠过木檐_WindHowlingGustWoodenEaves.wav",
+        "at": 6.0,
+        "align_peak": false,
+        "gain_db": -9.0
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_48_雨点骤落伞面噼啪_RainPatterUmbrellaCanopy.wav",
+        "at": 9.8,
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_33_水滴回响坠入石潭_WaterDropletsEchoStonePool.wav",
+        "at": 14.0,
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_21_院线预告片史诗攀升_TrailerEpicHybridRiser_120bpm_8s.wav",
+        "at": "cut:6",
+        "align_peak": true,
+        "gain_db": -8.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass",
+    "lines": [
+      {
+        "start": 0.4,
+        "end": 2.8,
+        "style": "Main",
+        "text": "星穹运转 · 昼夜气象延时史诗"
+      },
+      {
+        "start": 0.4,
+        "end": 2.8,
+        "style": "Sub",
+        "text": "Celestial Motion · Day-to-Night Weather Epic"
+      },
+      {
+        "start": 3.4,
+        "end": 7.6,
+        "style": "Main",
+        "text": "川西日照金山 · 桂林烟雨泼墨"
+      },
+      {
+        "start": 9.6,
+        "end": 13.8,
+        "style": "Main",
+        "text": "深秋红叶转初雪 · 江南古巷亮华灯"
+      },
+      {
+        "start": 14.8,
+        "end": 18.6,
+        "style": "Main",
+        "text": "北境峡湾极光漫舞 · 天地大美"
+      },
+      {
+        "start": 19.2,
+        "end": 22.2,
+        "style": "Main",
+        "text": "自然光阴志 · 同机位四季巡礼"
+      }
+    ]
+  }
+}

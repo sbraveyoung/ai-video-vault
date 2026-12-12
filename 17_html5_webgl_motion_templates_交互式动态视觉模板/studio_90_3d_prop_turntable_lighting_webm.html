@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 90 · WebGL2 三点布光 3D 道具 360° 旋转渲染台 · 3D Prop Turntable</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06080f;color:#e5eef9;font-family:-apple-system,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 13px;background:#0f1626;border-bottom:1px solid #22324d;flex-wrap:wrap;gap:6px}
+header h1{font-size:14px;color:#fbbf24}.bar{display:flex;gap:5px;flex-wrap:wrap}
+button,select,input{background:#172136;color:#e5eef9;border:1px solid #2b3d5c;border-radius:6px;padding:5px 8px;font-size:12px}
+button{cursor:pointer}button:hover{border-color:#fbbf24}button.primary{background:#d97706;border-color:#fbbf24;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:280px 1fr;flex:1}.side{padding:10px;border-right:1px solid #22324d;background:#0b101d;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#94a3b8;margin-bottom:7px}.val{color:#fbbf24;font-family:monospace;float:right}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+canvas{border:1px solid #243552;border-radius:9px;max-width:100%;max-height:76vh;cursor:grab}
+canvas.checker{background:repeating-conic-gradient(#1a2234 0% 25%,#111726 0% 50%) 50%/22px 22px}canvas.black{background:#000}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 90 · WebGL2 三点布光 3D 道具 360° 转盘渲染台 (透明/黑底 WebM)</h1>
+  <div class="bar">
+    <button id="pGold">黄金珠宝光</button>
+    <button id="pCyber">赛博轮廓光</button>
+    <button id="pGlass">冰晶高透光</button>
+    <button id="btnSpin">自动旋转: 开</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnRec" class="primary">录制 360° WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>程序化 3D 道具 Prop
+      <select id="propType">
+        <option value="gem">八面切面晶体 (Gem)</option>
+        <option value="prism">光学三棱镜 (Prism)</option>
+        <option value="watch">机械陀飞轮环 (Chronometer)</option>
+        <option value="holocron">全息晶格魔方 (Holocron)</option>
+        <option value="armillary">浑天星仪环 (Armillary)</option>
+      </select>
+    </label>
+    <label>背景输出 Background
+      <select id="bgMode">
+        <option value="alpha">透明通道 (RGBA Alpha)</option>
+        <option value="black">纯黑底 (Screen Blend)</option>
+      </select>
+    </label>
+    <label>转速 Speed <span class="val" id="vSpd">0.85</span><input id="spd" type="range" min="0" max="2.5" step="0.05" value="0.85"></label>
+    <label>镜面高光 Specular <span class="val" id="vSpec">1.25</span><input id="spec" type="range" min="0.1" max="2.5" step="0.05" value="1.25"></label>
+    <label>菲涅尔轮廓 Rim <span class="val" id="vRim">1.10</span><input id="rim" type="range" min="0" max="2.5" step="0.05" value="1.10"></label>
+    <label>主光方位 Azimuth <span class="val" id="vAz">45°</span><input id="az" type="range" min="-180" max="180" step="5" value="45"></label>
+    <div class="row2">
+      <label>主体 Base<input id="cBase" type="color" value="#38bdf8"></label>
+      <label>主光 Key<input id="cKey" type="color" value="#fff4d6"></label>
+      <label>补光 Fill<input id="cFill" type="color" value="#3b82f6"></label>
+      <label>轮廓 Rim<input id="cRim" type="color" value="#f59e0b"></label>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;line-height:1.5">拖拽画布自由调整俯仰视角，点击录制直出透明或纯黑底 360° 循环旋转 WebM。</div>
+  </aside>
+  <section class="stage"><canvas id="glc" class="checker" width="900" height="640"></canvas></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("glc");
+const gl = canvas.getContext("webgl2", { alpha:true, antialias:true, preserveDrawingBuffer:true, premultipliedAlpha:false });
+
+const VS = `#version 300 es
+layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNorm;
+uniform mat4 uMvp, uModel; uniform mat3 uNormMat; out vec3 vWPos, vWNorm;
+void main(){ vec4 wp = uModel * vec4(aPos,1.0); vWPos = wp.xyz; vWNorm = normalize(uNormMat * aNorm); gl_Position = uMvp * vec4(aPos,1.0); }`;
+
+const FS = `#version 300 es
+precision highp float;
+in vec3 vWPos, vWNorm; out vec4 outColor;
+uniform vec3 uCam, uBase, uKeyCol, uFillCol, uRimCol, uKeyDir; uniform float uSpec, uRim;
+void main(){
+  vec3 N = normalize(vWNorm), V = normalize(uCam - vWPos), L1 = normalize(uKeyDir);
+  vec3 L2 = normalize(vec3(-L1.x*0.9, 0.35, 0.7)), L3 = normalize(vec3(0.0, 0.6, -1.0));
+  float d1 = max(dot(N,L1),0.0), d2 = max(dot(N,L2),0.0), d3 = max(dot(N,L3),0.0);
+  float sp = pow(max(dot(N,normalize(L1+V)),0.0),42.0)*uSpec + pow(max(dot(N,normalize(L2+V)),0.0),18.0)*uSpec*0.45;
+  float fres = pow(1.0 - max(dot(N,V),0.0), 3.0) * uRim;
+  vec3 col = uBase*(0.14 + d1*0.85*uKeyCol + d2*0.42*uFillCol + d3*0.25*uRimCol) + uKeyCol*sp + uRimCol*fres*0.85;
+  outColor = vec4(pow(col / (col + vec3(0.85)), vec3(0.92)), 1.0);
+}`;
+
+const hexRgb = (h) => [parseInt(h.slice(1,3),16)/255, parseInt(h.slice(3,5),16)/255, parseInt(h.slice(5,7),16)/255];
+function pushTri(P, N, a, b, c) {
+  const ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2], vx=c[0]-a[0], vy=c[1]-a[1], vz=c[2]-a[2];
+  let nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx, l=Math.hypot(nx,ny,nz)||1;
+  nx/=l; ny/=l; nz/=l; P.push(...a,...b,...c); N.push(nx,ny,nz,nx,ny,nz,nx,ny,nz);
+}
+function addTorus(P, N, R, r, sU, sV, rx, ry) {
+  const cx=Math.cos(rx), sx=Math.sin(rx), cy=Math.cos(ry), sy=Math.sin(ry);
+  const pt = (u,v) => {
+    const x=(R+r*Math.cos(v))*Math.cos(u), y=r*Math.sin(v), z=(R+r*Math.cos(v))*Math.sin(u);
+    const y1=y*cx-z*sx, z1=y*sx+z*cx; return [x*cy+z1*sy, y1, -x*sy+z1*cy];
+  };
+  for (let i=0;i<sU;i++) for (let j=0;j<sV;j++) {
+    const u0=i/sU*6.2832, u1=(i+1)/sU*6.2832, v0=j/sV*6.2832, v1=(j+1)/sV*6.2832;
+    const a=pt(u0,v0), b=pt(u1,v0), c=pt(u1,v1), d=pt(u0,v1);
+    pushTri(P,N,a,b,c); pushTri(P,N,a,c,d);
+  }
+}
+function addBox(P, N, sx, sy, sz, ox, oy, oz) {
+  const x0=ox-sx, x1=ox+sx, y0=oy-sy, y1=oy+sy, z0=oz-sz, z1=oz+sz;
+  [[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], [[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]],
+   [[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]], [[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],
+   [[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]], [[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]]
+  ].forEach(f => { pushTri(P,N,f[0],f[1],f[2]); pushTri(P,N,f[0],f[2],f[3]); });
+}
+
+function buildGeom(kind) {
+  const P = [], N = [];
+  if (kind === "gem") {
+    for (let i = 0; i < 10; i++) {
+      const a0=i/10*6.2832, a1=(i+1)/10*6.2832;
+      const t0=[0.56*Math.cos(a0),0.85,0.56*Math.sin(a0)], t1=[0.56*Math.cos(a1),0.85,0.56*Math.sin(a1)];
+      const m0=[1.05*Math.cos(a0),0.25,1.05*Math.sin(a0)], m1=[1.05*Math.cos(a1),0.25,1.05*Math.sin(a1)];
+      pushTri(P,N,[0,0.87,0],t1,t0); pushTri(P,N,t0,t1,m1); pushTri(P,N,t0,m1,m0); pushTri(P,N,m0,m1,[0,-1.25,0]);
+    }
+  } else if (kind === "prism") {
+    const pts = [0,1,2].map(i => [1.05*Math.cos(i*2.0944), 0, 1.05*Math.sin(i*2.0944)]);
+    const top = pts.map(p=>[p[0],1.15,p[2]]), bot = pts.map(p=>[p[0],-1.15,p[2]]);
+    pushTri(P,N,top[0],top[2],top[1]); pushTri(P,N,bot[0],bot[1],bot[2]);
+    for (let i=0;i<3;i++){ const n=(i+1)%3; pushTri(P,N,bot[i],bot[n],top[n]); pushTri(P,N,bot[i],top[n],top[i]); }
+    addTorus(P,N,1.32,0.04,34,10,0.45,0.3);
+  } else if (kind === "watch") {
+    addTorus(P,N,1.12,0.14,42,14,1.5708,0); addTorus(P,N,0.72,0.07,36,10,1.5708,0); addTorus(P,N,0.36,0.05,28,10,1.5708,0);
+    for (let i=0;i<12;i++){ const a=i/12*6.2832; addBox(P,N,0.05,0.13,0.08,Math.cos(a)*0.92,Math.sin(a)*0.92,0); }
+    addBox(P,N,0.04,0.55,0.05,0,0.25,0.08); addBox(P,N,0.38,0.04,0.05,0.16,0,0.11);
+  } else if (kind === "holocron") {
+    [-0.88,0.88].forEach(a=>[-0.88,0.88].forEach(b=>{ addBox(P,N,0.97,0.09,0.09,0,a,b); addBox(P,N,0.09,0.97,0.09,a,0,b); addBox(P,N,0.09,0.09,0.97,a,b,0); }));
+    addBox(P,N,0.44,0.44,0.44,0,0,0); addTorus(P,N,1.25,0.04,36,10,0.65,0.25);
+  } else {
+    addTorus(P,N,1.25,0.06,42,10,0,0); addTorus(P,N,1.04,0.055,38,10,0.9,0.3);
+    addTorus(P,N,0.82,0.05,34,10,-0.75,1.1); addTorus(P,N,0.56,0.045,30,10,1.55,0.6); addBox(P,N,0.22,0.22,0.22,0,0,0);
+  }
+  return { pos:new Float32Array(P), nrm:new Float32Array(N), count:P.length/3 };
+}
+
+function mul4(a, b) {
+  const o = new Float32Array(16);
+  for (let c=0;c<4;c++) for (let r=0;r<4;r++) o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];
+  return o;
+}
+function persp(fov, asp, n, f) {
+  const t=1/Math.tan(fov/2), m=new Float32Array(16);
+  m[0]=t/asp; m[5]=t; m[10]=(f+n)/(n-f); m[11]=-1; m[14]=2*f*n/(n-f); return m;
+}
+function rotXY(rx, ry) {
+  const cx=Math.cos(rx), sx=Math.sin(rx), cy=Math.cos(ry), sy=Math.sin(ry);
+  return new Float32Array([cy,sx*sy,-cx*sy,0, 0,cx,sx,0, sy,-sx*cy,cx*cy,0, 0,0,0,1]);
+}
+
+let prog=null, vao=null, vCount=0, loc={}, autoSpin=true, rotY=0.4, rotX=0.32, drag=false, lx=0, ly=0, rec=null, chunks=[], lastT=performance.now();
+
+function uploadProp() {
+  if (!gl) return;
+  const g = buildGeom($("propType").value); vCount = g.count;
+  if (vao) gl.deleteVertexArray(vao); vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  [g.pos, g.nrm].forEach((arr, idx) => {
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(idx); gl.vertexAttribPointer(idx, 3, gl.FLOAT, false, 0, 0);
+  });
+}
+
+function initGL() {
+  if (!gl) return;
+  const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
+  prog = gl.createProgram(); gl.attachShader(prog, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog);
+  ["uMvp","uModel","uNormMat","uCam","uBase","uKeyCol","uFillCol","uRimCol","uKeyDir","uSpec","uRim"].forEach(n => loc[n] = gl.getUniformLocation(prog, n));
+  uploadProp();
+}
+
+function render(now) {
+  const dt = Math.min(0.05, (now - lastT) * 0.001); lastT = now;
+  if (autoSpin && !drag) rotY += dt * +$("spd").value * 1.4;
+  $("vSpd").textContent = (+$("spd").value).toFixed(2); $("vSpec").textContent = (+$("spec").value).toFixed(2);
+  $("vRim").textContent = (+$("rim").value).toFixed(2); $("vAz").textContent = $("az").value + "°";
+  if (gl && prog && vao) {
+    const isA = $("bgMode").value === "alpha"; canvas.className = isA ? "checker" : "black";
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, isA ? 0 : 1);
+    gl.enable(gl.DEPTH_TEST); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(prog); gl.bindVertexArray(vao);
+    const model = rotXY(rotX, rotY), view = new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,-4.2,1]);
+    const mvp = mul4(persp(0.72, canvas.width / canvas.height, 0.1, 30), mul4(view, model));
+    const nm = new Float32Array([model[0],model[1],model[2], model[4],model[5],model[6], model[8],model[9],model[10]]);
+    const azR = +$("az").value * Math.PI / 180;
+    gl.uniformMatrix4fv(loc.uMvp, false, mvp); gl.uniformMatrix4fv(loc.uModel, false, model); gl.uniformMatrix3fv(loc.uNormMat, false, nm);
+    gl.uniform3fv(loc.uCam, [0,0,4.2]); gl.uniform3fv(loc.uBase, hexRgb($("cBase").value));
+    gl.uniform3fv(loc.uKeyCol, hexRgb($("cKey").value)); gl.uniform3fv(loc.uFillCol, hexRgb($("cFill").value));
+    gl.uniform3fv(loc.uRimCol, hexRgb($("cRim").value)); gl.uniform3fv(loc.uKeyDir, [Math.cos(azR),0.72,Math.sin(azR)]);
+    gl.uniform1f(loc.uSpec, +$("spec").value); gl.uniform1f(loc.uRim, +$("rim").value);
+    gl.drawArrays(gl.TRIANGLES, 0, vCount);
+  }
+  requestAnimationFrame(render);
+}
+
+canvas.onpointerdown=(e)=>{drag=true;lx=e.clientX;ly=e.clientY;};window.onpointerup=()=>{drag=false;};
+window.onpointermove=(e)=>{if(!drag)return;rotY+=(e.clientX-lx)*0.01;rotX=Math.max(-1.4,Math.min(1.4,rotX+(e.clientY-ly)*0.01));lx=e.clientX;ly=e.clientY;};
+$("propType").onchange=uploadProp;
+$("btnSpin").onclick=()=>{autoSpin=!autoSpin;$("btnSpin").textContent="自动旋转: "+(autoSpin?"开":"关");};
+$("pGold").onclick=()=>{$("cBase").value="#f59e0b";$("cKey").value="#fff7d6";$("cFill").value="#fb923c";$("cRim").value="#fde047";$("spec").value=1.7;$("rim").value=1.35;};
+$("pCyber").onclick=()=>{$("cBase").value="#06b6d4";$("cKey").value="#e0f2fe";$("cFill").value="#8b5cf6";$("cRim").value="#f43f5e";$("spec").value=1.45;$("rim").value=1.75;};
+$("pGlass").onclick=()=>{$("cBase").value="#93c5fd";$("cKey").value="#ffffff";$("cFill").value="#38bdf8";$("cRim").value="#e0f2fe";$("spec").value=2.1;$("rim").value=1.9;};
+$("btnPng").onclick=()=>{const a=document.createElement("a");a.href=canvas.toDataURL("image/png");a.download=`studio90_${$("propType").value}.png`;a.click();};
+$("btnRec").onclick=()=>{
+  if(rec&&rec.state==="recording"){rec.stop();return;}
+  chunks=[];const m=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
+  rec=new MediaRecorder(canvas.captureStream(60),{mimeType:m,videoBitsPerSecond:9000000});
+  rec.ondataavailable=(e)=>{if(e.data.size)chunks.push(e.data);};
+  rec.onstop=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(chunks,{type:"video/webm"}));a.download=`studio90_${$("propType").value}_turntable.webm`;a.click();$("btnRec").textContent="录制 360° WebM";};
+  rec.start();$("btnRec").textContent="停止录制 WebM";
+};
+initGL();requestAnimationFrame(render);
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_121_ceo_office_4angle_continuity_9x16",
+  "title_zh": "摩天总裁办公室四机位正反打连贯悬疑（9:16）",
+  "title_en": "CEO Penthouse Office 4-Angle Continuity Suspense (9:16)",
+  "genre": "short_drama_9x16",
+  "description_zh": "同场景四机位正反打连贯配方：在 room_01 摩天顶层总裁办公室内依次完成 A1 全景定场 -> A2 过肩焦点 -> A3 门廊反打 -> A4 局部细节切镜，配 41_ 写实道具拟音、28_ 都市悬疑人声槽混音与 12_ 极简白金字幕。",
+  "description_en": "Continuous 4-angle shot-reverse-shot suspense scene inside room_01 CEO Penthouse Office (a1 -> a2 -> a3 -> a4) with 41_ foley, 28_ voice-pocket suspense bed, and 12_ platinum subtitles.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.25,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_104_摩天总裁蓝金商战调_SkyscraperCEOBlueGold.cube",
+    "intensity": 0.36
+  },
+  "shots": [
+    {
+      "id": "shot_a1",
+      "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a1_wide_9x16.png",
+      "duration": 3.2,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.25
+      }
+    },
+    {
+      "id": "shot_a2",
+      "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a2_ots_focus_9x16.png",
+      "duration": 3.2,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.06,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "fade",
+        "duration": 0.2
+      }
+    },
+    {
+      "id": "shot_a3",
+      "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a3_reverse_door_9x16.png",
+      "duration": 3.1,
+      "ken_burns": "pan_left",
+      "zoom_amount": 0.06,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.2
+      }
+    },
+    {
+      "id": "shot_a4",
+      "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a4_detail_corner_9x16.png",
+      "duration": 3.15,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09
+    }
+  ],
+  "overlays": [],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_01_都市悬疑人声槽混音_UrbanSuspenseVoiceBed_60s.wav",
+      "gain_db": -3.5,
+      "loop": true,
+      "fade_in": 0.25,
+      "fade_out": 0.5
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_05_executive_boardroom_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.25,
+      "fade_out": 0.5
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_16_真皮公文包黄铜扣合_LeatherBriefcaseBrassClasps.wav",
+        "at": 2.95,
+        "align_peak": false,
+        "gain_db": -6.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_45_厚重实木大门怒摔闭合_HeavyWoodenDoorDramaticSlam.wav",
+        "at": 5.95,
+        "align_peak": false,
+        "gain_db": -7.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_15_机械腕表上链咔哒_MechanicalWristwatchWindTick.wav",
+        "at": 9.0,
+        "align_peak": false,
+        "gain_db": -6.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_35_极简奢品白金字幕_9x16.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 2.9,
+        "style": "Main",
+        "text": "A1 全景定场 · 顶层总裁办公室"
+      },
+      {
+        "start": 3.15,
+        "end": 5.85,
+        "style": "Main",
+        "text": "A2 过肩焦点 · 股权协议已落笔"
+      },
+      {
+        "start": 6.1,
+        "end": 8.75,
+        "style": "Accent",
+        "text": "A3 门廊反打 · 推门入局"
+      },
+      {
+        "start": 9.0,
+        "end": 11.65,
+        "style": "Main",
+        "text": "A4 细节切镜 · 沉默即答案"
+      }
+    ]
+  }
+}

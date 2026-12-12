@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0",
+  "grid_id": "beatgrid_13_techkeynote126grid",
+  "title_zh": "科技发布126BPM全息科普节拍（126 BPM · 30s · 16:9）",
+  "title_en": "TechKeynote126Grid Beat-Sync Cut Grid (126 BPM, 30s, 16:9)",
+  "platform_profile": "wechat_bilibili_16x9",
+  "aspect_ratio": "16:9",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "bpm": 126,
+  "time_signature": "4/4",
+  "sec_per_beat": 0.47619,
+  "sec_per_bar": 1.904762,
+  "target_duration_sec": 30,
+  "actual_grid_duration_sec": 30.0,
+  "pacing_curve": "explainer_chapter_pulse",
+  "contains_people": false,
+  "contains_vocals": false,
+  "audio_backbone": {
+    "drum_loop": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_13_都市时尚浩室节拍_ChicHousePulse_126bpm_8bar.wav",
+      "bpm": 126,
+      "duration_sec": 15.238,
+      "sync_peak_sec": 3.83,
+      "loop": true,
+      "recommended_gain_db": -14.0
+    },
+    "voice_pocket_submix_60s": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_08_科技硬件发布人声槽混音_TechKeynoteVoiceBed_60s.wav",
+      "bpm": 124,
+      "measured_lufs": -20.0,
+      "recommended_gain_db": -2.0
+    }
+  },
+  "hero_presynced_av_transition": {
+    "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_13_横屏全息激光矩阵扫描套件_HoloLaserGridImpact_16x9_60fps.mp4",
+    "visual_cut_peak_sec": 0.633,
+    "sync_peak_sec": 0.632,
+    "av_sync_offset_ms": -1.0,
+    "mode": "screen_blend"
+  },
+  "cuts": [
+    {
+      "cut_index": 0,
+      "bar": 1,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 0.0,
+      "time_sec": 0.0,
+      "frame_30fps": 0,
+      "frame_60fps": 0,
+      "shot_duration_sec": 3.8095,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "chapter_open",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": null,
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 1,
+      "bar": 3,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 8.0,
+      "time_sec": 3.8095,
+      "frame_30fps": 114,
+      "frame_60fps": 229,
+      "shot_duration_sec": 3.8095,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "data_explain",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_24_霓虹激光网格扫描_LaserGridScan_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.6,
+        "overlay_start_sec": 3.2095,
+        "overlay_start_frame_30fps": 96,
+        "overlay_start_frame_60fps": 193,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_07_数字故障电流_GlitchZap.wav",
+        "sync_peak_sec": 0.305,
+        "trigger_start_sec": 3.5045,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 2,
+      "bar": 5,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 16.0,
+      "time_sec": 7.619,
+      "frame_30fps": 229,
+      "frame_60fps": 457,
+      "shot_duration_sec": 1.9048,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "callout_pop",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_27_极速中心缩放眩光_ZoomFlare_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 7.119,
+        "overlay_start_frame_30fps": 214,
+        "overlay_start_frame_60fps": 427,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_05_清脆气泡弹窗_PopBubble.wav",
+        "sync_peak_sec": 0.025,
+        "trigger_start_sec": 7.594,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 3,
+      "bar": 6,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 20.0,
+      "time_sec": 9.5238,
+      "frame_30fps": 286,
+      "frame_60fps": 571,
+      "shot_duration_sec": 3.8095,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "deep_dive",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_02_赛博故障RGB撕裂_CyberGlitch_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 9.0238,
+        "overlay_start_frame_30fps": 271,
+        "overlay_start_frame_60fps": 541,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_125_极速甩镜鞭响转场_WhipPanWhoosh.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 9.2588,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 4,
+      "bar": 8,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 28.0,
+      "time_sec": 13.3333,
+      "frame_30fps": 400,
+      "frame_60fps": 800,
+      "shot_duration_sec": 1.9048,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "summary_cut",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_24_霓虹激光网格扫描_LaserGridScan_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.6,
+        "overlay_start_sec": 12.7333,
+        "overlay_start_frame_30fps": 382,
+        "overlay_start_frame_60fps": 764,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_107_全息投影启动嗡鸣_HologramBootHum.wav",
+        "sync_peak_sec": 0.785,
+        "trigger_start_sec": 12.5483,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 5,
+      "bar": 9,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 32.0,
+      "time_sec": 15.2381,
+      "frame_30fps": 457,
+      "frame_60fps": 914,
+      "shot_duration_sec": 3.8095,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "chapter_open",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_13_横屏全息激光矩阵扫描套件_HoloLaserGridImpact_16x9_60fps.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": true,
+        "visual_cut_peak_sec": 0.633,
+        "overlay_start_sec": 14.6051,
+        "overlay_start_frame_30fps": 438,
+        "overlay_start_frame_60fps": 876,
+        "duration_sec": 1.3
+      },
+      "sfx_asset": null
+    },
+    {
+      "cut_index": 6,
+      "bar": 11,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 40.0,
+      "time_sec": 19.0476,
+      "frame_30fps": 571,
+      "frame_60fps": 1143,
+      "shot_duration_sec": 3.8095,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "data_explain",
+      "camera_motion_hint": "zoom_in",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_02_赛博故障RGB撕裂_CyberGlitch_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 18.5476,
+        "overlay_start_frame_30fps": 556,
+        "overlay_start_frame_60fps": 1113,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_05_清脆气泡弹窗_PopBubble.wav",
+        "sync_peak_sec": 0.025,
+        "trigger_start_sec": 19.0226,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 7,
+      "bar": 13,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 48.0,
+      "time_sec": 22.8571,
+      "frame_30fps": 686,
+      "frame_60fps": 1371,
+      "shot_duration_sec": 1.9048,
+      "shot_duration_beats": 4.0,
+      "shot_energy": "callout_pop",
+      "camera_motion_hint": "pan_right",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_24_霓虹激光网格扫描_LaserGridScan_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.6,
+        "overlay_start_sec": 22.2571,
+        "overlay_start_frame_30fps": 668,
+        "overlay_start_frame_60fps": 1335,
+        "duration_sec": 1.2
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_125_极速甩镜鞭响转场_WhipPanWhoosh.wav",
+        "sync_peak_sec": 0.265,
+        "trigger_start_sec": 22.5921,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 8,
+      "bar": 14,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 52.0,
+      "time_sec": 24.7619,
+      "frame_30fps": 743,
+      "frame_60fps": 1486,
+      "shot_duration_sec": 3.8095,
+      "shot_duration_beats": 8.0,
+      "shot_energy": "deep_dive",
+      "camera_motion_hint": "zoom_out",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_27_极速中心缩放眩光_ZoomFlare_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 24.2619,
+        "overlay_start_frame_30fps": 728,
+        "overlay_start_frame_60fps": 1456,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_107_全息投影启动嗡鸣_HologramBootHum.wav",
+        "sync_peak_sec": 0.785,
+        "trigger_start_sec": 23.9769,
+        "gain_db": -10.0
+      }
+    },
+    {
+      "cut_index": 9,
+      "bar": 16,
+      "beat_in_bar": 1.0,
+      "cumulative_beat": 60.0,
+      "time_sec": 28.5714,
+      "frame_30fps": 857,
+      "frame_60fps": 1714,
+      "shot_duration_sec": 1.4286,
+      "shot_duration_beats": 3.0,
+      "shot_energy": "summary_cut",
+      "camera_motion_hint": "static_hero",
+      "transition_asset": {
+        "path": "03_transitions_视频转场/trans_02_赛博故障RGB撕裂_CyberGlitch_1080p60.mp4",
+        "mode": "screen_blend",
+        "is_presynced_av_kit": false,
+        "visual_cut_peak_sec": 0.5,
+        "overlay_start_sec": 28.0714,
+        "overlay_start_frame_30fps": 842,
+        "overlay_start_frame_60fps": 1684,
+        "duration_sec": 1.0
+      },
+      "sfx_asset": {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_07_数字故障电流_GlitchZap.wav",
+        "sync_peak_sec": 0.305,
+        "trigger_start_sec": 28.2664,
+        "gain_db": -10.0
+      }
+    }
+  ]
+}

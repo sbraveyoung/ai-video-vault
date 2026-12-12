@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 赛博扫描故障花字字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,STHeiti Medium,68,&H00FFF53D,&H00932EFF,&H00260712,&H66260712,-1,0,0,0,100,100,4,0,1,6,4,2,64,64,410,1
+Style: Sub,STHeiti Medium,48,&H00932EFF,&H00FFF53D,&H00260712,&H66260712,0,0,0,0,100,100,3,0,1,4,4,2,64,64,410,1
+Style: Accent,STHeiti Medium,72,&H00932EFF,&H00FFF53D,&H00260712,&H66260712,-1,0,0,0,100,100,5,0,1,6,4,2,64,64,410,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:02.60,Main,,0,0,0,,{\fad(40,60)\fax-0.18\t(0,80,\fax0.12)\t(80,150,\fax0)\blur1.4}SYSTEM ONLINE // 霓虹频段同步完成
+Dialogue: 0,0:00:02.85,0:00:05.60,Accent,,0,0,0,,{\fad(40,60)\fax0.16\t(0,90,\fax0)}午夜地下铁信号过载 · 矩阵边界打开
+Dialogue: 0,0:00:05.85,0:00:08.80,Main,,0,0,0,,{\fad(40,60)\fscx112\fscy92\t(0,110,\fscx100\fscy100)}双屏视界切换 · 极速跃迁倒计时
+Dialogue: 0,0:00:09.05,0:00:11.90,Sub,,0,0,0,,{\fad(50,70)}FREQ 124 BPM │ 量子时间线校准 99.8%
+Dialogue: 0,0:00:12.15,0:00:14.40,Accent,,0,0,0,,{\fad(40,100)\fax-0.14\t(0,80,\fax0)}NEXT SECTOR UNLOCKED // 敬请期待

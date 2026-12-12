@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_56",
+  "file_name": "ffpreset_56_crisp_architectural_monochrome_selenium.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_56_crisp_architectural_monochrome_selenium.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「锐利建筑黑白硒调暗房印相」（ffpreset_56_crisp_architectural_monochrome_selenium.sh）：艺术级建筑黑白暗房硒调管线：红橙滤镜黑白通道混合压暗天空并提亮建筑立面、强化石材结构微锐化，并赋予冷雅紫棕硒调暗影与暖象牙白高光。 用法：`./ffpreset_56_crisp_architectural_monochrome_selenium.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Crisp Architectural Monochrome Selenium Tone' (ffpreset_56_crisp_architectural_monochrome_selenium.sh): Fine-art architectural monochrome selenium darkroom pipeline with red-filtered sky contrast, crisp unsharp structural micro-contrast, and eggplant-plum selenium shadow toning. Usage: ./ffpreset_56_crisp_architectural_monochrome_selenium.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, setsar, format, split, colorchannelmixer, curves, colorbalance, eq, unsharp, vignette, setparams），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, SHARP_AMT, SELENIUM_STR, CONTRAST, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「锐利建筑黑白硒调暗房印相」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["冷静高级", "雕塑质感", "命令行滤镜", "影展黑白"],
+  "scene_tags": ["现代建筑", "极简几何", "城市光影", "建筑黑白", "硒调暗房", "高反差单色", "结构锐化", "architectural-monochrome", "selenium-tone", "fine-art-bw", "darkroom-print"],
+  "genre_fit": ["建筑纪录片", "艺术短片", "高奢品牌片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_56_crisp_architectural_monochrome_selenium.sh' input.mp4 output.mp4  # ./ffpreset_56_crisp_architectural_monochrome_selenium.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2385,
+    "line_count": 47,
+    "description": "Crisp Architectural Monochrome Selenium Tone (锐利建筑黑白硒调暗房印相)",
+    "cli_usage": "./ffpreset_56_crisp_architectural_monochrome_selenium.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "SHARP_AMT", "SELENIUM_STR", "CONTRAST", "CRF"],
+    "ffmpeg_filters": ["scale", "setsar", "format", "split", "colorchannelmixer", "curves", "colorbalance", "eq", "unsharp", "vignette", "setparams"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

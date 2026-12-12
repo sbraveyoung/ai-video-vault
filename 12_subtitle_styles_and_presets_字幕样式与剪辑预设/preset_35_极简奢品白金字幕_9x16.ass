@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 极简奢品白金字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Songti SC,50,&H00FDFBFB,&H00CCD4D8,&H4C221E1C,&H7F14100E,0,0,0,0,100,100,8,0,1,2,2,2,96,96,340,1
+Style: Sub,Songti SC,32,&H00CCD4D8,&H00FDFBFB,&H59221E1C,&H8C14100E,0,0,0,0,100,100,9,0,1,2,2,2,96,96,272,1
+Style: Accent,Songti SC,56,&H00E4E8EC,&H00FDFBFB,&H44221E1C,&H7714100E,0,0,0,0,100,100,11,0,1,2,3,2,96,96,340,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.35,0:00:03.40,Accent,,0,0,0,,{\fad(320,300)\fsp14\t(0,520,\fsp11)}极简廓形 · 于克制中雕刻光影层次
+Dialogue: 0,0:00:03.75,0:00:06.95,Main,,0,0,0,,{\fad(300,280)\fsp11\t(0,480,\fsp8)}手工拉丝铂金切面，折射冷冽而恒久的秩序美感
+Dialogue: 0,0:00:07.25,0:00:10.15,Sub,,0,0,0,,{\fad(300,280)}ATELIER EDITION  ·  PLATINUM SILHOUETTE
+Dialogue: 0,0:00:10.45,0:00:13.25,Main,,0,0,0,,{\fad(300,280)\fsp11\t(0,480,\fsp8)}舍弃多余装饰，只保留材质本身的呼吸与重量
+Dialogue: 0,0:00:13.55,0:00:15.00,Accent,,0,0,0,,{\fad(280,360)\fsp14\t(0,460,\fsp11)}时间淬炼 · 经典留白

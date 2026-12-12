@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_39_json",
+  "file_name": "preset_39_电商卖点爆款弹跳_9x16.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_39_电商卖点爆款弹跳_9x16.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「电商卖点爆款弹跳字幕（9:16 竖屏）」（slug: ecommerce_viral_bounce_pop），含字体、色值、安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'ecommerce_viral_bounce_pop' (E-Commerce Viral Product-Benefit Bounce Subtitle (9:16)) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_39_电商卖点爆款弹跳_9x16.ass 1:1 配套，供 AI Agent 与 Python CLI 读取设计 Token 与推荐场景。",
+  "when_to_use_zh": "专为抖音/视频号 9:16 电商卖点与好物测评设计，亮柠檬金超大粗黑体配浓咖厚描边、烈焰红强调标与 112% 弹簧过冲弹跳动效。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["高转化感", "爆款弹跳", "视觉吸睛", "明快节奏"],
+  "scene_tags": ["样式规范", "9:16", "ecommerce_viral_bounce_pop"],
+  "genre_fit": ["电商种草", "数码开箱", "好物测评", "爆款信息流"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_39_电商卖点爆款弹跳_9x16.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1738,
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "电商卖点爆款弹跳字幕（9:16 竖屏）",
+    "preset_id": "preset_39",
+    "slug": "ecommerce_viral_bounce_pop",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "typography": {
+      "font_primary": "STHeiti Medium",
+      "font_fallbacks": ["Hiragino Sans GB", "PingFang SC", "Helvetica Neue"],
+      "font_size_px": 64,
+      "sub_font_size_px": 42,
+      "bold": true,
+      "letter_spacing_px": 3
+    },
+    "colors": {
+      "primary_hex": "#FFE63B",
+      "secondary_hex": "#FFFFFF",
+      "outline_hex": "#1A0E0AFF",
+      "shadow_hex": "#120906CC"
+    },
+    "recommended_genres": ["电商种草", "数码开箱", "好物测评", "爆款信息流"]
+  }
+}

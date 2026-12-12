@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 85 · 视差与 Ken Burns 首尾帧构图及 FFmpeg 导出台 · KenBurns Framer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090d16;color:#e7effa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#121826;border-bottom:1px solid #26344d;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#38bdf8}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{background:#1a2335;color:#e7effa;border:1px solid #30415e;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#38bdf8}
+button.primary{background:#0284c7;border-color:#38bdf8;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:300px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #26344d;background:#0e1421;overflow:auto}
+.stage{padding:14px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.views{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas{border:1px solid #2b3a55;border-radius:8px;background:#05080f;max-width:100%}
+textarea{width:100%;height:110px;background:#060a12;color:#a5f3fc;border:1px solid #24334b;border-radius:6px;padding:8px;font-family:monospace;font-size:11px}
+.drop{border:1px dashed #38bdf8;border-radius:6px;padding:8px;text-align:center;font-size:11px;color:#7dd3fc;margin-bottom:10px}
+@media(max-width:940px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 85 · Ken Burns 首尾帧构图预览 & FFmpeg zoompan 命令生成器</h1>
+  <div class="bar">
+    <button id="pPush">慢速推进</button>
+    <button id="pPull">缓拉全景</button>
+    <button id="pPan">横向摇镜</button>
+    <button id="pDiag">对角线揭示</button>
+    <button id="btnCopy" class="primary">复制 FFmpeg CLI</button>
+    <button id="btnPng">导出首尾帧图</button>
+    <button id="btnRec">录制 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <div class="drop" id="dropZone">拖拽静帧图片到此 或 选择文件<input id="fileIn" type="file" accept="image/*" style="margin-top:6px;width:100%"></div>
+    <label>输入文件路径 (CLI 用)<input id="srcPath" value="input_still.png"></label>
+    <div class="row">
+      <label>画幅
+        <select id="aspect"><option value="16:9">16:9 (1920×1080)</option><option value="9:16">9:16 (1080×1920)</option></select>
+      </label>
+      <label>时长 (s) / FPS
+        <div style="display:flex;gap:4px">
+          <input id="dur" type="number" min="1" max="20" step="0.5" value="5" style="width:50%">
+          <select id="fps" style="width:50%"><option value="30">30</option><option value="60">60</option><option value="24">24</option></select>
+        </div>
+      </label>
+    </div>
+    <div style="font-size:11px;color:#38bdf8;margin:6px 0 4px;font-weight:600">■ 起始帧 Start Keyframe (青框)</div>
+    <label>起始缩放 (<span id="vZ0">1.05</span>)<input id="z0" type="range" min="1.0" max="2.0" step="0.01" value="1.05"></label>
+    <div class="row">
+      <label>起点 X (<span id="vX0">0.50</span>)<input id="x0" type="range" min="0" max="1" step="0.01" value="0.50"></label>
+      <label>起点 Y (<span id="vY0">0.50</span>)<input id="y0" type="range" min="0" max="1" step="0.01" value="0.50"></label>
+    </div>
+    <div style="font-size:11px;color:#f59e0b;margin:6px 0 4px;font-weight:600">■ 结束帧 End Keyframe (琥珀框)</div>
+    <label>结束缩放 (<span id="vZ1">1.28</span>)<input id="z1" type="range" min="1.0" max="2.0" step="0.01" value="1.28"></label>
+    <div class="row">
+      <label>终点 X (<span id="vX1">0.62</span>)<input id="x1" type="range" min="0" max="1" step="0.01" value="0.62"></label>
+      <label>终点 Y (<span id="vY1">0.42</span>)<input id="y1" type="range" min="0" max="1" step="0.01" value="0.42"></label>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="views">
+      <div>
+        <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">构图关键帧参考 (青=起 / 橙=终)</div>
+        <canvas id="mapCv" width="440" height="280"></canvas>
+      </div>
+      <div>
+        <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">实时运镜输出预览</div>
+        <canvas id="prevCv" width="440" height="248"></canvas>
+      </div>
+    </div>
+    <div style="width:100%;max-width:900px">
+      <div style="font-size:11px;color:#7dd3fc;margin-bottom:4px">FFmpeg H.264 BT.709 TV zoompan 命令 (直接终端可执行)</div>
+      <textarea id="cliOut" readonly></textarea>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let userImg = null, startT = performance.now(), rec = null, chunks = [];
+const fallbackCv = document.createElement("canvas"); fallbackCv.width = 960; fallbackCv.height = 540;
+(function drawFallback() {
+  const ctx = fallbackCv.getContext("2d"), W = 960, H = 540;
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#0f1e36"); g.addColorStop(0.5, "#1e3a5f"); g.addColorStop(1, "#0b1322");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(640, 180, 58, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#0b1526"; ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(240, 260); ctx.lineTo(480, 380); ctx.lineTo(740, 210); ctx.lineTo(W, 390); ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "rgba(125,211,252,0.22)"; ctx.lineWidth = 1;
+  for (let i = 1; i < 12; i++) { ctx.beginPath(); ctx.moveTo(i * 80, 0); ctx.lineTo(i * 80, H); ctx.stroke(); }
+})();
+
+function getCfg() {
+  const is916 = $("aspect").value === "9:16";
+  return {
+    src: $("srcPath").value.trim() || "input_still.png",
+    W: is916 ? 1080 : 1920, H: is916 ? 1920 : 1080, is916,
+    dur: Math.max(1, Number($("dur").value) || 5),
+    fps: Number($("fps").value) || 30,
+    z0: +$("z0").value, x0: +$("x0").value, y0: +$("y0").value,
+    z1: +$("z1").value, x1: +$("x1").value, y1: +$("y1").value
+  };
+}
+
+function buildCli(c) {
+  const frames = Math.round(c.dur * c.fps);
+  const dz = (c.z1 - c.z0).toFixed(4);
+  const dx = (c.x1 - c.x0).toFixed(4);
+  const dy = (c.y1 - c.y0).toFixed(4);
+  const zExpr = `${c.z0.toFixed(3)}+(${dz})*(on/${frames})`;
+  const xExpr = `clip((iw-iw/zoom)*(${c.x0.toFixed(3)}+(${dx})*(on/${frames})),0,iw-iw/zoom)`;
+  const yExpr = `clip((ih-ih/zoom)*(${c.y0.toFixed(3)}+(${dy})*(on/${frames})),0,ih-ih/zoom)`;
+  return `/opt/homebrew/bin/ffmpeg -y -loop 1 -t ${c.dur} -i "${c.src}" -vf "scale=${c.W*2}:${c.H*2}:force_original_aspect_ratio=increase,crop=${c.W*2}:${c.H*2},setsar=1,zoompan=z='${zExpr}':x='${xExpr}':y='${yExpr}':d=${frames}:s=${c.W}x${c.H}:fps=${c.fps},format=yuv420p" -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 18 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart kenburns_out.mp4`;
+}
+
+function updateLabels() {
+  const c = getCfg();
+  $("vZ0").textContent = c.z0.toFixed(2); $("vX0").textContent = c.x0.toFixed(2); $("vY0").textContent = c.y0.toFixed(2);
+  $("vZ1").textContent = c.z1.toFixed(2); $("vX1").textContent = c.x1.toFixed(2); $("vY1").textContent = c.y1.toFixed(2);
+  $("cliOut").value = buildCli(c);
+}
+
+function drawFrame(now) {
+  const c = getCfg(), img = userImg || fallbackCv;
+  const u = ((now - startT) / 1000 % c.dur) / c.dur;
+  const pw = c.is916 ? 250 : 440, ph = c.is916 ? 444 : 248;
+  const mc = $("mapCv"), pc = $("prevCv");
+  if (pc.width !== pw || pc.height !== ph) { pc.width = pw; pc.height = ph; }
+
+  // Map canvas with start/end crop boxes
+  const mctx = mc.getContext("2d"), mw = mc.width, mh = mc.height;
+  mctx.drawImage(img, 0, 0, mw, mh);
+  const drawBox = (z, cx, cy, col, lbl) => {
+    const bw = mw / z, bh = mh / z;
+    const bx = (mw - bw) * cx, by = (mh - bh) * cy;
+    mctx.strokeStyle = col; mctx.lineWidth = 2.5; mctx.strokeRect(bx, by, bw, bh);
+    mctx.fillStyle = col; mctx.font = "bold 11px monospace"; mctx.fillText(lbl, bx + 6, by + 15);
+  };
+  drawBox(c.z0, c.x0, c.y0, "#38bdf8", "START");
+  drawBox(c.z1, c.x1, c.y1, "#f59e0b", "END");
+
+  // Live animated preview
+  const z = c.z0 + (c.z1 - c.z0) * u;
+  const fx = c.x0 + (c.x1 - c.x0) * u, fy = c.y0 + (c.y1 - c.y0) * u;
+  const sw = img.width / z, sh = img.height / z;
+  const sx = (img.width - sw) * fx, sy = (img.height - sh) * fy;
+  const pctx = pc.getContext("2d");
+  pctx.drawImage(img, sx, sy, sw, sh, 0, 0, pw, ph);
+  pctx.fillStyle = "rgba(8,12,20,0.68)"; pctx.fillRect(8, 8, 175, 22);
+  pctx.fillStyle = "#e2e8f0"; pctx.font = "11px monospace";
+  pctx.fillText(`t=${(u * c.dur).toFixed(2)}s  Z=${z.toFixed(2)}x`, 14, 23);
+
+  requestAnimationFrame(drawFrame);
+}
+
+function loadFile(f) {
+  if (!f) return;
+  $("srcPath").value = f.name;
+  const im = new Image(); im.onload = () => { userImg = im; updateLabels(); }; im.src = URL.createObjectURL(f);
+}
+$("fileIn").onchange = (e) => loadFile(e.target.files[0]);
+$("dropZone").ondragover = (e) => e.preventDefault();
+$("dropZone").ondrop = (e) => { e.preventDefault(); loadFile(e.dataTransfer.files[0]); };
+
+function setP(m) { Object.entries(m).forEach(([k, v]) => $(k).value = v); startT = performance.now(); updateLabels(); }
+$("pPush").onclick = () => setP({ z0: 1.0, x0: 0.5, y0: 0.5, z1: 1.24, x1: 0.5, y1: 0.5 });
+$("pPull").onclick = () => setP({ z0: 1.32, x0: 0.5, y0: 0.45, z1: 1.0, x1: 0.5, y1: 0.5 });
+$("pPan").onclick = () => setP({ z0: 1.22, x0: 0.1, y0: 0.5, z1: 1.22, x1: 0.9, y1: 0.5 });
+$("pDiag").onclick = () => setP({ z0: 1.15, x0: 0.15, y0: 0.78, z1: 1.35, x1: 0.82, y1: 0.22 });
+["srcPath","aspect","dur","fps","z0","x0","y0","z1","x1","y1"].forEach((id) => $(id).addEventListener("input", updateLabels));
+$("btnCopy").onclick = () => navigator.clipboard && navigator.clipboard.writeText($("cliOut").value);
+$("btnPng").onclick = () => { const a = document.createElement("a"); a.href = $("mapCv").toDataURL("image/png"); a.download = "kenburns_keyframes.png"; a.click(); };
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  if (!window.MediaRecorder) return;
+  startT = performance.now(); chunks = [];
+  rec = new MediaRecorder($("prevCv").captureStream(30), { mimeType: "video/webm" });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = "kenburns_preview.webm"; a.click(); $("btnRec").textContent = "录制 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "⏹ 停止录制";
+};
+updateLabels(); requestAnimationFrame(drawFrame);
+</script>
+</body>
+</html>

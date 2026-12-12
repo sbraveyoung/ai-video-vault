@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "26_ai_renderer_audio_subs",
+  "file_name": "ai_renderer_audio_subs.py",
+  "relative_path": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_renderer_audio_subs.py",
+  "category": "26_ai_auto_edit_engine",
+  "subcategory": "engine_cli_scripts",
+  "asset_type": "python_cli_engine",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "AI 自动剪辑引擎音频母带与 ASS 字幕子模块，负责前景 voiceover（支持外部绝对路径与 36_ room_ir afir 立体声卷积）、4 轨立体声混音、定时闪避、峰值对齐音效、EBU R128 loudnorm + alimiter 母带及 libass/Pillow 双通道字幕渲染。",
+  "summary_en": "Audio multi-track mixing (first-class voiceover with optional room_ir afir convolution + 4-track beds/SFX), EBU R128 mastering, and dual-path ASS subtitle rendering helper module imported by ai_timeline_renderer.py.",
+  "ai_director_notes_zh": "供 ai_timeline_renderer.py 内部导入调用，也可在单元测试中独立校验音频滤镜图与 ASS 解析。",
+  "when_to_use_zh": "在自动化选片检索、构建 .edit.json 剪辑工程与一键渲染成片流程中直接调用。",
+  "avoid_when_zh": "请勿作为媒体轨道直接输入 FFmpeg；应通过 Python CLI 或模块接口调用。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化引擎", "工程工具", "高效精准"],
+  "scene_tags": ["AI剪辑管线", "自动检索", "声明式渲染"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "ai_pipeline"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python -c \"import sys; sys.path.insert(0, '26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库'); import ai_renderer_audio_subs\""
+  },
+  "measured_tech": {
+    "file_size_bytes": 20472,
+    "line_count": 502,
+    "top_level_classes": [],
+    "top_level_functions": [
+      "load_sidecar_meta",
+      "ffmpeg_has_filter",
+      "_duck_volume_expr",
+      "resolve_audio_path",
+      "normalize_voiceover_specs",
+      "resolve_at_time",
+      "build_audio_filtergraph",
+      "_ass_time_to_sec",
+      "_ass_color_to_rgba",
+      "parse_ass_file",
+      "_pick_font",
+      "render_subtitles_to_pngs"
+    ],
+    "cli_flags": [],
+    "doc_summary": "Audio multi-track mixing (voiceover + BGM/ambience/rhythm/SFX), EBU R128 mastering, and ASS subtitle rendering helpers"
+  }
+}

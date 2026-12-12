@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat47_bench_03_widescreen_16x9_wechat_pipeline",
+  "file_name": "bench_03_widescreen_16x9_wechat_pipeline.json",
+  "relative_path": "47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/bench_03_widescreen_16x9_wechat_pipeline.json",
+  "category": "47_ai_end_to_end_pipeline_benchmarks",
+  "subcategory": "benchmark_matrix_specs",
+  "asset_type": "benchmark_matrix_spec",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "基准测试矩阵规格「横屏 16:9 视频号中视频全链路基准」（12 个用例，21 个素材/配方引用全部落盘校验）：recipe_89..100 横屏配方 dry-run 全通过；recipe_89..96 已端到端实渲染为 ai_cut_33..40 并通过验收。",
+  "summary_en": "Benchmark matrix spec 'Widescreen 16:9 WeChat Pipeline' (12 cases, 21 on-disk verified refs).",
+  "ai_director_notes_zh": "由 run_ai_editor_regression.py 及 CI 读取；suite=pipeline_16x9，所有路径均相对素材库根目录，可直接用于自动化断言。",
+  "when_to_use_zh": "横屏配方或渲染引擎改动后运行该基准矩阵做回归验收。",
+  "avoid_when_zh": "不产出任何画面/音频素材，仅用于自动化验收与回归；不要当作剪辑素材检索。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "qa_benchmark",
+  "mood_tags": ["横屏出片", "视频号规格"],
+  "scene_tags": ["16:9成片", "端到端渲染"],
+  "genre_fit": ["ai_pipeline", "qa_regression", "automation"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "manifest_recipe_json",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": 0.0,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B -c \"import json;d=json.load(open('47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/bench_03_widescreen_16x9_wechat_pipeline.json'));print(d['bench_id'],len(d['matrix']))\""
+  },
+  "measured_tech": {
+    "file_size_bytes": 13494,
+    "bench_id": "bench_03_widescreen_16x9_wechat_pipeline",
+    "suite": "pipeline_16x9",
+    "case_count": 12,
+    "asset_refs_verified_on_disk": 21,
+    "json_valid": true
+  }
+}

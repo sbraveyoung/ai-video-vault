@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 治愈系柔光弹入字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Hiragino Sans GB,58,&H00EBF8FF,&H007EA9F4,&H0028344A,&H991A2538,0,0,0,0,100,100,3,0,1,4,3,2,76,76,380,1
+Style: Sub,Hiragino Sans GB,44,&H007EA9F4,&H00EBF8FF,&H0028344A,&H991A2538,0,0,0,0,100,100,2,0,1,2,3,2,76,76,380,1
+Style: Accent,Hiragino Sans GB,62,&H007EA9F4,&H00EBF8FF,&H0028344A,&H991A2538,-1,0,0,0,100,100,4,0,1,4,3,2,76,76,380,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:02.90,Main,,0,0,0,,{\fad(160,180)\fscx92\fscy92\t(0,150,\fscx103\fscy103)\t(150,260,\fscx100\fscy100)\blur1.0}雨夜落窗，给今天留一杯热茶的时间
+Dialogue: 0,0:00:03.15,0:00:06.00,Sub,,0,0,0,,{\fad(160,180)\blur0.8}窗外车灯散作温柔光斑，室内香气刚好
+Dialogue: 0,0:00:06.25,0:00:09.10,Accent,,0,0,0,,{\fad(150,170)\fscx94\fscy94\t(0,160,\fscx102\fscy102)\t(160,260,\fscx100\fscy100)}慢下来，听见雨滴滑过玻璃的节奏
+Dialogue: 0,0:00:09.35,0:00:12.10,Main,,0,0,0,,{\fad(160,180)}把日常细碎的光影，轻轻收进胶片里
+Dialogue: 0,0:00:12.35,0:00:14.20,Sub,,0,0,0,,{\fad(160,220)}晚安 · 愿明天依旧明亮清透

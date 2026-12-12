@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_57_threeacttensionarc_16x9",
+  "file_name": "anim_svg_57_三幕叙事张力弧线图_ThreeActTensionArc_16x9.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_57_三幕叙事张力弧线图_ThreeActTensionArc_16x9.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「三幕叙事张力弧线图」（16:9 横屏，viewBox `0 0 1920 1080`），含 11 个原生 SMIL 动画节点与 20 个矢量图元。16:9 编剧叙事结构图解：以 25%/50%/25% 三幕区划分界，动态绘制起承转合张力曲线、五大情节点脉冲信标与同步推进的故事时间轴。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram '3-Act Narrative Tension Arc Curve Diagram' (16:9, viewBox '0 0 1920 1080', 11 SMIL animation elements, 20 vector primitives). Widescreen screenplay 3-act dramatic tension curve featuring animated stroke draw-in, five pulsing plot-point beacons, climax shockwave ring, and synchronized pacing progress bar.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1920 1080`，11 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 16:9 主轨。",
+  "when_to_use_zh": "用于电影拉片分析、短剧编剧教程、内容叙事结构拆解与自媒体脚本方法论讲解。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_portrait_stretch"],
+  "narrative_role": "animated_editorial_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "叙事张力", "霓虹渐变", "拉片分析"],
+  "scene_tags": ["三幕结构", "剧情曲线", "影视拉片", "16:9 横屏包装"],
+  "genre_fit": ["影视拉片", "编剧教学", "深度评论", "内容创作"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_16x9.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1920:1080[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_57.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5411,
+    "viewBox": "0 0 1920 1080",
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "animation_element_count": 11,
+    "smil_tag_breakdown": {
+      "animate": 10,
+      "animateMotion": 1
+    },
+    "element_count": 20,
+    "vector_element_count": 20,
+    "total_xml_nodes": 53,
+    "dominant_hex_colors": ["#F43F5E", "#6366F1", "#070812", "#38BDF8", "#818CF8", "#F59E0B"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

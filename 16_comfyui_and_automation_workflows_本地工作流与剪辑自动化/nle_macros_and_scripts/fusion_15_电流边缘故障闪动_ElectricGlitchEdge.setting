@@ -1,0 +1,62 @@
+{
+	Tools = ordered() {
+		ElectricGlitchEdge = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "EdgePipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "EdgeDetect", Source = "Filter", Name = "Edge Sobel Filter" },
+				Input2 = InstanceInput { SourceOp = "ElectricGlow", Source = "Gain", Name = "Electric Glow Gain", Default = 2.4 },
+				Input3 = InstanceInput { SourceOp = "EdgeDisplace", Source = "RefractionStrength", Name = "Jitter Amount", Default = 0.022 },
+				Input4 = InstanceInput { SourceOp = "ElectricMix", Source = "Blend", Name = "Overlay Intensity", Default = 0.78 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "ElectricMix", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				EdgePipe = PipeRouter {},
+				EdgeDetect = Filter {
+					Inputs = {
+						Input = Input { SourceOp = "EdgePipe", Source = "Output" },
+						FilterType = Input { Value = 4 },
+					},
+				},
+				JitterNoise = FastNoise {
+					Inputs = {
+						Width = Input { Value = 1920 },
+						Height = Input { Value = 1080 },
+						XScale = Input { Value = 2.5 },
+						YScale = Input { Value = 60.0 },
+						SeetheRate = Input { Value = 3.2 },
+					},
+				},
+				EdgeDisplace = Displace {
+					Inputs = {
+						Input = Input { SourceOp = "EdgeDetect", Source = "Output" },
+						Foreground = Input { SourceOp = "JitterNoise", Source = "Output" },
+						Type = Input { Value = 1 },
+						RefractionStrength = Input { Value = 0.022 },
+					},
+				},
+				ElectricGlow = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "EdgeDisplace", Source = "Output" },
+						Gain = Input { Value = 2.4 },
+						XGlowSize = Input { Value = 12.0 },
+						RedScale = Input { Value = 0.25 },
+						GreenScale = Input { Value = 1.15 },
+						BlueScale = Input { Value = 1.65 },
+					},
+				},
+				ElectricMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "EdgePipe", Source = "Output" },
+						Foreground = Input { SourceOp = "ElectricGlow", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.78 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "ElectricGlitchEdge",
+}

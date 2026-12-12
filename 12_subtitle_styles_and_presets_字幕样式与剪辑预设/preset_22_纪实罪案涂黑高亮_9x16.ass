@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 纪实罪案涂黑高亮字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,STHeiti Medium,62,&H00E6EFF2,&H004639E6,&H000C0A0A,&H190C0A0A,-1,0,0,0,100,100,3,0,3,16,3,2,68,68,400,1
+Style: Sub,STHeiti Medium,46,&H004639E6,&H00E6EFF2,&H000C0A0A,&H190C0A0A,0,0,0,0,100,100,2,0,3,14,3,2,68,68,400,1
+Style: Accent,STHeiti Medium,66,&H004639E6,&H00E6EFF2,&H000C0A0A,&H190C0A0A,-1,0,0,0,100,100,4,0,3,16,3,2,68,68,400,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.18,0:00:02.70,Accent,,0,0,0,,{\fad(50,70)\fscx108\fscy108\t(0,110,\fscx100\fscy100)}【绝密证物 03】现场唯一未抹除的时间戳
+Dialogue: 0,0:00:02.95,0:00:05.80,Main,,0,0,0,,{\fad(60,70)}走廊监控在 02:14 突然中断，四分钟后恢复
+Dialogue: 0,0:00:06.05,0:00:08.90,Sub,,0,0,0,,{\fad(50,80)}■■■ 涂黑段落已还原：门禁卡存在二次刷卡记录
+Dialogue: 0,0:00:09.15,0:00:12.00,Accent,,0,0,0,,{\fad(50,80)\fscx106\fscy106\t(0,100,\fscx100\fscy100)}证词矛盾点浮现 · 时间线彻底推翻
+Dialogue: 0,0:00:12.25,0:00:14.40,Main,,0,0,0,,{\fad(60,120)}翻开下一份物证清单，真相近在咫尺

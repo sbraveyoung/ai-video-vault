@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Jiangnan Single-Span Stone Bridge Arch and Water Reflection</title>
+  <defs>
+    <linearGradient id="stone264" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7E5E4"/>
+      <stop offset="55%" stop-color="#A8A29E"/>
+      <stop offset="100%" stop-color="#57534E"/>
+    </linearGradient>
+    <linearGradient id="refl264" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Circular Framing Halo -->
+  <circle cx="256" cy="256" r="224" stroke="url(#stone264)" stroke-width="5"/>
+  <circle cx="256" cy="256" r="210" stroke="#2DD4BF" stroke-width="2" stroke-dasharray="10 8" opacity="0.7"/>
+  <!-- Upper Stone Bridge Parapet Steps & Voussoir Arch -->
+  <path d="M58 294 L128 242 L200 184 H312 L384 242 L454 294 H362 A106 106 0 0 0 150 294 Z" fill="url(#stone264)" fill-opacity="0.28" stroke="url(#stone264)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M84 272 L144 226 L208 172 H304 L368 226 L428 272" stroke="#FEF3C7" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- Vertical Balustrade Posts -->
+  <g stroke="#E7E5E4" stroke-width="3.5">
+    <line x1="156" y1="220" x2="156" y2="238"/><line x1="208" y1="166" x2="208" y2="184"/>
+    <line x1="256" y1="166" x2="256" y2="184"/><line x1="304" y1="166" x2="304" y2="184"/>
+    <line x1="356" y1="220" x2="356" y2="238"/>
+  </g>
+  <!-- Arch Ring Voussoirs -->
+  <path d="M138 294 A118 118 0 0 1 374 294" stroke="#FEF3C7" stroke-width="3" stroke-dasharray="14 8"/>
+  <!-- Waterline Horizon -->
+  <line x1="48" y1="294" x2="464" y2="294" stroke="#5EEAD4" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Inverted Full-Moon Water Reflection Arch & Ripple Lines -->
+  <path d="M150 294 A106 106 0 0 0 362 294" stroke="url(#refl264)" stroke-width="6"/>
+  <path d="M136 294 A120 120 0 0 0 376 294" stroke="#2DD4BF" stroke-width="2.5" stroke-dasharray="12 10" opacity="0.65"/>
+  <g stroke="#5EEAD4" stroke-width="3" stroke-linecap="round" opacity="0.7">
+    <line x1="108" y1="326" x2="404" y2="326"/>
+    <line x1="146" y1="356" x2="366" y2="356"/>
+    <line x1="186" y1="386" x2="326" y2="386"/>
+    <line x1="218" y1="416" x2="294" y2="416"/>
+  </g>
+</svg>

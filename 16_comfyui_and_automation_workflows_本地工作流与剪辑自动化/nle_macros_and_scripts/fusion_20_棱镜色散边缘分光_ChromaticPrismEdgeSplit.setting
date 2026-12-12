@@ -1,0 +1,56 @@
+{
+	Tools = ordered() {
+		ChromaticPrismEdgeSplit = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "PrismPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "ScaleRed", Source = "Size", Name = "Red Radial Spread", Default = 1.012 },
+				Input2 = InstanceInput { SourceOp = "ScaleBlue", Source = "Size", Name = "Blue Radial Spread", Default = 0.988 },
+				Input3 = InstanceInput { SourceOp = "OuterRingMask", Source = "SoftEdge", Name = "Edge Falloff Feather", Default = 0.25 },
+				Input4 = InstanceInput { SourceOp = "PrismMix", Source = "Blend", Name = "Prism Blend", Default = 0.88 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "PrismMix", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				PrismPipe = PipeRouter {},
+				OuterRingMask = EllipseMask {
+					Inputs = { Invert = Input { Value = 1 }, Width = Input { Value = 0.62 }, Height = Input { Value = 0.62 }, SoftEdge = Input { Value = 0.25 } },
+				},
+				ScaleRed = Transform {
+					Inputs = { Input = Input { SourceOp = "PrismPipe", Source = "Output" }, Size = Input { Value = 1.012 } },
+				},
+				ScaleBlue = Transform {
+					Inputs = { Input = Input { SourceOp = "PrismPipe", Source = "Output" }, Size = Input { Value = 0.988 } },
+				},
+				JoinRG = ChannelBooleans {
+					Inputs = {
+						Background = Input { SourceOp = "PrismPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "ScaleRed", Source = "Output" },
+						ToRed = Input { Value = 0 },
+						ToGreen = Input { Value = 6 },
+						ToBlue = Input { Value = 7 },
+					},
+				},
+				JoinRGB = ChannelBooleans {
+					Inputs = {
+						Background = Input { SourceOp = "JoinRG", Source = "Output" },
+						Foreground = Input { SourceOp = "ScaleBlue", Source = "Output" },
+						ToRed = Input { Value = 5 },
+						ToGreen = Input { Value = 6 },
+						ToBlue = Input { Value = 2 },
+					},
+				},
+				PrismMix = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PrismPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "JoinRGB", Source = "Output" },
+						EffectMask = Input { SourceOp = "OuterRingMask", Source = "Mask" },
+						Blend = Input { Value = 0.88 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "ChromaticPrismEdgeSplit",
+}

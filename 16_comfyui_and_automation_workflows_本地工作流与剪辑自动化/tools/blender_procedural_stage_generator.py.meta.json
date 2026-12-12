@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_blender_procedural_stage_generator_py_00a7",
+  "file_name": "blender_procedural_stage_generator.py",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/blender_procedural_stage_generator.py",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Python 剪辑自动化 CLI 工具 `blender_procedural_stage_generator.py`：Blender `bpy` procedural 3D commercial product stage generator: builds customizable；支持参数 --style --palette --aspect --radius --height --cam-dist。",
+  "summary_en": "Python editing automation CLI (blender_procedural_stage_generator.py): Blender `bpy` procedural 3D commercial product stage generator: builds customizable; CLI flags: --style --palette --aspect --radius --height --cam-dist.",
+  "ai_director_notes_zh": "核心函数：build_stage_spec, run_in_blender, parse_args, main；全部解析 CLI 参数：--style, --palette, --aspect, --radius, --height, --cam-dist, --cam-elev, --frames, --fps, --engine, --save-blend, --export-glb, --dry-run-json。AI Agent 可直接命令行调度实现零手工批量后期。",
+  "when_to_use_zh": "需要命令行批量自动化执行 `blender_procedural_stage_generator` 对应后期工序（Ken Burns、安全区封面、响度标准化、自动闪避、剪映草稿等）时调用。",
+  "avoid_when_zh": "调用前务必先运行 `--help` 确认必填输入输出路径，避免覆盖原始母带文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/blender_procedural_stage_generator.py' --help  # Key flags: --style --palette --aspect --radius --height --cam-dist"
+  },
+  "measured_tech": {
+    "file_size_bytes": 9740,
+    "line_count": 183,
+    "docstring_summary": "Blender `bpy` procedural 3D commercial product stage generator: builds customizable",
+    "cli_flags": [
+      "--style",
+      "--palette",
+      "--aspect",
+      "--radius",
+      "--height",
+      "--cam-dist",
+      "--cam-elev",
+      "--frames",
+      "--fps",
+      "--engine",
+      "--save-blend",
+      "--export-glb",
+      "--dry-run-json"
+    ],
+    "top_functions": ["build_stage_spec", "run_in_blender", "parse_args", "main"]
+  }
+}

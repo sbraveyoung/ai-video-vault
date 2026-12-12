@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "model_34_obj",
+  "file_name": "model_34_古风鎏金八卦铜镜_AncientBronzeMirror.obj",
+  "relative_path": "05_3d_models_3D模型/model_34_古风鎏金八卦铜镜_AncientBronzeMirror.obj",
+  "category": "05_3d_models_3D模型",
+  "subcategory": "wavefront_obj_mesh",
+  "asset_type": "model_3d_obj",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "Wavefront OBJ 网格文件「古风鎏金八卦铜镜」（隶属主包 model_34_古风鎏金八卦铜镜_AncientBronzeMirror.glb），实测 2,798 顶点、2,832 面片，关联材质库 model_34_古风鎏金八卦铜镜_AncientBronzeMirror.mtl，包围盒 1.51×1.74×0.42。",
+  "summary_en": "Wavefront OBJ geometry companion for 'Ancient Bronze Mirror' (2798 verts, 2832 faces, mtllib=model_34_古风鎏金八卦铜镜_AncientBronzeMirror.mtl; primary GLB: 05_3d_models_3D模型/model_34_古风鎏金八卦铜镜_AncientBronzeMirror.glb).",
+  "ai_director_notes_zh": "面向传统 DCC 软件（Maya/3ds Max/C4D/AE Element 3D）的通用 OBJ 网格，导入时须保持同目录 model_34_古风鎏金八卦铜镜_AncientBronzeMirror.mtl 完整；Web/现代 PBR 流程优先使用主包 05_3d_models_3D模型/model_34_古风鎏金八卦铜镜_AncientBronzeMirror.glb。",
+  "when_to_use_zh": "适合需要编辑拓扑或导入旧版三维插件渲染「古风鎏金八卦铜镜」模型的场景。",
+  "avoid_when_zh": "勿脱离同目录 .mtl 文件单独移动，否则材质漫反射颜色将丢失；切勿直接作为 FFmpeg 视频输入。",
+  "avoid_tags": [],
+  "narrative_role": "3d_prop_mesh_companion",
+  "mood_tags": ["古风雅致", "仙侠神秘", "东方史诗", "仪式感", "奢华尊贵", "精致璀璨"],
+  "scene_tags": ["古装短剧", "仙侠剧集", "非遗文化", "国风片头", "品牌宣传", "高端电商"],
+  "genre_fit": ["universal_overlay_1x1", "guofeng_xianxia", "short_drama_9x16", "documentary_culture", "wechat_mid_16x9", "luxury_tvc"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "3d_scene_import",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i base.mp4 -c:v libvpx-vp9 -i \"13_3d_turntables_3D模型动态旋转视频/turn_13_古风鎏金八卦铜镜360旋转_1080x1080_透明通道.webm\" -filter_complex \"[1:v]scale=540:540[p];[0:v][p]overlay=(W-w)/2:(H-h)/2:shortest=1:format=auto[v]\" -map \"[v]\" -c:v libx264 -pix_fmt yuv420p out_3d_prop.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 303471,
+    "primary_bundle_glb": "05_3d_models_3D模型/model_34_古风鎏金八卦铜镜_AncientBronzeMirror.glb",
+    "obj_vertex_count": 2798,
+    "obj_normal_count": 2798,
+    "obj_uv_count": 0,
+    "obj_face_count": 2832,
+    "mtllib_ref": "model_34_古风鎏金八卦铜镜_AncientBronzeMirror.mtl",
+    "vertex_count": 2798,
+    "triangle_count": 2832,
+    "mesh_count": 1,
+    "material_count": 1,
+    "bbox_min": [-0.7557, -0.9, -0.21],
+    "bbox_max": [0.7557, 0.8357, 0.21],
+    "companion_files": {
+      "glb": "05_3d_models_3D模型/model_34_古风鎏金八卦铜镜_AncientBronzeMirror.glb",
+      "obj": "05_3d_models_3D模型/model_34_古风鎏金八卦铜镜_AncientBronzeMirror.obj",
+      "mtl": "05_3d_models_3D模型/model_34_古风鎏金八卦铜镜_AncientBronzeMirror.mtl",
+      "preview_png": "05_3d_models_3D模型/model_34_古风鎏金八卦铜镜_AncientBronzeMirror_preview.png",
+      "turntable_mp4": "13_3d_turntables_3D模型动态旋转视频/turn_13_古风鎏金八卦铜镜360旋转_1080x1080.mp4",
+      "turntable_webm": "13_3d_turntables_3D模型动态旋转视频/turn_13_古风鎏金八卦铜镜360旋转_1080x1080_透明通道.webm"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_104",
+  "file_name": "studio_104_dual_window_endcard_choreographer.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_104_dual_window_endcard_choreographer.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 交互式视觉工作室《Studio 104 · 双推荐窗片尾卡编舞台 (精确 BBox JSON + WebM) · Dual-Window Endcard Studio》：16:9 / 9:16 双推荐窗片尾卡编舞台，内置 4 套主题与窗内透明镂空抠槽模式，实时计算并导出像素级 endcard_slot_bboxes_px JSON 以及流光边框动效 WebM/PNG。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 104 · 双推荐窗片尾卡编舞台 (精确 BBox JSON + WebM) · Dual-Window Endcard Studio): Interactive 16:9 and 9:16 dual-recommendation window endcard choreographer with transparent alpha slot cutout, live pixel-exact endcard_slot_bboxes_px JSON export and animated WebM/PNG output.",
+  "ai_director_notes_zh": "内置 12 个调参控件与 6 个操作按钮（如：极光玻璃, 赛博霓虹, 国风金边, 导出 Slot BBox JSON, 导出 PNG, 录制片尾 WebM），支持 Endcard Slot BBoxes JSON, Animated Endcard WebM, Cutout Alpha PNG。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 104 · 双推荐窗片尾卡编舞台 (精确 BBox JSON + WebM) · Dual-Window Endcard Studio」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["完播转化", "精致收尾", "零CDN离线"],
+  "scene_tags": ["双推荐窗片尾", "透明镂空槽位", "视频号/B站片尾"],
+  "genre_fit": ["知识科普", "AI短剧", "全平台视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_104_dual_window_endcard_choreographer.html' locally in Chrome/Safari to configure & export PNG/WebM/WAV/JSON/HTML assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12072,
+    "line_count": 251,
+    "html_title": "Studio 104 · 双推荐窗片尾卡编舞台 (精确 BBox JSON + WebM) · Dual-Window Endcard Studio",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 12,
+    "button_count": 6,
+    "sample_buttons": ["极光玻璃", "赛博霓虹", "国风金边", "导出 Slot BBox JSON", "导出 PNG", "录制片尾 WebM"],
+    "export_capabilities": ["Endcard Slot BBoxes JSON", "Animated Endcard WebM", "Cutout Alpha PNG"]
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_119_chuanxi_snow_peak_autumn_valley_16x9",
+  "title_zh": "川西日照金山与深秋红叶延时（16:9）",
+  "title_en": "Western Sichuan Golden Peak & Autumn Valley Timelapse (16:9)",
+  "genre": "nature_timelapse_16x9",
+  "description_zh": "Wave 9 120配方里程碑全链路配方「川西日照金山与深秋红叶延时（16:9）」（16:9，约 14.43s），联动 17 个类目：年代/实景空镜、真透明 Alpha 转场、动态分屏遮罩、栏目字幕条、毛玻璃信息框、新字幕预设与四轨广播音频总线。",
+  "description_en": "Wave 9 120-recipe milestone pipeline 'Western Sichuan Golden Peak & Autumn Valley Timelapse (16:9)' (16:9, ~14.43s) combining 17 categories: sets/b-roll, true-alpha WebM transitions, animated split mattes, broadcast lower-thirds, caption boxes, new subtitle presets and 4-track audio.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.2,
+    "fade_out": 0.45
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_80_暖金人文纪录片平衡色调_GoldenDocumentaryBalance.cube",
+    "intensity": 0.5
+  },
+  "shots": [
+    {
+      "id": "shot_1",
+      "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_28_熔岩火星火山爆燃冲锋_VolcanicEmberSurge_16x9_3s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.1,
+        "use_audio": true,
+        "audio_gain_db": -9.5,
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_11_横屏变形镜头蓝光横扫套件_AnamorphicFlareSweep_16x9_60fps.mp4"
+      }
+    },
+    {
+      "id": "shot_2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_213_川西雪山晴空转日照金山延时_16x9_6s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "screen_overlay",
+        "micro_xfade": 0.12,
+        "use_audio": false,
+        "path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_30_翡翠金丝绸流波扫屏_EmeraldGoldSilkWave_16x9.webm"
+      }
+    },
+    {
+      "id": "shot_3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_210_红叶山谷深秋转初冬大雪延时_16x9_6s.mp4",
+      "duration": 3.1,
+      "transition_out": {
+        "type": "luma_matte",
+        "duration": 0.9,
+        "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_28_斜向百叶窗叶片扫过遮罩_DiagonalBlindsLouverSweep_16x9_4s.mp4"
+      }
+    },
+    {
+      "id": "shot_4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_209_江南水巷白昼转夜雨暖灯延时_16x9_6s.mp4",
+      "duration": 2.9,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.45
+      }
+    },
+    {
+      "id": "shot_5",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4",
+      "duration": 3.8
+    }
+  ],
+  "overlays": [
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_18_柔焦樱枝微风摇曳前景_SwayingCherryBlossomAlpha_16x9_4s.webm",
+      "mode": "auto",
+      "start": 0.4,
+      "end": 6.8,
+      "opacity": 0.72,
+      "loop": true
+    },
+    {
+      "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_10_磨砂玻璃胶囊双行卡_FrostedGlassPillCard_16x9.webm",
+      "mode": "auto",
+      "start": 3.4,
+      "end": 7.4,
+      "opacity": 0.94
+    },
+    {
+      "path": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_alpha_02_毛玻璃金句弹入卡片_GlassmorphicQuotePop_16x9.webm",
+      "mode": "auto",
+      "start": 7.5,
+      "end": 11.5,
+      "opacity": 0.95
+    },
+    {
+      "path": "10_textures_and_mattes_质感底纹与遮罩/tex_62_建筑洞石微孔天然石纹_TravertineStonePores_16x9.png",
+      "mode": "auto",
+      "start": 0.0,
+      "end": 14.43,
+      "opacity": 0.2,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_09_治愈自然纪录人声槽混音_HealingNatureDocVoiceBed_60s.wav",
+      "gain_db": 0.0,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "rhythm": {
+      "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_07_商业动能推进_CorporateMomentum_110bpm_low_subkick.wav",
+      "gain_db": -6.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_19_snowy_train_platform_night_30s.wav",
+      "gain_db": -10.5,
+      "loop": true,
+      "fade_in": 0.2,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_60_寒风呼啸掠过木檐_WindHowlingGustWoodenEaves.wav",
+        "at": "cut:1",
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_52_初冬新雪嘎吱踩踏_FootstepsFreshWinterSnow.wav",
+        "at": 6.5,
+        "align_peak": false,
+        "gain_db": -9.5
+      },
+      {
+        "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_21_院线预告片史诗攀升_TrailerEpicHybridRiser_120bpm_8s.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -9.5
+      },
+      {
+        "path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_50_宁静日落暖垫金色和弦_SereneSunsetWarmPadGoldenResolution.wav",
+        "at": 13.18,
+        "align_peak": true,
+        "gain_db": -8.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 8.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_40_慢电影诗意留白衬线_16x9.ass",
+    "lines": [
+      {
+        "start": 0.35,
+        "end": 3.5,
+        "style": "Main",
+        "text": "川西破晓 · 日照金山"
+      },
+      {
+        "start": 3.75,
+        "end": 6.89,
+        "style": "Main",
+        "text": "红叶深秋 · 飞雪初临"
+      },
+      {
+        "start": 7.14,
+        "end": 10.29,
+        "style": "Main",
+        "text": "江南水巷 · 夜雨暖灯"
+      },
+      {
+        "start": 10.54,
+        "end": 13.68,
+        "style": "Main",
+        "text": "山河四季 · 诗意长卷"
+      }
+    ]
+  }
+}

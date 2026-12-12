@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_51_radarhudscanlinetint",
+  "file_name": "fusion_51_战术雷达HUD扫描线着染_RadarHudScanlineTint.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_51_战术雷达HUD扫描线着染_RadarHudScanlineTint.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 科幻战术视觉宏 `RadarHudScanlineTint`（「战术雷达HUD扫描线着染」）：先将底片去饱和并染入冷青战术调色，叠加程序化高密度横向扫描线与 90 帧周期纵向雷达光带扫屏，最后经磷光青蓝 SoftGlow 溢出全息屏幕质感。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'RadarHudScanlineTint' styling aerial or architectural plates into tactical telemetry displays with cool cyan color grading, procedural animated scanlines, a 90-frame cyclic vertical radar sweep band, and cyan phosphor bloom.",
+  "ai_director_notes_zh": "非常适合铺底于 37_ 科技 HUD 瞄准镜与全息时间轴叠层之下，使底片色温与全息光束统一在同一冷青光谱中，90 帧（30fps 下 3 秒）扫频循环自然无接缝。",
+  "when_to_use_zh": "科技解密、军工/航天科普、赛博暗夜侦查镜头或搭配 37_/hud_05..06 雷达环构建多层战术监视界面时使用。",
+  "avoid_when_zh": "暖色治愈美食或古风人文镜头慎用，以免冷青色偏破坏原始氛围。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["硬核科幻", "战术遥测", "赛博冷青", "精密扫描"],
+  "scene_tags": [
+    "雷达监视屏",
+    "卫星航拍",
+    "数据中心",
+    "HUD底层着染",
+    "战术雷达HUD",
+    "青蓝扫描线",
+    "周期雷达光带",
+    "37_HUD配套",
+    "监视器着染",
+    "达芬奇宏",
+    "radar HUD scanline tint",
+    "tactical telemetry grade",
+    "cyclic vertical sweep",
+    "category 37 companion",
+    "DaVinci Fusion macro"
+  ],
+  "genre_fit": ["科技科普", "科幻短剧", "地缘解析", "硬核发布会"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_51_战术雷达HUD扫描线着染_RadarHudScanlineTint.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'RadarHudScanlineTint'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4163,
+    "line_count": 104,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "RadarHudScanlineTint",
+    "exposed_parameters": [
+      "Base Footage Desaturation",
+      "Horizontal Scan Density",
+      "Vertical Scanline Frequency",
+      "Radar Sweep Band Height",
+      "Cyan Phosphor Bloom",
+      "HUD Scanline Overlay Mix"
+    ],
+    "internal_nodes": [
+      "HudSourcePipe",
+      "TacticalCyanGrade",
+      "ScanlineNoiseGrid",
+      "SweepBarMask",
+      "SweepBarFill",
+      "CombineScanAndSweep",
+      "HudNeonGlow",
+      "FinalHudMix"
+    ]
+  }
+}

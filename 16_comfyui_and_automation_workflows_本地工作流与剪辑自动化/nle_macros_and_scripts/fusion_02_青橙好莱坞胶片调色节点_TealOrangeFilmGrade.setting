@@ -1,0 +1,67 @@
+{
+	Tools = ordered() {
+		TealOrangeFilmGrade = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput {
+					SourceOp = "BaseContrast",
+					Source = "Input",
+				},
+				Input1 = InstanceInput {
+					SourceOp = "BaseContrast",
+					Source = "Contrast",
+					Name = "Film S-Curve Contrast",
+					Default = 0.14,
+				},
+				Input2 = InstanceInput {
+					SourceOp = "SplitToneCC",
+					Source = "MasterRGBSaturation",
+					Name = "Saturation",
+					Default = 1.08,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "SplitToneCC",
+					Source = "Blend",
+					Name = "Grade Intensity",
+					Default = 0.85,
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "SplitToneCC",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				BaseContrast = BrightnessContrast {
+					Inputs = {
+						Contrast = Input { Value = 0.14 },
+						Lift = Input { Value = -0.02 },
+						Gamma = Input { Value = 0.98 },
+						Gain = Input { Value = 1.04 },
+					},
+				},
+				SplitToneCC = ColorCorrector {
+					Inputs = {
+						Input = Input { SourceOp = "BaseContrast", Source = "Output" },
+						ColorRanges = Input {
+							Value = ColorCurves {
+								Curves = {
+									{ Points = { { 0, 1 }, { 0.4, 0.2 }, { 0.6, 0 }, { 1, 0 } } },
+									{ Points = { { 0, 0 }, { 0.4, 0 }, { 0.6, 0.2 }, { 1, 1 } } },
+								},
+							},
+						},
+						WheelTintAngle1 = Input { Value = 0.56 },
+						WheelTintLength1 = Input { Value = 0.12 },
+						WheelTintAngle2 = Input { Value = 0.08 },
+						WheelTintLength2 = Input { Value = 0.14 },
+						MasterRGBSaturation = Input { Value = 1.08 },
+						Blend = Input { Value = 0.85 },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "TealOrangeFilmGrade",
+}

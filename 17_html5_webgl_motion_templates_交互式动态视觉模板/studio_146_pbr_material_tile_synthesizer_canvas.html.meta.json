@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_146",
+  "file_name": "studio_146_pbr_material_tile_synthesizer_canvas.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_146_pbr_material_tile_synthesizer_canvas.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线程序化无缝平铺 PBR 材质纹理合成台《Studio 146 · 无缝平铺 PBR 材质纹理合成台 (宣纸/洞石/拉丝金属/板岩/织锦 · Albedo + Normal PNG) · PBR Material Tile Synthesizer》：采用数学严格周期性环绕噪声（零拼缝）实时合成古风宣纸纤维、建筑洞石孔隙、拉丝钛金金属、暗灰板岩层理与丝绸织锦暗纹 5 套材质，同步输出反照率 Albedo、Sobel 切线空间法线 Normal、高度凹凸 Bump 与 3D 实时光照及 2×2 四方连续验缝视口，一键导出 512/1024 高清贴图 PNG。",
+  "summary_en": "Zero-CDN offline procedural seamless PBR tile studio (Studio 146 · PBR Material Tile Synthesizer): Mathematically periodic wrap-around noise generator synthesizing Xuan paper, travertine stone, brushed titanium metal, architectural slate, and woven silk damask with live 3D Phong relighting, 2x2 seamless tiling check, quad-map view, and Albedo + Tangent Normal + Height/Bump PNG exports.",
+  "ai_director_notes_zh": "内置 9 个微结构与视口控件及 9 个操作按钮（含宣纸、洞石、拉丝金属、板岩、织锦 5 套影棚材质与随机种子），既可服务 05_ 3D 模型 PBR 贴图，也可作 10_ 质感底纹与 19_ 俯拍台面素材源。",
+  "when_to_use_zh": "需要无接缝四方连续的宣纸/洞石/拉丝金属/板岩/织锦高清纹理底图，或为 Blender/Three.js 3D 道具批量生成配套 Albedo + Tangent Normal + Bump PBR 贴图集时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 PNG 贴图，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["无缝PBR材质", "法线与凹凸贴图", "宣纸石材金属"],
+  "scene_tags": ["程序化周期噪声", "四方连续验缝", "10类目质感底纹"],
+  "genre_fit": ["3D道具材质贴图", "古风平面底纹", "商业包装台面质感"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_146_pbr_material_tile_synthesizer_canvas.html' locally to synthesize seamless Albedo, Tangent Normal, and Height/Bump PNG tiles."
+  },
+  "measured_tech": {
+    "file_size_bytes": 11678,
+    "line_count": 136,
+    "html_title": "Studio 146 · 无缝平铺 PBR 材质纹理合成台 (宣纸/洞石/拉丝金属/板岩/织锦 · Albedo + Normal PNG) · PBR Material Tile Synthesizer",
+    "render_engine": "HTML5 Canvas2D Procedural PBR & Sobel Normal",
+    "zero_cdn_offline": true,
+    "control_input_count": 9,
+    "button_count": 9,
+    "sample_buttons": ["⬇ Albedo PNG", "⬇ Normal PNG", "⬇ Bump PNG", "🎲 新种子", "古风宣纸纤维", "建筑洞石孔隙"],
+    "export_capabilities": ["Seamless Tileable Albedo PNG (512/1024)", "Tangent-Space Normal Map PNG", "Height/Bump Map PNG"]
+  }
+}

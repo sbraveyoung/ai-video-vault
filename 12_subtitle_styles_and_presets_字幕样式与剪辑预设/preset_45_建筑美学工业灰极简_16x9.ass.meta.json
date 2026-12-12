@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_45_ass",
+  "file_name": "preset_45_建筑美学工业灰极简_16x9.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_45_建筑美学工业灰极简_16x9.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「建筑美学工业灰极简」，画布 1920x1080，含 3 套样式（Main/Sub/Accent，主字体 Hiragino Sans GB 42px）与 5 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'architectural_industrial_gray_minimal' (preset_45_建筑美学工业灰极简_16x9), PlayRes 1920x1080, 3 styles (Hiragino Sans GB 42px), 5 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：建筑美学工业灰极简字幕（16:9 横屏）。支持直接传给 ai_timeline_renderer.py subtitles.path（Pillow RGBA 叠层与 libass 均兼容）或供 srt_to_ass_kinetic_upgrader.py 复用样式与动效标签。",
+  "when_to_use_zh": "适配现代建筑巡礼、室内空间漫游与工业设计 16:9 横屏，左对齐格栅排版配钛灰冷白冬青黑体与克制横向平移切入，不抢夺建筑线条主体。",
+  "avoid_when_zh": "画布锁定为 16:9（1920x1080），烧录前确认目标画幅匹配且本机可用 Hiragino Sans GB 字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["建筑美学", "工业灰极简", "格栅秩序", "冷感克制"],
+  "scene_tags": ["字幕动效", "16:9", "architectural_industrial_gray_minimal"],
+  "genre_fit": ["建筑空间", "工业设计", "极简家装", "美学纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -y -i '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_45_建筑美学工业灰极简_16x9.ass' -c:s copy /tmp/preset_45_sub.mkv"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1784,
+    "comment_title": "Universal Kinetic Subtitle Preset: 建筑美学工业灰极简字幕（16:9 横屏）",
+    "slug": "architectural_industrial_gray_minimal",
+    "play_res_x": 1920,
+    "play_res_y": 1080,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "Hiragino Sans GB",
+        "fontsize": "42",
+        "primary_colour": "&H00E8ECEF",
+        "outline_colour": "&H281A1C1F",
+        "alignment": "1"
+      },
+      {
+        "name": "Sub",
+        "font": "Hiragino Sans GB",
+        "fontsize": "24",
+        "primary_colour": "&H00A8B1BC",
+        "outline_colour": "&H361A1C1F",
+        "alignment": "1"
+      },
+      {
+        "name": "Accent",
+        "font": "Hiragino Sans GB",
+        "fontsize": "44",
+        "primary_colour": "&H00FFFFFF",
+        "outline_colour": "&H2024272B",
+        "alignment": "1"
+      }
+    ],
+    "dialogue_line_count": 5
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_13_import_camcurve_keyframes_to_camera_null",
+  "file_name": "ae_13_import_camcurve_keyframes_to_camera_null.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_13_import_camcurve_keyframes_to_camera_null.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_13_import_camcurve_keyframes_to_camera_null.jsx`（严格 ES3/ES5）：读取 32_ 运镜曲线 JSON（camcurve_*.json）60fps 关键帧并一键写入 2D/3D 摄像机控制空对象，自动应用防黑边过扫缩放、运动模糊权重滑块并父级绑定选中图层。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) importing 60fps parametric keyframes from category 32_ camcurve_*.json files onto a 2D/3D Camera Control Null with overscan scale protection, motion-blur weight slider, and auto-parenting.",
+  "ai_director_notes_zh": "严格按 32_ JSON 的 dx_norm/dy_norm/zoom/roll_deg/motion_blur_weight 与 overscan_factor 映射到合成像素坐标，自动匹配合成帧率步长并开启运动模糊。",
+  "when_to_use_zh": "需要将 32_ 库内手持呼吸、急推冲击、震动与轨道漂移曲线精准复现到 AE 2D 镜头或 3D 摄像机机位时运行。",
+  "avoid_when_zh": "严禁改写为 ES6 let/const/箭头函数语法，否则旧版 ExtendScript 引擎报错；运行前请先激活目标合成。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["运镜自动化", "精准关键帧", "工程提效", "自动化流水线"],
+  "scene_tags": [
+    "AE摄像机绑定",
+    "手持抖动复现",
+    "3D空对象控制",
+    "运镜管线",
+    "After Effects",
+    "ExtendScript",
+    "32_运镜曲线",
+    "camcurve",
+    "摄像机空对象",
+    "关键帧导入",
+    "camcurve JSON",
+    "camera null",
+    "keyframes",
+    "32_ companion"
+  ],
+  "genre_fit": ["AI短剧", "影视包装", "纪录片", "动态设计"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_13_import_camcurve_keyframes_to_camera_null.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6056,
+    "line_count": 144,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设",
+    "functions": ["parseJsonSafe", "readTextFile", "importCamCurveToNull"]
+  }
+}

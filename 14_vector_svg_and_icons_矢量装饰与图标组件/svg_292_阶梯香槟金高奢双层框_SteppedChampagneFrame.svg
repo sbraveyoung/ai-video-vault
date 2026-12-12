@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Stepped Champagne Gold Double-Layer Luxury Frame</title>
+  <defs>
+    <linearGradient id="ch292" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="45%" stop-color="#FDE68A"/>
+      <stop offset="75%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Stepped Architectural Notched Frame -->
+  <path d="M92 32 H420 V68 H444 V92 H480 V420 H444 V444 H420 V480 H92 V444 H68 V420 H32 V92 H68 V68 H92 Z" stroke="url(#ch292)" stroke-width="8" stroke-linejoin="miter"/>
+  <!-- Inner Recessed Stepped Gold Hairline -->
+  <path d="M110 54 H402 V86 H426 V110 H458 V402 H426 V426 H402 V458 H110 V426 H86 V402 H54 V110 H86 V86 H110 Z" stroke="#FFFBEB" stroke-width="3"/>
+  <!-- Subtle Corner Step Squares -->
+  <g stroke="url(#ch292)" stroke-width="3.5" fill="#FDE68A" fill-opacity="0.18">
+    <rect x="32" y="32" width="36" height="36"/>
+    <rect x="444" y="32" width="36" height="36"/>
+    <rect x="32" y="444" width="36" height="36"/>
+    <rect x="444" y="444" width="36" height="36"/>
+  </g>
+  <!-- Top & Bottom Crown Accent Chevrons -->
+  <path d="M214 54 L256 26 L298 54 M214 458 L256 486 L298 458" stroke="url(#ch292)" stroke-width="4" stroke-linejoin="miter"/>
+  <circle cx="256" cy="54" r="6" fill="#FFFBEB"/>
+  <circle cx="256" cy="458" r="6" fill="#FFFBEB"/>
+  <rect x="108" y="108" width="296" height="296" stroke="#FDE68A" stroke-width="1.8" stroke-dasharray="10 10" opacity="0.65"/>
+</svg>

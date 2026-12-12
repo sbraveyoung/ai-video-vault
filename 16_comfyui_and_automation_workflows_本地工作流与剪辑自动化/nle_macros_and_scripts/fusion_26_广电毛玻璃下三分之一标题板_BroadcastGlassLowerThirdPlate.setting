@@ -1,0 +1,113 @@
+{
+	Tools = ordered() {
+		BroadcastGlassLowerThirdPlate = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "BgPlatePipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "PlateMask", Source = "Width", Name = "Plate Width", Default = 0.42 },
+				Input2 = InstanceInput { SourceOp = "PlateMask", Source = "Height", Name = "Plate Height", Default = 0.14 },
+				Input3 = InstanceInput { SourceOp = "PlateMask", Source = "CornerRadius", Name = "Corner Radius", Default = 0.12 },
+				Input4 = InstanceInput { SourceOp = "FrostedGlassBlur", Source = "XBlurSize", Name = "Frosted Glass Blur", Default = 18.0 },
+				Input5 = InstanceInput { SourceOp = "GlassDarkenTint", Source = "Gain", Name = "Glass Darkness Gain", Default = 0.42 },
+				Input6 = InstanceInput { SourceOp = "AccentBarColor", Source = "TopLeftRed", Name = "Accent Red", Default = 0.22 },
+				Input7 = InstanceInput { SourceOp = "PlateFinalComp", Source = "Blend", Name = "Master Plate Opacity", Default = 0.96 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "PlateFinalComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				BgPlatePipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 100, 82 } },
+				},
+				PlateMask = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.27, 0.16 } },
+						Width = Input { Value = 0.42 },
+						Height = Input { Value = 0.14 },
+						CornerRadius = Input { Value = 0.12 },
+						SoftEdge = Input { Value = 0.001 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 250 } },
+				},
+				FrostedGlassBlur = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "BgPlatePipe", Source = "Output" },
+						EffectMask = Input { SourceOp = "PlateMask", Source = "Mask" },
+						Filter = Input { Value = FuID { "Gaussian" } },
+						XBlurSize = Input { Value = 18.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 430, 155 } },
+				},
+				GlassDarkenTint = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "FrostedGlassBlur", Source = "Output" },
+						EffectMask = Input { SourceOp = "PlateMask", Source = "Mask" },
+						Gain = Input { Value = 0.42 },
+						Lift = Input { Value = 0.035 },
+						Saturation = Input { Value = 0.72 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 600, 155 } },
+				},
+				BorderRimMask = RectangleMask {
+					Inputs = {
+						Center = Input { Expression = "PlateMask.Center" },
+						Width = Input { Expression = "PlateMask.Width" },
+						Height = Input { Expression = "PlateMask.Height" },
+						CornerRadius = Input { Expression = "PlateMask.CornerRadius" },
+						Solid = Input { Value = 0 },
+						BorderWidth = Input { Value = 0.0025 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 430, 310 } },
+				},
+				GlassRimHighlight = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "BorderRimMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.85 },
+						TopLeftGreen = Input { Value = 0.92 },
+						TopLeftBlue = Input { Value = 1.0 },
+						TopLeftAlpha = Input { Value = 0.42 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 600, 310 } },
+				},
+				AccentBarMask = RectangleMask {
+					Inputs = {
+						Center = Input {
+							Value = { 0.072, 0.16 },
+							Expression = "Point(PlateMask.Center.X - PlateMask.Width*0.47, PlateMask.Center.Y)",
+						},
+						Width = Input { Value = 0.007 },
+						Height = Input { Expression = "PlateMask.Height * 0.72" },
+						CornerRadius = Input { Value = 0.4 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 600, 410 } },
+				},
+				AccentBarColor = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "AccentBarMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.22 },
+						TopLeftGreen = Input { Value = 0.74 },
+						TopLeftBlue = Input { Value = 0.97 },
+						TopLeftAlpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 770, 410 } },
+				},
+				RimMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "GlassDarkenTint", Source = "Output" },
+						Foreground = Input { SourceOp = "GlassRimHighlight", Source = "Output" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 780, 155 } },
+				},
+				PlateFinalComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "RimMerge", Source = "Output" },
+						Foreground = Input { SourceOp = "AccentBarColor", Source = "Output" },
+						Blend = Input { Value = 0.96 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 960, 155 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "BroadcastGlassLowerThirdPlate",
+}

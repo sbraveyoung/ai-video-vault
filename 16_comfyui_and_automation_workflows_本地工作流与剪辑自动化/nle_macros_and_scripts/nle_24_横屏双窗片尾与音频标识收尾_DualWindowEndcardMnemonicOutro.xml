@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080p30" frameDuration="100/3000s" width="1920" height="1080" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="broll_01_日照金山云海流光空镜_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r3" name="broll_02_迷雾森林丁达尔晨光鸟鸣_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_02_迷雾森林丁达尔晨光鸟鸣_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r4" name="broll_03_蔚蓝海岸悬崖白浪海风_9x16_6s.mp4" start="0s" duration="18000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/08_broll_videos_动态自然空镜视频/broll_03_蔚蓝海岸悬崖白浪海风_9x16_6s.mp4"/>
+    </asset>
+    <asset id="r5" name="bumper_20_横屏黑金双推荐窗高奢片尾_DualEndcardGold_16x9_4.5s.mp4" start="0s" duration="13500/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_20_横屏黑金双推荐窗高奢片尾_DualEndcardGold_16x9_4.5s.mp4"/>
+    </asset>
+    <asset id="r6" name="bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4" start="0s" duration="15000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4"/>
+    </asset>
+    <asset id="r7" name="sting_04_宿命落幕低音共振_FateDropResonance_5s.wav" start="0s" duration="15000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_04_宿命落幕低音共振_FateDropResonance_5s.wav"/>
+    </asset>
+    <asset id="r8" name="sfx_02_快速挥动转场_FastWhoosh.wav" start="0s" duration="3000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/02_audio_音频素材/sfx_高频音效/sfx_02_快速挥动转场_FastWhoosh.wav"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="NLE_24_DualWindowEndcardMnemonicOutro">
+      <project name="NLE_24_横屏双窗片尾与音频标识收尾_16x9">
+        <sequence format="r1" duration="48000/3000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip name="MainShow_ClosingTail_2.5s" ref="r2" offset="0s" duration="7500/3000s" start="0s" role="video.tail">
+              <marker start="0s" duration="100/3000s" value="OUTRO_TRANSITION_WHOOSH"/>
+              <asset-clip name="TransitionWhoosh_IntoEndcard" ref="r8" lane="-2" offset="6000/3000s" duration="3000/3000s" start="0s" role="effects">
+                <adjust-volume amount="-10dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="DualEndcardGold_BasePlate_8.5s" ref="r5" offset="7500/3000s" duration="25500/3000s" start="0s" role="video.endcard">
+              <marker start="0s" duration="100/3000s" value="DUAL_WINDOW_RECOMMEND_ACTIVE"/>
+              <asset-clip name="RecommendWindow_Left_PiP" ref="r3" lane="1" offset="1500/3000s" duration="24000/3000s" start="0s" role="video.pipLeft">
+                <adjust-transform position="-24 4" scale="0.38 0.38"/>
+              </asset-clip>
+              <asset-clip name="RecommendWindow_Right_PiP" ref="r4" lane="2" offset="1500/3000s" duration="24000/3000s" start="0s" role="video.pipRight">
+                <adjust-transform position="24 4" scale="0.38 0.38"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="FinalAudioMnemonic_OutroCard_5s" ref="r6" offset="33000/3000s" duration="15000/3000s" start="0s" role="video.mnemonic">
+              <marker start="0s" duration="100/3000s" value="AUDIO_MNEMONIC_RESOLVE"/>
+              <asset-clip name="AudioMnemonic_FateResonance" ref="r7" lane="-1" offset="0s" duration="15000/3000s" start="0s" role="music.mnemonic">
+                <adjust-volume amount="-8dB"/>
+              </asset-clip>
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

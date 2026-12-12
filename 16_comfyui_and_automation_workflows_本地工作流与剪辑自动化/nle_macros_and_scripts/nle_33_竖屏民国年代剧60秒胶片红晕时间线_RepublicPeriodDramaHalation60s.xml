@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080x1920p30" frameDuration="100/3000s" width="1080" height="1920" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="era_01_1930s_shanghai_rainy_tram_street_9x16.png" start="0s" duration="45000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/38_era_period_drama_sets_年代剧与民国古风实景空镜/era_01_1930s_shanghai_rainy_tram_street_9x16.png"/>
+    </asset>
+    <asset id="r3" name="era_07_1920s_stained_glass_gramophone_salon_9x16.png" start="0s" duration="45000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/38_era_period_drama_sets_年代剧与民国古风实景空镜/era_07_1920s_stained_glass_gramophone_salon_9x16.png"/>
+    </asset>
+    <asset id="r4" name="era_03_1980s_sunlit_brick_courtyard_9x16.png" start="0s" duration="45000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/38_era_period_drama_sets_年代剧与民国古风实景空镜/era_03_1980s_sunlit_brick_courtyard_9x16.png"/>
+    </asset>
+    <asset id="r5" name="era_06_misty_jiangnan_stone_arch_bridge_9x16.png" start="0s" duration="45000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/38_era_period_drama_sets_年代剧与民国古风实景空镜/era_06_misty_jiangnan_stone_arch_bridge_9x16.png"/>
+    </asset>
+    <asset id="r6" name="film_05_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_9x16_4s.mp4" start="0s" duration="12000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_05_35mm钨丝500T暗夜胶片颗粒_35mm500TTungsten_9x16_4s.mp4"/>
+    </asset>
+    <asset id="r7" name="film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4" start="0s" duration="12000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_11_钨丝绯红高光晕光扫掠_TungstenCrimsonHalation_9x16_4s.mp4"/>
+    </asset>
+    <asset id="r8" name="box_05_复古剪报撕纸摘录框_VintageNewspaperClip_9x16.png" start="0s" duration="24000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库/box_05_复古剪报撕纸摘录框_VintageNewspaperClip_9x16.png"/>
+    </asset>
+    <asset id="r9" name="mix_14_复古港风霓虹人声槽混音_RetroHongKongVoiceBed_60s.wav" start="0s" duration="180000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_14_复古港风霓虹人声槽混音_RetroHongKongVoiceBed_60s.wav"/>
+    </asset>
+    <asset id="r10" name="scape_16_red_silk_rainy_courtyard_30s.wav" start="0s" duration="90000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav"/>
+    </asset>
+    <asset id="r11" name="foley_28_木质火柴划燃起火_WoodenMatchStrikeIgnite.wav" start="0s" duration="3600/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_28_木质火柴划燃起火_WoodenMatchStrikeIgnite.wav"/>
+    </asset>
+    <asset id="r12" name="mnemonic_38_历史档案暖黑胶竖琴收束_HistoricalArchiveWarmVinylHarpCadence.wav" start="0s" duration="12000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_38_历史档案暖黑胶竖琴收束_HistoricalArchiveWarmVinylHarpCadence.wav"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="NLE_33_RepublicPeriodDramaHalation60s">
+      <project name="NLE_33_竖屏民国年代剧60秒胶片红晕时间线_9x16">
+        <sequence format="r1" duration="180000/3000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip name="Scene01_1930sShanghai_RainyTram_15s" ref="r2" offset="0s" duration="45000/3000s" start="0s" role="video.era">
+              <marker start="0s" duration="100/3000s" value="ERA_OPEN_SHANGHAI_RAIN_HALATION"/>
+              <asset-clip name="VoiceBed_RetroPeriod_60s" ref="r9" lane="-1" offset="0s" duration="180000/3000s" start="0s" role="music.voicebed">
+                <adjust-volume amount="0dB"/>
+              </asset-clip>
+              <asset-clip name="Roomtone_RainyCourtyard_Loop1" ref="r10" lane="-2" offset="0s" duration="90000/3000s" start="0s" role="ambience">
+                <adjust-volume amount="-24dB"/>
+              </asset-clip>
+              <asset-clip name="Overlay_35mm500T_Grain_01" ref="r6" lane="1" offset="0s" duration="45000/3000s" start="0s" role="video.grain"/>
+              <asset-clip name="Overlay_CrimsonHalation_01" ref="r7" lane="2" offset="0s" duration="45000/3000s" start="0s" role="video.halation"/>
+            </asset-clip>
+            <asset-clip name="Scene02_1920sGramophoneSalon_15s" ref="r3" offset="45000/3000s" duration="45000/3000s" start="0s" role="video.era">
+              <marker start="0s" duration="100/3000s" value="SALON_MATCH_STRIKE_NEWSPAPER_CLIP"/>
+              <asset-clip name="CaptionBox_VintageNewspaperClip" ref="r8" lane="3" offset="9000/3000s" duration="24000/3000s" start="0s" role="video.captionbox"/>
+              <asset-clip name="Foley_WoodenMatchStrike" ref="r11" lane="-3" offset="6000/3000s" duration="3600/3000s" start="0s" role="effects.foley">
+                <adjust-volume amount="-9dB"/>
+              </asset-clip>
+              <asset-clip name="Overlay_35mm500T_Grain_02" ref="r6" lane="1" offset="0s" duration="45000/3000s" start="0s" role="video.grain"/>
+            </asset-clip>
+            <asset-clip name="Scene03_SunlitBrickCourtyard_15s" ref="r4" offset="90000/3000s" duration="45000/3000s" start="0s" role="video.era">
+              <marker start="0s" duration="100/3000s" value="MEMORY_COURTYARD_FLASHBACK"/>
+              <asset-clip name="Roomtone_RainyCourtyard_Loop2" ref="r10" lane="-2" offset="0s" duration="90000/3000s" start="0s" role="ambience">
+                <adjust-volume amount="-24dB"/>
+              </asset-clip>
+              <asset-clip name="Overlay_CrimsonHalation_03" ref="r7" lane="2" offset="0s" duration="45000/3000s" start="0s" role="video.halation"/>
+            </asset-clip>
+            <asset-clip name="Scene04_JiangnanStoneBridge_Epilogue_15s" ref="r5" offset="135000/3000s" duration="45000/3000s" start="0s" role="video.era">
+              <marker start="0s" duration="100/3000s" value="EPILOGUE_VINYL_HARP_RESOLVE"/>
+              <asset-clip name="Overlay_35mm500T_Grain_04" ref="r6" lane="1" offset="0s" duration="45000/3000s" start="0s" role="video.grain"/>
+              <asset-clip name="Mnemonic_HistoricalVinylHarp" ref="r12" lane="-3" offset="33000/3000s" duration="12000/3000s" start="0s" role="music.mnemonic">
+                <adjust-volume amount="-8dB"/>
+              </asset-clip>
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

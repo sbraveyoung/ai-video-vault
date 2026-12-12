@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat01_room_05_a2",
+  "file_name": "room_05_wood_panel_high_courtroom_a2_ots_focus_9x16.png",
+  "relative_path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_05_wood_panel_high_courtroom_a2_ots_focus_9x16.png",
+  "category": "01_images_图片素材",
+  "subcategory": "multi_angle_room_packs_同场景四机位正反打套图",
+  "asset_type": "image_backdrop",
+  "license_tier": "AI-Generated-NanoBanana3",
+  "source_model": "gemini-nano-banana-3",
+  "title_zh": "实木庄重高等法庭·A2过肩焦点主视角",
+  "title_en": "Wood-Paneled High Courtroom - A2 Over-the-Shoulder Focus Angle",
+  "summary_zh": "同场景四机位无人物实景短剧套图「实木庄重高等法庭·A2过肩焦点主视角」（1080x1920 / 9:16），实测偏暖色调、低照度深邃暗调（平均亮度 62.8，对比度 46.2，主色 #21140C/#583D2A/#795A41）。适合律政庭审质证、关键证人反转、终审宣判与控辩双方四机位正反打。",
+  "summary_en": "Photorealistic no-people 1080x1920 (9:16) 4-angle continuity room pack still: Wood-Paneled High Courtroom - A2 Over-the-Shoulder Focus Angle; warm palette, mean luma 62.8, std contrast 46.2, dominant colors #21140C/#583D2A/#795A41. Ideal for courtroom cross-examination, legal twist reveals, and dramatic verdict continuity.",
+  "ai_director_notes_zh": "同场景四机位套图之 A2 过肩焦点机位：精准承接 A1 定场，用于主讲方/核心冲突台词段落，可与 A3 反打机位交替切镜保持空间轴线一致。",
+  "when_to_use_zh": "用于双人对峙主视角、核心谈判发言、主人物视点 I2V 首帧或正反打剪辑。适合律政庭审质证、关键证人反转、终审宣判与控辩双方四机位正反打。",
+  "avoid_when_zh": "严禁直接拉伸适配16:9 横屏；勿无微动静止停留超过 3 秒。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "dialogue_ots_primary",
+  "mood_tags": ["庄严律政", "正邪对决", "厚重仪式", "激烈交锋", "空间连贯", "电影实景"],
+  "scene_tags": ["法庭大厅", "实木护墙", "律政辩论", "法官席", "庭审现场", "过肩焦点", "A2正打机位", "同场景四机位", "轴线连贯", "ots focus", "angle a2", "shot reverse shot", "I2V首帧", "9:16空镜"],
+  "genre_fit": ["short_drama_9x16", "legal_drama_9x16", "douyin_short", "kuaishou_short"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 6 -i '01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_05_wood_panel_high_courtroom_a2_ots_focus_9x16.png' -vf \"scale=1242:2208,zoompan=z='min(zoom+0.0005,1.09)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=180:s=1080x1920:fps=30,format=yuv420p\" -c:v libx264 -profile:v high -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -crf 18 -movflags +faststart out_clip.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2527332,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#21140C", "#583D2A", "#795A41"],
+    "mean_luma": 62.8,
+    "std_contrast": 46.2,
+    "color_temp": "warm",
+    "source_model": "gemini-nano-banana-3"
+  },
+  "room_pack_id": "room_05_wood_panel_high_courtroom",
+  "camera_angle_role": "a2_ots_focus",
+  "sibling_angle_paths": [
+    "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_05_wood_panel_high_courtroom_a1_wide_9x16.png",
+    "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_05_wood_panel_high_courtroom_a3_reverse_door_9x16.png",
+    "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_05_wood_panel_high_courtroom_a4_detail_corner_9x16.png"
+  ]
+}

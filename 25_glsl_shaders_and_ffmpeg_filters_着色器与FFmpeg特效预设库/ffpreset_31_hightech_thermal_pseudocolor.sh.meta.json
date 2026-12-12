@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_31",
+  "file_name": "ffpreset_31_hightech_thermal_pseudocolor.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_31_hightech_thermal_pseudocolor.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「高科技红外热成像伪彩」（ffpreset_31_hightech_thermal_pseudocolor.sh）：基于 FFmpeg 内置 pseudocolor（默认 inferno，支持 magma/plasma/heat/turbo）生成 FLIR 风格红外热像伪彩与传感器微噪点。 用法：`./ffpreset_31_hightech_thermal_pseudocolor.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'High-Tech Thermal False-Color Pseudocolor' (ffpreset_31_hightech_thermal_pseudocolor.sh): FLIR-style infrared thermal vision pipeline using built-in pseudocolor LUT presets (inferno/magma/plasma/heat/turbo) with sensor micro-grain. Usage: ./ffpreset_31_hightech_thermal_pseudocolor.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, format, eq, gblur, pseudocolor, unsharp, noise），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, THERMAL_PRESET, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「高科技红外热成像伪彩」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["科幻侦察", "热成像科技", "命令行滤镜", "高能视觉"],
+  "scene_tags": ["无人机热感", "战术界面", "科普可视化", "热成像", "红外伪彩", "FLIR风格", "pseudocolor", "thermal", "infrared", "flir"],
+  "genre_fit": ["科技短片", "硬核科普", "科幻混剪"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_31_hightech_thermal_pseudocolor.sh' input.mp4 output.mp4  # ./ffpreset_31_hightech_thermal_pseudocolor.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1619,
+    "line_count": 40,
+    "description": "High-Tech Thermal False-Color Pseudocolor (高科技红外热成像伪彩)",
+    "cli_usage": "./ffpreset_31_hightech_thermal_pseudocolor.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "THERMAL_PRESET", "CRF"],
+    "ffmpeg_filters": ["scale", "format", "eq", "gblur", "pseudocolor", "unsharp", "noise"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

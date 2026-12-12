@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" name="FFVideoFormat1080x1920p30" frameDuration="100/3000s" width="1080" height="1920" colorSpace="1-1-1 (Rec. 709)"/>
+    <asset id="r2" name="plate_01_暖胡桃木手作俯拍桌面_WalnutCraftDesk_16x9.png" start="0s" duration="30000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_01_暖胡桃木手作俯拍桌面_WalnutCraftDesk_16x9.png"/>
+    </asset>
+    <asset id="r3" name="insert_04_glowing_jade_treasure_box_9x16.png" start="0s" duration="30000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/27_story_clue_inserts_短剧关键线索道具特写/insert_04_glowing_jade_treasure_box_9x16.png"/>
+    </asset>
+    <asset id="r4" name="insert_14_crystal_hourglass_sand_macro_9x16.png" start="0s" duration="30000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/27_story_clue_inserts_短剧关键线索道具特写/insert_14_crystal_hourglass_sand_macro_9x16.png"/>
+    </asset>
+    <asset id="r5" name="plate_11_奢华香槟金无影弧形演播舞台_LuxuryChampagneCyc_16x9.png" start="0s" duration="30000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/plate_11_奢华香槟金无影弧形演播舞台_LuxuryChampagneCyc_16x9.png"/>
+    </asset>
+    <asset id="r6" name="alpha_trans_09_液态拉丝鎏金缎带_LiquidGoldRibbonSweep_9x16.webm" start="0s" duration="4200/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_09_液态拉丝鎏金缎带_LiquidGoldRibbonSweep_9x16.webm"/>
+    </asset>
+    <asset id="r7" name="bumper_02_黑金流光高奢章节卡_BlackGoldChapter_9x16_4s.mp4" start="0s" duration="12000/3000s" hasVideo="1" format="r1" hasAudio="0">
+      <media-rep kind="original-media" src="file://localhost/30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_02_黑金流光高奢章节卡_BlackGoldChapter_9x16_4s.mp4"/>
+    </asset>
+    <asset id="r8" name="mix_10_高奢商业广告人声槽混音_LuxuryCommercialVoiceBed_60s.wav" start="0s" duration="180000/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_10_高奢商业广告人声槽混音_LuxuryCommercialVoiceBed_60s.wav"/>
+    </asset>
+    <asset id="r9" name="foley_16_真皮公文包黄铜扣合_LeatherBriefcaseBrassClasps.wav" start="0s" duration="4200/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_16_真皮公文包黄铜扣合_LeatherBriefcaseBrassClasps.wav"/>
+    </asset>
+    <asset id="r10" name="foley_17_古董木箱吱呀开启_AntiqueChestCreakOpen.wav" start="0s" duration="4500/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_17_古董木箱吱呀开启_AntiqueChestCreakOpen.wav"/>
+    </asset>
+    <asset id="r11" name="mnemonic_49_明快开箱流行木琴欢庆提示_BrightUnboxingPopMarimbaCelebratoryCue.wav" start="0s" duration="10500/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_49_明快开箱流行木琴欢庆提示_BrightUnboxingPopMarimbaCelebratoryCue.wav"/>
+    </asset>
+    <asset id="r12" name="mnemonic_41_香槟钢片琴奢华星光绽放_ChampagneCelestaSparklingLuxuryBloom.wav" start="0s" duration="10500/3000s" hasVideo="0" hasAudio="1" audioChannels="2" audioRate="48000">
+      <media-rep kind="original-media" src="file://localhost/45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_41_香槟钢片琴奢华星光绽放_ChampagneCelestaSparklingLuxuryBloom.wav"/>
+    </asset>
+  </resources>
+  <library>
+    <event name="NLE_35_LuxuryUnboxingSonicLogoOutro">
+      <project name="NLE_35_竖屏高奢开箱与声音标识片尾时间线_9x16">
+        <sequence format="r1" duration="108000/3000s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+            <asset-clip name="Step01_OverheadWalnutDesk_SealTouch_7s" ref="r2" offset="0s" duration="21000/3000s" start="0s" role="video.unboxing">
+              <marker start="0s" duration="100/3000s" value="UNBOXING_BRASS_CLASP_RELEASE"/>
+              <adjust-transform scale="1.78 1.78"/>
+              <asset-clip name="VoiceBed_LuxuryUnboxing_36s" ref="r8" lane="-1" offset="0s" duration="108000/3000s" start="0s" role="music.voicebed">
+                <adjust-volume amount="0dB"/>
+              </asset-clip>
+              <asset-clip name="Foley_BrassClasps_Snap" ref="r9" lane="-2" offset="6000/3000s" duration="4200/3000s" start="0s" role="effects.foley">
+                <adjust-volume amount="-9dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Step02_TreasureBoxReveal_8s" ref="r3" offset="21000/3000s" duration="24000/3000s" start="0s" role="video.reveal">
+              <marker start="0s" duration="100/3000s" value="BOX_LID_LIFT_REVEAL_CHIME"/>
+              <asset-clip name="Foley_BoxLidCreakOpen" ref="r10" lane="-2" offset="1500/3000s" duration="4500/3000s" start="0s" role="effects.foley">
+                <adjust-volume amount="-10dB"/>
+              </asset-clip>
+              <asset-clip name="Cue_UnboxingPopMarimba" ref="r11" lane="-3" offset="6000/3000s" duration="10500/3000s" start="0s" role="music.accent">
+                <adjust-volume amount="-9dB"/>
+              </asset-clip>
+            </asset-clip>
+            <asset-clip name="Step03_CrystalDetailMacro_8s" ref="r4" offset="45000/3000s" duration="24000/3000s" start="0s" role="video.macro">
+              <marker start="0s" duration="100/3000s" value="GOLD_RIBBON_WIPE_TO_MACRO"/>
+              <asset-clip name="AlphaWipe_LiquidGoldRibbon" ref="r6" lane="2" offset="-2000/3000s" duration="4200/3000s" start="0s" role="video.transition"/>
+            </asset-clip>
+            <asset-clip name="Step04_ChampagneHeroStage_9s" ref="r5" offset="69000/3000s" duration="27000/3000s" start="0s" role="video.hero">
+              <marker start="0s" duration="100/3000s" value="HERO_STAGE_BEAUTY_HOLD"/>
+              <adjust-transform scale="1.78 1.78"/>
+            </asset-clip>
+            <asset-clip name="Step05_BlackGoldSonicLogoOutro_4s" ref="r7" offset="96000/3000s" duration="12000/3000s" start="0s" role="video.outro">
+              <marker start="0s" duration="100/3000s" value="SONIC_LOGO_CHAMPAGNE_CELESTA"/>
+              <asset-clip name="Mnemonic_ChampagneCelestaBloom" ref="r12" lane="-3" offset="1500/3000s" duration="10500/3000s" start="0s" role="music.mnemonic">
+                <adjust-volume amount="-7dB"/>
+              </asset-clip>
+            </asset-clip>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

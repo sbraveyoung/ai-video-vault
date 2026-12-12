@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_44_ass",
+  "file_name": "preset_44_高奢珠宝香槟金极细_9x16.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_44_高奢珠宝香槟金极细_9x16.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「高奢珠宝香槟金极细」，画布 1080x1920，含 3 套样式（Main/Sub/Accent，主字体 Songti SC 48px）与 5 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'luxury_jewelry_champagne_hairline' (preset_44_高奢珠宝香槟金极细_9x16), PlayRes 1080x1920, 3 styles (Songti SC 48px), 5 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：高奢珠宝香槟金极细字幕（9:16 竖屏）。支持直接传给 ai_timeline_renderer.py subtitles.path（Pillow RGBA 叠层与 libass 均兼容）或供 srt_to_ass_kinetic_upgrader.py 复用样式与动效标签。",
+  "when_to_use_zh": "适配高级珠宝、腕表微距与奢侈品竖屏短片，香槟金纤细宋体配 1.5px 极细描边与宽字距收束动效，呈现轻盈克制的高级感。",
+  "avoid_when_zh": "画布锁定为 9:16（1080x1920），烧录前确认目标画幅匹配且本机可用 Songti SC 字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["高奢珠宝", "香槟金细线", "优雅极简", "精品质感"],
+  "scene_tags": ["字幕动效", "9:16", "luxury_jewelry_champagne_hairline"],
+  "genre_fit": ["高奢珠宝", "腕表微距", "美妆品牌片", "精品商业TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -y -i '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_44_高奢珠宝香槟金极细_9x16.ass' -c:s copy /tmp/preset_44_sub.mkv"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1754,
+    "comment_title": "Universal Kinetic Subtitle Preset: 高奢珠宝香槟金极细字幕（9:16 竖屏）",
+    "slug": "luxury_jewelry_champagne_hairline",
+    "play_res_x": 1080,
+    "play_res_y": 1920,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "Songti SC",
+        "fontsize": "48",
+        "primary_colour": "&H008AC7E5",
+        "outline_colour": "&H33101620",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "Hiragino Sans GB",
+        "fontsize": "28",
+        "primary_colour": "&H00EDF4F8",
+        "outline_colour": "&H44101620",
+        "alignment": "2"
+      },
+      {
+        "name": "Accent",
+        "font": "Songti SC",
+        "fontsize": "54",
+        "primary_colour": "&H00B4DEF2",
+        "outline_colour": "&H28101620",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 5
+  }
+}

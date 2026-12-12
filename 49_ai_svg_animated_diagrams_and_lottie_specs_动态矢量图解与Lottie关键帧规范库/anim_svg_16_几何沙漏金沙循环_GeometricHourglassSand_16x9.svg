@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Geometric Hourglass Golden Sand Stream Cycle (16x9): faceted crystal hourglass with twin countdown rings</title>
+  <defs>
+    <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#E0A21B"/></linearGradient>
+    <linearGradient id="fr" x1="0" x2="1"><stop offset="0" stop-color="#2E3A4F"/><stop offset="0.5" stop-color="#94A3B8"/><stop offset="1" stop-color="#1E293B"/></linearGradient>
+    <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C7D2FE" stop-opacity="0.25"/><stop offset="1" stop-color="#C7D2FE" stop-opacity="0.04"/></linearGradient>
+    <clipPath id="ct"><path d="M820 200 H1100 L1000 470 L966 540 H954 L920 470 Z"/></clipPath>
+    <clipPath id="cb"><path d="M954 540 H966 L1000 610 L1100 880 H820 L920 610 Z"/></clipPath>
+    <filter id="gg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <g fill="none" stroke="#334155" stroke-width="3">
+    <path d="M960 80 L1260 260 V820 L960 1000 L660 820 V260 Z"/>
+    <path d="M960 120 L1225 280 V800 L960 960 L695 800 V280 Z" stroke="#E0A21B" stroke-opacity="0.5" stroke-dasharray="12 10">
+      <animate attributeName="stroke-dashoffset" values="0;-220" dur="6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0 960 540;0 960 540;180 960 540" keyTimes="0;0.9;1" calcMode="spline" keySplines="0 0 1 1;0.65 0 0.25 1" dur="10s" repeatCount="indefinite"/>
+    <g clip-path="url(#ct)">
+      <path d="M780 240 L960 270 L1140 240 V560 H780 Z" fill="url(#gs)">
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 300;0 300" keyTimes="0;0.9;1" dur="10s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <g clip-path="url(#cb)">
+      <path d="M960 540 V880" stroke="#FFD86B" stroke-width="6" filter="url(#gg)">
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.88;0.9;1" dur="10s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-width" values="5;8;5" dur="0.3s" repeatCount="indefinite"/>
+      </path>
+      <path d="M760 1200 V880 L960 790 L1160 880 V1200 Z" fill="url(#gs)">
+        <animateTransform attributeName="transform" type="translate" values="0 100;0 -230;0 -230" keyTimes="0;0.9;1" dur="10s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <g fill="url(#facet)" stroke="#C7D2FE" stroke-opacity="0.7" stroke-width="4" stroke-linejoin="round">
+      <path d="M820 200 H1100 L1000 470 L966 540 H954 L920 470 Z"/>
+      <path d="M954 540 H966 L1000 610 L1100 880 H820 L920 610 Z"/>
+    </g>
+    <g stroke="#E0E7FF" stroke-opacity="0.35" stroke-width="2" fill="none">
+      <path d="M880 200 L940 470 M1040 200 L980 470 M880 880 L940 610 M1040 880 L980 610"/>
+    </g>
+    <g fill="url(#fr)" stroke="#0F172A" stroke-width="3">
+      <path d="M780 160 H1140 L1110 200 H810 Z"/>
+      <path d="M780 920 H1140 L1110 880 H810 Z"/>
+      <rect x="784" y="200" width="22" height="680" rx="8"/>
+      <rect x="1114" y="200" width="22" height="680" rx="8"/>
+    </g>
+  </g>
+
+  <g transform="translate(420 540)">
+    <circle r="150" fill="#0F172A" fill-opacity="0.75" stroke="#334155" stroke-width="3"/>
+    <circle r="120" fill="none" stroke="#1E293B" stroke-width="22"/>
+    <circle r="120" fill="none" stroke="#E0A21B" stroke-width="22" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90)">
+      <animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;0.9;1" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <g>
+      <path d="M0 0 V-90" stroke="#FFF3C4" stroke-width="6" stroke-linecap="round"/>
+      <animateTransform attributeName="transform" type="rotate" values="0;360;360" keyTimes="0;0.9;1" dur="10s" repeatCount="indefinite"/>
+    </g>
+    <circle r="12" fill="#E0A21B"/>
+  </g>
+  <g transform="translate(1500 540)">
+    <circle r="150" fill="#0F172A" fill-opacity="0.75" stroke="#334155" stroke-width="3"/>
+    <circle r="120" fill="none" stroke="#1E293B" stroke-width="22"/>
+    <circle r="120" fill="none" stroke="#818CF8" stroke-width="22" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" transform="rotate(-90)">
+      <animate attributeName="stroke-dashoffset" values="0;-100;-100" keyTimes="0;0.9;1" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <g fill="#818CF8">
+      <rect x="-50" y="-14" width="28" height="28" rx="6"><animate attributeName="opacity" values="1;0.2;1" dur="1s" repeatCount="indefinite"/></rect>
+      <rect x="-14" y="-14" width="28" height="28" rx="6"><animate attributeName="opacity" values="1;0.2;1" dur="1s" begin="0.33s" repeatCount="indefinite"/></rect>
+      <rect x="22" y="-14" width="28" height="28" rx="6"><animate attributeName="opacity" values="1;0.2;1" dur="1s" begin="0.66s" repeatCount="indefinite"/></rect>
+    </g>
+  </g>
+</svg>

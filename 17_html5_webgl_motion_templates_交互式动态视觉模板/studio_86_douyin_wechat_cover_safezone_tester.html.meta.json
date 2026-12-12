@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_86",
+  "file_name": "studio_86_douyin_wechat_cover_safezone_tester.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_86_douyin_wechat_cover_safezone_tester.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D 交互式视觉工作室《Studio 86 · 抖音/视频号/小红书/B站封面安全区检测仪 · Cover SafeZone Tester》：抖音 9:16、微信视频号 9:16、小红书 3:4 与 B 站 16:9 封面及 UI 安全区遮挡冲突自动检测台。",
+  "summary_en": "Zero-CDN offline Canvas 2D interactive studio (Studio 86 · 抖音/视频号/小红书/B站封面安全区检测仪 · Cover SafeZone Tester): Interactive 9:16 Douyin, WeChat Channels, 3:4 Xiaohongshu and 16:9 Bilibili cover and UI safe-zone overlap inspector with PNG/JSON export.",
+  "ai_director_notes_zh": "内置 9 个调参控件与 6 个操作按钮（如：抖音 9:16, 视频号 9:16, 小红书 3:4, B站 16:9, 导出安全区 JSON, 导出体检图 PNG），支持 PNG Diagnostic Snapshot, SafeZone Spec JSON。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 86 · 抖音/视频号/小红书/B站封面安全区检测仪 · Cover SafeZone Tester」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["实用质检", "高点击率", "零CDN离线"],
+  "scene_tags": ["封面设计", "平台安全区", "发布前质检"],
+  "genre_fit": ["抖音短视频", "微信视频号", "知识中视频"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_86_douyin_wechat_cover_safezone_tester.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 9784,
+    "line_count": 208,
+    "html_title": "Studio 86 · 抖音/视频号/小红书/B站封面安全区检测仪 · Cover SafeZone Tester",
+    "render_engine": "Canvas 2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 9,
+    "button_count": 6,
+    "sample_buttons": ["抖音 9:16", "视频号 9:16", "小红书 3:4", "B站 16:9", "导出安全区 JSON", "导出体检图 PNG"],
+    "export_capabilities": ["PNG Diagnostic Snapshot", "SafeZone Spec JSON"]
+  }
+}

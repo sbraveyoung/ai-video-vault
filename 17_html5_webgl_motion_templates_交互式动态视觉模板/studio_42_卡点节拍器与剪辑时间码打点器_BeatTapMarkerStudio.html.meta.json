@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_42_beattapmarkerstudio_html_ae17",
+  "file_name": "studio_42_卡点节拍器与剪辑时间码打点器_BeatTapMarkerStudio.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_42_卡点节拍器与剪辑时间码打点器_BeatTapMarkerStudio.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D 交互式视觉工作室《卡点节拍器与剪辑时间码打点器 · Beat Tap &amp; Marker Studio》，内置 2 个调参控件与 21 个操作按钮，支持 Live Canvas/WebGL Preview。",
+  "summary_en": "Zero-CDN offline Canvas 2D interactive motion studio (Beat Tap Marker Studio: 卡点节拍器与剪辑时间码打点器 · Beat Tap &amp; Marker Studio), 2 parameter controls, 21 buttons, exports: Live Canvas/WebGL Preview.",
+  "ai_director_notes_zh": "按钮交互包括：▶ 播放节拍器, + 当前位置打点 (M), 节拍音：开, 导出 .FCPXML, 导出 .SRT, 导出 .JSON。可直接通过预览网关或本地浏览器打开实时修改文案/配色/速度并录制 WebM/PNG 资产回流剪辑时间线。",
+  "when_to_use_zh": "需要在线自定义文字、颜色、节奏并即时生成「卡点节拍器与剪辑时间码打点器」专属动态包装或转场视频时打开使用。",
+  "avoid_when_zh": "HTML5 交互模板需在浏览器（或无头 Playwright）渲染录制后导出视频/图片，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["交互实时渲染", "零CDN离线", "专业", "清晰", "信息密度高"],
+  "scene_tags": ["知识科普", "财经分析", "访谈演播"],
+  "genre_fit": ["财经解说", "知识中视频", "行业报告"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_42_卡点节拍器与剪辑时间码打点器_BeatTapMarkerStudio.html' in Chrome/Safari to configure & export WebM/PNG, then transcode/overlay:\nffmpeg -i main.mp4 -c:v libvpx-vp9 -i exported_studio.webm -filter_complex \"[0:v][1:v]overlay=0:0\" -c:v libx264 -pix_fmt yuv420p final_out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 22595,
+    "line_count": 467,
+    "html_title": "卡点节拍器与剪辑时间码打点器 · Beat Tap &amp; Marker Studio",
+    "render_engine": "Canvas 2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 2,
+    "button_count": 21,
+    "sample_buttons": ["▶ 播放节拍器", "+ 当前位置打点 (M)", "节拍音：开", "导出 .FCPXML", "导出 .SRT", "导出 .JSON", "TAP 测速 / 空格敲击", "4/4", "3/4", "6/8"],
+    "export_capabilities": ["Live Canvas/WebGL Preview"]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_wf_12_mac_mps_batch_sharpen_film_grain_finishing_json_e18e",
+  "file_name": "wf_12_mac_mps_batch_sharpen_film_grain_finishing.json",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_12_mac_mps_batch_sharpen_film_grain_finishing.json",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "comfyui_workflow_json",
+  "asset_type": "comfyui_workflow",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Apple Silicon (Mac MPS) ComfyUI 工作流「wf_12_mac_mps_batch_sharpen_film_grain_finishing」，共 9 个节点、9 条连线，核心节点 LoadImage, UpscaleModelLoader, ImageUpscaleWithModel, ImageScale, ImageSharpen。",
+  "summary_en": "Mac MPS ComfyUI workflow JSON (wf_12_mac_mps_batch_sharpen_film_grain_finishing) with 9 nodes and 9 links (LoadImage, UpscaleModelLoader, ImageUpscaleWithModel, ImageScale).",
+  "ai_director_notes_zh": "引用模型权重：4x-UltraSharp.pth；已适配 macOS MPS（无 CUDA 专属 SageAttention/triton 依赖）。",
+  "when_to_use_zh": "在本机 ComfyUI 执行「wf_12_mac_mps_batch_sharpen_film_grain_finishing」对应的文生图、图生视频、重打光、去物或超分批量流程时导入。",
+  "avoid_when_zh": "运行前请先核对本机 ComfyUI `models/` 目录中模型文件名是否与工作流权重名一致，防止 Missing Model 报错。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效", "电影感", "复古胶片", "叙事张力"],
+  "scene_tags": ["院线片头", "回忆闪回", "情绪空镜"],
+  "genre_fit": ["影视混剪", "微电影", "文艺Vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_12_mac_mps_batch_sharpen_film_grain_finishing.json' in local ComfyUI (http://127.0.0.1:8188) on Apple Silicon MPS"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6838,
+    "format": "comfyui_ui_workflow_json",
+    "node_count": 9,
+    "link_count": 9,
+    "node_types": [
+      "LoadImage",
+      "UpscaleModelLoader",
+      "ImageUpscaleWithModel",
+      "ImageScale",
+      "ImageSharpen",
+      "ImageBlur",
+      "ImageBlend",
+      "ImageAddNoise",
+      "SaveImage"
+    ],
+    "referenced_models": ["4x-UltraSharp.pth"]
+  }
+}

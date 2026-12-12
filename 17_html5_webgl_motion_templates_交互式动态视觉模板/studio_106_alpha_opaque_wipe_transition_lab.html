@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 106 · 全遮挡透明转场编舞台 (覆盖率监测 + Alpha WebM) · Opaque Wipe Transition Lab</title>
+<style>
+:root{--bg:#0a0c12;--panel:#131722;--line:#252d40;--txt:#e8eef9;--muted:#8b99b5;--acc:#f59e0b;--cyan:#22d3ee;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(245,158,11,.16);color:var(--acc);border:1px solid rgba(245,158,11,.38)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{background:#1b2233;color:var(--txt);border:1px solid #2f3b54;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#242e44}
+button.primary{background:linear-gradient(135deg,#d97706,#ea580c);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:330px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:11px}
+.box{background:#0e121b;border:1px solid var(--line);border-radius:10px;padding:11px;display:flex;flex-direction:column;gap:8px}
+.box h3{font-size:11px;letter-spacing:.9px;color:var(--acc);text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:108px 1fr 48px;align-items:center;gap:8px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-variant-numeric:tabular-nums;font-size:11px}
+select,input[type=range],input[type=color]{width:100%;accent-color:var(--acc)}
+select{background:#171e2d;color:var(--txt);border:1px solid #2b374e;border-radius:6px;padding:5px 7px;font-size:12px}
+input[type=color]{height:28px;border:1px solid #2b374e;border-radius:6px;background:#171e2d;padding:2px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px 8px}
+.stage{display:flex;flex-direction:column;padding:14px;gap:10px;min-width:0;min-height:0}
+.viewport{flex:1;background:#07090e;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:10px}
+#preview{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 10px 35px rgba(0,0,0,.6)}
+.meter-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mcard{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 12px}
+.mcard .k{font-size:11px;color:var(--muted)}
+.mcard .v{font-size:15px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.curve-box{height:68px;background:#0d111a;border:1px solid var(--line);border-radius:9px;padding:4px 8px;display:flex;align-items:center;gap:12px}
+#curve{flex:1;height:56px}
+.scrub{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.scrub input{flex:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <span>STUDIO 106 · 全遮挡透明转场编舞台</span>
+    <span class="tag">VP9 Alpha WebM · 实时覆盖率监测</span>
+  </div>
+  <div class="btns">
+    <button id="btnPlay" class="primary">▶ 播放转场</button>
+    <button id="btnPeak">◎ 跳转满屏遮挡帧</button>
+    <button id="btnPng">⬇ 导出当前帧 RGBA PNG</button>
+    <button id="btnWebm" class="ok">● 录制透明 WebM</button>
+    <button id="btnJson">⬇ 导出切点元数据 JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="box">
+      <h3>五大编舞模式 <span>CHOREOGRAPHY</span></h3>
+      <div class="presets">
+        <button data-style="palace">双开宫门 Palace</button>
+        <button data-style="vault">虹膜闸门 Vault</button>
+        <button data-style="silk">绸缎帷幕 Silk</button>
+        <button data-style="hex">六边蜂窝 Hex Grid</button>
+        <button data-style="ink">水墨干笔 Ink Brush</button>
+        <button id="btnScan">🔍 全程扫描覆盖率</button>
+      </div>
+    </div>
+    <div class="box">
+      <h3>画幅与输出模式 <span>FORMAT</span></h3>
+      <div class="row"><label>画幅规格</label><select id="aspect">
+        <option value="16:9">16:9 横屏 (1280×720)</option>
+        <option value="9:16">9:16 竖屏 (720×1280)</option>
+      </select><span>HD</span></div>
+      <div class="row"><label>背景预览</label><select id="bgMode">
+        <option value="ab">A/B 实景切镜演示</option>
+        <option value="checker">透明棋盘格 (Alpha)</option>
+        <option value="alpha">纯透明输出 (录制用)</option>
+        <option value="luma">纯黑白 Luma Matte</option>
+      </select><span>MODE</span></div>
+      <div class="row"><label>转场总时长</label><input id="dur" type="range" min="0.7" max="2.6" step="0.1" value="1.4"><span id="vDur">1.4s</span></div>
+      <div class="row"><label>满屏停留</label><input id="hold" type="range" min="0.04" max="0.32" step="0.02" value="0.14"><span id="vHold">14%</span></div>
+      <div class="row"><label>缓动曲线</label><select id="ease">
+        <option value="cubic">Cubic InOut 电影感</option>
+        <option value="expo">Expo 爆发急停</option>
+        <option value="back">Back 弹性回扣</option>
+      </select><span>EASE</span></div>
+    </div>
+    <div class="box">
+      <h3>材质与几何参数 <span>DESIGN</span></h3>
+      <div class="row"><label>主遮罩色</label><input id="col1" type="color" value="#1a1423"><span>MAIN</span></div>
+      <div class="row"><label>高光描边色</label><input id="col2" type="color" value="#eab308"><span>EDGE</span></div>
+      <div class="row"><label>叶片/单元密度</label><input id="density" type="range" min="4" max="16" step="1" value="8"><span id="vDens">8</span></div>
+      <div class="row"><label>描边厚度</label><input id="stroke" type="range" min="0" max="14" step="1" value="4"><span id="vStroke">4px</span></div>
+      <div class="row"><label>光泽强度</label><input id="sheen" type="range" min="0" max="100" step="2" value="55"><span id="vSheen">55%</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="meter-bar">
+      <div class="mcard"><div class="k">当前帧遮挡覆盖率</div><div class="v" id="mCov" style="color:var(--cyan)">0.0%</div></div>
+      <div class="mcard"><div class="k">满屏全遮挡判定 (&ge;99%)</div><div class="v" id="mFull" style="color:var(--ok)">待切镜</div></div>
+      <div class="mcard"><div class="k">推荐切点 visual_cut_peak_sec</div><div class="v" id="mPeak" style="color:var(--acc)">0.700s</div></div>
+      <div class="mcard"><div class="k">全遮挡安全窗口</div><div class="v" id="mWin">0.60s – 0.80s</div></div>
+    </div>
+    <div class="viewport"><canvas id="preview" width="1280" height="720"></canvas></div>
+    <div class="curve-box">
+      <div style="font-size:11px;color:var(--muted);width:110px">遮挡覆盖曲线<br><span style="color:var(--ok)">红线=99%安全切点</span></div>
+      <canvas id="curve" width="760" height="56"></canvas>
+    </div>
+    <div class="scrub">
+      <span>时间轴进度</span>
+      <input id="scrub" type="range" min="0" max="1" step="0.002" value="0.5">
+      <span id="timeTxt" style="width:96px;text-align:right;font-family:monospace">0.70s / 1.40s</span>
+      <span id="statusTxt" style="color:var(--ok);margin-left:auto">就绪</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('preview'),ctx=cv.getContext('2d');
+const maskCv=document.createElement('canvas'),mctx=maskCv.getContext('2d',{willReadFrequently:true});
+const sampCv=document.createElement('canvas'),sctx=sampCv.getContext('2d',{willReadFrequently:true});
+sampCv.width=96;sampCv.height=54;
+let styleMode='palace',playing=false,tNorm=0.5,lastTs=0,curveData=[],peakInfo={peakSec:0.7,winStart:0.6,winEnd:0.8,maxCov:100};
+
+function easeVal(x,kind){
+  x=Math.max(0,Math.min(1,x));
+  if(kind==='expo')return x===0?0:x===1?1:x<0.5?Math.pow(2,20*x-10)/2:(2-Math.pow(2,-20*x+10))/2;
+  if(kind==='back'){const c=1.70158*1.1;return x<0.5?(Math.pow(2*x,2)*((c+1)*2*x-c))/2:(Math.pow(2*x-2,2)*((c+1)*(x*2-2)+c)+2)/2;}
+  return x<0.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+}
+function getCfg(){
+  return {
+    style:styleMode,aspect:$('aspect').value,bgMode:$('bgMode').value,
+    dur:+$('dur').value,hold:+$('hold').value,ease:$('ease').value,
+    col1:$('col1').value,col2:$('col2').value,density:+$('density').value,
+    stroke:+$('stroke').value,sheen:+$('sheen').value/100
+  };
+}
+function phaseOpenClose(u,hold,ease){
+  const half=(1-hold)/2;
+  if(u<half)return {dir:0,p:easeVal(u/half,ease)};
+  if(u<=1-half)return {dir:1,p:1};
+  return {dir:2,p:1-easeVal((u-(1-half))/half,ease)};
+}
+function drawSyntheticClip(g,W,H,isB){
+  const grd=g.createLinearGradient(0,0,W,H);
+  if(!isB){grd.addColorStop(0,'#0f2544');grd.addColorStop(1,'#1e3a5f');}
+  else{grd.addColorStop(0,'#3b1234');grd.addColorStop(1,'#7c2d12');}
+  g.fillStyle=grd;g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(255,255,255,0.12)';g.lineWidth=2;
+  for(let i=0;i<14;i++){
+    g.beginPath();
+    if(!isB)g.arc(W*0.5,H*0.5,60+i*52,0,Math.PI*2);
+    else{g.moveTo(i*W/12,0);g.lineTo(i*W/12-120,H);}
+    g.stroke();
+  }
+  g.fillStyle='rgba(255,255,255,0.82)';g.font='bold 42px sans-serif';g.textAlign='center';
+  g.fillText(isB?'SHOT B · 新镜头接管':'SHOT A · 原镜头画面',W*0.5,H*0.5);
+}
+function drawChecker(g,W,H){
+  const s=24;
+  for(let y=0;y<H;y+=s)for(let x=0;x<W;x+=s){
+    g.fillStyle=((x/s+y/s)&1)?'#1b202b':'#262d3d';g.fillRect(x,y,s,s);
+  }
+}
+
+function drawWipeMask(g,W,H,u,cfg,lumaOnly){
+  g.clearRect(0,0,W,H);
+  const {dir,p}=phaseOpenClose(u,cfg.hold,cfg.ease);
+  const fillCol=lumaOnly?'#ffffff':cfg.col1;
+  const edgeCol=lumaOnly?'#ffffff':cfg.col2;
+  g.save();
+  if(cfg.style==='palace'){
+    const halfW=W*0.52*p;
+    const grdL=g.createLinearGradient(0,0,halfW,0);
+    grdL.addColorStop(0,fillCol);grdL.addColorStop(1,lumaOnly?'#fff':'#2b1e36');
+    g.fillStyle=grdL;
+    g.fillRect(0,0,halfW,H);
+    g.fillRect(W-halfW,0,halfW,H);
+    if(!lumaOnly&&cfg.stroke>0&&p>0.01){
+      g.strokeStyle=edgeCol;g.lineWidth=cfg.stroke;
+      g.strokeRect(18,18,Math.max(0,halfW-24),H-36);
+      g.strokeRect(W-halfW+6,18,Math.max(0,halfW-24),H-36);
+      // Geometric lattice bars
+      g.globalAlpha=0.35+cfg.sheen*0.4;
+      for(let i=1;i<cfg.density;i++){
+        const y=H*(i/cfg.density);
+        g.beginPath();g.moveTo(0,y);g.lineTo(halfW,y);g.moveTo(W-halfW,y);g.lineTo(W,y);g.stroke();
+      }
+      g.globalAlpha=1;
+      g.fillStyle=edgeCol;g.fillRect(halfW-cfg.stroke,0,cfg.stroke*2,H);g.fillRect(W-halfW-cfg.stroke,0,cfg.stroke*2,H);
+    }
+  }else if(cfg.style==='vault'){
+    const blades=Math.max(5,cfg.density);
+    const R=Math.hypot(W,H)*0.65;
+    const hole=Math.max(0,(1-p)*R);
+    g.translate(W/2,H/2);
+    const rot=p*Math.PI*0.65*(dir===2?-1:1);
+    for(let i=0;i<blades;i++){
+      g.save();g.rotate(rot+i*(Math.PI*2/blades));
+      g.beginPath();
+      g.moveTo(hole*0.95,-R*0.2);g.lineTo(R*1.4,-R*0.9);g.lineTo(R*1.4,R*1.2);g.lineTo(hole*0.95,R*0.85);
+      g.closePath();
+      g.fillStyle=fillCol;g.fill();
+      if(!lumaOnly&&cfg.stroke>0){g.strokeStyle=edgeCol;g.lineWidth=cfg.stroke;g.stroke();}
+      g.restore();
+    }
+    if(p>=0.985){g.fillStyle=fillCol;g.beginPath();g.arc(0,0,R*1.2,0,Math.PI*2);g.fill();}
+  }else if(cfg.style==='silk'){
+    const sweep=dir===2?(1-p):p;
+    const frontX=dir===2?(W*(1-p)):(W*p);
+    g.beginPath();
+    if(dir!==2){
+      g.moveTo(-40,0);
+      for(let y=0;y<=H;y+=16){
+        const wave=Math.sin(y/H*Math.PI*cfg.density*0.5+u*9)*90*(1-p*0.92);
+        g.lineTo(frontX+wave+(p>0.97?160:0),y);
+      }
+      g.lineTo(-40,H);
+    }else{
+      g.moveTo(W+40,0);
+      for(let y=0;y<=H;y+=16){
+        const wave=Math.sin(y/H*Math.PI*cfg.density*0.5-u*9)*90*(1-p*0.92);
+        g.lineTo(W-frontX+wave-(p>0.97?160:0),y);
+      }
+      g.lineTo(W+40,H);
+    }
+    g.closePath();
+    const grd=g.createLinearGradient(0,0,W,H);
+    grd.addColorStop(0,fillCol);grd.addColorStop(0.5,lumaOnly?'#fff':edgeCol);grd.addColorStop(1,fillCol);
+    g.fillStyle=lumaOnly?'#fff':grd;g.fill();
+    if(!lumaOnly&&cfg.sheen>0){
+      g.strokeStyle=`rgba(255,255,255,${cfg.sheen*0.55})`;g.lineWidth=Math.max(2,cfg.stroke);g.stroke();
+    }
+  }else if(cfg.style==='hex'){
+    const cols=cfg.density+2,size=W/(cols*1.42),hStep=size*Math.sqrt(3);
+    const rows=Math.ceil(H/hStep)+2;
+    for(let r=-1;r<rows;r++)for(let c=-1;c<cols+2;c++){
+      const cx=c*size*1.5,cy=r*hStep+(c&1?hStep/2:0);
+      const diag=(cx/W+cy/H)*0.5;
+      const localP=Math.max(0,Math.min(1,(p*1.65)-(dir===2?(1-diag)*0.55:diag*0.55)));
+      if(localP<=0.01)continue;
+      const rad=size*1.08*localP;
+      g.beginPath();
+      for(let k=0;k<6;k++){
+        const a=k*Math.PI/3;const px=cx+Math.cos(a)*rad,py=cy+Math.sin(a)*rad;
+        k===0?g.moveTo(px,py):g.lineTo(px,py);
+      }
+      g.closePath();g.fillStyle=fillCol;g.fill();
+      if(!lumaOnly&&cfg.stroke>0&&localP<0.98){g.strokeStyle=edgeCol;g.lineWidth=cfg.stroke*0.6;g.stroke();}
+    }
+  }else{
+    // Ink brush multi-stroke organic sweep
+    const bands=cfg.density+3,bh=H/bands;
+    for(let i=0;i<bands;i++){
+      const stagger=(Math.sin(i*2.17)*0.5+0.5)*0.28;
+      const lp=Math.max(0,Math.min(1,(p*1.38)-stagger));
+      if(lp<=0.005)continue;
+      const y=i*bh-bh*0.25,h=bh*1.55;
+      const len=(W+160)*lp;
+      const x0=dir===2?(W+80-len):-80;
+      g.fillStyle=fillCol;
+      g.beginPath();g.roundRect(x0,y,len,h,h*0.35);g.fill();
+      if(!lumaOnly&&cfg.stroke>0&&lp<0.96){
+        g.fillStyle=edgeCol;g.globalAlpha=0.55;
+        g.fillRect(dir===2?x0:x0+len-cfg.stroke*3,y+h*0.2,cfg.stroke*3,h*0.6);
+        g.globalAlpha=1;
+      }
+    }
+  }
+  g.restore();
+}
+
+function measureCoverage(maskCanvas){
+  sctx.clearRect(0,0,sampCv.width,sampCv.height);
+  sctx.drawImage(maskCanvas,0,0,sampCv.width,sampCv.height);
+  const d=sctx.getImageData(0,0,sampCv.width,sampCv.height).data;
+  let opaque=0,tot=sampCv.width*sampCv.height;
+  for(let i=3;i<d.length;i+=4)if(d[i]>=245)opaque++;
+  return (opaque/tot)*100;
+}
+
+function renderFrame(u,forExport){
+  const cfg=getCfg();
+  const W=cfg.aspect==='16:9'?1280:720,H=cfg.aspect==='16:9'?720:1280;
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;maskCv.width=W;maskCv.height=H;}
+  const luma=cfg.bgMode==='luma';
+  drawWipeMask(mctx,W,H,u,cfg,luma);
+  const cov=measureCoverage(maskCv);
+
+  ctx.clearRect(0,0,W,H);
+  if(luma){
+    ctx.fillStyle='#000000';ctx.fillRect(0,0,W,H);
+    ctx.drawImage(maskCv,0,0);
+  }else if(forExport||cfg.bgMode==='alpha'){
+    ctx.drawImage(maskCv,0,0);
+  }else if(cfg.bgMode==='checker'){
+    drawChecker(ctx,W,H);ctx.drawImage(maskCv,0,0);
+  }else{
+    drawSyntheticClip(ctx,W,H,u>=0.5);
+    ctx.drawImage(maskCv,0,0);
+  }
+  $('mCov').textContent=cov.toFixed(1)+'%';
+  $('mFull').textContent=cov>=99?'✓ 全遮挡安全切点':'透底中';
+  $('mFull').style.color=cov>=99?'var(--ok)':'var(--muted)';
+  $('timeTxt').textContent=`${(u*cfg.dur).toFixed(2)}s / ${cfg.dur.toFixed(2)}s`;
+  drawCurve(u);
+}
+
+function scanFullCurve(){
+  const cfg=getCfg();
+  const W=cfg.aspect==='16:9'?1280:720,H=cfg.aspect==='16:9'?720:1280;
+  maskCv.width=W;maskCv.height=H;
+  curveData=[];let maxC=-1,maxU=0.5,w0=null,w1=null;
+  const steps=60;
+  for(let i=0;i<=steps;i++){
+    const u=i/steps;
+    drawWipeMask(mctx,W,H,u,cfg,false);
+    const c=measureCoverage(maskCv);
+    curveData.push({u,c});
+    if(c>maxC){maxC=c;maxU=u;}
+    if(c>=99){if(w0===null)w0=u;w1=u;}
+  }
+  const midU=w0!==null?(w0+w1)/2:maxU;
+  peakInfo={
+    peakSec:+(midU*cfg.dur).toFixed(3),
+    winStart:w0!==null?+(w0*cfg.dur).toFixed(3):null,
+    winEnd:w1!==null?+(w1*cfg.dur).toFixed(3):null,
+    maxCov:+maxC.toFixed(2)
+  };
+  $('mPeak').textContent=peakInfo.peakSec.toFixed(3)+'s';
+  $('mWin').textContent=peakInfo.winStart!==null?`${peakInfo.winStart.toFixed(2)}s – ${peakInfo.winEnd.toFixed(2)}s`:'未达 99%';
+  renderFrame(tNorm,false);
+}
+
+function drawCurve(curU){
+  const c=$('curve'),g=c.getContext('2d'),W=c.width,H=c.height;
+  g.clearRect(0,0,W,H);
+  g.strokeStyle='rgba(239,68,68,0.55)';g.setLineDash([4,4]);
+  g.beginPath();g.moveTo(0,H*0.04);g.lineTo(W,H*0.04);g.stroke();g.setLineDash([]);
+  if(curveData.length){
+    g.strokeStyle='#22d3ee';g.lineWidth=2;g.beginPath();
+    curveData.forEach((pt,i)=>{
+      const x=pt.u*W,y=H-(pt.c/100)*(H-6)-3;
+      i===0?g.moveTo(x,y):g.lineTo(x,y);
+    });
+    g.stroke();
+  }
+  const cx=curU*W;
+  g.strokeStyle='#f59e0b';g.lineWidth=2;g.beginPath();g.moveTo(cx,0);g.lineTo(cx,H);g.stroke();
+}
+
+function syncUI(){
+  $('vDur').textContent=(+$('dur').value).toFixed(1)+'s';
+  $('vHold').textContent=Math.round((+$('hold').value)*100)+'%';
+  $('vDens').textContent=$('density').value;
+  $('vStroke').textContent=$('stroke').value+'px';
+  $('vSheen').textContent=$('sheen').value+'%';
+}
+function loop(ts){
+  if(!playing)return;
+  if(!lastTs)lastTs=ts;
+  const dt=(ts-lastTs)/1000;lastTs=ts;
+  tNorm=(tNorm+dt/(+$('dur').value))%1;
+  $('scrub').value=tNorm;renderFrame(tNorm,false);
+  requestAnimationFrame(loop);
+}
+
+function downloadBlob(blob,name){
+  const a=document.createElement('a'),u=URL.createObjectURL(blob);
+  a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+
+async function recordWebM(){
+  const cfg=getCfg();
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+  const stream=cv.captureStream(60);
+  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:9000000});
+  const chunks=[];
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  rec.onstop=()=>{
+    downloadBlob(new Blob(chunks,{type:'video/webm'}),`opaque_wipe_${cfg.style}_${cfg.aspect.replace(':','x')}.webm`);
+    $('statusTxt').textContent='WebM 导出完成';renderFrame(tNorm,false);
+  };
+  playing=false;$('statusTxt').textContent='正在录制 60fps 透明 WebM...';
+  rec.start();
+  const totalMs=cfg.dur*1000,t0=performance.now();
+  const step=now=>{
+    const u=Math.min(1,(now-t0)/totalMs);
+    renderFrame(u,cfg.bgMode!=='luma');
+    if(u<1)requestAnimationFrame(step);
+    else setTimeout(()=>rec.stop(),80);
+  };
+  requestAnimationFrame(step);
+}
+
+document.querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{styleMode=b.dataset.style;scanFullCurve();});
+$('btnScan').onclick=scanFullCurve;
+$('btnPlay').onclick=()=>{playing=!playing;lastTs=0;$('btnPlay').textContent=playing?'⏸ 暂停':'▶ 播放转场';if(playing)requestAnimationFrame(loop);};
+$('btnPeak').onclick=()=>{playing=false;$('btnPlay').textContent='▶ 播放转场';tNorm=peakInfo.peakSec/(+$('dur').value);$('scrub').value=tNorm;renderFrame(tNorm,false);};
+$('scrub').oninput=e=>{playing=false;tNorm=+e.target.value;renderFrame(tNorm,false);};
+$('btnPng').onclick=()=>{
+  renderFrame(tNorm,true);
+  cv.toBlob(b=>{downloadBlob(b,`wipe_${styleMode}_frame.png`);renderFrame(tNorm,false);},'image/png');
+};
+$('btnWebm').onclick=recordWebM;
+$('btnJson').onclick=()=>{
+  const cfg=getCfg();
+  const out={studio:'studio_106_alpha_opaque_wipe_transition_lab',compositing_mode:cfg.bgMode==='luma'?'luma_matte':'alpha_over',visual_cut_peak_sec:peakInfo.peakSec,full_opaque_window_sec:[peakInfo.winStart,peakInfo.winEnd],max_coverage_pct:peakInfo.maxCov,params:cfg};
+  downloadBlob(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),`wipe_${styleMode}_cue.json`);
+};
+document.querySelectorAll('select,input:not(#scrub)').forEach(el=>el.addEventListener('input',()=>{syncUI();scanFullCurve();}));
+syncUI();scanFullCurve();
+</script>
+</body>
+</html>

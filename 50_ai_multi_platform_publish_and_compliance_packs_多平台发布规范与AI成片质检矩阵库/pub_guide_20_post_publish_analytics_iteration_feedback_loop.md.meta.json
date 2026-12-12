@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_20_md",
+  "file_name": "pub_guide_20_post_publish_analytics_iteration_feedback_loop.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_20_post_publish_analytics_iteration_feedback_loop.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "发布后数据分析与 AI 剪辑 Agent 迭代闭环：可控变量定义、指标字典、analytics_record 与 editorial_learnings JSON 模板、断崖点映射镜头与对比方法。",
+  "summary_en": "Post-publish analytics & agent iteration loop: controllable variables, metrics dictionary, analytics_record and editorial_learnings templates, drop-off-to-shot mapping and comparison method.",
+  "ai_director_notes_zh": "核心章节：1. 闭环结构 / Loop Structure / 2. 指标字典 / Metrics Dictionary / 3. 数据记录格式 / Analytics Record / 4. 断崖点 → 镜头定位 / Drop-off to Shot Mapping / 5. 对比方法 / Comparison Method / 6. 回写给 Agent / Feeding Back to Agents。含具体编码参数表、安全区像素坐标、可直接执行的 FFmpeg/CLI 命令与验收清单，可与同目录 pub_profile_*.json 和 4 个 CLI 配套使用。",
+  "when_to_use_zh": "发布后复盘数据、把结论回写给自动剪辑 Agent 时查阅。",
+  "avoid_when_zh": "本文件为发布规范手册，不含媒体素材；平台规则动态调整，上传前以官方后台实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["数据复盘", "AI剪辑自动化", "运营迭代"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_20_post_publish_analytics_iteration_feedback_loop.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6835,
+    "line_count": 140,
+    "char_count": 4447,
+    "heading_count": 11,
+    "title": "Pub Guide 20 — 发布后数据分析与 AI 剪辑 Agent 迭代反馈闭环",
+    "top_headings": [
+      "Pub Guide 20 — 发布后数据分析与 AI 剪辑 Agent 迭代反馈闭环",
+      "Post-Publish Analytics & Iteration Feedback Loop for AI Editing Agents",
+      "1. 闭环结构 / Loop Structure",
+      "2. 指标字典 / Metrics Dictionary",
+      "3. 数据记录格式 / Analytics Record",
+      "4. 断崖点 → 镜头定位 / Drop-off to Shot Mapping",
+      "5. 对比方法 / Comparison Method",
+      "6. 回写给 Agent / Feeding Back to Agents"
+    ],
+    "table_rows": 17,
+    "code_blocks": 4,
+    "language": "zh-Hans+en"
+  }
+}

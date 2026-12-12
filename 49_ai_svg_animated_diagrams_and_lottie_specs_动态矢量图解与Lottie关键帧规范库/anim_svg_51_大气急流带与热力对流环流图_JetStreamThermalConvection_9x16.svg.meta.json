@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat49_anim_svg_51_jetstreamthermalconvection_9x16",
+  "file_name": "anim_svg_51_大气急流带与热力对流环流图_JetStreamThermalConvection_9x16.svg",
+  "relative_path": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库/anim_svg_51_大气急流带与热力对流环流图_JetStreamThermalConvection_9x16.svg",
+  "category": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+  "subcategory": "smil_animated_svg_diagram",
+  "asset_type": "animated_vector_svg",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "无损透明底 SMIL 动态矢量图解「大气急流带与热力对流环流图」（9:16 竖屏，viewBox `0 0 1080 1920`），含 18 个原生 SMIL 动画节点与 26 个矢量图元。竖屏行星大气层与热力对流环流剖面图：高空罗斯贝急流带波状摆动并驱驰气流箭头，中低层暖空气上升与两侧冷空气下沉形成双闭合热力对流环流胞。",
+  "summary_en": "Resolution-independent transparent SMIL-animated SVG diagram 'Atmospheric Jet-Stream and Thermal Convection Cell Diagram' (9:16, viewBox '0 0 1080 1920', 18 SMIL animation elements, 26 vector primitives). Portrait atmospheric profile: oscillating upper Rossby jet-stream core with racing wind chevrons above twin counter-rotating warm-updraft/cold-downdraft thermal convection cells.",
+  "ai_director_notes_zh": "原生无损矢量（viewBox `0 0 1080 1920`，18 条 SMIL 动效轨，零外链、零嵌入位图、零人物/文字硬编码），可直接内联浏览器/Remotion/HTML5 渲染导出带 Alpha 的 PNG 序列或 VP9 WebM，再叠入 9:16 主轨。",
+  "when_to_use_zh": "用于气象与气候变化科普、极端天气成因解析、地理教学与自然纪录片竖屏图解。",
+  "avoid_when_zh": "FFmpeg 无法直接按帧播放 SMIL SVG 动画，合成入 MP4 前需经无头 Chromium/Playwright 或浏览器工作室按目标帧率录为透明帧序列/WebM。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "animated_meteorology_diagram",
+  "mood_tags": ["矢量无损", "SMIL动画", "透明底叠层", "气象科学", "冷暖对流", "大气动力学", "清晰直观"],
+  "scene_tags": ["气象科普", "大气环流", "极端天气", "9:16 竖屏包装"],
+  "genre_fit": ["硬核科普", "地理教学", "自然纪录片", "新闻解读"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i main_9x16.mp4 -framerate 30 -i /tmp/svg_frames_%04d.png -filter_complex \"[1:v]scale=1080:1920[ov];[0:v][ov]overlay=0:0:shortest=1,format=yuv420p\" -c:v libx264 -profile:v high -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -movflags +faststart out_51.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8103,
+    "viewBox": "0 0 1080 1920",
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "animation_element_count": 18,
+    "smil_tag_breakdown": {
+      "animate": 9,
+      "animateTransform": 2,
+      "animateMotion": 7
+    },
+    "element_count": 26,
+    "vector_element_count": 26,
+    "total_xml_nodes": 78,
+    "dominant_hex_colors": ["#38BDF8", "#F97316", "#FACC15", "#67E8F9", "#0F172A", "#020617"],
+    "has_external_urls": false,
+    "has_embedded_images": false
+  }
+}

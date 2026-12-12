@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_03_republican_era_story_9x16",
+  "title_zh": "民国年代戏低沉叙事韵律参数包",
+  "title_en": "Republican-Era Low-Register Storytelling Prosody Profile (9:16)",
+  "genre_zh": "民国年代戏低沉叙事",
+  "genre_en": "Republican-Era Nostalgic Low-Register Narration",
+  "aspect_ratio": "9:16",
+  "target_duration_sec": 55.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [215, 240],
+  "cpm_zh_target": 228,
+  "wpm_en_range": [125, 140],
+  "wpm_en_target": 132,
+  "ssml_rate": "-8%",
+  "ssml_pitch_st": -2.0,
+  "ssml_pitch_str": "-2.0st",
+  "pause_budget_ms": {
+    "comma": 240,
+    "period": 420,
+    "paragraph": 600,
+    "twist_silence": 900,
+    "breath_in": 260
+  },
+  "voice_ducking_db": -10.5,
+  "sidechain_dynamics": {
+    "attack_ms": 40,
+    "release_ms": 340,
+    "bgm_bed_lufs": -20.0,
+    "twist_silence_bgm_db": -30.0
+  },
+  "target_voice_lufs": -15.5,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.15,
+    "predelay_ms": 15,
+    "highpass_hz": 90,
+    "lowpass_hz": 9500
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 11,
+    "max_chars_en_per_line": 36,
+    "min_cue_sec": 1.2,
+    "max_cue_sec": 3.8,
+    "clear_during_twist_silence": true
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_14_复古港风霓虹人声槽混音_RetroHongKongVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_14_复古港风霓虹成套配乐包_RetroHongKongKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_04_emotional_piano_strings.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_24_vintage_bookstore_aisle_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_27_民国旧报复古铅字_9x16.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_21_三拍华尔兹复古漫摇_Waltz34CinematicSway_30s_9x16.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_38_历史档案暖黑胶竖琴收束_HistoricalArchiveWarmVinylHarpCadence.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_03_republican_era_low_register_story.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_06_wooden_study_0.95s.wav' -filter_complex \"[0]highpass=f=90,lowpass=f=9500,equalizer=f=180:t=q:w=1.2:g=1.5[dry];[dry][1]afir=dry=10:wet=2[wet];[dry][wet]amix=2:weights='1 0.15',loudnorm=I=-15.5:TP=-1.5:LRA=8\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_date_opener",
+      "start_sec": 0.0,
+      "end_sec": 5.8,
+      "section": "period_opening",
+      "cpm_zh": 220,
+      "wpm_en": 128,
+      "score_state": "intro_hook",
+      "tags": ["[PAUSE_350MS]"],
+      "text_zh": "民国二十三年，梧桐巷口有一家钟表铺。",
+      "text_en": "Year 23 of the Republic. A watch shop stood on Wutong Lane.",
+      "ssml_zh": "<speak><prosody rate=\"-10%\" pitch=\"-2st\">民国二十三年，<break time=\"350ms\"/>梧桐巷口有一家钟表铺。</prosody><break time=\"350ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-8%\" pitch=\"-2st\">Year 23 of the Republic.<break time=\"350ms\"/> A watch shop stood on Wutong Lane.</prosody></speak>"
+    },
+    {
+      "cue_id": "c02_motif_intro",
+      "start_sec": 6.2,
+      "end_sec": 10.4,
+      "section": "motif_object",
+      "cpm_zh": 228,
+      "wpm_en": 132,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[EMPHASIS_DOWN]"],
+      "text_zh": "铺子里所有的钟，都慢七分钟。",
+      "text_en": "Every clock inside ran seven minutes slow.",
+      "ssml_zh": "<speak><prosody rate=\"-8%\" pitch=\"-2st\">铺子里所有的钟，都慢<prosody pitch=\"-2.5st\">七分钟</prosody>。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-8%\" pitch=\"-2st\">Every clock inside ran seven minutes slow.</prosody></speak>"
+    },
+    {
+      "cue_id": "c03_fate_turn",
+      "start_sec": 24.0,
+      "end_sec": 32.8,
+      "section": "era_turning_point",
+      "cpm_zh": 215,
+      "wpm_en": 125,
+      "score_state": "tension_build",
+      "tags": ["[SLOW_DOWN_85]", "[PAUSE_600MS]"],
+      "text_zh": "直到某天，码头最后一班船提前开了。那七分钟，让他留在了岸上。",
+      "text_en": "Until the last ferry left early one day. Those seven minutes kept him ashore.",
+      "ssml_zh": "<speak><prosody rate=\"-15%\" pitch=\"-2st\">直到某天，码头最后一班船提前开了。<break time=\"600ms\"/>那七分钟，让他留在了岸上。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-14%\" pitch=\"-2st\">Until the last ferry left early one day.<break time=\"600ms\"/> Those seven minutes kept him ashore.</prosody></speak>"
+    },
+    {
+      "cue_id": "c04_quiet_loss",
+      "start_sec": 33.0,
+      "end_sec": 38.3,
+      "section": "emotional_drop",
+      "cpm_zh": 195,
+      "wpm_en": 115,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[DROP_TO_WHISPER_PACE]", "[PAUSE_900MS]"],
+      "text_zh": "而船上的人，再也没有回来。",
+      "text_en": "And those aboard never returned.",
+      "ssml_zh": "<speak><prosody rate=\"-20%\" pitch=\"-2st\" volume=\"-5dB\">而船上的人，<break time=\"240ms\"/>再也没有回来。</prosody><break time=\"900ms\"/></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-18%\" pitch=\"-2st\" volume=\"-5dB\">And those aboard never returned.</prosody><break time=\"900ms\"/></speak>"
+    },
+    {
+      "cue_id": "c05_epilogue_sigh",
+      "start_sec": 49.0,
+      "end_sec": 53.5,
+      "section": "nostalgic_coda",
+      "cpm_zh": 180,
+      "wpm_en": 105,
+      "score_state": "outro_resolve",
+      "tags": ["[BREATH_OUT_TAIL]"],
+      "text_zh": "慢一点，有时候，就是一辈子。",
+      "text_en": "Being slow, sometimes, is a whole life.",
+      "ssml_zh": "<speak><prosody rate=\"-24%\" pitch=\"-2st\">慢一点，<break time=\"300ms\"/>有时候，<break time=\"300ms\"/>就是一辈子。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-22%\" pitch=\"-2st\">Being slow,<break time=\"300ms\"/> sometimes,<break time=\"300ms\"/> is a whole life.</prosody></speak>"
+    }
+  ]
+}

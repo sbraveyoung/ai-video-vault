@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_38_frostedraindropglass_9x16_png_c77b",
+  "file_name": "tex_38_磨砂雨滴玻璃水珠肌理叠加_FrostedRaindropGlass_9x16.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_38_磨砂雨滴玻璃水珠肌理叠加_FrostedRaindropGlass_9x16.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "film_grain_and_surface_overlay",
+  "asset_type": "image_texture",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）高清 PNG「磨砂雨滴玻璃水珠肌理叠加」，推荐合成模式 overlay_blend，实测平均亮度 0.38，主色调 #384868, #486888, #5878A8。",
+  "summary_en": "1080x1920 (9:16) PNG texture/matte (Frosted Raindrop Glass); recommended compositing mode: overlay_blend, measured mean luma 0.38.",
+  "ai_director_notes_zh": "分辨率 1080x1920（9:16），无透明通道（RGB），需通过 overlay_blend 通道混合接入时间线；无缝或静帧循环均可直接 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "适合以叠加（Overlay/SoftLight）模式覆盖于 AI 生成视频表面消除塑料感，注入「磨砂雨滴玻璃水珠肌理叠加」物理胶片/材质颗粒。",
+  "avoid_when_zh": "不透明度高于 0.65 会过度拉高对比度并产生压缩块噪点，建议保持 0.20–0.40 并确保输出码率充足。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "texture_overlay",
+  "mood_tags": ["质感肌理"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "overlay_blend",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i input.mp4 -loop 1 -i '10_textures_and_mattes_质感底纹与遮罩/tex_38_磨砂雨滴玻璃水珠肌理叠加_FrostedRaindropGlass_9x16.png' -filter_complex \"[1:v]scale=iw:ih[ov];[0:v][ov]blend=all_mode=overlay:all_opacity=0.32:shortest=1\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2117271,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#384868", "#486888", "#5878A8", "#283848"],
+    "mean_luma": 0.3761
+  }
+}

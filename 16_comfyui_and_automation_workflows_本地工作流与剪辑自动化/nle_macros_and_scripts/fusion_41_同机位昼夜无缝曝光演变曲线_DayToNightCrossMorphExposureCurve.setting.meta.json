@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_41_daytonightcrossmorphexposurecurve",
+  "file_name": "fusion_41_同机位昼夜无缝曝光演变曲线_DayToNightCrossMorphExposureCurve.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_41_同机位昼夜无缝曝光演变曲线_DayToNightCrossMorphExposureCurve.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 双图延时宏 `DayToNightCrossMorphExposureCurve`（18_ 专属配套）：超越普通线性叠化，同步驱动白昼滚降曝光、天际线柔羽化垂扫过渡、中段蓝调黄昏偏色峰值与夜景实景灯火辉光浮现。",
+  "summary_en": "DaVinci Resolve Fusion dual-input MacroOperator 'DayToNightCrossMorphExposureCurve' (category 18_ companion) combining synchronized day exposure roll-off, soft vertical horizon twilight sweep, mid-point blue-hour color shift, and emerging nocturnal practical lamp bloom.",
+  "ai_director_notes_zh": "将 18_ 昼图接 DayPlate、夜图接 NightPlate，只需对 Day-to-Night Progress 从 0→1 打两个缓动关键帧，中段 0.5 处会自动呈现真实黄昏暖红+蓝调色温并在入夜后点亮高光灯火辉光。",
+  "when_to_use_zh": "短剧时间跳跃转场、建筑全天候光影散文或无需跑 AI 视频即可在达芬奇内实时渲染 60fps 昼夜延时时使用。",
+  "avoid_when_zh": "两张输入图若机位存在位移会产生重影，请确保输入 18_ 同机位对照图或 wf_30/wf_36 输出图。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["时光流逝", "丝滑演变", "蓝调诗意", "高质实时"],
+  "scene_tags": [
+    "同机位昼夜",
+    "城市入夜",
+    "山河星辰",
+    "时间转场",
+    "昼夜演变",
+    "曝光曲线",
+    "18_同机位对照",
+    "蓝调时刻",
+    "时间流逝",
+    "达芬奇宏",
+    "day to night morph",
+    "exposure curve",
+    "twilight sweep",
+    "category 18 companion",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["纪录片", "建筑美学", "短剧转场", "文旅大片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_41_同机位昼夜无缝曝光演变曲线_DayToNightCrossMorphExposureCurve.setting' into DaVinci Resolve Fusion Templates/Edit/Transitions/ and apply 'DayToNightCrossMorphExposureCurve'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4354,
+    "line_count": 118,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "DayToNightCrossMorphExposureCurve",
+    "exposed_parameters": ["Day-to-Night Progress (0..1)", "Horizon Sweep Feather", "Blue-Hour Dusk Warmth", "Practical Lamp Bloom Thresh", "Night Practical Glow"],
+    "internal_nodes": [
+      "DayPlateIn",
+      "NightPlateIn",
+      "DayExposureRoll",
+      "NightExposureLift",
+      "TwilightSkyRamp",
+      "HorizonSweepComp",
+      "DayNightDissolve",
+      "DuskColorGrade",
+      "NightPracticalBloom"
+    ]
+  }
+}

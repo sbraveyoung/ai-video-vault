@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_147",
+  "file_name": "studio_147_audio_convolution_ir_space_auditioner.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_147_audio_convolution_ir_space_auditioner.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webaudio_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线立体声卷积混响脉冲响应空间设计台《Studio 147 · 立体声卷积混响脉冲响应 (IR) 空间设计试听台 (48kHz WAV) · Audio Convolution IR Space Auditioner》：参数化设计 0.3s–4.5s RT60 混响时间、预延迟、早期鞋盒反射、空气高频阻尼与立体声去相关漫反射尾音，内置真实 WebAudio ConvolverNode 击掌/拨弦实时试听与 Schroeder 能量衰减曲线（EDC）监测，一键导出兼容 FFmpeg afir 与 36_ 空间声场的 48kHz 立体声 IR WAV 及 afir 脚本。",
+  "summary_en": "Zero-CDN offline room-acoustics & stereo convolution IR studio (Studio 147 · Audio Convolution IR Space Auditioner): Parametric 0.3s–4.5s RT60 impulse response synthesizer with early shoebox reflections, air-absorption damping, stereo decorrelation, live WebAudio ConvolverNode clap/pluck auditioning, Schroeder EDC plot, and 48kHz stereo IR WAV + FFmpeg afir script export.",
+  "ai_director_notes_zh": "内置 8 个房间声学控件及 8 个操作按钮（含紧致录音室 0.4s、石壁音乐厅 2.1s、穹顶教堂 4.2s、复古金属板 1.6s 四套预设），与 36_ 场景空间底噪与卷积 IR 库直接配合，让干声配音一秒融入真实剧情空间。",
+  "when_to_use_zh": "需要为短剧对白、旁白或道具拟音定制指定 RT60 长度与空间质感的卷积混响脉冲响应（convolution_ir_wav），并现场击掌试听后导出给 FFmpeg afir 使用时打开。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 48kHz IR WAV / .sh 脚本，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["卷积混响IR", "建筑空间声学", "击掌实时试听"],
+  "scene_tags": ["WebAudio卷积器", "RT60衰减曲线", "FFmpeg_afir配套"],
+  "genre_fit": ["短剧空间对白混音", "沉浸式声景设计", "影视后期声音母带"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_147_audio_convolution_ir_space_auditioner.html' locally to design custom 0.3s-4.5s RT60 stereo convolution IR WAV for FFmpeg afir."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13005,
+    "line_count": 153,
+    "html_title": "Studio 147 · 立体声卷积混响脉冲响应 (IR) 空间设计试听台 (48kHz WAV) · Audio Convolution IR Space Auditioner",
+    "render_engine": "WebAudio ConvolverNode + OfflineAudioContext + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 8,
+    "sample_buttons": ["👏 击掌试听", "🎵 拨弦试听", "⬇ 导出 48kHz IR WAV", "⬇ FFmpeg afir 脚本", "紧致录音室 (0.4s)", "石壁音乐厅 (2.1s)"],
+    "export_capabilities": ["48kHz 16-bit Stereo Convolution IR WAV (RT60 0.3s–4.5s)", "Ready-to-Run FFmpeg afir Shell Script"]
+  }
+}

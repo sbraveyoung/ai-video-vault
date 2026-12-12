@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_06_glasssplitscreen_setting_c5c6",
+  "file_name": "fusion_06_极简毛玻璃双栏分屏_GlassSplitScreen.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_06_极简毛玻璃双栏分屏_GlassSplitScreen.setting",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 节点宏 `GlassSplitScreen`（「极简毛玻璃双栏分屏」），开放 4 个可调参数：Left / Top Media, Right / Bottom Media, Split Ratio, Hairline Divider Width。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'GlassSplitScreen' (Glass Split Screen) exposing parameters: Left / Top Media, Right / Bottom Media, Split Ratio, Hairline Divider Width.",
+  "ai_director_notes_zh": "内部节点拓扑包含：SplitMerge, RightCrop, RightMask, DividerMask, MergeDivider, GlassDivider。拖拽至 Fusion 节点图或放入 Edit/Effects 模板目录即可在剪辑页直接调参。",
+  "when_to_use_zh": "在达芬奇（DaVinci Resolve）后期调色或包装流程中快速套用「极简毛玻璃双栏分屏」效果时加载。",
+  "avoid_when_zh": "本文件为 DaVinci Resolve Fusion 专用 Lua 表格宏，不适用于 Premiere/FFmpeg 直接解析。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_06_极简毛玻璃双栏分屏_GlassSplitScreen.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply macro 'GlassSplitScreen'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2215,
+    "line_count": 84,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "GlassSplitScreen",
+    "exposed_parameters": ["Left / Top Media", "Right / Bottom Media", "Split Ratio", "Hairline Divider Width"],
+    "internal_nodes": ["SplitMerge", "RightCrop", "RightMask", "DividerMask", "MergeDivider", "GlassDivider"]
+  }
+}

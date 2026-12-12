@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_28",
+  "file_name": "ffpreset_28_widescreen_16x9_blurred_letterbox.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_28_widescreen_16x9_blurred_letterbox.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「16:9横屏毛玻璃背景适配」（ffpreset_28_widescreen_16x9_blurred_letterbox.sh）：将 9:16 竖屏或 4:3 素材自然嵌入 1920x1080 16:9 宽屏画布，两侧以柔和暗角毛玻璃动态背景自然延展。 用法：`./ffpreset_28_widescreen_16x9_blurred_letterbox.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Widescreen 16:9 Blurred-Letterbox Reframer' (ffpreset_28_widescreen_16x9_blurred_letterbox.sh): Reframes vertical or 4:3 footage cleanly into 1920x1080 16:9 broadcast widescreen using a softly blurred lateral ambient canvas. Usage: ./ffpreset_28_widescreen_16x9_blurred_letterbox.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（split, scale, crop, setsar, gblur, eq, vignette, pad, overlay, format），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, OUT_W, OUT_H, BG_BLUR, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「16:9横屏毛玻璃背景适配」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["横屏适配", "广播规范", "命令行滤镜", "干净包装"],
+  "scene_tags": ["竖转横播出", "B站/YouTube合集", "汇报演示", "16:9横屏", "竖转横", "毛玻璃留白", "宽屏重构", "widescreen-16x9", "blurred-letterbox", "reframe", "broadcast"],
+  "genre_fit": ["B站长视频", "新闻资讯", "知识科普"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_28_widescreen_16x9_blurred_letterbox.sh' input.mp4 output.mp4  # ./ffpreset_28_widescreen_16x9_blurred_letterbox.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1890,
+    "line_count": 44,
+    "description": "Widescreen 16:9 Blurred-Letterbox Reframer (16:9横屏毛玻璃背景适配)",
+    "cli_usage": "./ffpreset_28_widescreen_16x9_blurred_letterbox.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "OUT_W", "OUT_H", "BG_BLUR", "CRF"],
+    "ffmpeg_filters": ["split", "scale", "crop", "setsar", "gblur", "eq", "vignette", "pad", "overlay", "format"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

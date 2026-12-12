@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 130 · 动态多屏分镜与 39_ 灰度遮罩关键帧编排器 (Luma Matte WebM + slot_bboxes_px) · Kinetic Split-Screen Choreographer</title>
+<style>
+:root{--bg:#080a10;--panel:#111622;--line:#242e45;--txt:#e6eef8;--muted:#8899b8;--acc:#ec4899;--cyan:#22d3ee;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:52px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:700;font-size:14px;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(236,72,153,.16);color:#f472b6;border:1px solid rgba(236,72,153,.42)}
+.btns{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#1b2234;color:var(--txt);border:1px solid #2e3b58;border-radius:7px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--acc);background:#26304a}
+button.primary{background:linear-gradient(135deg,#db2777,#7c3aed);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:340px 1fr;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.card{background:#0c101b;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:11px;color:#f472b6;letter-spacing:.8px;text-transform:uppercase;display:flex;justify-content:space-between}
+.row{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:7px;font-size:12px}
+.row label{color:var(--muted)}
+.row span{text-align:right;font-size:11px;font-variant-numeric:tabular-nums}
+select,input[type=range]{width:100%;accent-color:var(--acc)}
+select{background:#151d2e;color:var(--txt);border:1px solid #2a3752;border-radius:6px;padding:5px 7px;font-size:12px}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.presets button{font-size:11px;padding:6px}
+.stage{display:flex;flex-direction:column;padding:12px;gap:10px;min-width:0;min-height:0}
+.vp{flex:1;background:#03050a;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#cv{max-width:100%;max-height:100%;border-radius:6px}
+.timeline{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 12px;display:flex;align-items:center;gap:12px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 130 · 动态多屏分镜与 39_ 灰度遮罩关键帧编排器</span>
+    <span class="tag">搭配 29_ / 39_ 分屏与 Luma Matte · slot_bboxes_px 坐标直出</span>
+  </div>
+  <div class="btns">
+    <button id="btnPlay" class="primary">⏸ 暂停编排</button>
+    <button id="btnWebm" class="ok">● 录制动态遮罩 WebM</button>
+    <button id="btnPng">⬇ 导出当前帧 PNG</button>
+    <button id="btnJson">⬇ 导出 slot_bboxes_px JSON</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card">
+      <h3>四大动效分屏编排 <span>CHOREOGRAPHY</span></h3>
+      <div class="presets">
+        <button data-p="diag">电影斜切双屏对撞</button>
+        <button data-p="acc">三栏手风琴弹性展开</button>
+        <button data-p="quad">四宫格错峰入场</button>
+        <button data-p="pip">主画面 + 滑入画中画</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>画幅与遮罩通道 <span>MATTE OUTPUT</span></h3>
+      <div class="row"><label>画幅规格</label><select id="aspect">
+        <option value="1280x720">16:9 横屏 (1280×720)</option>
+        <option value="720x1280">9:16 竖屏 (720×1280)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>分屏模板</label><select id="layout">
+        <option value="diag">Diagonal 斜切双拼</option>
+        <option value="acc">Accordion 三栏手风琴</option>
+        <option value="quad">Quad Grid 四宫格</option>
+        <option value="pip">Dynamic PiP 悬浮画中画</option>
+      </select><span>TYPE</span></div>
+      <div class="row"><label>渲染通道模式</label><select id="viewMode">
+        <option value="color">彩色多槽位预览 (含坐标标尺)</option>
+        <option value="matte1">纯黑白 Luma Matte · Slot 1</option>
+        <option value="matte2">纯黑白 Luma Matte · Slot 2</option>
+        <option value="matte3">纯黑白 Luma Matte · Slot 3</option>
+        <option value="matteAll">全白多屏总遮罩 (黑缝隙)</option>
+      </select><span>39_</span></div>
+    </div>
+    <div class="card">
+      <h3>运动曲线与几何参数 <span>KEYFRAME MOTION</span></h3>
+      <div class="row"><label>缓动函数</label><select id="ease">
+        <option value="cubic">Cubic Out (电影顺滑)</option>
+        <option value="expo">Expo InOut (快切卡点)</option>
+        <option value="back">Back Overshoot (轻回弹)</option>
+        <option value="linear">Linear (匀速机械)</option>
+      </select><span>EASE</span></div>
+      <div class="row"><label>周期时长</label><input id="dur" type="range" min="2" max="8" step="0.5" value="4.0"><span id="vDur">4.0s</span></div>
+      <div class="row"><label>黑边缝隙宽</label><input id="gap" type="range" min="0" max="36" step="2" value="12"><span id="vGap">12px</span></div>
+      <div class="row"><label>斜切倾角</label><input id="slant" type="range" min="0" max="260" step="10" value="140"><span id="vSln">140px</span></div>
+      <div class="row"><label>展开幅度</label><input id="spread" type="range" min="0.2" max="1.0" step="0.05" value="0.72"><span id="vSpr">72%</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="cv" width="1280" height="720"></canvas></div>
+    <div class="timeline">
+      <span id="phaseTxt" style="color:#f472b6;width:96px">t = 0.00s</span>
+      <input id="scrub" type="range" min="0" max="1000" value="0" style="flex:1">
+      <span id="slotCnt" style="color:var(--ok)">SLOTS: 2</span>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+const PRESETS={
+  diag:{layout:'diag',ease:'expo',dur:4.0,gap:14,slant:160,spread:0.78},
+  acc:{layout:'acc',ease:'cubic',dur:4.5,gap:12,slant:0,spread:0.7},
+  quad:{layout:'quad',ease:'back',dur:4.0,gap:12,slant:0,spread:0.85},
+  pip:{layout:'pip',ease:'cubic',dur:4.0,gap:10,slant:0,spread:0.75}
+};
+const COLORS=['#0ea5e9','#8b5cf6','#10b981','#f59e0b'];
+let playing=true,prog=0,lastTs=0,curSlots=[];
+function easeFn(t,type){
+  t=Math.max(0,Math.min(1,t));
+  if(type==='linear')return t;
+  if(type==='cubic')return 1-Math.pow(1-t,3);
+  if(type==='expo')return t<0.5?0.5*Math.pow(2,20*t-10):1-0.5*Math.pow(2,-20*t+10);
+  const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);
+}
+function computePanels(u){
+  const W=cv.width,H=cv.height,lay=$('layout').value,gap=+$('gap').value,sl=+$('slant').value,sp=+$('spread').value;
+  // u in [0,1] drives opening (0..0.45), hold (0.45..0.75), return (0.75..1)
+  let raw=u<0.45?(u/0.45):(u<0.75?1:1-(u-0.75)/0.25);
+  const k=easeFn(raw,$('ease').value);
+  const panels=[];
+  if(lay==='diag'){
+    const cx=W*(0.5+(0.5-sp*0.5)*(1-k)*0.6),s=sl*k,g=gap/2;
+    panels.push({slot:'slot_1',pts:[[0,0],[cx+s-g,0],[cx-s-g,H],[0,H]],bbox:[0,0,Math.round(cx+s-g),H]});
+    panels.push({slot:'slot_2',pts:[[cx+s+g,0],[W,0],[W,H],[cx-s+g,H]],bbox:[Math.round(cx-s+g),0,Math.round(W-(cx-s+g)),H]});
+  }else if(lay==='acc'){
+    const wMid=W*(0.15+0.46*sp*k),wSide=(W-wMid-gap*2)/2;
+    const x1=0,x2=wSide+gap,x3=x2+wMid+gap;
+    panels.push({slot:'slot_1',pts:[[x1,0],[x1+wSide,0],[x1+wSide,H],[x1,H]],bbox:[Math.round(x1),0,Math.round(wSide),H]});
+    panels.push({slot:'slot_2',pts:[[x2,0],[x2+wMid,0],[x2+wMid,H],[x2,H]],bbox:[Math.round(x2),0,Math.round(wMid),H]});
+    panels.push({slot:'slot_3',pts:[[x3,0],[W,0],[W,H],[x3,H]],bbox:[Math.round(x3),0,Math.round(W-x3),H]});
+  }else if(lay==='quad'){
+    const cx=W*(0.5+0.12*Math.sin(k*Math.PI)),cy=H*(0.5-0.08*Math.sin(k*Math.PI)),g=gap/2;
+    const defs=[
+      [0,0,cx-g,cy-g],[cx+g,0,W-cx-g,cy-g],
+      [0,cy+g,cx-g,H-cy-g],[cx+g,cy+g,W-cx-g,H-cy-g]
+    ];
+    defs.forEach(([x,y,w,h],i)=>{
+      const sc=easeFn(Math.max(0,Math.min(1,raw*1.25-i*0.08)),$('ease').value);
+      const cw=w*sc,ch=h*sc,ox=x+(w-cw)/2,oy=y+(h-ch)/2;
+      panels.push({slot:'slot_'+(i+1),pts:[[ox,oy],[ox+cw,oy],[ox+cw,oy+ch],[ox,oy+ch]],bbox:[Math.round(ox),Math.round(oy),Math.round(cw),Math.round(ch)]});
+    });
+  }else{
+    panels.push({slot:'slot_1',pts:[[0,0],[W,0],[W,H],[0,H]],bbox:[0,0,W,H]});
+    const pw=Math.round(W*0.36*sp),ph=Math.round(H*0.36*sp);
+    const tx=W-pw-32,ty=H-ph-32,px=W+20-(W+20-tx)*k;
+    panels.push({slot:'slot_2',pts:[[px,ty],[px+pw,ty],[px+pw,ty+ph],[px,ty+ph]],bbox:[Math.round(px),Math.round(ty),pw,ph]});
+  }
+  return panels;
+}
+function drawFrame(){
+  const W=cv.width,H=cv.height,vm=$('viewMode').value;
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  const panels=computePanels(prog);
+  curSlots=panels.map(p=>({slot:p.slot,x:p.bbox[0],y:p.bbox[1],w:p.bbox[2],h:p.bbox[3],aspect:(p.bbox[2]/Math.max(1,p.bbox[3])).toFixed(3)}));
+  panels.forEach((p,idx)=>{
+    const isMatte=vm!=='color';
+    const wantIdx=vm==='matte1'?0:(vm==='matte2'?1:(vm==='matte3'?2:-1));
+    if(isMatte&&wantIdx>=0&&idx!==wantIdx)return;
+    ctx.beginPath();p.pts.forEach((pt,i)=>i?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));ctx.closePath();
+    if(isMatte){
+      ctx.fillStyle='#ffffff';ctx.fill();
+    }else{
+      ctx.fillStyle=COLORS[idx%COLORS.length]+'33';ctx.fill();
+      ctx.strokeStyle=COLORS[idx%COLORS.length];ctx.lineWidth=3;ctx.stroke();
+      const [bx,by,bw,bh]=p.bbox;
+      ctx.fillStyle='#fff';ctx.font='700 18px monospace';ctx.fillText(p.slot.toUpperCase(),bx+18,by+34);
+      ctx.fillStyle='#cbd5e1';ctx.font='12px monospace';ctx.fillText(`[${bx},${by},${bw},${bh}]`,bx+18,by+54);
+    }
+  });
+  const dur=+$('dur').value;
+  $('phaseTxt').textContent=`t = ${(prog*dur).toFixed(2)}s`;
+  $('scrub').value=Math.round(prog*1000);
+  $('slotCnt').textContent=`SLOTS: ${panels.length} · ${vm==='color'?'COLOR GUIDE':'39_ LUMA MATTE'}`;
+}
+function tick(ts){
+  if(!lastTs)lastTs=ts;
+  const dt=Math.min(0.05,(ts-lastTs)/1000);lastTs=ts;
+  if(playing){prog=(prog+dt/(+$('dur').value))%1;}
+  drawFrame();
+  requestAnimationFrame(tick);
+}
+function sync(){
+  $('vDur').textContent=(+$('dur').value).toFixed(1)+'s';$('vGap').textContent=$('gap').value+'px';
+  $('vSln').textContent=$('slant').value+'px';$('vSpr').textContent=Math.round(+$('spread').value*100)+'%';
+}
+$('aspect').onchange=()=>{const [w,h]=$('aspect').value.split('x').map(Number);cv.width=w;cv.height=h;};
+$('scrub').oninput=e=>{playing=false;$('btnPlay').textContent='▶ 继续编排';prog=+e.target.value/1000;drawFrame();};
+$('btnPlay').onclick=()=>{playing=!playing;$('btnPlay').textContent=playing?'⏸ 暂停编排':'▶ 继续编排';};
+$('btnPng').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`studio_130_${$('layout').value}_${$('viewMode').value}.png`;a.click();});
+$('btnJson').onclick=()=>{
+  const spec={studio:'studio_130',pairs_with:'39_ai_animated_split_mattes_and_wipe_masks',width:cv.width,height:cv.height,layout:$('layout').value,progress:+prog.toFixed(3),slot_bboxes_px:curSlots};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(spec,null,2)],{type:'application/json'}));a.download='studio_130_slot_bboxes.json';a.click();
+};
+$('btnWebm').onclick=()=>{
+  const durMs=Math.round(+$('dur').value*1000);
+  prog=0;playing=true;
+  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime,videoBitsPerSecond:7000000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:mime}));a.download=`studio_130_${$('layout').value}_${$('viewMode').value}.webm`;a.click();};
+  rec.start();setTimeout(()=>rec.stop(),durMs);
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{
+  const p=PRESETS[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);sync();
+});
+['dur','gap','slant','spread'].forEach(id=>$(id).addEventListener('input',sync));
+sync();requestAnimationFrame(tick);
+</script>
+</body>
+</html>

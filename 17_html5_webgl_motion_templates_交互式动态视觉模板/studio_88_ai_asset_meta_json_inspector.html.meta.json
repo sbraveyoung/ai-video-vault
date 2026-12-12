@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_88",
+  "file_name": "studio_88_ai_asset_meta_json_inspector.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_88_ai_asset_meta_json_inspector.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 HTML5 DOM 交互式视觉工作室《Studio 88 · AI 资产 .meta.json 与目录索引检视工作台 · Meta Inspector》：零依赖离线 .meta.json 侧车与 ai_catalog_index.jsonl 本地拖拽检视、多维筛选与 FFmpeg 合成片段复制工作台。",
+  "summary_en": "Zero-CDN offline HTML5 DOM interactive studio (Studio 88 · AI 资产 .meta.json 与目录索引检视工作台 · Meta Inspector): Drag-and-drop local .meta.json sidecar and ai_catalog_index.jsonl visual inspector, filter and FFmpeg snippet copy workbench.",
+  "ai_director_notes_zh": "内置 7 个调参控件与 4 个操作按钮（如：加载示例样本, 导出筛选结果 JSON, 导出 CSV, 复制片段），支持 Filtered JSON Export, CSV Export, FFmpeg Snippet Copy。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 88 · AI 资产 .meta.json 与目录索引检视工作台 · Meta Inspector」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["工程提效", "资产检索", "零CDN离线"],
+  "scene_tags": ["侧车检视", "目录过滤", "AI剪辑工作台"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_88_ai_asset_meta_json_inspector.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 12813,
+    "line_count": 195,
+    "html_title": "Studio 88 · AI 资产 .meta.json 与目录索引检视工作台 · Meta Inspector",
+    "render_engine": "HTML5 DOM",
+    "zero_cdn_offline": true,
+    "control_input_count": 7,
+    "button_count": 4,
+    "sample_buttons": ["加载示例样本", "导出筛选结果 JSON", "导出 CSV", "复制片段"],
+    "export_capabilities": ["Filtered JSON Export", "CSV Export", "FFmpeg Snippet Copy"]
+  }
+}

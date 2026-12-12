@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_29_md",
+  "file_name": "pub_guide_29_subtitle_readability_wcag_contrast_audit_matrix.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_29_subtitle_readability_wcag_contrast_audit_matrix.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "9:16 与 16:9 跨端字幕可读性及 WCAG 2.1 对比度审计矩阵：AA 4.5:1 / AAA 7:1 底盒计算、中文 <= 9 CPS 自动化脚本与 4:2:0 色度渗色避坑。",
+  "summary_en": "Cross-aspect (9:16 & 16:9) subtitle readability & WCAG 2.1 contrast audit matrix: AA/AAA box contrast math, automated CPS linter, and 4:2:0 chroma-bleed prevention.",
+  "ai_director_notes_zh": "核心章节：1. WCAG 2.1 视频字幕对比度硬指标 / WCAG 2.1 Contrast Thresholds / 2. 跨画幅字号、行宽与安全基线总表 / Cross-Aspect Typography Matrix / 3. 阅读速度（CPS）与停留时间硬约束 / Reading Speed (CPS) Limits / 4. 自动化 SRT/ASS 可读性与对比度预检脚本 / Automated Readability & Contrast Audit / ① 批量审计 .srt 的 CPS、单行字数、最短/最长停留时长。含具体参数表、可直接执行的 FFmpeg/Python CLI 命令、验收清单与排坑指引，可与同目录 pub_profile_*.json 及 4 个自动化 CLI 配套调用。",
+  "when_to_use_zh": "设计或质检多画幅硬烧/软字幕，确保强光户外手机屏与静音信息流下 100% 清晰可读时查阅。",
+  "avoid_when_zh": "本文件为发布与质检规范手册，不含媒体素材；各平台后台规则会动态调整，上传前请以官方实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["字幕规范", "无障碍对比度", "多端可读性"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_29_subtitle_readability_wcag_contrast_audit_matrix.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7439,
+    "line_count": 101,
+    "char_count": 4822,
+    "heading_count": 11,
+    "title": "Pub Guide 29 — 9:16 与 16:9 跨端字幕可读性及 WCAG 2.1 对比度审计矩阵",
+    "top_headings": [
+      "Pub Guide 29 — 9:16 与 16:9 跨端字幕可读性及 WCAG 2.1 对比度审计矩阵",
+      "Cross-Aspect (9:16 & 16:9) Subtitle Readability & WCAG 2.1 Contrast Audit Matrix",
+      "1. WCAG 2.1 视频字幕对比度硬指标 / WCAG 2.1 Contrast Thresholds",
+      "2. 跨画幅字号、行宽与安全基线总表 / Cross-Aspect Typography Matrix",
+      "3. 阅读速度（CPS）与停留时间硬约束 / Reading Speed (CPS) Limits",
+      "4. 自动化 SRT/ASS 可读性与对比度预检脚本 / Automated Readability & Contrast Audit",
+      "① 批量审计 .srt 的 CPS、单行字数、最短/最长停留时长",
+      "对比度实测（WCAG 相对亮度公式）"
+    ],
+    "table_rows": 17,
+    "code_blocks": 1,
+    "language": "zh-Hans+en"
+  }
+}

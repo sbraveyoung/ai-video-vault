@@ -1,0 +1,147 @@
+{
+  "last_node_id": 11,
+  "last_link_id": 11,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 80],
+      "size": [360, 58],
+      "title": "Mac MPS 首选：GGUF Q8_0 稳定量化加载",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Qwen/Qwen_Image-Q8_0.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [1], "slot_index": 0}]
+    },
+    {
+      "id": 2,
+      "type": "ModelSamplingAuraFlow",
+      "pos": [440, 80],
+      "size": [260, 58],
+      "properties": {"Node name for S&R": "ModelSamplingAuraFlow"},
+      "inputs": [{"name": "model", "type": "MODEL", "link": 1}],
+      "widgets_values": [3.1],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [40, 190],
+      "size": [360, 82],
+      "properties": {"Node name for S&R": "CLIPLoader"},
+      "widgets_values": ["Qwen/qwen_2.5_vl_7b_fp16.safetensors", "qwen_image"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [3, 4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [40, 320],
+      "size": [360, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["Qwen/qwen_image_vae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [440, 190],
+      "size": [420, 150],
+      "title": "正向提示词（16:9 通用高级商业/自然底图）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
+      "widgets_values": ["Ultra-clean minimalist luxury architectural stage in matte charcoal slate and brushed champagne gold, diagonal warm window sunlight casting crisp geometric shadows, horizontal 16:9 widescreen commercial backdrop, strictly no people, no characters, no text, no logos, no watermark."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [440, 380],
+      "size": [420, 100],
+      "title": "负向提示词",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 4}],
+      "widgets_values": ["people, human, face, hands, text, letters, Chinese characters, watermark, logo, blurry, low quality, oversaturated"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [6], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "EmptySD3LatentImage",
+      "pos": [440, 520],
+      "size": [320, 106],
+      "properties": {"Node name for S&R": "EmptySD3LatentImage"},
+      "widgets_values": [1344, 768, 1],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [7], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "KSampler",
+      "pos": [920, 80],
+      "size": [320, 262],
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 2},
+        {"name": "positive", "type": "CONDITIONING", "link": 5},
+        {"name": "negative", "type": "CONDITIONING", "link": 6},
+        {"name": "latent_image", "type": "LATENT", "link": 7}
+      ],
+      "widgets_values": [90214511, "randomize", 20, 4.0, "euler", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "VAEDecode",
+      "pos": [1280, 80],
+      "size": [210, 46],
+      "properties": {"Node name for S&R": "VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 8},
+        {"name": "vae", "type": "VAE", "link": 9}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "ImageScale",
+      "pos": [1280, 170],
+      "size": [280, 130],
+      "title": "精准对齐 1920x1080 (16:9)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 10}],
+      "widgets_values": ["lanczos", 1920, 1080, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "SaveImage",
+      "pos": [1600, 80],
+      "size": [320, 270],
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 11}],
+      "widgets_values": ["mac_mps_qwen_backdrop_16x9"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "MODEL"],
+    [2, 2, 0, 8, 0, "MODEL"],
+    [3, 3, 0, 5, 0, "CLIP"],
+    [4, 3, 0, 6, 0, "CLIP"],
+    [5, 5, 0, 8, 1, "CONDITIONING"],
+    [6, 6, 0, 8, 2, "CONDITIONING"],
+    [7, 7, 0, 8, 3, "LATENT"],
+    [8, 8, 0, 9, 0, "LATENT"],
+    [9, 4, 0, 9, 1, "VAE"],
+    [10, 9, 0, 10, 0, "IMAGE"],
+    [11, 10, 0, 11, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "Mac Apple Silicon (MPS) Qwen-Image GGUF 16:9 通用海报与空镜底图",
+      "bounding": [20, 20, 1940, 620],
+      "color": "#3c5a78"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Apple Silicon MPS-native ComfyUI-GGUF (UnetLoaderGGUF Q8_0) + fp16 text encoder + POSIX forward slashes."
+  },
+  "version": 0.4
+}

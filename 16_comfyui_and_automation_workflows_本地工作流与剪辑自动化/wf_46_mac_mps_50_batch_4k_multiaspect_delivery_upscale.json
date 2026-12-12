@@ -1,0 +1,192 @@
+{
+  "last_node_id": 14,
+  "last_link_id": 16,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [40, 160],
+      "size": [340, 210],
+      "title": "加载 1080p 主母版静帧/关键帧 (16:9 Master)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["38_era_period_drama_sets_年代剧与民国古风实景空镜/era_05_tang_dynasty_vermilion_throne_hall_16x9.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "UpscaleModelLoader",
+      "pos": [40, 420],
+      "size": [340, 68],
+      "title": "加载超分模型 4x-UltraSharp.pth (Apple Silicon MPS)",
+      "properties": {"Node name for S&R": "UpscaleModelLoader"},
+      "widgets_values": ["4x-UltraSharp.pth"],
+      "outputs": [{"name": "UPSCALE_MODEL", "type": "UPSCALE_MODEL", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "LoadImage",
+      "pos": [40, 530],
+      "size": [340, 190],
+      "title": "加载 20_ 2.39:1 宽银幕影院遮幅 (Letterbox)",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_01_239宽银幕电影纯黑遮幅_CinemaScope239_1920x1080.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [3], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [4], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "ImageUpscaleWithModel",
+      "pos": [430, 220],
+      "size": [270, 82],
+      "title": "MPS 4x 神经超分重建微细节",
+      "properties": {"Node name for S&R": "ImageUpscaleWithModel"},
+      "inputs": [
+        {"name": "upscale_model", "type": "UPSCALE_MODEL", "link": 2},
+        {"name": "image", "type": "IMAGE", "link": 1}
+      ],
+      "widgets_values": [],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "ImageSharpen",
+      "pos": [740, 220],
+      "size": [250, 106],
+      "title": "母版级轻度反锐化掩模防压缩糊边",
+      "properties": {"Node name for S&R": "ImageSharpen"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 5}],
+      "widgets_values": [1, 0.85, 0.35],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [6, 7, 8], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "ImageScale",
+      "pos": [1060, 40],
+      "size": [280, 120],
+      "title": "分支 A：B站/YouTube 4K UHD (3840x2160)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 6}],
+      "widgets_values": ["lanczos", 3840, 2160, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "ImageScale",
+      "pos": [1060, 210],
+      "size": [280, 120],
+      "title": "分支 B：抖音/视频号 9:16 中心裁切 (1080x1920)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 7}],
+      "widgets_values": ["lanczos", 1080, 1920, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "ImageScale",
+      "pos": [1060, 390],
+      "size": [280, 120],
+      "title": "分支 C：1080p 2.39:1 宽银幕影院底板 (1920x1080)",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 8}],
+      "widgets_values": ["lanczos", 1920, 1080, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "InvertMask",
+      "pos": [740, 560],
+      "size": [220, 58],
+      "title": "反转 2.39 遮幅黑边蒙版",
+      "properties": {"Node name for S&R": "InvertMask"},
+      "inputs": [{"name": "mask", "type": "MASK", "link": 4}],
+      "widgets_values": [],
+      "outputs": [{"name": "MASK", "type": "MASK", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "ImageCompositeMasked",
+      "pos": [1400, 410],
+      "size": [290, 140],
+      "title": "烧录 2.39:1 宽银幕电影纯黑上下遮幅",
+      "properties": {"Node name for S&R": "ImageCompositeMasked"},
+      "inputs": [
+        {"name": "destination", "type": "IMAGE", "link": 11},
+        {"name": "source", "type": "IMAGE", "link": 3},
+        {"name": "mask", "type": "MASK", "link": 12}
+      ],
+      "widgets_values": [0, 0, false],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [13], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "SaveImage",
+      "pos": [1760, 20],
+      "size": [300, 190],
+      "title": "导出 50_ 4K UHD 横屏分发版 (3840x2160)",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 9}],
+      "widgets_values": ["delivery_50_uhd4k_16x9_3840x2160"]
+    },
+    {
+      "id": 12,
+      "type": "SaveImage",
+      "pos": [1760, 240],
+      "size": [300, 190],
+      "title": "导出 50_ 竖屏信息流分发版 (1080x1920)",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 10}],
+      "widgets_values": ["delivery_50_vertical_9x16_1080x1920"]
+    },
+    {
+      "id": 13,
+      "type": "SaveImage",
+      "pos": [1760, 460],
+      "size": [300, 190],
+      "title": "导出 50_ 2.39:1 影院遮幅版 (1920x1080)",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 13}],
+      "widgets_values": ["delivery_50_cinemascope_239_1920x1080"]
+    },
+    {
+      "id": 14,
+      "type": "Note",
+      "pos": [1400, 180],
+      "size": [290, 160],
+      "title": "50_ 多平台分发对接提示",
+      "properties": {"text": ""},
+      "widgets_values": ["Generates three aspect-verified master stills/frames in one Apple Silicon MPS pass (4K 16:9, 1080p 9:16 center-crop, and 2.39:1 theatrical letterbox) matching category 50_ publish specs."]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 4, 0, "IMAGE"],
+    [2, 2, 0, 4, 1, "UPSCALE_MODEL"],
+    [3, 3, 0, 10, 1, "IMAGE"],
+    [4, 3, 1, 9, 0, "MASK"],
+    [5, 4, 0, 5, 0, "IMAGE"],
+    [6, 5, 0, 6, 0, "IMAGE"],
+    [7, 5, 0, 7, 0, "IMAGE"],
+    [8, 5, 0, 8, 0, "IMAGE"],
+    [9, 6, 0, 11, 0, "IMAGE"],
+    [10, 7, 0, 12, 0, "IMAGE"],
+    [11, 8, 0, 10, 0, "IMAGE"],
+    [12, 9, 0, 10, 2, "MASK"],
+    [13, 10, 0, 13, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_46 Mac MPS 50_ 4K 超分与三画幅 (16:9 UHD / 9:16 竖屏 / 2.39:1 遮幅) 批量交付流水线",
+      "bounding": [20, 10, 2060, 730],
+      "color": "#2d4059"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Apple Silicon MPS single-pass 4x-UltraSharp upscaling and multi-aspect finishing pipeline aligned with category 50_ publish profiles: emits 3840x2160 4K 16:9, 1080x1920 9:16 center-crop, and 2.39:1 CinemaScope letterbox deliveries simultaneously."
+  },
+  "version": 0.4
+}

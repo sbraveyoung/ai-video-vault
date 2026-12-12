@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_auto_broll_kenburns_composer_py_ce47",
+  "file_name": "auto_broll_kenburns_composer.py",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/auto_broll_kenburns_composer.py",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "python_cli_tool",
+  "asset_type": "cli_script_python",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Python 剪辑自动化 CLI 工具 `auto_broll_kenburns_composer.py`：Compose any still image into a broadcast 30/60fps 9:16 or 16:9 dynamic B-roll MP4；支持参数 --image --output --aspect --duration --fps --motion。",
+  "summary_en": "Python editing automation CLI (auto_broll_kenburns_composer.py): Compose any still image into a broadcast 30/60fps 9:16 or 16:9 dynamic B-roll MP4; CLI flags: --image --output --aspect --duration --fps --motion.",
+  "ai_director_notes_zh": "核心函数：_even, _motion_expr, compose_broll, main；全部解析 CLI 参数：--image, --output, --aspect, --duration, --fps, --motion, --lut, --vfx, --vfx-opacity, --audio, --crf。AI Agent 可直接命令行调度实现零手工批量后期。",
+  "when_to_use_zh": "需要命令行批量自动化执行 `auto_broll_kenburns_composer` 对应后期工序（Ken Burns、安全区封面、响度标准化、自动闪避、剪映草稿等）时调用。",
+  "avoid_when_zh": "调用前务必先运行 `--help` 确认必填输入输出路径，避免覆盖原始母带文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/auto_broll_kenburns_composer.py' --help  # Key flags: --image --output --aspect --duration --fps --motion"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7066,
+    "line_count": 160,
+    "docstring_summary": "Compose any still image into a broadcast 30/60fps 9:16 or 16:9 dynamic B-roll MP4",
+    "cli_flags": ["--image", "--output", "--aspect", "--duration", "--fps", "--motion", "--lut", "--vfx", "--vfx-opacity", "--audio", "--crf"],
+    "top_functions": ["_even", "_motion_expr", "compose_broll", "main"]
+  }
+}

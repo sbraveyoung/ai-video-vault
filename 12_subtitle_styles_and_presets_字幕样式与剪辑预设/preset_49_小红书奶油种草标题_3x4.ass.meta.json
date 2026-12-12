@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_49_ass",
+  "file_name": "preset_49_小红书奶油种草标题_3x4.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_49_小红书奶油种草标题_3x4.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「小红书奶油种草标题」，画布 1080x1440（3:4），含 3 套样式（Main/Sub/Accent，主字体 Hiragino Sans GB 52px + 陶土高光强调）与 5 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'xhs_cream_terracotta_seeding_3x4' (preset_49_小红书奶油种草标题_3x4), PlayRes 1080x1440 (3:4), 3 styles (Hiragino Sans GB 52px, warm cream + terracotta accent), 5 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：小红书奶油种草标题字幕（3:4 图文视频）。MarginV 256/202/262 精准落于小红书 3:4 底部 13% 与右侧 12% UI 危险区之上，支持 ai_timeline_renderer.py 与 voice_to_timeline_compiler.py --aspect 3:4 默认调用。",
+  "when_to_use_zh": "适配小红书 3:4 图文视频、家居探店、好物清单与奶油暖调种草短片，暖奶油主字与陶土赤褐高光强调形成柔和吸睛对比。",
+  "avoid_when_zh": "画布锁定为 3:4（1080x1440），烧录前确认目标画幅匹配且本机可用 Hiragino Sans GB / STHeiti Medium 字体。",
+  "avoid_tags": ["avoid_aspect_stretch"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["奶油治愈", "种草氛围", "暖调陶土", "松弛高级"],
+  "scene_tags": ["字幕动效", "小红书3:4", "探店种草", "xhs_cream_terracotta_seeding_3x4"],
+  "genre_fit": ["小红书种草", "家居探店", "好物清单", "生活方式"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -y -i '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_49_小红书奶油种草标题_3x4.ass' -c:s copy /tmp/preset_49_sub.mkv"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1563,
+    "width": 1080,
+    "height": 1440,
+    "aspect_ratio": "3:4",
+    "comment_title": "Universal Kinetic Subtitle Preset: 小红书奶油种草标题字幕（3:4 图文视频）",
+    "slug": "xhs_cream_terracotta_seeding_3x4",
+    "play_res_x": 1080,
+    "play_res_y": 1440,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "Hiragino Sans GB",
+        "fontsize": "52",
+        "primary_colour": "&H00EEF8FF",
+        "outline_colour": "&H101E273E",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "Hiragino Sans GB",
+        "fontsize": "32",
+        "primary_colour": "&H00D4E7F4",
+        "outline_colour": "&H1C1E273E",
+        "alignment": "2"
+      },
+      {
+        "name": "Accent",
+        "font": "STHeiti Medium",
+        "fontsize": "58",
+        "primary_colour": "&H00436BD9",
+        "outline_colour": "&H00EEF8FF",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 5
+  }
+}

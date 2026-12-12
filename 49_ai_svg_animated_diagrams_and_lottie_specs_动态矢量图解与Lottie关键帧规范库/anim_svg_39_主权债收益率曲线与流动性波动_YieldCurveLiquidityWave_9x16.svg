@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <title>Sovereign Debt Yield-Curve and Liquidity Wave Oscillation (9x16)</title>
+  <defs>
+    <linearGradient id="finPanel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B1120" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#111827" stop-opacity="0.94"/>
+    </linearGradient>
+    <linearGradient id="curveStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F43F5E"/>
+      <stop offset="45%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="areaWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="liqWave1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+    <filter id="finGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Vertical Macro-Finance Telemetry Housing -->
+  <rect x="85" y="90" width="910" height="1740" rx="40" fill="url(#finPanel)" stroke="#334155" stroke-width="4"/>
+
+  <!-- Upper Chamber: Dynamic Morphing Sovereign Yield Curve (Normal -> Flat -> Inverted -> Steep) -->
+  <g transform="translate(145 160)">
+    <rect x="0" y="0" width="790" height="680" rx="26" fill="#020617" stroke="#1E293B" stroke-width="3"/>
+    <!-- Coordinate Grid -->
+    <g stroke="#1E293B" stroke-width="1.5">
+      <path d="M55 120 H745 M55 240 H745 M55 360 H745 M55 480 H745 M55 595 H745"/>
+      <path d="M120 60 V620 M285 60 V620 M475 60 V620 M690 60 V620"/>
+    </g>
+    <!-- Neutral Pivot Reference Line -->
+    <line x1="55" y1="360" x2="745" y2="360" stroke="#64748B" stroke-width="2" stroke-dasharray="10 8"/>
+
+    <!-- Shaded Curve Area Ribbon Morphing Smoothly -->
+    <path d="M120 510 C215 445 350 315 475 245 C575 190 635 165 690 150 L690 595 L120 595 Z" fill="url(#areaWash)">
+      <animate attributeName="d" values="M120 510 C215 445 350 315 475 245 C575 190 635 165 690 150 L690 595 L120 595 Z;M120 355 C215 350 350 345 475 340 C575 335 635 330 690 325 L690 595 L120 595 Z;M120 175 C215 245 350 385 475 435 C575 465 635 450 690 420 L690 595 L120 595 Z;M120 355 C215 350 350 345 475 340 C575 335 635 330 690 325 L690 595 L120 595 Z;M120 510 C215 445 350 315 475 245 C575 190 635 165 690 150 L690 595 L120 595 Z" keyTimes="0;0.24;0.5;0.76;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" dur="12s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Primary Glowing Yield Curve Spline -->
+    <path d="M120 510 C215 445 350 315 475 245 C575 190 635 165 690 150" fill="none" stroke="url(#curveStroke)" stroke-width="9" stroke-linecap="round" filter="url(#finGlow)">
+      <animate attributeName="d" values="M120 510 C215 445 350 315 475 245 C575 190 635 165 690 150;M120 355 C215 350 350 345 475 340 C575 335 635 330 690 325;M120 175 C215 245 350 385 475 435 C575 465 635 450 690 420;M120 355 C215 350 350 345 475 340 C575 335 635 330 690 325;M120 510 C215 445 350 315 475 245 C575 190 635 165 690 150" keyTimes="0;0.24;0.5;0.76;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" dur="12s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Four Tenor Anchor Nodes (Short / Belly / Benchmark / Long) Tracking Vertical Yields -->
+    <g filter="url(#finGlow)">
+      <circle cx="120" cy="510" r="14" fill="#F43F5E" stroke="#FFF1F2" stroke-width="3">
+        <animate attributeName="cy" values="510;355;175;355;510" keyTimes="0;0.24;0.5;0.76;1" dur="12s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="285" cy="390" r="13" fill="#FB923C" stroke="#FFF7ED" stroke-width="3">
+        <animate attributeName="cy" values="390;348;295;348;390" keyTimes="0;0.24;0.5;0.76;1" dur="12s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="475" cy="245" r="14" fill="#FACC15" stroke="#FEFCE8" stroke-width="3">
+        <animate attributeName="cy" values="245;340;435;340;245" keyTimes="0;0.24;0.5;0.76;1" dur="12s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="690" cy="150" r="14" fill="#10B981" stroke="#ECFDF5" stroke-width="3">
+        <animate attributeName="cy" values="150;325;420;325;150" keyTimes="0;0.24;0.5;0.76;1" dur="12s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+  </g>
+
+  <!-- Middle Chamber: 2Y-10Y Spread Regime Pendulum & Inversion Gauge -->
+  <g transform="translate(540 1075)">
+    <rect x="-395" y="-150" width="790" height="300" rx="28" fill="#020617" stroke="#1E293B" stroke-width="3"/>
+    <!-- Left Inverted (Crimson) vs Right Steep (Emerald) Semicircle Gauge -->
+    <path d="M-210 68 A210 210 0 0 1 0 -142" fill="none" stroke="#F43F5E" stroke-width="18" stroke-linecap="round" opacity="0.75"/>
+    <path d="M0 -142 A210 210 0 0 1 210 68" fill="none" stroke="#10B981" stroke-width="18" stroke-linecap="round" opacity="0.75"/>
+    <circle cx="0" cy="68" r="168" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6 12"/>
+    <!-- Animated Spread Regime Needle -->
+    <g transform="translate(0 68)">
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="62;0;-64;0;62" keyTimes="0;0.24;0.5;0.76;1" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1" dur="12s" repeatCount="indefinite"/>
+        <polygon points="0,-152 10,0 -10,0" fill="#FACC15" filter="url(#finGlow)"/>
+        <circle r="22" fill="#1E293B" stroke="#FACC15" stroke-width="5"/>
+      </g>
+    </g>
+    <!-- Regime Indicator Beacons -->
+    <circle cx="-310" cy="0" r="24" fill="#F43F5E" filter="url(#finGlow)">
+      <animate attributeName="opacity" values="0.15;0.2;1;0.2;0.15" keyTimes="0;0.25;0.5;0.75;1" dur="12s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="310" cy="0" r="24" fill="#10B981" filter="url(#finGlow)">
+      <animate attributeName="opacity" values="1;0.2;0.15;0.2;1" keyTimes="0;0.25;0.5;0.75;1" dur="12s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Lower Chamber: Sovereign Liquidity Wave Harmonics & Capital Flow Equalizer -->
+  <g transform="translate(145 1295)">
+    <rect x="0" y="0" width="790" height="455" rx="28" fill="#020617" stroke="#1E293B" stroke-width="3"/>
+    <!-- Multi-Layer Phase-Shifted Liquidity Waves -->
+    <path d="M40 165 Q140 80 240 165 T440 165 T640 165 T750 165" fill="none" stroke="url(#liqWave1)" stroke-width="7" filter="url(#finGlow)">
+      <animate attributeName="d" values="M40 165 Q140 80 240 165 T440 165 T640 165 T750 165;M40 165 Q140 250 240 165 T440 165 T640 165 T750 165;M40 165 Q140 80 240 165 T440 165 T640 165 T750 165" dur="4s" repeatCount="indefinite"/>
+    </path>
+    <path d="M40 190 Q160 265 280 190 T520 190 T750 190" fill="none" stroke="#38BDF8" stroke-width="4" opacity="0.65">
+      <animate attributeName="d" values="M40 190 Q160 265 280 190 T520 190 T750 190;M40 190 Q160 115 280 190 T520 190 T750 190;M40 190 Q160 265 280 190 T520 190 T750 190" dur="5.5s" repeatCount="indefinite"/>
+    </path>
+    <!-- 8-Bar Tenor Liquidity Depth Columns -->
+    <g transform="translate(65 405)">
+      <rect x="0" y="-110" width="56" height="110" rx="8" fill="#38BDF8"><animate attributeName="height" values="70;145;85;130;70" dur="4.2s" repeatCount="indefinite"/><animate attributeName="y" values="-70;-145;-85;-130;-70" dur="4.2s" repeatCount="indefinite"/></rect>
+      <rect x="86" y="-90" width="56" height="90" rx="8" fill="#60A5FA"><animate attributeName="height" values="120;65;140;80;120" dur="4.6s" repeatCount="indefinite"/><animate attributeName="y" values="-120;-65;-140;-80;-120" dur="4.6s" repeatCount="indefinite"/></rect>
+      <rect x="172" y="-130" width="56" height="130" rx="8" fill="#818CF8"><animate attributeName="height" values="85;150;70;125;85" dur="3.8s" repeatCount="indefinite"/><animate attributeName="y" values="-85;-150;-70;-125;-85" dur="3.8s" repeatCount="indefinite"/></rect>
+      <rect x="258" y="-100" width="56" height="100" rx="8" fill="#A78BFA"><animate attributeName="height" values="135;75;145;90;135" dur="4.4s" repeatCount="indefinite"/><animate attributeName="y" values="-135;-75;-145;-90;-135" dur="4.4s" repeatCount="indefinite"/></rect>
+      <rect x="344" y="-120" width="56" height="120" rx="8" fill="#2DD4BF"><animate attributeName="height" values="75;140;95;150;75" dur="4s" repeatCount="indefinite"/><animate attributeName="y" values="-75;-140;-95;-150;-75" dur="4s" repeatCount="indefinite"/></rect>
+      <rect x="430" y="-105" width="56" height="105" rx="8" fill="#34D399"><animate attributeName="height" values="125;70;135;85;125" dur="4.8s" repeatCount="indefinite"/><animate attributeName="y" values="-125;-70;-135;-85;-125" dur="4.8s" repeatCount="indefinite"/></rect>
+      <rect x="516" y="-115" width="56" height="115" rx="8" fill="#10B981"><animate attributeName="height" values="90;145;75;130;90" dur="4.1s" repeatCount="indefinite"/><animate attributeName="y" values="-90;-145;-75;-130;-90" dur="4.1s" repeatCount="indefinite"/></rect>
+      <rect x="602" y="-95" width="56" height="95" rx="8" fill="#F59E0B"><animate attributeName="height" values="110;65;140;80;110" dur="4.5s" repeatCount="indefinite"/><animate attributeName="y" values="-110;-65;-140;-80;-110" dur="4.5s" repeatCount="indefinite"/></rect>
+    </g>
+  </g>
+</svg>

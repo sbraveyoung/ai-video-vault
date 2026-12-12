@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_shader_84",
+  "file_name": "shader_84_cold_moonlight_blue_hour_split_grade.glsl",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_84_cold_moonlight_blue_hour_split_grade.glsl",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "glsl_fragment_shader",
+  "asset_type": "glsl_shader",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "GLSL ES 3.00 片元后处理着色器「冷月光蓝调时刻分离调色」（shader_84_cold_moonlight_blue_hour_split_grade.glsl）：基于人眼暗视觉浦肯野效应的月光蓝调分离调色：普鲁士午夜靛蓝暗部 + 钢青蓝调中灰 + 银白冷月高光，内置暖色实景灯源保护与地平线薄雾。 暴露 7 个 Uniform（sampler2D u_tex, vec2  u_resolution, float u_time, float u_moon_depth, float u_blue_split, float u_warm_protect, float u_mist_lift）。",
+  "summary_en": "GLSL ES 3.00 fragment post-FX shader 'Cold Moonlight Blue-Hour Shadow Split-Grade' (shader_84_cold_moonlight_blue_hour_split_grade.glsl): Scotopic Purkinje blue-hour moonlight split-grade pairing Prussian midnight shadows, cerulean twilight midtones, silver lunar highlights, warm lamp protection, and low mist. Exposes 7 uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_moon_depth, float u_blue_split, float u_warm_protect, float u_mist_lift.",
+  "ai_director_notes_zh": "遵循统一 GLSL ES 3.00 接口（`u_tex`, `u_resolution`, `u_time`, `in vec2 v_uv`, `out vec4 fragColor`），内置自定义浮点参数可实时关键帧驱动，可直接接入 17_ WebGL2 工作室、OBS ShaderFilter 或自研 GPU 合成管线。",
+  "when_to_use_zh": "需要为画面施加实时 GPU 级「冷月光蓝调时刻分离调色」光学、风格化或空间折射后处理时直接加载。",
+  "avoid_when_zh": "严格采用 GLSL ES 3.00 (`#version 300 es`) 与 `in vec2 v_uv` 管线；接入旧版 WebGL1 宿主前需改写 `in/out` 与 `texture()` 调用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "gpu_post_effect_shader",
+  "mood_tags": ["清冷幽静", "午夜诗意", "GPU着色器", "悬疑夜色"],
+  "scene_tags": ["日转夜空镜", "月夜山林", "都市蓝调", "冷月光", "蓝调时刻", "分离调色", "日转夜", "cold-moonlight", "blue-hour", "purkinje-night", "split-grade"],
+  "genre_fit": ["悬疑短剧", "文艺电影", "自然纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "shader_post_fx",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load GLSL ES 3.00 '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/shader_84_cold_moonlight_blue_hour_split_grade.glsl' in WebGL2 / OBS ShaderFilter / headless GPU runner; Uniforms: sampler2D u_tex, vec2  u_resolution, float u_time, float u_moon_depth, float u_blue_split, float u_warm_protect, float u_mist_lift"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5136,
+    "line_count": 99,
+    "glsl_version": "300 es",
+    "header_description": "SHADER_84: Cold Moonlight Blue-Hour Shadow Split-Grade (冷月光蓝调时刻分离调色)",
+    "uniforms": [
+      "sampler2D u_tex",
+      "vec2  u_resolution",
+      "float u_time",
+      "float u_moon_depth",
+      "float u_blue_split",
+      "float u_warm_protect",
+      "float u_mist_lift"
+    ],
+    "uniform_count": 7,
+    "in_varyings": ["vec2 v_uv"],
+    "out_outputs": ["vec4 fragColor"]
+  }
+}

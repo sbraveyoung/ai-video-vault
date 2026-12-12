@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 99 · SMPTE 时间码与胶片打板透明叠层台 · Timecode Burn-In Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06080f;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#101625;border-bottom:1px solid #24334b;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#f87171}
+.bar{display:flex;gap:7px;flex-wrap:wrap}
+button,select,input{background:#182235;color:#e6eef8;border:1px solid #2d3f5e;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#f87171}
+button.primary{background:#dc2626;border-color:#f87171;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:300px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #24334b;background:#0c111e;overflow:auto}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:9px}
+.val{color:#fca5a5;font-family:monospace;float:right}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas{border:1px solid #263654;border-radius:8px;max-width:100%;max-height:70vh}
+canvas.checker{background:repeating-conic-gradient(#1b2436 0% 25%,#121826 0% 50%) 50%/20px 20px}
+canvas.black{background:#000}
+.bar-info{width:100%;max-width:960px;background:#0e1526;border:1px solid #24334d;border-radius:8px;padding:8px 12px;font-family:monospace;font-size:11px;color:#fecaca;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 99 · SMPTE 时间码 · 胶片倒计时打板与取景器透明叠层台 (24/25/30/60fps Alpha)</h1>
+  <div class="bar">
+    <button id="mTc">SMPTE 烧录条</button>
+    <button id="mLead">胶片倒计时打板</button>
+    <button id="mHud">电影机取景框</button>
+    <button id="btnReset">归零重启</button>
+    <button id="btnJson">导出 Spec JSON</button>
+    <button id="btnPng">导出透明 PNG</button>
+    <button id="btnRec" class="primary">录制透明 WebM</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>叠层模式 Overlay Mode
+      <select id="mode">
+        <option value="tc">SMPTE 时间码 + 帧计数器</option>
+        <option value="leader">5-4-3-2-1 胶片倒计时圆盘</option>
+        <option value="vf">专业电影机取景器 HUD</option>
+      </select>
+    </label>
+    <div class="row2">
+      <label>画幅 Aspect
+        <select id="aspect"><option value="16:9">16:9 (1280×720)</option><option value="9:16">9:16 (720×1280)</option></select>
+      </label>
+      <label>帧率 FPS
+        <select id="fps"><option value="24">24 fps (电影)</option><option value="25">25 fps (PAL)</option><option value="30" selected>30 fps (网播)</option><option value="60">60 fps (高帧)</option></select>
+      </label>
+    </div>
+    <label>卷号 / 镜头标号 Reel & Shot<input id="reel" type="text" value="REEL A01 · SCENE 04 · TAKE 02"></label>
+    <label>时间码位置 Position
+      <select id="pos"><option value="bc">底部居中 Bottom-Center</option><option value="tl">左上角 Top-Left</option><option value="tr">右上角 Top-Right</option><option value="br">右下角 Bottom-Right</option></select>
+    </label>
+    <label>起始秒偏移 Start Sec <span class="val" id="vOff">3600s (01:00:00)</span><input id="offSec" type="range" min="0" max="7200" step="60" value="3600"></label>
+    <label>字号缩放 Scale <span class="val" id="vScl">1.00</span><input id="scl" type="range" min="0.6" max="1.6" step="0.05" value="1.00"></label>
+    <label>底框透明度 Box Alpha <span class="val" id="vAlp">0.68</span><input id="alp" type="range" min="0" max="0.95" step="0.05" value="0.68"></label>
+    <div class="row2">
+      <label>强调色 Accent<input id="cAcc" type="color" value="#ef4444"></label>
+      <label>画布底板 Preview
+        <select id="bgMode"><option value="checker">透明 Alpha 棋盘格</option><option value="black">纯黑底预览</option></select>
+      </label>
+    </div>
+  </aside>
+  <section class="stage">
+    <canvas id="c" class="checker" width="1280" height="720"></canvas>
+    <div class="bar-info">
+      <span id="tcReadout">TC 01:00:00:00 | FRAME 000000 | 30.00 FPS</span>
+      <span id="metaOut">RGBA Alpha Overlay · Ready for FFmpeg overlay / NLE top track</span>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const canvas = $("c"), ctx = canvas.getContext("2d");
+let t0 = performance.now(), rec = null, chunks = [];
+
+function pad2(n) { return String(Math.floor(n)).padStart(2, "0"); }
+function pad6(n) { return String(Math.floor(n)).padStart(6, "0"); }
+
+function formatSMPTE(totalSec, fps) {
+  const totalFrames = Math.floor(totalSec * fps);
+  const f = totalFrames % fps;
+  const sAll = Math.floor(totalFrames / fps);
+  const s = sAll % 60;
+  const m = Math.floor(sAll / 60) % 60;
+  const h = Math.floor(sAll / 3600) % 24;
+  return { tc: `${pad2(h)}:${pad2(m)}:${pad2(s)}:${pad2(f)}`, frames: totalFrames };
+}
+
+function drawFrame(now) {
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  canvas.className = $("bgMode").value;
+
+  const fps = +$("fps").value;
+  const off = +$("offSec").value;
+  const scl = +$("scl").value;
+  const alp = +$("alp").value;
+  const acc = $("cAcc").value;
+  const reel = $("reel").value || "REEL A01";
+  const elapsed = (now - t0) * 0.001;
+  const sm = formatSMPTE(off + elapsed, fps);
+  const mode = $("mode").value;
+
+  $("vOff").textContent = `${off}s (${pad2(Math.floor(off/3600))}:${pad2(Math.floor((off%3600)/60))}:00)`;
+  $("vScl").textContent = scl.toFixed(2);
+  $("vAlp").textContent = alp.toFixed(2);
+  $("tcReadout").textContent = `TC ${sm.tc} | FRAME ${pad6(Math.floor(elapsed * fps))} | ${fps}.00 FPS`;
+
+  if (mode === "tc") {
+    const bw = 430 * scl, bh = 86 * scl;
+    const pos = $("pos").value;
+    let x = (w - bw) / 2, y = h - bh - 44 * scl;
+    if (pos === "tl") { x = 40 * scl; y = 36 * scl; }
+    else if (pos === "tr") { x = w - bw - 40 * scl; y = 36 * scl; }
+    else if (pos === "br") { x = w - bw - 40 * scl; y = h - bh - 44 * scl; }
+
+    ctx.fillStyle = `rgba(6,10,18,${alp})`;
+    ctx.fillRect(x, y, bw, bh);
+    ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 1.5; ctx.strokeRect(x, y, bw, bh);
+    // Tally REC indicator
+    const blink = Math.floor(elapsed * 2) % 2 === 0;
+    ctx.fillStyle = blink ? acc : "rgba(239,68,68,0.25)";
+    ctx.beginPath(); ctx.arc(x + 22 * scl, y + 24 * scl, 7 * scl, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#cbd5e1"; ctx.font = `600 ${Math.round(13 * scl)}px monospace`;
+    ctx.fillText(`REC · ${fps}FPS · ${reel.slice(0, 26)}`, x + 38 * scl, y + 29 * scl);
+    ctx.fillStyle = "#ffffff"; ctx.font = `700 ${Math.round(38 * scl)}px monospace`;
+    ctx.fillText(sm.tc, x + 20 * scl, y + 71 * scl);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `600 ${Math.round(15 * scl)}px monospace`;
+    ctx.fillText(`F:${pad6(Math.floor(elapsed * fps))}`, x + 312 * scl, y + 68 * scl);
+
+  } else if (mode === "leader") {
+    // 5-second looping Academy/SMPTE geometric countdown dial
+    const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.34 * Math.min(1.2, scl);
+    const loopSec = elapsed % 5.0;
+    const countNum = 5 - Math.floor(loopSec);
+    const frac = loopSec - Math.floor(loopSec);
+
+    ctx.fillStyle = `rgba(10,13,20,${alp})`;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 1.15, 0, Math.PI * 2); ctx.fill();
+
+    // Sweep wedge
+    ctx.fillStyle = "rgba(255,255,255,0.14)";
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + frac * Math.PI * 2);
+    ctx.closePath(); ctx.fill();
+
+    // Concentric rings & crosshairs
+    ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, R * 0.84, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - R * 1.25, cy); ctx.lineTo(cx + R * 1.25, cy);
+    ctx.moveTo(cx, cy - R * 1.25); ctx.lineTo(cx, cy + R * 1.25); ctx.stroke();
+
+    // Sweep hand
+    const ha = -Math.PI / 2 + frac * Math.PI * 2;
+    ctx.strokeStyle = acc; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ha) * R, cy + Math.sin(ha) * R); ctx.stroke();
+
+    // Large numeral + 2-POP badge
+    ctx.fillStyle = "#ffffff"; ctx.font = `800 ${Math.round(R * 0.95)}px monospace`;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(String(countNum), cx, cy + 4);
+    ctx.font = `700 ${Math.round(16 * scl)}px monospace`;
+    ctx.fillStyle = countNum === 2 && frac < 0.15 ? acc : "#cbd5e1";
+    ctx.fillText(`${reel}  ·  ${sm.tc}  ·  ${countNum === 2 ? "2-POP SYNC" : fps + " FPS"}`, cx, cy + R * 1.28);
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+
+  } else {
+    // Cinema Camera Viewfinder HUD (corners, exposure meter, audio bars, TC)
+    const pad = 38 * scl, len = 46 * scl;
+    ctx.strokeStyle = "rgba(255,255,255,0.88)"; ctx.lineWidth = 2.5;
+    [[pad,pad,1,1],[w-pad,pad,-1,1],[pad,h-pad,1,-1],[w-pad,h-pad,-1,-1]].forEach(([x,y,dx,dy]) => {
+      ctx.beginPath(); ctx.moveTo(x+dx*len,y); ctx.lineTo(x,y); ctx.lineTo(x,y+dy*len); ctx.stroke();
+    });
+    // Center reticle
+    ctx.strokeStyle = "rgba(255,255,255,0.45)"; ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(w/2 - 14, h/2); ctx.lineTo(w/2 + 14, h/2);
+    ctx.moveTo(w/2, h/2 - 14); ctx.lineTo(w/2, h/2 + 14); ctx.stroke();
+    // Top bar telemetry
+    ctx.fillStyle = `rgba(6,10,18,${alp})`;
+    ctx.fillRect(pad + 12, pad + 8, w - (pad + 12) * 2, 34 * scl);
+    ctx.fillRect(pad + 12, h - pad - 42 * scl, w - (pad + 12) * 2, 34 * scl);
+
+    const blink = Math.floor(elapsed * 2) % 2 === 0;
+    ctx.fillStyle = blink ? acc : "rgba(239,68,68,0.3)";
+    ctx.beginPath(); ctx.arc(pad + 30, pad + 25 * scl, 6 * scl, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#f8fafc"; ctx.font = `700 ${Math.round(15 * scl)}px monospace`;
+    ctx.fillText(`REC  ${fps}.00P  RAW 4K  180°  ISO 800  5600K`, pad + 44, pad + 30 * scl);
+    ctx.fillText(`TC ${sm.tc}   |   ${reel}`, pad + 24, h - pad - 20 * scl);
+    // Animated dual-channel audio VU bar on right
+    for (let ch = 0; ch < 2; ch++) {
+      const lv = 0.35 + 0.45 * Math.abs(Math.sin(elapsed * (5.2 + ch * 1.7)));
+      ctx.fillStyle = "#22c55e";
+      ctx.fillRect(w - pad - 150 * scl, h - pad - (33 - ch * 12) * scl, 125 * scl * lv, 7 * scl);
+    }
+  }
+  requestAnimationFrame(drawFrame);
+}
+
+$("mTc").onclick   = () => { $("mode").value = "tc"; };
+$("mLead").onclick = () => { $("mode").value = "leader"; t0 = performance.now(); };
+$("mHud").onclick  = () => { $("mode").value = "vf"; };
+$("btnReset").onclick = () => { t0 = performance.now(); };
+$("aspect").onchange = () => {
+  const v = $("aspect").value === "9:16";
+  canvas.width = v ? 720 : 1280; canvas.height = v ? 1280 : 720;
+};
+$("btnPng").onclick = () => {
+  const a = document.createElement("a");
+  a.href = canvas.toDataURL("image/png");
+  a.download = `studio99_${$("mode").value}_${$("fps").value}fps.png`; a.click();
+};
+$("btnJson").onclick = () => {
+  const spec = {
+    studio: "studio_99_chronometer_timecode_burnin_lab", mode: $("mode").value,
+    fps: +$("fps").value, aspect: $("aspect").value, resolution: [canvas.width, canvas.height],
+    start_offset_sec: +$("offSec").value, reel: $("reel").value, position: $("pos").value
+  };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(spec, null, 2)], { type: "application/json" }));
+  a.download = "studio99_timecode_spec.json"; a.click();
+};
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  t0 = performance.now(); chunks = [];
+  const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+  rec = new MediaRecorder(canvas.captureStream(+$("fps").value), { mimeType: mime, videoBitsPerSecond: 9000000 });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = `studio99_${$("mode").value}_${$("fps").value}fps_alpha.webm`; a.click();
+    $("btnRec").textContent = "录制透明 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "停止录制 WebM";
+};
+
+requestAnimationFrame(drawFrame);
+</script>
+</body>
+</html>

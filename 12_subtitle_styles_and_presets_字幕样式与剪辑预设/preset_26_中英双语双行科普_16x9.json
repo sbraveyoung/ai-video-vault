@@ -1,0 +1,56 @@
+{
+  "preset_id": "preset_26",
+  "slug": "bilingual_explainer_dualstack",
+  "title": "中英双语双行科普字幕（16:9 横屏）",
+  "title_en": "Bilingual Dual-Stack Explainer Subtitle (16:9)",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "typography": {
+    "font_primary": "Hiragino Sans GB",
+    "font_fallbacks": [
+      "STHeiti Medium",
+      "Helvetica Neue",
+      "PingFang SC"
+    ],
+    "font_size_px": 46,
+    "sub_font_size_px": 30,
+    "bold": true,
+    "letter_spacing_px": 2
+  },
+  "colors": {
+    "primary_hex": "#F8FAFC",
+    "secondary_hex": "#8FD3FF",
+    "outline_hex": "#0F172A",
+    "shadow_hex": "#0F172A99"
+  },
+  "layout": {
+    "border_style": "stroke_and_shadow",
+    "outline_px": 3,
+    "shadow_px": 2,
+    "ass_alignment": 2,
+    "safe_margins_px": {
+      "left": 110,
+      "right": 110,
+      "bottom": 104,
+      "sub_bottom": 52
+    }
+  },
+  "animation_tags": [
+    "\\fad(140,140)",
+    "dual_stack_marginV"
+  ],
+  "kinetic_ass_override": "{\\fad(140,140)}",
+  "recommended_genres": [
+    "科技科普",
+    "纪录片解说",
+    "中英双语教学",
+    "知识深度"
+  ],
+  "companion_files": {
+    "ass": "preset_26_中英双语双行科普_16x9.ass"
+  },
+  "usage_zh": "适配科技科普、纪录片与中英双语知识视频 16:9 横屏，中文主轨与冰蓝英文副轨双行安全区严格分层不遮挡。",
+  "usage_en": "Built for 16:9 bilingual explainers and science documentaries with cleanly stacked Chinese Main (MarginV 104) and sky-blue English Sub (MarginV 52)."
+}

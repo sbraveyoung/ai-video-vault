@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Studio 157 · WebGL2 光学棱镜色散光束与焦散折射波纹生成台 (screen_blend WebM) · Optical Prism Caustics WebGL2</title>
+<style>
+:root{--bg:#04060b;--pn:#0e1220;--cd:#090c17;--ln:#202944;--tx:#eef2fc;--mt:#8996b8;--ac:#38bdf8;--pk:#e879f9;--ok:#34d399}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans GB","PingFang SC",sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{height:50px;padding:0 14px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:700;font-size:13px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(232,121,249,.16);color:#f0abfc;border:1px solid rgba(232,121,249,.42)}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+button{background:#172036;color:var(--tx);border:1px solid #2b385e;border-radius:6px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--ac);background:#212f4f}
+button.pri{background:linear-gradient(135deg,#0284c7,#a21caf);border:none;color:#fff}
+button.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.45);color:var(--ok)}
+main{flex:1;display:grid;grid-template-columns:340px 1fr;min-height:0}
+aside{background:var(--pn);border-right:1px solid var(--ln);overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:9px;padding:9px;display:flex;flex-direction:column;gap:7px}
+.card h3{font-size:11px;color:var(--ac);letter-spacing:.6px;display:flex;justify-content:space-between}
+.pre{display:grid;grid-template-columns:1fr 1fr;gap:5px}.pre button{font-size:11px;padding:5px}
+.row{display:grid;grid-template-columns:104px 1fr 48px;align-items:center;gap:6px;font-size:12px}
+.row label{color:var(--mt)}.row span{text-align:right;font-size:11px;font-family:monospace}
+select,input[type=range]{width:100%;accent-color:var(--pk)}
+select{background:#131b30;color:var(--tx);border:1px solid #2a3960;border-radius:5px;padding:4px 6px;font-size:12px}
+.stage{display:flex;flex-direction:column;padding:10px;gap:8px;min-width:0;min-height:0}
+.vp{flex:1;background:#000;border:1px solid var(--ln);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
+#gl{max-width:100%;max-height:100%;border-radius:5px}
+.bar{display:flex;justify-content:space-between;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:7px 11px;font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>STUDIO 157 · WebGL2 光学棱镜色散光束与焦散折射波纹生成台</span>
+    <span class="tag">Cauchy Spectral Fan · Refractive Caustics · Pure Black screen_blend</span>
+  </div>
+  <div class="btns">
+    <button id="btnPause" class="pri">⏸ 暂停流动</button>
+    <button id="btnPng">⬇ 导出 PNG</button>
+    <button id="btnWebm" class="ok">● 录制 5s WebM</button>
+    <button id="btnSh">⬇ FFmpeg 叠层脚本</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="card"><h3>光学折射预设 <span>OPTICAL PRESETS</span></h3><div class="pre">
+      <button data-p="prism">三棱镜七彩折射</button><button data-p="caustic">水下焦散光网</button>
+      <button data-p="diamond">钻石切面色散星芒</button><button data-p="laser">暗室棱镜扫光</button>
+    </div></div>
+    <div class="card"><h3>画幅与光束拓扑 <span>BEAM GEOMETRY</span></h3>
+      <div class="row"><label>画幅规格</label><select id="aspect">
+        <option value="1280x720" selected>16:9 横屏 (1280×720)</option>
+        <option value="720x1280">9:16 竖屏 (720×1280)</option>
+      </select><span>RES</span></div>
+      <div class="row"><label>光束入射角</label><input id="angle" type="range" min="-60" max="60" step="1" value="-18"><span id="vAng">-18°</span></div>
+      <div class="row"><label>色散张角</label><input id="spread" type="range" min="0.1" max="1.6" step="0.05" value="0.88"><span id="vSpr">0.88</span></div>
+    </div>
+    <div class="card"><h3>色散与焦散物理参数 <span>DISPERSION &amp; CAUSTICS</span></h3>
+      <div class="row"><label>折射光束强</label><input id="beam" type="range" min="0" max="1.8" step="0.05" value="1.15"><span id="vBm">1.15</span></div>
+      <div class="row"><label>焦散光网强</label><input id="caust" type="range" min="0" max="1.8" step="0.05" value="0.92"><span id="vCs">0.92</span></div>
+      <div class="row"><label>焦散波频</label><input id="freq" type="range" min="2" max="10" step="0.2" value="4.8"><span id="vFr">4.8</span></div>
+      <div class="row"><label>折射流速</label><input id="speed" type="range" min="0" max="2.5" step="0.05" value="0.75"><span id="vSp">0.75</span></div>
+      <div class="row"><label>色散微移</label><input id="abbe" type="range" min="0" max="1.5" step="0.05" value="0.82"><span id="vAb">0.82</span></div>
+      <div class="row"><label>棱镜边缘辉</label><input id="facet" type="range" min="0" max="1.2" step="0.05" value="0.65"><span id="vFc">0.65</span></div>
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="vp"><canvas id="gl" width="1280" height="720"></canvas></div>
+    <div class="bar"><span style="color:var(--pk)">7-BAND CAUCHY SPECTRUM + INTERFERENCE CAUSTICS · PURE 0.0 BLACK SCREEN_BLEND</span><span id="st" style="color:var(--ok)">READY · WebGL2</span></div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id),cv=$('gl'),gl=cv.getContext('webgl2',{preserveDrawingBuffer:true});
+const PRE={
+  prism:{angle:-18,spread:0.95,beam:1.35,caust:0.55,freq:4.5,speed:0.65,abbe:0.9,facet:0.85},
+  caustic:{angle:0,spread:0.5,beam:0.25,caust:1.55,freq:6.2,speed:0.95,abbe:0.75,facet:0.15},
+  diamond:{angle:22,spread:1.45,beam:1.25,caust:1.2,freq:7.8,speed:0.85,abbe:1.35,facet:1.05},
+  laser:{angle:-32,spread:1.15,beam:1.65,caust:0.35,freq:3.6,speed:1.4,abbe:1.1,facet:0.55}
+};
+const VS=`#version 300 es
+in vec2 aPos;out vec2 vUv;
+void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}`;
+const FS=`#version 300 es
+precision highp float;
+in vec2 vUv;out vec4 fragColor;
+uniform vec2 uRes;
+uniform float uTime,uAng,uSpread,uBeam,uCaust,uFreq,uAbbe,uFacet;
+vec3 spectralColor(float l){
+  // Smooth physical approximation of 400..700nm visible spectrum
+  vec3 c=clamp(vec3(
+    1.5-abs(l-0.78)*3.6,
+    1.5-abs(l-0.48)*3.4,
+    1.5-abs(l-0.20)*3.6
+  ),0.0,1.0);
+  return pow(c,vec3(1.15));
+}
+// Interference wave caustic field
+float causticField(vec2 p,float t){
+  vec2 q=p*uFreq;
+  float v=0.0;
+  for(int i=0;i<4;i++){
+    float fi=float(i);
+    float a=fi*0.785398+0.35;
+    mat2 r=mat2(cos(a),-sin(a),sin(a),cos(a));
+    vec2 w=r*q;
+    w.x+=sin(w.y*1.3+t*(0.9+fi*0.22))*0.65;
+    w.y+=cos(w.x*1.1-t*(0.8+fi*0.18))*0.65;
+    v+=abs(sin(w.x)+cos(w.y));
+  }
+  float ridge=pow(clamp(1.0-v*0.24,0.0,1.0),3.2);
+  return ridge;
+}
+void main(){
+  float ar=uRes.x/uRes.y;
+  vec2 p=(vUv-0.5)*vec2(ar,1.0);
+  float rad=uAng*0.01745329;
+  mat2 rot=mat2(cos(rad),-sin(rad),sin(rad),cos(rad));
+  vec2 rp=rot*p;
+  vec3 col=vec3(0.0);
+  // 1) White incident beam entering prism from left + 7-band Cauchy spectral fan exiting right
+  if(uBeam>0.01){
+    float incMask=smoothstep(0.08,-0.02,rp.x);
+    float incBeam=exp(-abs(rp.y+rp.x*0.22)*34.0)*incMask*0.95;
+    col+=vec3(0.95,0.97,1.0)*incBeam*uBeam;
+    float fanMask=smoothstep(-0.04,0.10,rp.x);
+    for(int i=0;i<7;i++){
+      float u=float(i)/6.0;
+      float slope=(-0.38+u*0.76)*uSpread+0.08*sin(uTime*0.9+u*2.5);
+      float yLine=rp.x*slope;
+      float width=0.022+max(0.0,rp.x)*0.11*uSpread;
+      float ray=exp(-pow((rp.y-yLine)/width,2.0))*fanMask*exp(-max(0.0,rp.x)*0.55);
+      col+=spectralColor(u)*ray*0.44*uBeam;
+    }
+  }
+  // 2) Optical prism glass triangle facet specular highlight
+  if(uFacet>0.01){
+    vec2 tp=rp+vec2(0.02,0.05);
+    float k=1.73205;
+    tp.x=abs(tp.x)-0.26;
+    tp.y=tp.y+0.26/k;
+    if(tp.x+k*tp.y>0.0)tp=vec2(tp.x-k*tp.y,-k*tp.x-tp.y)*0.5;
+    tp.x-=clamp(tp.x,-0.52,0.0);
+    float dTri=-length(tp)*sign(tp.y);
+    float edge=exp(-abs(dTri)*95.0)*0.95+smoothstep(0.02,-0.06,dTri)*0.12;
+    col+=vec3(0.75,0.88,1.0)*edge*uFacet;
+  }
+  // 3) Chromatically dispersed refractive caustic network
+  if(uCaust>0.01){
+    float disp=0.018*uAbbe;
+    float cR=causticField(p+vec2(disp,0.0),uTime);
+    float cG=causticField(p,uTime+0.06);
+    float cB=causticField(p-vec2(disp,0.0),uTime+0.12);
+    float vig=smoothstep(1.25,0.12,length(p*vec2(0.85,1.0)));
+    col+=vec3(cR*1.08,cG*0.98,cB*1.15)*vig*uCaust*0.85;
+  }
+  col=max(col-0.004,0.0);
+  col=col/(1.0+col*0.36);
+  fragColor=vec4(clamp(col,0.0,1.0),1.0);
+}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const aL=gl.getAttribLocation(pr,'aPos');gl.enableVertexAttribArray(aL);gl.vertexAttribPointer(aL,2,gl.FLOAT,false,0,0);
+const U={};['uRes','uTime','uAng','uSpread','uBeam','uCaust','uFreq','uAbbe','uFacet'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+let paused=false,simT=0,lastTs=0;
+function sync(){
+  $('vAng').textContent=$('angle').value+'°';$('vSpr').textContent=(+$('spread').value).toFixed(2);
+  $('vBm').textContent=(+$('beam').value).toFixed(2);$('vCs').textContent=(+$('caust').value).toFixed(2);
+  $('vFr').textContent=(+$('freq').value).toFixed(1);$('vSp').textContent=(+$('speed').value).toFixed(2);
+  $('vAb').textContent=(+$('abbe').value).toFixed(2);$('vFc').textContent=(+$('facet').value).toFixed(2);
+}
+function render(ts){
+  if(!lastTs)lastTs=ts;const dt=Math.min(0.05,(ts-lastTs)/1000);lastTs=ts;
+  if(!paused)simT+=dt*(+$('speed').value);
+  gl.viewport(0,0,cv.width,cv.height);
+  gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform1f(U.uTime,simT);
+  gl.uniform1f(U.uAng,+$('angle').value);gl.uniform1f(U.uSpread,+$('spread').value);
+  gl.uniform1f(U.uBeam,+$('beam').value);gl.uniform1f(U.uCaust,+$('caust').value);
+  gl.uniform1f(U.uFreq,+$('freq').value);gl.uniform1f(U.uAbbe,+$('abbe').value);
+  gl.uniform1f(U.uFacet,+$('facet').value);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  requestAnimationFrame(render);
+}
+$('aspect').onchange=()=>{const[w,h]=$('aspect').value.split('x').map(Number);cv.width=w;cv.height=h;};
+$('btnPause').onclick=()=>{paused=!paused;$('btnPause').textContent=paused?'▶ 继续流动':'⏸ 暂停流动';};
+$('btnPng').onclick=()=>cv.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='studio_157_prism_caustics.png';a.click();$('st').textContent='✓ PNG EXPORTED';});
+$('btnWebm').onclick=()=>{
+  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'video/webm';
+  const rec=new MediaRecorder(cv.captureStream(60),{mimeType:mime,videoBitsPerSecond:9000000});
+  const ch=[];rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data);};
+  rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:mime}));a.download='studio_157_prism_caustics_5s.webm';a.click();$('st').textContent='✓ 5S WEBM EXPORTED';};
+  $('st').textContent='● RECORDING 5.0s @60fps...';rec.start();setTimeout(()=>rec.stop(),5050);
+};
+$('btnSh').onclick=()=>{
+  const sh=`#!/usr/bin/env bash\n/opt/homebrew/bin/ffmpeg -y -i main.mp4 -stream_loop -1 -i studio_157_prism_caustics_5s.webm \\\n  -filter_complex "[0:v]format=gbrp[a];[1:v]scale=iw:ih,format=gbrp[b];[a][b]blend=all_mode=screen:all_opacity=0.78:shortest=1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]" \\\n  -map "[v]" -map "0:a?" -c:v libx264 -profile:v high -crf 18 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart out_prism.mp4\n`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sh],{type:'text/plain'}));a.download='studio_157_prism_screen.sh';a.click();
+};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=PRE[b.dataset.p];Object.keys(p).forEach(k=>$(k).value=p[k]);sync();});
+['angle','spread','beam','caust','freq','speed','abbe','facet'].forEach(id=>$(id).addEventListener('input',sync));
+sync();requestAnimationFrame(render);
+</script>
+</body>
+</html>

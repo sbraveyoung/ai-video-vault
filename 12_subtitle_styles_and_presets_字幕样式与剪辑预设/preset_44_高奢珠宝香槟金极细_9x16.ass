@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 高奢珠宝香槟金极细字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Songti SC,48,&H008AC7E5,&H00EDF4F8,&H33101620,&H66080B10,0,0,0,0,100,100,10,0,1,1.5,2,2,96,96,350,1
+Style: Sub,Hiragino Sans GB,28,&H00EDF4F8,&H008AC7E5,&H44101620,&H73080B10,0,0,0,0,100,100,8,0,1,1.2,1.5,2,96,96,288,1
+Style: Accent,Songti SC,54,&H00B4DEF2,&H008AC7E5,&H28101620,&H5C080B10,0,0,0,0,100,100,12,0,1,1.8,2.5,2,96,96,354,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.25,0:00:03.40,Accent,,0,0,0,,{\fad(320,300)\move(540,1580,540,1566,0,380)\fsp16\t(0,380,\fsp12)\bord2.6\t(0,380,\bord1.8)\shad3.5\t(0,380,\shad2.5)}五十八道手工切面 · 折射晨曦般澄澈火彩
+Dialogue: 0,0:00:03.65,0:00:06.85,Main,,0,0,0,,{\fad(300,280)\fsp14\t(0,340,\fsp10)\bord2.2\t(0,340,\bord1.5)}十八K香槟金细爪镶嵌，以毫米级公差承托主石流光
+Dialogue: 0,0:00:07.10,0:00:10.05,Sub,,0,0,0,,{\fad(260,260)\fsp10\t(0,300,\fsp8)}HAUTE JOAILLERIE  ·  ATELIER CHAMPAGNE EDITION
+Dialogue: 0,0:00:10.30,0:00:13.30,Main,,0,0,0,,{\fad(300,280)\fsp14\t(0,340,\fsp10)\bord2.2\t(0,340,\bord1.5)}极简几何戒臂线条，在光影流转间诠释恒久克制美学
+Dialogue: 0,0:00:13.55,0:00:15.00,Accent,,0,0,0,,{\fad(280,360)\fsp16\t(0,360,\fsp12)\bord2.4\t(0,360,\bord1.8)}臻藏之作 · 光影永续

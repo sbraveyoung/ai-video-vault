@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_66_torndecklepaperedgematte_16x9_png_5b8b",
+  "file_name": "tex_66_手工毛边宣纸撕边遮罩_TornDecklePaperEdgeMatte_16x9.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_66_手工毛边宣纸撕边遮罩_TornDecklePaperEdgeMatte_16x9.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "luma_matte",
+  "asset_type": "image_matte",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1920x1080（16:9）无缝高清 PNG「手工毛边宣纸撕边遮罩」，推荐合成模式 luma_matte，实测平均亮度 0.74，主色调 #F8F8F8, #080808, #C8C8C8。",
+  "summary_en": "1920x1080 (16:9) seamless PNG texture/matte (Torn Deckle Paper Edge Matte); recommended compositing mode: luma_matte, measured mean luma 0.74.",
+  "ai_director_notes_zh": "分辨率 1920x1080（16:9），无透明通道（RGB），通过 luma_matte 混合接入时间线；支持 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "用作亮度遮罩（白显黑隐）实现「手工毛边宣纸撕边遮罩」异形边框、分屏或装饰性画幅揭幕合成。",
+  "avoid_when_zh": "不可用普通 overlay 直接覆盖全屏（RGB 无 Alpha），必须配合 alphamerge 或 NLE 亮度轨道遮罩使用。",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_direct_visual_overlay"],
+  "narrative_role": "luma_wipe_matte",
+  "mood_tags": ["图形遮罩", "手工纸感", "文艺"],
+  "scene_tags": ["异形画框", "转场揭幕", "视觉包装"],
+  "genre_fit": ["文艺Vlog", "文化纪录片", "AI短剧"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "luma_matte",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i clip_top.mp4 -loop 1 -i '10_textures_and_mattes_质感底纹与遮罩/tex_66_手工毛边宣纸撕边遮罩_TornDecklePaperEdgeMatte_16x9.png' -i clip_bg.mp4 -filter_complex \"[1:v]scale=1920:1080,format=gray[m];[0:v]scale=1920:1080,format=rgba[t];[t][m]alphamerge[fg];[2:v]scale=1920:1080[bg];[bg][fg]overlay=shortest=1\" -c:v libx264 -pix_fmt yuv420p out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 182684,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#F8F8F8", "#080808", "#C8C8C8", "#484848"],
+    "mean_luma": 0.7388
+  }
+}

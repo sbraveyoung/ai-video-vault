@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_67_3d_holographiccard3dtilt_html_a558",
+  "file_name": "studio_67_全息镭射3D倾斜产品卡工作室_HolographicCard3DTilt.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_67_全息镭射3D倾斜产品卡工作室_HolographicCard3DTilt.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D 交互式视觉工作室《全息镭射 3D 倾斜产品卡工作室 · Holographic Product Card 3D Tilt Studio》，内置 8 个调参控件与 14 个操作按钮，支持 WebM Video (MediaRecorder), PNG Snapshot, Alpha / Transparent Background。",
+  "summary_en": "Zero-CDN offline Canvas 2D interactive motion studio (Holographic Card3DTilt: 全息镭射 3D 倾斜产品卡工作室 · Holographic Product Card 3D Tilt Studio), 8 parameter controls, 14 buttons, exports: WebM Video (MediaRecorder), PNG Snapshot, Alpha / Transparent Background.",
+  "ai_director_notes_zh": "按钮交互包括：16:9 横屏, 9:16 竖屏, 1:1 方形, 黑曜彩虹全息, 钛金限量典藏, 极光紫晶铂金。可直接通过预览网关或本地浏览器打开实时修改文案/配色/速度并录制 WebM/PNG 资产回流剪辑时间线。",
+  "when_to_use_zh": "需要在线自定义文字、颜色、节奏并即时生成「全息镭射3D倾斜产品卡工作室」专属动态包装或转场视频时打开使用。",
+  "avoid_when_zh": "HTML5 交互模板需在浏览器（或无头 Playwright）渲染录制后导出视频/图片，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["交互实时渲染", "零CDN离线", "科技感", "未来感", "高能", "高奢"],
+  "scene_tags": ["都市夜景", "科技演播", "数据可视化", "产品展示", "品牌片头", "直播包装"],
+  "genre_fit": ["科幻短剧", "数码评测", "商业科普", "电商带货", "美妆种草", "品牌TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_67_全息镭射3D倾斜产品卡工作室_HolographicCard3DTilt.html' in Chrome/Safari to configure & export WebM/PNG, then transcode/overlay:\nffmpeg -i main.mp4 -c:v libvpx-vp9 -i exported_studio.webm -filter_complex \"[0:v][1:v]overlay=0:0\" -c:v libx264 -pix_fmt yuv420p final_out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 20534,
+    "line_count": 349,
+    "html_title": "全息镭射 3D 倾斜产品卡工作室 · Holographic Product Card 3D Tilt Studio",
+    "render_engine": "Canvas 2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 8,
+    "button_count": 14,
+    "sample_buttons": ["16:9 横屏", "9:16 竖屏", "1:1 方形", "黑曜彩虹全息", "钛金限量典藏", "极光紫晶铂金", "翡翠陶瓷卡面", "⏸ 暂停", "↺ 重播", "透明底: 关 (黑/景)"],
+    "export_capabilities": ["WebM Video (MediaRecorder)", "PNG Snapshot", "Alpha / Transparent Background"]
+  }
+}

@@ -1,0 +1,91 @@
+{
+	Tools = ordered() {
+		CleanSplitScreenAnimatedBorder = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "LeftClipPipe", Source = "Input", Name = "Left / Primary Clip" },
+				MainInput2 = InstanceInput { SourceOp = "RightClipPipe", Source = "Input", Name = "Right / Secondary Clip" },
+				Input1 = InstanceInput { SourceOp = "SplitMaskRight", Source = "Center", Name = "Split Pivot Center" },
+				Input2 = InstanceInput { SourceOp = "SplitMaskRight", Source = "Angle", Name = "Divider Slant Angle", Default = 0.0 },
+				Input3 = InstanceInput { SourceOp = "DividerLineMask", Source = "Width", Name = "Divider Line Thickness", Default = 0.0045 },
+				Input4 = InstanceInput { SourceOp = "DividerAccentColor", Source = "TopLeftRed", Name = "Border Red", Default = 0.96 },
+				Input5 = InstanceInput { SourceOp = "DividerAccentColor", Source = "TopLeftGreen", Name = "Border Green", Default = 0.94 },
+				Input6 = InstanceInput { SourceOp = "DividerAccentColor", Source = "TopLeftBlue", Name = "Border Blue", Default = 0.88 },
+				Input7 = InstanceInput { SourceOp = "DividerSoftHalo", Source = "Gain", Name = "Border Subtle Glow", Default = 0.85 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FinalSplitComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				LeftClipPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 60, 80 } },
+				},
+				RightClipPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 60, 220 } },
+				},
+				SplitMaskRight = RectangleMask {
+					Inputs = {
+						Center = Input { Value = { 0.75, 0.5 } },
+						Width = Input { Value = 0.50 },
+						Height = Input { Value = 1.60 },
+						Angle = Input { Value = 0.0 },
+						SoftEdge = Input { Value = 0.001 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 280, 340 } },
+				},
+				SplitPanelsMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "LeftClipPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "RightClipPipe", Source = "Output" },
+						EffectMask = Input { SourceOp = "SplitMaskRight", Source = "Mask" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 460, 140 } },
+				},
+				DividerLineMask = RectangleMask {
+					Inputs = {
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(SplitMaskRight.Center.X - SplitMaskRight.Width * 0.5, SplitMaskRight.Center.Y)",
+						},
+						Width = Input { Value = 0.0045 },
+						Height = Input {
+							Value = 1.60,
+							Expression = "min(1.60, 1.60 * min(1.0, time / 18.0))",
+						},
+						Angle = Input { Expression = "SplitMaskRight.Angle" },
+						SoftEdge = Input { Value = 0.0005 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 460, 340 } },
+				},
+				DividerAccentColor = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "DividerLineMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.96 },
+						TopLeftGreen = Input { Value = 0.94 },
+						TopLeftBlue = Input { Value = 0.88 },
+						TopLeftAlpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 700, 340 } },
+				},
+				DividerSoftHalo = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "DividerAccentColor", Source = "Output" },
+						Threshold = Input { Value = 0.45 },
+						Gain = Input { Value = 0.85 },
+						XGlowSize = Input { Value = 9.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 930, 340 } },
+				},
+				FinalSplitComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "SplitPanelsMerge", Source = "Output" },
+						Foreground = Input { SourceOp = "DividerSoftHalo", Source = "Output" },
+						Blend = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1160, 140 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "CleanSplitScreenAnimatedBorder",
+}

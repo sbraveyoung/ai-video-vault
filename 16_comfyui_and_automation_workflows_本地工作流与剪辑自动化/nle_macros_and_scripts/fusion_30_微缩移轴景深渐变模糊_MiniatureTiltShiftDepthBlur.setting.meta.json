@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_30_miniaturetiltshiftdepthblur",
+  "file_name": "fusion_30_微缩移轴景深渐变模糊_MiniatureTiltShiftDepthBlur.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_30_微缩移轴景深渐变模糊_MiniatureTiltShiftDepthBlur.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 节点宏 `MiniatureTiltShiftDepthBlur`（「微缩移轴景深渐变模糊」）：由可控倾角与渐进羽化焦平面遮罩驱动真光学 VariBlur 变半径景深虚化，并辅以微缩模型饱和度与反差润色。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'MiniatureTiltShiftDepthBlur' using an adjustable tilt-plane gradient matte to drive variable optical defocus (VariBlur) plus miniature color saturation enhancement.",
+  "ai_director_notes_zh": "VariBlur 设为 Method=2（Optical Defocus），越远离焦平面光斑越大，彻底避免普通局部 Blur 的双影硬边；支持旋转 Tilt Axis Angle 贴合斜向街道或建筑透视线。",
+  "when_to_use_zh": "航拍城市延时、俯拍交通车流、文旅微缩模型视觉化或突出画面中段主体层次时套用。",
+  "avoid_when_zh": "画面纵深差异极小的平拍墙面或纯平面图表使用移轴虚化易显突兀。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["微缩奇观", "光学散景", "童话质感", "航拍视觉"],
+  "scene_tags": [
+    "城市航拍",
+    "俯拍延时",
+    "文旅地标",
+    "焦平面引导",
+    "移轴微缩",
+    "可变景深",
+    "VariBlur",
+    "小人国效果",
+    "达芬奇宏",
+    "tilt-shift",
+    "miniature bokeh",
+    "variable depth blur",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["城市宣传片", "文旅纪录片", "创意混剪", "科普开场"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_30_微缩移轴景深渐变模糊_MiniatureTiltShiftDepthBlur.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'MiniatureTiltShiftDepthBlur'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3010,
+    "line_count": 74,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "MiniatureTiltShiftDepthBlur",
+    "exposed_parameters": [
+      "Focus Plane Position (X,Y)",
+      "Sharp Focus Band Height",
+      "Tilt Axis Angle (Deg)",
+      "Depth Falloff Gradient",
+      "Max Defocus Blur Radius",
+      "Miniature Color Pop"
+    ],
+    "internal_nodes": ["TiltPipe", "FocusBandMask", "DepthMapBg", "DepthVariBlur", "MiniatureGrade", "TiltShiftFinalComp"]
+  }
+}

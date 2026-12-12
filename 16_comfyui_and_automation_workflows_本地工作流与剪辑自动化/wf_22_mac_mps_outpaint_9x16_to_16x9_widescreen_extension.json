@@ -1,0 +1,202 @@
+{
+  "last_node_id": 14,
+  "last_link_id": 18,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [40, 440],
+      "size": [340, 220],
+      "title": "加载 9:16 竖屏空镜原图",
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_01_日照金山云海流光空镜_9x16.png", "image"],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "ImageScale",
+      "pos": [430, 440],
+      "size": [250, 130],
+      "title": "等比缩至 608x1080 居中柱图",
+      "properties": {"Node name for S&R": "ImageScale"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 1}],
+      "widgets_values": ["lanczos", 608, 1080, "center"],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [2], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "ImagePadForOutpaint",
+      "pos": [720, 440],
+      "size": [280, 175],
+      "title": "左右各扩 656px -> 精确 1920x1080 (16:9)",
+      "properties": {"Node name for S&R": "ImagePadForOutpaint"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 2}],
+      "widgets_values": [656, 0, 656, 0, 64],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [3], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [4], "slot_index": 1}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 80],
+      "size": [360, 58],
+      "title": "Mac MPS 专用扩图：Flux.1-Fill-Dev GGUF Q8_0",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Flux/flux1-fill-dev-Q8_0.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [5], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "DifferentialDiffusion",
+      "pos": [440, 80],
+      "size": [250, 46],
+      "title": "边缘羽化梯度平滑过渡",
+      "properties": {"Node name for S&R": "DifferentialDiffusion"},
+      "inputs": [{"name": "model", "type": "MODEL", "link": 5}],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [6], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "DualCLIPLoader",
+      "pos": [40, 175],
+      "size": [360, 106],
+      "properties": {"Node name for S&R": "DualCLIPLoader"},
+      "widgets_values": ["clip_l.safetensors", "t5xxl_fp16.safetensors", "flux"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [7, 8], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "VAELoader",
+      "pos": [40, 315],
+      "size": [360, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["ae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [9, 16], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "CLIPTextEncode",
+      "pos": [440, 165],
+      "size": [430, 120],
+      "title": "宽银幕横向延展正向提示词",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 7}],
+      "widgets_values": ["Seamless 16:9 widescreen cinema continuation extending the snow-dusted alpine ridgeline, sunlit rolling clouds, and atmospheric valley horizon organically into the left and right wings with matched lens perspective, grain, and color temperature; strictly no people, no buildings, no text."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncode",
+      "pos": [440, 310],
+      "size": [430, 90],
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 8}],
+      "widgets_values": ["vertical seam, visible border, mirrored repetition, blurry edges, people, faces, text, watermark, logo, frame"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "FluxGuidance",
+      "pos": [910, 165],
+      "size": [220, 58],
+      "title": "Flux Fill 推荐高引导 (30.0)",
+      "properties": {"Node name for S&R": "FluxGuidance"},
+      "inputs": [{"name": "conditioning", "type": "CONDITIONING", "link": 10}],
+      "widgets_values": [30.0],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "InpaintModelConditioning",
+      "pos": [1170, 210],
+      "size": [290, 175],
+      "properties": {"Node name for S&R": "InpaintModelConditioning"},
+      "inputs": [
+        {"name": "positive", "type": "CONDITIONING", "link": 12},
+        {"name": "negative", "type": "CONDITIONING", "link": 11},
+        {"name": "vae", "type": "VAE", "link": 9},
+        {"name": "pixels", "type": "IMAGE", "link": 3},
+        {"name": "mask", "type": "MASK", "link": 4}
+      ],
+      "widgets_values": [false],
+      "outputs": [
+        {"name": "positive", "type": "CONDITIONING", "links": [13], "slot_index": 0},
+        {"name": "negative", "type": "CONDITIONING", "links": [14], "slot_index": 1},
+        {"name": "latent", "type": "LATENT", "links": [15], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 12,
+      "type": "KSampler",
+      "pos": [1510, 80],
+      "size": [320, 262],
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 6},
+        {"name": "positive", "type": "CONDITIONING", "link": 13},
+        {"name": "negative", "type": "CONDITIONING", "link": 14},
+        {"name": "latent_image", "type": "LATENT", "link": 15}
+      ],
+      "widgets_values": [22904188, "randomize", 24, 1.0, "euler", "simple", 1.0],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [17], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "VAEDecode",
+      "pos": [1870, 80],
+      "size": [210, 46],
+      "properties": {"Node name for S&R": "VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 17},
+        {"name": "vae", "type": "VAE", "link": 16}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [18], "slot_index": 0}]
+    },
+    {
+      "id": 14,
+      "type": "SaveImage",
+      "pos": [2120, 80],
+      "size": [310, 260],
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 18}],
+      "widgets_values": ["mac_mps_outpaint_9x16_to_16x9_widescreen"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "IMAGE"],
+    [2, 2, 0, 3, 0, "IMAGE"],
+    [3, 3, 0, 11, 3, "IMAGE"],
+    [4, 3, 1, 11, 4, "MASK"],
+    [5, 4, 0, 5, 0, "MODEL"],
+    [6, 5, 0, 12, 0, "MODEL"],
+    [7, 6, 0, 8, 0, "CLIP"],
+    [8, 6, 0, 9, 0, "CLIP"],
+    [9, 7, 0, 11, 2, "VAE"],
+    [10, 8, 0, 10, 0, "CONDITIONING"],
+    [11, 9, 0, 11, 1, "CONDITIONING"],
+    [12, 10, 0, 11, 0, "CONDITIONING"],
+    [13, 11, 0, 12, 1, "CONDITIONING"],
+    [14, 11, 1, 12, 2, "CONDITIONING"],
+    [15, 11, 2, 12, 3, "LATENT"],
+    [16, 7, 0, 13, 1, "VAE"],
+    [17, 12, 0, 13, 0, "LATENT"],
+    [18, 13, 0, 14, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_22 Mac Apple Silicon (MPS) Flux.1-Fill 竖屏 9:16 无缝横扩 16:9 宽银幕工作流",
+      "bounding": [20, 20, 2430, 660],
+      "color": "#3d405b"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Scales a 9:16 vertical empty plate to 608x1080 and symmetrically pads 656px left/right (feathering=64) to exact 1920x1080 using Flux.1-Fill-Dev GGUF Q8_0 + DifferentialDiffusion on MPS."
+  },
+  "version": 0.4
+}

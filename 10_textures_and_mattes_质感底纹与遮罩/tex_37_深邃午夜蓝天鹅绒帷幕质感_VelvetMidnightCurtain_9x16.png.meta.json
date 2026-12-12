@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat10_tex_37_velvetmidnightcurtain_9x16_png_6002",
+  "file_name": "tex_37_深邃午夜蓝天鹅绒帷幕质感_VelvetMidnightCurtain_9x16.png",
+  "relative_path": "10_textures_and_mattes_质感底纹与遮罩/tex_37_深邃午夜蓝天鹅绒帷幕质感_VelvetMidnightCurtain_9x16.png",
+  "category": "10_textures_and_mattes",
+  "subcategory": "material_backdrop_texture",
+  "asset_type": "image_texture",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1080x1920（9:16）高清 PNG「深邃午夜蓝天鹅绒帷幕质感」，推荐合成模式 direct_track，实测平均亮度 0.10，主色调 #081828, #182848, #283878。",
+  "summary_en": "1080x1920 (9:16) PNG texture/matte (Velvet Midnight Curtain); recommended compositing mode: direct_track, measured mean luma 0.10.",
+  "ai_director_notes_zh": "分辨率 1080x1920（9:16），无透明通道（RGB），需通过 direct_track 通道混合接入时间线；无缝或静帧循环均可直接 `-loop 1` 延展至任意时长。",
+  "when_to_use_zh": "直接作为底层高端质感背景板铺设于标题、产品抠像或文字动画下方呈现「深邃午夜蓝天鹅绒帷幕质感」。",
+  "avoid_when_zh": "若前景文字颜色与主色相近（实测主色 #081828, #182848），务必增加文字对比描边或暗场衬底。",
+  "avoid_tags": ["avoid_landscape_stretch"],
+  "narrative_role": "surface_backdrop",
+  "mood_tags": ["质感肌理"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -loop 1 -t 6 -i '10_textures_and_mattes_质感底纹与遮罩/tex_37_深邃午夜蓝天鹅绒帷幕质感_VelvetMidnightCurtain_9x16.png' -vf \"scale=1080:1920,format=yuv420p\" -r 30 -c:v libx264 -pix_fmt yuv420p backdrop_6s.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1911090,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGB",
+    "has_alpha": false,
+    "dominant_hex_colors": ["#081828", "#182848", "#283878", "#384898"],
+    "mean_luma": 0.1035
+  }
+}

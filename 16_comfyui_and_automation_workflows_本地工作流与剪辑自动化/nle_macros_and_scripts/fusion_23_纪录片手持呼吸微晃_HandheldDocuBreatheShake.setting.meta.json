@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_23_handhelddocubreatheshake",
+  "file_name": "fusion_23_纪录片手持呼吸微晃_HandheldDocuBreatheShake.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_23_纪录片手持呼吸微晃_HandheldDocuBreatheShake.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 节点宏 `HandheldDocuBreatheShake`（「纪录片手持呼吸微晃」）：内置双频正弦肩扛呼吸位移与 ±0.6° 轻微滚转表达式、1.08x 镜像边缘过扫防穿帮与 180° 光学运动模糊。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'HandheldDocuBreatheShake' synthesizing organic shoulder-rig breathing drift, micro-roll, mirror-edge overscan protection (1.08x), and 180-degree optical motion blur.",
+  "ai_director_notes_zh": "与 32_ 运镜曲线库理念同源，适合直接拖到静态 AI 空镜或死板三脚架视频上瞬间赋予真实摄影师呼吸临场感，支持任意帧率与时长。",
+  "when_to_use_zh": "给静态空镜、AI 图生视频稳定镜头或纪录片/悬疑对话场景增加克制的有机手持临场感时使用。",
+  "avoid_when_zh": "画面四周紧贴屏幕边缘的文字 UI 层不建议放在本宏上游，应在手持宏之后再叠加字幕与包装。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自然临场", "克制手持", "有机运镜", "真实纪录"],
+  "scene_tags": [
+    "纪录片空镜",
+    "伪纪录镜头",
+    "静态图活化",
+    "肩扛摄影",
+    "手持呼吸",
+    "微晃运镜",
+    "纪录片镜头",
+    "肩扛感",
+    "防黑边过扫",
+    "达芬奇宏",
+    "handheld shake",
+    "camera breathe",
+    "documentary motion",
+    "overscan mirror",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["纪录片", "AI短剧", "悬疑纪实", "Vlog"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_23_纪录片手持呼吸微晃_HandheldDocuBreatheShake.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'HandheldDocuBreatheShake'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2533,
+    "line_count": 62,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "HandheldDocuBreatheShake",
+    "exposed_parameters": ["Overscan Protection Zoom", "Edge Protection (3=Mirror)", "Enable Optical Motion Blur", "Shutter Angle (Deg)", "Handheld Rig Strength"],
+    "internal_nodes": ["DocuPipe", "OverscanBreatheXform", "MicroLensStabilizeSoften", "DocuBlendOut"]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat25_ffpreset_23",
+  "file_name": "ffpreset_23_cyber_rgb_channel_split_glitch.sh",
+  "relative_path": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_23_cyber_rgb_channel_split_glitch.sh",
+  "category": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+  "subcategory": "ffmpeg_filter_recipe_sh",
+  "asset_type": "shell_recipe",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "可执行 FFmpeg 滤镜管线脚本「赛博RGB通道分离故障特效」（ffpreset_23_cyber_rgb_channel_split_glitch.sh）：基于 rgbashift 水平/垂直通道偏移叠加青洋红霓虹泛光、锐化边缘与数字雪花噪点，一键生成赛博故障质感。 用法：`./ffpreset_23_cyber_rgb_channel_split_glitch.sh <input.mp4> <output.mp4>`。",
+  "summary_en": "Executable FFmpeg filter-pipeline script 'Cyber RGB Channel-Split Glitch' (ffpreset_23_cyber_rgb_channel_split_glitch.sh): Cyberpunk RGB prism divergence using rgbashift horizontal/vertical offsets, subtle neon screen glow, unsharp edges, and digital noise. Usage: ./ffpreset_23_cyber_rgb_channel_split_glitch.sh <input.mp4> <output.mp4>.",
+  "ai_director_notes_zh": "纯内置 FFmpeg 9.0.1 滤镜链（scale, format, rgbashift, split, curves, gblur, colorbalance, blend, eq, unsharp, noise），零 libass/frei0r 外部依赖；支持环境变量覆写（FFMPEG_BIN, SHIFT_PX, VSHIFT_PX, NOISE_STR, CRF），自动输出严格 BT.709 TV yuv420p H.264 High +faststart 成片。",
+  "when_to_use_zh": "在 CLI 批量处理、AI 自动剪辑或后期母带流水线中一键执行「赛博RGB通道分离故障特效」时直接调用。",
+  "avoid_when_zh": "执行前确保 `/opt/homebrew/bin/ffmpeg` 可用（或通过 `FFMPEG_BIN` 覆写），切勿将输入与输出指向同一路径以免覆写源文件。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "cli_finishing_pipeline",
+  "mood_tags": ["赛博朋克", "电子故障", "命令行滤镜", "高能冲击"],
+  "scene_tags": ["科技转场", "故障警告", "电子MV", "RGB分离", "赛博故障", "通道错位", "霓虹", "rgb-split", "rgbashift", "cyber-glitch", "chromatic"],
+  "genre_fit": ["赛博短片", "踩点混剪", "科技包装"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "cli_filter_chain",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "bash '25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库/ffpreset_23_cyber_rgb_channel_split_glitch.sh' input.mp4 output.mp4  # ./ffpreset_23_cyber_rgb_channel_split_glitch.sh <input.mp4> <output.mp4>"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1910,
+    "line_count": 43,
+    "description": "Cyber RGB Channel-Split Glitch (赛博RGB通道分离故障特效)",
+    "cli_usage": "./ffpreset_23_cyber_rgb_channel_split_glitch.sh <input.mp4> <output.mp4>",
+    "env_overrides": ["FFMPEG_BIN", "SHIFT_PX", "VSHIFT_PX", "NOISE_STR", "CRF"],
+    "ffmpeg_filters": ["scale", "format", "rgbashift", "split", "curves", "gblur", "colorbalance", "blend", "eq", "unsharp", "noise"],
+    "output_color_standard": "H.264 High yuv420p BT.709 TV +faststart"
+  }
+}

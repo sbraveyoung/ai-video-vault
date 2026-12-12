@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 75 · BPM 卡点网格与节拍器设计台 · Beat Grid Builder</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0e16;color:#ecf2fa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#131928;border-bottom:1px solid #24314a;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#fbbf24}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{background:#1b2438;color:#ecf2fa;border:1px solid #32415f;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#fbbf24;background:#26334e}
+button.primary{background:#d97706;border-color:#fbbf24;color:#fff;font-weight:600}
+button.tap{background:#be123c;border-color:#fb7185;color:#fff;font-weight:700}
+main{display:grid;grid-template-columns:290px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #24314a;background:#0e1421;overflow:auto}
+.stage{padding:14px;display:flex;flex-direction:column;gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:9px}
+canvas{width:100%;background:#060911;border:1px solid #26344d;border-radius:8px;cursor:pointer}
+pre{background:#070b12;border:1px solid #223049;border-radius:6px;padding:10px;font-size:11px;color:#fde68a;max-height:220px;overflow:auto}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#cbd5e1;font-family:monospace}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 75 · BPM 卡点节拍网格 & WebAudio 节拍器 (31_ beatgrid_*.json)</h1>
+  <div class="bar">
+    <button id="btnTap" class="tap">🥁 敲击测速 TAP (Space)</button>
+    <button id="btnMetro">▶ 播放节拍器</button>
+    <button id="pHook">128BPM 黄金钩子</button>
+    <button id="pTrap">140BPM 极速卡点</button>
+    <button id="pDoc">96BPM 纪录舒缓</button>
+    <button id="btnPng">导出网格 PNG</button>
+    <button id="btnExport" class="primary">导出 beatgrid.json</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>Grid ID<input id="gridId" value="beatgrid_custom_128bpm"></label>
+    <label>BPM (<span id="bpmVal">128</span>)<input id="bpm" type="range" min="60" max="180" value="128"></label>
+    <label>拍号 Time Signature
+      <select id="sig"><option value="4/4">4/4</option><option value="3/4">3/4</option></select>
+    </label>
+    <label>小节数 Bars (<span id="barVal">8</span>)<input id="bars" type="range" min="2" max="16" value="8"></label>
+    <label>画幅 Profile
+      <select id="profile">
+        <option value="douyin_9x16">douyin_9x16 (1080×1920)</option>
+        <option value="wechat_mid_16x9">wechat_mid_16x9 (1920×1080)</option>
+      </select>
+    </label>
+    <label>节拍器音量 (<span id="volVal">0.55</span>)<input id="vol" type="range" min="0" max="1" step="0.05" value="0.55"></label>
+    <div style="font-size:11px;color:#94a3b8;line-height:1.6;margin-top:8px">
+      点击右侧节拍格可添加/移除切点，右键切换能量层级 (hook / build / drop / rapid_burst / climax)。
+    </div>
+  </aside>
+  <section class="stage">
+    <div class="stats" id="statsBar"></div>
+    <canvas id="gridCanvas" width="960" height="270"></canvas>
+    <pre id="jsonPreview"></pre>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const ENERGIES = ["hook", "build", "drop", "rapid_burst", "climax", "breather"];
+const E_COLORS = { hook: "#38bdf8", build: "#2dd4bf", drop: "#f43f5e", rapid_burst: "#f59e0b", climax: "#c084fc", breather: "#64748b" };
+const HINTS = { hook: "zoom_in", build: "pan_right", drop: "punch_cut", rapid_burst: "whip_pan", climax: "zoom_out", breather: "static_hero" };
+
+let cutBeats = new Map([[0, "hook"], [4, "build"], [8, "drop"], [10, "rapid_burst"], [12, "rapid_burst"], [13, "rapid_burst"], [14, "climax"], [16, "breather"], [20, "hook"], [24, "build"], [28, "drop"], [30, "climax"]]);
+let playing = false, startAudioT = 0, curBeat = -1, audioCtx = null, tapTimes = [], rafId = 0;
+
+function cfg() {
+  const bpm = Number($("bpm").value);
+  const bpb = $("sig").value === "3/4" ? 3 : 4;
+  const bars = Number($("bars").value);
+  const totalBeats = bars * bpb;
+  const spb = 60 / bpm;
+  return { bpm, bpb, bars, totalBeats, spb, totalSec: totalBeats * spb, prof: $("profile").value };
+}
+
+function playClick(accent, isCut) {
+  const v = Number($("vol").value);
+  if (v <= 0) return;
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = isCut ? "triangle" : "sine";
+  osc.frequency.setValueAtTime(isCut ? 1280 : (accent ? 920 : 620), now);
+  osc.frequency.exponentialRampToValueAtTime(180, now + 0.055);
+  g.gain.setValueAtTime(v * (isCut ? 0.85 : accent ? 0.6 : 0.32), now);
+  g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+  osc.connect(g); g.connect(audioCtx.destination);
+  osc.start(now); osc.stop(now + 0.065);
+}
+
+function buildBeatgridJson() {
+  const c = cfg();
+  const sorted = [...cutBeats.keys()].filter((b) => b >= 0 && b < c.totalBeats).sort((a, b) => a - b);
+  if (!sorted.includes(0)) sorted.unshift(0);
+  const is916 = c.prof.includes("9x16");
+  const cuts = sorted.map((beat, idx) => {
+    const nextBeat = idx + 1 < sorted.length ? sorted[idx + 1] : c.totalBeats;
+    const durBeats = Math.max(0.5, nextBeat - beat);
+    const tSec = beat * c.spb;
+    const energy = cutBeats.get(beat) || "build";
+    return {
+      cut_index: idx,
+      bar: Math.floor(beat / c.bpb) + 1,
+      beat_in_bar: Number(((beat % c.bpb) + 1).toFixed(2)),
+      cumulative_beat: beat,
+      time_sec: Number(tSec.toFixed(4)),
+      frame_30fps: Math.round(tSec * 30),
+      frame_60fps: Math.round(tSec * 60),
+      shot_duration_sec: Number((durBeats * c.spb).toFixed(4)),
+      shot_duration_beats: durBeats,
+      shot_energy: energy,
+      camera_motion_hint: HINTS[energy] || "zoom_in",
+      transition_asset: idx === 0 ? null : { path: "03_transitions_视频转场/trans_86_光晕色散推进闪白_ChromaticHaloPush_9x16_60fps.mp4", mode: "screen_blend", visual_cut_peak_sec: 0.5, overlay_start_sec: Number(Math.max(0, tSec - 0.5).toFixed(4)), duration_sec: 1.0 },
+      sfx_asset: idx === 0 ? null : { path: "02_audio_音频素材/sfx_高频音效/sfx_02_快速挥动转场_FastWhoosh.wav", sync_peak_sec: 0.48, trigger_start_sec: Number(Math.max(0, tSec - 0.48).toFixed(4)), gain_db: -10.0 }
+    };
+  });
+  return {
+    schema_version: "1.0",
+    grid_id: ($("gridId").value.trim() || "beatgrid_custom").replace(/[^a-zA-Z0-9_-]/g, "_"),
+    title_zh: `自定义卡点节拍网格 (${c.bpm} BPM · ${c.totalSec.toFixed(1)}s)`,
+    title_en: `Custom Beat-Sync Grid (${c.bpm} BPM, ${c.totalSec.toFixed(1)}s)`,
+    platform_profile: c.prof,
+    aspect_ratio: is916 ? "9:16" : "16:9",
+    canvas: { width: is916 ? 1080 : 1920, height: is916 ? 1920 : 1080 },
+    bpm: c.bpm,
+    time_signature: $("sig").value,
+    sec_per_beat: Number(c.spb.toFixed(5)),
+    sec_per_bar: Number((c.spb * c.bpb).toFixed(5)),
+    target_duration_sec: Number(c.totalSec.toFixed(2)),
+    actual_grid_duration_sec: Number(c.totalSec.toFixed(2)),
+    pacing_curve: "custom_interactive",
+    contains_people: false,
+    contains_vocals: false,
+    cuts
+  };
+}
+
+function drawGrid(activeBeat) {
+  const c = cfg(), cv = $("gridCanvas"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+  ctx.fillStyle = "#060911"; ctx.fillRect(0, 0, W, H);
+  const pad = 20, gw = W - pad * 2, cellW = gw / c.totalBeats;
+  for (let b = 0; b < c.totalBeats; b++) {
+    const x = pad + b * cellW;
+    const isBar = b % c.bpb === 0;
+    ctx.fillStyle = b === activeBeat ? "rgba(251,191,36,0.28)" : (isBar ? "#131c2e" : "#0c1322");
+    ctx.fillRect(x + 1, 44, cellW - 2, H - 84);
+    ctx.strokeStyle = isBar ? "#334155" : "#1e293b";
+    ctx.strokeRect(x + 1, 44, cellW - 2, H - 84);
+    if (isBar) {
+      ctx.fillStyle = "#94a3b8"; ctx.font = "11px monospace";
+      ctx.fillText(`Bar ${b / c.bpb + 1}`, x + 3, 34);
+    }
+    if (cutBeats.has(b)) {
+      const en = cutBeats.get(b);
+      ctx.fillStyle = E_COLORS[en] || "#38bdf8";
+      ctx.fillRect(x + 3, 52, Math.max(6, cellW - 6), H - 100);
+      ctx.fillStyle = "#080c14"; ctx.font = "bold 10px monospace";
+      ctx.fillText(en.slice(0, 4).toUpperCase(), x + 5, 72);
+    }
+  }
+  const obj = buildBeatgridJson();
+  $("statsBar").textContent = `BPM: ${c.bpm} | 1 Beat: ${(c.spb * 1000).toFixed(1)}ms | Total: ${c.totalSec.toFixed(2)}s | Cuts: ${obj.cuts.length} | Avg Shot: ${(c.totalSec / obj.cuts.length).toFixed(2)}s`;
+  $("jsonPreview").textContent = JSON.stringify(obj, null, 2);
+}
+
+function tick() {
+  const c = cfg();
+  if (playing && audioCtx) {
+    const elapsed = (audioCtx.currentTime - startAudioT) % c.totalSec;
+    const b = Math.floor(elapsed / c.spb);
+    if (b !== curBeat) { curBeat = b; playClick(b % c.bpb === 0, cutBeats.has(b)); }
+    drawGrid(b);
+    rafId = requestAnimationFrame(tick);
+  }
+}
+
+$("gridCanvas").addEventListener("click", (e) => {
+  const c = cfg(), r = $("gridCanvas").getBoundingClientRect();
+  const x = (e.clientX - r.left) * ($("gridCanvas").width / r.width);
+  const b = Math.floor((x - 20) / (($("gridCanvas").width - 40) / c.totalBeats));
+  if (b < 0 || b >= c.totalBeats) return;
+  if (b === 0) return;
+  if (cutBeats.has(b)) cutBeats.delete(b); else cutBeats.set(b, "drop");
+  drawGrid(curBeat);
+});
+$("gridCanvas").addEventListener("contextmenu", (e) => {
+  e.preventDefault();
+  const c = cfg(), r = $("gridCanvas").getBoundingClientRect();
+  const x = (e.clientX - r.left) * ($("gridCanvas").width / r.width);
+  const b = Math.floor((x - 20) / (($("gridCanvas").width - 40) / c.totalBeats));
+  if (b < 0 || b >= c.totalBeats) return;
+  const next = ENERGIES[(ENERGIES.indexOf(cutBeats.get(b)) + 1) % ENERGIES.length];
+  cutBeats.set(b, next);
+  drawGrid(curBeat);
+});
+
+function tapTempo() {
+  const now = performance.now();
+  tapTimes = tapTimes.filter((t) => now - t < 2600);
+  tapTimes.push(now);
+  playClick(true, true);
+  if (tapTimes.length >= 2) {
+    let sum = 0;
+    for (let i = 1; i < tapTimes.length; i++) sum += tapTimes[i] - tapTimes[i - 1];
+    const bpm = Math.max(60, Math.min(180, Math.round(60000 / (sum / (tapTimes.length - 1)))));
+    $("bpm").value = bpm; $("bpmVal").textContent = bpm; drawGrid(curBeat);
+  }
+}
+$("btnTap").onclick = tapTempo;
+window.addEventListener("keydown", (e) => { if (e.code === "Space" && e.target.tagName !== "INPUT") { e.preventDefault(); tapTempo(); } });
+
+$("btnMetro").onclick = () => {
+  playing = !playing;
+  $("btnMetro").textContent = playing ? "⏹ 停止节拍器" : "▶ 播放节拍器";
+  if (playing) {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    startAudioT = audioCtx.currentTime; curBeat = -1; tick();
+  } else { cancelAnimationFrame(rafId); curBeat = -1; drawGrid(-1); }
+};
+$("pHook").onclick = () => { $("bpm").value = 128; $("bars").value = 8; cutBeats = new Map([[0,"hook"],[4,"build"],[8,"drop"],[10,"rapid_burst"],[12,"rapid_burst"],[14,"climax"],[16,"breather"],[20,"hook"],[24,"drop"],[28,"climax"]]); sync(); };
+$("pTrap").onclick = () => { $("bpm").value = 140; $("bars").value = 8; cutBeats = new Map([0,2,4,6,8,9,10,11,12,14,16,18,20,22,24,26,28,30].map((b,i)=>[b,ENERGIES[i%5]])); sync(); };
+$("pDoc").onclick = () => { $("bpm").value = 96; $("bars").value = 8; cutBeats = new Map([[0,"breather"],[8,"build"],[16,"hook"],[24,"climax"]]); sync(); };
+function sync() { $("bpmVal").textContent = $("bpm").value; $("barVal").textContent = $("bars").value; $("volVal").textContent = $("vol").value; drawGrid(curBeat); }
+["bpm","bars","sig","profile","vol","gridId"].forEach((id) => $(id).addEventListener("input", sync));
+$("btnPng").onclick = () => { const a = document.createElement("a"); a.href = $("gridCanvas").toDataURL("image/png"); a.download = ($("gridId").value || "beatgrid") + ".png"; a.click(); };
+$("btnExport").onclick = () => {
+  const data = buildBeatgridJson();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" }));
+  a.download = data.grid_id + ".json"; a.click();
+};
+sync();
+</script>
+</body>
+</html>

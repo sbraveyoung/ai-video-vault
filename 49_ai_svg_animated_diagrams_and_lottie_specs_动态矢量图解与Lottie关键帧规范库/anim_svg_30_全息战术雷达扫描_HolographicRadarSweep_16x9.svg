@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Polar Holographic Tactical Radar Sweep and Pings (16x9): cyan holographic scope with synced contact list</title>
+  <defs>
+    <radialGradient id="sc"><stop offset="0" stop-color="#082F49" stop-opacity="0.85"/><stop offset="1" stop-color="#020617" stop-opacity="0.95"/></radialGradient>
+    <linearGradient id="sw" x1="1" y1="0" x2="0.5" y2="-0.7"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.65"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></linearGradient>
+    <pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="2" fill="#22D3EE" fill-opacity="0.07"/></pattern>
+    <filter id="h" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <path id="dia" d="M0 -14 L14 0 L0 14 L-14 0 Z"/>
+  </defs>
+
+  <g transform="translate(620 540)">
+    <circle r="380" fill="url(#sc)" stroke="#22D3EE" stroke-width="4"/>
+    <circle r="380" fill="url(#scan)"/>
+    <g fill="none" stroke="#0E7490" stroke-width="2">
+      <circle r="95"/><circle r="190"/><circle r="285"/>
+      <path d="M-380 0H380M0 -380V380"/>
+    </g>
+    <g>
+      <circle r="410" fill="none" stroke="#67E8F9" stroke-width="3" stroke-dasharray="40 24 6 24"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/>
+    </g>
+    <circle r="430" fill="none" stroke="#155E75" stroke-width="12" stroke-dasharray="1.5 13.5"/>
+
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="-90" to="270" dur="5s" repeatCount="indefinite"/>
+      <path d="M0 0 L380 0 A380 380 0 0 0 268.7 -268.7 Z" fill="url(#sw)"/>
+      <path d="M0 0 H380" stroke="#ECFEFF" stroke-width="4" filter="url(#h)"/>
+    </g>
+
+    <g filter="url(#h)" fill="#67E8F9">
+      <use href="#dia" x="216" y="-125" opacity="0"><animate attributeName="opacity" values="1;0.25;0" keyTimes="0;0.6;1" dur="5s" begin="0.83s" repeatCount="indefinite"/></use>
+      <use href="#dia" x="150" y="260" opacity="0" fill="#F87171"><animate attributeName="opacity" values="1;0.25;0" keyTimes="0;0.6;1" dur="5s" begin="2.08s" repeatCount="indefinite"/></use>
+      <use href="#dia" x="-197" y="35" opacity="0"><animate attributeName="opacity" values="1;0.25;0" keyTimes="0;0.6;1" dur="5s" begin="3.61s" repeatCount="indefinite"/></use>
+      <use href="#dia" x="-253" y="-212" opacity="0" fill="#FDE047"><animate attributeName="opacity" values="1;0.25;0" keyTimes="0;0.6;1" dur="5s" begin="4.31s" repeatCount="indefinite"/></use>
+    </g>
+    <g fill="none" stroke-width="3">
+      <circle cx="150" cy="260" r="14" stroke="#F87171" opacity="0"><animate attributeName="r" values="14;70" dur="1.4s" begin="2.08s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.4s" begin="2.08s" repeatCount="indefinite"/></circle>
+      <circle cx="216" cy="-125" r="14" stroke="#67E8F9" opacity="0"><animate attributeName="r" values="14;60" dur="1.4s" begin="0.83s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.4s" begin="0.83s" repeatCount="indefinite"/></circle>
+    </g>
+    <path d="M150 260 L240 330" stroke="#F87171" stroke-width="2" stroke-dasharray="4 6" opacity="0.7"/>
+    <circle r="9" fill="#ECFEFF"/>
+  </g>
+
+  <g transform="translate(1180 170)">
+    <rect width="600" height="740" rx="28" fill="#020617" fill-opacity="0.82" stroke="#0E7490" stroke-width="3"/>
+    <rect x="30" y="30" width="540" height="36" rx="10" fill="#0E7490" fill-opacity="0.5"/>
+    <rect x="50" y="42" width="160" height="12" rx="6" fill="#67E8F9"/>
+    <g>
+      <rect x="30" y="100" width="540" height="110" rx="16" fill="#082F49" stroke="#22D3EE" stroke-width="2"/>
+      <rect x="30" y="100" width="540" height="110" rx="16" fill="#22D3EE" opacity="0"><animate attributeName="opacity" values="0.35;0" dur="1.2s" begin="0.83s;row1.end+3.8s" id="row1"/></rect>
+      <use href="#dia" x="80" y="155" fill="#67E8F9"/><rect x="120" y="130" width="220" height="18" rx="9" fill="#A5F3FC"/><rect x="120" y="164" width="320" height="12" rx="6" fill="#164E63"/>
+    </g>
+    <g>
+      <rect x="30" y="240" width="540" height="110" rx="16" fill="#2A0A0A" stroke="#F87171" stroke-width="2"/>
+      <rect x="30" y="240" width="540" height="110" rx="16" fill="#F87171" opacity="0"><animate attributeName="opacity" values="0.4;0" dur="1.2s" begin="2.08s;row2.end+3.8s" id="row2"/></rect>
+      <use href="#dia" x="80" y="295" fill="#F87171"/><rect x="120" y="270" width="260" height="18" rx="9" fill="#FECACA"/><rect x="120" y="304" width="300" height="12" rx="6" fill="#7F1D1D"/>
+      <circle cx="530" cy="295" r="10" fill="#F87171"><animate attributeName="opacity" values="1;0.2;1" dur="0.6s" repeatCount="indefinite"/></circle>
+    </g>
+    <g>
+      <rect x="30" y="380" width="540" height="110" rx="16" fill="#082F49" stroke="#22D3EE" stroke-width="2"/>
+      <rect x="30" y="380" width="540" height="110" rx="16" fill="#22D3EE" opacity="0"><animate attributeName="opacity" values="0.35;0" dur="1.2s" begin="3.61s;row3.end+3.8s" id="row3"/></rect>
+      <use href="#dia" x="80" y="435" fill="#67E8F9"/><rect x="120" y="410" width="180" height="18" rx="9" fill="#A5F3FC"/><rect x="120" y="444" width="340" height="12" rx="6" fill="#164E63"/>
+    </g>
+    <g>
+      <rect x="30" y="520" width="540" height="110" rx="16" fill="#1F1A05" stroke="#FDE047" stroke-width="2"/>
+      <rect x="30" y="520" width="540" height="110" rx="16" fill="#FDE047" opacity="0"><animate attributeName="opacity" values="0.35;0" dur="1.2s" begin="4.31s;row4.end+3.8s" id="row4"/></rect>
+      <use href="#dia" x="80" y="575" fill="#FDE047"/><rect x="120" y="550" width="240" height="18" rx="9" fill="#FEF08A"/><rect x="120" y="584" width="280" height="12" rx="6" fill="#713F12"/>
+    </g>
+    <rect x="30" y="670" width="540" height="12" rx="6" fill="#164E63"/>
+    <rect x="30" y="670" width="0" height="12" rx="6" fill="#22D3EE"><animate attributeName="width" values="0;540" dur="5s" repeatCount="indefinite"/></rect>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_50_json",
+  "file_name": "preset_50_小红书极简杂志留白_3x4.json",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_50_小红书极简杂志留白_3x4.json",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_spec_json",
+  "asset_type": "preset_json",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "JSON 结构化动态字幕样式规范「小红书极简杂志留白字幕（3:4 图文视频）」（slug: xhs_minimal_editorial_whitespace_3x4），含字体、色值、3:4 安全边距、动效标签与推荐题材，供 AI 剪辑引擎程序化读取。",
+  "summary_en": "Structured JSON kinetic subtitle style spec 'xhs_minimal_editorial_whitespace_3x4' (Xiaohongshu Minimal Editorial Whitespace Subtitle 3:4) with safe margins, animation tags, color hex, and recommended genres.",
+  "ai_director_notes_zh": "与同名前缀 preset_50_小红书极简杂志留白_3x4.ass 1:1 配套，供 AI Agent 与 Python CLI 读取 3:4 极简杂志字幕设计 Token 与安全区参数。",
+  "when_to_use_zh": "适配小红书 3:4 极简美学、建筑空间、器物静物与杂志画册风图文视频，在高亮浅色或留白底图上呈现精致克制的编辑部排版质感。",
+  "avoid_when_zh": "JSON 为参数规范文件，不可直接作为字幕流输入 FFmpeg，请搭配同名 .ass 文件或转译脚本使用。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["极简留白", "杂志画册", "克制高级", "衬线美学"],
+  "scene_tags": ["样式规范", "小红书3:4", "极简杂志", "xhs_minimal_editorial_whitespace_3x4"],
+  "genre_fit": ["极简美学", "杂志排版", "建筑空间", "文艺静物"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_preset_spec",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "python3 16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/srt_to_ass_kinetic_upgrader.py --srt input.srt --preset '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_50_小红书极简杂志留白_3x4.json' --output styled.ass"
+  },
+  "measured_tech": {
+    "file_size_bytes": 1854,
+    "width": 1080,
+    "height": 1440,
+    "aspect_ratio": "3:4",
+    "top_level_keys": [
+      "preset_id",
+      "slug",
+      "title",
+      "title_en",
+      "resolution",
+      "aspect_ratio",
+      "typography",
+      "colors",
+      "layout",
+      "animation_tags",
+      "kinetic_ass_override",
+      "recommended_genres",
+      "companion_files",
+      "usage_zh",
+      "usage_en"
+    ],
+    "title": "小红书极简杂志留白字幕（3:4 图文视频）",
+    "preset_id": "preset_50",
+    "slug": "xhs_minimal_editorial_whitespace_3x4",
+    "resolution": {
+      "width": 1080,
+      "height": 1440
+    },
+    "typography": {
+      "font_primary": "Songti SC",
+      "font_fallbacks": ["STHeiti Medium", "Hiragino Sans GB"],
+      "font_size_px": 50,
+      "sub_font_size_px": 30,
+      "accent_font_size_px": 56,
+      "bold": false,
+      "letter_spacing_px": 6
+    },
+    "colors": {
+      "primary_hex": "#1E2024",
+      "secondary_hex": "#8F5E38",
+      "outline_hex": "#F7F4EEEB",
+      "shadow_hex": "#181A1E87"
+    },
+    "recommended_genres": ["极简美学", "杂志排版", "建筑空间", "文艺静物"]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_22_xianxia_daynight_chapter",
+  "title_zh": "竖屏仙侠云海昼夜转章与水墨印章（9:16）",
+  "title_en": "Vertical Xianxia Day-to-Night Ink Chapter Story (9:16)",
+  "genre": "guofeng_xianxia_9x16",
+  "description_zh": "30_古风朱印水墨转章开场+18_仙侠云海白昼至幽蓝星穹同机位演变+23_摇曳竹枝虚化与木雕窗棂+20_竖屏柔边暗角遮幅+30_仙侠玉光定版+28_仙侠人声槽混音+31_炽焰旋涡同步转场。",
+  "description_en": "Ink-seal chapter bumper (30_), matched Xianxia day-to-starlit cloud-peak pair (18_), swaying bamboo bokeh & lattice overlays (23_), soft vignette matte (20_), Xianxia cloud outro (30_), voice-pocket score (28_), and AV transition (31_).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_89_翡翠碧玉武侠国风影调_EmeraldJadeWuxia.cube",
+    "intensity": 0.58
+  },
+  "shots": [
+    {
+      "id": "chap",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_05_古风朱印水墨转章卡_InkSealChapterWipe_9x16_4.5s.mp4",
+      "duration": 3.2,
+      "transition_out": {
+        "type": "luma_matte",
+        "path": "03_transitions_视频转场/trans_41_水墨笔触横扫显影遮罩_InkBrushReveal_LumaMatte_9x16_60fps.mp4",
+        "duration": 1.1
+      }
+    },
+    {
+      "id": "day",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_08a_仙侠云海白昼晴峰_9x16.png",
+      "duration": 4.2,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 1.1
+      }
+    },
+    {
+      "id": "night",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_08b_同机位仙侠幽蓝月夜星穹_9x16.png",
+      "duration": 4.5,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_08_炽焰星火旋涡爆发套件_EmberVortexBurst_9x16_60fps.mp4",
+        "micro_xfade": 0.12,
+        "use_audio": true,
+        "audio_gain_db": -8.5
+      }
+    },
+    {
+      "id": "end",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_06_仙侠玉光流云章节卡_XianxiaCloudChapter_9x16_3.8s.mp4",
+      "duration": 3.5
+    }
+  ],
+  "overlays": [
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_01_微风摇曳虚化竹枝前景_SwayingBambooBokeh_9x16_4s.webm",
+      "mode": "alpha_over",
+      "start": 2.4,
+      "end": 6.4,
+      "opacity": 0.78,
+      "loop": true
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_15_古风木雕冰裂花窗前景_CarvedWoodLattice_9x16.png",
+      "mode": "alpha_over",
+      "start": 6.2,
+      "end": 10.6,
+      "opacity": 0.55
+    },
+    {
+      "path": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_24_竖屏光学柔边暗角渐变遮幅_VertSoftVignette_1080x1920.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 14.3,
+      "opacity": 0.85
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_05_仙侠云境御剑人声槽混音_XianxiaCloudRealmVoiceBed_60s.wav",
+      "trim_start": 2.0,
+      "gain_db": -4.0,
+      "duck_windows": [
+        {
+          "start": 3.0,
+          "end": 6.0,
+          "duck_db": -3.5
+        },
+        {
+          "start": 7.0,
+          "end": 10.0,
+          "duck_db": -3.5
+        }
+      ]
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_09_竹林沙沙微风吹叶_10s.wav",
+      "gain_db": -24.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_36_古风铜锣古筝扫弦_AncientGongGuzheng_4.5s.wav",
+        "at": 0.5,
+        "align_peak": true,
+        "gain_db": -10.0
+      },
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_104_玉玺印章盖章重落_InkStampThud.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -9.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+    "lines": [
+      {
+        "start": 0.6,
+        "end": 2.8,
+        "style": "Main",
+        "text": "卷一 · 仙山云海"
+      },
+      {
+        "start": 6.8,
+        "end": 10.2,
+        "style": "Main",
+        "text": "暮色倾城 · 星河入梦"
+      }
+    ]
+  }
+}

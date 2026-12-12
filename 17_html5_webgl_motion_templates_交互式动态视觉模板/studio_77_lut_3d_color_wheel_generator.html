@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 77 · 3D LUT 调色色轮与 .cube 生成器 · 33³ LUT Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0d14;color:#e6eef8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#121826;border-bottom:1px solid #26334a;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#2dd4bf}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input{background:#1a2335;color:#e6eef8;border:1px solid #30415d;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#2dd4bf}
+button.primary{background:#0f766e;border-color:#2dd4bf;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:320px 1fr;flex:1}
+.side{padding:12px;border-right:1px solid #26334a;background:#0e1420;overflow:auto}
+.stage{padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.grp{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #1e293b}
+.grp h2{font-size:11px;color:#5eead4;text-transform:uppercase;margin-bottom:6px;letter-spacing:.5px}
+label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#94a3b8;margin-bottom:6px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+canvas{border:1px solid #2a3952;border-radius:8px;max-width:100%;background:#05080f}
+@media(max-width:920px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 77 · Lift / Gamma / Gain 调色与 33×33×33 .cube LUT 生成器</h1>
+  <div class="bar">
+    <button id="pTeal">青橙电影感</button>
+    <button id="pVintage">暖棕胶片复古</button>
+    <button id="pNoir">暗夜悬疑冷青</button>
+    <button id="pJade">翡翠国风武侠</button>
+    <button id="pReset">重置中性</button>
+    <button id="btnPng">导出对比 PNG</button>
+    <button id="btnCube" class="primary">导出 33³ .cube LUT</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <div class="grp">
+      <h2>基础设置 & 测试图</h2>
+      <label>LUT 名称<input id="lutName" value="custom_teal_orange_33"></label>
+      <label>加载本地测试图 (可选)<input id="imgFile" type="file" accept="image/*"></label>
+      <label>前后对比滑块 Split (<span id="vSplit">50</span>%)<input id="split" type="range" min="0" max="100" value="50"></label>
+    </div>
+    <div class="grp">
+      <h2>阴影 Lift (RGB Offset)</h2>
+      <div class="row3">
+        <label>R<input id="lR" type="range" min="-0.25" max="0.25" step="0.005" value="-0.04"></label>
+        <label>G<input id="lG" type="range" min="-0.25" max="0.25" step="0.005" value="0.01"></label>
+        <label>B<input id="lB" type="range" min="-0.25" max="0.25" step="0.005" value="0.05"></label>
+      </div>
+    </div>
+    <div class="grp">
+      <h2>中间调 Gamma (RGB Power)</h2>
+      <div class="row3">
+        <label>R<input id="gR" type="range" min="0.6" max="1.5" step="0.01" value="1.05"></label>
+        <label>G<input id="gG" type="range" min="0.6" max="1.5" step="0.01" value="1.00"></label>
+        <label>B<input id="gB" type="range" min="0.6" max="1.5" step="0.01" value="0.94"></label>
+      </div>
+    </div>
+    <div class="grp">
+      <h2>高光 Gain (RGB Scale)</h2>
+      <div class="row3">
+        <label>R<input id="hR" type="range" min="0.6" max="1.5" step="0.01" value="1.12"></label>
+        <label>G<input id="hG" type="range" min="0.6" max="1.5" step="0.01" value="1.03"></label>
+        <label>B<input id="hB" type="range" min="0.6" max="1.5" step="0.01" value="0.90"></label>
+      </div>
+    </div>
+    <div class="grp">
+      <h2>全局影调</h2>
+      <label>对比度 Contrast (<span id="vCon">1.12</span>)<input id="con" type="range" min="0.6" max="1.6" step="0.02" value="1.12"></label>
+      <label>饱和度 Saturation (<span id="vSat">1.15</span>)<input id="sat" type="range" min="0" max="1.8" step="0.02" value="1.15"></label>
+      <label>色温 Temp (<span id="vTmp">0.08</span>)<input id="tmp" type="range" min="-0.35" max="0.35" step="0.01" value="0.08"></label>
+      <label>青橙分离 Split Tone (<span id="vTo">0.35</span>)<input id="to" type="range" min="-0.6" max="0.8" step="0.02" value="0.35"></label>
+    </div>
+    <div id="status" style="font-size:11px;color:#5eead4">Ready · 33×33×33 (35,937 entries)</div>
+  </aside>
+  <section class="stage">
+    <canvas id="cv" width="840" height="520"></canvas>
+    <div style="font-size:11px;color:#94a3b8">左半：原始画面 RAW · 右半：实时 3D LUT 调色结果（导出 .cube 可直接用于 FFmpeg lut3d / DaVinci / 剪映）</div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const srcCanvas = document.createElement("canvas");
+srcCanvas.width = 840; srcCanvas.height = 520;
+let customImg = null;
+
+function clamp01(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+
+function getGrade() {
+  return {
+    lR: +$("lR").value, lG: +$("lG").value, lB: +$("lB").value,
+    gR: +$("gR").value, gG: +$("gG").value, gB: +$("gB").value,
+    hR: +$("hR").value, hG: +$("hG").value, hB: +$("hB").value,
+    con: +$("con").value, sat: +$("sat").value, tmp: +$("tmp").value, to: +$("to").value
+  };
+}
+
+function gradeRGB(r, g, b, p) {
+  r = clamp01((r + p.lR) * p.hR);
+  g = clamp01((g + p.lG) * p.hG);
+  b = clamp01((b + p.lB) * p.hB);
+  r = Math.pow(r, 1 / p.gR);
+  g = Math.pow(g, 1 / p.gG);
+  b = Math.pow(b, 1 / p.gB);
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const sh = Math.max(0, 1 - lum * 2), hi = Math.max(0, lum * 2 - 1);
+  r += p.tmp * 0.25 + p.to * (hi * 0.14 - sh * 0.10);
+  g += p.to * (sh * 0.04 + hi * 0.03);
+  b += -p.tmp * 0.25 + p.to * (sh * 0.14 - hi * 0.11);
+  r = (r - 0.5) * p.con + 0.5;
+  g = (g - 0.5) * p.con + 0.5;
+  b = (b - 0.5) * p.con + 0.5;
+  const l2 = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  r = l2 + (r - l2) * p.sat;
+  g = l2 + (g - l2) * p.sat;
+  b = l2 + (b - l2) * p.sat;
+  return [clamp01(r), clamp01(g), clamp01(b)];
+}
+
+function drawTestChart() {
+  const ctx = srcCanvas.getContext("2d"), W = srcCanvas.width, H = srcCanvas.height;
+  if (customImg) {
+    const s = Math.max(W / customImg.width, H / customImg.height);
+    const nw = customImg.width * s, nh = customImg.height * s;
+    ctx.drawImage(customImg, (W - nw) / 2, (H - nh) / 2, nw, nh);
+    return;
+  }
+  const sky = ctx.createLinearGradient(0, 0, W, H * 0.55);
+  sky.addColorStop(0, "#10233d"); sky.addColorStop(0.5, "#3a5a78"); sky.addColorStop(1, "#e29552");
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H * 0.55);
+  const gnd = ctx.createLinearGradient(0, H * 0.55, 0, H);
+  gnd.addColorStop(0, "#232a33"); gnd.addColorStop(1, "#0d1118");
+  ctx.fillStyle = gnd; ctx.fillRect(0, H * 0.55, W, H * 0.45);
+  const patches = ["#735244","#c29682","#627a9d","#576c43","#8580b1","#67bdaa","#d67e2c","#505ba6","#c15a63","#5e3c6c","#9dbc40","#e0a32e","#383d96","#469449","#af363c","#e7c71f","#bb5695","#0885a1","#f3f3f2","#c8c8c8","#a0a0a0","#7a7a79","#555555","#343434"];
+  patches.forEach((hex, i) => {
+    const r = Math.floor(i / 6), c = i % 6;
+    ctx.fillStyle = hex;
+    ctx.fillRect(90 + c * 112, 60 + r * 92, 96, 74);
+  });
+  const gray = ctx.createLinearGradient(90, 0, W - 90, 0);
+  gray.addColorStop(0, "#000"); gray.addColorStop(1, "#fff");
+  ctx.fillStyle = gray; ctx.fillRect(90, 445, W - 180, 36);
+}
+
+function render() {
+  $("vSplit").textContent = $("split").value;
+  $("vCon").textContent = $("con").value;
+  $("vSat").textContent = $("sat").value;
+  $("vTmp").textContent = $("tmp").value;
+  $("vTo").textContent = $("to").value;
+  drawTestChart();
+  const sctx = srcCanvas.getContext("2d");
+  const cv = $("cv"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+  const imgData = sctx.getImageData(0, 0, W, H);
+  const d = imgData.data;
+  const splitX = Math.floor((Number($("split").value) / 100) * W);
+  const p = getGrade();
+  for (let y = 0; y < H; y++) {
+    for (let x = splitX; x < W; x++) {
+      const i = (y * W + x) * 4;
+      const [r, g, b] = gradeRGB(d[i] / 255, d[i + 1] / 255, d[i + 2] / 255, p);
+      d[i] = Math.round(r * 255); d[i + 1] = Math.round(g * 255); d[i + 2] = Math.round(b * 255);
+    }
+  }
+  ctx.putImageData(imgData, 0, 0);
+  ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, H); ctx.stroke();
+  ctx.fillStyle = "rgba(8,12,20,0.75)";
+  ctx.fillRect(12, 12, 74, 24); ctx.fillRect(W - 110, 12, 98, 24);
+  ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 12px monospace";
+  ctx.fillText("RAW", 34, 28); ctx.fillStyle = "#5eead4"; ctx.fillText("3D LUT", W - 88, 28);
+}
+
+function setVals(obj) { Object.entries(obj).forEach(([k, v]) => $(k).value = v); render(); }
+$("pTeal").onclick = () => setVals({ lutName: "cinematic_teal_orange_33", lR: -0.04, lG: 0.01, lB: 0.05, gR: 1.05, gG: 1.0, gB: 0.94, hR: 1.12, hG: 1.03, hB: 0.90, con: 1.14, sat: 1.16, tmp: 0.08, to: 0.42 });
+$("pVintage").onclick = () => setVals({ lutName: "warm_vintage_film_33", lR: 0.04, lG: 0.02, lB: -0.02, gR: 1.06, gG: 1.01, gB: 0.91, hR: 1.08, hG: 1.02, hB: 0.88, con: 0.96, sat: 0.86, tmp: 0.16, to: 0.18 });
+$("pNoir").onclick = () => setVals({ lutName: "suspense_cyber_noir_33", lR: -0.05, lG: 0.01, lB: 0.07, gR: 0.92, gG: 1.0, gB: 1.08, hR: 0.94, hG: 1.02, hB: 1.10, con: 1.24, sat: 0.82, tmp: -0.18, to: -0.10 });
+$("pJade").onclick = () => setVals({ lutName: "emerald_jade_wuxia_33", lR: -0.03, lG: 0.04, lB: 0.02, gR: 0.95, gG: 1.07, gB: 0.98, hR: 1.06, hG: 1.05, hB: 0.93, con: 1.10, sat: 1.04, tmp: -0.04, to: 0.16 });
+$("pReset").onclick = () => setVals({ lutName: "neutral_identity_33", lR: 0, lG: 0, lB: 0, gR: 1, gG: 1, gB: 1, hR: 1, hG: 1, hB: 1, con: 1, sat: 1, tmp: 0, to: 0 });
+
+["split","lR","lG","lB","gR","gG","gB","hR","hG","hB","con","sat","tmp","to"].forEach((id) => $(id).addEventListener("input", render));
+$("imgFile").onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const im = new Image(); im.onload = () => { customImg = im; render(); }; im.src = URL.createObjectURL(f);
+};
+$("btnPng").onclick = () => { const a = document.createElement("a"); a.href = $("cv").toDataURL("image/png"); a.download = ($("lutName").value || "lut") + "_compare.png"; a.click(); };
+$("btnCube").onclick = () => {
+  const N = 33, p = getGrade(), name = ($("lutName").value.trim() || "custom_lut_33").replace(/[^a-zA-Z0-9_-]/g, "_");
+  const lines = [`TITLE "${name}"`, `LUT_3D_SIZE ${N}`, "DOMAIN_MIN 0.0 0.0 0.0", "DOMAIN_MAX 1.0 1.0 1.0"];
+  for (let bi = 0; bi < N; bi++) {
+    const b = bi / (N - 1);
+    for (let gi = 0; gi < N; gi++) {
+      const g = gi / (N - 1);
+      for (let ri = 0; ri < N; ri++) {
+        const r = ri / (N - 1);
+        const [ro, go, bo] = gradeRGB(r, g, b, p);
+        lines.push(`${ro.toFixed(6)} ${go.toFixed(6)} ${bo.toFixed(6)}`);
+      }
+    }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/plain" }));
+  a.download = name + ".cube"; a.click();
+  $("status").textContent = `已导出 ${name}.cube (${N}³ = ${N*N*N} 节点)`;
+};
+render();
+</script>
+</body>
+</html>

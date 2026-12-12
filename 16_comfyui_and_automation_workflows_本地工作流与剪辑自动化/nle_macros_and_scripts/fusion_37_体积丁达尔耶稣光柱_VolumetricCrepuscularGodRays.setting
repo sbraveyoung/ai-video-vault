@@ -1,0 +1,97 @@
+{
+	Tools = ordered() {
+		VolumetricCrepuscularGodRays = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "RaysInputPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "CrepuscularRaySweep", Source = "Center", Name = "Light Source Origin", DefaultX = 0.78, DefaultY = 0.92 },
+				Input2 = InstanceInput { SourceOp = "CrepuscularRaySweep", Source = "Length", Name = "Shaft Reach Length", Default = 0.56 },
+				Input3 = InstanceInput { SourceOp = "HighlightThresholdKey", Source = "Low", Name = "Emitter Luma Threshold", Default = 0.62 },
+				Input4 = InstanceInput { SourceOp = "ShaftWarmTint", Source = "MasterRGBRed", Name = "Golden Shaft Warmth", Default = 1.18 },
+				Input5 = InstanceInput { SourceOp = "DustMoteHaze", Source = "SeetheRate", Name = "Atmospheric Dust Drift", Default = 0.03 },
+				Input6 = InstanceInput { SourceOp = "FinalGodRaysComp", Source = "Blend", Name = "Volumetric Ray Intensity", Default = 0.65 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FinalGodRaysComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				RaysInputPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 110 } },
+				},
+				HighlightThresholdKey = LumaKeyer {
+					Inputs = {
+						Input = Input { SourceOp = "RaysInputPipe", Source = "Output" },
+						Low = Input { Value = 0.62 },
+						High = Input { Value = 0.96 },
+						PostMultiplyImage = Input { Value = 1 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 280, 260 } },
+				},
+				DustMoteHaze = FastNoise {
+					Inputs = {
+						Detail = Input { Value = 4.5 },
+						Contrast = Input { Value = 1.6 },
+						Brightness = Input { Value = 0.15 },
+						Scale = Input { Value = 5.5 },
+						SeetheRate = Input { Value = 0.03 },
+						Color1Red = Input { Value = 0.35 },
+						Color1Green = Input { Value = 0.32 },
+						Color1Blue = Input { Value = 0.28 },
+						Color1Alpha = Input { Value = 1.0 },
+						Color2Red = Input { Value = 1.0 },
+						Color2Green = Input { Value = 0.95 },
+						Color2Blue = Input { Value = 0.85 },
+						Color2Alpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 280, 410 } },
+				},
+				HazeModulateEmitters = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "HighlightThresholdKey", Source = "Output" },
+						Foreground = Input { SourceOp = "DustMoteHaze", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Multiply" } },
+						Blend = Input { Value = 0.70 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 510, 260 } },
+				},
+				CrepuscularRaySweep = DirectionalBlur {
+					Inputs = {
+						Input = Input { SourceOp = "HazeModulateEmitters", Source = "Output" },
+						Type = Input { Value = 2 },
+						Center = Input { Value = { 0.78, 0.92 } },
+						Length = Input { Value = 0.56 },
+						Glow = Input { Value = 0.85 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 730, 260 } },
+				},
+				SecondaryRayScatter = Blur {
+					Inputs = {
+						Input = Input { SourceOp = "CrepuscularRaySweep", Source = "Output" },
+						XBlurSize = Input { Value = 6.5 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 930, 260 } },
+				},
+				ShaftWarmTint = ColorCorrector {
+					Inputs = {
+						Input = Input { SourceOp = "SecondaryRayScatter", Source = "Output" },
+						MasterRGBRed = Input { Value = 1.18 },
+						MasterRGBGreen = Input { Value = 1.04 },
+						MasterRGBBlue = Input { Value = 0.82 },
+						MasterRGBGain = Input { Value = 1.45 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1130, 260 } },
+				},
+				FinalGodRaysComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "RaysInputPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "ShaftWarmTint", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.65 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1340, 110 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "VolumetricCrepuscularGodRays",
+}

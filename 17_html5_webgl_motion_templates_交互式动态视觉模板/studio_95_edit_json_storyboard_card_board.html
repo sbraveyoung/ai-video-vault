@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 95 · .edit.json 视觉分镜卡与时间线检视台 · Storyboard Card Board</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070a11;color:#e6eef8;font-family:-apple-system,"PingFang SC",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#101625;border-bottom:1px solid #24334b;flex-wrap:wrap;gap:6px}
+header h1{font-size:14px;color:#38bdf8}.bar{display:flex;gap:5px;flex-wrap:wrap}
+button,textarea{background:#162033;color:#e6eef8;border:1px solid #2b3e5e;border-radius:6px;padding:5px 8px;font-size:12px}
+button{cursor:pointer}button:hover{border-color:#38bdf8}button.primary{background:#0284c7;border-color:#38bdf8;color:#fff;font-weight:600}
+main{display:grid;grid-template-columns:310px 1fr;flex:1}.side{padding:10px;border-right:1px solid #24334b;background:#0b101d;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.stage{padding:11px;display:flex;flex-direction:column;gap:9px;overflow:auto}
+textarea{width:100%;flex:1;min-height:260px;font:11px/1.38 monospace;resize:vertical}
+.drop{border:1px dashed #3b4f73;border-radius:7px;padding:7px;text-align:center;font-size:11px;color:#94a3b8;cursor:pointer;background:#0e1526}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.stat{background:#10182b;border:1px solid #23334e;border-radius:7px;padding:6px 8px}
+.stat .k{font-size:10px;color:#94a3b8;text-transform:uppercase}.stat .v{font-size:13px;font-family:monospace;color:#7dd3fc;margin-top:2px;font-weight:700}
+canvas#gantt{width:100%;height:140px;background:#050810;border:1px solid #243552;border-radius:8px}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:8px}.card{background:#11192c;border:1px solid #253756;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px}
+.card-top{display:flex;justify-content:space-between;align-items:center}.shot-num{background:#0284c7;color:#fff;font:700 11px monospace;padding:2px 6px;border-radius:4px}
+.dur{font:11px monospace;color:#fbbf24}.thumb{height:54px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center;padding:4px;border:1px solid #2c4166}
+.tags{display:flex;gap:4px;flex-wrap:wrap}.tag{font-size:10px;background:#1a2740;color:#93c5fd;padding:2px 5px;border-radius:4px;border:1px solid #2c3f63}.tag.tr{color:#fde047;border-color:#713f12;background:#261b0b}
+.path{font:10px monospace;color:#94a3b8;word-break:break-all}.err{color:#f87171;font:11px monospace;min-height:13px}
+@media(max-width:920px){main{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 95 · .edit.json 视觉分镜卡与多轨时间线检视台 (26_ 配方可视化 + PNG/HTML 导出)</h1>
+  <div class="bar">
+    <button id="s1">示例: 都市悬疑 9:16</button>
+    <button id="s2">示例: 财经科普 16:9</button>
+    <button id="s3">示例: 东方山水 9:16</button>
+    <button id="btnHtml">导出可打印 HTML</button>
+    <button id="btnPng" class="primary">导出分镜表 PNG</button>
+    <button id="btnJson">下载 .edit.json</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <div class="drop" id="dropZone">拖拽或点击加载本地 .edit.json 配方<input id="fileIn" type="file" accept=".json" style="display:none"></div>
+    <div id="errBox" class="err"></div>
+    <textarea id="jsonIn" spellcheck="false"></textarea>
+    <button id="btnParse" class="primary">解析并刷新分镜板</button>
+  </aside>
+  <section class="stage">
+    <div class="summary" id="summary"></div>
+    <canvas id="gantt" width="960" height="142"></canvas>
+    <div class="deck" id="deck"></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const PAL = ["#0284c7","#7c3aed","#0d9488","#d97706","#db2777","#2563eb"];
+let curRec = null;
+
+const SAMPLES = {
+  suspense: {
+    recipe_id:"recipe_urban_suspense_9x16", title_zh:"都市雨夜悬疑预告 (9:16)", aspect_ratio:"9:16", fps:30,
+    lut:"06_luts/lut_01_cyber_teal_orange.cube",
+    shots:[
+      { id:"S01", label:"开场雨夜天际线", asset:"08_broll/broll_03_雨夜霓虹_9x16.mp4", duration_sec:3.2, motion:"ken_burns_zoom_in", transition_out:{ type:"luma_matte", visual_cut_peak_sec:0.42 } },
+      { id:"S02", label:"核心证物特写框", asset:"01_images/scenery_12_暗调档案_9x16.png", duration_sec:2.8, motion:"slow_pan_right", transition_out:{ type:"screen_blend", visual_cut_peak_sec:0.35 } },
+      { id:"S03", label:"城市光轨脉冲", asset:"08_broll/broll_19_车流光轨_9x16.mp4", duration_sec:3.5, motion:"direct_track", transition_out:{ type:"luma_matte", visual_cut_peak_sec:0.48 } },
+      { id:"S04", label:"高潮落版片尾卡", asset:"30_endcards/endcard_02_悬疑双窗_9x16.mp4", duration_sec:3.0, motion:"hold", transition_out:null }
+    ],
+    audio_buses:[
+      { bus:"bgm_voice_pocket", asset:"28_kits/mix_01_都市悬疑_60s.wav", gain_db:0, start_sec:0, duration_sec:12.5 },
+      { bus:"ambience", asset:"02_audio/amb_04_夜雨_30s.wav", gain_db:-26, start_sec:0, duration_sec:12.5 },
+      { bus:"sfx_hits", asset:"02_audio/sfx_11_低频重锤.wav", gain_db:-10, start_sec:3.0, duration_sec:1.5 }
+    ]
+  },
+  finance: {
+    recipe_id:"recipe_macro_explainer_16x9", title_zh:"宏观资本与算力周期解说 (16:9)", aspect_ratio:"16:9", fps:30,
+    lut:"06_luts/lut_14_clean_editorial.cube",
+    shots:[
+      { id:"S01", label:"章节片头卡", asset:"30_endcards/chapter_04_财经蓝金_16x9.mp4", duration_sec:2.5, motion:"direct_track", transition_out:{ type:"screen_blend", visual_cut_peak_sec:0.30 } },
+      { id:"S02", label:"数据折线主镜", asset:"22_infographic/data_03_增长折线_16x9.mp4", duration_sec:4.5, motion:"direct_track", transition_out:{ type:"luma_matte", visual_cut_peak_sec:0.40 } },
+      { id:"S03", label:"双屏画中画对比", asset:"29_multiscreen/pip_06_双栏科技_16x9.webm", duration_sec:4.0, motion:"alpha_over", transition_out:null }
+    ],
+    audio_buses:[
+      { bus:"bgm_voice_pocket", asset:"28_kits/mix_06_科技科普_60s.wav", gain_db:0, start_sec:0, duration_sec:11.0 },
+      { bus:"sfx_ui", asset:"02_audio/sfx_02_数字弹出.wav", gain_db:-12, start_sec:2.5, duration_sec:0.8 }
+    ]
+  },
+  ink: {
+    recipe_id:"recipe_guofeng_landscape_9x16", title_zh:"东方水墨山河画卷 (9:16)", aspect_ratio:"9:16", fps:30,
+    lut:"06_luts/lut_28_jade_celadon.cube",
+    shots:[
+      { id:"S01", label:"云海日出空镜", asset:"08_broll/broll_01_日照金山_9x16.mp4", duration_sec:4.0, motion:"ken_burns_pan", transition_out:{ type:"luma_matte", visual_cut_peak_sec:0.55 } },
+      { id:"S02", label:"竹影前景叠加", asset:"23_foreground/fg_02_竹叶虚化_9x16.png", duration_sec:4.0, motion:"parallax_drift", transition_out:null }
+    ],
+    audio_buses:[
+      { bus:"bgm_voice_pocket", asset:"28_kits/mix_09_国风古韵_60s.wav", gain_db:0, start_sec:0, duration_sec:8.0 },
+      { bus:"ambience", asset:"02_audio/amb_08_山林松风_30s.wav", gain_db:-24, start_sec:0, duration_sec:8.0 }
+    ]
+  }
+};
+
+function normShots(o) {
+  const raw = o.shots || o.timeline?.video_tracks?.[0]?.clips || o.clips || [];
+  return raw.map((s, i) => ({
+    id: s.id || `S${String(i+1).padStart(2,"0")}`, label: s.label || s.title || s.role || `镜头 ${i+1}`,
+    asset: s.asset || s.path || s.source || "unspecified", duration_sec: Number(s.duration_sec || s.duration || 3),
+    motion: s.motion || s.ken_burns || s.compositing_mode || "direct_track", transition_out: s.transition_out || s.transition || null
+  }));
+}
+function normAudio(o, tot) {
+  const raw = o.audio_buses || o.audio || o.timeline?.audio_tracks || [];
+  return Array.isArray(raw) ? raw.map((a, i) => ({
+    bus: a.bus || a.track || a.role || `audio_${i+1}`, asset: a.asset || a.path || "audio",
+    gain_db: a.gain_db != null ? a.gain_db : -14, start_sec: Number(a.start_sec || a.start || 0), duration_sec: Number(a.duration_sec || a.duration || tot)
+  })) : [];
+}
+
+function renderBoard(o){
+  curRec=o;const shots=normShots(o),tot=shots.reduce((s,x)=>s+x.duration_sec,0)||1,audios=normAudio(o,tot),asp=o.aspect_ratio||"16:9";
+  $("summary").innerHTML=[["Recipe",o.recipe_id||"custom"],["总长/镜头",`${tot.toFixed(1)}s · ${shots.length} Shots`],["画幅/帧率",`${asp} @ ${o.fps||30}fps`],["音轨/LUT",`${audios.length} Buses · ${o.lut?"含LUT":"无LUT"}`]].map(([k,v])=>`<div class="stat"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  const gc=$("gantt"),ctx=gc.getContext("2d"),w=gc.width,h=gc.height,padL=74,bw=w-padL-14;
+  ctx.fillStyle="#050810";ctx.fillRect(0,0,w,h);ctx.fillStyle="#64748b";ctx.font="11px monospace";
+  ctx.fillText("VIDEO V1",8,36);ctx.fillText("TRANS FX",8,70);ctx.fillText("AUDIO A1+",8,114);
+  let curT=0;
+  shots.forEach((s,i)=>{
+    const x=padL+(curT/tot)*bw,sw=Math.max(8,(s.duration_sec/tot)*bw-2);
+    ctx.fillStyle=PAL[i%6];ctx.fillRect(x,16,sw,28);ctx.fillStyle="#fff";ctx.font="bold 11px monospace";ctx.fillText(`${s.id}(${s.duration_sec}s)`,x+5,34);
+    if(s.transition_out){const tx=padL+((curT+s.duration_sec)/tot)*bw-14;ctx.fillStyle="#facc15";ctx.fillRect(tx,54,28,18);ctx.fillStyle="#0f172a";ctx.font="10px monospace";ctx.fillText("CUT",tx+4,67);}
+    curT+=s.duration_sec;
+  });
+  audios.forEach((a,i)=>{
+    const x=padL+(a.start_sec/tot)*bw,sw=Math.max(12,Math.min(bw-(x-padL),(a.duration_sec/tot)*bw)),y=86+(i%3)*17;
+    ctx.fillStyle=i===0?"#059669":i===1?"#0891b2":"#e11d48";ctx.fillRect(x,y,sw,13);ctx.fillStyle="#ecfeff";ctx.font="10px monospace";ctx.fillText(`${a.bus}(${a.gain_db}dB)`,x+4,y+10);
+  });
+  const deck=$("deck");deck.innerHTML="";let tAcc=0;
+  shots.forEach((s,i)=>{
+    const bg=PAL[i%6],t0=tAcc.toFixed(1),t1=(tAcc+s.duration_sec).toFixed(1);tAcc+=s.duration_sec;
+    const tr=s.transition_out?`<span class="tag tr">TR:${s.transition_out.type||"cut"}(${s.transition_out.visual_cut_peak_sec||0.4}s)</span>`:"";
+    const el=document.createElement("div");el.className="card";
+    el.innerHTML=`<div class="card-top"><span class="shot-num">${s.id}</span><span class="dur">${t0}s-${t1}s</span></div><div class="thumb" style="background:linear-gradient(135deg,${bg}55,#0f172a)">${s.label}</div><div class="tags"><span class="tag">${s.motion}</span>${tr}</div><div class="path">${s.asset}</div>`;
+    deck.appendChild(el);
+  });
+}
+
+function parseEditor() {
+  try { const o = JSON.parse($("jsonIn").value); $("errBox").textContent = ""; renderBoard(o); }
+  catch (e) { $("errBox").textContent = "JSON 错误: " + e.message; }
+}
+
+function exportPngSheet(){
+  if(!curRec)return;
+  const shots=normShots(curRec),rows=Math.max(1,Math.ceil(shots.length/3)),c=document.createElement("canvas");
+  c.width=1280;c.height=224+rows*176;const g=c.getContext("2d");g.fillStyle="#080c16";g.fillRect(0,0,c.width,c.height);
+  g.fillStyle="#38bdf8";g.font="bold 22px sans-serif";g.fillText(`STORYBOARD · ${curRec.title_zh||curRec.recipe_id||"edit"}`,28,40);
+  g.drawImage($("gantt"),28,58,1224,132);let tAcc=0;
+  shots.forEach((s,i)=>{
+    const x=28+(i%3)*412,y=210+Math.floor(i/3)*170,col=PAL[i%6];
+    g.fillStyle="#111a2e";g.fillRect(x,y,396,154);g.strokeStyle=col;g.lineWidth=2;g.strokeRect(x,y,396,154);
+    g.fillStyle=col;g.fillRect(x,y,396,28);g.fillStyle="#fff";g.font="bold 13px monospace";
+    g.fillText(`${s.id} | ${tAcc.toFixed(1)}s-${(tAcc+s.duration_sec).toFixed(1)}s`,x+10,y+19);tAcc+=s.duration_sec;
+    g.fillStyle="#f1f5f9";g.font="bold 15px sans-serif";g.fillText(s.label.slice(0,26),x+10,y+58);
+    g.fillStyle="#93c5fd";g.font="12px monospace";g.fillText(`Motion: ${s.motion}`,x+10,y+86);
+    g.fillStyle="#94a3b8";g.font="11px monospace";g.fillText(s.asset.slice(-46),x+10,y+114);
+    if(s.transition_out){g.fillStyle="#fde047";g.fillText(`TR: ${s.transition_out.type} @ ${s.transition_out.visual_cut_peak_sec||0.4}s`,x+10,y+138);}
+  });
+  const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=`studio95_${curRec.recipe_id||"sheet"}.png`;a.click();
+}
+const loadS=(k)=>{$("jsonIn").value=JSON.stringify(SAMPLES[k],null,2);parseEditor();};
+$("s1").onclick=()=>loadS("suspense");$("s2").onclick=()=>loadS("finance");$("s3").onclick=()=>loadS("ink");
+$("btnParse").onclick=parseEditor;$("btnPng").onclick=exportPngSheet;
+$("btnJson").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([$("jsonIn").value],{type:"application/json"}));a.download=`${curRec?.recipe_id||"recipe"}.edit.json`;a.click();};
+$("btnHtml").onclick=()=>{
+  const h=`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>Storyboard</title><style>body{font-family:sans-serif;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:7px;font-size:12px}</style></head><body><h2>${curRec?.title_zh||"Storyboard"}</h2><table><tr><th>ID</th><th>Label</th><th>Dur</th><th>Motion</th><th>Asset</th></tr>${normShots(curRec).map(s=>`<tr><td>${s.id}</td><td>${s.label}</td><td>${s.duration_sec}s</td><td>${s.motion}</td><td>${s.asset}</td></tr>`).join("")}</table></body></html>`;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/html"}));a.download="studio95_storyboard_print.html";a.click();
+};
+const loadF=(f)=>{if(!f)return;const r=new FileReader();r.onload=()=>{$("jsonIn").value=r.result;parseEditor();};r.readAsText(f);};
+$("dropZone").onclick=()=>$("fileIn").click();$("fileIn").onchange=(e)=>loadF(e.target.files[0]);
+$("dropZone").ondragover=(e)=>e.preventDefault();$("dropZone").ondrop=(e)=>{e.preventDefault();loadF(e.dataTransfer.files[0]);};
+loadS("suspense");
+</script>
+</body>
+</html>

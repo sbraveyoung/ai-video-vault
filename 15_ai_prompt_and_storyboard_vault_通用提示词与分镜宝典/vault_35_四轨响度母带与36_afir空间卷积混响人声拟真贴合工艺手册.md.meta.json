@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat15_vault_35_4bus_loudness_afir_ir_md",
+  "file_name": "vault_35_四轨响度母带与36_afir空间卷积混响人声拟真贴合工艺手册.md",
+  "relative_path": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_35_四轨响度母带与36_afir空间卷积混响人声拟真贴合工艺手册.md",
+  "category": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典",
+  "subcategory": "prompt_vault_md",
+  "asset_type": "prompt_vault_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "title_zh": "Vault 35 — 四轨响度母带与 36_ afir 空间卷积混响人声拟真贴合工艺手册",
+  "title_en": "Vault 35 — 4-Bus Loudness Mastering & 36_ afir True-Stereo Spatial Convolution Playbook",
+  "summary_zh": "AI 视频工业化实战操作手册《Vault 35 — 四轨响度母带与 36_ afir 空间卷积混响人声拟真贴合工艺手册》，含 8 个章节、86 行与 2 组实测工程命令（覆盖 26_-37_ 新类目实盘资产）。",
+  "summary_en": "Bilingual AI-editing operational playbook (Vault 35 — 4-Bus Loudness Mastering & 36_ afir True-Stereo Spatial Convolution Playbook), 8 headings, 86 lines, 2 verified command/code blocks.",
+  "ai_director_notes_zh": "核心章节：Vault 35 — 四轨响度母带与 `36_` `afir` 空间卷积混响人声拟真贴合工艺手册 / 4-Bus Loudness Mastering & `36_` `afir` True-Stereo Spatial Convolution Playbook / 一、四轨母带总线标准架构（4-Bus Broadcast Architecture） / 二、`36_` 全量 16 套真立体声脉冲响应（IR）实测声学参数表 / 三、FFmpeg `afir` 真立体声卷积核心算法与防爆音规范 / 工艺命令 1：单轨干声空间卷积贴合（以 `set_03` 大法庭为例）。内含实盘路径对照表与可直接执行的 FFmpeg/Python 合成管线，严格零人物/零人声合规。",
+  "when_to_use_zh": "执行「Vault 35 — 四轨响度母带与 36_ afir 空间卷积混响人声拟真贴合工艺手册」对应的剪辑编排、声画合成、调色、运镜或提示词工程任务时作为权威技术手册查阅。",
+  "avoid_when_zh": "本文件为工程操作与分镜规范手册，非直接可播放媒体轨，执行命令前请确认工作目录为素材库根目录。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["专业混音", "空间声学", "广播级母带"],
+  "scene_tags": ["卷积混响IR", "环境底噪", "四轨混音", "操作手册", "零人物合规", "operational_playbook", "ffmpeg_workflow"],
+  "genre_fit": ["audio_post", "short_drama_9x16", "wechat_mid_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Operational playbook (15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_35_四轨响度母带与36_afir空间卷积混响人声拟真贴合工艺手册.md); inspect outline via: grep '^#' '15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典/vault_35_四轨响度母带与36_afir空间卷积混响人声拟真贴合工艺手册.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7557,
+    "line_count": 86,
+    "char_count": 5267,
+    "heading_count": 8,
+    "title": "Vault 35 — 四轨响度母带与 36_ afir 空间卷积混响人声拟真贴合工艺手册",
+    "top_headings": [
+      "Vault 35 — 四轨响度母带与 `36_` `afir` 空间卷积混响人声拟真贴合工艺手册",
+      "4-Bus Loudness Mastering & `36_` `afir` True-Stereo Spatial Convolution Playbook",
+      "一、四轨母带总线标准架构（4-Bus Broadcast Architecture）",
+      "二、`36_` 全量 16 套真立体声脉冲响应（IR）实测声学参数表",
+      "三、FFmpeg `afir` 真立体声卷积核心算法与防爆音规范",
+      "工艺命令 1：单轨干声空间卷积贴合（以 `set_03` 大法庭为例）",
+      "工艺命令 2：四轨完整混音 + EBU R128 响度母带（`-14 LUFS / -1.5 dBTP`）",
+      "四、空间声学质检红线（Acoustic QC）"
+    ],
+    "table_rows": 22,
+    "code_blocks": 2,
+    "verified_disk_ref_count": 4
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "prosody_id": "vo_prosody_16_bilingual_podcast_dual_16x9",
+  "title_zh": "中英双语双轨字幕与双人播客韵律参数包",
+  "title_en": "Bilingual Dual-Track Alignment & Dual-Voice Podcast Prosody Profile (16:9)",
+  "genre_zh": "中英双语双轨字幕对齐、播客转视频与历史冷知识",
+  "genre_en": "Chinese-English Dual-Track Alignment, Podcast-to-Video & Trivia",
+  "aspect_ratio": "16:9",
+  "target_duration_sec": 180.0,
+  "contains_people": false,
+  "contains_vocals": false,
+  "cpm_zh_range": [230, 260],
+  "cpm_zh_target": 242,
+  "wpm_en_range": [140, 155],
+  "wpm_en_target": 148,
+  "ssml_rate": "+0%",
+  "ssml_pitch_st": -0.5,
+  "ssml_pitch_str": "-0.5st",
+  "pause_budget_ms": {
+    "comma": 180,
+    "period": 340,
+    "paragraph": 700,
+    "twist_silence": 600,
+    "speaker_handoff": 250,
+    "anchor_tolerance_ms": 80
+  },
+  "voice_ducking_db": -12.0,
+  "sidechain_dynamics": {
+    "attack_ms": 30,
+    "release_ms": 300,
+    "bgm_bed_lufs": -22.0,
+    "topic_stinger_bgm_db": -18.0
+  },
+  "target_voice_lufs": -15.5,
+  "true_peak_dbtp": -1.5,
+  "ir_convolution": {
+    "wet_mix": 0.06,
+    "predelay_ms": 8,
+    "highpass_hz": 85
+  },
+  "dual_voice_pan": {
+    "host_a_pan_pct": -15,
+    "host_b_pan_pct": 15,
+    "backchannel_overlap_ms": 150,
+    "backchannel_gain_db": -8.0
+  },
+  "subtitle_constraints": {
+    "max_chars_zh_per_line": 18,
+    "max_chars_en_per_line": 42,
+    "min_cue_sec": 1.0,
+    "max_cue_sec": 6.0,
+    "clear_during_twist_silence": false
+  },
+  "voice_pocket_mix_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_09_治愈自然纪录人声槽混音_HealingNatureDocVoiceBed_60s.wav",
+  "sound_kit_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_09_治愈自然纪录成套配乐包_HealingNatureDocKit.json",
+  "four_stem_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_12_lighthearted_pizzicato_explainer.json",
+  "four_stem_dialogue_state": "dialogue_voice_pocket",
+  "recommended_ir_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav",
+  "recommended_roomtone_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_27_coffee_roastery_morning_30s.wav",
+  "subtitle_preset_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_26_中英双语双行科普_16x9.ass",
+  "beatgrid_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_36_微信中视频九十秒三幕深度科普_WeChatMidVideo3ActExplainer_90s_16x9.json",
+  "sonic_logo_path": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库/mnemonic_39_清净播客片尾木吉他弹拨_CleanPodcastOutroAcousticPluckCadence.wav",
+  "paired_blueprint_paths": [
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_32_bilingual_dual_track_subtitle_alignment.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_29_podcast_to_video_dual_voice_spec.md",
+    "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库/vo_template_13_history_trivia_strong_hook_opener.md"
+  ],
+  "ffmpeg_voice_chain": "ffmpeg -i vo_dry.wav -i '36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav' -filter_complex \"[0]highpass=f=85[dry];[dry][1]afir=dry=10:wet=2[wet];[dry][wet]amix=2:weights='1 0.06',loudnorm=I=-15.5:TP=-1.5:LRA=7\" vo_master.wav",
+  "sample_ssml_cues": [
+    {
+      "cue_id": "c01_bilingual_anchor_1",
+      "start_sec": 0.0,
+      "end_sec": 4.8,
+      "section": "aligned_opener",
+      "cpm_zh": 240,
+      "wpm_en": 146,
+      "score_state": "intro_hook",
+      "tags": ["[ALIGN_ANCHOR]"],
+      "text_zh": "一座城市的味道，往往藏在清晨的街角。",
+      "text_en": "A city's flavor often hides on its morning street corners.",
+      "ssml_zh": "<speak><prosody pitch=\"-0.5st\">一座城市的味道，<break time=\"180ms\"/>往往藏在清晨的街角。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\">A city's flavor often hides on its morning street corners.</speak>"
+    },
+    {
+      "cue_id": "c02_aligned_stop_one",
+      "start_sec": 20.0,
+      "end_sec": 24.0,
+      "section": "chapter1_anchor",
+      "cpm_zh": 242,
+      "wpm_en": 148,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[ALIGN_ANCHOR]", "[TERM_LOCK]"],
+      "text_zh": "第一站：清晨六点的豆浆铺。这种做法叫现磨。",
+      "text_en": "First stop: a soy-milk shop at six a.m. It is called fresh-ground.",
+      "ssml_zh": "<speak><prosody pitch=\"-0.5st\">第一站：<break time=\"220ms\"/>清晨六点的豆浆铺。<break time=\"340ms\"/>这种做法叫<emphasis>现磨</emphasis>。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\">First stop:<break time=\"200ms\"/> a soy-milk shop at six a.m.<break time=\"320ms\"/> It is called <emphasis>fresh-ground</emphasis>.</speak>"
+    },
+    {
+      "cue_id": "c03_podcast_handoff",
+      "start_sec": 55.0,
+      "end_sec": 64.0,
+      "section": "dual_voice_exchange",
+      "cpm_zh": 245,
+      "wpm_en": 148,
+      "score_state": "dialogue_voice_pocket",
+      "tags": ["[HANDOFF_600MS]", "[BACKCHANNEL]"],
+      "text_zh": "那真正的休息应该是什么？这个嘛，我觉得可以分成三种。",
+      "text_en": "So what should real rest look like? Well, I would split it into three kinds.",
+      "ssml_zh": "<speak><prosody rate=\"+1%\" pitch=\"+1st\">那真正的休息应该是什么？</prosody><break time=\"600ms\"/><prosody rate=\"-7%\" pitch=\"-1st\">这个嘛，<break time=\"200ms\"/>我觉得可以分成三种。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"+1%\" pitch=\"+1st\">So what should real rest look like?</prosody><break time=\"600ms\"/><prosody rate=\"-7%\" pitch=\"-1st\">Well,<break time=\"200ms\"/> I would split it into three kinds.</prosody></speak>"
+    },
+    {
+      "cue_id": "c04_bilingual_close",
+      "start_sec": 160.0,
+      "end_sec": 172.0,
+      "section": "aligned_outro",
+      "cpm_zh": 230,
+      "wpm_en": 140,
+      "score_state": "outro_resolve",
+      "tags": ["[ALIGN_ANCHOR]", "[FLEX_ZONE]"],
+      "text_zh": "一条街，三个时段，三种味道。下次路过一座城市，不妨早起一次。",
+      "text_en": "One street, three hours, three flavors. Next time you visit a city, try waking up early.",
+      "ssml_zh": "<speak><prosody rate=\"-5%\" pitch=\"-0.5st\">一条街，<break time=\"180ms\"/>三个时段，<break time=\"180ms\"/>三种味道。<break time=\"340ms\"/>下次路过一座城市，不妨早起一次。</prosody></speak>",
+      "ssml_en": "<speak xml:lang=\"en-US\"><prosody rate=\"-5%\">One street,<break time=\"160ms\"/> three hours,<break time=\"160ms\"/> three flavors.<break time=\"320ms\"/> Next time you visit a city, try waking up early.</prosody></speak>"
+    }
+  ]
+}

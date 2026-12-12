@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_124",
+  "file_name": "studio_124_four_bus_r128_sidechain_ducker.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_124_four_bus_r128_sidechain_ducker.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webaudio_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线四轨母带侧链闪避混音台《Studio 124 · 四轨 R128 侧链自动闪避混音台 (48kHz Stereo WAV Bounce) · Four-Bus R128 Sidechain Ducker》：采用纯程序合成无语音包络测试音驱动 BGM、环境室噪与切镜 SFX 四条独立总线，支持阈值、闪避深度、启动/释放时间与 2.2kHz 人声槽 EQ 实时调节，提供双轨增益衰减示波图、实时试听与 48kHz 16-bit 立体声 WAV 离线导出。",
+  "summary_en": "Zero-CDN offline 4-bus WebAudio mixer (Studio 124 · Four-Bus R128 Sidechain Ducker): Uses a purely synthetic non-vocal cadence key tone to drive BGM, ambience, and SFX buses with interactive threshold/depth/attack/release sidechain ducking, 2.2kHz voice-pocket EQ, dual-trace GR scope, live playback, and deterministic 48kHz stereo WAV bounce.",
+  "ai_director_notes_zh": "内置 12 个总线与压限控件及 7 个操作按钮（含科普口播、悬疑短剧、纪录片、播客四档预设），严格归一化至目标 LUFS 与 -1.5 dBTP 真峰值软限幅，零真实人声合规，适合试听与校准四轨闪避参数。",
+  "when_to_use_zh": "需要直观调试人声包络压低背景配乐（Sidechain Ducking）的启动/释放曲线，并导出 48kHz 立体声测试母带 WAV 或混音 JSON 参数供后期脚本复用时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 WAV/JSON 产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["四轨侧链闪避", "R128母带", "零CDN离线"],
+  "scene_tags": ["自动避让混音台", "48kHz立体声WAV", "增益衰减示波器"],
+  "genre_fit": ["科普解说", "悬疑短剧", "播客访谈"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": -14.0,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_124_four_bus_r128_sidechain_ducker.html' locally to audition 4-bus sidechain ducking and bounce 48kHz 16-bit stereo WAV + mix JSON."
+  },
+  "measured_tech": {
+    "file_size_bytes": 14871,
+    "line_count": 231,
+    "html_title": "Studio 124 · 四轨 R128 侧链自动闪避混音台 (48kHz Stereo WAV Bounce) · Four-Bus R128 Sidechain Ducker",
+    "render_engine": "WebAudio API + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 12,
+    "button_count": 7,
+    "sample_buttons": ["▶ 实时试听四轨闪避", "⬇ 离线导出 48kHz Stereo WAV", "⬇ 导出混音参数 JSON", "科普口播强闪避", "悬疑短剧轻呼吸", "纪录片温和垫乐"],
+    "export_capabilities": ["48kHz 16-bit Stereo R128 WAV Bounce", "Four-Bus Sidechain Mix Recipe JSON"]
+  }
+}

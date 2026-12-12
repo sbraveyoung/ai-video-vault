@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_28_auto_create_45_sonic_logo_30_endcard_outro",
+  "file_name": "ae_28_auto_create_45_sonic_logo_30_endcard_outro.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_28_auto_create_45_sonic_logo_30_endcard_outro.jsx",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 脚本 `ae_28_auto_create_45_sonic_logo_30_endcard_outro.jsx`（严格 ES3/ES5）：联动 30_ 双窗片尾底板与 45_ 品牌声音标识 WAV，自动解析双方 .meta.json 侧车，按 endcard_slot_bboxes_px 创建双推荐窗可替换预合成槽、在 text_safe_bbox_px 居中排布安全标题，并将 45_ 听觉主峰精准对齐片尾视觉高潮帧。",
+  "summary_en": "Adobe After Effects ExtendScript (ES3/ES5) auto-creating a broadcast-ready Outro Precomp fusing category 30_ dual-window endcards and category 45_ sonic logos: builds replaceable recommendation slot precomps from endcard_slot_bboxes_px, places safe header text inside text_safe_bbox_px, and peak-syncs audio to visual resolve.",
+  "ai_director_notes_zh": "双推荐窗被封装为独立子合成 Slot_1/Slot_2_RecommendPreview，剪辑师双击子合成拖入两支往期精华视频即可自动匹配精确像素边界与淡入动画，同时静音原底板自带音轨改由 45_ 定制品牌声音标识主峰精准卡点。",
+  "when_to_use_zh": "为 B 站、YouTube、微信视频号或抖音系列频道统一制作可批量复用换片的品牌片尾预合成时运行。",
+  "avoid_when_zh": "请确保所选 30_ 底板与 45_ 声音标识目录保留原始 .meta.json，以便精准读取槽位坐标与 sync_peak_sec（缺失时会自动退回安全默认比例）。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["品牌收尾", "音画同步", "双窗导流", "工程规范"],
+  "scene_tags": [
+    "片尾预合成",
+    "双推荐窗",
+    "声音标识落版",
+    "频道包装",
+    "After Effects",
+    "ExtendScript",
+    "30_双窗片尾",
+    "45_声音标识",
+    "音画峰值同步",
+    "dual-window endcard",
+    "sonic logo outro",
+    "category 30 45 companion",
+    "peak sync"
+  ],
+  "genre_fit": ["B站中视频", "YouTube频道", "系列栏目", "品牌自媒体"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_28_auto_create_45_sonic_logo_30_endcard_outro.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 8142,
+    "line_count": 173,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "companion_category": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库 + 30_endcards_and_chapter_bumpers_片头片尾与章节过场卡",
+    "functions": ["parseJsonSafe", "readSidecarJson", "addRoundedSlotPlaceholder", "createSonicEndcardOutro"]
+  }
+}

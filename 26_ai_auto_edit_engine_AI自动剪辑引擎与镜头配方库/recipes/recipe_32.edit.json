@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_32_anamorphic_fjord_aurora_timelapse",
+  "title_zh": "横屏同机位峡湾极光与雪山晚霞电影遮幅（16:9）",
+  "title_en": "Widescreen Anamorphic Day-to-Aurora & Alpine Sunset Timelapse (16:9)",
+  "genre": "documentary_cinema_16x9",
+  "description_zh": "30_史诗黑金宽银幕开场+18_挪威峡湾晴日到极光星空与川西雪山日照金山同机位演变，叠加20_2.39香槟金线宽银幕遮幅、23_冷杉松针与电影拉焦光学层、28_自然纪录人声槽与31_变形镜头蓝光转场。",
+  "description_en": "Epic gold chapter opener (30_), matched fjord day-to-aurora & snow-mountain sunset pairs (18_), 2.39 champagne-gold cinema matte (20_), pine needles & rack-focus optics (23_), nature doc voice-pocket mix (28_), and anamorphic flare AV transition (31_).",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.3,
+    "fade_out": 0.5
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_10_雪山冰川清冷极境_NordicGlacierClean.cube",
+    "intensity": 0.52
+  },
+  "shots": [
+    {
+      "id": "open",
+      "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_14_横屏宽银幕史诗黑金片头卡_EpicGoldChapter_16x9_4.5s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_11_横屏变形镜头蓝光横扫套件_AnamorphicFlareSweep_16x9_60fps.mp4",
+        "micro_xfade": 0.12,
+        "use_audio": true,
+        "audio_gain_db": -8.0
+      }
+    },
+    {
+      "id": "f_day",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_15a_挪威峡湾晴日倒影_16x9.png",
+      "duration": 3.4,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 1.1
+      }
+    },
+    {
+      "id": "f_aur",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_15b_同机位峡湾极光星空夜色_16x9.png",
+      "duration": 3.8,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_12_梦幻彩虹棱镜眩光扫掠_PrismFlareSweep_1080p60.mp4",
+        "micro_xfade": 0.12
+      }
+    },
+    {
+      "id": "m_day",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_13a_川西雪山晴空碧水_16x9.png",
+      "duration": 3.0,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.08,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 1.0
+      }
+    },
+    {
+      "id": "m_sun",
+      "path": "18_matched_scene_pairs_同机位昼夜气象对照场景/pair_13b_同机位雪山日照金山晚霞_16x9.png",
+      "duration": 3.8,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.08
+    }
+  ],
+  "overlays": [
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_06_苍翠冷杉松针前景框_PineNeedlesFrame_16x9.png",
+      "mode": "alpha_over",
+      "start": 2.9,
+      "end": 9.0,
+      "opacity": 0.58
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_anim_09_电影对焦环呼吸拉焦光学层_CinemaRackFocus_16x9_4s.webm",
+      "mode": "alpha_over",
+      "start": 9.0,
+      "end": 14.6,
+      "opacity": 0.72,
+      "loop": true
+    },
+    {
+      "path": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库/matte_02_239宽银幕极细香槟金线遮幅_CinemaScope239Gold_1920x1080.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 14.8,
+      "opacity": 0.96
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_09_治愈自然纪录人声槽混音_HealingNatureDocVoiceBed_60s.wav",
+      "trim_start": 2.0,
+      "gain_db": -4.0
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_06_高山峡谷凛冽寒风_10s.wav",
+      "gain_db": -25.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_13_宏大交响品牌定音_GrandBrandFanfare_4.5s.wav",
+        "at": 0.5,
+        "align_peak": true,
+        "gain_db": -10.0
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass",
+    "lines": [
+      {
+        "start": 3.4,
+        "end": 8.2,
+        "style": "Main",
+        "text": "北纬六十九度 · 峡湾极光降临"
+      },
+      {
+        "start": 9.6,
+        "end": 14.0,
+        "style": "Main",
+        "text": "暮色燃峰 · 冰川日照金山"
+      }
+    ]
+  }
+}

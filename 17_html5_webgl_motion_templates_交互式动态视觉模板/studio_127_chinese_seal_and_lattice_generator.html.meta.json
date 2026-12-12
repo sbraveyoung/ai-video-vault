@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_127",
+  "file_name": "studio_127_chinese_seal_and_lattice_generator.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_127_chinese_seal_and_lattice_generator.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_svg_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线国风窗棂与几何印框矢量室《Studio 127 · 参数化中式建筑窗棂 (冰裂纹/回纹/海棠窗) 与几何印框生成器 (.svg + PNG) · Chinese Seal & Lattice Generator》：纯程序化生成苏州园林递归冰裂纹、故宫连续回纹、江南四瓣海棠窗与朱白金石风化几何印框，严格零文字零动物人物，支持中心透空视窗遮罩与随机裂纹种子，一键导出无损 .svg 与高清透明 RGBA .png。",
+  "summary_en": "Zero-CDN offline Chinese architectural lattice studio (Studio 127 · Chinese Seal & Lattice Generator): Parametric SVG/PNG generator for cracked-ice lattice, Huiwen fretwork, begonia quatrefoil windows, and distressed geometric seal borders with zero text or animals, optional center viewport cutout, and lossless .svg / RGBA .png export.",
+  "ai_director_notes_zh": "内置 10 个几何密度、线宽、金石微残蚀度与透空窗控件及 7 个操作按钮，导出透明 PNG 可直接作为古风、历史文化与茶道美学视频的前景窗格画框或转场遮罩。",
+  "when_to_use_zh": "需要为国风、年代剧、人文纪录片或古建筑科普视频快速生成高分辨率无损中式窗棂镂空叠层与纯几何印章边框时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出 SVG/PNG 产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["中式建筑窗棂", "冰裂纹海棠窗", "金石几何印框"],
+  "scene_tags": ["国风镂空边框", "无损矢量SVG", "透空前景画框"],
+  "genre_fit": ["国风美学", "人文纪录片", "年代剧包装"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_127_chinese_seal_and_lattice_generator.html' locally to export lossless Chinese architectural lattice .svg & RGBA .png overlays."
+  },
+  "measured_tech": {
+    "file_size_bytes": 14188,
+    "line_count": 199,
+    "html_title": "Studio 127 · 参数化中式建筑窗棂 (冰裂纹/回纹/海棠窗) 与几何印框生成器 (.svg + PNG) · Chinese Seal & Lattice Generator",
+    "render_engine": "HTML5 Parametric SVG + Canvas Export",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 7,
+    "sample_buttons": ["🎲 随机裂纹种子", "⬇ 导出无损 .svg", "⬇ 导出透明 RGBA .png", "苏州园林冰裂纹窗", "故宫金漆回纹格", "江南四瓣海棠窗"],
+    "export_capabilities": ["Lossless Parametric Lattice .svg", "High-Res Transparent RGBA .png"]
+  }
+}

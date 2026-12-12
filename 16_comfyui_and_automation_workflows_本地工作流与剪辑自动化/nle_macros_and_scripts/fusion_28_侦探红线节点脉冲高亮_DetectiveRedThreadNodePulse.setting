@@ -1,0 +1,143 @@
+{
+	Tools = ordered() {
+		DetectiveRedThreadNodePulse = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "ClueBoardPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "NodeCoreMask", Source = "Center", Name = "Clue Node Center (X,Y)" },
+				Input2 = InstanceInput { SourceOp = "SpotlightMask", Source = "Width", Name = "Focus Spotlight Diameter", Default = 0.26 },
+				Input3 = InstanceInput { SourceOp = "SurroundDim", Source = "Gain", Name = "Surrounding Dim Gain", Default = 0.45 },
+				Input4 = InstanceInput { SourceOp = "ThreadLineMask", Source = "Angle", Name = "Red Thread Angle (Deg)", Default = 28.0 },
+				Input5 = InstanceInput { SourceOp = "CrimsonPulseGlow", Source = "Gain", Name = "Crimson Pulse Glow", Default = 1.75 },
+				Input6 = InstanceInput { SourceOp = "FinalClueComp", Source = "Blend", Name = "Master Highlight Mix", Default = 0.92 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FinalClueComp", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				ClueBoardPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 100, 82 } },
+				},
+				SpotlightMask = EllipseMask {
+					Inputs = {
+						Center = Input { Expression = "NodeCoreMask.Center" },
+						Width = Input { Value = 0.26 },
+						Height = Input { Value = 0.26 },
+						SoftEdge = Input { Value = 0.12 },
+						Invert = Input { Value = 1 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 175 } },
+				},
+				SurroundDim = BrightnessContrast {
+					Inputs = {
+						Input = Input { SourceOp = "ClueBoardPipe", Source = "Output" },
+						EffectMask = Input { SourceOp = "SpotlightMask", Source = "Mask" },
+						Gain = Input { Value = 0.45 },
+						Saturation = Input { Value = 0.55 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 430, 82 } },
+				},
+				NodeCoreMask = EllipseMask {
+					Inputs = {
+						Center = Input { Value = { 0.52, 0.54 } },
+						Width = Input { Value = 0.024 },
+						Height = Input { Value = 0.024 },
+						SoftEdge = Input { Value = 0.002 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 290 } },
+				},
+				PulseRingMask = EllipseMask {
+					Inputs = {
+						Center = Input { Expression = "NodeCoreMask.Center" },
+						Width = Input {
+							Value = 0.08,
+							Expression = "0.04 + 0.16 * ((time % 45) / 45)",
+						},
+						Height = Input { Expression = "Width" },
+						Solid = Input { Value = 0 },
+						BorderWidth = Input { Value = 0.0045 },
+						SoftEdge = Input { Value = 0.003 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 385 } },
+				},
+				ThreadLineMask = RectangleMask {
+					Inputs = {
+						Center = Input { Expression = "NodeCoreMask.Center" },
+						Width = Input { Value = 0.65 },
+						Height = Input { Value = 0.003 },
+						Angle = Input { Value = 28.0 },
+						SoftEdge = Input { Value = 0.001 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 260, 480 } },
+				},
+				CrimsonCoreBg = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "NodeCoreMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.95 },
+						TopLeftGreen = Input { Value = 0.12 },
+						TopLeftBlue = Input { Value = 0.16 },
+						TopLeftAlpha = Input { Value = 1.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 450, 290 } },
+				},
+				CrimsonPulseBg = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "PulseRingMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 1.0 },
+						TopLeftGreen = Input { Value = 0.16 },
+						TopLeftBlue = Input { Value = 0.20 },
+						TopLeftAlpha = Input {
+							Value = 0.85,
+							Expression = "1.0 - ((time % 45) / 45)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 450, 385 } },
+				},
+				CrimsonThreadBg = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "ThreadLineMask", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.88 },
+						TopLeftGreen = Input { Value = 0.09 },
+						TopLeftBlue = Input { Value = 0.12 },
+						TopLeftAlpha = Input { Value = 0.78 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 450, 480 } },
+				},
+				MergePinAndPulse = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "CrimsonThreadBg", Source = "Output" },
+						Foreground = Input { SourceOp = "CrimsonPulseBg", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+					},
+					ViewInfo = OperatorInfo { Pos = { 640, 385 } },
+				},
+				MergePinCore = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "MergePinAndPulse", Source = "Output" },
+						Foreground = Input { SourceOp = "CrimsonCoreBg", Source = "Output" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 790, 330 } },
+				},
+				CrimsonPulseGlow = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "MergePinCore", Source = "Output" },
+						Threshold = Input { Value = 0.15 },
+						Gain = Input { Value = 1.75 },
+						XGlowSize = Input { Value = 12.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 940, 330 } },
+				},
+				FinalClueComp = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "SurroundDim", Source = "Output" },
+						Foreground = Input { SourceOp = "CrimsonPulseGlow", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.92 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1100, 82 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "DetectiveRedThreadNodePulse",
+}

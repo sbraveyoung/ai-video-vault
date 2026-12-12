@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat05_model_94_mtl",
+  "file_name": "model_94_古风六角宫廷灯笼_HexagonalPalaceLantern.mtl",
+  "relative_path": "05_3d_models_3D模型/model_94_古风六角宫廷灯笼_HexagonalPalaceLantern.mtl",
+  "category": "05_3d_models_3D模型",
+  "subcategory": "wavefront_mtl_material",
+  "asset_type": "model_3d_mtl",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "Wavefront MTL 材质定义文件「古风六角宫廷灯笼」（隶属主包 model_94_古风六角宫廷灯笼_HexagonalPalaceLantern.glb），内含 1 个材质槽（漫反射主色 #E0D9CC），供同目录 OBJ 网格加载。",
+  "summary_en": "Wavefront MTL material library for 'Hexagonal Palace Lantern' (1 materials; paired with model_94_古风六角宫廷灯笼_HexagonalPalaceLantern.obj and primary GLB 05_3d_models_3D模型/model_94_古风六角宫廷灯笼_HexagonalPalaceLantern.glb).",
+  "ai_director_notes_zh": "作为 model_94_古风六角宫廷灯笼_HexagonalPalaceLantern.obj 的配套材质说明文件，须与 OBJ 保持同级相对路径；若只需单文件即插即用请直接使用 05_3d_models_3D模型/model_94_古风六角宫廷灯笼_HexagonalPalaceLantern.glb。",
+  "when_to_use_zh": "导入 model_94_古风六角宫廷灯笼_HexagonalPalaceLantern.obj 到 Blender/C4D/Maya 时自动随同加载以还原「古风六角宫廷灯笼」表面配色与高光参数。",
+  "avoid_when_zh": "不可独立渲染，也不应重命名（需与 OBJ 内 mtllib 字段严格一致）。",
+  "avoid_tags": [],
+  "narrative_role": "3d_material_companion",
+  "mood_tags": ["古风雅致", "仙侠神秘", "东方史诗", "仪式感"],
+  "scene_tags": ["古装短剧", "仙侠剧集", "非遗文化", "国风片头"],
+  "genre_fit": ["universal_overlay_1x1", "guofeng_xianxia", "short_drama_9x16", "documentary_culture", "wechat_mid_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "3d_scene_import",
+    "has_alpha": false,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i base.mp4 -stream_loop -1 -i \"13_3d_turntables_3D模型动态旋转视频/turn_42_古风六角宫廷灯笼360旋转_9x16_1080x1920.mp4\" -filter_complex \"[0:v]format=gbrp[b];[1:v]format=gbrp[p];[b][p]blend=all_mode=screen:shortest=1,format=yuv420p[v]\" -map \"[v]\" -c:v libx264 -pix_fmt yuv420p out_3d_prop.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 136,
+    "primary_bundle_glb": "05_3d_models_3D模型/model_94_古风六角宫廷灯笼_HexagonalPalaceLantern.glb",
+    "mtl_material_count": 1,
+    "mtl_material_names": ["model_94_古风六角宫廷灯笼_HexagonalPalaceLantern_mat"],
+    "mtl_diffuse_hex_colors": ["#E0D9CC"],
+    "gltf_version": 2,
+    "vertex_count": 2436,
+    "triangle_count": 3352,
+    "mesh_count": 1,
+    "material_count": 1,
+    "bbox_min": [-0.826, -1.02, -0.7202],
+    "bbox_max": [0.826, 1.128, 0.7202],
+    "bbox_size": [1.652, 2.148, 1.4404],
+    "companion_files": {
+      "glb": "05_3d_models_3D模型/model_94_古风六角宫廷灯笼_HexagonalPalaceLantern.glb",
+      "obj": "05_3d_models_3D模型/model_94_古风六角宫廷灯笼_HexagonalPalaceLantern.obj",
+      "mtl": "05_3d_models_3D模型/model_94_古风六角宫廷灯笼_HexagonalPalaceLantern.mtl",
+      "preview_png": "05_3d_models_3D模型/model_94_古风六角宫廷灯笼_HexagonalPalaceLantern_preview.png",
+      "turntable_mp4": "13_3d_turntables_3D模型动态旋转视频/turn_42_古风六角宫廷灯笼360旋转_9x16_1080x1920.mp4"
+    },
+    "turntable_video_path": "13_3d_turntables_3D模型动态旋转视频/turn_42_古风六角宫廷灯笼360旋转_9x16_1080x1920.mp4"
+  }
+}

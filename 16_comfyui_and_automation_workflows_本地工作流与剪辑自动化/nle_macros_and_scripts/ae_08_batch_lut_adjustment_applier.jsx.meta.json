@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_ae_08_batch_lut_adjustment_applier_jsx_0773",
+  "file_name": "ae_08_batch_lut_adjustment_applier.jsx",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_08_batch_lut_adjustment_applier.jsx",
+  "category": "16_comfyui_and_automation_workflows",
+  "subcategory": "after_effects_jsx",
+  "asset_type": "nle_script_jsx",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "After Effects ExtendScript 自动化脚本 `ae_08_batch_lut_adjustment_applier.jsx`（ES3/ES5 严格兼容）：ae_08_batch_lut_adjustment_applier.jsx Batch creates a top Adjustment Layer with Apply Color LUT + M。",
+  "summary_en": "Adobe After Effects ExtendScript (ae_08_batch_lut_adjustment_applier.jsx, ES3/ES5): ae_08_batch_lut_adjustment_applier.jsx Batch creates a top Adjustment Layer with Apply Color LUT + Mix slider across selected compositions (.",
+  "ai_director_notes_zh": "包含脚本函数：IIFE 主入口。在 AE 中一键执行批量导包、构图重构、卡点闪切或字幕条搭建。",
+  "when_to_use_zh": "在 Adobe After Effects 工程中需要一键批量完成 `ae_08_batch_lut_adjustment_applier` 重复搭建工序时运行。",
+  "avoid_when_zh": "严禁改写为 ES6 let/const/箭头函数语法，否则旧版 ExtendScript 引擎会报语法错；不可用 FFmpeg 执行。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["自动化流水线", "工程提效"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Run in Adobe After Effects: File -> Scripts -> Run Script File -> '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/ae_08_batch_lut_adjustment_applier.jsx'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2113,
+    "line_count": 59,
+    "host_app": "Adobe After Effects (ExtendScript ES3/ES5)",
+    "header_description": "ae_08_batch_lut_adjustment_applier.jsx Batch creates a top Adjustment Layer with Apply Color LUT + Mix slider across selected compositions (or the active composition). Strict ES3/ES5 ExtendScript.",
+    "functions": []
+  }
+}

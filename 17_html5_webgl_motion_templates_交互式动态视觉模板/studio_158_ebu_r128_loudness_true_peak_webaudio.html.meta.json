@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_158",
+  "file_name": "studio_158_ebu_r128_loudness_true_peak_webaudio.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_158_ebu_r128_loudness_true_peak_webaudio.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webaudio_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 EBU R128 响度表与真峰值限制器可视化校准台《Studio 158 · EBU R128 响度表与真峰值限制器可视化校准台》：完整实现 ITU-R BS.1770 K 加权滤波级联，实时监测瞬时 (400ms)、短期 (3s)、积分 LUFS 与真峰值 dBTP 曲线，支持加载本地 WAV/音频文件或内置非人声测试总线，导出限幅 48kHz 母带 WAV、JSON 质检报告与 FFmpeg loudnorm 脚本。",
+  "summary_en": "Zero-CDN offline EBU R128 loudness meter and true-peak limiter visualizer (Studio 158): ITU-R BS.1770 K-weighting filter cascade, live Momentary/Short-Term/Integrated LUFS & True-Peak dBTP plotting, local audio file drop-in or zero-vocal test generator, exporting 48kHz limited WAV, JSON QA report, and FFmpeg loudnorm script.",
+  "ai_director_notes_zh": "内置抖音/B站 -14 LUFS、广电 EBU -23 LUFS、流媒体影院 -16 LUFS 与播客 -18 LUFS 四大发布达标线，完美配合 50_ 质检合规矩阵。",
+  "when_to_use_zh": "成片混音交付前需可视化核验响度波动、检查真峰值是否突破 -1.5 dBTP 并一键生成合规报告与 FFmpeg loudnorm 参数时使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出对应媒体/规范文件，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["母带工程", "精准合规", "可视化仪表"],
+  "scene_tags": ["EBU R128响度监测", "真峰值限制校准", "音频交付质检"],
+  "genre_fit": ["全题材成片母带", "广电合规质检", "播客音频工程"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_158_ebu_r128_loudness_true_peak_webaudio.html' locally to measure LUFS/dBTP and export limited 48kHz WAV + JSON compliance report."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13973,
+    "line_count": 161,
+    "html_title": "Studio 158 · EBU R128 响度表与真峰值限制器可视化校准台 (WAV/JSON) · EBU R128 Loudness & True-Peak WebAudio",
+    "render_engine": "WebAudio API + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 6,
+    "button_count": 9,
+    "sample_buttons": ["▶ 启动校准", "↺ 重置", "⬇ 母带 WAV", "⬇ JSON 报告", "⬇ FFmpeg", "抖音/B站 (-14)"],
+    "export_capabilities": ["48kHz True-Peak Limited WAV", "EBU R128 Compliance JSON Report", "FFmpeg loudnorm SH"]
+  }
+}

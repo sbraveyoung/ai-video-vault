@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 79 · 动效花字与 .ass 字幕演练台 · Kinetic ASS Playground</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090c14;color:#eef3fa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#121826;border-bottom:1px solid #26344d;flex-wrap:wrap;gap:8px}
+header h1{font-size:15px;color:#fde047}
+.bar{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input,textarea{background:#1a2335;color:#eef3fa;border:1px solid #30415e;border-radius:6px;padding:6px 10px;font-size:12px}
+button{cursor:pointer}
+button:hover{border-color:#fde047}
+button.primary{background:#ca8a04;border-color:#fde047;color:#0a0d14;font-weight:700}
+main{display:grid;grid-template-columns:310px 1fr 300px;flex:1}
+.side{padding:12px;border-right:1px solid #26344d;background:#0e1421;overflow:auto}
+.side.right{border-right:none;border-left:1px solid #26344d}
+.stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px;background:#060910}
+label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:#94a3b8;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas{border:1px solid #2b3a55;border-radius:8px;max-height:74vh;max-width:100%}
+pre{background:#060911;border:1px solid #223048;border-radius:6px;padding:8px;font-size:10.5px;color:#fef08a;max-height:460px;overflow:auto;white-space:pre-wrap}
+@media(max-width:1024px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio 79 · 中英动效字幕预览与 .ass 代码生成台</h1>
+  <div class="bar">
+    <button id="pDouyin">抖音黄白爆款</button>
+    <button id="pGuofeng">古风鎏金宋体</button>
+    <button id="pCyber">赛博青紫故障</button>
+    <button id="btnAlpha">透明底: 关</button>
+    <button id="btnRec">录制 WebM</button>
+    <button id="btnPng">导出 PNG</button>
+    <button id="btnAss" class="primary">导出 .ass 字幕</button>
+  </div>
+</header>
+<main>
+  <aside class="side">
+    <label>字幕台词 (每行一句，自动分配时长)
+      <textarea id="lines" rows="4">三秒抓住观众注意力
+核心机制彻底拆解
+一键导出标准 ASS 花字</textarea>
+    </label>
+    <div class="row">
+      <label>画幅比例
+        <select id="aspect"><option value="9:16">9:16 (1080×1920)</option><option value="16:9">16:9 (1920×1080)</option></select>
+      </label>
+      <label>入场动效
+        <select id="anim">
+          <option value="pop">弹性 Pop 放大</option>
+          <option value="karaoke">卡拉OK 逐字高亮</option>
+          <option value="typewriter">打字机逐字出现</option>
+          <option value="glitch">故障色散抖动</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>单句时长 (s)<input id="segDur" type="number" min="0.8" max="8" step="0.2" value="2.2"></label>
+      <label>字号 Size<input id="fsize" type="number" min="28" max="120" value="68"></label>
+    </div>
+    <label>字体家族
+      <select id="font">
+        <option value="STHeiti">STHeiti (黑体)</option>
+        <option value="Hiragino Sans GB">Hiragino Sans GB (冬青黑体)</option>
+        <option value="Songti SC">Songti SC (宋体)</option>
+      </select>
+    </label>
+    <div class="row">
+      <label>主色 Primary<input id="cPri" type="color" value="#fde047"></label>
+      <label>高亮色 Secondary<input id="cSec" type="color" value="#ffffff"></label>
+    </div>
+    <div class="row">
+      <label>描边色 Outline<input id="cOut" type="color" value="#090d16"></label>
+      <label>描边宽度<input id="outW" type="number" min="0" max="14" value="6"></label>
+    </div>
+    <label>纵向位置 Y% (<span id="vPos">74</span>%)<input id="posY" type="range" min="15" max="90" value="74"></label>
+  </aside>
+  <section class="stage">
+    <canvas id="cv" width="405" height="720"></canvas>
+  </section>
+  <aside class="side right">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:12px;color:#fde047;font-weight:600">实时 .ass 输出</span>
+      <button id="btnCopy">复制 ASS</button>
+    </div>
+    <pre id="assOut"></pre>
+  </aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let transparentBg = false, startT = performance.now(), rec = null, chunks = [];
+
+function hexToAss(hex) {
+  const h = hex.replace("#", "");
+  return `&H00${h.slice(4,6).toUpperCase()}${h.slice(2,4).toUpperCase()}${h.slice(0,2).toUpperCase()}`;
+}
+function fmtTime(sec) {
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = Math.floor(sec % 60), cs = Math.floor((sec % 1) * 100);
+  return `${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}.${String(cs).padStart(2,"0")}`;
+}
+function getLines() { return $("lines").value.split("\n").map((s) => s.trim()).filter(Boolean); }
+
+function buildAss() {
+  const is916 = $("aspect").value === "9:16";
+  const W = is916 ? 1080 : 1920, H = is916 ? 1920 : 1080;
+  const fsz = Number($("fsize").value), marginV = Math.round(H * (1 - Number($("posY").value) / 100));
+  const anim = $("anim").value, dur = Number($("segDur").value) || 2.2;
+  const hdr = [
+    "[Script Info]", "ScriptType: v4.00+", `PlayResX: ${W}`, `PlayResY: ${H}`, "ScaledBorderAndShadow: yes", "",
+    "[V4+ Styles]",
+    "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+    `Style: Main,${$("font").value},${fsz},${hexToAss($("cPri").value)},${hexToAss($("cSec").value)},${hexToAss($("cOut").value)},&H80000000,-1,0,0,0,100,100,2,0,1,${$("outW").value},2,2,60,60,${marginV},1`, "",
+    "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
+  ];
+  const ls = getLines();
+  ls.forEach((txt, i) => {
+    const t0 = i * dur, t1 = (i + 1) * dur;
+    let body = txt;
+    if (anim === "pop") body = `{\\fad(80,100)\\fscx70\\fscy70\\t(0,180,\\fscx108\\fscy108)\\t(180,300,\\fscx100\\fscy100)}${txt}`;
+    else if (anim === "karaoke") {
+      const chars = [...txt], per = Math.max(5, Math.round((dur * 80) / Math.max(1, chars.length)));
+      body = chars.map((ch) => `{\\kf${per}}${ch}`).join("");
+    } else if (anim === "typewriter") {
+      const chars = [...txt], step = Math.max(40, Math.round((dur * 700) / Math.max(1, chars.length)));
+      body = chars.map((ch, k) => `{\\alpha&HFF&\\t(${k*step},${k*step+50},\\alpha&H00&)}${ch}`).join("");
+    } else if (anim === "glitch") {
+      body = `{\\fad(60,80)\\t(0,90,\\fscy115\\frz-2)\\t(90,180,\\fscy100\\frz0)}${txt}`;
+    }
+    hdr.push(`Dialogue: 0,${fmtTime(t0)},${fmtTime(t1)},Main,,0,0,0,,${body}`);
+  });
+  return hdr.join("\n") + "\n";
+}
+
+function updateAss() {
+  $("vPos").textContent = $("posY").value;
+  $("assOut").textContent = buildAss();
+}
+
+function render(now) {
+  const is916 = $("aspect").value === "9:16";
+  const cv = $("cv"), W = is916 ? 405 : 720, H = is916 ? 720 : 405;
+  if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  const ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, W, H);
+  if (!transparentBg) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#10192c"); g.addColorStop(1, "#070a12");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  const ls = getLines();
+  const dur = Math.max(0.5, Number($("segDur").value) || 2.2);
+  const t = ((now - startT) / 1000) % (Math.max(1, ls.length) * dur);
+  const idx = Math.floor(t / dur), u = (t % dur) / dur;
+  const text = ls[idx] || "动效字幕";
+  const scaleRatio = W / (is916 ? 1080 : 1920);
+  const fsz = Math.round(Number($("fsize").value) * scaleRatio * 1.15);
+  const y = H * (Number($("posY").value) / 100);
+  const anim = $("anim").value;
+
+  ctx.save();
+  ctx.translate(W / 2, y);
+  let sc = 1, gx = 0;
+  if (anim === "pop") sc = u < 0.12 ? 0.65 + (u / 0.12) * 0.45 : u < 0.22 ? 1.1 - ((u - 0.12) / 0.1) * 0.1 : 1.0;
+  if (anim === "glitch" && (u < 0.15 || (u > 0.5 && u < 0.56))) gx = Math.sin(now * 0.2) * 5;
+  ctx.scale(sc, sc);
+  ctx.font = `bold ${fsz}px "${$("font").value}", "PingFang SC", sans-serif`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.lineWidth = Math.max(2, Number($("outW").value) * scaleRatio * 1.6);
+  ctx.lineJoin = "round";
+
+  let showText = text;
+  if (anim === "typewriter") showText = [...text].slice(0, Math.max(1, Math.ceil([...text].length * Math.min(1, u * 1.4)))).join("");
+
+  if (anim === "glitch" && Math.abs(gx) > 0.5) {
+    ctx.fillStyle = "rgba(0,255,255,0.7)"; ctx.fillText(showText, gx, 0);
+    ctx.fillStyle = "rgba(255,0,128,0.7)"; ctx.fillText(showText, -gx, 0);
+  }
+  ctx.strokeStyle = $("cOut").value;
+  ctx.strokeText(showText, 0, 0);
+  if (anim === "karaoke") {
+    const mw = ctx.measureText(showText).width;
+    ctx.fillStyle = $("cSec").value; ctx.fillText(showText, 0, 0);
+    ctx.save(); ctx.beginPath(); ctx.rect(-mw / 2, -fsz, mw * Math.min(1, u * 1.25), fsz * 2); ctx.clip();
+    ctx.fillStyle = $("cPri").value; ctx.fillText(showText, 0, 0); ctx.restore();
+  } else {
+    ctx.fillStyle = $("cPri").value; ctx.fillText(showText, 0, 0);
+  }
+  ctx.restore();
+  requestAnimationFrame(render);
+}
+
+["lines","aspect","anim","segDur","fsize","font","cPri","cSec","cOut","outW","posY"].forEach((id) => $(id).addEventListener("input", updateAss));
+$("pDouyin").onclick = () => { $("font").value="STHeiti"; $("cPri").value="#fde047"; $("cSec").value="#ffffff"; $("cOut").value="#090d16"; $("outW").value=7; $("anim").value="pop"; updateAss(); };
+$("pGuofeng").onclick = () => { $("font").value="Songti SC"; $("cPri").value="#f3d285"; $("cSec").value="#fff7ed"; $("cOut").value="#2a160c"; $("outW").value=4; $("anim").value="typewriter"; updateAss(); };
+$("pCyber").onclick = () => { $("font").value="Hiragino Sans GB"; $("cPri").value="#38bdf8"; $("cSec").value="#e879f9"; $("cOut").value="#0b1026"; $("outW").value=6; $("anim").value="glitch"; updateAss(); };
+$("btnAlpha").onclick = () => { transparentBg = !transparentBg; $("btnAlpha").textContent = "透明底: " + (transparentBg ? "开" : "关"); };
+$("btnCopy").onclick = () => navigator.clipboard && navigator.clipboard.writeText($("assOut").textContent);
+$("btnPng").onclick = () => { const a = document.createElement("a"); a.href = $("cv").toDataURL("image/png"); a.download = "kinetic_subtitle_frame.png"; a.click(); };
+$("btnAss").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([buildAss()], { type: "text/plain;charset=utf-8" }));
+  a.download = "kinetic_subtitles.ass"; a.click();
+};
+$("btnRec").onclick = () => {
+  if (rec && rec.state === "recording") { rec.stop(); return; }
+  if (!window.MediaRecorder) return;
+  chunks = []; rec = new MediaRecorder($("cv").captureStream(30), { mimeType: "video/webm" });
+  rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(chunks, { type: "video/webm" }));
+    a.download = "kinetic_subtitles.webm"; a.click(); $("btnRec").textContent = "录制 WebM";
+  };
+  rec.start(); $("btnRec").textContent = "⏹ 停止录制";
+};
+updateAss(); requestAnimationFrame(render);
+</script>
+</body>
+</html>

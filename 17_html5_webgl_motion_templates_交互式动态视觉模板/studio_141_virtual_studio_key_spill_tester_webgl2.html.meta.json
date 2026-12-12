@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_141",
+  "file_name": "studio_141_virtual_studio_key_spill_tester_webgl2.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_141_virtual_studio_key_spill_tester_webgl2.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_webgl2_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 WebGL2 虚拟演播厅色键抠像与光回裹调试台《Studio 141 · WebGL2 虚拟演播厅色键溢色抑制与环境光回裹合成器 (PNG / Matte / FFmpeg) · Virtual Studio Key Spill Tester WebGL2》：基于 GLSL ES 3.00 实现 CbCr 色度抠像、黑白场裁切、亮度保持型绿/蓝溢色抑制与 8 采样环境背景光回裹（Light-Wrap），支持导入本地前景/虚拟影棚或切换内置无人物几何道具测试板，支持合成图、Alpha 遮罩、溢色分屏检视及一键导出合成 PNG、Alpha 遮罩与 FFmpeg colorkey+despill 脚本。",
+  "summary_en": "Zero-CDN offline WebGL2 chroma-key spill suppressor and light-wrap compositor (Studio 141 · Virtual Studio Key Spill Tester WebGL2): GLSL ES 3.00 CbCr keyer with clip black/white matte refinement, luminance-preserving green/blue spill suppression, 8-tap blurred ambient backdrop light-wrap, local foreground/backdrop drop or built-in non-human studio prop plates, plus composite PNG, alpha matte PNG, and FFmpeg script export.",
+  "ai_director_notes_zh": "内置 13 个色键溢色与视口控件及 7 个操作按钮（含标准绿幕精抠、强绿溢色压制、电影蓝幕合成、暖光棚强回裹 4 套预设），与 19_ 虚拟演播厅底图库无缝协同调校抠像与溢色参数。",
+  "when_to_use_zh": "需要验证绿幕/蓝幕前景与 19_ 虚拟演播厅背景的边缘羽化、溢色压制和环境光回裹融合效果，并导出对应 FFmpeg 抠像去溢色命令时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器运行并导出 PNG / .sh 脚本，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["色键抠像调试", "溢色抑制Despill", "环境光回裹"],
+  "scene_tags": ["WebGL2虚拟影棚", "19类目背景协同", "Alpha遮罩检视"],
+  "genre_fit": ["虚拟演播厅口播", "商业棚拍后期", "绿幕蓝幕合成质检"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_141_virtual_studio_key_spill_tester_webgl2.html' locally to tune chroma-key despill + light-wrap and export PNG, matte, or FFmpeg colorkey+despill .sh."
+  },
+  "measured_tech": {
+    "file_size_bytes": 13978,
+    "line_count": 145,
+    "html_title": "Studio 141 · WebGL2 虚拟演播厅色键溢色抑制与环境光回裹合成器 (PNG / Matte / FFmpeg) · Virtual Studio Key Spill Tester WebGL2",
+    "render_engine": "WebGL2 (GLSL ES 3.00)",
+    "zero_cdn_offline": true,
+    "control_input_count": 13,
+    "button_count": 7,
+    "sample_buttons": ["⬇ 合成 PNG", "⬇ Alpha 遮罩", "⬇ FFmpeg 脚本", "标准绿幕精抠", "强绿溢色压制", "电影蓝幕合成"],
+    "export_capabilities": ["Keyed & Light-Wrapped Composite PNG", "Refined Alpha Matte PNG", "FFmpeg colorkey + despill Shell Script"]
+  }
+}

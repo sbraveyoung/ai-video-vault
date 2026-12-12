@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat21_safe_14_goldenspiral_16x9_png_12c7",
+  "file_name": "safe_14_斐波那契黄金螺旋构图线_GoldenSpiral_16x9.png",
+  "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_14_斐波那契黄金螺旋构图线_GoldenSpiral_16x9.png",
+  "category": "21_cover_and_thumbnail_templates",
+  "subcategory": "safe_zone_guide_rgba",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "1920x1080（16:9）RGBA 平台 UI 安全区/构图参考遮罩「斐波那契黄金螺旋构图线」，安全无遮挡核心区 [408, 320, 756, 756]。",
+  "summary_en": "1920x1080 (16:9) RGBA platform UI safe-zone / composition guide (Golden Spiral), unobstructed safe bbox [408, 320, 756, 756].",
+  "ai_director_notes_zh": "透明占比 97.2%，实测无遮挡安全视窗 transparent_viewport_bbox=[408, 320, 756, 756] (x=408, y=320, w=756, h=756)，不透明装饰区 opaque_bbox=[86, 0, 1749, 1080]。 仅在排版检查阶段叠放于顶层确认标题与主体不落入平台按钮/评论区；最终导出成片前必须隐藏或移除本参考层！",
+  "when_to_use_zh": "在抖音/视频号/小红书/B站/YouTube 封面或竖屏成片排版时，临时开启「斐波那契黄金螺旋构图线」避让平台 UI 控件。",
+  "avoid_when_zh": "严禁将安全区红框/参考线直接渲染进最终对外发布的视频或封面图中！",
+  "avoid_tags": ["avoid_portrait_stretch", "avoid_exceeding_safe_area"],
+  "narrative_role": "ui_safe_zone_reference",
+  "mood_tags": ["安全区质检", "高奢", "精致", "商业质感"],
+  "scene_tags": ["产品展示", "品牌片头", "直播包装"],
+  "genre_fit": ["电商带货", "美妆种草", "品牌TVC"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": true,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "ffmpeg -i draft_frame.png -i '21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_14_斐波那契黄金螺旋构图线_GoldenSpiral_16x9.png' -filter_complex \"overlay=0:0\" safezone_qa_preview.png  # QA check only; remove guide layer before final export"
+  },
+  "measured_tech": {
+    "file_size_bytes": 31801,
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": "16:9",
+    "color_mode": "RGBA",
+    "has_alpha": true,
+    "dominant_hex_colors": ["#F8B828", "#081828", "#F8F8F8", "#283848"],
+    "mean_luma": 0.5915,
+    "transparent_ratio": 0.9723,
+    "opaque_bbox": [86, 0, 1749, 1080],
+    "transparent_viewport_bbox": [408, 320, 756, 756]
+  }
+}

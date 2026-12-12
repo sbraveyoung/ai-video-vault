@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat47_run_ai_editor_regression",
+  "file_name": "run_ai_editor_regression.py",
+  "relative_path": "47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py",
+  "category": "47_ai_end_to_end_pipeline_benchmarks",
+  "subcategory": "regression_runner",
+  "asset_type": "python_cli_tool",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "AI 全自动剪辑端到端回归 CLI（13 项确定性检查）：一键测试 ai_asset_retriever.py 检索延迟（<200ms）、recipe_*.edit.json --dry-run、ai_meta_validator.py --strict 侧车审计、FFmpeg 能力探测、实渲染样片清点、混合语义/多机位/3:4 检索、口播编译、溯源与视觉质检、多 NLE 导出、MCP stdio 9 工具往返、vault_doctor 自检、AI 导演一键成片三平台 dry-run 与全局技能/MCP/LaunchAgent 集成验证。",
+  "summary_en": "End-to-end 13-check AI editor regression CLI (--quick / --full / --json): retriever latency SLA, recipe dry-runs, strict sidecar audit, FFmpeg capability probes, render-proof inventory, hybrid semantic/room-pack/3:4 search, voice compiler, receipt & visual QC, multi-NLE exporter, MCP stdio 9-tool roundtrip, vault_doctor preflight, 3-platform director autopilot dry-run, and global integration verify.",
+  "ai_director_notes_zh": "纯标准库 + 引擎模块进程内调用（dry-run 不编码，秒级完成）；--quick 抽样约 25 个配方并严格审计 26,47 类目，--full 全量 100 配方 + 全库类目。退出码 0 = 全部 PASS。",
+  "when_to_use_zh": "提交 26_ 配方/渲染器改动、新素材入库、升级 FFmpeg 或 Python 运行时之后、交付前做一键回归。",
+  "avoid_when_zh": "不产出任何画面/音频素材，仅用于自动化验收与回归；不要当作剪辑素材检索。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "qa_benchmark",
+  "mood_tags": ["自动化回归", "质量闸门"],
+  "scene_tags": ["CLI工具", "CI验收"],
+  "genre_fit": ["ai_pipeline", "qa_regression", "automation"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": 0.0,
+    "ffmpeg_snippet": "/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python -B 47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py --quick"
+  },
+  "measured_tech": {
+    "file_size_bytes": 24004,
+    "language": "python3",
+    "line_count": 493,
+    "cli_flags": ["--quick", "--full", "--json"],
+    "checks": [
+      "retrieval_latency_sla",
+      "recipe_dryrun",
+      "meta_validator_strict",
+      "ffmpeg_capabilities",
+      "render_proof_inventory",
+      "hybrid_semantic_search",
+      "voice_to_timeline_compiler",
+      "receipt_and_visual_qc",
+      "nle_project_exporter",
+      "mcp_stdio_roundtrip",
+      "vault_doctor_preflight",
+      "director_autopilot_dryrun",
+      "global_integration_verify"
+    ],
+    "latency_sla_ms": 200.0,
+    "exit_code_semantics": "0=all PASS, 1=any FAIL"
+  }
+}

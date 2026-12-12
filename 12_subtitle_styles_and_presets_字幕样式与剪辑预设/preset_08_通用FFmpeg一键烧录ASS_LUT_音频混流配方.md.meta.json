@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_08_ffmpeg_ass_lut_md_a4aa",
+  "file_name": "preset_08_通用FFmpeg一键烧录ASS_LUT_音频混流配方.md",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_08_通用FFmpeg一键烧录ASS_LUT_音频混流配方.md",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "subtitle_recipe_md",
+  "asset_type": "markdown_template",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "FFmpeg 字幕烧录+LUT调色+音频混流一站式配方手册《通用 FFmpeg 一键烧录 ASS 字幕 + 3D LUT + VFX + 音频混流配方手册》，共 41 行、2 段可直接执行命令。",
+  "summary_en": "FFmpeg one-shot ASS burn-in, LUT grading, and audio muxing recipe guide (通用 FFmpeg 一键烧录 ASS 字幕 + 3D LUT + VFX + 音频混流配方手册), 2 runnable command blocks.",
+  "ai_director_notes_zh": "涵盖章节：通用 FFmpeg 一键烧录 ASS 字幕 + 3D LUT + VFX + 音频混流配方手册 / 一、7 套字幕样式预设一键对照表 / 二、FFmpeg 一键批量成片标准命令（直接改路径运行） / 配方 1：动态空镜 + 3D LUT + ASS 动效字幕 + BGM/环境音双轨混音 / 配方 2：黑底滤色 VFX + 35mm 胶片颗粒叠层（Soft Light） / 三、剪映 / Premiere / DaVinci 快速导入说明。AI 剪辑 Agent 可直接复用其中的滤镜链顺序避免字幕被 LUT 偏色。",
+  "when_to_use_zh": "当需要一步将字幕、调色 LUT 与混音音频合成交付成片时查阅本配方。",
+  "avoid_when_zh": "注意遵循先 LUT 调色后烧录 ASS 字幕的滤镜顺序，防止 LUT 污染字幕纯色。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "editorial_blueprint",
+  "mood_tags": ["字幕排版", "视觉强调"],
+  "scene_tags": ["通用剪辑轨道", "视觉包装", "跨题材素材"],
+  "genre_fit": ["AI短剧", "抖音短视频", "微信视频号"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Inspect FFmpeg ASS+LUT+Audio burn-in recipes in '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_08_通用FFmpeg一键烧录ASS_LUT_音频混流配方.md' before batch mastering"
+  },
+  "measured_tech": {
+    "file_size_bytes": 4115,
+    "line_count": 41,
+    "char_count": 2749,
+    "heading_count": 6,
+    "title": "通用 FFmpeg 一键烧录 ASS 字幕 + 3D LUT + VFX + 音频混流配方手册",
+    "top_headings": [
+      "通用 FFmpeg 一键烧录 ASS 字幕 + 3D LUT + VFX + 音频混流配方手册",
+      "一、7 套字幕样式预设一键对照表",
+      "二、FFmpeg 一键批量成片标准命令（直接改路径运行）",
+      "配方 1：动态空镜 + 3D LUT + ASS 动效字幕 + BGM/环境音双轨混音",
+      "配方 2：黑底滤色 VFX + 35mm 胶片颗粒叠层（Soft Light）",
+      "三、剪映 / Premiere / DaVinci 快速导入说明"
+    ],
+    "table_rows": 9,
+    "code_blocks": 2
+  }
+}

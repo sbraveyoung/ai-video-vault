@@ -1,0 +1,183 @@
+{
+  "last_node_id": 13,
+  "last_link_id": 14,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImageBatchFromDir",
+      "pos": [40, 420],
+      "size": [380, 175],
+      "title": "批量读取空镜目录队列（支持断点续跑 start_index）",
+      "properties": {"Node name for S&R": "LoadImageBatchFromDir"},
+      "widgets_values": [
+        "/Users/sbraveyoung/Downloads/AI/video/01_images_图片素材/nature_scenery_自然风光与通用空镜",
+        12,
+        0,
+        true
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": [], "slot_index": 1},
+        {"name": "COUNT", "type": "INT", "links": [], "slot_index": 2}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "ImageScaleToTotalPixels",
+      "pos": [460, 420],
+      "size": [260, 82],
+      "title": "统一归一化至 1.0 MP（MPS 批处理稳定显存线）",
+      "properties": {"Node name for S&R": "ImageScaleToTotalPixels"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 1}],
+      "widgets_values": ["lanczos", 1.0],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [3], "slot_index": 0}]
+    },
+    {
+      "id": 3,
+      "type": "UnetLoaderGGUF",
+      "pos": [40, 80],
+      "size": [360, 58],
+      "title": "Mac MPS 极速批量：Flux.1-schnell GGUF Q8_0 (6步)",
+      "properties": {"Node name for S&R": "UnetLoaderGGUF"},
+      "widgets_values": ["Flux/flux1-schnell-Q8_0.gguf"],
+      "outputs": [{"name": "MODEL", "type": "MODEL", "links": [4], "slot_index": 0}]
+    },
+    {
+      "id": 4,
+      "type": "DualCLIPLoader",
+      "pos": [40, 175],
+      "size": [360, 106],
+      "properties": {"Node name for S&R": "DualCLIPLoader"},
+      "widgets_values": ["clip_l.safetensors", "t5xxl_fp16.safetensors", "flux"],
+      "outputs": [{"name": "CLIP", "type": "CLIP", "links": [5, 6], "slot_index": 0}]
+    },
+    {
+      "id": 5,
+      "type": "VAELoader",
+      "pos": [40, 315],
+      "size": [360, 58],
+      "properties": {"Node name for S&R": "VAELoader"},
+      "widgets_values": ["ae.safetensors"],
+      "outputs": [{"name": "VAE", "type": "VAE", "links": [7, 13], "slot_index": 0}]
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [460, 80],
+      "size": [420, 120],
+      "title": "跨镜头统一影调与氛围引导（空镜关键帧）",
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 5}],
+      "widgets_values": ["Cohesive cinema color science across empty establishing sets, refined atmospheric depth haze, natural 35mm highlight roll-off, rich micro-contrast, strictly faithful architectural layout, no people, no text, no logos."],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [8], "slot_index": 0}]
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [460, 235],
+      "size": [420, 90],
+      "properties": {"Node name for S&R": "CLIPTextEncode"},
+      "inputs": [{"name": "clip", "type": "CLIP", "link": 6}],
+      "widgets_values": ["people, faces, crowd, animals, cartoon, text, watermark, logo, color shift, halo artifacts"],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [9], "slot_index": 0}]
+    },
+    {
+      "id": 8,
+      "type": "FluxGuidance",
+      "pos": [920, 80],
+      "size": [220, 58],
+      "properties": {"Node name for S&R": "FluxGuidance"},
+      "inputs": [{"name": "conditioning", "type": "CONDITIONING", "link": 8}],
+      "widgets_values": [2.5],
+      "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [10], "slot_index": 0}]
+    },
+    {
+      "id": 9,
+      "type": "VAEEncode",
+      "pos": [920, 420],
+      "size": [220, 50],
+      "properties": {"Node name for S&R": "VAEEncode"},
+      "inputs": [
+        {"name": "pixels", "type": "IMAGE", "link": 3},
+        {"name": "vae", "type": "VAE", "link": 7}
+      ],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [11], "slot_index": 0}]
+    },
+    {
+      "id": 10,
+      "type": "KSampler",
+      "pos": [1190, 80],
+      "size": [320, 262],
+      "title": "锁定固定种子 (fixed) 保证全组画风一致",
+      "properties": {"Node name for S&R": "KSampler"},
+      "inputs": [
+        {"name": "model", "type": "MODEL", "link": 4},
+        {"name": "positive", "type": "CONDITIONING", "link": 10},
+        {"name": "negative", "type": "CONDITIONING", "link": 9},
+        {"name": "latent_image", "type": "LATENT", "link": 11}
+      ],
+      "widgets_values": [21774011, "fixed", 6, 1.0, "euler", "simple", 0.36],
+      "outputs": [{"name": "LATENT", "type": "LATENT", "links": [12], "slot_index": 0}]
+    },
+    {
+      "id": 11,
+      "type": "VAEDecode",
+      "pos": [1550, 80],
+      "size": [210, 46],
+      "properties": {"Node name for S&R": "VAEDecode"},
+      "inputs": [
+        {"name": "samples", "type": "LATENT", "link": 12},
+        {"name": "vae", "type": "VAE", "link": 13}
+      ],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [14], "slot_index": 0}]
+    },
+    {
+      "id": 12,
+      "type": "ImageSharpen",
+      "pos": [1800, 80],
+      "size": [240, 106],
+      "properties": {"Node name for S&R": "ImageSharpen"},
+      "inputs": [{"name": "image", "type": "IMAGE", "link": 14}],
+      "widgets_values": [1, 0.65, 0.22],
+      "outputs": [{"name": "IMAGE", "type": "IMAGE", "links": [15], "slot_index": 0}]
+    },
+    {
+      "id": 13,
+      "type": "SaveImage",
+      "pos": [2080, 80],
+      "size": [320, 280],
+      "title": "批量落盘空镜定调关键帧序列",
+      "properties": {"Node name for S&R": "SaveImage"},
+      "inputs": [{"name": "images", "type": "IMAGE", "link": 15}],
+      "widgets_values": ["mac_mps_batch_empty_set_keyframe"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "IMAGE"],
+    [3, 2, 0, 9, 0, "IMAGE"],
+    [4, 3, 0, 10, 0, "MODEL"],
+    [5, 4, 0, 6, 0, "CLIP"],
+    [6, 4, 0, 7, 0, "CLIP"],
+    [7, 5, 0, 9, 1, "VAE"],
+    [8, 6, 0, 8, 0, "CONDITIONING"],
+    [9, 7, 0, 10, 2, "CONDITIONING"],
+    [10, 8, 0, 10, 1, "CONDITIONING"],
+    [11, 9, 0, 10, 3, "LATENT"],
+    [12, 10, 0, 11, 0, "LATENT"],
+    [13, 5, 0, 11, 1, "VAE"],
+    [14, 11, 0, 12, 0, "IMAGE"],
+    [15, 12, 0, 13, 0, "IMAGE"]
+  ],
+  "groups": [
+    {
+      "title": "wf_21 Mac Apple Silicon (MPS) 文件夹批量空镜关键帧统一影调渲染队列",
+      "bounding": [20, 20, 2400, 610],
+      "color": "#2d4f67"
+    }
+  ],
+  "config": {},
+  "extra": {
+    "mac_mps_notes": "Loads a folder of empty-set stills in batch via LoadImageBatchFromDir and harmonizes lighting/color through 6-step Flux.1-schnell GGUF Q8_0 (fixed seed, denoise 0.36) on Apple Silicon MPS."
+  },
+  "version": 0.4
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "01_ui_16",
+  "file_name": "ui_16_金色流光国风奢华边角框_1080x1920.png",
+  "relative_path": "01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_16_金色流光国风奢华边角框_1080x1920.png",
+  "category": "01_images_图片素材",
+  "subcategory": "overlays_UI贴纸与字幕条_透明PNG",
+  "asset_type": "image_overlay_rgba",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "原生 RGBA 透明通道 UI 叠加层「金色流光国风奢华边角框」（1080x1920 / 9:16），透明区域占比 98.3%，实测有效实体位于 [42, 30, 997, 1861]，最大纯净透明视窗为 [80,96,920,1728]，图形呈偏暖色调、高明度通透（平均亮度 200.6，主色 #F1CA75/#EBC16E/#EFC573）。",
+  "summary_en": "Transparent RGBA PNG overlay (1080x1920, 9:16, 98.3% transparent) featuring Chinese traditional aesthetics; primary transparent viewport [80,96,920,1728], dominant tones #F1CA75/#EBC16E/#EFC573.",
+  "ai_director_notes_zh": "全画幅透明叠加包装（1080x1920），按 1:1 像素对齐直接 overlay=0:0 置于主画面上层；人物主体与核心字幕请优先排布在实测最大透明视窗 [80,96,920,1728] 内部以避免与边框/暗角冲突。",
+  "when_to_use_zh": "适用于 9:16 画幅的金色流光国风奢华边角框场景包装、画幅氛围修饰、分屏结构化展示或底部字幕防撞压暗。",
+  "avoid_when_zh": "切勿将 9:16 全画幅边框直接非等比拉伸到反向画幅（16:9），以免边缘变形或遮挡主体；避免与同位置重型文字/贴纸二次叠压。",
+  "avoid_tags": ["avoid_landscape_stretch", "avoid_occluding_subject_or_text"],
+  "narrative_role": "overlay_ui",
+  "mood_tags": ["国潮典雅", "清晰包装", "透明叠加", "信息增强"],
+  "scene_tags": ["东方美学", "UI贴片", "9:16包装", "后期合成"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "kuaishou_short", "xiaohongshu_9x16", "costume_xianxia"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "alpha_over",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i input.mp4 -i '01_images_图片素材/overlays_UI贴纸与字幕条_透明PNG/ui_16_金色流光国风奢华边角框_1080x1920.png' -filter_complex \"[0:v][1:v]overlay=0:0:shortest=1\" -c:v libx264 -pix_fmt yuv420p -c:a copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 13335,
+    "width": 1080,
+    "height": 1920,
+    "aspect_ratio": "9:16",
+    "color_mode": "RGBA",
+    "dominant_hex_colors": ["#F1CA75", "#EBC16E", "#EFC573", "#F1C876"],
+    "mean_luma": 200.6,
+    "color_temp_feel": "warm",
+    "transparent_ratio": 0.9834,
+    "opaque_bbox": [42, 30, 997, 1861],
+    "transparent_viewport_bbox": [80, 96, 920, 1728],
+    "is_reference_guide": false
+  }
+}

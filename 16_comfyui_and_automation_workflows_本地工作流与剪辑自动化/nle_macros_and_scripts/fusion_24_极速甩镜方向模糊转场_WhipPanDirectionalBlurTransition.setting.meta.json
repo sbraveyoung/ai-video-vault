@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_fusion_24_whippandirectionalblurtransition",
+  "file_name": "fusion_24_极速甩镜方向模糊转场_WhipPanDirectionalBlurTransition.setting",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_24_极速甩镜方向模糊转场_WhipPanDirectionalBlurTransition.setting",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "davinci_fusion_macro",
+  "asset_type": "fusion_macro",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "DaVinci Resolve Fusion 节点宏 `WhipPanDirectionalBlurTransition`（「极速甩镜方向模糊转场」）：由单进度滑块联动正弦甩镜位移、可控角度方向模糊、红通道色散拖影与瞬时高光提亮。",
+  "summary_en": "DaVinci Resolve Fusion MacroOperator 'WhipPanDirectionalBlurTransition' driving angle-coupled whip-pan translation, directional motion blur, subtle red-channel chroma smear, and peak velocity exposure kick from a single 0-1 progress control.",
+  "ai_director_notes_zh": "建议在切点前后各 6 帧对 Transition Progress 打 0 -> 1 关键帧，配合 02_/sfx_02_快速挥动转场_FastWhoosh.wav 实现丝滑音画同步卡点甩镜。",
+  "when_to_use_zh": "抖音快剪卡点、探店转场、多地标蒙太奇及高能预告片切镜冲击时作为调整片段效果加载。",
+  "avoid_when_zh": "静谧慢节奏抒情片或大段访谈字幕同屏时慎用强甩镜，避免打断阅读。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["动感快剪", "极速冲击", "卡点转场", "高能节奏"],
+  "scene_tags": [
+    "场景切换",
+    "卡点蒙太奇",
+    "预告片剪辑",
+    "调整层转场",
+    "甩镜转场",
+    "方向模糊",
+    "Whip Pan",
+    "卡点快剪",
+    "达芬奇宏",
+    "运动模糊",
+    "directional blur",
+    "transition macro",
+    "chroma smear",
+    "DaVinci Fusion"
+  ],
+  "genre_fit": ["抖音短视频", "商业快剪", "旅拍混剪", "预告片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Copy '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/nle_macros_and_scripts/fusion_24_极速甩镜方向模糊转场_WhipPanDirectionalBlurTransition.setting' into DaVinci Resolve Fusion Templates/Edit/Effects/ and apply 'WhipPanDirectionalBlurTransition'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 3325,
+    "line_count": 82,
+    "host_app": "DaVinci Resolve Fusion",
+    "macro_name": "WhipPanDirectionalBlurTransition",
+    "exposed_parameters": [
+      "Transition Progress (0-1)",
+      "Whip Pan Angle (Deg)",
+      "Peak Directional Blur",
+      "Peak Velocity Exposure",
+      "Edge Wrap (2=Wrap 3=Mirror)",
+      "Master Effect Blend"
+    ],
+    "internal_nodes": ["WhipPipe", "WhipSlideXform", "WhipDirBlur", "ChromaRedShift", "ChromaSmearJoin", "WhipExposureKick", "WhipMasterMix"]
+  }
+}

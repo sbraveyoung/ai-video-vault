@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <title>Multi-Eave Classical Pagoda Swept Roofline Silhouette</title>
+  <defs>
+    <linearGradient id="gold265" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="45%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="eave265" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="50%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <!-- Finial Spire (BaoDing) -->
+  <line x1="256" y1="34" x2="256" y2="112" stroke="url(#gold265)" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="256" cy="52" r="9" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+  <polygon points="256,74 268,94 256,110 244,94" fill="url(#gold265)"/>
+  <!-- Tier 1 Upper Swept Eave -->
+  <path d="M256 108 C222 146 176 168 128 176 C152 186 176 188 196 188 H316 C336 188 360 186 384 176 C336 168 290 146 256 108 Z" fill="url(#gold265)" fill-opacity="0.22" stroke="url(#eave265)" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="200" y="188" width="112" height="44" stroke="url(#gold265)" stroke-width="4"/>
+  <path d="M228 188 V232 M256 188 V232 M284 188 V232" stroke="#FDE68A" stroke-width="2.5"/>
+  <!-- Tier 2 Middle Swept Eave -->
+  <path d="M200 232 C164 254 122 268 84 274 C112 286 144 288 172 288 H340 C368 288 400 286 428 274 C390 268 348 254 312 232 Z" fill="url(#gold265)" fill-opacity="0.22" stroke="url(#eave265)" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="176" y="288" width="160" height="52" stroke="url(#gold265)" stroke-width="4"/>
+  <path d="M210 288 V340 M256 288 V340 M302 288 V340" stroke="#FDE68A" stroke-width="2.5"/>
+  <!-- Tier 3 Ground Swept Eave -->
+  <path d="M176 340 C134 366 88 380 46 386 C78 398 116 402 148 402 H364 C396 402 434 398 466 386 C424 380 378 366 336 340 Z" fill="url(#gold265)" fill-opacity="0.24" stroke="url(#eave265)" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Stone Plinth Foundation -->
+  <rect x="148" y="402" width="216" height="44" stroke="url(#gold265)" stroke-width="4.5"/>
+  <rect x="112" y="446" width="288" height="24" rx="3" fill="url(#gold265)" fill-opacity="0.28" stroke="url(#gold265)" stroke-width="4"/>
+  <path d="M236 446 V416 A20 20 0 0 1 276 416 V446" stroke="#FEF3C7" stroke-width="3.5"/>
+</svg>

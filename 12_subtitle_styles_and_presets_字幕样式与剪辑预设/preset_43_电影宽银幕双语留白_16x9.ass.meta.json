@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat12_preset_43_ass",
+  "file_name": "preset_43_电影宽银幕双语留白_16x9.ass",
+  "relative_path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_43_电影宽银幕双语留白_16x9.ass",
+  "category": "12_subtitle_styles_and_presets",
+  "subcategory": "ass_subtitle_preset",
+  "asset_type": "subtitle_ass",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "ASS 动态字幕样式预设「电影宽银幕双语留白」，画布 1920x1080，含 3 套样式（Main/Sub/Accent，主字体 Songti SC 44px）与 8 条多时段动效对白。",
+  "summary_en": "ASS kinetic subtitle preset 'cinemascope_bilingual_whitespace' (preset_43_电影宽银幕双语留白_16x9), PlayRes 1920x1080, 3 styles (Songti SC 44px), 8 kinetic dialogue cues.",
+  "ai_director_notes_zh": "标题说明：电影宽银幕双语留白字幕（16:9 横屏）。支持直接传给 ai_timeline_renderer.py subtitles.path（Pillow RGBA 叠层与 libass 均兼容）或供 srt_to_ass_kinetic_upgrader.py 复用样式与动效标签。",
+  "when_to_use_zh": "适配 2.39:1 遮幅黑边或宽银幕 16:9 影视短片，上行宽字距中文宋体配下行克制英文无衬线，180px 大留白配合 360ms 柔缓上浮淡入。",
+  "avoid_when_zh": "画布锁定为 16:9（1920x1080），烧录前确认目标画幅匹配且本机可用 Songti SC 字体。",
+  "avoid_tags": [],
+  "narrative_role": "subtitle_styling",
+  "mood_tags": ["电影宽银幕", "双语留白", "文艺克制", "胶片沉静"],
+  "scene_tags": ["字幕动效", "16:9", "cinemascope_bilingual_whitespace"],
+  "genre_fit": ["剧情电影", "宽银幕短片", "旅拍影像", "人文纪录片"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "subtitle_burn_in",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -y -i '12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_43_电影宽银幕双语留白_16x9.ass' -c:s copy /tmp/preset_43_sub.mkv"
+  },
+  "measured_tech": {
+    "file_size_bytes": 2168,
+    "comment_title": "Universal Kinetic Subtitle Preset: 电影宽银幕双语留白字幕（16:9 横屏）",
+    "slug": "cinemascope_bilingual_whitespace",
+    "play_res_x": 1920,
+    "play_res_y": 1080,
+    "style_count": 3,
+    "styles": [
+      {
+        "name": "Main",
+        "font": "Songti SC",
+        "fontsize": "44",
+        "primary_colour": "&H00F2F4F7",
+        "outline_colour": "&H440A0C10",
+        "alignment": "2"
+      },
+      {
+        "name": "Sub",
+        "font": "Hiragino Sans GB",
+        "fontsize": "25",
+        "primary_colour": "&H00B8C2CE",
+        "outline_colour": "&H4C0A0C10",
+        "alignment": "2"
+      },
+      {
+        "name": "Accent",
+        "font": "Songti SC",
+        "fontsize": "48",
+        "primary_colour": "&H00D4E6F8",
+        "outline_colour": "&H380A0C10",
+        "alignment": "2"
+      }
+    ],
+    "dialogue_line_count": 8
+  }
+}

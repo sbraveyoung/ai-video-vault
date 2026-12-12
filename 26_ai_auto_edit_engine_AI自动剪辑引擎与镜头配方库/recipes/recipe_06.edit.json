@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_06_bpm_fast_cut_montage",
+  "title_zh": "128BPM高燃快剪踩点混剪（9:16 竖屏）",
+  "title_en": "128 BPM Fast-Cut Beat Montage (9:16)",
+  "genre": "douyin_short",
+  "description_zh": "严格按128BPM每小节1.875秒节拍切镜，6镜高速节奏配陷阱鼓组与高燃史诗配乐，关键拍点叠加闪白转场与低音重击。",
+  "description_en": "Beat-locked 128 BPM montage (1.875s per bar) driving 6 high-contrast vertical B-rolls with trap percussion and peak-aligned bass hits.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.35,
+    "fade_out": 0.6
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_44_极简高对比杂志黑白_EditorialMagazineBW.cube",
+    "intensity": 0.7
+  },
+  "shots": [
+    {
+      "id": "b1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_100_赛博霓虹暗巷矩阵光柱雨_9x16_6s.mp4",
+      "duration": 1.875
+    },
+    {
+      "id": "b2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_123_赛博霓虹粉青斜雨轻轨_9x16_6s.mp4",
+      "duration": 1.875,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_01_胶片漏光烧灼闪白_LightLeakBurn_1080p60.mp4",
+        "micro_xfade": 0.08
+      }
+    },
+    {
+      "id": "b3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_135_同机位延时摩天楼黄昏转赛博雨夜_9x16_6s.mp4",
+      "duration": 1.875
+    },
+    {
+      "id": "b4",
+      "path": "08_broll_videos_动态自然空镜视频/broll_158_正片负冲赛博青黄雨夜轻轨霓虹_9x16_6s.mp4",
+      "duration": 1.875,
+      "transition_out": {
+        "type": "screen_overlay",
+        "path": "03_transitions_视频转场/trans_01_胶片漏光烧灼闪白_LightLeakBurn_1080p60.mp4",
+        "micro_xfade": 0.08
+      }
+    },
+    {
+      "id": "b5",
+      "path": "08_broll_videos_动态自然空镜视频/broll_60_暗夜霓虹赛博脉冲港风_9x16_6s.mp4",
+      "duration": 1.875
+    },
+    {
+      "id": "b6",
+      "path": "08_broll_videos_动态自然空镜视频/broll_84_赛博雨夜高架轻轨霓虹_9x16_6s.mp4",
+      "duration": 2.0
+    }
+  ],
+  "overlays": [
+    {
+      "path": "04_animations_动画特效/anim_14_漫画热血四周白色冲击速度线_AnimeSpeedLines_9x16_4s.mp4",
+      "mode": "screen_blend",
+      "start": 0.0,
+      "end": 11.5,
+      "opacity": 0.45,
+      "loop": true
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_03_爽剧反转高燃史诗_ReversalClimaxEpic_128bpm_60s.wav",
+      "trim_start": 8.0,
+      "gain_db": -17.0
+    },
+    "rhythm": {
+      "path": "02_audio_音频素材/rhythm_drums_卡点鼓组与节拍循环/drum_01_陷阱说唱高速滚踩_TrapHiHatRoll_140bpm_8bar.wav",
+      "gain_db": -14.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_01_重低音卡点冲击_CinematicBoom.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -8.5
+      },
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_01_重低音卡点冲击_CinematicBoom.wav",
+        "at": "cut:4",
+        "align_peak": true,
+        "gain_db": -8.5
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 9.0
+    }
+  }
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" width="960" height="200" fill="none">
+  <title>Split-Column Financial Ledger Geometric Divider Bar</title>
+  <defs>
+    <linearGradient id="lg298" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <!-- Left & Right Ledger Horizontal Rules -->
+  <line x1="36" y1="100" x2="424" y2="100" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  <line x1="36" y1="116" x2="394" y2="116" stroke="#38BDF8" stroke-width="2" stroke-dasharray="10 8" opacity="0.7"/>
+  <line x1="536" y1="100" x2="924" y2="100" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+  <line x1="566" y1="116" x2="924" y2="116" stroke="#10B981" stroke-width="2" stroke-dasharray="10 8" opacity="0.7"/>
+  <!-- Vertical Split-Column T-Junction & Calibrated Ledger Ticks -->
+  <line x1="480" y1="24" x2="480" y2="176" stroke="url(#lg298)" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#94A3B8" stroke-width="3">
+    <line x1="150" y1="86" x2="150" y2="100"/>
+    <line x1="270" y1="86" x2="270" y2="100"/>
+    <line x1="690" y1="86" x2="690" y2="100"/>
+    <line x1="810" y1="86" x2="810" y2="100"/>
+  </g>
+  <!-- Center Ledger Balance Node Hexagon & Endpoints -->
+  <polygon points="480,62 518,81 518,119 480,138 442,119 442,81" fill="#0F172A" fill-opacity="0.55" stroke="url(#lg298)" stroke-width="5"/>
+  <polygon points="480,80 500,100 480,120 460,100" fill="#FDE68A"/>
+  <rect x="26" y="90" width="20" height="20" transform="rotate(45 36 100)" fill="#38BDF8"/>
+  <rect x="914" y="90" width="20" height="20" transform="rotate(45 924 100)" fill="#10B981"/>
+</svg>

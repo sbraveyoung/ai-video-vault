@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_14_md",
+  "file_name": "pub_guide_14_ab_thumbnail_cover_safezone_matrix_testing.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_14_ab_thumbnail_cover_safezone_matrix_testing.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "A/B 封面与缩略图安全区矩阵测试 SOP：帧评分算法、四种版式、21_ 模板宽高比匹配与视窗求交、次级裁切/避让区/对比度自动校验、平台 A/B 方法与实测结果。",
+  "summary_en": "A/B thumbnail & cover safe-zone matrix SOP: frame scoring, four layouts, 21_ template aspect matching and viewport intersection, crop/avoid/contrast checks, live A/B method and results.",
+  "ai_director_notes_zh": "核心章节：1. 两层筛选 / Two-Layer Funnel / 2. 帧评分算法 / Frame Scoring / 3. 四种版式 / Four Layouts / 4. 自动校验项 / Automated Checks / 5. 安全区矩阵 / Safe-Zone Matrix / 6. 实测结果 / Measured Run（源 `26_/renders/ai_cut_01.mp4`）。含具体编码参数表、安全区像素坐标、可直接执行的 FFmpeg/CLI 命令与验收清单，可与同目录 pub_profile_*.json 和 4 个 CLI 配套使用。",
+  "when_to_use_zh": "批量生成并筛选多平台封面、设计封面 A/B 实验时查阅。",
+  "avoid_when_zh": "本文件为发布规范手册，不含媒体素材；平台规则动态调整，上传前以官方后台实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["封面设计", "多平台分发", "高点击率"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_14_ab_thumbnail_cover_safezone_matrix_testing.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 6295,
+    "line_count": 107,
+    "char_count": 4120,
+    "heading_count": 12,
+    "title": "Pub Guide 14 — A/B 封面与缩略图安全区矩阵测试 SOP",
+    "top_headings": [
+      "Pub Guide 14 — A/B 封面与缩略图安全区矩阵测试 SOP",
+      "A/B Thumbnail & Cover Safe-Zone Matrix Testing SOP",
+      "1. 两层筛选 / Two-Layer Funnel",
+      "2. 帧评分算法 / Frame Scoring",
+      "3. 四种版式 / Four Layouts",
+      "4. 自动校验项 / Automated Checks",
+      "5. 安全区矩阵 / Safe-Zone Matrix",
+      "6. 实测结果 / Measured Run（源 `26_/renders/ai_cut_01.mp4`）"
+    ],
+    "table_rows": 34,
+    "code_blocks": 2,
+    "language": "zh-Hans+en"
+  }
+}

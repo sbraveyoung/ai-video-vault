@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_78",
+  "file_name": "studio_78_multiscreen_pip_layout_architect.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_78_multiscreen_pip_layout_architect.html",
+  "category": "17_html5_webgl_motion_templates",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas 2D 交互式视觉工作室《Studio 78 · 多屏分镜与画中画槽位设计器 · PiP Layout Architect》：多屏分镜与画中画 PiP 槽位构架师，支持网格吸附并一键导出 29_ slot_bboxes_px JSON 及全分辨率透明 RGBA PNG 遮罩。",
+  "summary_en": "Zero-CDN offline Canvas 2D interactive studio (Studio 78 · 多屏分镜与画中画槽位设计器 · PiP Layout Architect): Interactive multi-screen and PiP layout architect with snap grid exporting 29_ slot_bboxes_px JSON and full-resolution RGBA PNG masks.",
+  "ai_director_notes_zh": "内置 10 个调参控件与 9 个操作按钮（如：上下双拼, 左右双拼, 三栏对比, 四宫格, 画中画 PiP, 导出 slot_bboxes JSON），支持 29_ slot_bboxes_px JSON, RGBA Transparent PNG Mask。浏览器直接离线打开即可配置参数并导出素材回流时间线。",
+  "when_to_use_zh": "需要在本地浏览器零依赖可视化设计、调试并导出「Studio 78 · 多屏分镜与画中画槽位设计器 · PiP Layout Architect」对应剪辑工程/素材资产时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["专业", "高效排版", "零CDN离线"],
+  "scene_tags": ["多屏分镜", "画中画PiP", "双拼三栏"],
+  "genre_fit": ["知识中视频", "财经解说", "电商带货"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_78_multiscreen_pip_layout_architect.html' locally in Chrome/Safari to configure & export PNG/WebM/JSON/WAV/LUT assets for FFmpeg or NLE pipelines."
+  },
+  "measured_tech": {
+    "file_size_bytes": 10589,
+    "line_count": 227,
+    "html_title": "Studio 78 · 多屏分镜与画中画槽位设计器 · PiP Layout Architect",
+    "render_engine": "Canvas 2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 9,
+    "sample_buttons": ["上下双拼", "左右双拼", "三栏对比", "四宫格", "画中画 PiP", "导出 slot_bboxes JSON", "导出全分辨率 RGBA PNG 遮罩", "+ 新增槽位", "删除选中"],
+    "export_capabilities": ["29_ slot_bboxes_px JSON", "RGBA Transparent PNG Mask"]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_114",
+  "file_name": "studio_114_kinetic_chapter_bumper_studio.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_114_kinetic_chapter_bumper_studio.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 章节包装工作室《Studio 114 · 电影感章节过场卡与标题编舞台 (8大主题 + BBox + WebM) · Kinetic Chapter Bumper Studio》：内置黑金院线、赛博光棱、国风玄墨、瑞士网格等 8 大影视主题与 4 种光学饰条动效，实时输出精确 text_safe_bbox_px 像素坐标，支持全屏实底或透明叠加 WebM/PNG 导出。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 114 · 电影感章节过场卡与标题编舞台 (8大主题 + BBox + WebM) · Kinetic Chapter Bumper Studio): Full-screen chapter divider and title-card bumper choreographer with 8 cinema themes, 4 optical accent bar styles, opaque/alpha output modes, live text_safe_bbox_px inspector, and WebM/PNG export.",
+  "ai_director_notes_zh": "内置 11 个调参控件与 12 个操作按钮（如：▶ 播放过场动画、● 录制过场 WebM、⬇ 导出 BBox 元数据 JSON、01 黑金院线 Noir、02 赛博光棱 Cyber），适配 30_ 章节过场卡规范，可一键切换 16:9 与 9:16 竖屏结构化转场。",
+  "when_to_use_zh": "需要为长视频、知识专栏、深度解读或纪录片快速定制风格统一的章节分隔卡与全屏标题过场动画时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["章节过场", "电影感排版", "零CDN离线"],
+  "scene_tags": ["全屏标题卡", "八大影视主题", "光学饰条动效"],
+  "genre_fit": ["深度长视频", "知识科普", "纪录片专栏"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_114_kinetic_chapter_bumper_studio.html' locally in Chrome/Safari to design 8-theme chapter bumpers and export WebM/PNG with text_safe_bbox_px JSON."
+  },
+  "measured_tech": {
+    "file_size_bytes": 16279,
+    "line_count": 301,
+    "html_title": "Studio 114 · 电影感章节过场卡与标题编舞台 (8大主题 + BBox + WebM) · Kinetic Chapter Bumper Studio",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 11,
+    "button_count": 12,
+    "sample_buttons": ["▶ 播放过场动画", "⬇ 导出定格 PNG", "● 录制过场 WebM", "⬇ 导出 BBox 元数据 JSON", "01 黑金院线 Noir", "02 赛博光棱 Cyber"],
+    "export_capabilities": ["60fps Chapter Bumper WebM", "Title Card Frame PNG", "text_safe_bbox_px & Cue JSON"]
+  }
+}

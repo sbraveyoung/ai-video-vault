@@ -1,0 +1,22 @@
+[Script Info]
+; Universal Kinetic Subtitle Preset: 悬疑打字机解密字幕（9:16 竖屏）
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 1
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,STHeiti Medium,58,&H00F0F6F4,&H004DCCFF,&H00120E0B,&H33120E0B,-1,0,0,0,100,100,3,0,3,14,2,2,72,72,390,1
+Style: Sub,STHeiti Medium,44,&H004DCCFF,&H00F0F6F4,&H00120E0B,&H33120E0B,0,0,0,0,100,100,2,0,3,12,2,2,72,72,390,1
+Style: Accent,STHeiti Medium,62,&H004DCCFF,&H00F0F6F4,&H00120E0B,&H33120E0B,-1,0,0,0,100,100,4,0,3,14,2,2,72,72,390,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:02.60,Main,,0,0,0,,{\fad(80,90)\fsp6\t(0,220,\fsp3)}{\k12}档{\k12}案{\k12}编{\k12}号{\k10}：{\k14}04{\k14}27{\k10} · {\k14}密{\k14}级{\k14}解{\k14}封
+Dialogue: 0,0:00:02.80,0:00:05.50,Sub,,0,0,0,,{\fad(90,90)\fsp5\t(0,200,\fsp2)}{\k14}午{\k14}夜{\k14}零{\k14}点{\k14}十{\k14}七{\k14}分{\k10} · {\k14}停{\k14}摆{\k14}的{\k14}怀{\k14}表
+Dialogue: 0,0:00:05.75,0:00:08.60,Accent,,0,0,0,,{\fad(70,90)\fscx96\fscy96\t(0,140,\fscx100\fscy100)}关键物证已锁定 · 线索链闭环
+Dialogue: 0,0:00:08.85,0:00:11.60,Main,,0,0,0,,{\fad(80,120)\fsp5\t(0,200,\fsp3)}监控盲区消失的三分钟究竟发生了什么
+Dialogue: 0,0:00:11.85,0:00:14.20,Sub,,0,0,0,,{\fad(80,160)}[案卷终页 · 真相即将浮出水面]

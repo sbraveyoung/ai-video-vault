@@ -1,0 +1,160 @@
+{
+	Tools = ordered() {
+		PolarHolographicRadarSweep = MacroOperator {
+			Inputs = ordered() {
+				MainInput1 = InstanceInput { SourceOp = "HudBgPipe", Source = "Input" },
+				Input1 = InstanceInput { SourceOp = "RadarOuterRing", Source = "Center", Name = "Radar Reticle Center", DefaultX = 0.5, DefaultY = 0.5 },
+				Input2 = InstanceInput { SourceOp = "RadarOuterRing", Source = "Width", Name = "Outer Ring Diameter", Default = 0.52 },
+				Input3 = InstanceInput { SourceOp = "RadarCyanColor", Source = "TopLeftGreen", Name = "Hologram Cyan-Green", Default = 0.92 },
+				Input4 = InstanceInput { SourceOp = "RadarCyanColor", Source = "TopLeftBlue", Name = "Hologram Electric Blue", Default = 1.0 },
+				Input5 = InstanceInput { SourceOp = "HoloGlowPass", Source = "Gain", Name = "Phosphor Bloom Gain", Default = 1.55 },
+				Input6 = InstanceInput { SourceOp = "FinalRadarScreenMerge", Source = "Blend", Name = "Master Overlay Opacity", Default = 0.84 },
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput { SourceOp = "FinalRadarScreenMerge", Source = "Output" },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				HudBgPipe = PipeRouter {
+					ViewInfo = PipeRouterInfo { Pos = { 80, 95 } },
+				},
+				RadarOuterRing = EllipseMask {
+					Inputs = {
+						Center = Input { Value = { 0.5, 0.5 } },
+						Width = Input { Value = 0.52 },
+						Height = Input { Value = 0.52 },
+						Solid = Input { Value = 0 },
+						BorderWidth = Input { Value = 0.0028 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 240, 260 } },
+				},
+				RadarMidRing = EllipseMask {
+					Inputs = {
+						EffectMask = Input { SourceOp = "RadarOuterRing", Source = "Mask" },
+						PaintMode = Input { Value = FuID { "Add" } },
+						Center = Input { Expression = "RadarOuterRing.Center" },
+						Width = Input { Expression = "RadarOuterRing.Width * 0.66" },
+						Height = Input { Expression = "RadarOuterRing.Height * 0.66" },
+						Solid = Input { Value = 0 },
+						BorderWidth = Input { Value = 0.002 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 410, 260 } },
+				},
+				RadarInnerRing = EllipseMask {
+					Inputs = {
+						EffectMask = Input { SourceOp = "RadarMidRing", Source = "Mask" },
+						PaintMode = Input { Value = FuID { "Add" } },
+						Center = Input { Expression = "RadarOuterRing.Center" },
+						Width = Input { Expression = "RadarOuterRing.Width * 0.33" },
+						Height = Input { Expression = "RadarOuterRing.Height * 0.33" },
+						Solid = Input { Value = 0 },
+						BorderWidth = Input { Value = 0.002 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 580, 260 } },
+				},
+				CrosshairHoriz = RectangleMask {
+					Inputs = {
+						EffectMask = Input { SourceOp = "RadarInnerRing", Source = "Mask" },
+						PaintMode = Input { Value = FuID { "Add" } },
+						Center = Input { Expression = "RadarOuterRing.Center" },
+						Width = Input { Expression = "RadarOuterRing.Width * 1.12" },
+						Height = Input { Value = 0.0018 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 750, 260 } },
+				},
+				CrosshairVert = RectangleMask {
+					Inputs = {
+						EffectMask = Input { SourceOp = "CrosshairHoriz", Source = "Mask" },
+						PaintMode = Input { Value = FuID { "Add" } },
+						Center = Input { Expression = "RadarOuterRing.Center" },
+						Width = Input { Value = 0.0018 },
+						Height = Input { Expression = "RadarOuterRing.Height * 1.12" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 920, 260 } },
+				},
+				SweepLinearGradient = Background {
+					Inputs = {
+						Type = Input { Value = FuID { "Gradient" } },
+						Start = Input { Value = { 0.0, 0.5 } },
+						End = Input { Value = { 1.0, 0.5 } },
+						Gradient = Input {
+							Value = Gradient {
+								Colors = {
+									[0.0] = { 0.0, 0.0, 0.0, 0.0 },
+									[0.74] = { 0.0, 0.20, 0.32, 0.08 },
+									[0.98] = { 0.16, 0.92, 1.0, 0.62 },
+									[1.0] = { 0.85, 1.0, 1.0, 0.95 },
+								},
+							},
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 240, 440 } },
+				},
+				SweepScrollX = Transform {
+					Inputs = {
+						Input = Input { SourceOp = "SweepLinearGradient", Source = "Output" },
+						Edges = Input { Value = 1 },
+						Center = Input {
+							Value = { 0.5, 0.5 },
+							Expression = "Point(0.5 + (time / 120), 0.5)",
+						},
+					},
+					ViewInfo = OperatorInfo { Pos = { 430, 440 } },
+				},
+				PolarConvert = CoordinateSpace {
+					Inputs = {
+						Input = Input { SourceOp = "SweepScrollX", Source = "Output" },
+						Shape = Input { Value = 1 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 620, 440 } },
+				},
+				RadarDiskCrop = EllipseMask {
+					Inputs = {
+						Center = Input { Expression = "RadarOuterRing.Center" },
+						Width = Input { Expression = "RadarOuterRing.Width" },
+						Height = Input { Expression = "RadarOuterRing.Height" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 620, 560 } },
+				},
+				RadarCyanColor = Background {
+					Inputs = {
+						EffectMask = Input { SourceOp = "CrosshairVert", Source = "Mask" },
+						TopLeftRed = Input { Value = 0.14 },
+						TopLeftGreen = Input { Value = 0.92 },
+						TopLeftBlue = Input { Value = 1.0 },
+						TopLeftAlpha = Input { Value = 0.95 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1090, 260 } },
+				},
+				CombineReticleSweep = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PolarConvert", Source = "Output" },
+						Foreground = Input { SourceOp = "RadarCyanColor", Source = "Output" },
+						EffectMask = Input { SourceOp = "RadarDiskCrop", Source = "Mask" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1090, 440 } },
+				},
+				HoloGlowPass = SoftGlow {
+					Inputs = {
+						Input = Input { SourceOp = "CombineReticleSweep", Source = "Output" },
+						Threshold = Input { Value = 0.15 },
+						Gain = Input { Value = 1.55 },
+						XGlowSize = Input { Value = 11.0 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1260, 440 } },
+				},
+				FinalRadarScreenMerge = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "HudBgPipe", Source = "Output" },
+						Foreground = Input { SourceOp = "HoloGlowPass", Source = "Output" },
+						ApplyMode = Input { Value = FuID { "Screen" } },
+						Blend = Input { Value = 0.84 },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1420, 95 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "PolarHolographicRadarSweep",
+}

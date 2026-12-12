@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>Four-Bus Audio Signal Flow and Sidechain Ducking Meter (16x9)</title>
+  <defs>
+    <linearGradient id="dawBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18181B" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="meterHoriz" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="68%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#EF4444"/>
+    </linearGradient>
+    <linearGradient id="duckGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <filter id="glowA" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="g"/>
+      <feMerge>
+        <feMergeNode in="g"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Main Widescreen DAW Signal Routing Chassis -->
+  <rect x="75" y="75" width="1770" height="930" rx="38" fill="url(#dawBg)" stroke="#3F3F46" stroke-width="4"/>
+
+  <!-- Left Column: Four Horizontal Audio Source Buses (Voice / BGM / Ambience / SFX) -->
+  <!-- Bus 1: Voice Lead Track (Gold) -->
+  <g transform="translate(125 130)">
+    <rect x="0" y="0" width="540" height="165" rx="20" fill="#111113" stroke="#FACC15" stroke-width="3"/>
+    <circle cx="52" cy="82" r="22" fill="#FACC15" filter="url(#glowA)">
+      <animate attributeName="opacity" values="0.3;1;1;0.25;0.25;1;0.3" keyTimes="0;0.14;0.42;0.52;0.7;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Live Horizontal Meter -->
+    <rect x="102" y="34" width="405" height="24" rx="8" fill="#18181B"/>
+    <rect x="104" y="37" width="80" height="18" rx="6" fill="url(#meterHoriz)" filter="url(#glowA)">
+      <animate attributeName="width" values="70;385;340;55;45;370;70" keyTimes="0;0.16;0.42;0.52;0.7;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Voice Waveform -->
+    <path d="M104 114 Q170 84 236 114 T368 114 T502 114" fill="none" stroke="#FACC15" stroke-width="5" filter="url(#glowA)">
+      <animate attributeName="d" values="M104 114 Q170 108 236 114 T368 114 T502 114;M104 114 Q170 68 236 114 T368 114 T502 114;M104 114 Q170 76 236 114 T368 114 T502 114;M104 114 Q170 110 236 114 T368 114 T502 114;M104 114 Q170 70 236 114 T368 114 T502 114;M104 114 Q170 108 236 114 T368 114 T502 114" keyTimes="0;0.16;0.42;0.55;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Bus 2: BGM Music Bus (Cyan - Ducked when Voice Triggers) -->
+  <g transform="translate(125 335)">
+    <rect x="0" y="0" width="540" height="165" rx="20" fill="#111113" stroke="#38BDF8" stroke-width="3"/>
+    <circle cx="52" cy="82" r="22" fill="#38BDF8"/>
+    <rect x="102" y="34" width="405" height="24" rx="8" fill="#18181B"/>
+    <rect x="104" y="37" width="320" height="18" rx="6" fill="#38BDF8" filter="url(#glowA)">
+      <animate attributeName="width" values="330;135;145;360;365;130;330" keyTimes="0;0.16;0.42;0.54;0.72;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <path d="M104 114 Q170 76 236 114 T368 114 T502 114" fill="none" stroke="#38BDF8" stroke-width="5">
+      <animate attributeName="d" values="M104 114 Q170 72 236 114 T368 114 T502 114;M104 114 Q170 102 236 114 T368 114 T502 114;M104 114 Q170 100 236 114 T368 114 T502 114;M104 114 Q170 70 236 114 T368 114 T502 114;M104 114 Q170 102 236 114 T368 114 T502 114;M104 114 Q170 72 236 114 T368 114 T502 114" keyTimes="0;0.16;0.42;0.56;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Bus 3: Ambience Spatial Bed (Teal) -->
+  <g transform="translate(125 540)">
+    <rect x="0" y="0" width="540" height="165" rx="20" fill="#111113" stroke="#2DD4BF" stroke-width="3"/>
+    <circle cx="52" cy="82" r="22" fill="#2DD4BF" opacity="0.85"/>
+    <rect x="102" y="34" width="405" height="24" rx="8" fill="#18181B"/>
+    <rect x="104" y="37" width="165" height="18" rx="6" fill="#2DD4BF">
+      <animate attributeName="width" values="150;195;140;185;150" dur="4.5s" repeatCount="indefinite"/>
+    </rect>
+    <path d="M104 114 Q170 98 236 114 T368 114 T502 114" fill="none" stroke="#2DD4BF" stroke-width="4" opacity="0.8"/>
+  </g>
+
+  <!-- Bus 4: SFX & Percussion Hits (Violet) -->
+  <g transform="translate(125 745)">
+    <rect x="0" y="0" width="540" height="165" rx="20" fill="#111113" stroke="#A855F7" stroke-width="3"/>
+    <circle cx="52" cy="82" r="22" fill="#A855F7" filter="url(#glowA)">
+      <animate attributeName="opacity" values="0.2;0.2;1;0.2;0.2;1;0.2" keyTimes="0;0.34;0.38;0.46;0.74;0.78;1" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="102" y="34" width="405" height="24" rx="8" fill="#18181B"/>
+    <rect x="104" y="37" width="40" height="18" rx="6" fill="#A855F7" filter="url(#glowA)">
+      <animate attributeName="width" values="35;35;380;45;35;365;35" keyTimes="0;0.34;0.38;0.46;0.74;0.78;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+    <path d="M104 114 H502" stroke="#A855F7" stroke-width="3" opacity="0.6"/>
+  </g>
+
+  <!-- Signal Routing Conduits + Sidechain Key Path -->
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M665 212 H960 L1275 450" stroke="#FACC15"/>
+    <path d="M665 418 H900" stroke="#38BDF8"/>
+    <path d="M1115 418 L1275 510" stroke="#38BDF8"/>
+    <path d="M665 622 H960 L1275 570" stroke="#2DD4BF"/>
+    <path d="M665 828 H960 L1275 630" stroke="#A855F7"/>
+    <!-- Vertical Sidechain Key Injection Line from Voice Bus into BGM Compressor -->
+    <path d="M1008 212 V325" stroke="url(#duckGrad)" stroke-width="8" stroke-dasharray="14 10" filter="url(#glowA)">
+      <animate attributeName="stroke-dashoffset" values="96;0" dur="1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.25;1;1;0.2;0.2;1;0.25" keyTimes="0;0.16;0.42;0.54;0.7;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Signal Packets Gliding Toward Master Summing Bus -->
+  <g filter="url(#glowA)">
+    <circle r="9" fill="#FACC15"><animateMotion path="M665 212 H960 L1275 450" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle r="9" fill="#38BDF8"><animateMotion path="M665 418 H1115 L1275 510" begin="0.6s" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle r="8" fill="#2DD4BF"><animateMotion path="M665 622 H960 L1275 570" begin="1.1s" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle r="9" fill="#A855F7"><animateMotion path="M665 828 H960 L1275 630" begin="1.6s" dur="2.2s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- Center Module: Sidechain Compressor Matrix on BGM Bus -->
+  <g transform="translate(1008 418)">
+    <rect x="-108" y="-92" width="216" height="184" rx="22" fill="#09090B" stroke="#EC4899" stroke-width="4"/>
+    <!-- Transfer Knee Compression Curve -->
+    <path d="M-76 58 L-10 -8 L76 -46" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-10 -8 L76 -8" fill="none" stroke="#EC4899" stroke-width="4" stroke-dasharray="8 6">
+      <animate attributeName="opacity" values="0.2;1;1;0.2;0.2;1;0.2" keyTimes="0;0.16;0.42;0.54;0.7;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </path>
+    <!-- Active Gain-Reduction Bar -->
+    <rect x="-76" y="-72" width="152" height="18" rx="6" fill="#27272A"/>
+    <rect x="-76" y="-72" width="12" height="18" rx="6" fill="#EC4899" filter="url(#glowA)">
+      <animate attributeName="width" values="12;142;130;10;10;145;12" keyTimes="0;0.16;0.42;0.54;0.7;0.84;1" dur="6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Right Column: Master Bus Stereo VU Gauges & Phase Correlation Oscilloscope -->
+  <g transform="translate(1275 130)">
+    <rect x="0" y="0" width="520" height="780" rx="28" fill="#111113" stroke="#3F3F46" stroke-width="4"/>
+    <!-- Left / Right Analog VU Arc Pair -->
+    <g transform="translate(145 210)">
+      <path d="M-98 44 A98 98 0 0 1 98 44" fill="none" stroke="#27272A" stroke-width="14" stroke-linecap="round"/>
+      <path d="M-98 44 A98 98 0 0 1 60 -38" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round"/>
+      <path d="M60 -38 A98 98 0 0 1 98 44" fill="none" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/>
+      <g transform="translate(0 44)">
+        <g><animateTransform attributeName="transform" type="rotate" values="-40;22;16;-16;24;-40" keyTimes="0;0.2;0.42;0.6;0.84;1" dur="6s" repeatCount="indefinite"/>
+          <line x1="0" y1="0" x2="0" y2="-84" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/><circle r="12" fill="#F4F4F5"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(375 210)">
+      <path d="M-98 44 A98 98 0 0 1 98 44" fill="none" stroke="#27272A" stroke-width="14" stroke-linecap="round"/>
+      <path d="M-98 44 A98 98 0 0 1 60 -38" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round"/>
+      <path d="M60 -38 A98 98 0 0 1 98 44" fill="none" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/>
+      <g transform="translate(0 44)">
+        <g><animateTransform attributeName="transform" type="rotate" values="-36;26;14;-14;28;-36" keyTimes="0;0.22;0.44;0.62;0.86;1" dur="6s" repeatCount="indefinite"/>
+          <line x1="0" y1="0" x2="0" y2="-84" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/><circle r="12" fill="#F4F4F5"/>
+        </g>
+      </g>
+    </g>
+    <!-- Stereo Lissajous Phase Scope -->
+    <g transform="translate(260 540)">
+      <circle r="165" fill="#09090B" stroke="#27272A" stroke-width="4"/>
+      <path d="M-145 0 H145 M0 -145 V145" stroke="#27272A" stroke-width="2"/>
+      <ellipse rx="115" ry="52" fill="none" stroke="#10B981" stroke-width="5" transform="rotate(-45)" filter="url(#glowA)">
+        <animate attributeName="rx" values="70;135;95;125;70" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="ry" values="24;68;32;56;24" dur="2.4s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse rx="84" ry="38" fill="none" stroke="#38BDF8" stroke-width="3" transform="rotate(45)" opacity="0.7">
+        <animate attributeName="rx" values="55;110;75;95;55" dur="2.8s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+  </g>
+</svg>

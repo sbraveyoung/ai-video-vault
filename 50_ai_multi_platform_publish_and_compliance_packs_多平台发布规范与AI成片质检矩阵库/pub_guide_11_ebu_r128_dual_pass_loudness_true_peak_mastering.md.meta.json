@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat50_pub_guide_11_md",
+  "file_name": "pub_guide_11_ebu_r128_dual_pass_loudness_true_peak_mastering.md",
+  "relative_path": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_11_ebu_r128_dual_pass_loudness_true_peak_mastering.md",
+  "category": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+  "subcategory": "platform_delivery_sop_md",
+  "asset_type": "publish_sop_md",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "EBU R128 双遍响度与真峰值母带 SOP：−14/−16/−23 LUFS 目标矩阵、loudnorm 双遍 linear 流程、AAC 真峰值回弹 1 dB 余量、ai_cut_01 实测案例与混音电平。",
+  "summary_en": "EBU R128 dual-pass loudness & true-peak mastering SOP: -14/-16/-23 LUFS matrix, two-pass linear loudnorm, 1 dB AAC overshoot margin, ai_cut_01 case study and mix levels.",
+  "ai_director_notes_zh": "核心章节：1. 指标定义 / Metrics / 2. 本库目标矩阵 / Target Matrix / 3. 为什么必须双遍 / Why Dual-Pass / Pass 1 / Pass 2（把上一步数值填入） / 4. 真峰值余量 / True-Peak Headroom for AAC。含具体编码参数表、安全区像素坐标、可直接执行的 FFmpeg/CLI 命令与验收清单，可与同目录 pub_profile_*.json 和 4 个 CLI 配套使用。",
+  "when_to_use_zh": "成片响度偏小/破音、QC 报 true_peak 或 integrated_loudness 失败时查阅。",
+  "avoid_when_zh": "本文件为发布规范手册，不含媒体素材；平台规则动态调整，上传前以官方后台实时说明为准。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "publish_compliance_reference",
+  "mood_tags": ["发布规范", "质检标准", "工程化"],
+  "scene_tags": ["多平台发布", "成片质检", "交付规范"],
+  "genre_fit": ["全平台交付", "音频母带", "AI短剧"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "reference_only",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Publish SOP handbook; outline: grep '^#' '50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_guide_11_ebu_r128_dual_pass_loudness_true_peak_mastering.md'"
+  },
+  "measured_tech": {
+    "file_size_bytes": 5704,
+    "line_count": 102,
+    "char_count": 3996,
+    "heading_count": 12,
+    "title": "Pub Guide 11 — EBU R128 双遍响度（−14 / −16 LUFS）与真峰值（−1.5 dBTP）母带 SOP",
+    "top_headings": [
+      "Pub Guide 11 — EBU R128 双遍响度（−14 / −16 LUFS）与真峰值（−1.5 dBTP）母带 SOP",
+      "EBU R128 Dual-Pass Loudness & True-Peak Mastering SOP",
+      "1. 指标定义 / Metrics",
+      "2. 本库目标矩阵 / Target Matrix",
+      "3. 为什么必须双遍 / Why Dual-Pass",
+      "Pass 1",
+      "Pass 2（把上一步数值填入）",
+      "4. 真峰值余量 / True-Peak Headroom for AAC"
+    ],
+    "table_rows": 33,
+    "code_blocks": 2,
+    "language": "zh-Hans+en"
+  }
+}

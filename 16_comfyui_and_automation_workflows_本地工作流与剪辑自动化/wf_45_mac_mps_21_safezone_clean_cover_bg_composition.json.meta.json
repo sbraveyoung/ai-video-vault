@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat16_wf_45_mac_mps_21_safezone_clean_cover_bg_composition",
+  "file_name": "wf_45_mac_mps_21_safezone_clean_cover_bg_composition.json",
+  "relative_path": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_45_mac_mps_21_safezone_clean_cover_bg_composition.json",
+  "category": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+  "subcategory": "comfyui_workflow_json",
+  "asset_type": "comfyui_workflow",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "Apple Silicon (Mac MPS) 21_ 平台安全区负空间高点击率封面底图合成工作流（14 节点 / 16 连线）：纯张量免权重将高张力环境底图中央安全标题区定向柔化并压暗至 0.48 明度，保留周边雷暴与视觉冲击，并单次并行导出「纯净负空间底板」与「21_ 视觉框预合版」双母版。",
+  "summary_en": "Apple Silicon MPS safe-zone negative-space cover composition workflow for category 21_ templates (14 nodes, 16 links): zero-checkpoint graph selectively softening and dimming the UI-safe title center to 0.48 luma while preserving dramatic environmental edges, exporting both clean negative-space and category 21_ framed variants.",
+  "ai_director_notes_zh": "通过 39_ 椭圆暗角遮罩仅对中央文字承载区做 radius=12 柔化与 0.48 亮度衰减，四周保留原始锐利环境风暴肌理，随后同步输出无框底图与叠合 21_/cover_04 封条框版本，直接对接 16_/tools/auto_cover_safezone_composer.py 批烧爆款大字。",
+  "when_to_use_zh": "批量制作悬疑短剧、财经盘点、深度科普封面底图，既要背景画面有冲击力又要确保大标题字迹对比度极高时使用。",
+  "avoid_when_zh": "若使用浅色极简白底封面风格，请将节点 5 明度倍率改为提亮柔和（>1.25）而非压暗 0.48。",
+  "avoid_tags": ["avoid_direct_media_track"],
+  "narrative_role": "automation_workflow",
+  "mood_tags": ["高点击率", "视觉聚焦", "戏剧张力", "安全区规范"],
+  "scene_tags": [
+    "雷暴海岸",
+    "竖版封面",
+    "罪案封条框",
+    "标题负空间",
+    "21_高点击率封面",
+    "平台安全区",
+    "负空间压暗",
+    "AB测试封面",
+    "无人物底图",
+    "Mac MPS",
+    "safe-zone cover background",
+    "negative space composition",
+    "category 21 thumbnail",
+    "high CTR cover prep"
+  ],
+  "genre_fit": ["抖音短视频封面", "小红书图文", "悬疑剧集", "爆款拆解"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "pipeline_tool",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Load '16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/wf_45_mac_mps_21_safezone_clean_cover_bg_composition.json' in local Mac MPS ComfyUI (http://127.0.0.1:8188)"
+  },
+  "measured_tech": {
+    "file_size_bytes": 7827,
+    "format": "comfyui_ui_workflow_json",
+    "backend": "apple_silicon_mps",
+    "node_count": 14,
+    "link_count": 16,
+    "node_types": [
+      "LoadImage",
+      "ImageBlur",
+      "ImageColorBalance",
+      "ImageScaleToMatch",
+      "ImageToMask",
+      "ImageCompositeMasked",
+      "InvertMask",
+      "SaveImage",
+      "Note"
+    ],
+    "referenced_models": []
+  }
+}

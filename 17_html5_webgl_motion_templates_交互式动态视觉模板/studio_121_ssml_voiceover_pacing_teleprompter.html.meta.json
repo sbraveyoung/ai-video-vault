@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_121",
+  "file_name": "studio_121_ssml_voiceover_pacing_teleprompter.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_121_ssml_voiceover_pacing_teleprompter.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线配音节拍与提词工作台《Studio 121 · SSML 配音口播气口节拍与提词器工作台 (.srt / .ssml) · SSML Voiceover Pacing & Teleprompter》：与 48_ 配音口播气口模板库无缝配套，支持中英 CPM/WPM 语速推算、SSML `<break/>` 气口解析、实时 Canvas2D 节拍波形轴与自动走带/分光镜镜像提词器，一键离线导出标准 .srt 字幕时间轴、.ssml.xml 与节拍规划 JSON。",
+  "summary_en": "Zero-CDN offline voiceover pacing workbench (Studio 121 · SSML Voiceover Pacing & Teleprompter): Pairs with category 48_ voiceover pacing templates, providing live Chinese CPM and English WPM duration calculation, SSML break-tag parsing, Canvas2D cadence visualizer, mirrored teleprompter scroller, and offline .srt / .ssml.xml / JSON export.",
+  "ai_director_notes_zh": "内置 9 个节拍与提词控件及 11 个操作按钮（含爆款钩子 265CPM、深度解说 210CPM、纪录片 165CPM、资讯播报 240CPM 四档预设），可在录配音或调用 TTS 之前先锁死镜头与字幕的精确毫秒时间轴。",
+  "when_to_use_zh": "需要把口播文案按不同题材语速拆分为精准分镜时长、预览气口停顿呼吸感，并提前导出 .srt 字幕或 .ssml.xml 给 TTS/配音员时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["口播节拍", "气口提词", "零CDN离线"],
+  "scene_tags": ["SSML配音脚本", "SRT毫秒字幕轴", "提词走带预览"],
+  "genre_fit": ["知识科普", "短剧旁白", "纪录片解说"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_121_ssml_voiceover_pacing_teleprompter.html' locally to compute voiceover pacing and export .srt / .ssml.xml / pacing JSON for 48_ narration workflows."
+  },
+  "measured_tech": {
+    "file_size_bytes": 16965,
+    "line_count": 273,
+    "html_title": "Studio 121 · SSML 配音口播气口节拍与提词器工作台 (.srt / .ssml) · SSML Voiceover Pacing & Teleprompter",
+    "render_engine": "HTML5 DOM + Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 9,
+    "button_count": 11,
+    "sample_buttons": ["▶ 开始提词走带", "↺ 归零", "⬇ 导出 .srt 字幕时间轴", "⬇ 导出 .ssml.xml", "⬇ 导出节拍 JSON", "爆款钩子快剪 265CPM"],
+    "export_capabilities": ["Millisecond-Aligned .srt Subtitle File", "Standard .ssml.xml Voiceover Markup", "Cadence Timing Blueprint JSON"]
+  }
+}

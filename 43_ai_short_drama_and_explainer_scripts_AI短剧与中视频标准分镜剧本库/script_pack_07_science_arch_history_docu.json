@@ -1,0 +1,4109 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "script_pack_07_science_arch_history_docu",
+  "category": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库",
+  "genre_slug": "science_architecture_history_docu",
+  "genre_zh": "科学建筑与历史纪录片",
+  "genre_en": "Science, Architecture & History Documentaries",
+  "aspect_ratio": "16:9",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "contains_people": false,
+  "contains_vocals": false,
+  "compiler_compatibility": {
+    "timeline_renderer": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_timeline_renderer.py",
+    "timeline_schema": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/schemas/timeline_edit_schema.json",
+    "schema_version": "1.0"
+  },
+  "default_score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_11_cinematic_travel_horizon.json",
+  "episode_count": 4,
+  "total_shot_count": 49,
+  "total_duration_sec": 542.0,
+  "episodes": [
+    {
+      "episode_id": "script_25",
+      "script_number": 25,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_25_docu_science_physics_of_light_optical_prisms.md",
+      "title_en": "Physics of Light & Optical Prisms",
+      "title_zh": "光的色散与棱镜光学史",
+      "logline_zh": "看似透明无色的阳光，究竟藏着怎样的电磁秘密？本片从一块静置在暗室里的三角玻璃棱镜出发，沿着“白光分解—不同波长的折射速率差异—水下焦散与大气散射—现代光纤与天文光谱学”四重阶梯，用极富诗意的光学实景与激光扫描叠加层，把十七世纪以来改变人类视野的色散物理学拍成一部光影交响诗。",
+      "logline_en": "What hidden spectrum lives inside seemingly colorless daylight? Beginning with a glass prism splitting a narrow sunbeam, this 124-second science documentary journeys through wavelength-dependent refractive indices, underwater light caustics, atmospheric twilight scattering, and modern spectroscopy—pairing poetic natural light with laser-optics HUDs.",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "total_duration_sec": 124.0,
+      "shot_count": 12,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_08_纪录片清澈蓝天高透_CrispNatureDaylight.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_111_科幻实验室纯净青蓝调_SciFiLabCleanCyan.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_26_中英双语双行科普_16x9.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_11_cinematic_travel_horizon.json",
+        "score_suite_id": "score_11_cinematic_travel_horizon",
+        "bpm": 104,
+        "musical_key": "F",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_11_university_classroom_sunset_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 9.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 9.0,
+            "end_sec": 19.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 19.0,
+            "end_sec": 30.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 30.0,
+            "end_sec": 41.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 41.0,
+            "end_sec": 52.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 52.0,
+            "end_sec": 63.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 63.0,
+            "end_sec": 74.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 74.0,
+            "end_sec": 85.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 85.0,
+            "end_sec": 96.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 96.0,
+            "end_sec": 108.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S11",
+            "start_sec": 108.0,
+            "end_sec": 117.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S12",
+            "start_sec": 117.0,
+            "end_sec": 124.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 0.9,
+          "end_sec": 8.3,
+          "direction": "Curious, luminous science narrator",
+          "script_line_zh": "几个世纪以来，人们一直以为纯白日光是最单一的元素，彩虹只是玻璃本身染上的颜色——直到一块简单的三棱镜改写了整个光学史。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 9.8,
+          "end_sec": 18.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "在一间遮住窗帘的暗室里，仅仅开出一道毫米级缝隙让日光穿过两块串联棱镜，第二块棱镜竟无法把单色红光再次拆散。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 19.8,
+          "end_sec": 29.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "这证明色彩并非玻璃的魔法，而是白光天生就由波长从三百八十到七百五十纳米的无数电磁波共同编织而成。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 30.8,
+          "end_sec": 40.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "为什么不同颜色会分开？因为光在真空里步调一致，但一闯入石英或玻璃介质，短波蓝紫光与原子电子相互作用更剧烈，减速更明显，偏折角也最大。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 41.8,
+          "end_sec": 51.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "大自然本身就是一座宏伟的光学实验室：每一次波纹起伏，曲面水体都在扮演成千上万枚移动透镜，把阳光聚焦成游动的焦散网格。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 52.8,
+          "end_sec": 62.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "潜入水下十米，长波红光几乎已被水分子吸收殆尽，唯有穿透力更强的青蓝光一路直抵深处——这是自然界最直观的光谱过滤器。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 64.5,
+          "end_sec": 73.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "抬起头看傍晚的天空，斜射日光穿越更厚的大气层，蓝光沿途被瑞利散射滤净，留给盐湖地平线的便只剩醇厚炽烈的晚霞红金。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 74.8,
+          "end_sec": 84.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "今天，色散原理早已走出实验室：一根比发丝还细的光纤，正是靠波分复用技术让上百种不同波长的光互不干扰地并行奔跑。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 85.8,
+          "end_sec": 95.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "更不可思议的是，当我们把几百万光年外的星光送入高精度光栅，光谱里细微的黑色吸收暗线，就像条形码一样暴露了恒星的元素配方。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 96.8,
+          "end_sec": 107.2,
+          "direction": "Poetic scientific climax",
+          "script_line_zh": "人类从未踏足过遥远的星云，却仅凭一块玻璃折射出的七色光谱，就读懂了整个宇宙的化学身世。"
+        },
+        {
+          "slot_id": "VO_SLOT_11",
+          "start_sec": 108.8,
+          "end_sec": 116.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "每一次凝视阳光，其实都在凝视宇宙寄给地球的最长一封信。"
+        },
+        {
+          "slot_id": "VO_SLOT_12",
+          "start_sec": 117.8,
+          "end_sec": 122.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "下期我们走进千年石砌穹顶，聆听看不见的声波建筑学。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 9.0,
+          "duration_sec": 9.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_22_optical_prism_rainbow_beam_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Meditative push into glass prism fanning white ray into crisp rainbow",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_02_棱镜碎裂传送门爆发_GlassPrismBurst_16x9_3s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_02_极简白金双栏字幕条_EditorialWhiteGold_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 0.9,
+            "end_sec": 8.3,
+            "direction": "Curious, luminous science narrator",
+            "script_line_zh": "几个世纪以来，人们一直以为纯白日光是最单一的元素，彩虹只是玻璃本身染上的颜色——直到一块简单的三棱镜改写了整个光学史。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 9.0,
+          "end_sec": 19.0,
+          "duration_sec": 10.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_11_university_classroom_sunset_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+          "framing_notes": "Golden sunset shafts cutting across empty classic lecture desks",
+          "transition_path": null,
+          "overlay_paths": [
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_11_章节片头卡片PART01_ChapterPart01_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 9.8,
+            "end_sec": 18.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "在一间遮住窗帘的暗室里，仅仅开出一道毫米级缝隙让日光穿过两块串联棱镜，第二块棱镜竟无法把单色红光再次拆散。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 19.0,
+          "end_sec": 30.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_04_蓝金全息科学演播厅光环_HoloScienceRings_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_19_micro_breathing_interview_lock.json",
+          "framing_notes": "Loop luminous science rings symbolizing electromagnetic wave spectrum",
+          "transition_path": null,
+          "overlay_paths": [
+            "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_08_宽银幕棱镜色散光棱_PrismEdgeDispersion_16x9.mp4",
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_20_浮空磨砂数据卡片框_GlassmorphicDataCardBox_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 19.8,
+            "end_sec": 29.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "这证明色彩并非玻璃的魔法，而是白光天生就由波长从三百八十到七百五十纳米的无数电磁波共同编织而成。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 30.0,
+          "end_sec": 41.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Optical bench perspective illustrating refractive index deceleration",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_18_赛博光学深度激光扫描网_OpticalDepthLaserGrid_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 30.8,
+            "end_sec": 40.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "为什么不同颜色会分开？因为光在真空里步调一致，但一闯入石英或玻璃介质，短波蓝紫光与原子电子相互作用更剧烈，减速更明显，偏折角也最大。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 41.0,
+          "end_sec": 52.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_46_碧波水面阳光焦散波光_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Loop shimmering solar caustics dancing across clear water surface",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_22_正弦液态波浪分屏遮罩_SinusoidalLiquidDivider_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 41.8,
+            "end_sec": 51.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "大自然本身就是一座宏伟的光学实验室：每一次波纹起伏，曲面水体都在扮演成千上万枚移动透镜，把阳光聚焦成游动的焦散网格。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 52.0,
+          "end_sec": 63.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_64_深海蓝金光线水下焦散_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Loop deep underwater sun rays showing selective red-wavelength absorption",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_02_极简白金双栏字幕条_EditorialWhiteGold_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 52.8,
+            "end_sec": 62.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "潜入水下十米，长波红光几乎已被水分子吸收殆尽，唯有穿透力更强的青蓝光一路直抵深处——这是自然界最直观的光谱过滤器。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 63.0,
+          "end_sec": 74.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_11_高原镜面盐湖晚霞光晕_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+          "framing_notes": "Loop vast highland mirror-lake twilight scattering",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 64.5,
+            "end_sec": 73.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "抬起头看傍晚的天空，斜射日光穿越更厚的大气层，蓝光沿途被瑞利散射滤净，留给盐湖地平线的便只剩醇厚炽烈的晚霞红金。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 74.0,
+          "end_sec": 85.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_43_纯白未来实验室全息网格_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Loop ultra-clean photonics grid representing fiber-optic WDM multiplexing",
+          "transition_path": null,
+          "overlay_paths": [
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_16_青光折线目标指引标注_CalloutPointerCyan_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 74.8,
+            "end_sec": 84.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "今天，色散原理早已走出实验室：一根比发丝还细的光纤，正是靠波分复用技术让上百种不同波长的光互不干扰地并行奔跑。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 85.0,
+          "end_sec": 96.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_119_宽银幕235极光银河星云宇宙_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Loop galactic starfield representing astronomical absorption-line spectroscopy",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_04_历史时间轴脉冲标尺_TimelineScrubberRuler_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 85.8,
+            "end_sec": 95.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "更不可思议的是，当我们把几百万光年外的星光送入高精度光栅，光谱里细微的黑色吸收暗线，就像条形码一样暴露了恒星的元素配方。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 96.0,
+          "end_sec": 108.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_22_optical_prism_rainbow_beam_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Return full circle to crystal prism splitting pure beam",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_11_横屏变形镜头蓝光横扫套件_AnamorphicFlareSweep_16x9_60fps.mp4",
+          "overlay_paths": [
+            "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_08_宽银幕棱镜色散光棱_PrismEdgeDispersion_16x9.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 96.8,
+            "end_sec": 107.2,
+            "direction": "Poetic scientific climax",
+            "script_line_zh": "人类从未踏足过遥远的星云，却仅凭一块玻璃折射出的七色光谱，就读懂了整个宇宙的化学身世。"
+          }
+        },
+        {
+          "shot_id": "S11",
+          "start_sec": 108.0,
+          "end_sec": 117.0,
+          "duration_sec": 9.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_24_云端群山日出流金光束_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Loop golden crepuscular sunbeams fanning above mountain clouds",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_11",
+            "start_sec": 108.8,
+            "end_sec": 116.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "每一次凝视阳光，其实都在凝视宇宙寄给地球的最长一封信。"
+          }
+        },
+        {
+          "shot_id": "S12",
+          "start_sec": 117.0,
+          "end_sec": 124.0,
+          "duration_sec": 7.0,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Grand documentary outro (smooth decay)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_12",
+            "start_sec": 117.8,
+            "end_sec": 122.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "下期我们走进千年石砌穹顶，聆听看不见的声波建筑学。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_25",
+        "title_zh": "光的色散与棱镜光学史",
+        "title_en": "Physics of Light & Optical Prisms",
+        "genre": "science_architecture_history_docu",
+        "description_zh": "看似透明无色的阳光，究竟藏着怎样的电磁秘密？本片从一块静置在暗室里的三角玻璃棱镜出发，沿着“白光分解—不同波长的折射速率差异—水下焦散与大气散射—现代光纤与天文光谱学”四重阶梯，用极富诗意的光学实景与激光扫描叠加层，把十七世纪以来改变人类视野的色散物理学拍成一部光影交响诗。",
+        "description_en": "What hidden spectrum lives inside seemingly colorless daylight? Beginning with a glass prism splitting a narrow sunbeam, this 124-second science documentary journeys through wavelength-dependent refractive indices, underwater light caustics, atmospheric twilight scattering, and modern spectroscopy—pairing poetic natural light with laser-optics HUDs.",
+        "canvas": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "aspect_ratio": "16:9"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_08_纪录片清澈蓝天高透_CrispNatureDaylight.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_22_optical_prism_rainbow_beam_16x9.png",
+            "duration": 9.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Meditative push into glass prism fanning white ray into crisp rainbow"
+          },
+          {
+            "id": "S02",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_11_university_classroom_sunset_16x9.png",
+            "duration": 10.0,
+            "loop": false,
+            "ken_burns": "pan_right",
+            "zoom_amount": 0.1,
+            "notes": "Golden sunset shafts cutting across empty classic lecture desks"
+          },
+          {
+            "id": "S03",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_04_蓝金全息科学演播厅光环_HoloScienceRings_16x9_6s.mp4",
+            "duration": 11.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop luminous science rings symbolizing electromagnetic wave spectrum"
+          },
+          {
+            "id": "S04",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+            "duration": 11.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Optical bench perspective illustrating refractive index deceleration"
+          },
+          {
+            "id": "S05",
+            "path": "08_broll_videos_动态自然空镜视频/broll_46_碧波水面阳光焦散波光_16x9_6s.mp4",
+            "duration": 11.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop shimmering solar caustics dancing across clear water surface"
+          },
+          {
+            "id": "S06",
+            "path": "08_broll_videos_动态自然空镜视频/broll_64_深海蓝金光线水下焦散_16x9_6s.mp4",
+            "duration": 11.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop deep underwater sun rays showing selective red-wavelength absorption"
+          },
+          {
+            "id": "S07",
+            "path": "08_broll_videos_动态自然空镜视频/broll_11_高原镜面盐湖晚霞光晕_16x9_6s.mp4",
+            "duration": 11.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop vast highland mirror-lake twilight scattering"
+          },
+          {
+            "id": "S08",
+            "path": "08_broll_videos_动态自然空镜视频/broll_43_纯白未来实验室全息网格_16x9_6s.mp4",
+            "duration": 11.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop ultra-clean photonics grid representing fiber-optic WDM multiplexing"
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_119_宽银幕235极光银河星云宇宙_16x9_6s.mp4",
+            "duration": 11.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop galactic starfield representing astronomical absorption-line spectroscopy",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_11_横屏变形镜头蓝光横扫套件_AnamorphicFlareSweep_16x9_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S10",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_22_optical_prism_rainbow_beam_16x9.png",
+            "duration": 12.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Return full circle to crystal prism splitting pure beam"
+          },
+          {
+            "id": "S11",
+            "path": "08_broll_videos_动态自然空镜视频/broll_24_云端群山日出流金光束_16x9_6s.mp4",
+            "duration": 9.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop golden crepuscular sunbeams fanning above mountain clouds"
+          },
+          {
+            "id": "S12",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4",
+            "duration": 7.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Grand documentary outro (smooth decay)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_02_棱镜碎裂传送门爆发_GlassPrismBurst_16x9_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_11_章节片头卡片PART01_ChapterPart01_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 9.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_08_宽银幕棱镜色散光棱_PrismEdgeDispersion_16x9.mp4",
+            "mode": "auto",
+            "start": 19.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_18_赛博光学深度激光扫描网_OpticalDepthLaserGrid_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 30.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_22_正弦液态波浪分屏遮罩_SinusoidalLiquidDivider_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 41.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_02_极简白金双栏字幕条_EditorialWhiteGold_16x9.webm",
+            "mode": "auto",
+            "start": 52.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_16_青光折线目标指引标注_CalloutPointerCyan_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 74.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_04_历史时间轴脉冲标尺_TimelineScrubberRuler_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 85.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_08_宽银幕棱镜色散光棱_PrismEdgeDispersion_16x9.mp4",
+            "mode": "auto",
+            "start": 96.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 0.9,
+                "end": 8.3,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 9.8,
+                "end": 18.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 19.8,
+                "end": 29.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 30.8,
+                "end": 40.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 41.8,
+                "end": 51.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 52.8,
+                "end": 62.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 64.5,
+                "end": 73.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 74.8,
+                "end": 84.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_11_university_classroom_sunset_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 0.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav",
+              "at": 30.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 85.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_26_中英双语双行科普_16x9.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 0.9,
+              "end": 8.3,
+              "text": "几个世纪以来，人们一直以为纯白日光是最单一的元素，彩虹只是玻璃本身染上的颜色——直到一块简单的三棱镜改写了整个光学史。",
+              "style": "Main"
+            },
+            {
+              "start": 9.8,
+              "end": 18.2,
+              "text": "在一间遮住窗帘的暗室里，仅仅开出一道毫米级缝隙让日光穿过两块串联棱镜，第二块棱镜竟无法把单色红光再次拆散。",
+              "style": "Main"
+            },
+            {
+              "start": 19.8,
+              "end": 29.2,
+              "text": "这证明色彩并非玻璃的魔法，而是白光天生就由波长从三百八十到七百五十纳米的无数电磁波共同编织而成。",
+              "style": "Main"
+            },
+            {
+              "start": 30.8,
+              "end": 40.2,
+              "text": "为什么不同颜色会分开？因为光在真空里步调一致，但一闯入石英或玻璃介质，短波蓝紫光与原子电子相互作用更剧烈，减速更明显，偏折角也最大。",
+              "style": "Main"
+            },
+            {
+              "start": 41.8,
+              "end": 51.2,
+              "text": "大自然本身就是一座宏伟的光学实验室：每一次波纹起伏，曲面水体都在扮演成千上万枚移动透镜，把阳光聚焦成游动的焦散网格。",
+              "style": "Main"
+            },
+            {
+              "start": 52.8,
+              "end": 62.2,
+              "text": "潜入水下十米，长波红光几乎已被水分子吸收殆尽，唯有穿透力更强的青蓝光一路直抵深处——这是自然界最直观的光谱过滤器。",
+              "style": "Main"
+            },
+            {
+              "start": 64.5,
+              "end": 73.2,
+              "text": "抬起头看傍晚的天空，斜射日光穿越更厚的大气层，蓝光沿途被瑞利散射滤净，留给盐湖地平线的便只剩醇厚炽烈的晚霞红金。",
+              "style": "Main"
+            },
+            {
+              "start": 74.8,
+              "end": 84.2,
+              "text": "今天，色散原理早已走出实验室：一根比发丝还细的光纤，正是靠波分复用技术让上百种不同波长的光互不干扰地并行奔跑。",
+              "style": "Main"
+            },
+            {
+              "start": 85.8,
+              "end": 95.2,
+              "text": "更不可思议的是，当我们把几百万光年外的星光送入高精度光栅，光谱里细微的黑色吸收暗线，就像条形码一样暴露了恒星的元素配方。",
+              "style": "Main"
+            },
+            {
+              "start": 96.8,
+              "end": 107.2,
+              "text": "人类从未踏足过遥远的星云，却仅凭一块玻璃折射出的七色光谱，就读懂了整个宇宙的化学身世。",
+              "style": "Main"
+            },
+            {
+              "start": 108.8,
+              "end": 116.2,
+              "text": "每一次凝视阳光，其实都在凝视宇宙寄给地球的最长一封信。",
+              "style": "Main"
+            },
+            {
+              "start": 117.8,
+              "end": 122.8,
+              "text": "下期我们走进千年石砌穹顶，聆听看不见的声波建筑学。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_08_纪录片清澈蓝天高透_CrispNatureDaylight.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_111_科幻实验室纯净青蓝调_SciFiLabCleanCyan.cube",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camfx_08_宽银幕棱镜色散光棱_PrismEdgeDispersion_16x9.mp4",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_26_中英双语双行科普_16x9.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_11_cinematic_travel_horizon.json",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_drums.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_bass.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_harmony_pad.wav",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_lead_melody.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_11_university_classroom_sunset_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_03_podcast_wood_booth_0.50s.wav",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_22_optical_prism_rainbow_beam_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_02_棱镜碎裂传送门爆发_GlassPrismBurst_16x9_3s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_02_极简白金双栏字幕条_EditorialWhiteGold_16x9.webm",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_11_university_classroom_sunset_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_11_章节片头卡片PART01_ChapterPart01_16x9_4s.mp4",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_04_蓝金全息科学演播厅光环_HoloScienceRings_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_19_micro_breathing_interview_lock.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_20_浮空磨砂数据卡片框_GlassmorphicDataCardBox_16x9.webm",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_12_chemistry_research_lab_16x9.png",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_18_赛博光学深度激光扫描网_OpticalDepthLaserGrid_16x9_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav",
+        "08_broll_videos_动态自然空镜视频/broll_46_碧波水面阳光焦散波光_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_22_正弦液态波浪分屏遮罩_SinusoidalLiquidDivider_16x9_4s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_64_深海蓝金光线水下焦散_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "08_broll_videos_动态自然空镜视频/broll_11_高原镜面盐湖晚霞光晕_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_14_横屏宽银幕史诗黑金片头卡_EpicGoldChapter_16x9_4.5s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_43_纯白未来实验室全息网格_16x9_6s.mp4",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_16_青光折线目标指引标注_CalloutPointerCyan_16x9_4s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_119_宽银幕235极光银河星云宇宙_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_04_历史时间轴脉冲标尺_TimelineScrubberRuler_16x9_4s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_11_横屏变形镜头蓝光横扫套件_AnamorphicFlareSweep_16x9_60fps.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_24_云端群山日出流金光束_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_26",
+      "script_number": 26,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_26_docu_history_acoustics_ancient_stone_halls.md",
+      "title_en": "Acoustics of Ancient Stone Halls",
+      "title_zh": "古石穹顶建筑声学密码",
+      "logline_zh": "在没有麦克风与数字功放的年代，古代建筑师如何让一声轻叩在百米石殿中清晰传到最后排，却又不沦为混沌回声？本片直接联动素材库 `36_` 实测卷积脉冲响应（IR：`ir_13` `3.10s`、`ir_14` `3.40s`、`ir_16` `4.20s`），结合 `22_` 32 段均衡频谱与 `37_` 声呐扫频，让观众既用眼睛“看见”声波反射路径，又用耳朵亲历不同穹顶几何的混响时间（RT60）。",
+      "logline_en": "Long before electronic amplification, how did ancient stone builders carry a whisper across a hundred-meter nave without drowning it in mud? Pairing candlelit stone naves, marble rotundas, and gilded theaters with live spectral HUDs and real `36_` convolution impulse responses (`3.10s` to `4.20s` RT60), this 136-second film turns architecture into a playable musical instrument.",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "total_duration_sec": 136.0,
+      "shot_count": 12,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_119_新古典美术馆石雕灰调_NeoclassicalMuseumStone.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_129_微距悬疑烛光暗暖调_MacroMysteryCandlelight.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_11_cinematic_travel_horizon.json",
+        "score_suite_id": "score_11_cinematic_travel_horizon",
+        "bpm": 104,
+        "musical_key": "F",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_21_museum_marble_rotunda_30s.wav",
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_32_luxury_stone_spa_pool_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_16_grand_cathedral_canyon_4.20s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 10.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 10.0,
+            "end_sec": 21.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 21.0,
+            "end_sec": 32.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 32.0,
+            "end_sec": 44.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 44.0,
+            "end_sec": 56.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 56.0,
+            "end_sec": 68.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 68.0,
+            "end_sec": 80.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 80.0,
+            "end_sec": 92.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 92.0,
+            "end_sec": 104.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 104.0,
+            "end_sec": 116.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S11",
+            "start_sec": 116.0,
+            "end_sec": 128.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S12",
+            "start_sec": 128.0,
+            "end_sec": 136.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 1.0,
+          "end_sec": 9.2,
+          "direction": "Reverent documentary narrator",
+          "script_line_zh": "踏入一座建于八百年前的石砌大殿，你甚至不必抬头看穹顶——只要轻轻迈出一步，空间就会用回声向你报出自己的精确尺度。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 10.8,
+          "end_sec": 20.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "声音在空气里以每秒三百四十米奔跑。当它撞上致密光滑的大理石弧壁，超过百分之九十七的能量不会被吸收，而是像台球一样被弹向对面。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 21.8,
+          "end_sec": 31.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "声学家用一个核心指标衡量空间的回响性格——RT60，也就是声源骤停后，声压级衰减六十分贝所需的时间。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 32.8,
+          "end_sec": 43.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "在封闭石窟与圆顶水池里，声波沿着弧形拱顶贴壁滑行，形成奇妙的‘回音壁效应’——站在直径三十米外的对面，竟能听清细如游丝的低语。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 44.8,
+          "end_sec": 55.2,
+          "direction": "Live acoustic IR demo",
+          "script_line_zh": "听听你此刻耳边的空间变化——长达四点二秒的石穹混响，让单声部吟唱自动叠成恢弘和声，却也会让快速语速瞬间糊成一团。"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 56.8,
+          "end_sec": 67.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "为了驯服刺耳的颤动回声，古代石匠想出了一套惊人的物理办法：他们把整面墙雕成深浅错落的壁龛、柱槽与莲花藻井，用来打散高频声束。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 69.2,
+          "end_sec": 79.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "更巧妙的是隐藏在墙体内部的空心陶瓮——也就是两千年前就已经投入实战的亥姆霍兹共振器，专门精准吃掉容易轰鸣的低频驻波。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 80.8,
+          "end_sec": 91.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "当建筑演化到近代音乐厅与歌剧院，马蹄形包厢、木质贴面与织物座椅把混响精确收敛到一点六至两秒——兼顾弦乐的丰满光泽与对白的字字清晰。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 92.8,
+          "end_sec": 103.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "今天，工程师只需在古迹中央录制一声短短的脉冲响应，就能用卷积数学，把整座千年石殿的声学指纹永远保存进数字音频引擎里。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 104.8,
+          "end_sec": 115.2,
+          "direction": "Grand reflection",
+          "script_line_zh": "石块看似沉默凝固，可一旦光影与声波穿梭其间，每一座伟大的古建筑，都是一件等待被敲响的巨型乐器。"
+        },
+        {
+          "slot_id": "VO_SLOT_11",
+          "start_sec": 116.8,
+          "end_sec": 127.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "下一次走进古老的石殿或礼堂，不妨停下脚步听三秒——你会听见数百年前工匠写进石头里的和声。"
+        },
+        {
+          "slot_id": "VO_SLOT_12",
+          "start_sec": 128.8,
+          "end_sec": 134.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "下期我们转向东方木构建筑，拆解千年唐风斗拱如何化解强震冲击。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 10.0,
+          "duration_sec": 10.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_12_candlelit_gothic_cathedral_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Loop rising tilt up ribbed stone arches lit by warm tapers",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_08_绯红丝绸帷幕剧场拉开_CrimsonSilkCurtain_16x9_3s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_14_黑色纪录片石板竖标_NoirDocSlateStrip_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 1.0,
+            "end_sec": 9.2,
+            "direction": "Reverent documentary narrator",
+            "script_line_zh": "踏入一座建于八百年前的石砌大殿，你甚至不必抬头看穹顶——只要轻轻迈出一步，空间就会用回声向你报出自己的精确尺度。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 10.0,
+          "end_sec": 21.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_21_museum_marble_rotunda_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Symmetrical push toward neoclassical circular dome",
+          "transition_path": null,
+          "overlay_paths": [
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_11_章节片头卡片PART01_ChapterPart01_16x9_4s.mp4",
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_16_地震声呐双通道频谱扫频_SeismicSonarSpectrum_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 10.8,
+            "end_sec": 20.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "声音在空气里以每秒三百四十米奔跑。当它撞上致密光滑的大理石弧壁，超过百分之九十七的能量不会被吸收，而是像台球一样被弹向对面。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 21.0,
+          "end_sec": 32.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_30_32段青紫均衡器频谱柱_EqualizerSpectrum_16x9_5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Loop 32-band frequency decay visualization over dark architectural slate",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_02_极简白金双栏字幕条_EditorialWhiteGold_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 21.8,
+            "end_sec": 31.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "声学家用一个核心指标衡量空间的回响性格——RT60，也就是声源骤停后，声压级衰减六十分贝所需的时间。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 32.0,
+          "end_sec": 44.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_32_luxury_stone_spa_pool_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Calm stone-cavern pool demonstrating specular water & stone early reflections",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_30_同心涟漪光环扩散遮罩_ConcentricRippleRingMask_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 32.8,
+            "end_sec": 43.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "在封闭石窟与圆顶水池里，声波沿着弧形拱顶贴壁滑行，形成奇妙的‘回音壁效应’——站在直径三十米外的对面，竟能听清细如游丝的低语。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 44.0,
+          "end_sec": 56.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_08_candlelit_gothic_cathedral_nave_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+          "framing_notes": "Tall vertical perspective down stone colonnade",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_06_双声道VU音频电平轨_DualStereoVuMeter_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 44.8,
+            "end_sec": 55.2,
+            "direction": "Live acoustic IR demo",
+            "script_line_zh": "听听你此刻耳边的空间变化——长达四点二秒的石穹混响，让单声部吟唱自动叠成恢弘和声，却也会让快速语速瞬间糊成一团。"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 56.0,
+          "end_sec": 68.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_15_mossy_sunken_stone_temple_ruins_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_21_reveal_crane_descend.json",
+          "framing_notes": "Descend across ancient carved stone reliefs & recessed niches",
+          "transition_path": null,
+          "overlay_paths": [
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_16_青光折线目标指引标注_CalloutPointerCyan_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 56.8,
+            "end_sec": 67.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "为了驯服刺耳的颤动回声，古代石匠想出了一套惊人的物理办法：他们把整面墙雕成深浅错落的壁龛、柱槽与莲花藻井，用来打散高频声束。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 68.0,
+          "end_sec": 80.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_62_极简美术馆白墙胶片质感_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+          "framing_notes": "Loop crisp architectural geometry modeling modern acoustic diffusers",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 69.2,
+            "end_sec": 79.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "更巧妙的是隐藏在墙体内部的空心陶瓮——也就是两千年前就已经投入实战的亥姆霍兹共振器，专门精准吃掉容易轰鸣的低频驻波。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 80.0,
+          "end_sec": 92.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_14_gilded_vintage_opera_theater_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+          "framing_notes": "Loop sweeping view of horseshoe gilded opera balconies & velvet boxes",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_14_黑色纪录片石板竖标_NoirDocSlateStrip_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 80.8,
+            "end_sec": 91.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "当建筑演化到近代音乐厅与歌剧院，马蹄形包厢、木质贴面与织物座椅把混响精确收敛到一点六至两秒——兼顾弦乐的丰满光泽与对白的字字清晰。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 92.0,
+          "end_sec": 104.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_04_蓝金全息科学演播厅光环_HoloScienceRings_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Loop impulse-response acoustic ray-tracing sphere",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_16_地震声呐双通道频谱扫频_SeismicSonarSpectrum_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 92.8,
+            "end_sec": 103.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "今天，工程师只需在古迹中央录制一声短短的脉冲响应，就能用卷积数学，把整座千年石殿的声学指纹永远保存进数字音频引擎里。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 104.0,
+          "end_sec": 116.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_21_museum_marble_rotunda_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Monumental ascent into sunlit skylight oculus",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 104.8,
+            "end_sec": 115.2,
+            "direction": "Grand reflection",
+            "script_line_zh": "石块看似沉默凝固，可一旦光影与声波穿梭其间，每一座伟大的古建筑，都是一件等待被敲响的巨型乐器。"
+          }
+        },
+        {
+          "shot_id": "S11",
+          "start_sec": 116.0,
+          "end_sec": 128.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_12_candlelit_gothic_cathedral_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Pull back down candlelit aisle as silence settles",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_11",
+            "start_sec": 116.8,
+            "end_sec": 127.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "下一次走进古老的石殿或礼堂，不妨停下脚步听三秒——你会听见数百年前工匠写进石头里的和声。"
+          }
+        },
+        {
+          "shot_id": "S12",
+          "start_sec": 128.0,
+          "end_sec": 136.0,
+          "duration_sec": 8.0,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Documentary finale card (hold)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_12",
+            "start_sec": 128.8,
+            "end_sec": 134.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "下期我们转向东方木构建筑，拆解千年唐风斗拱如何化解强震冲击。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_26",
+        "title_zh": "古石穹顶建筑声学密码",
+        "title_en": "Acoustics of Ancient Stone Halls",
+        "genre": "science_architecture_history_docu",
+        "description_zh": "在没有麦克风与数字功放的年代，古代建筑师如何让一声轻叩在百米石殿中清晰传到最后排，却又不沦为混沌回声？本片直接联动素材库 `36_` 实测卷积脉冲响应（IR：`ir_13` `3.10s`、`ir_14` `3.40s`、`ir_16` `4.20s`），结合 `22_` 32 段均衡频谱与 `37_` 声呐扫频，让观众既用眼睛“看见”声波反射路径，又用耳朵亲历不同穹顶几何的混响时间（RT60）。",
+        "description_en": "Long before electronic amplification, how did ancient stone builders carry a whisper across a hundred-meter nave without drowning it in mud? Pairing candlelit stone naves, marble rotundas, and gilded theaters with live spectral HUDs and real `36_` convolution impulse responses (`3.10s` to `4.20s` RT60), this 136-second film turns architecture into a playable musical instrument.",
+        "canvas": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "aspect_ratio": "16:9"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_119_新古典美术馆石雕灰调_NeoclassicalMuseumStone.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_12_candlelit_gothic_cathedral_16x9_6s.mp4",
+            "duration": 10.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop rising tilt up ribbed stone arches lit by warm tapers"
+          },
+          {
+            "id": "S02",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_21_museum_marble_rotunda_16x9.png",
+            "duration": 11.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Symmetrical push toward neoclassical circular dome"
+          },
+          {
+            "id": "S03",
+            "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_30_32段青紫均衡器频谱柱_EqualizerSpectrum_16x9_5s.mp4",
+            "duration": 11.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop 32-band frequency decay visualization over dark architectural slate"
+          },
+          {
+            "id": "S04",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_32_luxury_stone_spa_pool_16x9.png",
+            "duration": 12.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Calm stone-cavern pool demonstrating specular water & stone early reflections"
+          },
+          {
+            "id": "S05",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_08_candlelit_gothic_cathedral_nave_16x9.png",
+            "duration": 12.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Tall vertical perspective down stone colonnade"
+          },
+          {
+            "id": "S06",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_15_mossy_sunken_stone_temple_ruins_16x9.png",
+            "duration": 12.0,
+            "loop": false,
+            "ken_burns": "pan_down",
+            "zoom_amount": 0.1,
+            "notes": "Descend across ancient carved stone reliefs & recessed niches"
+          },
+          {
+            "id": "S07",
+            "path": "08_broll_videos_动态自然空镜视频/broll_62_极简美术馆白墙胶片质感_16x9_6s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop crisp architectural geometry modeling modern acoustic diffusers"
+          },
+          {
+            "id": "S08",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_14_gilded_vintage_opera_theater_16x9_6s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop sweeping view of horseshoe gilded opera balconies & velvet boxes"
+          },
+          {
+            "id": "S09",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_04_蓝金全息科学演播厅光环_HoloScienceRings_16x9_6s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop impulse-response acoustic ray-tracing sphere",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S10",
+            "path": "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_21_museum_marble_rotunda_16x9.png",
+            "duration": 12.0,
+            "loop": false,
+            "ken_burns": "pan_up",
+            "zoom_amount": 0.1,
+            "notes": "Monumental ascent into sunlit skylight oculus"
+          },
+          {
+            "id": "S11",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_12_candlelit_gothic_cathedral_16x9_6s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Pull back down candlelit aisle as silence settles"
+          },
+          {
+            "id": "S12",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4",
+            "duration": 8.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Documentary finale card (hold)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_08_绯红丝绸帷幕剧场拉开_CrimsonSilkCurtain_16x9_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_11_章节片头卡片PART01_ChapterPart01_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 10.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_02_极简白金双栏字幕条_EditorialWhiteGold_16x9.webm",
+            "mode": "auto",
+            "start": 21.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_30_同心涟漪光环扩散遮罩_ConcentricRippleRingMask_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 32.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_06_双声道VU音频电平轨_DualStereoVuMeter_16x9.webm",
+            "mode": "auto",
+            "start": 44.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_16_青光折线目标指引标注_CalloutPointerCyan_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 56.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_14_黑色纪录片石板竖标_NoirDocSlateStrip_16x9.webm",
+            "mode": "auto",
+            "start": 80.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_16_地震声呐双通道频谱扫频_SeismicSonarSpectrum_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 92.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 1.0,
+                "end": 9.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 10.8,
+                "end": 20.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 21.8,
+                "end": 31.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 32.8,
+                "end": 43.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 44.8,
+                "end": 55.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 56.8,
+                "end": 67.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 69.2,
+                "end": 79.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 80.8,
+                "end": 91.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_21_museum_marble_rotunda_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav",
+              "at": 68.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+              "at": 92.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 1.0,
+              "end": 9.2,
+              "text": "踏入一座建于八百年前的石砌大殿，你甚至不必抬头看穹顶——只要轻轻迈出一步，空间就会用回声向你报出自己的精确尺度。",
+              "style": "Main"
+            },
+            {
+              "start": 10.8,
+              "end": 20.2,
+              "text": "声音在空气里以每秒三百四十米奔跑。当它撞上致密光滑的大理石弧壁，超过百分之九十七的能量不会被吸收，而是像台球一样被弹向对面。",
+              "style": "Main"
+            },
+            {
+              "start": 21.8,
+              "end": 31.2,
+              "text": "声学家用一个核心指标衡量空间的回响性格——RT60，也就是声源骤停后，声压级衰减六十分贝所需的时间。",
+              "style": "Main"
+            },
+            {
+              "start": 32.8,
+              "end": 43.2,
+              "text": "在封闭石窟与圆顶水池里，声波沿着弧形拱顶贴壁滑行，形成奇妙的‘回音壁效应’——站在直径三十米外的对面，竟能听清细如游丝的低语。",
+              "style": "Main"
+            },
+            {
+              "start": 44.8,
+              "end": 55.2,
+              "text": "听听你此刻耳边的空间变化——长达四点二秒的石穹混响，让单声部吟唱自动叠成恢弘和声，却也会让快速语速瞬间糊成一团。",
+              "style": "Main"
+            },
+            {
+              "start": 56.8,
+              "end": 67.2,
+              "text": "为了驯服刺耳的颤动回声，古代石匠想出了一套惊人的物理办法：他们把整面墙雕成深浅错落的壁龛、柱槽与莲花藻井，用来打散高频声束。",
+              "style": "Main"
+            },
+            {
+              "start": 69.2,
+              "end": 79.2,
+              "text": "更巧妙的是隐藏在墙体内部的空心陶瓮——也就是两千年前就已经投入实战的亥姆霍兹共振器，专门精准吃掉容易轰鸣的低频驻波。",
+              "style": "Main"
+            },
+            {
+              "start": 80.8,
+              "end": 91.2,
+              "text": "当建筑演化到近代音乐厅与歌剧院，马蹄形包厢、木质贴面与织物座椅把混响精确收敛到一点六至两秒——兼顾弦乐的丰满光泽与对白的字字清晰。",
+              "style": "Main"
+            },
+            {
+              "start": 92.8,
+              "end": 103.2,
+              "text": "今天，工程师只需在古迹中央录制一声短短的脉冲响应，就能用卷积数学，把整座千年石殿的声学指纹永远保存进数字音频引擎里。",
+              "style": "Main"
+            },
+            {
+              "start": 104.8,
+              "end": 115.2,
+              "text": "石块看似沉默凝固，可一旦光影与声波穿梭其间，每一座伟大的古建筑，都是一件等待被敲响的巨型乐器。",
+              "style": "Main"
+            },
+            {
+              "start": 116.8,
+              "end": 127.2,
+              "text": "下一次走进古老的石殿或礼堂，不妨停下脚步听三秒——你会听见数百年前工匠写进石头里的和声。",
+              "style": "Main"
+            },
+            {
+              "start": 128.8,
+              "end": 134.8,
+              "text": "下期我们转向东方木构建筑，拆解千年唐风斗拱如何化解强震冲击。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_119_新古典美术馆石雕灰调_NeoclassicalMuseumStone.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_129_微距悬疑烛光暗暖调_MacroMysteryCandlelight.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_11_cinematic_travel_horizon.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_21_museum_marble_rotunda_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_32_luxury_stone_spa_pool_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_16_grand_cathedral_canyon_4.20s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_12_candlelit_gothic_cathedral_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_08_绯红丝绸帷幕剧场拉开_CrimsonSilkCurtain_16x9_3s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_14_黑色纪录片石板竖标_NoirDocSlateStrip_16x9.webm",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_21_museum_marble_rotunda_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_11_章节片头卡片PART01_ChapterPart01_16x9_4s.mp4",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_16_地震声呐双通道频谱扫频_SeismicSonarSpectrum_16x9_4s.mp4",
+        "22_infographic_and_data_videos_数据图表与科普动效视频/info_30_32段青紫均衡器频谱柱_EqualizerSpectrum_16x9_5s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_02_极简白金双栏字幕条_EditorialWhiteGold_16x9.webm",
+        "01_images_图片素材/everyday_drama_sets_日常短剧实景空镜/set_32_luxury_stone_spa_pool_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_30_同心涟漪光环扩散遮罩_ConcentricRippleRingMask_16x9_4s.mp4",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_08_candlelit_gothic_cathedral_nave_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_02_suspense_dolly_zoom_vertigo.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_06_双声道VU音频电平轨_DualStereoVuMeter_16x9.webm",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_15_mossy_sunken_stone_temple_ruins_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_21_reveal_crane_descend.json",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_16_青光折线目标指引标注_CalloutPointerCyan_16x9_4s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_62_极简美术馆白墙胶片质感_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_14_横屏宽银幕史诗黑金片头卡_EpicGoldChapter_16x9_4.5s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_04_现代科技科普_TechExplainer_100bpm_low_subkick.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_14_gilded_vintage_opera_theater_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_04_蓝金全息科学演播厅光环_HoloScienceRings_16x9_6s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_05_晶莹竖琴琶音抬升_CrystallineHarpArpeggioLift_2s.wav",
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_27",
+      "script_number": 27,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_27_docu_architecture_tang_timber_brackets_quakes.md",
+      "title_en": "How Tang Timber Brackets Survive Quakes",
+      "title_zh": "唐代斗拱的抗震力学奇迹",
+      "logline_zh": "不用一根铁钉，全凭木头相互咬合，为何历经千年强震的唐宋木构大殿依然稳如磐石？本片以“悬挑荷载转移—半刚性榫卯摩擦耗能—斗拱层叠减震弹簧”三大现代结构力学视角，搭配朱红大殿实景、地震频谱扫频、新中式格栅与柱状力学对比，把东方古建筑的“以柔克刚”讲透、拍美。",
+      "logline_en": "Built without a single iron nail, how have monumental Tang-era timber halls survived a millennium of severe earthquakes? Combining vermilion throne-hall plates, seismic sonar overlays, and structural-load charts, this 144-second engineering documentary unpacks cantilevered weight transfer, mortise-and-tenon friction damping, and multi-tiered bracket base-isolation.",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "total_duration_sec": 144.0,
+      "shot_count": 13,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_115_朱红丝绸宫廷夜宴调_CrimsonSilkPalaceNight.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_02_historical_palace_drama.json",
+        "score_suite_id": "score_02_historical_palace_drama",
+        "bpm": 80,
+        "musical_key": "Am pentatonic",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_15_ancient_palace_courtyard_2.90s.wav"
+        ],
+        "pacing_reference_paths": [
+          "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 10.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 10.0,
+            "end_sec": 21.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 21.0,
+            "end_sec": 32.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 32.0,
+            "end_sec": 43.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 43.0,
+            "end_sec": 54.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 54.0,
+            "end_sec": 65.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 65.0,
+            "end_sec": 77.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 77.0,
+            "end_sec": 89.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 89.0,
+            "end_sec": 101.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 101.0,
+            "end_sec": 113.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S11",
+            "start_sec": 113.0,
+            "end_sec": 125.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S12",
+            "start_sec": 125.0,
+            "end_sec": 136.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S13",
+            "start_sec": 136.0,
+            "end_sec": 144.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 1.0,
+          "end_sec": 9.2,
+          "direction": "Majestic documentary narrator",
+          "script_line_zh": "数百吨重的巨型屋顶悬挑出墙外三四米，柱梁之间没有一颗铁钉——可历经上千年烈震风雨，这些唐宋木构大殿为何反而比许多砖石高塔活得更久？"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 10.8,
+          "end_sec": 20.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "答案藏在立柱与屋檐交界处那簇层层叠叠的木构花冠里——斗拱。在现代结构工程师眼中，它绝不是华丽装饰，而是一套精密的三维减震系统。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 21.8,
+          "end_sec": 31.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "方形木块叫‘斗’，弓形承托短梁叫‘拱’。当深远出檐把雨水挡在夯土墙之外，斗拱首先扮演了杠杆支点，把屋顶巨重均匀分散进整圈立柱。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 32.8,
+          "end_sec": 42.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "与西方砌体承重墙不同，东方传统大殿实行‘柱承重、墙围护’。哪怕外围土墙在震动中坍塌，只要木柱框架不断，整座屋盖依然完好无损。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 44.0,
+          "end_sec": 53.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "那么当七级强震的水平剪切波突然袭来，木结构为什么不会像脆性钢筋水泥那样瞬间折断？"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 54.8,
+          "end_sec": 64.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "秘密在于三道接力防线。第一道在柱脚——木柱并不深埋地下，而是直接浮搁在光滑的石柱础上，强震时允许柱脚产生毫米级微滑移，相当于天然隔震支座。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 65.8,
+          "end_sec": 76.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "第二道防线在梁柱节点的榫卯咬合。它不是绝对死板的刚性焊接，而是允许微小转角与挤压变形的‘半刚性连接’，把高达三成的地震动能直接转化为木材摩擦热能。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 77.8,
+          "end_sec": 88.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "最绝妙的是第三道防线——层叠斗拱本身。当几百个斗与拱随着地震波层层错动滑移，整组斗拱就像汽车底盘的叠片弹簧，瞬间拉长了建筑的自振周期。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 89.8,
+          "end_sec": 100.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "在结构动力学里，避开共振就等于赢了一半。现代振动台等比例实验证实，加装多层斗拱后，传入屋顶的峰值加速度可削减将近一半。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 101.8,
+          "end_sec": 112.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "更令人赞叹的是屋顶本身那股沉甸甸的垂向自重：平时压紧每一处榫头，地震晃完之后，重力又像一双稳重的手，把微微错位的木构件自动拉回原位。"
+        },
+        {
+          "slot_id": "VO_SLOT_11",
+          "start_sec": 113.8,
+          "end_sec": 124.2,
+          "direction": "Awe-inspiring architectural synthesis",
+          "script_line_zh": "西方建筑以绝对坚硬对抗自然之力，而盛唐木构却在千年前就参透了最高级的抗震哲学——用柔韧的形变，把毁灭性的冲击化于无形。"
+        },
+        {
+          "slot_id": "VO_SLOT_12",
+          "start_sec": 125.8,
+          "end_sec": 135.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "至今，许多现代超高层摩擦摆隔震支座，依然在用钢与橡胶重复着唐代木匠用方斗与弓木写下的古老方程。"
+        },
+        {
+          "slot_id": "VO_SLOT_13",
+          "start_sec": 136.8,
+          "end_sec": 142.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "下期我们西出玉门，探访丝路大漠深处的绿洲驿站与地下水利奇迹。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 10.0,
+          "duration_sec": 10.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_11_tang_vermilion_throne_hall_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Loop upward tilt showcasing soaring vermilion columns & deep overhanging eaves",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_12_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_16x9_3s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_08_国风玉翠水墨卷轴标_JadeInkScrollTab_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 1.0,
+            "end_sec": 9.2,
+            "direction": "Majestic documentary narrator",
+            "script_line_zh": "数百吨重的巨型屋顶悬挑出墙外三四米，柱梁之间没有一颗铁钉——可历经上千年烈震风雨，这些唐宋木构大殿为何反而比许多砖石高塔活得更久？"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 10.0,
+          "end_sec": 21.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_05_tang_dynasty_vermilion_throne_hall_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Architectural center push framing the massive bracket cluster zone",
+          "transition_path": null,
+          "overlay_paths": [
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_16_青光折线目标指引标注_CalloutPointerCyan_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 10.8,
+            "end_sec": 20.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "答案藏在立柱与屋檐交界处那簇层层叠叠的木构花冠里——斗拱。在现代结构工程师眼中，它绝不是华丽装饰，而是一套精密的三维减震系统。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 21.0,
+          "end_sec": 32.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_06_新中式雕花格栅禅光流动_ChineseLatticeGlow_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_19_micro_breathing_interview_lock.json",
+          "framing_notes": "Loop illuminated lattice studio framing engineering diagram",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_32_解说图表L型侧栏滑入遮罩_LShapedExplainerSidePanel_16x9_4s.mp4",
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_02_数字步骤徽章02弹窗_StepBadge02_16x9_3s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 21.8,
+            "end_sec": 31.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "方形木块叫‘斗’，弓形承托短梁叫‘拱’。当深远出檐把雨水挡在夯土墙之外，斗拱首先扮演了杠杆支点，把屋顶巨重均匀分散进整圈立柱。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 32.0,
+          "end_sec": 43.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_83_皇宫鎏金长廊摇曳烛海_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+          "framing_notes": "Loop long colonnade perspective highlighting rhythmic column grid",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_08_国风玉翠水墨卷轴标_JadeInkScrollTab_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 32.8,
+            "end_sec": 42.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "与西方砌体承重墙不同，东方传统大殿实行‘柱承重、墙围护’。哪怕外围土墙在震动中坍塌，只要木柱框架不断，整座屋盖依然完好无损。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 43.0,
+          "end_sec": 54.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_17_横屏古风宣纸朱印转章卡_InkSealChapterWipe_16x9_4.2s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "ink-seal bumper seamlessly resolving into engineering stage ()",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_16_地震声呐双通道频谱扫频_SeismicSonarSpectrum_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_22_古风武侠战鼓_WuxiaWarDrums_132bpm_low_subkick.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 44.0,
+            "end_sec": 53.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "那么当七级强震的水平剪切波突然袭来，木结构为什么不会像脆性钢筋水泥那样瞬间折断？"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 54.0,
+          "end_sec": 65.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_05_tang_dynasty_vermilion_throne_hall_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+          "framing_notes": "Controlled rhythmic seismic sway visualizing horizontal ground motion",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_16_地震声呐双通道频谱扫频_SeismicSonarSpectrum_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_26_深渊超重低音坠落_AbyssSubBassDrop_3p5s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 54.8,
+            "end_sec": 64.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "秘密在于三道接力防线。第一道在柱脚——木柱并不深埋地下，而是直接浮搁在光滑的石柱础上，强震时允许柱脚产生毫米级微滑移，相当于天然隔震支座。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 65.0,
+          "end_sec": 77.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_23_红蓝VS双条实力对比槽_DualBarVS_16x9_4s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Loop VS load-dissipation chart (vs )",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_02_极简白金双栏字幕条_EditorialWhiteGold_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 65.8,
+            "end_sec": 76.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "第二道防线在梁柱节点的榫卯咬合。它不是绝对死板的刚性焊接，而是允许微小转角与挤压变形的‘半刚性连接’，把高达三成的地震动能直接转化为木材摩擦热能。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 77.0,
+          "end_sec": 89.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_09_50占比科技环形仪表盘_RingGauge50_16x9_4s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Loop damping ratio gauge flanked by Chinese lattice texture",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_18_赛博光学深度激光扫描网_OpticalDepthLaserGrid_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 77.8,
+            "end_sec": 88.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "最绝妙的是第三道防线——层叠斗拱本身。当几百个斗与拱随着地震波层层错动滑移，整组斗拱就像汽车底盘的叠片弹簧，瞬间拉长了建筑的自振周期。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 89.0,
+          "end_sec": 101.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_03_双色对比分组柱状图_GroupedBarChart_16x9_5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Loop frequency-shift chart comparing destructive earthquake peak frequency vs lengthened timber-hall natural period",
+          "transition_path": null,
+          "overlay_paths": [
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_04_数字步骤徽章04弹窗_StepBadge04_16x9_3s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 89.8,
+            "end_sec": 100.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "在结构动力学里，避开共振就等于赢了一半。现代振动台等比例实验证实，加装多层斗拱后，传入屋顶的峰值加速度可削减将近一半。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 101.0,
+          "end_sec": 113.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_120_宽银幕235皇宫鎏金烛海史诗_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Loop widescreen 2.35:1 golden palace corridor majesty",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_24_国风雷霆蓄势高潮_GuofengThunderBuildRiser_120bpm_8s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 101.8,
+            "end_sec": 112.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "更令人赞叹的是屋顶本身那股沉甸甸的垂向自重：平时压紧每一处榫头，地震晃完之后，重力又像一双稳重的手，把微微错位的木构件自动拉回原位。"
+          }
+        },
+        {
+          "shot_id": "S11",
+          "start_sec": 113.0,
+          "end_sec": 125.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_11_tang_vermilion_throne_hall_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+          "framing_notes": "Loop grand vermilion palace showcase",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_11",
+            "start_sec": 113.8,
+            "end_sec": 124.2,
+            "direction": "Awe-inspiring architectural synthesis",
+            "script_line_zh": "西方建筑以绝对坚硬对抗自然之力，而盛唐木构却在千年前就参透了最高级的抗震哲学——用柔韧的形变，把毁灭性的冲击化于无形。"
+          }
+        },
+        {
+          "shot_id": "S12",
+          "start_sec": 125.0,
+          "end_sec": 136.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_24_云端群山日出流金光束_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Loop sunrise breaking over misty mountain peaks",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_12",
+            "start_sec": 125.8,
+            "end_sec": 135.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "至今，许多现代超高层摩擦摆隔震支座，依然在用钢与橡胶重复着唐代木匠用方斗与弓木写下的古老方程。"
+          }
+        },
+        {
+          "shot_id": "S13",
+          "start_sec": 136.0,
+          "end_sec": 144.0,
+          "duration_sec": 8.0,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Grand closing frame (smooth tail)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_13",
+            "start_sec": 136.8,
+            "end_sec": 142.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "下期我们西出玉门，探访丝路大漠深处的绿洲驿站与地下水利奇迹。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_27",
+        "title_zh": "唐代斗拱的抗震力学奇迹",
+        "title_en": "How Tang Timber Brackets Survive Quakes",
+        "genre": "science_architecture_history_docu",
+        "description_zh": "不用一根铁钉，全凭木头相互咬合，为何历经千年强震的唐宋木构大殿依然稳如磐石？本片以“悬挑荷载转移—半刚性榫卯摩擦耗能—斗拱层叠减震弹簧”三大现代结构力学视角，搭配朱红大殿实景、地震频谱扫频、新中式格栅与柱状力学对比，把东方古建筑的“以柔克刚”讲透、拍美。",
+        "description_en": "Built without a single iron nail, how have monumental Tang-era timber halls survived a millennium of severe earthquakes? Combining vermilion throne-hall plates, seismic sonar overlays, and structural-load charts, this 144-second engineering documentary unpacks cantilevered weight transfer, mortise-and-tenon friction damping, and multi-tiered bracket base-isolation.",
+        "canvas": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "aspect_ratio": "16:9"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_115_朱红丝绸宫廷夜宴调_CrimsonSilkPalaceNight.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_11_tang_vermilion_throne_hall_16x9_6s.mp4",
+            "duration": 10.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop upward tilt showcasing soaring vermilion columns & deep overhanging eaves"
+          },
+          {
+            "id": "S02",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_05_tang_dynasty_vermilion_throne_hall_16x9.png",
+            "duration": 11.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Architectural center push framing the massive bracket cluster zone"
+          },
+          {
+            "id": "S03",
+            "path": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_06_新中式雕花格栅禅光流动_ChineseLatticeGlow_16x9_6s.mp4",
+            "duration": 11.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop illuminated lattice studio framing engineering diagram"
+          },
+          {
+            "id": "S04",
+            "path": "08_broll_videos_动态自然空镜视频/broll_83_皇宫鎏金长廊摇曳烛海_16x9_6s.mp4",
+            "duration": 11.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop long colonnade perspective highlighting rhythmic column grid"
+          },
+          {
+            "id": "S05",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_17_横屏古风宣纸朱印转章卡_InkSealChapterWipe_16x9_4.2s.mp4",
+            "duration": 11.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "ink-seal bumper seamlessly resolving into engineering stage ()"
+          },
+          {
+            "id": "S06",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_05_tang_dynasty_vermilion_throne_hall_16x9.png",
+            "duration": 11.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Controlled rhythmic seismic sway visualizing horizontal ground motion"
+          },
+          {
+            "id": "S07",
+            "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_23_红蓝VS双条实力对比槽_DualBarVS_16x9_4s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop VS load-dissipation chart (vs )"
+          },
+          {
+            "id": "S08",
+            "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_09_50占比科技环形仪表盘_RingGauge50_16x9_4s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop damping ratio gauge flanked by Chinese lattice texture"
+          },
+          {
+            "id": "S09",
+            "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_03_双色对比分组柱状图_GroupedBarChart_16x9_5s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop frequency-shift chart comparing destructive earthquake peak frequency vs lengthened timber-hall natural period"
+          },
+          {
+            "id": "S10",
+            "path": "08_broll_videos_动态自然空镜视频/broll_120_宽银幕235皇宫鎏金烛海史诗_16x9_6s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop widescreen 2.35:1 golden palace corridor majesty",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S11",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_11_tang_vermilion_throne_hall_16x9_6s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop grand vermilion palace showcase"
+          },
+          {
+            "id": "S12",
+            "path": "08_broll_videos_动态自然空镜视频/broll_24_云端群山日出流金光束_16x9_6s.mp4",
+            "duration": 11.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop sunrise breaking over misty mountain peaks"
+          },
+          {
+            "id": "S13",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4",
+            "duration": 8.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Grand closing frame (smooth tail)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_12_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_16x9_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_16_青光折线目标指引标注_CalloutPointerCyan_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 10.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_32_解说图表L型侧栏滑入遮罩_LShapedExplainerSidePanel_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 21.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_08_国风玉翠水墨卷轴标_JadeInkScrollTab_16x9.webm",
+            "mode": "auto",
+            "start": 32.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_16_地震声呐双通道频谱扫频_SeismicSonarSpectrum_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 43.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_16_地震声呐双通道频谱扫频_SeismicSonarSpectrum_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 54.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_02_极简白金双栏字幕条_EditorialWhiteGold_16x9.webm",
+            "mode": "auto",
+            "start": 65.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_18_赛博光学深度激光扫描网_OpticalDepthLaserGrid_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 77.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_04_数字步骤徽章04弹窗_StepBadge04_16x9_3s.mp4",
+            "mode": "auto",
+            "start": 89.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 1.0,
+                "end": 9.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 10.8,
+                "end": 20.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 21.8,
+                "end": 31.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 32.8,
+                "end": 42.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 44.0,
+                "end": 53.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 54.8,
+                "end": 64.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 65.8,
+                "end": 76.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 77.8,
+                "end": 88.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_02_historical_palace_drama_80bpm_Am_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav",
+              "at": 0.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_22_古风武侠战鼓_WuxiaWarDrums_132bpm_low_subkick.wav",
+              "at": 43.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_26_深渊超重低音坠落_AbyssSubBassDrop_3p5s.wav",
+              "at": 54.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_24_国风雷霆蓄势高潮_GuofengThunderBuildRiser_120bpm_8s.wav",
+              "at": 101.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 1.0,
+              "end": 9.2,
+              "text": "数百吨重的巨型屋顶悬挑出墙外三四米，柱梁之间没有一颗铁钉——可历经上千年烈震风雨，这些唐宋木构大殿为何反而比许多砖石高塔活得更久？",
+              "style": "Main"
+            },
+            {
+              "start": 10.8,
+              "end": 20.2,
+              "text": "答案藏在立柱与屋檐交界处那簇层层叠叠的木构花冠里——斗拱。在现代结构工程师眼中，它绝不是华丽装饰，而是一套精密的三维减震系统。",
+              "style": "Main"
+            },
+            {
+              "start": 21.8,
+              "end": 31.2,
+              "text": "方形木块叫‘斗’，弓形承托短梁叫‘拱’。当深远出檐把雨水挡在夯土墙之外，斗拱首先扮演了杠杆支点，把屋顶巨重均匀分散进整圈立柱。",
+              "style": "Main"
+            },
+            {
+              "start": 32.8,
+              "end": 42.2,
+              "text": "与西方砌体承重墙不同，东方传统大殿实行‘柱承重、墙围护’。哪怕外围土墙在震动中坍塌，只要木柱框架不断，整座屋盖依然完好无损。",
+              "style": "Main"
+            },
+            {
+              "start": 44.0,
+              "end": 53.2,
+              "text": "那么当七级强震的水平剪切波突然袭来，木结构为什么不会像脆性钢筋水泥那样瞬间折断？",
+              "style": "Main"
+            },
+            {
+              "start": 54.8,
+              "end": 64.2,
+              "text": "秘密在于三道接力防线。第一道在柱脚——木柱并不深埋地下，而是直接浮搁在光滑的石柱础上，强震时允许柱脚产生毫米级微滑移，相当于天然隔震支座。",
+              "style": "Main"
+            },
+            {
+              "start": 65.8,
+              "end": 76.2,
+              "text": "第二道防线在梁柱节点的榫卯咬合。它不是绝对死板的刚性焊接，而是允许微小转角与挤压变形的‘半刚性连接’，把高达三成的地震动能直接转化为木材摩擦热能。",
+              "style": "Main"
+            },
+            {
+              "start": 77.8,
+              "end": 88.2,
+              "text": "最绝妙的是第三道防线——层叠斗拱本身。当几百个斗与拱随着地震波层层错动滑移，整组斗拱就像汽车底盘的叠片弹簧，瞬间拉长了建筑的自振周期。",
+              "style": "Main"
+            },
+            {
+              "start": 89.8,
+              "end": 100.2,
+              "text": "在结构动力学里，避开共振就等于赢了一半。现代振动台等比例实验证实，加装多层斗拱后，传入屋顶的峰值加速度可削减将近一半。",
+              "style": "Main"
+            },
+            {
+              "start": 101.8,
+              "end": 112.2,
+              "text": "更令人赞叹的是屋顶本身那股沉甸甸的垂向自重：平时压紧每一处榫头，地震晃完之后，重力又像一双稳重的手，把微微错位的木构件自动拉回原位。",
+              "style": "Main"
+            },
+            {
+              "start": 113.8,
+              "end": 124.2,
+              "text": "西方建筑以绝对坚硬对抗自然之力，而盛唐木构却在千年前就参透了最高级的抗震哲学——用柔韧的形变，把毁灭性的冲击化于无形。",
+              "style": "Main"
+            },
+            {
+              "start": 125.8,
+              "end": 135.2,
+              "text": "至今，许多现代超高层摩擦摆隔震支座，依然在用钢与橡胶重复着唐代木匠用方斗与弓木写下的古老方程。",
+              "style": "Main"
+            },
+            {
+              "start": 136.8,
+              "end": 142.8,
+              "text": "下期我们西出玉门，探访丝路大漠深处的绿洲驿站与地下水利奇迹。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/beatgrid_12_人文纪录80BPM胶片留白慢剪_DocLofi80FilmPacing_60s_16x9.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_115_朱红丝绸宫廷夜宴调_CrimsonSilkPalaceNight.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_17_横屏古风宣纸朱印转章卡_InkSealChapterWipe_16x9_4.2s.mp4",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_12_纪录片极简细体双语_16x9.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_02_historical_palace_drama.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_16_red_silk_rainy_courtyard_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_15_ancient_palace_courtyard_2.90s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_11_tang_vermilion_throne_hall_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_12_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_16x9_3s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_08_国风玉翠水墨卷轴标_JadeInkScrollTab_16x9.webm",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_30_古战场巨鼓天地重击_ColossalWarDrumDrop_4s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_05_tang_dynasty_vermilion_throne_hall_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_16_青光折线目标指引标注_CalloutPointerCyan_16x9_4s.mp4",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_06_新中式雕花格栅禅光流动_ChineseLatticeGlow_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_19_micro_breathing_interview_lock.json",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_32_解说图表L型侧栏滑入遮罩_LShapedExplainerSidePanel_16x9_4s.mp4",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_02_数字步骤徽章02弹窗_StepBadge02_16x9_3s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_83_皇宫鎏金长廊摇曳烛海_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+        "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面/vset_04_蓝金全息科学演播厅光环_HoloScienceRings_16x9_6s.mp4",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_16_地震声呐双通道频谱扫频_SeismicSonarSpectrum_16x9_4s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/stem_22_古风武侠战鼓_WuxiaWarDrums_132bpm_low_subkick.wav",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_05_seismic_impact_trauma_shake.json",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_26_深渊超重低音坠落_AbyssSubBassDrop_3p5s.wav",
+        "22_infographic_and_data_videos_数据图表与科普动效视频/info_23_红蓝VS双条实力对比槽_DualBarVS_16x9_4s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_02_极简白金双栏字幕条_EditorialWhiteGold_16x9.webm",
+        "22_infographic_and_data_videos_数据图表与科普动效视频/info_09_50占比科技环形仪表盘_RingGauge50_16x9_4s.mp4",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_18_赛博光学深度激光扫描网_OpticalDepthLaserGrid_16x9_4s.mp4",
+        "22_infographic_and_data_videos_数据图表与科普动效视频/info_03_双色对比分组柱状图_GroupedBarChart_16x9_5s.mp4",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_04_数字步骤徽章04弹窗_StepBadge04_16x9_3s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_120_宽银幕235皇宫鎏金烛海史诗_16x9_6s.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_24_国风雷霆蓄势高潮_GuofengThunderBuildRiser_120bpm_8s.wav",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_15_横屏史诗黑金星芒爆发套件_EpicGoldStarburst_16x9_60fps.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_24_云端群山日出流金光束_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_24_横屏终章宿命宏大落幕底卡_SeasonFinaleOutro_16x9_5s.mp4"
+      ]
+    },
+    {
+      "episode_id": "script_28",
+      "script_number": 28,
+      "source_markdown_path": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库/script_28_docu_history_silk_road_oasis_engineering.md",
+      "title_en": "Silk Road Oasis Engineering",
+      "title_zh": "丝路绿洲驿站与水利智慧",
+      "logline_zh": "年蒸发量是降雨量上百倍的干旱戈壁，如何支撑起绵延七千公里、延续千年的丝绸之路商贸大动脉？本片聚焦“坎儿井地下暗渠抗蒸发水利—夯土驿站夜间辐射降温—三十公里一日驿距补给网”三大古代系统工程，在敦煌赭石暖金影调与星空大漠光影中，呈现人类在极限自然里写就的生存算法。",
+      "logline_en": "How did a seven-thousand-kilometer trade highway flourish for a millennium across deserts where evaporation exceeds rainfall a hundredfold? Exploring subterranean qanat/karez aqueducts, thermal-mass rammed-earth caravanserais, and thirty-kilometer relay logistics, this 138-second documentary illuminates ancient desert engineering in golden ochre cinema scale.",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080",
+      "fps": 30,
+      "total_duration_sec": 138.0,
+      "shot_count": 12,
+      "contains_people": false,
+      "contains_vocals": false,
+      "look_and_emulation": {
+        "primary_lut_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_17_大漠敦煌暖金赭石_DunhuangOchre.cube",
+        "secondary_lut_paths": [
+          "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_18_深海静谧冷蓝_DeepOceanBlue.cube"
+        ],
+        "film_grain_paths": [
+          "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4"
+        ],
+        "film_gate_paths": [],
+        "subtitle_preset_paths": [
+          "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass"
+        ]
+      },
+      "audio_architecture": {
+        "score_bundle_path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_11_cinematic_travel_horizon.json",
+        "score_suite_id": "score_11_cinematic_travel_horizon",
+        "bpm": 104,
+        "musical_key": "F",
+        "stems": {
+          "drums": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_drums.wav",
+          "bass": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_bass.wav",
+          "harmony_pad": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_harmony_pad.wav",
+          "lead_melody": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_lead_melody.wav"
+        },
+        "ambience_bed_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_32_luxury_stone_spa_pool_30s.wav"
+        ],
+        "convolution_ir_paths": [
+          "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_16_grand_cathedral_canyon_4.20s.wav"
+        ],
+        "pacing_reference_paths": [
+          "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_09_治愈自然纪录成套配乐包_HealingNatureDocKit.json"
+        ],
+        "stem_state_timeline": [
+          {
+            "shot_id": "S01",
+            "start_sec": 0.0,
+            "end_sec": 10.0,
+            "state_id": "intro_hook",
+            "stem_gains_db": {
+              "drums": -8.0,
+              "bass": -4.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -1.5
+            }
+          },
+          {
+            "shot_id": "S02",
+            "start_sec": 10.0,
+            "end_sec": 21.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S03",
+            "start_sec": 21.0,
+            "end_sec": 33.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S04",
+            "start_sec": 33.0,
+            "end_sec": 45.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S05",
+            "start_sec": 45.0,
+            "end_sec": 57.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S06",
+            "start_sec": 57.0,
+            "end_sec": 69.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S07",
+            "start_sec": 69.0,
+            "end_sec": 81.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S08",
+            "start_sec": 81.0,
+            "end_sec": 93.0,
+            "state_id": "dialogue_voice_pocket",
+            "stem_gains_db": {
+              "drums": -3.5,
+              "bass": -2.0,
+              "harmony_pad": -4.0,
+              "lead_melody": -96.0
+            }
+          },
+          {
+            "shot_id": "S09",
+            "start_sec": 93.0,
+            "end_sec": 105.0,
+            "state_id": "tension_build",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": -1.5,
+              "lead_melody": -5.5
+            }
+          },
+          {
+            "shot_id": "S10",
+            "start_sec": 105.0,
+            "end_sec": 117.0,
+            "state_id": "climax_drop",
+            "stem_gains_db": {
+              "drums": 0.0,
+              "bass": 0.0,
+              "harmony_pad": 0.0,
+              "lead_melody": 0.0
+            }
+          },
+          {
+            "shot_id": "S11",
+            "start_sec": 117.0,
+            "end_sec": 130.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          },
+          {
+            "shot_id": "S12",
+            "start_sec": 130.0,
+            "end_sec": 138.0,
+            "state_id": "outro_resolve",
+            "stem_gains_db": {
+              "drums": -96.0,
+              "bass": -5.0,
+              "harmony_pad": -1.0,
+              "lead_melody": -2.5
+            }
+          }
+        ]
+      },
+      "vo_slots": [
+        {
+          "slot_id": "VO_SLOT_01",
+          "start_sec": 1.0,
+          "end_sec": 9.2,
+          "direction": "Warm, epic historian voice",
+          "script_line_zh": "在年降水量不足四十毫米的炽热戈壁，一支满载丝绸与瓷器的商队如何穿越千里无人区？答案并非奇迹，而是一套精密运转千年的绿洲工程系统。"
+        },
+        {
+          "slot_id": "VO_SLOT_02",
+          "start_sec": 10.8,
+          "end_sec": 20.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "塔里木与河西走廊四周矗立着海拔五千米的终年雪山，可雪水一旦流入地表干热砾石，短短几公里内就会蒸发、渗漏殆尽。"
+        },
+        {
+          "slot_id": "VO_SLOT_03",
+          "start_sec": 21.8,
+          "end_sec": 32.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "古代水利工匠没有选择修建昂贵易干的明渠，而是顺着冲积扇自然坡度，向地下掘进十米至百米深，打通了一条条避开烈日的地下暗河——坎儿井。"
+        },
+        {
+          "slot_id": "VO_SLOT_04",
+          "start_sec": 33.8,
+          "end_sec": 44.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "靠纯粹重力自流，无需任何水泵或燃料；每隔几十米垂直开凿一座通风竖井用来清淤定位，将酷暑蒸发损耗一口气压低了九成以上。"
+        },
+        {
+          "slot_id": "VO_SLOT_05",
+          "start_sec": 45.8,
+          "end_sec": 56.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "水解决了，第二道难题是酷热与沙暴。沙漠正午地面超过五十度，入夜又骤降逼近冰点，孤零零的驿站怎样让远行商旅安稳过夜？"
+        },
+        {
+          "slot_id": "VO_SLOT_06",
+          "start_sec": 57.8,
+          "end_sec": 68.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "一米厚的夯土高墙具备极高的热惯性：白天缓慢吸收热浪，延迟十二小时到深夜才向室内释放余温；而高耸的风塔则把凉爽的夜风引导入回廊蓄冷。"
+        },
+        {
+          "slot_id": "VO_SLOT_07",
+          "start_sec": 70.2,
+          "end_sec": 80.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "沿着绿洲链条，古代交通网每隔二十五到三十公里便设一座驿站——这正好是重载驼队日行一日的体能上限。"
+        },
+        {
+          "slot_id": "VO_SLOT_08",
+          "start_sec": 81.8,
+          "end_sec": 92.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "驿站既提供免费清水、草料与修鞍铁匠，也承担文书接力与治安庇护——把危机四伏的死亡荒漠，拆解成了一连串可计算、可补给的安全节点。"
+        },
+        {
+          "slot_id": "VO_SLOT_09",
+          "start_sec": 93.8,
+          "end_sec": 104.2,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "水源留住了绿洲，驿站串起了商队，而商队带来的不仅是香料与丝绢，更是天文学、造纸术、音乐与跨越洲际的文明对话。"
+        },
+        {
+          "slot_id": "VO_SLOT_10",
+          "start_sec": 105.8,
+          "end_sec": 116.2,
+          "direction": "Elevated documentary climax",
+          "script_line_zh": "在气候变化与水资源日益紧缺的今天，这些不依赖一度电的地下暗渠与被动式降温庭院，正重新启发着当代干旱城市的绿色建筑设计。"
+        },
+        {
+          "slot_id": "VO_SLOT_11",
+          "start_sec": 117.8,
+          "end_sec": 129.0,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "风沙可以掩埋城墙，却掩埋不了人类顺应自然而非征服自然的工程远见。"
+        },
+        {
+          "slot_id": "VO_SLOT_12",
+          "start_sec": 130.8,
+          "end_sec": 136.8,
+          "direction": "Standard clear delivery",
+          "script_line_zh": "感谢观看建筑与科学纪录系列，点击屏幕推荐继续探索更多人类工程传奇。"
+        }
+      ],
+      "shots": [
+        {
+          "shot_id": "S01",
+          "start_sec": 0.0,
+          "end_sec": 10.0,
+          "duration_sec": 10.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_13_silk_road_desert_caravanserai_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Loop golden sun sweeping over silent earthen desert caravanserai",
+          "transition_path": null,
+          "overlay_paths": [
+            "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_12_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_16x9_3s.mp4",
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_16_奢华香槟金细线底板_LuxuryChampagnePlate_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "intro_hook",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_08_铜管合成号角澎湃_BrassySynthHornSwell_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_01",
+            "start_sec": 1.0,
+            "end_sec": 9.2,
+            "direction": "Warm, epic historian voice",
+            "script_line_zh": "在年降水量不足四十毫米的炽热戈壁，一支满载丝绸与瓷器的商队如何穿越千里无人区？答案并非奇迹，而是一套精密运转千年的绿洲工程系统。"
+          }
+        },
+        {
+          "shot_id": "S02",
+          "start_sec": 10.0,
+          "end_sec": 21.0,
+          "duration_sec": 11.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_32_红岩大峡谷晨光金色光晕_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+          "framing_notes": "Loop red-rock canyon sunlit basin illustrating snowmelt watershed",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_20_全球航线贸易走廊弧线网_GlobalTradeArcOverlay_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_02",
+            "start_sec": 10.8,
+            "end_sec": 20.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "塔里木与河西走廊四周矗立着海拔五千米的终年雪山，可雪水一旦流入地表干热砾石，短短几公里内就会蒸发、渗漏殆尽。"
+          }
+        },
+        {
+          "shot_id": "S03",
+          "start_sec": 21.0,
+          "end_sec": 33.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_26_川西雪山草甸溪流清风_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+          "framing_notes": "Loop alpine snowmelt stream descending toward piedmont gravel",
+          "transition_path": null,
+          "overlay_paths": [
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_11_章节片头卡片PART01_ChapterPart01_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_03",
+            "start_sec": 21.8,
+            "end_sec": 32.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "古代水利工匠没有选择修建昂贵易干的明渠，而是顺着冲积扇自然坡度，向地下掘进十米至百米深，打通了一条条避开烈日的地下暗河——坎儿井。"
+          }
+        },
+        {
+          "shot_id": "S04",
+          "start_sec": 33.0,
+          "end_sec": 45.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_64_深海蓝金光线水下焦散_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Loop subterranean flowing water light metaphor",
+          "transition_path": null,
+          "overlay_paths": [
+            "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_32_解说图表L型侧栏滑入遮罩_LShapedExplainerSidePanel_16x9_4s.mp4",
+            "22_infographic_and_data_videos_数据图表与科普动效视频/info_11_90占比鎏金环形仪表盘_RingGauge90_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_04",
+            "start_sec": 33.8,
+            "end_sec": 44.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "靠纯粹重力自流，无需任何水泵或燃料；每隔几十米垂直开凿一座通风竖井用来清淤定位，将酷暑蒸发损耗一口气压低了九成以上。"
+          }
+        },
+        {
+          "shot_id": "S05",
+          "start_sec": 45.0,
+          "end_sec": 57.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_61_星空沙漠银河拱桥苍凉_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+          "framing_notes": "Loop starlit desert sky contrasting day-night thermal extremes",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_16_奢华香槟金细线底板_LuxuryChampagnePlate_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_05",
+            "start_sec": 45.8,
+            "end_sec": 56.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "水解决了，第二道难题是酷热与沙暴。沙漠正午地面超过五十度，入夜又骤降逼近冰点，孤零零的驿站怎样让远行商旅安稳过夜？"
+          }
+        },
+        {
+          "shot_id": "S06",
+          "start_sec": 57.0,
+          "end_sec": 69.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_09_silk_road_desert_caravanserai_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+          "framing_notes": "Courtyard archway framing thick rammed-earth walls & deep shaded arcades",
+          "transition_path": null,
+          "overlay_paths": [
+            "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_16_青光折线目标指引标注_CalloutPointerCyan_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_06",
+            "start_sec": 57.8,
+            "end_sec": 68.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "一米厚的夯土高墙具备极高的热惯性：白天缓慢吸收热浪，延迟十二小时到深夜才向室内释放余温；而高耸的风塔则把凉爽的夜风引导入回廊蓄冷。"
+          }
+        },
+        {
+          "shot_id": "S07",
+          "start_sec": 69.0,
+          "end_sec": 81.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "27_story_clue_inserts_短剧关键线索道具特写/insert_12_brass_compass_blank_parchment_16x9.png",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+          "framing_notes": "Brass compass over route parchment mapping 30 km relay cadence",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_07",
+            "start_sec": 70.2,
+            "end_sec": 80.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "沿着绿洲链条，古代交通网每隔二十五到三十公里便设一座驿站——这正好是重载驼队日行一日的体能上限。"
+          }
+        },
+        {
+          "shot_id": "S08",
+          "start_sec": 81.0,
+          "end_sec": 93.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_01_霓虹青蓝递增柱状图_RisingBarChart_16x9_5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Loop relay-throughput & water-storage efficiency chart over darkened plate",
+          "transition_path": null,
+          "overlay_paths": [
+            "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_04_历史时间轴脉冲标尺_TimelineScrubberRuler_16x9_4s.mp4"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "dialogue_voice_pocket",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_08",
+            "start_sec": 81.8,
+            "end_sec": 92.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "驿站既提供免费清水、草料与修鞍铁匠，也承担文书接力与治安庇护——把危机四伏的死亡荒漠，拆解成了一连串可计算、可补给的安全节点。"
+          }
+        },
+        {
+          "shot_id": "S09",
+          "start_sec": 93.0,
+          "end_sec": 105.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_81_敦煌大漠石窟圣光微尘_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+          "framing_notes": "Loop sacred dust motes dancing inside golden desert grotto light",
+          "transition_path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "tension_build",
+          "sfx_and_riser_paths": [
+            "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav"
+          ],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_09",
+            "start_sec": 93.8,
+            "end_sec": 104.2,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "水源留住了绿洲，驿站串起了商队，而商队带来的不仅是香料与丝绢，更是天文学、造纸术、音乐与跨越洲际的文明对话。"
+          }
+        },
+        {
+          "shot_id": "S10",
+          "start_sec": 105.0,
+          "end_sec": 117.0,
+          "duration_sec": 12.0,
+          "visual_asset_path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_13_silk_road_desert_caravanserai_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+          "framing_notes": "Loop sun-drenched oasis walls shimmering in evening gold",
+          "transition_path": null,
+          "overlay_paths": [
+            "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_16_奢华香槟金细线底板_LuxuryChampagnePlate_16x9.webm"
+          ],
+          "lut_override_path": null,
+          "score_stem_state": "climax_drop",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_10",
+            "start_sec": 105.8,
+            "end_sec": 116.2,
+            "direction": "Elevated documentary climax",
+            "script_line_zh": "在气候变化与水资源日益紧缺的今天，这些不依赖一度电的地下暗渠与被动式降温庭院，正重新启发着当代干旱城市的绿色建筑设计。"
+          }
+        },
+        {
+          "shot_id": "S11",
+          "start_sec": 117.0,
+          "end_sec": 130.0,
+          "duration_sec": 13.0,
+          "visual_asset_path": "08_broll_videos_动态自然空镜视频/broll_61_星空沙漠银河拱桥苍凉_16x9_6s.mp4",
+          "camera_curve_path": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+          "framing_notes": "Loop tranquil Milky Way curving above ancient desert arch",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_11",
+            "start_sec": 117.8,
+            "end_sec": 129.0,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "风沙可以掩埋城墙，却掩埋不了人类顺应自然而非征服自然的工程远见。"
+          }
+        },
+        {
+          "shot_id": "S12",
+          "start_sec": 130.0,
+          "end_sec": 138.0,
+          "duration_sec": 8.0,
+          "visual_asset_path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_20_横屏黑金双推荐窗高奢片尾_DualEndcardGold_16x9_4.5s.mp4",
+          "camera_curve_path": null,
+          "framing_notes": "Dual gold documentary endcard (hold)",
+          "transition_path": null,
+          "overlay_paths": [],
+          "lut_override_path": null,
+          "score_stem_state": "outro_resolve",
+          "sfx_and_riser_paths": [],
+          "ambience_override_path": null,
+          "convolution_ir_path": null,
+          "vo_slot": {
+            "slot_id": "VO_SLOT_12",
+            "start_sec": 130.8,
+            "end_sec": 136.8,
+            "direction": "Standard clear delivery",
+            "script_line_zh": "感谢观看建筑与科学纪录系列，点击屏幕推荐继续探索更多人类工程传奇。"
+          }
+        }
+      ],
+      "timeline_edit_ready": {
+        "schema_version": "1.0",
+        "recipe_id": "cat43_script_28",
+        "title_zh": "丝路绿洲驿站与水利智慧",
+        "title_en": "Silk Road Oasis Engineering",
+        "genre": "science_architecture_history_docu",
+        "description_zh": "年蒸发量是降雨量上百倍的干旱戈壁，如何支撑起绵延七千公里、延续千年的丝绸之路商贸大动脉？本片聚焦“坎儿井地下暗渠抗蒸发水利—夯土驿站夜间辐射降温—三十公里一日驿距补给网”三大古代系统工程，在敦煌赭石暖金影调与星空大漠光影中，呈现人类在极限自然里写就的生存算法。",
+        "description_en": "How did a seven-thousand-kilometer trade highway flourish for a millennium across deserts where evaporation exceeds rainfall a hundredfold? Exploring subterranean qanat/karez aqueducts, thermal-mass rammed-earth caravanserais, and thirty-kilometer relay logistics, this 138-second documentary illuminates ancient desert engineering in golden ochre cinema scale.",
+        "canvas": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "aspect_ratio": "16:9"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.35,
+          "fade_out": 0.8
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_17_大漠敦煌暖金赭石_DunhuangOchre.cube",
+          "intensity": 0.75,
+          "stage": "pre_overlays"
+        },
+        "shots": [
+          {
+            "id": "S01",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_13_silk_road_desert_caravanserai_16x9_6s.mp4",
+            "duration": 10.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop golden sun sweeping over silent earthen desert caravanserai"
+          },
+          {
+            "id": "S02",
+            "path": "08_broll_videos_动态自然空镜视频/broll_32_红岩大峡谷晨光金色光晕_16x9_6s.mp4",
+            "duration": 11.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop red-rock canyon sunlit basin illustrating snowmelt watershed"
+          },
+          {
+            "id": "S03",
+            "path": "08_broll_videos_动态自然空镜视频/broll_26_川西雪山草甸溪流清风_16x9_6s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop alpine snowmelt stream descending toward piedmont gravel"
+          },
+          {
+            "id": "S04",
+            "path": "08_broll_videos_动态自然空镜视频/broll_64_深海蓝金光线水下焦散_16x9_6s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop subterranean flowing water light metaphor"
+          },
+          {
+            "id": "S05",
+            "path": "08_broll_videos_动态自然空镜视频/broll_61_星空沙漠银河拱桥苍凉_16x9_6s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop starlit desert sky contrasting day-night thermal extremes"
+          },
+          {
+            "id": "S06",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_09_silk_road_desert_caravanserai_16x9.png",
+            "duration": 12.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Courtyard archway framing thick rammed-earth walls & deep shaded arcades"
+          },
+          {
+            "id": "S07",
+            "path": "27_story_clue_inserts_短剧关键线索道具特写/insert_12_brass_compass_blank_parchment_16x9.png",
+            "duration": 12.0,
+            "loop": false,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.1,
+            "notes": "Brass compass over route parchment mapping 30 km relay cadence"
+          },
+          {
+            "id": "S08",
+            "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_01_霓虹青蓝递增柱状图_RisingBarChart_16x9_5s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop relay-throughput & water-storage efficiency chart over darkened plate",
+            "transition_out": {
+              "type": "auto",
+              "path": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+              "micro_xfade": 0.12,
+              "use_audio": true
+            }
+          },
+          {
+            "id": "S09",
+            "path": "08_broll_videos_动态自然空镜视频/broll_81_敦煌大漠石窟圣光微尘_16x9_6s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop sacred dust motes dancing inside golden desert grotto light"
+          },
+          {
+            "id": "S10",
+            "path": "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_13_silk_road_desert_caravanserai_16x9_6s.mp4",
+            "duration": 12.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop sun-drenched oasis walls shimmering in evening gold"
+          },
+          {
+            "id": "S11",
+            "path": "08_broll_videos_动态自然空镜视频/broll_61_星空沙漠银河拱桥苍凉_16x9_6s.mp4",
+            "duration": 13.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Loop tranquil Milky Way curving above ancient desert arch"
+          },
+          {
+            "id": "S12",
+            "path": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_20_横屏黑金双推荐窗高奢片尾_DualEndcardGold_16x9_4.5s.mp4",
+            "duration": 8.0,
+            "loop": true,
+            "ken_burns": "static",
+            "zoom_amount": 0.0,
+            "notes": "Dual gold documentary endcard (hold)"
+          }
+        ],
+        "overlays": [
+          {
+            "path": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_12_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_16x9_3s.mp4",
+            "mode": "auto",
+            "start": 0.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_20_全球航线贸易走廊弧线网_GlobalTradeArcOverlay_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 10.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_11_章节片头卡片PART01_ChapterPart01_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 21.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_32_解说图表L型侧栏滑入遮罩_LShapedExplainerSidePanel_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 33.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_16_奢华香槟金细线底板_LuxuryChampagnePlate_16x9.webm",
+            "mode": "auto",
+            "start": 45.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          },
+          {
+            "path": "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_16_青光折线目标指引标注_CalloutPointerCyan_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 57.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_04_历史时间轴脉冲标尺_TimelineScrubberRuler_16x9_4s.mp4",
+            "mode": "auto",
+            "start": 81.0,
+            "duration": 4.0,
+            "opacity": 0.45
+          },
+          {
+            "path": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_16_奢华香槟金细线底板_LuxuryChampagnePlate_16x9.webm",
+            "mode": "auto",
+            "start": 105.0,
+            "duration": 4.0,
+            "opacity": 0.85
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_harmony_pad.wav",
+            "loop": true,
+            "gain_db": -18.0,
+            "fade_in": 0.4,
+            "fade_out": 1.2,
+            "duck_windows": [
+              {
+                "start": 1.0,
+                "end": 9.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 10.8,
+                "end": 20.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 21.8,
+                "end": 32.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 33.8,
+                "end": 44.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 45.8,
+                "end": 56.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 57.8,
+                "end": 68.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 70.2,
+                "end": 80.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              },
+              {
+                "start": 81.8,
+                "end": 92.2,
+                "duck_db": -4.0,
+                "ramp_sec": 0.25
+              }
+            ]
+          },
+          "rhythm": {
+            "path": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/score_11_cinematic_travel_horizon_104bpm_F_drums.wav",
+            "loop": true,
+            "gain_db": -16.0,
+            "fade_in": 0.4,
+            "fade_out": 1.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_32_luxury_stone_spa_pool_30s.wav",
+            "loop": true,
+            "gain_db": -24.0,
+            "fade_in": 0.5,
+            "fade_out": 1.0
+          },
+          "sfx": [
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_08_铜管合成号角澎湃_BrassySynthHornSwell_2s.wav",
+              "at": 0.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            },
+            {
+              "path": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+              "at": 93.0,
+              "align_peak": true,
+              "gain_db": -10.0
+            }
+          ],
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.5,
+            "lra": 11.0
+          }
+        },
+        "subtitles": {
+          "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass",
+          "box_bg": false,
+          "lines": [
+            {
+              "start": 1.0,
+              "end": 9.2,
+              "text": "在年降水量不足四十毫米的炽热戈壁，一支满载丝绸与瓷器的商队如何穿越千里无人区？答案并非奇迹，而是一套精密运转千年的绿洲工程系统。",
+              "style": "Main"
+            },
+            {
+              "start": 10.8,
+              "end": 20.2,
+              "text": "塔里木与河西走廊四周矗立着海拔五千米的终年雪山，可雪水一旦流入地表干热砾石，短短几公里内就会蒸发、渗漏殆尽。",
+              "style": "Main"
+            },
+            {
+              "start": 21.8,
+              "end": 32.2,
+              "text": "古代水利工匠没有选择修建昂贵易干的明渠，而是顺着冲积扇自然坡度，向地下掘进十米至百米深，打通了一条条避开烈日的地下暗河——坎儿井。",
+              "style": "Main"
+            },
+            {
+              "start": 33.8,
+              "end": 44.2,
+              "text": "靠纯粹重力自流，无需任何水泵或燃料；每隔几十米垂直开凿一座通风竖井用来清淤定位，将酷暑蒸发损耗一口气压低了九成以上。",
+              "style": "Main"
+            },
+            {
+              "start": 45.8,
+              "end": 56.2,
+              "text": "水解决了，第二道难题是酷热与沙暴。沙漠正午地面超过五十度，入夜又骤降逼近冰点，孤零零的驿站怎样让远行商旅安稳过夜？",
+              "style": "Main"
+            },
+            {
+              "start": 57.8,
+              "end": 68.2,
+              "text": "一米厚的夯土高墙具备极高的热惯性：白天缓慢吸收热浪，延迟十二小时到深夜才向室内释放余温；而高耸的风塔则把凉爽的夜风引导入回廊蓄冷。",
+              "style": "Main"
+            },
+            {
+              "start": 70.2,
+              "end": 80.2,
+              "text": "沿着绿洲链条，古代交通网每隔二十五到三十公里便设一座驿站——这正好是重载驼队日行一日的体能上限。",
+              "style": "Main"
+            },
+            {
+              "start": 81.8,
+              "end": 92.2,
+              "text": "驿站既提供免费清水、草料与修鞍铁匠，也承担文书接力与治安庇护——把危机四伏的死亡荒漠，拆解成了一连串可计算、可补给的安全节点。",
+              "style": "Main"
+            },
+            {
+              "start": 93.8,
+              "end": 104.2,
+              "text": "水源留住了绿洲，驿站串起了商队，而商队带来的不仅是香料与丝绢，更是天文学、造纸术、音乐与跨越洲际的文明对话。",
+              "style": "Main"
+            },
+            {
+              "start": 105.8,
+              "end": 116.2,
+              "text": "在气候变化与水资源日益紧缺的今天，这些不依赖一度电的地下暗渠与被动式降温庭院，正重新启发着当代干旱城市的绿色建筑设计。",
+              "style": "Main"
+            },
+            {
+              "start": 117.8,
+              "end": 129.0,
+              "text": "风沙可以掩埋城墙，却掩埋不了人类顺应自然而非征服自然的工程远见。",
+              "style": "Main"
+            },
+            {
+              "start": 130.8,
+              "end": 136.8,
+              "text": "感谢观看建筑与科学纪录系列，点击屏幕推荐继续探索更多人类工程传奇。",
+              "style": "Main"
+            }
+          ]
+        }
+      },
+      "referenced_disk_paths": [
+        "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/kit_09_治愈自然纪录成套配乐包_HealingNatureDocKit.json",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_17_大漠敦煌暖金赭石_DunhuangOchre.cube",
+        "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_18_深海静谧冷蓝_DeepOceanBlue.cube",
+        "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库/film_04_35mm日光250D银盐胶片颗粒_35mm250DDaylight_16x9_4s.mp4",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_16_顶部航向罗盘标尺条_CompassHeadingTapeHud_16x9.webm",
+        "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_05_电影宽银幕中英双语暖白_16x9.ass",
+        "40_ai_multitrack_score_stems_全编制四轨分轨配乐库/bundle_11_cinematic_travel_horizon.json",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_32_luxury_stone_spa_pool_30s.wav",
+        "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/ir_16_grand_cathedral_canyon_4.20s.wav",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_broll_13_silk_road_desert_caravanserai_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_07_cinematic_slow_push_in.json",
+        "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包/hook_12_泼墨金箔惊雷画卷展开_InkGoldScrollUnfurl_16x9_3s.mp4",
+        "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库/l3rd_alpha_16_奢华香槟金细线底板_LuxuryChampagnePlate_16x9.webm",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_08_铜管合成号角澎湃_BrassySynthHornSwell_2s.wav",
+        "08_broll_videos_动态自然空镜视频/broll_32_红岩大峡谷晨光金色光晕_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_12_drone_orbital_glide.json",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_20_全球航线贸易走廊弧线网_GlobalTradeArcOverlay_16x9_4s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_26_川西雪山草甸溪流清风_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_23_smooth_kenburns_diag_tl_br.json",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_11_章节片头卡片PART01_ChapterPart01_16x9_4s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_64_深海蓝金光线水下焦散_16x9_6s.mp4",
+        "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库/matte_32_解说图表L型侧栏滑入遮罩_LShapedExplainerSidePanel_16x9_4s.mp4",
+        "22_infographic_and_data_videos_数据图表与科普动效视频/info_11_90占比鎏金环形仪表盘_RingGauge90_16x9_4s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_61_星空沙漠银河拱桥苍凉_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_01_docu_handheld_breathe.json",
+        "38_era_period_drama_sets_年代剧与民国古风实景空镜/era_09_silk_road_desert_caravanserai_16x9.png",
+        "24_callout_and_kinetic_cards_动态信息卡与标注贴片/card_16_青光折线目标指引标注_CalloutPointerCyan_16x9_4s.mp4",
+        "27_story_clue_inserts_短剧关键线索道具特写/insert_12_brass_compass_blank_parchment_16x9.png",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_09_macro_focus_drift_float.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_14_横屏宽银幕史诗黑金片头卡_EpicGoldChapter_16x9_4.5s.mp4",
+        "22_infographic_and_data_videos_数据图表与科普动效视频/info_01_霓虹青蓝递增柱状图_RisingBarChart_16x9_5s.mp4",
+        "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_04_历史时间轴脉冲标尺_TimelineScrubberRuler_16x9_4s.mp4",
+        "08_broll_videos_动态自然空镜视频/broll_81_敦煌大漠石窟圣光微尘_16x9_6s.mp4",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_20_dramatic_reveal_tilt_up.json",
+        "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件/av_trans_12_横屏胶片漏光琥珀烧灼套件_CinemaLightLeakBurn_16x9_60fps.mp4",
+        "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件/riser_01_反向镲片微光抽吸_ReverseCymbalShimmerSuckback_2s.wav",
+        "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设/camcurve_08_cinematic_slow_pull_out.json",
+        "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡/bumper_20_横屏黑金双推荐窗高奢片尾_DualEndcardGold_16x9_4.5s.mp4"
+      ]
+    }
+  ]
+}

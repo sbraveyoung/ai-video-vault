@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "cat17_studio_107",
+  "file_name": "studio_107_unbranded_chat_bubble_animator.html",
+  "relative_path": "17_html5_webgl_motion_templates_交互式动态视觉模板/studio_107_unbranded_chat_bubble_animator.html",
+  "category": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+  "subcategory": "html5_canvas_studio",
+  "asset_type": "interactive_html5_studio",
+  "license_tier": "MIT-Code-And-Docs",
+  "summary_zh": "零 CDN 离线 Canvas2D 交互式对话动效工作室《Studio 107 · 无头像多气泡对话动画工作室 (Spring + BBox + WebM) · Unbranded Chat Bubble Animator》：严格零头像、零人物、零品牌标识的多气泡与金句序列动画器，内置输入态三点跳动、阻尼弹簧弹出物理与实时 text_safe_bbox_px 安全区检查器，支持透明 WebM/PNG 导出。",
+  "summary_en": "Zero-CDN offline Canvas2D interactive studio (Studio 107 · 无头像多气泡对话动画工作室 (Spring + BBox + WebM) · Unbranded Chat Bubble Animator): Zero-avatar, unbranded multi-bubble chat and pull-quote sequence animator with typing cadence indicator, harmonic spring pop-in physics, live text_safe_bbox_px readout, and transparent WebM/PNG export.",
+  "ai_director_notes_zh": "内置 10 个调参控件与 8 个操作按钮（如：▶ 播放序列、⬇ 导出透明 PNG、● 录制透明 WebM、⬇ 导出 BBox JSON），支持 9:16 竖屏与 16:9 横屏双画幅及 4 套无品牌主题，适合科普问答、档案聊天还原与金句卡叠加。",
+  "when_to_use_zh": "需要在无任何人物头像与第三方社交软件商标前提下，为短视频制作弹跳对话气泡与引文卡片透明叠层时打开使用。",
+  "avoid_when_zh": "HTML5 交互工作室需在浏览器（或无头 Playwright）运行并导出产物，不可将 .html 文件直接传入 FFmpeg。",
+  "avoid_tags": ["avoid_direct_media_track", "avoid_direct_ffmpeg_input"],
+  "narrative_role": "interactive_generator",
+  "mood_tags": ["无品牌对话", "弹性动效", "零CDN离线"],
+  "scene_tags": ["问答对话气泡", "透明通道叠层", "安全区BBox检查"],
+  "genre_fit": ["知识科普", "悬疑探案", "口播包装"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "browser_render_export",
+    "has_alpha": true,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "# Open '17_html5_webgl_motion_templates_交互式动态视觉模板/studio_107_unbranded_chat_bubble_animator.html' locally in Chrome/Safari to configure & export transparent chat sequence WebM, RGBA PNG, and text_safe_bbox_px JSON."
+  },
+  "measured_tech": {
+    "file_size_bytes": 17977,
+    "line_count": 341,
+    "html_title": "Studio 107 · 无头像多气泡对话动画工作室 (Spring + BBox + WebM) · Unbranded Chat Bubble Animator",
+    "render_engine": "Canvas2D",
+    "zero_cdn_offline": true,
+    "control_input_count": 10,
+    "button_count": 8,
+    "sample_buttons": ["▶ 播放序列", "⬇ 导出透明 PNG", "● 录制透明 WebM", "⬇ 导出 BBox JSON", "科普问答快剪", "档案线索核验"],
+    "export_capabilities": ["Transparent VP9 Alpha WebM", "Alpha Frame PNG", "text_safe_bbox_px & Bubble Timeline JSON"]
+  }
+}

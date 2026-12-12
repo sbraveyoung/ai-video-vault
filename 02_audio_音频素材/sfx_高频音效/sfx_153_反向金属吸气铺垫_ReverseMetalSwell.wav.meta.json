@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "02_sfx_153",
+  "file_name": "sfx_153_反向金属吸气铺垫_ReverseMetalSwell.wav",
+  "relative_path": "02_audio_音频素材/sfx_高频音效/sfx_153_反向金属吸气铺垫_ReverseMetalSwell.wav",
+  "category": "02_audio_音频素材",
+  "subcategory": "sfx_高频音效",
+  "asset_type": "audio_sfx",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "单点高频剪辑音效「反向金属吸气铺垫·ReverseMetalSwell」（2.0s），实测能量主峰精准位于 1.955s，RMS -13.92 dBFS / 峰值 -1.5 dBFS，瞬态利落清晰。",
+  "summary_en": "Punchy foley / editorial SFX (Reverse Metal Swell, 2.0s) with measured transient peak at 1.955s; RMS -13.92 dBFS, peak -1.5 dBFS.",
+  "ai_director_notes_zh": "帧级同步音效（推荐增益 -10.0 dB）：务必以 sync_peak_sec=1.955s 对齐视觉动作关键帧/转场峰值帧/字幕弹窗瞬间（放置起点 = 目标视觉帧时间 - 1.955s），提升剪辑打击感与信息反馈。",
+  "when_to_use_zh": "用于「反向金属吸气铺垫·ReverseMetalSwell」对应的镜头转场、文字/UI 贴纸弹出、动作拟音强化或剧情反转重音。",
+  "avoid_when_zh": "切勿连续高频密集堆叠超过每秒 2 次以免听感吵杂；请勿当作持续背景轨循环播放。",
+  "avoid_tags": ["avoid_looping_as_bed"],
+  "narrative_role": "foley_sfx",
+  "mood_tags": ["音画同步", "四轨标准", "即插即用"],
+  "scene_tags": ["sfx", "后期混音", "情绪渲染"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "audio_bus",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -10.0,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i video.mp4 -i '02_audio_音频素材/sfx_高频音效/sfx_153_反向金属吸气铺垫_ReverseMetalSwell.wav' -filter_complex \"[1:a]adelay=1045|1045,volume=-10.0dB[fx];[0:a][fx]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.92[aout]\" -map 0:v -map '[aout]' -c:v copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 384044,
+    "duration_sec": 2.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "audio_codec": "pcm_s16le",
+    "rms_db": -13.92,
+    "peak_db": -1.5,
+    "sync_peak_sec": 1.955,
+    "bpm": null,
+    "bar_duration_sec": null,
+    "section_cues_sec": null
+  }
+}

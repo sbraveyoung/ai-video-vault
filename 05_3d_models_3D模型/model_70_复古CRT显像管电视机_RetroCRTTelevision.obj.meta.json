@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "model_70_obj",
+  "file_name": "model_70_复古CRT显像管电视机_RetroCRTTelevision.obj",
+  "relative_path": "05_3d_models_3D模型/model_70_复古CRT显像管电视机_RetroCRTTelevision.obj",
+  "category": "05_3d_models_3D模型",
+  "subcategory": "wavefront_obj_mesh",
+  "asset_type": "model_3d_obj",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "Wavefront OBJ 网格文件「复古CRT显像管电视机」（隶属主包 model_70_复古CRT显像管电视机_RetroCRTTelevision.glb），实测 1,074 顶点、928 面片，关联材质库 model_70_复古CRT显像管电视机_RetroCRTTelevision.mtl，包围盒 1.36×2.04×1.11。",
+  "summary_en": "Wavefront OBJ geometry companion for 'Retro CRT Television' (1074 verts, 928 faces, mtllib=model_70_复古CRT显像管电视机_RetroCRTTelevision.mtl; primary GLB: 05_3d_models_3D模型/model_70_复古CRT显像管电视机_RetroCRTTelevision.glb).",
+  "ai_director_notes_zh": "面向传统 DCC 软件（Maya/3ds Max/C4D/AE Element 3D）的通用 OBJ 网格，导入时须保持同目录 model_70_复古CRT显像管电视机_RetroCRTTelevision.mtl 完整；Web/现代 PBR 流程优先使用主包 05_3d_models_3D模型/model_70_复古CRT显像管电视机_RetroCRTTelevision.glb。",
+  "when_to_use_zh": "适合需要编辑拓扑或导入旧版三维插件渲染「复古CRT显像管电视机」模型的场景。",
+  "avoid_when_zh": "勿脱离同目录 .mtl 文件单独移动，否则材质漫反射颜色将丢失；切勿直接作为 FFmpeg 视频输入。",
+  "avoid_tags": [],
+  "narrative_role": "3d_prop_mesh_companion",
+  "mood_tags": ["科技前沿", "冷峻紧凑", "高能电子", "赛博潮流", "复古胶片", "怀旧温暖"],
+  "scene_tags": ["科技测评", "赛博悬疑", "数据科普", "快节奏卡点", "回忆闪回", "情感叙事"],
+  "genre_fit": ["short_drama_9x16", "universal_overlay_1x1", "tech_review_16x9", "scifi_cyberpunk", "douyin_short", "bilibili_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "3d_scene_import",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": null,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -loop 1 -t 4 -i \"05_3d_models_3D模型/model_70_复古CRT显像管电视机_RetroCRTTelevision_preview.png\" -vf \"scale=1080:1080,zoompan=z='min(zoom+0.0012,1.15)':d=120:s=1080x1080:fps=30,format=yuv420p\" -c:v libx264 out_3d_showcase.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 108450,
+    "primary_bundle_glb": "05_3d_models_3D模型/model_70_复古CRT显像管电视机_RetroCRTTelevision.glb",
+    "obj_vertex_count": 1074,
+    "obj_normal_count": 1074,
+    "obj_uv_count": 0,
+    "obj_face_count": 928,
+    "mtllib_ref": "model_70_复古CRT显像管电视机_RetroCRTTelevision.mtl",
+    "vertex_count": 1074,
+    "triangle_count": 928,
+    "mesh_count": 1,
+    "material_count": 1,
+    "bbox_min": [-0.68, -0.8923, -0.62],
+    "bbox_max": [0.68, 1.152, 0.495],
+    "companion_files": {
+      "glb": "05_3d_models_3D模型/model_70_复古CRT显像管电视机_RetroCRTTelevision.glb",
+      "obj": "05_3d_models_3D模型/model_70_复古CRT显像管电视机_RetroCRTTelevision.obj",
+      "mtl": "05_3d_models_3D模型/model_70_复古CRT显像管电视机_RetroCRTTelevision.mtl",
+      "preview_png": "05_3d_models_3D模型/model_70_复古CRT显像管电视机_RetroCRTTelevision_preview.png"
+    }
+  }
+}

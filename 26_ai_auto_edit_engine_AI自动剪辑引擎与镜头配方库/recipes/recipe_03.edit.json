@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "recipe_03_xianxia_montage",
+  "title_zh": "东方仙侠云海古风混剪（9:16 竖屏）",
+  "title_en": "Xianxia Cloud-Realm Vertical Montage (9:16)",
+  "genre": "xianxia_ancient_9x16",
+  "description_zh": "以日照金山云海、仙山青烟水墨与飞瀑碧潭构筑三段国风意境，叠古风樱花/金箔透明层与笛筝长配乐。",
+  "description_en": "Ethereal vertical xianxia montage combining misty peaks, ink-wash clouds, sakura alpha particles, and guzheng-flute score.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.35,
+    "fade_out": 0.6
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_02_古风仙侠温润胶片_GuofengWarmJade.cube",
+    "intensity": 0.7
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "path": "08_broll_videos_动态自然空镜视频/broll_103_古风仙山青烟水墨晕染_9x16_6s.mp4",
+      "duration": 4.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "dissolve",
+        "duration": 0.6
+      }
+    },
+    {
+      "id": "s2",
+      "path": "08_broll_videos_动态自然空镜视频/broll_76_仙侠云海浮峰飞瀑亭台_9x16_6s.mp4",
+      "duration": 4.8,
+      "transition_out": {
+        "type": "xfade",
+        "xfade_effect": "smoothleft",
+        "duration": 0.6
+      }
+    },
+    {
+      "id": "s3",
+      "path": "08_broll_videos_动态自然空镜视频/broll_01_日照金山云海流光空镜_9x16_6s.mp4",
+      "duration": 5.0
+    }
+  ],
+  "overlays": [
+    {
+      "path": "04_animations_动画特效/anim_09_古风粉色樱花花瓣飘落_透明通道_9x16_5s.webm",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 13.4,
+      "opacity": 0.85,
+      "loop": true
+    },
+    {
+      "path": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层/fg_01_虚化竹叶四角前景遮挡_BokehBambooCorners_9x16.png",
+      "mode": "alpha_over",
+      "start": 0.0,
+      "end": 13.4,
+      "opacity": 0.55
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "02_audio_音频素材/full_tracks_完整结构长配乐_60s/track_04_古风笛筝唯美绝恋_AncientGuzhengFluteRomance_88bpm_58s.wav",
+      "trim_start": 2.0,
+      "gain_db": -16.0
+    },
+    "ambience": {
+      "path": "02_audio_音频素材/ambience_自然环境底噪/amb_01_山林清脆鸟鸣与微风树叶_10s.wav",
+      "gain_db": -26.0,
+      "loop": true
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_105_火把呼啸挥过转场_FireTorchWhoosh.wav",
+        "at": "cut:1",
+        "align_peak": true
+      }
+    ],
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.5,
+      "lra": 11.0
+    }
+  },
+  "subtitles": {
+    "path": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_02_古风仙侠衬线烫金柔光_9x16.ass",
+    "lines": [
+      {
+        "start": 1.0,
+        "end": 4.5,
+        "style": "Main",
+        "text": "云深不知处 · 沧海一粟间"
+      }
+    ]
+  }
+}
