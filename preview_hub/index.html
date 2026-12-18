@@ -18,7 +18,7 @@
     }
     header {
       position: sticky; top: 0; z-index: 30; backdrop-filter: blur(16px);
-      background: rgba(11, 14, 22, 0.88); border-bottom: 1px solid var(--border); padding: 12px 18px;
+      background: rgba(11, 14, 22, 0.9); border-bottom: 1px solid var(--border); padding: 12px 18px;
     }
     .header-inner {
       max-width: 1380px; margin: 0 auto; display: flex; flex-wrap: wrap;
@@ -36,6 +36,76 @@
       border-radius: 999px; padding: 8px 14px; font-size: 13px; outline: none;
     }
     .search-box input:focus { border-color: var(--accent); }
+
+    /* AI Semantic Search Panel */
+    .ai-search-wrap {
+      max-width: 1380px; margin: 12px auto 0; padding: 0 18px;
+    }
+    .ai-search-panel {
+      background: linear-gradient(135deg, rgba(25, 33, 54, 0.92), rgba(17, 23, 39, 0.94));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+    }
+    .ai-search-row {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .ai-mode-group {
+      display: inline-flex; background: rgba(11, 14, 22, 0.78);
+      border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 3px;
+    }
+    .mode-pill {
+      border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .mode-pill:hover { color: #fff; }
+    .mode-pill.active[data-mode="hybrid"] {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(37, 99, 235, 0.38));
+      color: #e0f7ff; box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.55) inset;
+    }
+    .mode-pill.active[data-mode="neural"] {
+      background: linear-gradient(135deg, rgba(167, 139, 250, 0.34), rgba(245, 195, 94, 0.28));
+      color: #fff; box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.6) inset;
+    }
+    .ai-input-group {
+      display: flex; flex: 1; min-width: 240px; gap: 8px; align-items: center;
+    }
+    .ai-input-group input {
+      flex: 1; background: rgba(11, 14, 22, 0.85); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text); border-radius: 999px; padding: 8px 15px; font-size: 13px; outline: none;
+    }
+    .ai-input-group input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18); }
+    .aspect-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .aspect-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .aspect-label { font-size: 11.5px; color: var(--muted); margin-right: 2px; }
+    .aspect-pill {
+      border: 1px solid var(--border); background: rgba(11, 14, 22, 0.65); color: var(--muted);
+      border-radius: 999px; padding: 4px 11px; font-size: 11.5px; font-weight: 500; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .aspect-pill:hover { color: #fff; border-color: rgba(56, 189, 248, 0.45); }
+    .aspect-pill.active {
+      background: rgba(56, 189, 248, 0.22); color: #e0f7ff; border-color: rgba(56, 189, 248, 0.65);
+    }
+    .ai-status {
+      font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .ai-status .badge-ok {
+      font-size: 11px; padding: 2px 9px; border-radius: 999px; font-weight: 600;
+      background: rgba(52, 211, 153, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .ai-status .badge-neural {
+      font-size: 11px; padding: 2px 9px; border-radius: 999px; font-weight: 600;
+      background: rgba(167, 139, 250, 0.18); color: #ddd6fe; border: 1px solid rgba(167, 139, 250, 0.4);
+    }
+    .ai-status .badge-err {
+      font-size: 11px; padding: 2px 9px; border-radius: 999px; font-weight: 600;
+      background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
     .stats-strip {
       max-width: 1380px; margin: 12px auto 0; padding: 0 18px;
       display: flex; flex-wrap: wrap; gap: 8px;
@@ -62,21 +132,36 @@
     }
     main { max-width: 1380px; margin: 16px auto 64px; padding: 0 18px; }
     .section-block { margin-bottom: 34px; }
+    .section-block.ai-hits-section {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.06), rgba(167, 139, 250, 0.04));
+      border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 18px; padding: 16px;
+    }
     .section-head {
       display: flex; align-items: center; justify-content: space-between;
       margin-bottom: 12px; gap: 10px; flex-wrap: wrap;
     }
-    .section-head h2 { margin: 0; font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .section-head h2 { margin: 0; font-size: 16.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .section-badge {
       font-size: 11px; color: var(--gold); background: rgba(245, 195, 94, 0.14);
       border: 1px solid rgba(245, 195, 94, 0.32); padding: 2px 8px; border-radius: 999px;
     }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
     .card {
+      position: relative;
       background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
-      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.15s, border-color 0.15s;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
     }
     .card:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.4); }
+    .card.ai-match {
+      border-color: rgba(245, 195, 94, 0.72);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 8px 24px rgba(56, 189, 248, 0.14);
+    }
+    .score-pill {
+      position: absolute; top: 8px; left: 8px; z-index: 3; font-size: 10.5px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(245, 195, 94, 0.95), rgba(56, 189, 248, 0.95));
+      color: #090d16; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
     .media-box {
       position: relative; background: #07090f; display: flex; align-items: center; justify-content: center;
       overflow: hidden; min-height: 175px; max-height: 340px;
@@ -137,6 +222,7 @@
       border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
     }
     .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
     .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: transparent; color: #fff; }
     .btn-gold { background: linear-gradient(135deg, #d97706, #eab308); border-color: transparent; color: #111; font-weight: 650; }
     .btn-studio { background: linear-gradient(135deg, #7c3aed, #2563eb); border-color: transparent; color: #fff; font-weight: 650; }
@@ -182,6 +268,11 @@
       color: #dce6ff; background: #0a0e18; padding: 14px; border-radius: 10px;
       border: 1px solid var(--border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+    @media (max-width: 680px) {
+      .ai-search-row { flex-direction: column; align-items: stretch; }
+      .ai-mode-group { width: 100%; justify-content: space-between; }
+      .mode-pill { flex: 1; text-align: center; font-size: 11.5px; padding: 6px 8px; }
+    }
   </style>
 </head>
 <body>
@@ -192,10 +283,39 @@
         <p id="summary-line">正在加载 50 大类全量索引与 1:1 侧车元数据…</p>
       </div>
       <div class="search-box">
-        <input id="search-input" type="search" placeholder="搜索素材名、asset_id、compositing.mode、LUT、SVG、WebM、剧本、QC…" />
+        <input id="search-input" type="search" placeholder="快速本地过滤：文件名、asset_id、compositing.mode、LUT、SVG…" />
       </div>
     </div>
   </header>
+
+  <section class="ai-search-wrap" aria-label="AI 语义检索栏">
+    <div class="ai-search-panel">
+      <div class="ai-search-row">
+        <div class="ai-mode-group" id="ai-mode-group" role="tablist" aria-label="AI 检索引擎切换">
+          <button type="button" class="mode-pill active" data-mode="hybrid">⚡ 极速混合检索 (&lt;50ms)</button>
+          <button type="button" class="mode-pill" data-mode="neural">🧠 ChromaDB 跨语言神经检索</button>
+        </div>
+        <form class="ai-input-group" id="ai-search-form">
+          <input id="ai-search-input" type="search" placeholder="AI 语义检索 (ZH/EN)：雨夜霓虹、古风酒楼、cyberpunk neon loop、悬疑转场…" />
+          <button type="submit" class="btn btn-primary" id="ai-search-btn">AI 检索</button>
+          <button type="button" class="btn" id="ai-clear-btn" style="display:none;">清除</button>
+        </form>
+      </div>
+      <div class="aspect-bar">
+        <div class="aspect-pills" id="aspect-pills" aria-label="画幅比例快捷筛选">
+          <span class="aspect-label">画幅比例：</span>
+          <button type="button" class="aspect-pill active" data-aspect="all">全部</button>
+          <button type="button" class="aspect-pill" data-aspect="9:16">9:16 竖屏</button>
+          <button type="button" class="aspect-pill" data-aspect="16:9">16:9 横屏</button>
+          <button type="button" class="aspect-pill" data-aspect="3:4">3:4 小红书</button>
+          <button type="button" class="aspect-pill" data-aspect="1:1">1:1 方屏</button>
+        </div>
+        <div class="ai-status" id="ai-search-status">
+          <span>默认开启零人物/无人声安全门禁 · 支持当前类目联动</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="stats-strip" id="stats-strip"></section>
   <nav class="tabs" id="tabs"></nav>

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "08_h3_h3_02_jiangnan_canal_rain_9x16",
+  "file_name": "h3_02_jiangnan_canal_rain_9x16.mp4",
+  "relative_path": "08_broll_videos_动态自然空镜视频/minimax_h3_mps_generated/h3_02_jiangnan_canal_rain_9x16.mp4",
+  "category": "08_broll_videos_动态自然空镜视频",
+  "subcategory": "minimax_h3_mps_generated",
+  "asset_type": "video_broll",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "江南临水茶楼夜雨涟漪与灯影微漾空镜",
+  "summary_en": "Zero-human MiniMax H3 I2VA shot: Jiangnan waterside teahouse night canal rain ripples and lantern shimmer (544x960, 73f @ 24fps).",
+  "ai_director_notes_zh": "MiniMax H3 (I2VA) Apple Silicon MPS 生成空镜，原生 24fps 同步环境声，可直接切入 B-Roll 轨道。",
+  "when_to_use_zh": "短剧或小红书空镜转场、情绪定场与背景氛围铺垫。",
+  "avoid_when_zh": "勿非等比拉伸跨画幅使用。",
+  "avoid_tags": ["avoid_aspect_stretch", "avoid_landscape_stretch"],
+  "narrative_role": "broll_atmosphere",
+  "mood_tags": ["江南夜雨", "古韵温润", "电影空镜"],
+  "scene_tags": ["江南茶楼", "水波灯影", "无人物镜头"],
+  "genre_fit": ["short_drama_9x16", "xiaohongshu_3x4", "wechat_mid_16x9"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "direct_track",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -20.0,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i '08_broll_videos_动态自然空镜视频/minimax_h3_mps_generated/h3_02_jiangnan_canal_rain_9x16.mp4' -c:v copy -af 'volume=-20dB' -c:a aac out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 979522,
+    "width": 544,
+    "height": 960,
+    "aspect_ratio": "9:16",
+    "fps": 24.0,
+    "duration_sec": 3.1,
+    "video_codec": "h264",
+    "pix_fmt": "yuv420p",
+    "has_audio": true,
+    "audio_codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2
+  }
+}

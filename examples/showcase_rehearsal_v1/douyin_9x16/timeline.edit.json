@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "autopilot_douyin_9x16_room_01",
+  "title_zh": "深夜霓虹·算力暗流",
+  "title_en": "AI Director Autopilot (douyin_9x16, suspense)",
+  "genre": "suspense_9x16",
+  "description_zh": "由 ai_director_autopilot.py 全本地自动编排（平台 douyin_9x16，题材 suspense，零外部生成模型调用）。",
+  "description_en": "Turnkey offline autopilot bundle (douyin_9x16, suspense, zero generative API calls).",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.22,
+    "fade_out": 0.3
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a1_wide_9x16.png",
+      "duration": 3.0,
+      "ken_burns": "zoom_in",
+      "zoom_amount": 0.09,
+      "notes": "room_01_ceo_penthouse_office:a1_wide_establishing",
+      "transition_out": {
+        "type": "auto",
+        "path": "03_transitions_视频转场/trans_127_霓虹赛博故障RGB爆闪_NeonCyberGlitchRGBBurst_9x16.mp4",
+        "micro_xfade": 0.0,
+        "opacity": 0.72,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "s02",
+      "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a2_ots_focus_9x16.png",
+      "duration": 3.0,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.09,
+      "notes": "room_01_ceo_penthouse_office:a2_ots_focus",
+      "transition_out": {
+        "type": "auto",
+        "path": "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+        "micro_xfade": 0.0,
+        "opacity": 0.72,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "s03",
+      "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a3_reverse_door_9x16.png",
+      "duration": 3.0,
+      "ken_burns": "zoom_out",
+      "zoom_amount": 0.09,
+      "notes": "room_01_ceo_penthouse_office:a3_reverse_doorway",
+      "transition_out": {
+        "type": "auto",
+        "path": "03_transitions_视频转场/trans_52_高能分形闪电劈落闪白_LightningBoltFlash_9x16_60fps.mp4",
+        "micro_xfade": 0.0,
+        "opacity": 0.72,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "s04",
+      "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a4_detail_corner_9x16.png",
+      "duration": 3.0,
+      "ken_burns": "pan_left",
+      "zoom_amount": 0.09,
+      "notes": "room_01_ceo_penthouse_office:a4_detail_corner"
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_02_法庭庭审悬疑人声槽混音_CourtroomTensionVoiceBed_60s.mp3",
+      "gain_db": 0.0,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.55
+    },
+    "master": {
+      "target_lufs": -14.0,
+      "true_peak_db": -1.8,
+      "lra": 10.0
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+      "gain_db": -26.0,
+      "loop": true,
+      "fade_in": 0.25,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_23_心跳骤停反抽重击_ReverseSuckImpact_3s.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -18.0
+      },
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_35_低音下潜震动冲击_SubDropImpact.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -18.0
+      },
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_85_深邃低音轰鸣冲击_DeepBassBoom.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -18.0
+      }
+    ]
+  },
+  "subtitles": {
+    "path": "/private/tmp/rehearsal_build/douyin_9x16/subtitles.ass",
+    "lines": [
+      {
+        "start": 0.3,
+        "end": 2.75,
+        "style": "Main",
+        "text": "凌晨两点，\n算力警报悄然拉响"
+      },
+      {
+        "start": 3.3,
+        "end": 5.75,
+        "style": "Sub",
+        "text": "摩天落地窗外，\n霓虹暗流涌动"
+      },
+      {
+        "start": 6.3,
+        "end": 8.75,
+        "style": "Sub",
+        "text": "四机位无缝切换，\n锁定核心异常"
+      },
+      {
+        "start": 9.3,
+        "end": 11.75,
+        "style": "Main",
+        "text": "深夜霓虹·算力暗流，\n真相浮现"
+      }
+    ]
+  },
+  "autopilot_metadata": {
+    "platform": "douyin_9x16",
+    "genre": "suspense",
+    "room_pack": "room_01",
+    "subtitle_source_preset": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_01_抖音高能爆款黄白粗体描边_9x16.ass",
+    "zero_generative_api_calls": true,
+    "zero_code_drawn_characters": true
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_03_悬疑冷调高反差_ThrillerColdNoir.cube",
+    "intensity": 0.45,
+    "stage": "pre_overlays"
+  }
+}

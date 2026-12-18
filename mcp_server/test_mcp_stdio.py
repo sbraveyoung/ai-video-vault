@@ -22,6 +22,7 @@ SERVER_PATH = Path(__file__).resolve().parent / "ai_video_vault_mcp.py"
 EXPECTED_TOOLS = {
     "vault_doctor",
     "search_assets",
+    "vault_neural_search",
     "get_asset_sidecar",
     "validate_timeline",
     "render_timeline",
@@ -135,11 +136,11 @@ def test_jsonl_full_flow() -> dict[str, Any]:
         ping_resp = cli.request("ping")
         assert ping_resp["result"] == {}
 
-        # 4. tools/list (assert exact 9 tools)
+        # 4. tools/list (assert exact 10 tools)
         tl_resp = cli.request("tools/list")
         tools = tl_resp["result"]["tools"]
         tool_names = {t["name"] for t in tools}
-        assert len(tools) == 9, f"Expected 9 tools, got {len(tools)}"
+        assert len(tools) == 10, f"Expected 10 tools, got {len(tools)}"
         assert tool_names == EXPECTED_TOOLS, f"Tool mismatch: {tool_names ^ EXPECTED_TOOLS}"
         for t in tools:
             assert isinstance(t.get("inputSchema"), dict) and t["inputSchema"].get("type") == "object"
@@ -187,6 +188,29 @@ def test_jsonl_full_flow() -> dict[str, Any]:
         first_hit = sa_data["results"][0]
         summary["search_query_ms"] = sa_data["query_ms"]
         summary["first_hit_id"] = first_hit["asset_id"]
+
+        # 8b. tools/call(vault_neural_search) — live cross-lingual ChromaDB check
+        ns_data, ns_err = _parse_tool_result(
+            cli.request("tools/call", {
+                "name": "vault_neural_search",
+                "arguments": {"query": "雨夜霓虹", "limit": 5, "aspect": "9:16"},
+            })
+        )
+        assert not ns_err, f"vault_neural_search tool error: {ns_data}"
+        assert ns_data.get("ok") is True, f"vault_neural_search ok!=True: {ns_data}"
+        ns_items = ns_data.get("items") or []
+        assert len(ns_items) >= 1, f"vault_neural_search returned 0 items: {ns_data}"
+        for item in ns_items:
+            assert item.get("contains_people") is not True, f"contains_people leaked: {item}"
+            assert item.get("contains_vocals") is not True, f"contains_vocals leaked: {item}"
+            assert item.get("aspect_ratio") == "9:16", f"aspect_ratio mismatch: {item}"
+        summary["neural_search"] = {
+            "returned": len(ns_items),
+            "warm": ns_data.get("warm"),
+            "elapsed_ms": ns_data.get("elapsed_ms"),
+            "source": ns_data.get("source"),
+            "top_hit": ns_items[0].get("relative_path"),
+        }
 
         # 9. tools/call(get_asset_sidecar) by asset_id, relative_path, and traversal guard
         sc_id, sc_id_err = _parse_tool_result(
@@ -286,7 +310,7 @@ def test_content_length_framing() -> None:
         assert init_resp["result"]["serverInfo"]["name"] == "ai-video-vault-mcp"
         cli.notify("notifications/initialized")
         assert cli.request("ping")["result"] == {}
-        assert len(cli.request("tools/list")["result"]["tools"]) == 9
+        assert len(cli.request("tools/list")["result"]["tools"]) == 10
     finally:
         rc, stderr_txt = cli.close()
     assert rc == 0, f"Content-Length server exited with rc={rc}, stderr={stderr_txt}"

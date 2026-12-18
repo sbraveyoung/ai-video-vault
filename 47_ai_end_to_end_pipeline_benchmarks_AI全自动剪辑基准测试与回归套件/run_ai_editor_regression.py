@@ -452,6 +452,71 @@ def check_global_integration_verify() -> dict:
     }
 
 
+def check_chroma_neural_search_smoke() -> dict:
+    venv_py = ROOT / ".venv" / "bin" / "python"
+    script = ROOT / "scripts" / "chroma_search.py"
+    if not venv_py.is_file() or not script.is_file():
+        return {
+            "name": "chroma_neural_search_smoke",
+            "ok": False,
+            "error": f"missing .venv python ({venv_py.is_file()}) or scripts/chroma_search.py ({script.is_file()})",
+        }
+    t0 = time.perf_counter()
+    proc = subprocess.run(
+        [str(venv_py), "-B", str(script), "雨夜霓虹", "--top-k", "5", "--aspect", "9:16", "--json"],
+        capture_output=True,
+        text=True,
+        cwd=str(ROOT),
+        timeout=120,
+    )
+    ms = round((time.perf_counter() - t0) * 1000.0, 1)
+    out_lines = [ln for ln in (proc.stdout or "").splitlines() if ln.strip()]
+    if proc.returncode != 0 or not out_lines:
+        return {
+            "name": "chroma_neural_search_smoke",
+            "ok": False,
+            "rc": proc.returncode,
+            "ms": ms,
+            "error": (proc.stderr or proc.stdout or "empty output")[:300],
+        }
+    try:
+        rep = json.loads(out_lines[-1])
+    except json.JSONDecodeError:
+        return {
+            "name": "chroma_neural_search_smoke",
+            "ok": False,
+            "rc": proc.returncode,
+            "ms": ms,
+            "error": out_lines[-1][:300],
+        }
+    items = rep.get("items") or []
+    leaks = sum(1 for it in items if it.get("contains_people") is True or it.get("contains_vocals") is True)
+    bad_aspect = sum(1 for it in items if it.get("aspect_ratio") != "9:16")
+    missing_files = sum(1 for it in items if not (ROOT / str(it.get("relative_path") or "")).is_file())
+    scores_ordered = all(
+        float(items[i].get("score", 0.0)) >= float(items[i + 1].get("score", 0.0)) - 1e-6
+        for i in range(len(items) - 1)
+    )
+    ok = (
+        rep.get("ok") is True
+        and len(items) >= 1
+        and leaks == 0
+        and bad_aspect == 0
+        and missing_files == 0
+        and scores_ordered
+    )
+    return {
+        "name": "chroma_neural_search_smoke",
+        "ok": ok,
+        "hits": len(items),
+        "ms": ms,
+        "warm": rep.get("warm"),
+        "source": rep.get("source"),
+        "leaks": leaks,
+        "top_hit": items[0].get("relative_path") if items else None,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="AI editor end-to-end regression suite")
     g = ap.add_mutually_exclusive_group()
@@ -475,6 +540,7 @@ def main(argv: list[str] | None = None) -> int:
         check_vault_doctor_preflight(),
         check_director_autopilot_dryrun(),
         check_global_integration_verify(),
+        check_chroma_neural_search_smoke(),
     ]
     report = {"suite": "cat47_ai_editor_regression", "mode": "full" if full else "quick",
               "ok": all(c["ok"] for c in checks), "elapsed_sec": round(time.perf_counter() - t0, 2), "checks": checks}

@@ -1,0 +1,438 @@
+{
+  "tool": "ai_prepublish_qc_gate.py",
+  "version": "1.0.0",
+  "generated_at": "2026-12-18T18:16:06+08:00",
+  "input": "/private/tmp/rehearsal_build/wechat_16x9/final_master.mp4",
+  "profile_id": "pub_profile_04_wechat_channels_16x9",
+  "profile_path": "/Users/sbraveyoung/Downloads/AI/video/50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_profile_04_wechat_channels_16x9.json",
+  "verdict": "PASS",
+  "failed_checks": [],
+  "pass_count": 26,
+  "fail_count": 0,
+  "warn_count": 4,
+  "probe": {
+    "format": "mov,mp4,m4a,3gp,3g2,mj2",
+    "duration_sec": 12.0,
+    "video_kbps": 6827,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30.0,
+    "pix_fmt": "yuv420p",
+    "profile": "High"
+  },
+  "loudness": {
+    "integrated_lufs": -16.3,
+    "lra_lu": 3.3,
+    "true_peak_dbtp": -3.9,
+    "mean_volume_db": -18.4,
+    "max_volume_db": -4.0
+  },
+  "keyframes": {
+    "max_sec": 3.1,
+    "count": 3
+  },
+  "head_scan": {
+    "black_segments_in_head": 0,
+    "silence_segments_in_head": 0,
+    "head_seconds": 3.0
+  },
+  "checks": [
+    {
+      "id": "container",
+      "status": "PASS",
+      "expected": "mp4",
+      "actual": "mov,mp4,m4a,3gp,3g2,mj2",
+      "message": ""
+    },
+    {
+      "id": "faststart_moov_before_mdat",
+      "status": "PASS",
+      "expected": "moov offset < mdat offset",
+      "actual": {
+        "moov_offset": 32,
+        "mdat_offset": 14500,
+        "atom_order": [
+          "ftyp",
+          "moov",
+          "free",
+          "mdat"
+        ]
+      },
+      "message": ""
+    },
+    {
+      "id": "video_codec",
+      "status": "PASS",
+      "expected": "h264",
+      "actual": "h264",
+      "message": ""
+    },
+    {
+      "id": "codec_profile",
+      "status": "PASS",
+      "expected": "high",
+      "actual": "high",
+      "message": ""
+    },
+    {
+      "id": "resolution",
+      "status": "PASS",
+      "expected": "1920x1080",
+      "actual": "1920x1080",
+      "message": ""
+    },
+    {
+      "id": "fps",
+      "status": "PASS",
+      "expected": 30,
+      "actual": 30.0,
+      "message": ""
+    },
+    {
+      "id": "pix_fmt",
+      "status": "PASS",
+      "expected": "yuv420p",
+      "actual": "yuv420p",
+      "message": ""
+    },
+    {
+      "id": "no_full_range_yuvj",
+      "status": "PASS",
+      "expected": "not yuvj*",
+      "actual": "yuv420p",
+      "message": ""
+    },
+    {
+      "id": "color_space",
+      "status": "PASS",
+      "expected": "bt709",
+      "actual": "bt709",
+      "message": ""
+    },
+    {
+      "id": "color_range",
+      "status": "PASS",
+      "expected": "tv",
+      "actual": "tv",
+      "message": ""
+    },
+    {
+      "id": "color_primaries",
+      "status": "WARN",
+      "expected": "bt709",
+      "actual": null,
+      "message": "untagged: players assume BT.709 for HD; re-tag with -color_primaries/-color_trc"
+    },
+    {
+      "id": "color_trc",
+      "status": "WARN",
+      "expected": "bt709",
+      "actual": null,
+      "message": "untagged: players assume BT.709 for HD; re-tag with -color_primaries/-color_trc"
+    },
+    {
+      "id": "video_bitrate_ceiling",
+      "status": "PASS",
+      "expected": "<= 16200 kbps",
+      "actual": 6827,
+      "message": ""
+    },
+    {
+      "id": "video_bitrate_floor",
+      "status": "PASS",
+      "expected": ">= 2000 kbps",
+      "actual": 6827,
+      "message": ""
+    },
+    {
+      "id": "duration",
+      "status": "PASS",
+      "expected": "3..3600 s",
+      "actual": 12.0,
+      "message": ""
+    },
+    {
+      "id": "file_size",
+      "status": "PASS",
+      "expected": "<= 4096 MB",
+      "actual": 10.03,
+      "message": ""
+    },
+    {
+      "id": "keyframe_interval",
+      "status": "WARN",
+      "expected": "<= 2.15 s",
+      "actual": 3.1,
+      "message": ""
+    },
+    {
+      "id": "audio_codec",
+      "status": "PASS",
+      "expected": "aac",
+      "actual": "aac",
+      "message": ""
+    },
+    {
+      "id": "audio_sample_rate",
+      "status": "PASS",
+      "expected": 48000,
+      "actual": 48000,
+      "message": ""
+    },
+    {
+      "id": "audio_channels",
+      "status": "PASS",
+      "expected": 2,
+      "actual": 2,
+      "message": ""
+    },
+    {
+      "id": "integrated_loudness",
+      "status": "PASS",
+      "expected": "-16.0 ±1.0 LUFS",
+      "actual": -16.3,
+      "message": ""
+    },
+    {
+      "id": "true_peak",
+      "status": "PASS",
+      "expected": "<= -1.5 dBTP",
+      "actual": -3.9,
+      "message": ""
+    },
+    {
+      "id": "loudness_range",
+      "status": "PASS",
+      "expected": "<= 11 LU",
+      "actual": 3.3,
+      "message": ""
+    },
+    {
+      "id": "head_not_black",
+      "status": "PASS",
+      "expected": "no >=0.5 s black in first 3 s",
+      "actual": 0,
+      "message": ""
+    },
+    {
+      "id": "head_not_silent",
+      "status": "PASS",
+      "expected": "no >=1 s silence in first 3 s",
+      "actual": 0,
+      "message": ""
+    },
+    {
+      "id": "sidecar_present",
+      "status": "WARN",
+      "expected": "<video>.meta.json with contains_people=false",
+      "actual": "absent",
+      "message": "manual zero-human audit required (see pub_guide_16)"
+    },
+    {
+      "id": "visual_highlight_clipping",
+      "status": "PASS",
+      "expected": "< 18% pixels Y>250 (FAIL > 35%)",
+      "actual": {
+        "max_clip_pct": 0.43,
+        "frames_checked": 4
+      },
+      "message": ""
+    },
+    {
+      "id": "visual_dead_black_frames",
+      "status": "PASS",
+      "expected": "0 interior frames with mean_luma < 3.5",
+      "actual": {
+        "dead_black_count": 0,
+        "flagged": []
+      },
+      "message": ""
+    },
+    {
+      "id": "visual_safe_zone_occlusion",
+      "status": "PASS",
+      "expected": "subtitles & graphic overlays clear of UI danger zones and 27_ prop center",
+      "actual": {
+        "issue_count": 0,
+        "max_overlap_pct": 0.0,
+        "issues": [],
+        "safe_bbox_px": [
+          100,
+          176,
+          1600,
+          716
+        ],
+        "danger_zones": [
+          {
+            "label": "bottom_player_bar",
+            "bbox": [
+              0,
+              920,
+              1920,
+              160
+            ]
+          }
+        ],
+        "prop_focus_px": [
+          480,
+          324,
+          960,
+          432
+        ]
+      },
+      "message": ""
+    },
+    {
+      "id": "visual_luma_continuity",
+      "status": "PASS",
+      "expected": "max delta_luma <= 110",
+      "actual": {
+        "max_delta_luma": 98.35,
+        "deltas": [
+          11.73,
+          1.41,
+          98.35
+        ]
+      },
+      "message": ""
+    }
+  ],
+  "contact_sheet_path": "/private/tmp/rehearsal_build/wechat_16x9/visual_contact_sheet.png",
+  "visual_inspection": {
+    "tool": "ai_visual_frame_inspector.py",
+    "version": "1.0.0",
+    "generated_at": "2026-12-18T18:16:06+08:00",
+    "input": "/private/tmp/rehearsal_build/wechat_16x9/final_master.mp4",
+    "video": {
+      "width": 1920,
+      "height": 1080,
+      "duration_sec": 12.0,
+      "fps": 30.0
+    },
+    "verdict": "PASS",
+    "failed_checks": [],
+    "warn_checks": [],
+    "frames_sampled": 4,
+    "contact_sheet_path": "/private/tmp/rehearsal_build/wechat_16x9/visual_contact_sheet.png",
+    "frames": [
+      {
+        "index": 0,
+        "t": 1.5,
+        "source": "shot_midpoint",
+        "shot_index": 0,
+        "is_story_clue": false,
+        "is_interior": true,
+        "mean_luma": 176.98,
+        "p95_luma": 243.09,
+        "clip_pct": 0.32,
+        "is_dead_black": false
+      },
+      {
+        "index": 1,
+        "t": 4.5,
+        "source": "shot_midpoint",
+        "shot_index": 1,
+        "is_story_clue": false,
+        "is_interior": true,
+        "mean_luma": 188.71,
+        "p95_luma": 227.64,
+        "clip_pct": 0.43,
+        "is_dead_black": false
+      },
+      {
+        "index": 2,
+        "t": 7.5,
+        "source": "shot_midpoint",
+        "shot_index": 2,
+        "is_story_clue": false,
+        "is_interior": true,
+        "mean_luma": 187.3,
+        "p95_luma": 226.91,
+        "clip_pct": 0.32,
+        "is_dead_black": false
+      },
+      {
+        "index": 3,
+        "t": 10.5,
+        "source": "shot_midpoint",
+        "shot_index": 3,
+        "is_story_clue": false,
+        "is_interior": true,
+        "mean_luma": 88.95,
+        "p95_luma": 210.08,
+        "clip_pct": 0.17,
+        "is_dead_black": false
+      }
+    ],
+    "checks": [
+      {
+        "id": "visual_highlight_clipping",
+        "status": "PASS",
+        "expected": "< 18% pixels Y>250 (FAIL > 35%)",
+        "actual": {
+          "max_clip_pct": 0.43,
+          "frames_checked": 4
+        },
+        "message": ""
+      },
+      {
+        "id": "visual_dead_black_frames",
+        "status": "PASS",
+        "expected": "0 interior frames with mean_luma < 3.5",
+        "actual": {
+          "dead_black_count": 0,
+          "flagged": []
+        },
+        "message": ""
+      },
+      {
+        "id": "visual_safe_zone_occlusion",
+        "status": "PASS",
+        "expected": "subtitles & graphic overlays clear of UI danger zones and 27_ prop center",
+        "actual": {
+          "issue_count": 0,
+          "max_overlap_pct": 0.0,
+          "issues": [],
+          "safe_bbox_px": [
+            100,
+            176,
+            1600,
+            716
+          ],
+          "danger_zones": [
+            {
+              "label": "bottom_player_bar",
+              "bbox": [
+                0,
+                920,
+                1920,
+                160
+              ]
+            }
+          ],
+          "prop_focus_px": [
+            480,
+            324,
+            960,
+            432
+          ]
+        },
+        "message": ""
+      },
+      {
+        "id": "visual_luma_continuity",
+        "status": "PASS",
+        "expected": "max delta_luma <= 110",
+        "actual": {
+          "max_delta_luma": 98.35,
+          "deltas": [
+            11.73,
+            1.41,
+            98.35
+          ]
+        },
+        "message": ""
+      }
+    ]
+  }
+}

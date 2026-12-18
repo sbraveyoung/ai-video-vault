@@ -1,9 +1,14 @@
 /* Interactive 50-category Asset & AI Sidecar Hub frontend */
 let manifestData = null;
 let activeTab = "all";
+let activeAspect = "all";
 let searchTerm = "";
+let aiSearchMode = "hybrid"; // "hybrid" (/api/search) | "neural" (/api/neural_search)
+let aiSearchResult = null;   // { mode, query, elapsed_ms, warm, items, matchedPaths: Map<path, {rank, score}> }
 let anim3dFrame = null;
 const expandedCats = new Set();
+const itemByPath = new Map();
+const itemById = new Map();
 
 function encPath(rel) {
   return "/" + rel.split("/").map(encodeURIComponent).join("/");
@@ -15,6 +20,67 @@ function escHtml(val) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function normAspectStr(raw) {
+  if (!raw) return "";
+  return String(raw).trim().toLowerCase().replace(/\//g, ":").replace(/x/g, ":");
+}
+
+function inferItemAspect(item) {
+  const fromField = normAspectStr(item.aspect || item.aspect_ratio);
+  if (fromField) return fromField;
+  if (item.width && item.height) {
+    const r = item.width / item.height;
+    if (Math.abs(r - 9 / 16) < 0.04) return "9:16";
+    if (Math.abs(r - 16 / 9) < 0.04) return "16:9";
+    if (Math.abs(r - 3 / 4) < 0.04) return "3:4";
+    if (Math.abs(r - 1) < 0.04) return "1:1";
+  }
+  return "";
+}
+
+function inferKindFromPath(rel, assetType) {
+  const low = (rel || "").toLowerCase();
+  const at = (assetType || "").toLowerCase();
+  if (low.endsWith(".webm")) return "video_alpha";
+  if (low.endsWith(".mp4") || low.endsWith(".mov")) return "video";
+  if (low.endsWith(".wav") || low.endsWith(".mp3") || low.endsWith(".m4a")) return "audio";
+  if (low.endsWith(".svg")) return "svg";
+  if (low.endsWith(".png") || low.endsWith(".jpg") || low.endsWith(".jpeg")) {
+    return at.includes("overlay") || at.includes("matte") || at.includes("ui") ? "overlay" : "image";
+  }
+  if (low.endsWith(".glb")) return "model3d";
+  if (low.endsWith(".html")) return "html_studio";
+  if (low.endsWith(".cube")) return "lut";
+  if (low.endsWith(".glsl")) return "shader";
+  if (low.endsWith(".sh")) return "shell";
+  return "doc";
+}
+
+function hydrateApiItem(apiHit) {
+  const rel = apiHit.relative_path || "";
+  const existing = (rel && itemByPath.get(rel)) || (apiHit.asset_id && itemById.get(apiHit.asset_id));
+  if (existing) return existing;
+  const fname = apiHit.file_name || rel.split("/").pop() || apiHit.asset_id || "asset";
+  const kind = inferKindFromPath(rel, apiHit.asset_type);
+  const tags = [];
+  if (apiHit.category) tags.push(apiHit.category.slice(0, 16));
+  if (apiHit.asset_type) tags.push(apiHit.asset_type);
+  if (apiHit.aspect_ratio) tags.push(apiHit.aspect_ratio);
+  return {
+    asset_id: apiHit.asset_id || "",
+    title: fname.replace(/\.[^.]+$/, ""),
+    filename: fname,
+    path: rel,
+    meta_path: rel ? `${rel}.meta.json` : "",
+    size_human: apiHit.license_tier || "vault",
+    kind,
+    tags,
+    usage: apiHit.summary_zh || rel,
+    aspect: apiHit.aspect_ratio || "",
+    duration: apiHit.duration_sec || null,
+  };
 }
 
 function stop3DLoop() {
@@ -39,9 +105,9 @@ function openImageLightbox(item) {
     <div class="${isChecker ? "media-box checker" : ""}" style="width:100%;max-height:none;display:flex;justify-content:center;border-radius:12px;padding:14px;background-color:#07090f;">
       <img src="${encPath(item.path)}" style="max-width:100%;max-height:68vh;height:auto;object-fit:contain;" />
     </div>
-    <div style="font-size:12px;color:#9aa7c2;">${item.width ? `${item.width}×${item.height} · ` : ""}${item.size_human} · ${item.usage}</div>
+    <div style="font-size:12px;color:#9aa7c2;">${item.width ? `${item.width}×${item.height} · ` : ""}${escHtml(item.size_human)} · ${escHtml(item.usage)}</div>
     <div class="actions">
-      <a class="btn btn-primary" href="${encPath(item.path)}" download="${item.filename}">下载原文件 (${item.size_human})</a>
+      <a class="btn btn-primary" href="${encPath(item.path)}" download="${escHtml(item.filename)}">下载原文件 (${escHtml(item.size_human)})</a>
       <a class="btn" href="${encPath(item.path)}" target="_blank" rel="noopener">新标签打开</a>
     </div>
   `;
@@ -79,7 +145,7 @@ async function openDocModal(item) {
   document.getElementById("modal-body").innerHTML = `
     <div class="actions" style="width:100%;justify-content:flex-end;">
       <button class="btn" id="copy-doc-btn">复制全文</button>
-      <a class="btn btn-primary" href="${encPath(item.path)}" download="${item.filename}">下载原文件</a>
+      <a class="btn btn-primary" href="${encPath(item.path)}" download="${escHtml(item.filename)}">下载原文件</a>
     </div>
     <pre class="modal-pre" id="doc-pre"></pre>
   `;
@@ -181,8 +247,8 @@ async function open3DViewer(item) {
     <div class="actions">
       <button class="btn" id="toggle-spin">暂停自转</button>
       <button class="btn" id="toggle-wire">切换线框</button>
-      <a class="btn btn-primary" href="${encPath(item.path)}" download="${item.filename}">下载 .GLB</a>
-      <a class="btn" href="${encPath(item.obj_path)}" download>下载 .OBJ</a>
+      <a class="btn btn-primary" href="${encPath(item.path)}" download="${escHtml(item.filename)}">下载 .GLB</a>
+      ${item.obj_path ? `<a class="btn" href="${encPath(item.obj_path)}" download>下载 .OBJ</a>` : ""}
     </div>
   `;
   document.getElementById("modal").classList.add("open");
@@ -240,14 +306,22 @@ async function open3DViewer(item) {
   render();
 }
 
-function renderCard(item) {
+function renderCard(item, matchInfo = null) {
   const card = document.createElement("article");
-  card.className = "card";
+  card.className = matchInfo ? "card ai-match" : "card";
   const url = encPath(item.path);
+
+  if (matchInfo) {
+    const sp = document.createElement("span");
+    sp.className = "score-pill";
+    const scoreTxt = typeof matchInfo.score === "number" ? matchInfo.score.toFixed(3) : String(matchInfo.score ?? "");
+    sp.textContent = `#${matchInfo.rank} · ${scoreTxt}`;
+    card.appendChild(sp);
+  }
 
   if (item.kind === "image" || item.kind === "overlay" || item.kind === "svg") {
     const box = document.createElement("div");
-    const isPort = (item.height || 0) > (item.width || 0);
+    const isPort = (item.height || 0) > (item.width || 0) || normAspectStr(item.aspect) === "9:16" || normAspectStr(item.aspect) === "3:4";
     const extraCls = item.kind === "svg" ? "checker svg-box" : (item.kind === "overlay" ? "checker" : "");
     box.className = `media-box ${extraCls} ${isPort ? "portrait" : ""}`;
     const img = document.createElement("img");
@@ -257,7 +331,8 @@ function renderCard(item) {
     card.appendChild(box);
   } else if (item.kind === "video" || item.kind === "video_alpha") {
     const box = document.createElement("div");
-    const isPort = item.aspect === "9/16" || (item.height || 0) > (item.width || 0);
+    const asp = normAspectStr(item.aspect);
+    const isPort = asp === "9:16" || asp === "3:4" || (item.height || 0) > (item.width || 0);
     const isAlpha = item.kind === "video_alpha";
     box.className = `media-box ${isAlpha ? "checker" : ""} ${isPort ? "portrait" : ""}`;
     if (isAlpha || item.alpha_webm) {
@@ -278,7 +353,7 @@ function renderCard(item) {
     aud.src = url; aud.controls = true; aud.preload = "none";
     box.appendChild(aud);
     card.appendChild(box);
-  } else if (item.kind === "model3d") {
+  } else if (item.kind === "model3d" && item.preview_png) {
     const box = document.createElement("div");
     box.className = "media-box";
     const img = document.createElement("img");
@@ -289,20 +364,20 @@ function renderCard(item) {
   } else if (item.kind === "html_studio") {
     const b = document.createElement("div");
     b.className = "studio-banner";
-    b.innerHTML = `<span class="st-kicker">HTML5 零依赖离线视觉工作室</span><span class="st-name">${item.title}</span>`;
+    b.innerHTML = `<span class="st-kicker">HTML5 零依赖离线视觉工作室</span><span class="st-name">${escHtml(item.title)}</span>`;
     card.appendChild(b);
   } else if (item.kind === "shader" || item.kind === "shell") {
     const banner = document.createElement("div");
     banner.className = "code-banner";
     const lbl = item.kind === "shader" ? "GLSL ES 3.00 片段着色器 (.GLSL)" : "macOS FFmpeg 滤镜管线 (.SH)";
-    banner.innerHTML = `<span>${lbl}</span><span>${item.size_human}</span>`;
+    banner.innerHTML = `<span>${lbl}</span><span>${escHtml(item.size_human)}</span>`;
     card.appendChild(banner);
   } else {
-    const ext = item.filename.split(".").pop().toUpperCase();
+    const ext = (item.filename || "").split(".").pop().toUpperCase();
     const banner = document.createElement("div");
     banner.className = "doc-banner";
-    const lbl = item.kind === "lut" ? "3D LUT 电影调色预设 (.CUBE)" : `创作工程/文档预设 (.${ext})`;
-    banner.innerHTML = `<span>${lbl}</span><span>${item.size_human}</span>`;
+    const lbl = item.kind === "lut" ? "3D LUT 电影调色预设 (.CUBE)" : `创作工程/文档预设 (.${escHtml(ext)})`;
+    banner.innerHTML = `<span>${lbl}</span><span>${escHtml(item.size_human)}</span>`;
     card.appendChild(banner);
   }
 
@@ -311,11 +386,11 @@ function renderCard(item) {
   const bits = [];
   if (item.width && item.height) bits.push(`${item.width}×${item.height}`);
   if (item.duration) bits.push(`${item.duration}s`);
-  bits.push(item.size_human);
+  if (item.size_human) bits.push(item.size_human);
 
   body.innerHTML = `
     <h3 class="card-title">${escHtml(item.title)}</h3>
-    <div class="tags">${item.tags.map(t => `<span class="tag">${escHtml(t)}</span>`).join("")}</div>
+    <div class="tags">${(item.tags || []).map(t => `<span class="tag">${escHtml(t)}</span>`).join("")}</div>
     <p class="usage">${escHtml(item.usage)}</p>
     <div class="meta-row"><span>${escHtml(bits.join(" · "))}</span><div class="actions"></div></div>
   `;
@@ -331,9 +406,11 @@ function renderCard(item) {
     const b3d = document.createElement("button");
     b3d.className = "btn btn-gold"; b3d.textContent = "360° 预览"; b3d.onclick = () => open3DViewer(item);
     acts.appendChild(b3d);
-    const aObj = document.createElement("a");
-    aObj.className = "btn"; aObj.href = encPath(item.obj_path); aObj.download = ""; aObj.textContent = ".OBJ";
-    acts.appendChild(aObj);
+    if (item.obj_path) {
+      const aObj = document.createElement("a");
+      aObj.className = "btn"; aObj.href = encPath(item.obj_path); aObj.download = ""; aObj.textContent = ".OBJ";
+      acts.appendChild(aObj);
+    }
   } else if (item.kind === "doc" || item.kind === "lut" || item.kind === "shader" || item.kind === "shell") {
     const bv = document.createElement("button");
     bv.className = "btn";
@@ -368,29 +445,154 @@ function renderCard(item) {
   return card;
 }
 
+function setAiStatus(html) {
+  const el = document.getElementById("ai-search-status");
+  if (el) el.innerHTML = html;
+}
+
+async function runAiSearch() {
+  const input = document.getElementById("ai-search-input");
+  const btn = document.getElementById("ai-search-btn");
+  const clearBtn = document.getElementById("ai-clear-btn");
+  const q = (input.value || "").trim();
+  if (!q) {
+    clearAiSearch();
+    return;
+  }
+
+  const endpoint = aiSearchMode === "neural" ? "/api/neural_search" : "/api/search";
+  const params = new URLSearchParams({ q, limit: "24" });
+  if (activeAspect !== "all") params.set("aspect", activeAspect);
+  if (activeTab !== "all") params.set("category", activeTab);
+
+  btn.disabled = true;
+  setAiStatus(
+    aiSearchMode === "neural"
+      ? `<span class="badge-neural">🧠 正在调用 ChromaDB 神经向量引擎…（首次冷启动约 2–5s，随后 &lt;100ms）</span>`
+      : `<span class="badge-ok">⚡ 正在执行极速混合语义检索…</span>`
+  );
+
+  try {
+    const resp = await fetch(`${endpoint}?${params.toString()}`);
+    const data = await resp.json();
+    if (!resp.ok || !data.ok) {
+      throw new Error(data.error || `HTTP ${resp.status}`);
+    }
+    const items = data.items || [];
+    const matchedPaths = new Map();
+    items.forEach((hit, idx) => {
+      if (hit.relative_path) {
+        matchedPaths.set(hit.relative_path, { rank: idx + 1, score: hit.score });
+      }
+    });
+    aiSearchResult = {
+      mode: aiSearchMode,
+      query: q,
+      elapsed_ms: data.elapsed_ms,
+      warm: Boolean(data.warm),
+      items,
+      matchedPaths,
+    };
+    clearBtn.style.display = "inline-flex";
+    const engineLabel = aiSearchMode === "neural"
+      ? `ChromaDB 神经检索 (${data.warm ? "Warm 常驻" : "Cold 首次预热"})`
+      : "极速混合检索 (SVD + 238词簇)";
+    const badgeCls = aiSearchMode === "neural" ? "badge-neural" : "badge-ok";
+    setAiStatus(
+      `<span class="${badgeCls}">${escHtml(engineLabel)}</span>` +
+      `<span>命中 <b>${items.length}</b> 项 · 耗时 <b>${escHtml(data.elapsed_ms)} ms</b></span>`
+    );
+    renderAll();
+  } catch (err) {
+    setAiStatus(`<span class="badge-err">检索失败：${escHtml(err.message)}</span>`);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function clearAiSearch() {
+  aiSearchResult = null;
+  document.getElementById("ai-search-input").value = "";
+  document.getElementById("ai-clear-btn").style.display = "none";
+  setAiStatus(`<span>默认开启零人物/无人声安全门禁 · 支持当前类目联动</span>`);
+  renderAll();
+}
+
 function renderAll() {
+  if (!manifestData) return;
   const main = document.getElementById("content");
   main.innerHTML = "";
   const q = searchTerm.trim().toLowerCase();
 
+  // 1) Top highlighted AI semantic search results panel (when active)
+  if (aiSearchResult) {
+    const sec = document.createElement("section");
+    sec.className = "section-block ai-hits-section";
+    const modeTitle = aiSearchResult.mode === "neural" ? "🧠 ChromaDB 跨语言神经检索命中" : "⚡ 极速混合语义检索命中";
+    const aspBadge = activeAspect !== "all" ? ` · ${activeAspect}` : "";
+    sec.innerHTML = `
+      <div class="section-head">
+        <h2>${modeTitle}：“${escHtml(aiSearchResult.query)}”
+          <span class="section-badge">${aiSearchResult.items.length} 项 · ${escHtml(aiSearchResult.elapsed_ms)} ms${escHtml(aspBadge)}</span>
+        </h2>
+        <button type="button" class="btn" id="inline-clear-ai">返回全库浏览</button>
+      </div>
+    `;
+    if (aiSearchResult.items.length) {
+      const grid = document.createElement("div");
+      grid.className = "grid";
+      aiSearchResult.items.forEach((hit, idx) => {
+        const cardItem = hydrateApiItem(hit);
+        grid.appendChild(renderCard(cardItem, { rank: idx + 1, score: hit.score }));
+      });
+      sec.appendChild(grid);
+    } else {
+      const empty = document.createElement("div");
+      empty.style.cssText = "text-align:center;color:#9aa7c2;padding:24px 0;";
+      empty.textContent = "当前筛选条件下暂无语义命中，可尝试切换“全部”画幅或放宽类目。";
+      sec.appendChild(empty);
+    }
+    main.appendChild(sec);
+    const clr = sec.querySelector("#inline-clear-ai");
+    if (clr) clr.onclick = clearAiSearch;
+  }
+
+  // 2) Full 50-category gallery with aspect filtering & AI match highlighting
+  const matchMap = aiSearchResult ? aiSearchResult.matchedPaths : null;
   for (const cat of manifestData.categories) {
     if (activeTab !== "all" && activeTab !== cat.id) continue;
     const filtered = cat.items.filter(it => {
+      if (activeAspect !== "all" && inferItemAspect(it) !== activeAspect) return false;
       if (!q) return true;
-      return `${it.title} ${it.filename} ${it.asset_id || ""} ${it.compositing_mode || ""} ${it.usage} ${it.tags.join(" ")}`.toLowerCase().includes(q);
+      return `${it.title} ${it.filename} ${it.asset_id || ""} ${it.compositing_mode || ""} ${it.usage} ${(it.tags || []).join(" ")}`.toLowerCase().includes(q);
     });
     if (!filtered.length) continue;
 
+    // Bubble AI-matched cards to top inside each category section
+    const ordered = matchMap
+      ? filtered.slice().sort((a, b) => {
+          const ma = matchMap.get(a.path);
+          const mb = matchMap.get(b.path);
+          if (ma && mb) return ma.rank - mb.rank;
+          if (ma) return -1;
+          if (mb) return 1;
+          return 0;
+        })
+      : filtered;
+
     const sec = document.createElement("section");
     sec.className = "section-block";
-    sec.innerHTML = `<div class="section-head"><h2>${cat.name} <span class="section-badge">${filtered.length} 项</span></h2></div>`;
+    sec.innerHTML = `<div class="section-head"><h2>${escHtml(cat.name)} <span class="section-badge">${ordered.length} 项</span></h2></div>`;
 
     const grid = document.createElement("div");
     grid.className = "grid";
-    const defaultLimit = (activeTab === "all" && !q) ? 8 : 60;
-    const showAll = expandedCats.has(cat.id) || filtered.length <= defaultLimit;
-    const slice = showAll ? filtered : filtered.slice(0, defaultLimit);
-    for (const item of slice) grid.appendChild(renderCard(item));
+    const defaultLimit = (activeTab === "all" && !q && activeAspect === "all") ? 8 : 60;
+    const showAll = expandedCats.has(cat.id) || ordered.length <= defaultLimit;
+    const slice = showAll ? ordered : ordered.slice(0, defaultLimit);
+    for (const item of slice) {
+      const mInfo = matchMap ? matchMap.get(item.path) || null : null;
+      grid.appendChild(renderCard(item, mInfo));
+    }
     sec.appendChild(grid);
 
     if (!showAll) {
@@ -398,7 +600,7 @@ function renderAll() {
       wrap.className = "more-wrap";
       const btn = document.createElement("button");
       btn.className = "btn btn-gold";
-      btn.textContent = `展开全部 ${filtered.length} 项（还有 ${filtered.length - slice.length} 项）`;
+      btn.textContent = `展开全部 ${ordered.length} 项（还有 ${ordered.length - slice.length} 项）`;
       btn.onclick = () => { expandedCats.add(cat.id); renderAll(); };
       wrap.appendChild(btn);
       sec.appendChild(wrap);
@@ -407,7 +609,7 @@ function renderAll() {
   }
 
   if (!main.children.length) {
-    main.innerHTML = `<div style="text-align:center;color:#9aa7c2;padding:60px 0;">未找到匹配“${searchTerm}”的素材，请清空关键词重试。</div>`;
+    main.innerHTML = `<div style="text-align:center;color:#9aa7c2;padding:60px 0;">未找到匹配“${escHtml(searchTerm)}”的素材，请清空关键词或切换画幅重试。</div>`;
   }
 }
 
@@ -416,8 +618,50 @@ async function init() {
   document.getElementById("modal").addEventListener("click", (e) => { if (e.target.id === "modal") closeModal(); });
   document.getElementById("search-input").addEventListener("input", (e) => { searchTerm = e.target.value; renderAll(); });
 
+  // AI semantic search mode toggle
+  const modeGroup = document.getElementById("ai-mode-group");
+  modeGroup.querySelectorAll(".mode-pill").forEach(btn => {
+    btn.onclick = () => {
+      aiSearchMode = btn.dataset.mode;
+      modeGroup.querySelectorAll(".mode-pill").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+      if (document.getElementById("ai-search-input").value.trim()) {
+        runAiSearch();
+      }
+    };
+  });
+
+  // AI semantic search form submit & clear
+  document.getElementById("ai-search-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    runAiSearch();
+  });
+  document.getElementById("ai-clear-btn").onclick = clearAiSearch;
+
+  // Quick aspect-ratio pills
+  const aspectGroup = document.getElementById("aspect-pills");
+  aspectGroup.querySelectorAll(".aspect-pill").forEach(pill => {
+    pill.onclick = () => {
+      activeAspect = pill.dataset.aspect;
+      aspectGroup.querySelectorAll(".aspect-pill").forEach(el => el.classList.remove("active"));
+      pill.classList.add("active");
+      if (aiSearchResult && document.getElementById("ai-search-input").value.trim()) {
+        runAiSearch();
+      } else {
+        renderAll();
+      }
+    };
+  });
+
   const res = await fetch("/manifest.json");
   manifestData = await res.json();
+  for (const cat of manifestData.categories) {
+    for (const it of cat.items) {
+      if (it.path) itemByPath.set(it.path, it);
+      if (it.asset_id) itemById.set(it.asset_id, it);
+    }
+  }
+
   const s = manifestData.summary;
   const primaryCnt = s.total_primary_assets || s.total_files;
   const sidecarCnt = s.total_meta_sidecars || primaryCnt;
@@ -445,12 +689,16 @@ async function init() {
   for (const td of defs) {
     const b = document.createElement("button");
     b.className = `tab-btn ${td.id === activeTab ? "active" : ""}`;
-    b.innerHTML = `${td.name} <span class="cnt">${td.count}</span>`;
+    b.innerHTML = `${escHtml(td.name)} <span class="cnt">${td.count}</span>`;
     b.onclick = () => {
       activeTab = td.id;
       tabs.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
       b.classList.add("active");
-      renderAll();
+      if (aiSearchResult && document.getElementById("ai-search-input").value.trim()) {
+        runAiSearch();
+      } else {
+        renderAll();
+      }
     };
     tabs.appendChild(b);
   }

@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "tool": "ai_director_autopilot.py",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-12-18T10:15:20Z",
+  "status": "ok",
+  "ok": true,
+  "dry_run": false,
+  "platform": "douyin_9x16",
+  "aspect_ratio": "9:16",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "genre": "suspense",
+  "room_pack": "room_01",
+  "title": "深夜霓虹·算力暗流",
+  "subtitle": "AI 零人工选片全自动成片演练",
+  "profile_path": "/Users/sbraveyoung/Downloads/AI/video/50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_profile_01_douyin_9x16_1080p30.json",
+  "duration_sec": 12.0,
+  "shots_count": 4,
+  "elapsed_sec": 65.99,
+  "safety_audit": {
+    "verified_assets_count": 14,
+    "missing_assets_count": 0,
+    "contains_people_count": 0,
+    "contains_vocals_count": 0,
+    "zero_generative_api_calls": true,
+    "zero_code_drawn_characters": true
+  },
+  "r128_master": {
+    "tool": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/auto_episode_loudness_master_r128.py",
+    "target_lufs": -14.0,
+    "master_tp_dbtp": -1.75,
+    "profile_tp_ceiling_dbtp": -1.5,
+    "target_lra_lu": 10.0,
+    "audio_bitrate": "192k",
+    "pre_master_measured_i": "-12.90",
+    "pre_master_measured_tp": "-1.62",
+    "video_stream_copied": true
+  },
+  "qc_summary": {
+    "verdict": "PASS",
+    "pass_count": 24,
+    "warn_count": 4,
+    "fail_count": 0,
+    "failed_checks": [],
+    "loudness": {
+      "integrated_lufs": -14.0,
+      "lra_lu": 2.1,
+      "true_peak_dbtp": -2.7,
+      "mean_volume_db": -16.0,
+      "max_volume_db": -2.8
+    }
+  },
+  "nle_handoff": {
+    "jianying": {
+      "dir": "/private/tmp/rehearsal_build/douyin_9x16/nle_handoff/jianying_autopilot_douyin_9x16_room_01",
+      "draft_content": "/private/tmp/rehearsal_build/douyin_9x16/nle_handoff/jianying_autopilot_douyin_9x16_room_01/draft_content.json",
+      "draft_meta_info": "/private/tmp/rehearsal_build/douyin_9x16/nle_handoff/jianying_autopilot_douyin_9x16_room_01/draft_meta_info.json",
+      "track_counts": {
+        "video": 2,
+        "filter": 1,
+        "text": 1,
+        "audio": 3
+      },
+      "materials": {
+        "videos": 7,
+        "audios": 5,
+        "texts": 4,
+        "effects": 1,
+        "transitions": 0,
+        "audio_fades": 2
+      }
+    },
+    "fcpxml": {
+      "path": "/private/tmp/rehearsal_build/douyin_9x16/nle_handoff/autopilot_douyin_9x16_room_01.fcpxml",
+      "resources": 12,
+      "spine_clips": 4,
+      "overlay_clips": 3,
+      "titles": 4,
+      "audio_clips": 5
+    },
+    "otio": {
+      "path": "/private/tmp/rehearsal_build/douyin_9x16/nle_handoff/autopilot_douyin_9x16_room_01.otio",
+      "track_count": 6,
+      "video_tracks": 3,
+      "audio_tracks": 3
+    }
+  },
+  "cover_info": {
+    "path": "/private/tmp/rehearsal_build/douyin_9x16/platform_cover.png",
+    "width": 1080,
+    "height": 1920,
+    "shot_1_source": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a1_wide_9x16.png",
+    "cover_frame_asset": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_31_悬疑红警胶片边框_SuspenseRedAlert_9x16.png",
+    "transparent_viewport_bbox": [
+      76,
+      340,
+      928,
+      1300
+    ],
+    "title_rendered": "深夜霓虹·算力暗流",
+    "subtitle_rendered": "AI 零人工选片全自动成片演练"
+  },
+  "artifacts": {
+    "timeline_edit_json": "/private/tmp/rehearsal_build/douyin_9x16/timeline.edit.json",
+    "subtitles_ass": "/private/tmp/rehearsal_build/douyin_9x16/subtitles.ass",
+    "final_master_mp4": "/private/tmp/rehearsal_build/douyin_9x16/final_master.mp4",
+    "provenance_receipt_json": "/private/tmp/rehearsal_build/douyin_9x16/final_master.mp4.receipt.json",
+    "qc_report_json": "/private/tmp/rehearsal_build/douyin_9x16/qc_report.json",
+    "visual_contact_sheet_png": "/private/tmp/rehearsal_build/douyin_9x16/visual_contact_sheet.png",
+    "nle_handoff_dir": "/private/tmp/rehearsal_build/douyin_9x16/nle_handoff",
+    "platform_cover_png": "/private/tmp/rehearsal_build/douyin_9x16/platform_cover.png",
+    "bundle_manifest_json": "/private/tmp/rehearsal_build/douyin_9x16/bundle_manifest.json"
+  }
+}

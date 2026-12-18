@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "tool": "ai_director_autopilot.py",
+  "version": "1.0.0",
+  "generated_at_utc": "2026-12-18T10:15:51Z",
+  "status": "ok",
+  "ok": true,
+  "dry_run": false,
+  "platform": "wechat_16x9",
+  "aspect_ratio": "16:9",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "genre": "tech_explainer",
+  "room_pack": null,
+  "title": "深夜霓虹·算力暗流",
+  "subtitle": "全本地离线导演引擎 16:9 母带实测",
+  "profile_path": "/Users/sbraveyoung/Downloads/AI/video/50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/pub_profile_04_wechat_channels_16x9.json",
+  "duration_sec": 12.0,
+  "shots_count": 4,
+  "elapsed_sec": 27.48,
+  "safety_audit": {
+    "verified_assets_count": 15,
+    "missing_assets_count": 0,
+    "contains_people_count": 0,
+    "contains_vocals_count": 0,
+    "zero_generative_api_calls": true,
+    "zero_code_drawn_characters": true
+  },
+  "r128_master": {
+    "tool": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/auto_episode_loudness_master_r128.py",
+    "target_lufs": -16.0,
+    "master_tp_dbtp": -1.75,
+    "profile_tp_ceiling_dbtp": -1.5,
+    "target_lra_lu": 10.0,
+    "audio_bitrate": "192k",
+    "pre_master_measured_i": "-14.21",
+    "pre_master_measured_tp": "-1.98",
+    "video_stream_copied": true
+  },
+  "qc_summary": {
+    "verdict": "PASS",
+    "pass_count": 24,
+    "warn_count": 4,
+    "fail_count": 0,
+    "failed_checks": [],
+    "loudness": {
+      "integrated_lufs": -16.3,
+      "lra_lu": 3.3,
+      "true_peak_dbtp": -3.9,
+      "mean_volume_db": -18.4,
+      "max_volume_db": -4.0
+    }
+  },
+  "nle_handoff": {
+    "jianying": {
+      "dir": "/private/tmp/rehearsal_build/wechat_16x9/nle_handoff/jianying_autopilot_wechat_16x9_tech_explainer",
+      "draft_content": "/private/tmp/rehearsal_build/wechat_16x9/nle_handoff/jianying_autopilot_wechat_16x9_tech_explainer/draft_content.json",
+      "draft_meta_info": "/private/tmp/rehearsal_build/wechat_16x9/nle_handoff/jianying_autopilot_wechat_16x9_tech_explainer/draft_meta_info.json",
+      "track_counts": {
+        "video": 3,
+        "filter": 1,
+        "text": 1,
+        "audio": 3
+      },
+      "materials": {
+        "videos": 8,
+        "audios": 5,
+        "texts": 4,
+        "effects": 1,
+        "transitions": 0,
+        "audio_fades": 2
+      }
+    },
+    "fcpxml": {
+      "path": "/private/tmp/rehearsal_build/wechat_16x9/nle_handoff/autopilot_wechat_16x9_tech_explainer.fcpxml",
+      "resources": 13,
+      "spine_clips": 4,
+      "overlay_clips": 4,
+      "titles": 4,
+      "audio_clips": 5
+    },
+    "otio": {
+      "path": "/private/tmp/rehearsal_build/wechat_16x9/nle_handoff/autopilot_wechat_16x9_tech_explainer.otio",
+      "track_count": 7,
+      "video_tracks": 4,
+      "audio_tracks": 3
+    }
+  },
+  "cover_info": {
+    "path": "/private/tmp/rehearsal_build/wechat_16x9/platform_cover.png",
+    "width": 1920,
+    "height": 1080,
+    "shot_1_source": "08_broll_videos_动态自然空镜视频/broll_239_现代通透玻璃中庭科技总部缓推空镜_16x9_6s.mp4",
+    "cover_frame_asset": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_36_科技霓虹青赛博角标边框_TechNeonCyanCyber_16x9.png",
+    "transparent_viewport_bbox": [
+      58,
+      169,
+      1804,
+      767
+    ],
+    "title_rendered": "深夜霓虹·算力暗流",
+    "subtitle_rendered": "全本地离线导演引擎 16:9 母带实测"
+  },
+  "artifacts": {
+    "timeline_edit_json": "/private/tmp/rehearsal_build/wechat_16x9/timeline.edit.json",
+    "subtitles_ass": "/private/tmp/rehearsal_build/wechat_16x9/subtitles.ass",
+    "final_master_mp4": "/private/tmp/rehearsal_build/wechat_16x9/final_master.mp4",
+    "provenance_receipt_json": "/private/tmp/rehearsal_build/wechat_16x9/final_master.mp4.receipt.json",
+    "qc_report_json": "/private/tmp/rehearsal_build/wechat_16x9/qc_report.json",
+    "visual_contact_sheet_png": "/private/tmp/rehearsal_build/wechat_16x9/visual_contact_sheet.png",
+    "nle_handoff_dir": "/private/tmp/rehearsal_build/wechat_16x9/nle_handoff",
+    "platform_cover_png": "/private/tmp/rehearsal_build/wechat_16x9/platform_cover.png",
+    "bundle_manifest_json": "/private/tmp/rehearsal_build/wechat_16x9/bundle_manifest.json"
+  }
+}

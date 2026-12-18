@@ -21,6 +21,9 @@ import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
+import urllib.parse
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -135,6 +138,47 @@ TOOLS: list[dict[str, Any]] = [
                 "top_k": {"type": "integer", "default": 10, "minimum": 1, "maximum": 100},
                 "with_meta": {"type": "boolean", "default": False, "description": "Hydrate full .meta.json sidecar."},
             },
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "vault_neural_search",
+        "description": (
+            "Cross-lingual neural vector search (ChromaDB + multilingual MiniLM) over all "
+            "5,372 assets. Automatically uses the warm preview_hub daemon (127.0.0.1:18920 "
+            "/api/neural_search, <100ms warm) with automatic .venv/scripts/chroma_search.py "
+            "fallback. Defaults to excluding people and vocals (include_people=false, "
+            "include_vocals=false)."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "Free-text ZH/EN semantic query."},
+                "limit": {"type": "integer", "default": 10, "minimum": 1, "maximum": 100},
+                "category": {
+                    "type": "string",
+                    "description": "Optional category number/prefix CSV, e.g. '08' or '02,41'.",
+                },
+                "aspect": {
+                    "type": "string",
+                    "description": "Optional aspect ratio filter: '9:16', '16:9', '3:4', '1:1'.",
+                },
+                "asset_type": {
+                    "type": "string",
+                    "description": "Optional asset_type filter (CSV).",
+                },
+                "include_people": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Include assets with contains_people=true (default false).",
+                },
+                "include_vocals": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Include assets with contains_vocals=true (default false).",
+                },
+            },
+            "required": ["query"],
             "additionalProperties": False,
         },
     },
@@ -596,6 +640,98 @@ def _tool_search_assets(args: dict[str, Any]) -> tuple[dict[str, Any], bool]:
     return res, False
 
 
+def _tool_vault_neural_search(args: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    query = str(args.get("query") or "").strip()
+    if not query:
+        raise ValueError("'query' is required.")
+    try:
+        limit = int(args.get("limit") or 10)
+    except (TypeError, ValueError):
+        raise ValueError("'limit' must be an integer.") from None
+    if limit < 1 or limit > 100:
+        raise ValueError("'limit' must be between 1 and 100.")
+
+    category = str(args.get("category") or "").strip() or None
+    aspect = str(args.get("aspect") or "").strip() or None
+    asset_type = str(args.get("asset_type") or "").strip() or None
+    include_people = bool(args.get("include_people", False))
+    include_vocals = bool(args.get("include_vocals", False))
+
+    # 1) Prefer warm preview_hub /api/neural_search daemon (<100ms warm)
+    preview_url = os.environ.get("AI_VIDEO_VAULT_PREVIEW_URL", "http://127.0.0.1:18920").strip().rstrip("/")
+    if preview_url:
+        params: dict[str, str] = {
+            "q": query,
+            "limit": str(limit),
+            "include_people": "1" if include_people else "0",
+            "include_vocals": "1" if include_vocals else "0",
+        }
+        if category:
+            params["category"] = category
+        if aspect:
+            params["aspect"] = aspect
+        if asset_type:
+            params["asset_type"] = asset_type
+        url = f"{preview_url}/api/neural_search?{urllib.parse.urlencode(params)}"
+        req = urllib.request.Request(url, headers={"Accept": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=15.0) as resp:
+                if resp.status == 200:
+                    data = json.loads(resp.read().decode("utf-8"))
+                    if isinstance(data, dict) and data.get("ok") is True and isinstance(data.get("items"), list):
+                        data.setdefault("source", "preview_hub_daemon")
+                        return data, False
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError, ValueError):
+            pass
+
+    # 2) Seamless fallback to local .venv/bin/python -B scripts/chroma_search.py --direct
+    venv_py = REPO_ROOT / ".venv" / "bin" / "python"
+    script = REPO_ROOT / "scripts" / "chroma_search.py"
+    if not venv_py.is_file():
+        raise FileNotFoundError(
+            f"neural-search venv missing: {venv_py} "
+            "(create it with chromadb + sentence-transformers)"
+        )
+    cmd = [
+        str(venv_py),
+        "-B",
+        str(script),
+        query,
+        "--limit",
+        str(limit),
+        "--root",
+        str(REPO_ROOT),
+        "--direct",
+        "--json",
+    ]
+    if category:
+        cmd.extend(["--category", category])
+    if aspect:
+        cmd.extend(["--aspect", aspect])
+    if asset_type:
+        cmd.extend(["--asset-type", asset_type])
+    if include_people:
+        cmd.append("--include-people")
+    if include_vocals:
+        cmd.append("--include-vocals")
+
+    proc = subprocess.run(
+        cmd,
+        capture_output=True,
+        text=True,
+        timeout=180,
+        cwd=str(REPO_ROOT),
+    )
+    out_lines = [ln for ln in proc.stdout.splitlines() if ln.strip()]
+    if not out_lines:
+        raise RuntimeError(f"chroma_search.py produced no output: {proc.stderr.strip()[:400]}")
+    payload = json.loads(out_lines[-1])
+    if not isinstance(payload, dict):
+        raise RuntimeError(f"unexpected chroma_search.py payload: {out_lines[-1][:200]}")
+    payload.setdefault("ok", proc.returncode == 0)
+    return payload, not bool(payload.get("ok"))
+
+
 def _tool_get_asset_sidecar(args: dict[str, Any]) -> tuple[dict[str, Any], bool]:
     asset_id = args.get("asset_id")
     rel_path = args.get("relative_path")
@@ -884,6 +1020,7 @@ def _tool_run_director_autopilot(args: dict[str, Any]) -> tuple[dict[str, Any], 
 TOOL_HANDLERS = {
     "vault_doctor": _tool_vault_doctor,
     "search_assets": _tool_search_assets,
+    "vault_neural_search": _tool_vault_neural_search,
     "get_asset_sidecar": _tool_get_asset_sidecar,
     "validate_timeline": _tool_validate_timeline,
     "render_timeline": _tool_render_timeline,

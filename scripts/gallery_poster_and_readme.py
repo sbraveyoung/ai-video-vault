@@ -26,14 +26,14 @@ FONT_HEITI = "/System/Library/Fonts/STHeiti Medium.ttc"
 FONT_HIRAGINO = "/System/Library/Fonts/Hiragino Sans GB.ttc"
 
 CAT_DESCRIPTIONS: dict[str, str] = {
-    "01": "92 无人物自然空镜 + 32 日常实景 + 32 现代四机位套图(8套) + 16 高明度白昼实景 + 22 小红书原生3:4实景 + 80 RGBA 透明UI + 8 V1",
-    "02": "80 60s 长配乐(WAV+MP3) + 160 循环 BGM(WAV+MP3) + 50 卡点鼓组 + 60 片头尾标识 + 70 环境底噪 + 300 音效 SFX + 4 VO",
+    "01": "92 无人物自然空镜 + 32 日常实景 + 32 现代四机位套图(8套) + 16 高明度白昼实景 + 32 小红书原生3:4实景 + 80 RGBA 透明UI + 8 V1",
+    "02": "80 60s 长配乐(WAV+MP3) + 160 循环 BGM(WAV+MP3) + 36 ACE-Step v1 3.5B 纯器乐(18曲 WAV+MP3) + 50 卡点鼓组 + 60 片头尾标识 + 70 环境底噪 + 300 音效 SFX + 4 VO",
     "03": "80 滤色光效 + 60 LumaMatte 亮度遮罩 60fps H.264 转场（含实测 `visual_cut_peak_sec`）",
     "04": "130 支 60fps 雪/雨/樱花/光束/粒子/火焰特效 MP4 + 40 支免抠 `yuva420p` 透明 WebM",
     "05": "105 套完整 glTF 2.0 `.glb` + `.obj`/`.mtl` + 高清 `_preview.png`（内置 360° 交互预览）",
     "06": "130 款 `33×33×33` `.cube` 电影感与 LOG 还原 3D LUT（全量通过 `ffmpeg lut3d`）+ 10 份实战手册",
-    "07": "36 支 9:16 & 16:9 全链路组装示范成片样片（含 48kHz 立体声混音与画质基准）",
-    "08": "244 支动态自然/延时/都市/实景 B-Roll 空镜视频（含 9:16、16:9 与原生 3:4 立体声底噪，零人物零人声）",
+    "07": "36 支 9:16 & 16:9 组装示范样片 + 2 支 Autopilot 旗舰实拍演练母带（`demo_37`/`demo_38`，含 48kHz R128 混音）",
+    "08": "244 支自然/延时/都市/实景/原生 3:4 立体声 B-Roll + 8 支 Apple Silicon MPS MiniMax H3 实产 B-Roll（零人物零人声）",
     "09": "64 支 6s 无缝周期循环抽象/水墨/赛博/星云动态背景视频",
     "10": "46 张胶片颗粒/纸纹/金属质感底纹 + 24 张分屏/水墨揭幕亮度遮罩 PNG",
     "11": "36 支倒计时/字幕条/频谱/HUD 栏目包装 MP4 + 16 支原生透明 WebM",
@@ -168,13 +168,13 @@ def build_overview_poster(manifest: dict[str, Any]) -> None:
         for vp in pick("08_broll_videos_动态自然空镜视频", "*.mp4", [128]):
             fr = _extract_frame(vp, td / "vf_broll.jpg")
             if fr:
-                tiles.append((Image.open(fr).convert("RGB"), f"08 动态B-Roll(232) · {vp.stem.split('_')[2][:8]}"))
+                tiles.append((Image.open(fr).convert("RGB"), f"08 动态B-Roll(252) · {vp.stem.split('_')[2][:8]}"))
         # 9. 20 calibration chart
         for p in pick("20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库", "cal_*.png", [1]):
             tiles.append((Image.open(p).convert("RGB"), f"20 色彩基准 · {p.stem.split('_')[2][:9]}"))
         # 10. 21 cover template RGBA
         for p in pick("21_cover_and_thumbnail_templates_高点击率封面模板与安全区", "cover_*.png", [0]):
-            tiles.append((overlay_tile(p), f"21 封面安全区(70) · {p.stem.split('_')[2][:8]}"))
+            tiles.append((overlay_tile(p), f"21 封面安全区(86) · {p.stem.split('_')[2][:8]}"))
         # 11. 23 foreground bokeh RGBA
         for p in pick("23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层", "fg_*.png", [2]):
             tiles.append((overlay_tile(p), f"23 前景虚化(80) · {p.stem.split('_')[2][:8]}"))
@@ -242,23 +242,64 @@ def update_readme(manifest: dict[str, Any]) -> None:
         rows.append(f"| `{dname}/` | **{cnt}** | {desc} |")
     table = "\n".join(rows)
 
-    md = f"""# AI短剧 · 抖音短视频 · 微信视频号 50大类全品类 AI 原生创作素材资产库
+    md = f"""# AI Video Vault — 50 大类全品类 AI 原生视频创作资产库
 
 > 严格零代码画人、默认无人物/无人声安全门禁、100% 确定性校验通过：**{s['total_categories']} 个连续类目（`01_`–`50_` 零空缺）· {s['total_primary_assets']:,} 项主资产 + {s['total_meta_sidecars']:,} 份 1:1 `.meta.json` 侧车（总计 {s['total_files_with_sidecars']:,} 文件 · {s['total_size_human']}）**。
 > 全面适配 **AI 自动剪辑 Agent（Antigravity / Claude Code / Codex / Cursor）/ 剪映（CapCut）/ Premiere Pro / Final Cut Pro / DaVinci Resolve / After Effects / Blender / ComfyUI (Mac MPS) / OBS / Seedance / Veo / MiniMax H3 / LTX-2.5**。
+
+- GitHub 开源仓库：
+  https://github.com/sbraveyoung/ai-video-vault
+- GitHub Releases (`v1.1.0`) 40 个二进制媒体分片：
+  https://github.com/sbraveyoung/ai-video-vault/releases/tag/v1.1.0
+- 本地交互媒体、AI 语义检索栏与侧车浏览器（`preview_hub/server.py`，支持 HTTP 206 Range、3D 拖拽、`.meta.json` 弹窗、`/api/search` 极速混合检索与 `/api/neural_search` ChromaDB 热守护）：
+  http://127.0.0.1:18920/
+
+![50 大类资产总览](./preview_hub/overview.png)
+
+## Quick Start for Humans & AI Agents / 30 秒极速上手
+
+本 Git 仓库为**轻量化代码 + 侧车 + 语义索引架构**（`< 45 MB` 即可克隆全部代码、引擎、配方、文档与 `{s['total_meta_sidecars']:,}` 份 `.meta.json` 语义侧车）；重体积二进制媒体（视频/音频/PNG/3D/LUT）拆分为 **40 个确定性 SHA-256 校验分片**托管于 GitHub Releases `v1.1.0`，按需拉取：
+
+```bash
+# 1) 克隆轻量主仓（约 40 MB，含全部 5,428 份 .meta.json、索引、MCP Server 与剪辑引擎）
+git clone https://github.com/sbraveyoung/ai-video-vault.git
+cd ai-video-vault
+
+# 2) 按需从 GitHub Releases v1.1.0 拉取并 SHA-256 校验二进制媒体分片
+python3 scripts/fetch_media_shards.py --list
+python3 scripts/fetch_media_shards.py --category 27 --pull          # 单类目快速试用
+python3 scripts/fetch_media_shards.py --category 01,02,03,08 --pull # 按场景批量拉取
+python3 scripts/fetch_media_shards.py --category all --pull         # 全量 40 分片（~7.7 GB）
+
+# 3) 环境自检与语义检索
+python3 scripts/vault_doctor.py
+python3 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --query "雨夜霓虹" --aspect 9:16 --top-k 5
+```
+
+## 3 Integration Pathways / 三大接入路径
+
+1. **MCP Protocol & Modular Skills（AI Agent 首选）**：
+   - 零第三方依赖 JSON-RPC 2.0 stdio 服务：`mcp_server/ai_video_vault_mcp.py`（配置示例 `mcp_server/mcp_config_example.json`），暴露 **10 Tools**（`vault_doctor`、`search_assets`、`vault_neural_search`、`get_asset_sidecar`、`validate_timeline`、`render_timeline`、`compile_voice_timeline`、`export_nle_project`、`run_prepublish_qc`、`run_director_autopilot`）与 **3 Resources**（`vault://manual/agents`、`vault://manual/spec`、`vault://index/router`）。
+   - 6 套模块化风格技能包与一键全局部署：`skills/*/SKILL.md` + `scripts/install_global_integration.py`（18 条全局技能软链、4 份 MCP 客户端配置与 `127.0.0.1:18920` 常驻 `LaunchAgent`）。
+2. **CLI Engine, Dual Semantic Search & Director Autopilot（Python 流水线）**：
+   - **双路语义检索**：`26_/ai_asset_retriever.py`（精确词项 + 238 词簇 + 128 维 SVD `ai_semantic_index.npz`，`<50ms`）与本仓独立 `.venv` 维护的 `.chroma/` ChromaDB + 多语言 MiniLM 跨语言神经索引（`scripts/chroma_search.py` 经 `18920` `/api/neural_search` 热守护 `<100ms` 响应）。
+   - **一键导演成片**：`26_/ai_director_autopilot.py` 面向 `douyin_9x16` / `xiaohongshu_3x4` / `wechat_16x9` / `bilibili_16x9` 全本地生成 5 产物套件（时间轴与字幕、R128 成片与 `.receipt.json` 溯源凭证、50_ 深度视觉防遮挡 QC 报告、多 NLE 工程、平台封面与清单）。
+3. **Multi-NLE Handoff & Local Preview Hub（专业剪辑师与团队）**：
+   - `26_/ai_nle_project_exporter.py` 与 `16_/tools/auto_jianying_draft_builder.py --from-edit-json` 无损导出剪映草稿（`draft_content.json`）、FCPXML 1.10 与 OpenTimelineIO `.otio` 工程；`preview_hub/server.py` 提供本地 206 Range 音视频预览、3D `.glb` 交互旋转与 `.meta.json` 侧车透视。
+
+## Flagship Showcase Rehearsal / 旗舰全自动离线出片演练
+
+- 完整演练报告与一键复现命令：[`examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md`](./examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md)
+- 四幕分镜脚本：[`examples/showcase_rehearsal_v1/script_brief.md`](./examples/showcase_rehearsal_v1/script_brief.md)
+- 演练双平台成片样片（`07_showcase_demo_成片样片/`）：`demo_37_autopilot_rehearsal_9x16_midnight_neon.mp4`（抖音 9:16，`-14.0 LUFS`，26 PASS / 0 FAIL）与 `demo_38_autopilot_rehearsal_16x9_midnight_neon.mp4`（微信视频号/B站 16:9，`-16.3 LUFS`，26 PASS / 0 FAIL），对应轻量时间轴、字幕、QC 报告、溯源凭证（`.receipt.json`）及剪映/FCPXML/OTIO 工程全部随 Git 仓直接检出。
 
 ## AI Agent 与工程入口文档
 
 - 总控手册：[`AGENTS.md`](./AGENTS.md)
 - Claude Code 桥接：[`CLAUDE.md`](./CLAUDE.md)
 - 引擎接入与合成规范：[`AI_EDITOR_INTEGRATION_SPEC.md`](./AI_EDITOR_INTEGRATION_SPEC.md)
-- 开源许可协议：[`LICENSE`](./LICENSE) · 媒体分片清单：`media_shards_manifest.json`（配合 `scripts/fetch_media_shards.py` 按需拉取）
-- 全库检索与语义索引：`ai_catalog_index.jsonl`（{s['total_primary_assets']:,} 行）、`ai_tag_router.json` 与 128 维离线语义矩阵 `ai_semantic_index.npz`
-- 本地零依赖 MCP Server（9 Tools + 3 Resources，含 `run_director_autopilot`）：`mcp_server/ai_video_vault_mcp.py`（配置示例 `mcp_server/mcp_config_example.json`）
-- 6 套模块化风格技能包与全局一键集成：`skills/*/SKILL.md` + `scripts/install_global_integration.py`（18 条全局技能软链、4 份 MCP 客户端配置与 `127.0.0.1:18920` 常驻 `LaunchAgent`）
-- 环境自检工具：`scripts/vault_doctor.py`（动态解析 `$AI_VIDEO_VAULT_ROOT`）
-- 本地交互媒体与侧车浏览器（`preview_hub/server.py`，支持 HTTP 206 Range、3D 拖拽与 `.meta.json` 弹窗）：
-  http://127.0.0.1:18920/
+- 开源许可协议：[`LICENSE`](./LICENSE) · 媒体分片清单：`media_shards_manifest.json`
+- 全库检索与双语义索引：`ai_catalog_index.jsonl`（{s['total_primary_assets']:,} 行）、`ai_tag_router.json`、128 维离线 SVD 矩阵 `ai_semantic_index.npz` 与 `.chroma/` 神经向量索引
 
 ## 50 大分类资产全景总表（`01_`–`50_`）
 
@@ -266,11 +307,10 @@ def update_readme(manifest: dict[str, Any]) -> None:
 | :--- | ---: | :--- |
 {table}
 
-## 主流剪辑与 AI 全自动流水线极速上手
+## 离线工作室、着色器与全链路回归
 
-- **混合语义检索 → 音频优先编排 → 声明式渲染 → 溯源凭证与视觉巡检**：通过 `26_/ai_asset_retriever.py`（融合精确词项 + 双语同义词图谱 + `ai_semantic_index.npz` 128 维 SVD 向量，支持 `--room-pack`、`--aspect 3:4`、`--exclude-tag`、`--luma-min/--luma-max/--match-luma`、`--color-temp`）筛选素材；用 `26_/voice_to_timeline_compiler.py` 将口播音频/字幕/剧本与 `36_` 卷积混响 IR 编译为 `.edit.json`；调用 `26_/ai_timeline_renderer.py` 直出广播级成片并生成 `<out>.receipt.json` 溯源凭证；使用 `50_/ai_visual_frame_inspector.py` 与 `50_/ai_prepublish_qc_gate.py --visual-inspect` 执行防遮挡/防过曝画质巡检，并用 `47_/run_ai_editor_regression.py` 做全链路回归。
-- **无损多 NLE 工程导出（剪映 / FCPX / DaVinci / Premiere / OTIO）**：`26_/ai_nle_project_exporter.py` 与 `16_/tools/auto_jianying_draft_builder.py --from-edit-json` 支持将任意 `.edit.json` 一键导出为剪映草稿（`draft_content.json`）、FCPXML 1.10 与 OpenTimelineIO `.otio` 工程；`16_` 另附 46 XML、36 AE JSX、54 Fusion 宏与 46 Mac MPS ComfyUI JSON。
-- **离线工作室、着色器与开源分发**：`17_` 160 套零 CDN 离线 HTML5/WebGL 工作室在浏览器实时调参导出 WebM/PNG/WAV/SRT；`25_` 100 个 GLSL ES 3.00 着色器与 68 个 macOS FFmpeg 脚本开箱即跑；全库 `.meta.json` 侧车已精简归一并标注 `license_tier` 与 `avoid_tags`。
+- **离线工作室与着色器**：`17_` 160 套零 CDN 离线 HTML5/WebGL 工作室在浏览器实时调参导出 WebM/PNG/WAV/SRT；`25_` 100 个 GLSL ES 3.00 着色器与 68 个 macOS FFmpeg 脚本开箱即跑；全库 `.meta.json` 侧车已精简归一并标注 `license_tier` 与 `avoid_tags`。
+- **14 项确定性回归与质检**：运行 `47_/run_ai_editor_regression.py --quick`、`50_/ai_prepublish_qc_gate.py --deep --visual-inspect`、`scripts/verify_assets.py` 与 `mcp_server/test_mcp_stdio.py` 验证全链路端到端健康度。
 """
     (ROOT / "README.md").write_text(md, encoding="utf-8")
     print(f"[OK] Updated README.md ({len(md)} chars, {len(rows)} categories)")

@@ -27,6 +27,9 @@ dist/
 build/
 shards_out/
 
+# Derived neural vector index (regenerable via scripts/build_chroma_index.py)
+.chroma/
+
 # Heavy binary media (distributed via scripts/fetch_media_shards.py & media_shards_manifest.json)
 # Keeps the Git repository compact (< 60 MB: code, engines, recipes, docs, 5,240+ .meta.json & indexes).
 *.mp4
@@ -51,5 +54,6 @@ shards_out/
 *.tar.gz
 *.zip
 
-# Keep lightweight visual hub overview image tracked in Git
+# Keep lightweight visual hub overview image & example proof receipts tracked in Git
 !preview_hub/overview.png
+!examples/**/*.receipt.json

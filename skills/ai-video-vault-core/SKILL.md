@@ -1,33 +1,36 @@
 ---
 name: ai-video-vault-core
-description: Core operating protocol for the 50-category AI Video Vault (01_-50_, 5,240+ assets, 1:1 .meta.json sidecars) over MCP stdio tools. Use as the entry skill for any AI video retrieval, compositing, timeline rendering, or QC workflow.
+description: Core operating protocol for the 50-category AI Video Vault (01_-50_, 5,372 assets, 1:1 .meta.json sidecars) over 10 MCP stdio tools (including warm ChromaDB neural search & director autopilot). Use as the entry skill for any AI video retrieval, compositing, timeline rendering, or QC workflow.
 ---
 
 # AI Video Vault Core Protocol / 50 大类 AI 视频素材库核心总控规范
 
 ## 1. Ironclad Guardrails / 四条硬性红线
 
-1. **Zero Binary Reads / 禁止扫盘与读二进制**：Never `glob` thousands of media files into context and never read binary media (`.mp4`, `.webm`, `.png`, `.jpg`, `.wav`, `.mp3`, `.glb`). Always query via MCP `search_assets` (`< 50ms`) and inspect metadata via `get_asset_sidecar`.
-2. **Default Safety Filters / 默认零人物零人声**：Always keep `no_people: true` and `no_vocals: true` in `search_assets` unless the user explicitly overrides them.
+1. **Zero Binary Reads / 禁止扫盘与读二进制**：Never `glob` thousands of media files into context and never read binary media (`.mp4`, `.webm`, `.png`, `.jpg`, `.wav`, `.mp3`, `.glb`). Always query via MCP `search_assets` (`< 50ms` hybrid) or `vault_neural_search` (`< 100ms` warm ChromaDB cross-lingual neural search via `18920` `/api/neural_search`, with `.venv` fallback isolated from ComfyUI `.venv`) and inspect metadata via `get_asset_sidecar`.
+2. **Default Safety Filters / 默认零人物零人声**：Always keep `no_people: true` and `no_vocals: true` in `search_assets` (and `include_people: false` / `include_vocals: false` in `vault_neural_search`) unless the user explicitly overrides them.
 3. **Zero Code-Drawn Characters (`video-character-guard`) / 严禁代码绘制人物或卡通角色**：Never draw human figures, faces, silhouettes, animals, mascots, or cartoon characters via PIL, SVG, Canvas, HTML/CSS, Three.js primitives, Manim, or Remotion. Use image/video generation models for characters and keep this vault + FFmpeg strictly for non-human B-Roll, props, optical VFX, data graphics, subtitles, and mastering.
 4. **Sidecar-First Dispatch / 先读侧车再合成**：Never guess compositing mode, peak alignment, or safe margins from filenames. Hydrate `<asset>.meta.json` (`compositing.mode`, `measured_tech`, `transparent_viewport_bbox`, `slot_bboxes_px`) before building any timeline.
 
 ---
 
-## 2. Standard 6-Step MCP Production Loop / 标准六步闭环
+## 2. Standard 6-Step MCP Production Loop (10 Tools + 3 Resources) / 标准六步闭环
 
-1. **Preflight Health Check**: Call `vault_doctor` (`{}`) and optionally read `vault://index/router` (50 category aliases and counts) or `vault://manual/spec`.
-2. **Fast Multi-Dimensional Search**: Call `search_assets` with `category`, `aspect`, `query`, `mood`, `scene`, `compositing_mode`, `has_alpha`, `min_dur`/`max_dur`, `bpm`, `color_temp`, `luma_min`/`luma_max`, `exclude_tags`, and `with_meta: true`.
+1. **Preflight Health Check**: Call `vault_doctor` (`{}`, verifies FFmpeg, 50 categories, and dual-venv `.venv` + `.chroma/` neural index separation from ComfyUI `.venv`) and optionally read `vault://index/router` or `vault://manual/spec`.
+2. **Fast Hybrid or Cross-Lingual Neural Search**:
+   - Call `search_assets` (`< 50ms` hybrid SVD + 238 clusters) with `category`, `aspect`, `query`, `mood`, `scene`, `compositing_mode`, `has_alpha`, `min_dur`/`max_dur`, `bpm`, `color_temp`, `luma_min`/`luma_max`, `exclude_tags`, and `with_meta: true`.
+   - Call `vault_neural_search` (ChromaDB + multilingual MiniLM, `< 100ms` warm via `18920` `/api/neural_search`, auto-fallback to vault `.venv`) for fuzzy ZH/EN cross-lingual matching with optional `category`, `aspect`, `asset_type`, `include_people` (`false`), `include_vocals` (`false`).
 3. **Sidecar Inspection**: Call `get_asset_sidecar` (`asset_id` or `relative_path`) to verify `compositing.mode`, `visual_cut_peak_sec`, `sync_peak_sec`, `recommended_gain_db`, `recommended_intensity`, and bbox safe zones.
-4. **Timeline Authoring or Voice Compilation**:
-   - Build a `timeline_edit_schema.json` v1.0 `.edit.json` (or adapt `26_/recipes/recipe_01..120.edit.json`), OR
-   - Call `compile_voice_timeline` when starting from external voiceover audio + script.
+4. **Timeline Authoring, Voice Compilation, or Turnkey Autopilot**:
+   - Build a `timeline_edit_schema.json` v1.0 `.edit.json` (or adapt `26_/recipes/recipe_01..124.edit.json`), OR
+   - Call `compile_voice_timeline` when starting from external voiceover audio + script, OR
+   - Call `run_director_autopilot` for a turnkey 5-artifact offline platform bundle (`douyin_9x16`, `xiaohongshu_3x4`, `wechat_16x9`, `bilibili_16x9`).
 5. **Pre-Render Validation & Broadcast Render**:
    - Call `validate_timeline` first (verifies every asset on disk, audits `contains_people`/`contains_vocals`, runs `dry_run=True` FFmpeg graph check).
    - Call `render_timeline` (`emit_receipt: true`, `inspect_frames: true`, `out_path` under `/tmp/` or target delivery folder; never write renders inside `01_`–`50_`).
-6. **Pre-Publish QC & NLE Handoff**:
+6. **Pre-Publish QC, NLE Handoff & 14-Check Regression**:
    - Call `run_prepublish_qc` against a `50_/pub_profile_*.json` (`deep: true`, `visual_inspect: true`).
-   - Optionally call `export_nle_project` (`fmt: "all"`) for Jianying, FCPXML 1.10, and `.otio`.
+   - Optionally call `export_nle_project` (`fmt: "all"`) for Jianying, FCPXML 1.10, and `.otio`; verify end-to-end health with `47_/run_ai_editor_regression.py --quick` (14 checks).
 
 ```json
 // Example MCP tool calls (JSON arguments)
@@ -40,10 +43,15 @@ description: Core operating protocol for the 50-category AI Video Vault (01_-50_
   "no_people": true, "no_vocals": true, "top_k": 5, "with_meta": true
 }}
 
-// 3) Inspect exact sidecar by asset_id
+// 3) Cross-lingual ChromaDB neural search (warm via 18920 /api/neural_search)
+{"name": "vault_neural_search", "arguments": {
+  "query": "雨夜霓虹", "aspect": "9:16", "limit": 5
+}}
+
+// 4) Inspect exact sidecar by asset_id
 {"name": "get_asset_sidecar", "arguments": {"asset_id": "08_broll_01"}}
 
-// 4) Validate before rendering
+// 5) Validate before rendering
 {"name": "validate_timeline", "arguments": {
   "timeline_path": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/recipes/recipe_01.edit.json"
 }}

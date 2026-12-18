@@ -306,6 +306,50 @@ def check_vault_structure(root: Path, strict: bool) -> list[dict[str, Any]]:
             "ai_semantic_index.npz not built yet (optional dense/hybrid semantic index)",
         ))
 
+    chroma_dir = root / ".chroma"
+    neural_venv_py = root / ".venv" / "bin" / "python"
+    sqlite_file = chroma_dir / "chroma.sqlite3"
+    chroma_files = (
+        [p for p in chroma_dir.rglob("*") if p.is_file() and p.stat().st_size > 0]
+        if chroma_dir.is_dir()
+        else []
+    )
+    chroma_bytes = sum(p.stat().st_size for p in chroma_files)
+    venv_ok = neural_venv_py.is_file()
+    index_ok = (sqlite_file.is_file() and sqlite_file.stat().st_size > 0) or (len(chroma_files) > 0 and chroma_bytes > 0)
+    dual_venv_note = "dual-venv: .venv (ChromaDB/MiniLM) isolated from ComfyUI .venv (core/MPS)"
+    if venv_ok and index_ok:
+        sqlite_bytes = sqlite_file.stat().st_size if sqlite_file.is_file() else 0
+        checks.append(make_check(
+            "chroma_neural_index",
+            "PASS",
+            f".venv + .chroma/ ready ({len(chroma_files)} files, {chroma_bytes:,} bytes, sqlite={sqlite_bytes:,} bytes; {dual_venv_note})",
+            {
+                "venv_python": str(neural_venv_py),
+                "chroma_dir": str(chroma_dir),
+                "file_count": len(chroma_files),
+                "total_bytes": chroma_bytes,
+                "sqlite_bytes": sqlite_bytes,
+                "dual_venv_separation": dual_venv_note,
+            },
+        ))
+    else:
+        missing_bits = []
+        if not venv_ok:
+            missing_bits.append(".venv/bin/python missing")
+        if not index_ok:
+            missing_bits.append(".chroma/ index missing or empty (run .venv/bin/python -B scripts/build_chroma_index.py)")
+        checks.append(make_check(
+            "chroma_neural_index",
+            "WARN",
+            f"Optional ChromaDB neural index unavailable: {'; '.join(missing_bits)} ({dual_venv_note})",
+            {
+                "venv_present": venv_ok,
+                "chroma_present": index_ok,
+                "dual_venv_separation": dual_venv_note,
+            },
+        ))
+
     mcp_file = root / "mcp_server" / "ai_video_vault_mcp.py"
     if mcp_file.is_file():
         checks.append(make_check("mcp_server", "PASS", f"mcp_server/ai_video_vault_mcp.py present ({mcp_file.stat().st_size:,} bytes)"))

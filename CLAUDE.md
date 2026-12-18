@@ -1,12 +1,13 @@
 # CLAUDE.md — AI 视频素材库极速桥接
 
 > **FIRST**: 进入本仓立即阅读根手册 [`AGENTS.md`](./AGENTS.md)（引擎底层与 6 大架构细则见 [`AI_EDITOR_INTEGRATION_SPEC.md`](./AI_EDITOR_INTEGRATION_SPEC.md)）。
-> **Scale**: **50 个连续类目**（`01_`–`50_`，零空缺）· **5,372** 项主资产（`01_`=282，`08_`=244，`12_`=117，`16_`=201，`21_`=86，`26_`=186，`38_`=56，`50_`=61）· **5,372** 份精简 `.meta.json` 侧车（总计 **10,744** 文件，**7.41 GB**，含 12 套同场景四机位套图 + 59 项原生 `3:4` 资产）。
+> **Scale**: **50 个连续类目**（`01_`–`50_`，零空缺）· **5,428** 项主资产（`01_`=292，`02_`=760，`07_`=38，`08_`=252，`12_`=117，`16_`=201，`21_`=86，`26_`=186，`38_`=56，`50_`=61）· **5,428** 份精简 `.meta.json` 侧车（总计 **10,856** 文件，**7.68 GB**，含 12 套同场景四机位套图 + 72 项原生 `3:4` 资产）。
+> **GitHub**: https://github.com/sbraveyoung/ai-video-vault · **Flagship Rehearsal**: [`examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md`](./examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md)
 
 ## 1. 优先通过 MCP 与模块化 Skills 接入
 
 - **本地零依赖 MCP Server**（`mcp_server/ai_video_vault_mcp.py`，配置参考 `mcp_server/mcp_config_example.json`）：
-  - **9 Tools**: `vault_doctor`、`search_assets`、`get_asset_sidecar`、`validate_timeline`、`render_timeline`、`compile_voice_timeline`、`export_nle_project`、`run_prepublish_qc`、`run_director_autopilot`
+  - **10 Tools**: `vault_doctor`、`search_assets`、`vault_neural_search`（ChromaDB + 多语言 MiniLM 跨语言神经检索，默认过滤人物/人声，优先复用 `18920` `/api/neural_search` 热守护 `<100ms` 并自动回退 `.venv`）、`get_asset_sidecar`、`validate_timeline`、`render_timeline`、`compile_voice_timeline`、`export_nle_project`、`run_prepublish_qc`、`run_director_autopilot`
   - **3 Resources**: `vault://manual/agents`、`vault://manual/spec`、`vault://index/router`
 - **全局集成与常驻服务**（`scripts/install_global_integration.py` 支持 `--apply` / `--verify` / `--json`）：
   - **18 条全局技能软链**：将 `skills/*/SKILL.md` 6 套技能统一软链至 `~/.agents/skills`、`~/.gemini/skills`、`~/.claude/skills`。
@@ -15,16 +16,19 @@
 - **一键导演成片与 Apple Silicon MPS 预审生产器**：
   - `26_/ai_director_autopilot.py`（及 MCP `run_director_autopilot`）面向 `douyin_9x16` / `xiaohongshu_3x4` / `wechat_16x9` / `bilibili_16x9` 全本地生成 5 产物套件（`timeline.edit.json`+`subtitles.ass`、R128 `final_master.mp4`+凭证、`qc_report.json`+联系表、`nle_handoff/` 剪映/FCPXML/OTIO、`platform_cover.png` 与 `bundle_manifest.json`）。
   - `16_/tools/comfyui_mps_h3_acestep_vault_producer.py` 面向 Apple Silicon MPS MiniMax H3 + ACE-Step v1 3.5B，默认只读 `--dry-run --validate-against-8188` 校验 20 项工作流与统一内存预算，实际提交 `/prompt` 严格锁定在 `--execute-approved` 门禁后。
-- **跨机便携路径**：所有核心工具自动识别 `$AI_VIDEO_VAULT_ROOT` 与 `PATH`/`/opt/homebrew/bin` 下的 `ffmpeg`/`ffprobe`/`node`；新机先运行 `scripts/vault_doctor.py`，若仅拉取轻量 Git 仓可用 `scripts/fetch_media_shards.py` 按 `media_shards_manifest.json` 增量拉取媒体分片。
+- **跨机便携路径与开源媒体分片**：所有核心工具自动识别 `$AI_VIDEO_VAULT_ROOT` 与 `PATH`/`/opt/homebrew/bin` 下的 `ffmpeg`/`ffprobe`/`node`；新机先运行 `scripts/vault_doctor.py`，轻仓克隆后执行 `python3 scripts/fetch_media_shards.py --category all --pull`（或 `--category 01,08,27 --pull`）从 GitHub Releases `v1.1.0` 按 SHA-256 校验拉取 40 个二进制媒体分片。
+- **离线全链路成片演练**：[`examples/showcase_rehearsal_v1/`](./examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md) 收录 `douyin_9x16` + `wechat_16x9` 双平台 Autopilot 完整时间轴、字幕、QC 报告、溯源凭证与剪映/FCPXML/OTIO 工程，对应成片 `07_/demo_37` 与 `demo_38`。
 
 ## 2. 本机已验证运行时
 
-- **Python Venv** (PIL/NumPy/SciPy/PyTorch): `/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python`
+- **双 Python Venv 隔离边界**：
+  - **核心 / MPS Venv** (PIL/NumPy/SciPy/PyTorch): `/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python`
+  - **神经检索 Venv** (ChromaDB + sentence-transformers MiniLM): `/Users/sbraveyoung/Downloads/AI/video/.venv/bin/python`（供 `scripts/build_chroma_index.py`、`scripts/chroma_search.py` 与 `preview_hub` 热子进程使用，严禁污染 ComfyUI `.venv`）
 - **FFmpeg / FFprobe**: `/opt/homebrew/bin/ffmpeg` (**9.0.1**) · `/opt/homebrew/bin/ffprobe` · **Node.js**: `/opt/homebrew/bin/node`
   - 若宿主 FFmpeg 无 `libass`，`26_.../ai_renderer_audio_subs.py` 自动回退至 Pillow 抗锯齿 RGBA PNG 字幕叠加。
   - 双遍响度母带优先调用 `16_.../tools/auto_episode_loudness_master_r128.py`（`-14 LUFS`，视频 `-c:v copy`）。
 - **中文字体**: `/System/Library/Fonts/STHeiti Medium.ttc` · `/System/Library/Fonts/Hiragino Sans GB.ttc` · `/System/Library/Fonts/Supplemental/Songti.ttc`
-- **常驻预览服务** (`com.sbraveyoung.ai-video-vault.preview` LaunchAgent → `preview_hub/server.py`, HTTP 206 Range + 3D `.glb` + `.meta.json` 弹窗):
+- **常驻预览与热神经检索服务** (`com.sbraveyoung.ai-video-vault.preview` LaunchAgent → `preview_hub/server.py`, HTTP 206 Range + 3D `.glb` + `.meta.json` 弹窗 + `/api/search` + `/api/neural_search` 持久化 `.venv` 热子进程):
   http://127.0.0.1:18920/
 
 ## 3. 高频 CLI 命令速查
@@ -61,8 +65,9 @@ $PY -B "$ENG/ai_nle_project_exporter.py" "$ENG/recipes/recipe_01.edit.json" \
 $PY -B "$ROOT/16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/auto_jianying_draft_builder.py" \
   --from-edit-json "$ENG/recipes/recipe_01.edit.json" --out-dir /tmp/jy_draft
 
-# 4) 回归套件 + 视觉防遮挡巡检 + 发片前质检 + MCP 协议自测
+# 4) 14 项回归套件（含 ChromaDB 神经检索冒烟）+ 视觉防遮挡巡检 + 发片前质检 + MCP 10 工具自测
 $PY -B "$ROOT/47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件/run_ai_editor_regression.py" --quick
+"$ROOT/.venv/bin/python" -B "$ROOT/scripts/chroma_search.py" "雨夜霓虹" --aspect 9:16 --top-k 5 --json
 $PY -B "$ROOT/50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/ai_visual_frame_inspector.py" \
   "$ENG/renders/ai_cut_01.mp4" --contact-sheet-out /tmp/qc_sheet.png
 $PY -B "$ROOT/50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库/ai_prepublish_qc_gate.py" \

@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "recipe_id": "autopilot_wechat_16x9_tech_explainer",
+  "title_zh": "深夜霓虹·算力暗流",
+  "title_en": "AI Director Autopilot (wechat_16x9, tech_explainer)",
+  "genre": "tech_explainer_16x9",
+  "description_zh": "由 ai_director_autopilot.py 全本地自动编排（平台 wechat_16x9，题材 tech_explainer，零外部生成模型调用）。",
+  "description_en": "Turnkey offline autopilot bundle (wechat_16x9, tech_explainer, zero generative API calls).",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect_ratio": "16:9"
+  },
+  "video_master": {
+    "crf": 18,
+    "preset": "medium",
+    "fade_in": 0.22,
+    "fade_out": 0.3
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "path": "08_broll_videos_动态自然空镜视频/broll_239_现代通透玻璃中庭科技总部缓推空镜_16x9_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "auto",
+        "path": "03_transitions_视频转场/trans_24_霓虹激光网格扫描_LaserGridScan_1080p60.mp4",
+        "micro_xfade": 0.0,
+        "opacity": 0.72,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "s02",
+      "path": "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_33_赛博纯白未来实验室走廊_16x9.png",
+      "duration": 3.0,
+      "ken_burns": "pan_right",
+      "zoom_amount": 0.09,
+      "transition_out": {
+        "type": "auto",
+        "path": "03_transitions_视频转场/trans_44_霓虹线框扫描推进擦除_NeonWireframeScan_16x9_60fps.mp4",
+        "micro_xfade": 0.0,
+        "opacity": 0.72,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "s03",
+      "path": "08_broll_videos_动态自然空镜视频/broll_214_未来实验室白昼转赛博警戒暗夜延时_16x9_6s.mp4",
+      "duration": 3.0,
+      "transition_out": {
+        "type": "auto",
+        "path": "03_transitions_视频转场/trans_76_全息数据流横向扫描_HoloDataStreamScan_16x9_60fps.mp4",
+        "micro_xfade": 0.0,
+        "opacity": 0.72,
+        "use_audio": false
+      }
+    },
+    {
+      "id": "s04",
+      "path": "08_broll_videos_动态自然空镜视频/broll_115_双屏对比自然林海赛博都市_16x9_6s.mp4",
+      "duration": 3.0
+    }
+  ],
+  "audio": {
+    "bgm": {
+      "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_07_财经深度科普人声槽混音_FinanceExplainerVoiceBed_60s.wav",
+      "gain_db": 0.0,
+      "loop": true,
+      "fade_in": 0.3,
+      "fade_out": 0.55
+    },
+    "master": {
+      "target_lufs": -16.0,
+      "true_peak_db": -1.8,
+      "lra": 10.0
+    },
+    "ambience": {
+      "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav",
+      "gain_db": -26.0,
+      "loop": true,
+      "fade_in": 0.25,
+      "fade_out": 0.45
+    },
+    "sfx": [
+      {
+        "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_69_机械键盘疾速敲击簇_MechanicalKeyboardRapidTyping.wav",
+        "at": "cut:1",
+        "align_peak": true,
+        "gain_db": -18.0
+      },
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_189_轻盈弹窗滑入提示_UIPopupSlideIn.wav",
+        "at": "cut:2",
+        "align_peak": true,
+        "gain_db": -18.0
+      },
+      {
+        "path": "02_audio_音频素材/sfx_高频音效/sfx_278_老式相机机械快门_CameraShutterClick.wav",
+        "at": "cut:3",
+        "align_peak": true,
+        "gain_db": -18.0
+      }
+    ]
+  },
+  "subtitles": {
+    "path": "/private/tmp/rehearsal_build/wechat_16x9/subtitles.ass",
+    "lines": [
+      {
+        "start": 0.3,
+        "end": 2.75,
+        "style": "Main",
+        "text": "凌晨两点，算力警报悄然拉响"
+      },
+      {
+        "start": 3.3,
+        "end": 5.75,
+        "style": "Sub",
+        "text": "摩天落地窗外，霓虹暗流涌动"
+      },
+      {
+        "start": 6.3,
+        "end": 8.75,
+        "style": "Sub",
+        "text": "四机位无缝切换，锁定核心异常"
+      },
+      {
+        "start": 9.3,
+        "end": 11.75,
+        "style": "Main",
+        "text": "深夜霓虹·算力暗流，真相浮现"
+      }
+    ]
+  },
+  "autopilot_metadata": {
+    "platform": "wechat_16x9",
+    "genre": "tech_explainer",
+    "room_pack": null,
+    "subtitle_source_preset": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_04_视频号极简知识黑底白字卡片_16x9.ass",
+    "zero_generative_api_calls": true,
+    "zero_code_drawn_characters": true
+  },
+  "global_lut": {
+    "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_111_科幻实验室纯净青蓝调_SciFiLabCleanCyan.cube",
+    "intensity": 0.35,
+    "stage": "pre_overlays"
+  },
+  "overlays": [
+    {
+      "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_01_霓虹青蓝递增柱状图_RisingBarChart_16x9_5s.webm",
+      "mode": "alpha_over",
+      "start": 3.35,
+      "end": 7.55,
+      "x": 972,
+      "y": 200,
+      "width": 704,
+      "height": 344,
+      "scale_mode": "contain",
+      "opacity": 0.9,
+      "loop": false
+    }
+  ]
+}

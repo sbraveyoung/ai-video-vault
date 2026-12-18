@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "02_ace_ace_04_dark_hybrid_orchestral_pulse_60s",
+  "file_name": "ace_04_dark_hybrid_orchestral_pulse_60s.wav",
+  "relative_path": "02_audio_音频素材/acestep_v1_3.5b_instrumentals/ace_04_dark_hybrid_orchestral_pulse_60s.wav",
+  "category": "02_audio_音频素材",
+  "subcategory": "acestep_v1_3.5b_instrumentals",
+  "asset_type": "audio_bgm",
+  "license_tier": "CC0-1.0-Procedural",
+  "summary_zh": "暗黑混合管弦脉冲节奏推进纯配乐（60s 剪辑版，-16 LUFS 48kHz 立体声）",
+  "summary_en": "Zero-vocal ACE-Step 3.5B 60s pure instrumental: dark hybrid orchestral pulse with analog synth bass (112 BPM). (60s cutdown, -16 LUFS, 48kHz stereo WAV).",
+  "ai_director_notes_zh": "ACE-Step v1 3.5B 纯器乐无人声底轨（112 BPM），已两遍响度标准化至 -16 LUFS，口播时压至 -22 dB 即可。",
+  "when_to_use_zh": "短剧、科普口播及小红书视频纯器乐情绪铺底。",
+  "avoid_when_zh": "严禁与高能量人声同电平硬叠造成频段掩蔽。",
+  "avoid_tags": ["avoid_masking_voiceover"],
+  "narrative_role": "music_bed",
+  "mood_tags": ["高燃紧张", "商战权谋", "纯器乐无人声"],
+  "scene_tags": ["短剧反转", "混合管弦", "配乐底轨"],
+  "genre_fit": ["short_drama_9x16", "douyin_short", "wechat_mid_16x9", "xiaohongshu_3x4"],
+  "contains_people": false,
+  "contains_vocals": false,
+  "compositing": {
+    "mode": "audio_bus",
+    "has_alpha": false,
+    "loopable": false,
+    "recommended_gain_db": -22.0,
+    "ffmpeg_snippet": "/opt/homebrew/bin/ffmpeg -i video.mp4 -i '02_audio_音频素材/acestep_v1_3.5b_instrumentals/ace_04_dark_hybrid_orchestral_pulse_60s.wav' -filter_complex \"[1:a]volume=-22dB[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]\" -map 0:v -map '[a]' -c:v copy out.mp4"
+  },
+  "measured_tech": {
+    "file_size_bytes": 11502318,
+    "duration_sec": 60.0,
+    "sample_rate": 48000,
+    "channels": 2,
+    "audio_codec": "pcm_s16le",
+    "target_lufs": -16.0,
+    "bpm": 112
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0",
+  "rendered_at_utc": "2026-12-18T10:14:58Z",
+  "recipe_id": "autopilot_douyin_9x16_room_01",
+  "timeline_sha256": "f7bffd70b3ab62338d79e647bb19f7995ea408063af14abb53670237d71f45cd",
+  "output_path": "/private/tmp/rehearsal_build/douyin_9x16/final_master.mp4",
+  "output_sha256": "665b86aa5af5d53626535f229eb7e06963cad1b1685ea6db86317069b1c15cb7",
+  "output_size_bytes": 9206573,
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "duration_sec": 12.0,
+  "cut_points_sec": [
+    3.0,
+    6.0,
+    9.0
+  ],
+  "assets_used": [
+    {
+      "role_in_edit": "shot",
+      "asset_id": "cat01_room_01_a1",
+      "relative_path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a1_wide_9x16.png",
+      "sha256_head64k": "6c00d578b9dbec7fcc59428a2bff66dc15d82162c9b8b203e43f9cd86ffa7f62",
+      "source_model": "gemini-nano-banana-3",
+      "license_tier": "AI-Generated-NanoBanana3",
+      "compositing_mode": "direct_track",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        0.0,
+        3.0
+      ]
+    },
+    {
+      "role_in_edit": "shot",
+      "asset_id": "cat01_room_01_a2",
+      "relative_path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a2_ots_focus_9x16.png",
+      "sha256_head64k": "e8c528060728c7d69eb896cbe3023a8c07969eb5ff72f85aa18adfeeac817cb2",
+      "source_model": "gemini-nano-banana-3",
+      "license_tier": "AI-Generated-NanoBanana3",
+      "compositing_mode": "direct_track",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        3.0,
+        6.0
+      ]
+    },
+    {
+      "role_in_edit": "shot",
+      "asset_id": "cat01_room_01_a3",
+      "relative_path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a3_reverse_door_9x16.png",
+      "sha256_head64k": "d06e9ee4e0053c226ad614663dc46b0dfcf7312cc53f036ad3d0ada8196b2995",
+      "source_model": "gemini-nano-banana-3",
+      "license_tier": "AI-Generated-NanoBanana3",
+      "compositing_mode": "direct_track",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        6.0,
+        9.0
+      ]
+    },
+    {
+      "role_in_edit": "shot",
+      "asset_id": "cat01_room_01_a4",
+      "relative_path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a4_detail_corner_9x16.png",
+      "sha256_head64k": "817bd0f95680067f69155729bfa21ce43c1ff46f1011a0a337446626c59f6f76",
+      "source_model": "gemini-nano-banana-3",
+      "license_tier": "AI-Generated-NanoBanana3",
+      "compositing_mode": "direct_track",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        9.0,
+        12.0
+      ]
+    },
+    {
+      "role_in_edit": "global_lut",
+      "asset_id": "cat06_lut_03_thrillercoldnoir_cube_9a66",
+      "relative_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_03_悬疑冷调高反差_ThrillerColdNoir.cube",
+      "sha256_head64k": "1c6f0a387a6a0e04de2c20b5ea3ed19bab92de905c35ca6ba3745e806392171f",
+      "source_model": null,
+      "license_tier": "CC0-1.0-Procedural",
+      "compositing_mode": "lut3d_grade",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        0.0,
+        12.0
+      ]
+    },
+    {
+      "role_in_edit": "transition_overlay",
+      "asset_id": "cat03_trans_127",
+      "relative_path": "03_transitions_视频转场/trans_127_霓虹赛博故障RGB爆闪_NeonCyberGlitchRGBBurst_9x16.mp4",
+      "sha256_head64k": "8bece9771c1396247a0f1557d1356308f8f22a88e5474d2289d8276e74797cb7",
+      "source_model": null,
+      "license_tier": "CC0-1.0-Procedural",
+      "compositing_mode": "screen_blend",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        2.5,
+        3.6
+      ]
+    },
+    {
+      "role_in_edit": "transition_overlay",
+      "asset_id": "cat03_trans_121",
+      "relative_path": "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+      "sha256_head64k": "8d9246d14afa83f1de74484d9c33bb6821f3db10cf5e71b45e212a2ed3b65008",
+      "source_model": null,
+      "license_tier": "CC0-1.0-Procedural",
+      "compositing_mode": "screen_blend",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        5.4,
+        6.7
+      ]
+    },
+    {
+      "role_in_edit": "transition_overlay",
+      "asset_id": "trans_52_mp4",
+      "relative_path": "03_transitions_视频转场/trans_52_高能分形闪电劈落闪白_LightningBoltFlash_9x16_60fps.mp4",
+      "sha256_head64k": "92f5dc576b0ea039e3c2d28a473d537962b3ef37fd3aa0445636295a96a1cd0f",
+      "source_model": null,
+      "license_tier": "CC0-1.0-Procedural",
+      "compositing_mode": "screen_blend",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        8.533,
+        9.533
+      ]
+    },
+    {
+      "role_in_edit": "subtitle",
+      "asset_id": null,
+      "relative_path": "/private/tmp/rehearsal_build/douyin_9x16/subtitles.ass",
+      "sha256_head64k": "61ed92e8c281e9ad1c48922448161e5b197b1735763a90d7d78f694f707b9150",
+      "source_model": null,
+      "license_tier": "external_user_asset",
+      "compositing_mode": "subtitle_burn_in",
+      "contains_people": null,
+      "contains_vocals": null,
+      "timeline_window_sec": [
+        0.3,
+        11.75
+      ]
+    },
+    {
+      "role_in_edit": "audio_bgm",
+      "asset_id": "cat28_mix_02_courtroomtensionvoicebed_60s_mp3_c1a7",
+      "relative_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_02_法庭庭审悬疑人声槽混音_CourtroomTensionVoiceBed_60s.mp3",
+      "sha256_head64k": "2051843a7f092157b0f8283de63bf6ce8c6e68a0a56b15e3293998135781ebe4",
+      "source_model": null,
+      "license_tier": "CC0-1.0-Procedural",
+      "compositing_mode": "audio_bed_voice_pocket",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        0.0,
+        12.0
+      ]
+    },
+    {
+      "role_in_edit": "audio_ambience",
+      "asset_id": "cat36_scape_07_rainy_night_bedroom",
+      "relative_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+      "sha256_head64k": "9d4e87e2d4d8c91fa0077697fd053564bfff2dcbf66a997acb5d08f75b6aa6d9",
+      "source_model": null,
+      "license_tier": "CC0-1.0-Procedural",
+      "compositing_mode": "audio_bus",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        0.0,
+        12.0
+      ]
+    },
+    {
+      "role_in_edit": "audio_sfx",
+      "asset_id": "02_sting_23",
+      "relative_path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_23_心跳骤停反抽重击_ReverseSuckImpact_3s.wav",
+      "sha256_head64k": "ac6abf2cffb23b33e459b521ae9e47ce40634d8204aa5067f1253e12fa472f23",
+      "source_model": null,
+      "license_tier": "CC0-1.0-Procedural",
+      "compositing_mode": "audio_bus",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        2.26,
+        5.26
+      ]
+    },
+    {
+      "role_in_edit": "audio_sfx",
+      "asset_id": "02_sfx_35",
+      "relative_path": "02_audio_音频素材/sfx_高频音效/sfx_35_低音下潜震动冲击_SubDropImpact.wav",
+      "sha256_head64k": "e46973b2c7a1d09db2b5a3b588ee0689e6e23f2086f343910d161e8d12231736",
+      "source_model": null,
+      "license_tier": "CC0-1.0-Procedural",
+      "compositing_mode": "audio_bus",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        5.855,
+        7.855
+      ]
+    },
+    {
+      "role_in_edit": "audio_sfx",
+      "asset_id": "02_sfx_85",
+      "relative_path": "02_audio_音频素材/sfx_高频音效/sfx_85_深邃低音轰鸣冲击_DeepBassBoom.wav",
+      "sha256_head64k": "eb228520712913b62da3ff52cd7ca3eee6798481f9b41e9d70eb58abcb7db884",
+      "source_model": null,
+      "license_tier": "CC0-1.0-Procedural",
+      "compositing_mode": "audio_bus",
+      "contains_people": false,
+      "contains_vocals": false,
+      "timeline_window_sec": [
+        8.75,
+        10.95
+      ]
+    }
+  ],
+  "ffmpeg_cmd": [
+    "/opt/homebrew/bin/ffmpeg",
+    "-y",
+    "-hide_banner",
+    "-loglevel",
+    "error",
+    "-i",
+    "/Users/sbraveyoung/Downloads/AI/video/01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a1_wide_9x16.png",
+    "-i",
+    "/Users/sbraveyoung/Downloads/AI/video/01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a2_ots_focus_9x16.png",
+    "-i",
+    "/Users/sbraveyoung/Downloads/AI/video/01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a3_reverse_door_9x16.png",
+    "-i",
+    "/Users/sbraveyoung/Downloads/AI/video/01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a4_detail_corner_9x16.png",
+    "-i",
+    "/Users/sbraveyoung/Downloads/AI/video/03_transitions_视频转场/trans_127_霓虹赛博故障RGB爆闪_NeonCyberGlitchRGBBurst_9x16.mp4",
+    "-i",
+    "/Users/sbraveyoung/Downloads/AI/video/03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+    "-i",
+    "/Users/sbraveyoung/Downloads/AI/video/03_transitions_视频转场/trans_52_高能分形闪电劈落闪白_LightningBoltFlash_9x16_60fps.mp4",
+    "-loop",
+    "1",
+    "-framerate",
+    "30",
+    "-i",
+    "/var/folders/0f/l9kx3k_163jfj9kkf0tw0kl80000gn/T/ai_edit_sub_fcvepjn7/sub_000.png",
+    "-loop",
+    "1",
+    "-framerate",
+    "30",
+    "-i",
+    "/var/folders/0f/l9kx3k_163jfj9kkf0tw0kl80000gn/T/ai_edit_sub_fcvepjn7/sub_001.png",
+    "-loop",
+    "1",
+    "-framerate",
+    "30",
+    "-i",
+    "/var/folders/0f/l9kx3k_163jfj9kkf0tw0kl80000gn/T/ai_edit_sub_fcvepjn7/sub_002.png",
+    "-loop",
+    "1",
+    "-framerate",
+    "30",
+    "-i",
+    "/var/folders/0f/l9kx3k_163jfj9kkf0tw0kl80000gn/T/ai_edit_sub_fcvepjn7/sub_003.png",
+    "-stream_loop",
+    "-1",
+    "-i",
+    "/Users/sbraveyoung/Downloads/AI/video/28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_02_法庭庭审悬疑人声槽混音_CourtroomTensionVoiceBed_60s.mp3",
+    "-stream_loop",
+    "-1",
+    "-i",
+    "/Users/sbraveyoung/Downloads/AI/video/36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+    "-i",
+    "/Users/sbraveyoung/Downloads/AI/video/02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_23_心跳骤停反抽重击_ReverseSuckImpact_3s.wav",
+    "-i",
+    "/Users/sbraveyoung/Downloads/AI/video/02_audio_音频素材/sfx_高频音效/sfx_35_低音下潜震动冲击_SubDropImpact.wav",
+    "-i",
+    "/Users/sbraveyoung/Downloads/AI/video/02_audio_音频素材/sfx_高频音效/sfx_85_深邃低音轰鸣冲击_DeepBassBoom.wav",
+    "-filter_complex",
+    "[0:v]scale=1458:2592:force_original_aspect_ratio=increase,crop=1458:2592,zoompan=z='min(1.0900,1.0+0.0900*on/89)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=90:s=1080x1920:fps=30,setsar=1,trim=0:3.0000,setpts=PTS-STARTPTS,format=yuv420p,settb=1/30[sh_0];\n[1:v]scale=1458:2592:force_original_aspect_ratio=increase,crop=1458:2592,zoompan=z='1.0900':x='(iw-iw/zoom)*on/89':y='ih/2-(ih/zoom/2)':d=90:s=1080x1920:fps=30,setsar=1,trim=0:3.0000,setpts=PTS-STARTPTS,format=yuv420p,settb=1/30[sh_1];\n[2:v]scale=1458:2592:force_original_aspect_ratio=increase,crop=1458:2592,zoompan=z='max(1.0,1.0900-0.0900*on/89)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=90:s=1080x1920:fps=30,setsar=1,trim=0:3.0000,setpts=PTS-STARTPTS,format=yuv420p,settb=1/30[sh_2];\n[3:v]scale=1458:2592:force_original_aspect_ratio=increase,crop=1458:2592,zoompan=z='1.0900':x='(iw-iw/zoom)*(1-on/89)':y='ih/2-(ih/zoom/2)':d=90:s=1080x1920:fps=30,setsar=1,trim=0:3.0000,setpts=PTS-STARTPTS,format=yuv420p,settb=1/30[sh_3];\n[sh_0][sh_1]concat=n=2:v=1:a=0,fps=30,settb=1/30[st_1];\n[st_1][sh_2]concat=n=2:v=1:a=0,fps=30,settb=1/30[st_2];\n[st_2][sh_3]concat=n=2:v=1:a=0,fps=30,settb=1/30[st_3];\n[st_3]format=gbrp,split=2[glut_a][glut_pre];\n[glut_pre]lut3d=file='/Users/sbraveyoung/Downloads/AI/video/06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_03_悬疑冷调高反差_ThrillerColdNoir.cube'[glut_b];\n[glut_a][glut_b]blend=all_expr='A*0.5500+B*0.4500',format=yuv420p[v_glut];\n[4:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,trim=0:1.1000,setpts=PTS-STARTPTS+2.5000/TB,setsar=1,format=gbrp,lutrgb=r='val*0.7200':g='val*0.7200':b='val*0.7200'[ovr_0];\ncolor=c=black:s=1080x1920:r=30:d=12.0000,format=gbrp[ovbg_0];\n[ovbg_0][ovr_0]overlay=x=0:y=0:eof_action=pass,format=gbrp[ovc_0];\n[v_glut]format=gbrp[brgb_0];\n[brgb_0][ovc_0]blend=all_mode=screen:enable='between(t,2.5000,3.6000)':shortest=1,format=yuv420p[v_ov_0];\n[5:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,trim=0:1.3000,setpts=PTS-STARTPTS+5.4000/TB,setsar=1,format=gbrp,lutrgb=r='val*0.7200':g='val*0.7200':b='val*0.7200'[ovr_1];\ncolor=c=black:s=1080x1920:r=30:d=12.0000,format=gbrp[ovbg_1];\n[ovbg_1][ovr_1]overlay=x=0:y=0:eof_action=pass,format=gbrp[ovc_1];\n[v_ov_0]format=gbrp[brgb_1];\n[brgb_1][ovc_1]blend=all_mode=screen:enable='between(t,5.4000,6.7000)':shortest=1,format=yuv420p[v_ov_1];\n[6:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,trim=0:1.0000,setpts=PTS-STARTPTS+8.5330/TB,setsar=1,format=gbrp,lutrgb=r='val*0.7200':g='val*0.7200':b='val*0.7200'[ovr_2];\ncolor=c=black:s=1080x1920:r=30:d=12.0000,format=gbrp[ovbg_2];\n[ovbg_2][ovr_2]overlay=x=0:y=0:eof_action=pass,format=gbrp[ovc_2];\n[v_ov_1]format=gbrp[brgb_2];\n[brgb_2][ovc_2]blend=all_mode=screen:enable='between(t,8.5330,9.5330)':shortest=1,format=yuv420p[v_ov_2];\n[v_ov_2][7:v]overlay=0:0:enable='between(t,0.3000,2.7500)':shortest=1,format=yuv420p[v_sub_0];\n[v_sub_0][8:v]overlay=0:0:enable='between(t,3.3000,5.7500)':shortest=1,format=yuv420p[v_sub_1];\n[v_sub_1][9:v]overlay=0:0:enable='between(t,6.3000,8.7500)':shortest=1,format=yuv420p[v_sub_2];\n[v_sub_2][10:v]overlay=0:0:enable='between(t,9.3000,11.7500)':shortest=1,format=yuv420p[v_sub_3];\n[v_sub_3]trim=0:12.0000,setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.220,fade=t=out:st=11.700:d=0.300,format=yuv420p[v_out];\nanullsrc=channel_layout=stereo:sample_rate=48000,atrim=0:12.0000,asetpts=PTS-STARTPTS[a_clock];\n[11:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:12.0000,asetpts=PTS-STARTPTS,volume=0.00dB,afade=t=in:st=0:d=0.300,afade=t=out:st=11.450:d=0.550[a_bgm];\n[12:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:12.0000,asetpts=PTS-STARTPTS,volume=-26.00dB,afade=t=in:st=0:d=0.250,afade=t=out:st=11.550:d=0.450[a_amb];\n[13:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:9.7400,asetpts=PTS-STARTPTS,volume=-18.00dB,adelay=2260|2260[a_sfx_0];\n[14:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:6.1450,asetpts=PTS-STARTPTS,volume=-18.00dB,adelay=5855|5855[a_sfx_1];\n[15:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,atrim=0:3.2500,asetpts=PTS-STARTPTS,volume=-18.00dB,adelay=8750|8750[a_sfx_2];\n[a_clock][a_bgm][a_amb][a_sfx_0][a_sfx_1][a_sfx_2]amix=inputs=6:duration=first:normalize=0:dropout_transition=0,loudnorm=I=-14.0:TP=-1.8:LRA=10.0,alimiter=limit=0.7762:attack=5:release=50:level=false,atrim=0:12.0000,asetpts=PTS-STARTPTS[a_out]",
+    "-map",
+    "[v_out]",
+    "-map",
+    "[a_out]",
+    "-c:v",
+    "libx264",
+    "-profile:v",
+    "high",
+    "-level:v",
+    "4.1",
+    "-pix_fmt",
+    "yuv420p",
+    "-crf",
+    "18",
+    "-preset",
+    "medium",
+    "-colorspace",
+    "bt709",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-color_range",
+    "tv",
+    "-r",
+    "30",
+    "-c:a",
+    "aac",
+    "-ar",
+    "48000",
+    "-ac",
+    "2",
+    "-b:a",
+    "192k",
+    "-movflags",
+    "+faststart",
+    "-t",
+    "12.0000",
+    "/private/tmp/rehearsal_build/douyin_9x16/final_master.mp4"
+  ],
+  "r128_master": {
+    "tool": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools/auto_episode_loudness_master_r128.py",
+    "target_lufs": -14.0,
+    "master_tp_dbtp": -1.75,
+    "profile_tp_ceiling_dbtp": -1.5,
+    "target_lra_lu": 10.0,
+    "audio_bitrate": "192k",
+    "pre_master_measured_i": "-12.90",
+    "pre_master_measured_tp": "-1.62",
+    "video_stream_copied": true
+  }
+}

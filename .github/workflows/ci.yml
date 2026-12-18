@@ -1,0 +1,256 @@
+name: Lightweight Vault CI
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-lightweight-repo:
+    name: Syntax, Sidecars, Showcase, Git Hygiene & MCP Protocol
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile all Python scripts
+        run: |
+          python -B - <<'PY'
+          import pathlib, py_compile
+
+          roots = [
+              "scripts",
+              "mcp_server",
+              "preview_hub",
+              "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化/tools",
+              "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库",
+              "47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件",
+              "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+          ]
+          py_files = []
+          for r in roots:
+              p = pathlib.Path(r)
+              assert p.is_dir(), f"Missing directory: {r}"
+              py_files.extend(sorted(p.rglob("*.py")))
+          assert py_files, "No Python files found"
+          for f in py_files:
+              py_compile.compile(str(f), doraise=True)
+          print(f"[PASS] py_compile succeeded for {len(py_files)} Python files")
+          PY
+
+      - name: Validate catalog index, router, shard manifest & 5,428 sidecars
+        run: |
+          python -B - <<'PY'
+          import json, pathlib, re
+
+          root = pathlib.Path(".")
+          cat_re = re.compile(r"^\d{2}_")
+          hex64 = re.compile(r"^[0-9a-f]{64}$")
+
+          # 1. ai_catalog_index.jsonl
+          catalog_ids = set()
+          catalog_paths = set()
+          with (root / "ai_catalog_index.jsonl").open("r", encoding="utf-8") as fh:
+              for idx, line in enumerate(fh, 1):
+                  rec = json.loads(line)
+                  aid = rec.get("asset_id")
+                  rel = rec.get("relative_path")
+                  assert aid and isinstance(aid, str), f"Line {idx}: missing asset_id"
+                  assert rel and isinstance(rel, str), f"Line {idx}: missing relative_path"
+                  assert aid not in catalog_ids, f"Duplicate asset_id in catalog: {aid}"
+                  catalog_ids.add(aid)
+                  catalog_paths.add(rel)
+          assert len(catalog_ids) == 5428, f"Expected 5428 catalog records, got {len(catalog_ids)}"
+
+          # 2. ai_tag_router.json
+          router = json.loads((root / "ai_tag_router.json").read_text(encoding="utf-8"))
+          assert router.get("total_assets") == 5428, f"Bad router total_assets: {router.get('total_assets')}"
+          fc = router.get("folder_counts") or {}
+          assert len(fc) == 50, f"Expected 50 categories in router, got {len(fc)}"
+          assert sum(fc.values()) == 5428, f"Router folder_counts sum mismatch: {sum(fc.values())}"
+
+          # 3. media_shards_manifest.json
+          manifest = json.loads((root / "media_shards_manifest.json").read_text(encoding="utf-8"))
+          shards = manifest.get("shards") or []
+          assert len(shards) == 50, f"Expected 50 shard entries, got {len(shards)}"
+          media_shards = [s for s in shards if s.get("files")]
+          assert len(media_shards) == 40, f"Expected 40 media shards, got {len(media_shards)}"
+          cap_bytes = int(1.95 * 1024**3)
+          for s in media_shards:
+              cnum = s["category_num"]
+              url = s.get("download_url") or ""
+              assert url.startswith("https://github.com/sbraveyoung/ai-video-vault/releases/download/"), f"Bad URL for {cnum}: {url}"
+              assert url.endswith(f"/cat_{cnum}_media.tar.gz"), f"Bad tarball filename in URL for {cnum}: {url}"
+              sha = s.get("tarball_sha256") or ""
+              assert hex64.match(sha), f"Invalid tarball_sha256 for {cnum}: {sha}"
+              tb = int(s.get("tarball_bytes") or 0)
+              assert 0 < tb < cap_bytes, f"Invalid tarball_bytes for {cnum}: {tb}"
+
+          # 4. All 5,428 .meta.json sidecars across 01_..50_
+          cat_dirs = sorted(d for d in root.iterdir() if d.is_dir() and cat_re.match(d.name))
+          assert len(cat_dirs) == 50, f"Expected 50 category dirs, got {len(cat_dirs)}"
+          sidecar_ids = set()
+          sidecar_count = 0
+          required_keys = {"asset_id", "category", "asset_type", "compositing", "license_tier"}
+          for cd in cat_dirs:
+              for mp in sorted(cd.rglob("*.meta.json")):
+                  data = json.loads(mp.read_text(encoding="utf-8"))
+                  missing = required_keys - set(data.keys())
+                  assert not missing, f"{mp}: missing keys {missing}"
+                  aid = data["asset_id"]
+                  assert aid not in sidecar_ids, f"Duplicate asset_id in sidecars: {aid} ({mp})"
+                  sidecar_ids.add(aid)
+                  sidecar_count += 1
+          assert sidecar_count == 5428, f"Expected 5428 sidecars, got {sidecar_count}"
+          assert sidecar_ids == catalog_ids, "Sidecar asset_ids do not match ai_catalog_index.jsonl"
+          print(f"[PASS] Catalog (5428), router (50 cats), manifest (40 media shards), and sidecars ({sidecar_count}) all valid")
+          PY
+
+      - name: Verify examples/showcase_rehearsal_v1 artifacts
+        run: |
+          python -B - <<'PY'
+          import json, pathlib, xml.etree.ElementTree as ET
+
+          base = pathlib.Path("examples/showcase_rehearsal_v1")
+          assert base.is_dir(), "Missing examples/showcase_rehearsal_v1"
+          for md_name in ("REHEARSAL_REPORT.md", "script_brief.md"):
+              md_p = base / md_name
+              assert md_p.is_file() and md_p.stat().st_size > 200, f"Missing/empty {md_p}"
+
+          targets = [
+              ("douyin_9x16", "autopilot_douyin_9x16_room_01"),
+              ("wechat_16x9", "autopilot_wechat_16x9_tech_explainer"),
+          ]
+          checked = 0
+          for plat, slug in targets:
+              pdir = base / plat
+              for jname in ("bundle_manifest.json", "final_master.mp4.receipt.json", "qc_report.json", "timeline.edit.json"):
+                  jp = pdir / jname
+                  assert jp.is_file(), f"Missing {jp}"
+                  json.loads(jp.read_text(encoding="utf-8"))
+                  checked += 1
+              ass_p = pdir / "subtitles.ass"
+              ass_txt = ass_p.read_text(encoding="utf-8")
+              assert "[Script Info]" in ass_txt and "[Events]" in ass_txt, f"Invalid ASS: {ass_p}"
+              checked += 1
+              nle = pdir / "nle_handoff"
+              ET.parse(nle / f"{slug}.fcpxml")
+              checked += 1
+              json.loads((nle / f"{slug}.otio").read_text(encoding="utf-8"))
+              checked += 1
+              jy = nle / f"jianying_{slug}"
+              for jf in ("draft_content.json", "draft_meta_info.json"):
+                  json.loads((jy / jf).read_text(encoding="utf-8"))
+                  checked += 1
+          print(f"[PASS] Verified {checked} showcase rehearsal files + 2 Markdown reports")
+          PY
+
+      - name: Verify zero heavy binary media tracked in Git
+        run: |
+          python -B - <<'PY'
+          import pathlib, subprocess
+
+          banned_exts = {
+              ".mp4", ".webm", ".mov", ".mkv",
+              ".wav", ".mp3", ".flac", ".ogg",
+              ".jpg", ".jpeg", ".webp",
+              ".glb", ".gltf", ".obj", ".mtl", ".cube",
+              ".ttf", ".otf", ".tar.gz", ".zip", ".pyc", ".pyo",
+          }
+          banned_prefixes = (".chroma/", ".venv/", "__pycache__/")
+          allowed_pngs = {"preview_hub/overview.png"}
+
+          out = subprocess.check_output(["git", "ls-files", "-z"])
+          files = [f.decode("utf-8") for f in out.split(b"\0") if f]
+          violations = []
+          for rel in files:
+              low = rel.lower()
+              if any(rel.startswith(pref) or f"/{pref}" in rel for pref in banned_prefixes):
+                  violations.append(rel)
+                  continue
+              if low.endswith(".tar.gz"):
+                  violations.append(rel)
+                  continue
+              ext = pathlib.Path(low).suffix
+              if ext in banned_exts:
+                  violations.append(rel)
+              elif ext == ".png" and rel not in allowed_pngs:
+                  violations.append(rel)
+          assert not violations, f"Heavy/banned files tracked in Git ({len(violations)}): {violations[:20]}"
+          print(f"[PASS] Git hygiene clean: {len(files)} tracked files, 0 banned binaries")
+          PY
+
+      - name: Verify MCP stdio server protocol (10 tools & 3 resources)
+        run: |
+          python -B - <<'PY'
+          import json, os, subprocess, sys
+
+          env = dict(os.environ)
+          env["AI_VIDEO_VAULT_ROOT"] = os.getcwd()
+          proc = subprocess.Popen(
+              [sys.executable, "-B", "mcp_server/ai_video_vault_mcp.py"],
+              stdin=subprocess.PIPE,
+              stdout=subprocess.PIPE,
+              stderr=subprocess.PIPE,
+              env=env,
+          )
+          assert proc.stdin and proc.stdout and proc.stderr
+
+          def rpc(req_id, method, params=None):
+              msg = {"jsonrpc": "2.0", "id": req_id, "method": method}
+              if params is not None:
+                  msg["params"] = params
+              proc.stdin.write((json.dumps(msg) + "\n").encode("utf-8"))
+              proc.stdin.flush()
+              line = proc.stdout.readline()
+              assert line, "MCP server closed stdout unexpectedly"
+              resp = json.loads(line.decode("utf-8"))
+              assert resp.get("id") == req_id and "result" in resp, f"Bad RPC response: {resp}"
+              return resp["result"]
+
+          try:
+              init_res = rpc(1, "initialize", {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "ci", "version": "1.0"}})
+              assert init_res["serverInfo"]["name"] == "ai-video-vault-mcp"
+
+              proc.stdin.write((json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}) + "\n").encode("utf-8"))
+              proc.stdin.flush()
+
+              ping_res = rpc(2, "ping")
+              assert isinstance(ping_res, dict)
+
+              tools_res = rpc(3, "tools/list")
+              tool_names = {t["name"] for t in tools_res.get("tools", [])}
+              expected_tools = {
+                  "vault_doctor", "search_assets", "vault_neural_search",
+                  "get_asset_sidecar", "validate_timeline", "render_timeline",
+                  "compile_voice_timeline", "export_nle_project",
+                  "run_prepublish_qc", "run_director_autopilot",
+              }
+              assert tool_names == expected_tools, f"Tool mismatch: {tool_names ^ expected_tools}"
+
+              res_list = rpc(4, "resources/list")
+              res_uris = {r["uri"] for r in res_list.get("resources", [])}
+              expected_uris = {"vault://manual/agents", "vault://manual/spec", "vault://index/router"}
+              assert res_uris == expected_uris, f"Resource mismatch: {res_uris ^ expected_uris}"
+
+              read_res = rpc(5, "resources/read", {"uri": "vault://index/router"})
+              contents = read_res.get("contents") or []
+              assert len(contents) == 1
+              router = json.loads(contents[0]["text"])
+              assert router.get("total_assets") == 5428 and len(router.get("folder_counts") or {}) == 50
+          finally:
+              proc.stdin.close()
+              rc = proc.wait(timeout=10)
+              stderr_txt = proc.stderr.read().decode("utf-8", errors="replace")
+          assert rc == 0, f"MCP server exited with {rc}: {stderr_txt}"
+          print("[PASS] MCP stdio protocol verified: 10 tools, 3 resources, router=5428")
+          PY
