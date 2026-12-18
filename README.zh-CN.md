@@ -1,33 +1,50 @@
 # AI Video Vault — 50 大类全品类 AI 原生视频创作资产库
 
-[English](./README.md) | **简体中文** | [官方网站](https://sbraveyoung.github.io/ai-video-vault/)
+[English](./README.md) | **简体中文** | [官方网站与在线 AI 检索](https://sbraveyoung.github.io/ai-video-vault/)
 
 > 严格零代码画人、默认无人物/无人声安全门禁、100% 确定性校验通过：**50 个连续类目（`01_`–`50_` 零空缺）· 5,428 项主资产 + 5,428 份 1:1 `.meta.json` 侧车（总计 10,856 文件 · 7.68 GB）**。
 > 全面适配 **AI 自动剪辑 Agent（Antigravity / Claude Code / Codex / Cursor）/ 剪映（CapCut）/ Premiere Pro / Final Cut Pro / DaVinci Resolve / After Effects / Blender / ComfyUI (Apple Silicon MPS) / OBS / Seedance / Veo / MiniMax H3 / LTX-2.5**。
 
-- 官方网站（GitHub Pages）：
+- 官方网站与浏览器本地 5,428 资产 AI 语义检索（GitHub Pages）：
   https://sbraveyoung.github.io/ai-video-vault/
 - GitHub 开源仓库：
   https://github.com/sbraveyoung/ai-video-vault
-- GitHub Releases (`v1.1.0`) 40 个二进制媒体分片：
+- GitHub Releases `v1.2.0`（`85.8 MiB` 轻量入门包与 1080p 宣传片）：
+  https://github.com/sbraveyoung/ai-video-vault/releases/tag/v1.2.0
+- GitHub Releases `v1.1.0`（40 个 SHA-256 校验全量二进制媒体分片）：
   https://github.com/sbraveyoung/ai-video-vault/releases/tag/v1.1.0
+
+![AI Video Vault 15s Workflow Demo](./docs/assets/demo_preview.gif)
 
 ![50 大类资产总览](./preview_hub/overview.png)
 
-## 30 秒极速上手
+## 零部署体验浏览器本地 AI 语义检索
 
-本 Git 仓库采用**轻量化代码 + 侧车 + 语义索引架构**（`< 45 MB` 即可克隆全部代码、引擎、配方、文档与 `5,428` 份 `.meta.json` 语义侧车）；重体积二进制媒体（视频/音频/PNG/3D/LUT）拆分为 **40 个确定性 SHA-256 校验分片**托管于 GitHub Releases `v1.1.0`，按需拉取：
+无需克隆仓库、无需后端与 API Key，打开官网即可在浏览器本地毫秒级检索全部 **5,428 项资产**：
+
+- 在线交互资产浏览器与 AI 语义搜索：
+  https://sbraveyoung.github.io/ai-video-vault/
+
+内置**瞬时混合检索（Instant Hybrid）**（中英双语词元 + 238 概念词簇 + 画幅/分类/合成模式筛选）与**浏览器本地神经向量检索**（Transformers.js 多语言 MiniLM + 2.0 MB int8 量化矩阵 `neural_embeddings_q8.bin`，纯前端离线推理）。
+
+## 30 秒极速上手（首选 85.8 MiB Starter Pack 入门包）
+
+本 Git 仓库采用**轻量化代码 + 侧车 + 语义索引架构**（`< 45 MB` 即可克隆全部代码、引擎、配方、文档与 `5,428` 份 `.meta.json` 语义侧车）。首选 **`85.8 MiB` Starter Pack 入门包（52 项精选高频资产、覆盖 13 大类、30 秒跑通全流程，`v1.2.0`）**，也可按场景预设或按类目按需拉取 GitHub Releases `v1.1.0` 上的 **40 个确定性 SHA-256 校验全量分片**：
 
 ```bash
 # 1) 克隆轻量主仓（约 40 MB，含全部 5,428 份 .meta.json、索引、MCP Server 与剪辑引擎）
 git clone https://github.com/sbraveyoung/ai-video-vault.git
 cd ai-video-vault
 
-# 2) 按需从 GitHub Releases v1.1.0 拉取并 SHA-256 校验二进制媒体分片
+# 2) 首选：30 秒拉取 85.8 MiB 入门包（52 项精选资产，开箱直跑 Autopilot 演练，v1.2.0）
+python3 scripts/fetch_media_shards.py --preset starter --pull
+
+# 或按场景预设 / 全量 40 分片（~7.7 GB，v1.1.0）按需拉取并 SHA-256 校验：
 python3 scripts/fetch_media_shards.py --list
-python3 scripts/fetch_media_shards.py --category 27 --pull          # 单类目快速试用
-python3 scripts/fetch_media_shards.py --category 01,02,03,08 --pull # 按场景批量拉取
-python3 scripts/fetch_media_shards.py --category all --pull         # 全量 40 分片（~7.7 GB）
+python3 scripts/fetch_media_shards.py --preset drama9x16 --pull      # 9:16 竖屏短剧与悬疑制作包
+python3 scripts/fetch_media_shards.py --preset xhs34 --pull          # 3:4 小红书生活方式与商业展示包
+python3 scripts/fetch_media_shards.py --preset explainer16x9 --pull  # 16:9 知识科普与数据图表包
+python3 scripts/fetch_media_shards.py --category all --pull          # 全量 40 分片（~7.7 GB）
 
 # 3) 环境自检与语义检索
 python3 scripts/vault_doctor.py
@@ -61,14 +78,16 @@ python3 preview_hub/server.py
 - 四幕分镜脚本：[`examples/showcase_rehearsal_v1/script_brief.md`](./examples/showcase_rehearsal_v1/script_brief.md)
 - 演练双平台成片样片（`07_showcase_demo_成片样片/`）：`demo_37_autopilot_rehearsal_9x16_midnight_neon.mp4`（抖音 9:16，`-14.0 LUFS`，26 PASS / 0 FAIL）与 `demo_38_autopilot_rehearsal_16x9_midnight_neon.mp4`（微信视频号/B站 16:9，`-16.3 LUFS`，26 PASS / 0 FAIL），对应轻量时间轴、字幕、QC 报告、溯源凭证（`.receipt.json`）及剪映/FCPXML/OTIO 工程全部随 Git 仓直接检出。
 
-## 中英双语文档索引
+## 中英双语文档、社区贡献与发布工具箱
 
 - **项目总览 README**：简体中文（[`README.zh-CN.md`](./README.zh-CN.md)）· English（[`README.md`](./README.md)）
 - **AI Agent 总控手册**：简体中文（[`AGENTS.md`](./AGENTS.md) / [`docs/zh-CN/AGENTS.md`](./docs/zh-CN/AGENTS.md)）· English（[`docs/en/AGENTS.md`](./docs/en/AGENTS.md)）
 - **Claude Code 极速桥接**：简体中文（[`CLAUDE.md`](./CLAUDE.md)）· English（[`docs/en/CLAUDE.md`](./docs/en/CLAUDE.md)）
 - **引擎接入与合成技术规范**：简体中文（[`AI_EDITOR_INTEGRATION_SPEC.md`](./AI_EDITOR_INTEGRATION_SPEC.md)）· English（[`docs/en/AI_EDITOR_INTEGRATION_SPEC.md`](./docs/en/AI_EDITOR_INTEGRATION_SPEC.md)）
 - **MCP Server 配置指南**：简体中文（[`mcp_server/README.zh-CN.md`](./mcp_server/README.zh-CN.md)）· English（[`mcp_server/README.md`](./mcp_server/README.md)）
-- **协议与核心索引**：[`LICENSE`](./LICENSE) · `media_shards_manifest.json` · `ai_catalog_index.jsonl`（5,428 行）· `ai_tag_router.json` · 128 维离线 SVD 矩阵 `ai_semantic_index.npz` · `.chroma/` 神经向量索引
+- **贡献指南与安全策略**：中文贡献指南（[`docs/zh-CN/CONTRIBUTING.md`](./docs/zh-CN/CONTRIBUTING.md)）· English（[`CONTRIBUTING.md`](./CONTRIBUTING.md)）· [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) · [`SECURITY.md`](./SECURITY.md)
+- **开源冷启动发布手册**：[`docs/launch/LAUNCH_PLAYBOOK.md`](./docs/launch/LAUNCH_PLAYBOOK.md)
+- **协议与核心索引**：[`LICENSE`](./LICENSE) · `starter_pack_manifest.json` · `media_shards_manifest.json` · `ai_catalog_index.jsonl`（5,428 行）· `ai_tag_router.json` · 128 维离线 SVD 矩阵 `ai_semantic_index.npz` · `.chroma/` 神经向量索引
 
 ## 50 大分类资产全景总表（`01_`–`50_`）
 

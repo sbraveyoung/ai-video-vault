@@ -1,33 +1,50 @@
 # AI Video Vault — 50-Category AI-Native Video Production Asset Library
 
-**English** | [简体中文](./README.zh-CN.md) | [Official Website](https://sbraveyoung.github.io/ai-video-vault/)
+**English** | [简体中文](./README.zh-CN.md) | [Official Website & Live AI Search](https://sbraveyoung.github.io/ai-video-vault/)
 
 > Strict zero-code-drawn characters (`video-character-guard`), default no-people / no-vocals safety gate, 100% deterministic verification: **50 contiguous categories (`01_`–`50_`, 0 gaps) · 5,428 primary assets + 5,428 1:1 `.meta.json` sidecars (10,856 files total · 7.68 GB)**.
 > Built for **AI Editing Agents (Antigravity / Claude Code / Codex / Cursor) · Jianying (CapCut) · Premiere Pro · Final Cut Pro · DaVinci Resolve · After Effects · Blender · ComfyUI (Apple Silicon MPS) · OBS · Seedance · Veo · MiniMax H3 · LTX-2.5**.
 
-- Official Website (GitHub Pages):
+- Official Website & Browser-Local 5,428-Asset AI Semantic Search (GitHub Pages):
   https://sbraveyoung.github.io/ai-video-vault/
 - GitHub Repository:
   https://github.com/sbraveyoung/ai-video-vault
-- GitHub Releases (`v1.1.0`, 40 SHA-256 verified binary media shards):
+- GitHub Releases `v1.2.0` (`85.8 MiB` Starter Pack & 1080p Launch Teasers):
+  https://github.com/sbraveyoung/ai-video-vault/releases/tag/v1.2.0
+- GitHub Releases `v1.1.0` (40 SHA-256 verified full-category binary media shards):
   https://github.com/sbraveyoung/ai-video-vault/releases/tag/v1.1.0
+
+![AI Video Vault 15s Workflow Demo](./docs/assets/demo_preview.gif)
 
 ![50-Category AI Video Vault Overview](./preview_hub/overview.png)
 
-## Quick Start (30 Seconds)
+## Try Live Browser-Local AI Semantic Search (Zero Setup)
 
-This Git repository uses a **lightweight code + sidecar + semantic index architecture** (`< 45 MB` clone includes all engines, recipes, documentation, and all `5,428` `.meta.json` sidecars). Heavy binary media (video/audio/PNG/3D/LUT) is distributed as **40 deterministic SHA-256 verified shards** on GitHub Releases `v1.1.0` and pulled on demand:
+Search all **5,428 assets** directly in your browser with zero backend and zero API keys on the live GitHub Pages app:
+
+- Live Interactive Explorer & Semantic Search:
+  https://sbraveyoung.github.io/ai-video-vault/
+
+Powered by **Instant Hybrid Search** (bilingual token + 238 concept clusters + aspect/category/compositing filters) and optional **Browser-Local Neural Search** (Transformers.js multilingual MiniLM + 2.0 MB int8 quantized vector matrix `neural_embeddings_q8.bin` running 100% client-side).
+
+## Quick Start (30 Seconds with 85.8 MiB Starter Pack)
+
+This Git repository uses a **lightweight code + sidecar + semantic index architecture** (`< 45 MB` clone includes all engines, recipes, documentation, and all `5,428` `.meta.json` sidecars). Start in **30 seconds** with the **`85.8 MiB` Starter Pack (`52` curated assets across `13` categories, `v1.2.0`)**, or pull workflow presets and full category shards (`40` SHA-256 verified shards on `v1.1.0`) on demand:
 
 ```bash
 # 1) Clone the lightweight core repository (~40 MB, incl. all 5,428 sidecars, indexes, MCP server & editing engine)
 git clone https://github.com/sbraveyoung/ai-video-vault.git
 cd ai-video-vault
 
-# 2) Pull & SHA-256 verify binary media shards on demand from GitHub Releases v1.1.0
+# 2) #1 Recommended: Pull the 85.8 MiB Starter Pack (52 curated assets, 30-second onboarding, v1.2.0)
+python3 scripts/fetch_media_shards.py --preset starter --pull
+
+# Or pull curated workflow bundles / all 40 full-category shards (~7.7 GB, v1.1.0) on demand:
 python3 scripts/fetch_media_shards.py --list
-python3 scripts/fetch_media_shards.py --category 27 --pull          # Quick single-category trial
-python3 scripts/fetch_media_shards.py --category 01,02,03,08 --pull # Pull selected production categories
-python3 scripts/fetch_media_shards.py --category all --pull         # Full 40-shard media vault (~7.7 GB)
+python3 scripts/fetch_media_shards.py --preset drama9x16 --pull      # 9:16 vertical short-drama & suspense pack
+python3 scripts/fetch_media_shards.py --preset xhs34 --pull          # 3:4 Xiaohongshu lifestyle & product pack
+python3 scripts/fetch_media_shards.py --preset explainer16x9 --pull  # 16:9 explainer, chart & documentary pack
+python3 scripts/fetch_media_shards.py --category all --pull          # Full 40-shard media vault (~7.7 GB)
 
 # 3) Run environment diagnostics & hybrid semantic search
 python3 scripts/vault_doctor.py
@@ -61,14 +78,16 @@ Once the server is running locally, open `http://127.0.0.1:18920` in your browse
 - Four-Act Storyboard Brief: [`examples/showcase_rehearsal_v1/script_brief.md`](./examples/showcase_rehearsal_v1/script_brief.md)
 - Archived Dual-Platform Masters (`07_showcase_demo_成片样片/`): `demo_37_autopilot_rehearsal_9x16_midnight_neon.mp4` (Douyin 9:16, `-14.0 LUFS`, 26 PASS / 0 FAIL) and `demo_38_autopilot_rehearsal_16x9_midnight_neon.mp4` (WeChat Channels / Bilibili 16:9, `-16.3 LUFS`, 26 PASS / 0 FAIL), with all lightweight timelines, subtitles, QC reports, `.receipt.json` provenance receipts, and Jianying/FCPXML/OTIO handoff projects committed directly in Git.
 
-## Bilingual Documentation Index
+## Bilingual Documentation, Contributing & Launch Kit
 
 - **README**: English ([`README.md`](./README.md)) · 简体中文 ([`README.zh-CN.md`](./README.zh-CN.md))
 - **AI Agent Operating Manual**: English ([`docs/en/AGENTS.md`](./docs/en/AGENTS.md)) · 简体中文 ([`AGENTS.md`](./AGENTS.md) / [`docs/zh-CN/AGENTS.md`](./docs/zh-CN/AGENTS.md))
 - **Claude Code Quick Bridge**: English ([`docs/en/CLAUDE.md`](./docs/en/CLAUDE.md)) · 简体中文 ([`CLAUDE.md`](./CLAUDE.md))
 - **Integration & Compositing Spec**: English ([`docs/en/AI_EDITOR_INTEGRATION_SPEC.md`](./docs/en/AI_EDITOR_INTEGRATION_SPEC.md)) · 简体中文 ([`AI_EDITOR_INTEGRATION_SPEC.md`](./AI_EDITOR_INTEGRATION_SPEC.md))
 - **MCP Server Setup Guide**: English ([`mcp_server/README.md`](./mcp_server/README.md)) · 简体中文 ([`mcp_server/README.zh-CN.md`](./mcp_server/README.zh-CN.md))
-- **License & Core Indexes**: [`LICENSE`](./LICENSE) · `media_shards_manifest.json` · `ai_catalog_index.jsonl` (5,428 lines) · `ai_tag_router.json` · `ai_semantic_index.npz` (128-d SVD) · `.chroma/` (neural vector index)
+- **Community & Governance**: [`CONTRIBUTING.md`](./CONTRIBUTING.md) · [`docs/zh-CN/CONTRIBUTING.md`](./docs/zh-CN/CONTRIBUTING.md) · [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md) · [`SECURITY.md`](./SECURITY.md)
+- **Open-Source Launch Playbook**: [`docs/launch/LAUNCH_PLAYBOOK.md`](./docs/launch/LAUNCH_PLAYBOOK.md)
+- **License & Core Indexes**: [`LICENSE`](./LICENSE) · `starter_pack_manifest.json` · `media_shards_manifest.json` · `ai_catalog_index.jsonl` (5,428 lines) · `ai_tag_router.json` · `ai_semantic_index.npz` (128-d SVD) · `.chroma/` (neural vector index)
 
 ## Complete 50-Category Asset Index (`01_`–`50_`)
 

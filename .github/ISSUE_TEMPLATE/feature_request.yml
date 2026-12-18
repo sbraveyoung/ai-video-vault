@@ -1,0 +1,62 @@
+name: Feature Request
+description: Propose a new MCP tool, editing engine capability, NLE exporter improvement, or workflow enhancement.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for code, MCP, engine, QC, or documentation feature proposals.
+        If you want to contribute media assets (LUTs, shaders, SFX, transitions, ComfyUI workflows, 3D props), please use the **Asset Contribution** form instead.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Target Area
+      options:
+        - MCP Tools & Resources (mcp_server/)
+        - Search & Indexing (SVD / ChromaDB / Browser Transformers.js)
+        - Rendering, Director Autopilot & Voice Compiler (26_/)
+        - NLE Export (Jianying / CapCut / FCPXML / OTIO)
+        - Pre-Publish QC & Platform Profiles (50_/)
+        - ComfyUI / Local Automation Workflows (16_/)
+        - Preview Hub / Official Website (preview_hub/, site/)
+        - Packaging, Shards & CLI Ergonomics (scripts/)
+        - Modular AI Skills (skills/)
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What production bottleneck or AI-agent workflow gap does this solve?
+      placeholder: Explain the concrete editing, retrieval, or integration scenario...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired CLI flags, MCP schema, output format, or API contract.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered & Compatibility Notes
+      description: Mention any trade-offs, zero-dependency constraints, or cross-platform (macOS/Linux/Windows) considerations.
+
+  - type: checkboxes
+    id: compliance
+    attributes:
+      label: Architecture Alignment
+      options:
+        - label: This proposal stays 100% local-first with zero telemetry.
+          required: true
+        - label: This proposal complies with the zero-code-drawn-characters rule (video-character-guard) and default no-people/no-vocals safety gate.
+          required: true
+        - label: I am willing to submit a Pull Request implementing this feature.
+          required: false

@@ -9,8 +9,11 @@ on:
       - "site/**"
       - "scripts/build_pages_site_data.py"
       - "preview_hub/overview.png"
+      - "docs/assets/demo_preview.gif"
       - "media_shards_manifest.json"
       - "ai_tag_router.json"
+      - "ai_catalog_index.jsonl"
+      - "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_synonym_and_concept_lexicon.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -37,7 +40,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Regenerate deterministic site/data/vault-summary.json
+      - name: Regenerate deterministic site/data JSON indexes (pure stdlib)
         run: python -B scripts/build_pages_site_data.py
 
       - name: Configure GitHub Pages
@@ -49,6 +52,9 @@ jobs:
           mkdir -p _site/assets _site/data
           cp -R site/. _site/
           cp preview_hub/overview.png _site/assets/overview.png
+          if [ -f docs/assets/demo_preview.gif ]; then
+            cp docs/assets/demo_preview.gif _site/assets/demo_preview.gif
+          fi
           cp media_shards_manifest.json _site/data/media_shards_manifest.json
           touch _site/.nojekyll
           test -f _site/index.html
@@ -56,6 +62,8 @@ jobs:
           test -f _site/app.js
           test -f _site/favicon.svg
           test -f _site/data/vault-summary.json
+          test -f _site/data/asset_catalog_slim.json
+          test -f _site/data/neural_embeddings_q8.bin
           test -f _site/assets/overview.png
           ls -lh _site _site/assets _site/data
 

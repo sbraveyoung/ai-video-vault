@@ -1,0 +1,88 @@
+name: Asset Contribution
+description: Submit new LUTs, GLSL shaders, SFX, transitions, ComfyUI workflows, 3D props, or templates for inclusion in the 50-category vault.
+title: "[Asset]: "
+labels: ["asset-contribution", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for expanding **AI Video Vault**!
+        - **Lightweight text/code assets** (`.cube` LUTs, `.glsl` shaders, `.sh` FFmpeg filters, ComfyUI `.json`, `.svg` vectors, `.ass`/`.srt`/`.json` presets, `.html` offline studios) can be submitted directly via PR alongside their `*.meta.json` sidecars.
+        - **Binary media assets** (`.mp4`, `.webm`, `.wav`, `.mp3`, `.png`, `.glb`, `.obj`/`.mtl`) must be reviewed here first so maintainers can package them into SHA-256 verified GitHub Release shards (never commit heavy binaries directly to Git).
+
+  - type: dropdown
+    id: asset_type
+    attributes:
+      label: Asset Type
+      description: Select the primary kind of asset you are contributing.
+      options:
+        - 3D LUT (.cube 33x33x33 -> 06_)
+        - GLSL Shader / FFmpeg Filter Script (.glsl / .sh -> 25_)
+        - SFX / Foley / Soundscape / Stinger / Loop (.wav / .mp3 -> 02_, 33_, 36_, 41_, 45_)
+        - Transition / Overlay / Matte (.mp4 / .webm / .png -> 03_, 04_, 10_, 39_, 44_)
+        - ComfyUI Workflow / NLE Macro / Automation (.json / .xml / .jsx -> 16_)
+        - 3D Prop Model (.glb + .obj/.mtl + preview -> 05_, 13_)
+        - HTML5/WebGL Offline Studio / Vector Diagram (.html / .svg / Lottie .json -> 14_, 17_, 49_)
+        - Subtitle Preset / Storyboard / Platform Profile (.ass / .json / .md -> 12_, 15_, 43_, 48_, 50_)
+        - Other (specify target category 01_-50_ below)
+    validations:
+      required: true
+
+  - type: input
+    id: target_category
+    attributes:
+      label: Target Category Directory (01_-50_)
+      description: Specify the exact category number/directory (e.g., `06_luts_and_templates_调色预设与分镜脚本` or `25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库`).
+      placeholder: e.g., 06_ / 25_ / 41_ / 44_
+    validations:
+      required: true
+
+  - type: input
+    id: asset_count_and_format
+    attributes:
+      label: Asset Count, Resolution/Sample Rate & Compositing Mode
+      description: Provide file count, codec/resolution/FPS or sample rate, and intended `compositing.mode` (e.g., `lut3d_grade`, `shader_post_fx`, `audio_bus`, `screen_blend`, `alpha_over`, `luma_matte`, `3d_scene_import`, `pipeline_tool`).
+      placeholder: e.g., 5 WAV files, 48kHz stereo 24-bit, compositing.mode=audio_bus
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description, Creation Method & Sample Sidecar Metadata
+      description: Explain how the asset was produced (e.g., procedural script, original sound design, custom GLSL, Apple Silicon MPS ComfyUI workflow) and include a sample `.meta.json` or download link / PR reference.
+      placeholder: |
+        - Creation method:
+        - Technical verification performed (e.g., ffprobe, lut3d, ai_meta_validator.py --strict):
+        - Link to PR or staging archive (for binary shard review):
+    validations:
+      required: true
+
+  - type: dropdown
+    id: license_tier
+    attributes:
+      label: License Tier Confirmation
+      description: Select the exact `license_tier` under which you are contributing this asset (see LICENSE).
+      options:
+        - MIT-Code-And-Docs (MIT License — code, shaders, ComfyUI JSONs, HTML5 studios, presets, docs, sidecars)
+        - CC0-1.0-Procedural (CC0 1.0 Universal Public Domain — procedural media, LUTs, SFX, transitions, SVGs, 3D props)
+        - AI-Generated (must declare exact source_model and comply with upstream model terms)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety_and_license_gate
+    attributes:
+      label: Mandatory Safety, Originality & Technical Compliance Gate
+      description: Every box below MUST be checked for the submission to be accepted.
+      options:
+        - label: "`contains_people: false` — Confirmed zero human figures, faces, silhouettes, or code-drawn/cartoon characters (complies with video-character-guard)."
+          required: true
+        - label: "`contains_vocals: false` — Confirmed zero speech, singing, or recognizable human vocal stems."
+          required: true
+        - label: "Original / Clean Provenance — I created this asset or have full legal rights to release it under the selected license tier; it contains zero third-party copyrighted stock, scraped media, or watermarks."
+          required: true
+        - label: "Broadcast & Sidecar Standards — Matches repo specs (H.264 High yuv420p BT.709 TV / VP9 yuva420p / 48kHz stereo WAV / 33x33x33 .cube) and includes (or will include) 1:1 `.meta.json` sidecars."
+          required: true
+        - label: "Zero Heavy Binaries in Git — I understand binary media will be packaged into SHA-256 verified Release shards rather than committed directly to Git."
+          required: true

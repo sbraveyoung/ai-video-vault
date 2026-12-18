@@ -1,0 +1,80 @@
+name: Bug Report
+description: Report a defect in the MCP server, editing engine, QC gate, shard fetcher, or preview hub.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in **AI Video Vault**.
+        For security vulnerabilities, do **not** open a public issue — please use GitHub Security Advisories as described in `SECURITY.md`.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      description: Select the subsystem where the issue occurs.
+      options:
+        - MCP Server (mcp_server/ai_video_vault_mcp.py)
+        - Dual Search (26_/ai_asset_retriever.py or scripts/chroma_search.py)
+        - Timeline Renderer / Autopilot (26_/ai_timeline_renderer.py, ai_director_autopilot.py)
+        - Voice Compiler / Multi-NLE Exporter (26_/voice_to_timeline_compiler.py, ai_nle_project_exporter.py)
+        - Pre-Publish QC & Visual Inspector (50_/ai_prepublish_qc_gate.py)
+        - Media Shard Fetcher (scripts/fetch_media_shards.py)
+        - Local Preview Hub (preview_hub/server.py)
+        - Official Website / Browser AI Search (site/)
+        - Asset or .meta.json Sidecar (01_-50_)
+        - Documentation / Skills
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Clear, concise description of the bug and how it differs from expected behavior.
+      placeholder: Describe the failure mode and expected result...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Exact Command or MCP Payload to Reproduce
+      description: Provide the exact CLI command, JSON-RPC tool call, or recipe path.
+      placeholder: |
+        python3 scripts/vault_doctor.py
+        # or exact failing CLI command / MCP tool call
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment & vault_doctor.py Output
+      description: Paste OS, Python version, FFmpeg version, commit SHA, and relevant output from `python3 scripts/vault_doctor.py`.
+      placeholder: |
+        - OS: macOS / Linux / Windows
+        - Python: 3.12.x
+        - FFmpeg: 9.0.1 (or your version)
+        - Commit / Tag: v1.2.0 / main
+        - Output:
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error Logs / Tracebacks
+      description: Paste stderr/stdout logs (ensure personal usernames, paths, or tokens are redacted).
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-Submission Checks
+      options:
+        - label: I checked existing issues and confirmed this is not a duplicate.
+          required: true
+        - label: I redacted any personal paths, private hostnames, or credentials from logs.
+          required: true

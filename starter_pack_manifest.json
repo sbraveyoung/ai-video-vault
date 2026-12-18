@@ -1,0 +1,416 @@
+{
+  "schema_version": "1.0",
+  "pack_id": "starter_pack_v1.2.0",
+  "version": "1.2.0",
+  "preset": "starter",
+  "tarball_filename": "starter_pack_v1.2.0.tar.gz",
+  "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.2.0/starter_pack_v1.2.0.tar.gz",
+  "tarball_bytes": 90014484,
+  "tarball_sha256": "2ee3c80c5f15ebf30dd8aefb174a1e26b4f54e7ed1c42f19059e4ea7f0366cd8",
+  "uncompressed_bytes": 95212343,
+  "file_count": 52,
+  "tree_sha256": "791f4812bbc782b59f1e8f1ebc6602e6f9feb3b56e7fc220c5de8538cefebbac",
+  "categories_covered": [
+    "01",
+    "02",
+    "03",
+    "06",
+    "07",
+    "08",
+    "21",
+    "22",
+    "28",
+    "36",
+    "37",
+    "41",
+    "44"
+  ],
+  "role_counts": {
+    "audio_acestep": 3,
+    "audio_ambience": 2,
+    "audio_bed": 2,
+    "broll_16x9": 3,
+    "broll_minimax_h3": 4,
+    "cover_safezone": 6,
+    "foley_sfx": 4,
+    "hud_chart_overlay": 3,
+    "lut": 3,
+    "room_pack_01": 4,
+    "sfx_impact": 3,
+    "sfx_ui": 2,
+    "showcase_demo": 2,
+    "still_16x9": 1,
+    "transition_alpha": 4,
+    "transition_light": 6
+  },
+  "demo_commands": [
+    "python3 -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_director_autopilot.py --platform douyin_9x16 --room-pack room_01 --title \"Midnight Neon\" --out-dir /tmp/starter_out_9x16",
+    "python3 -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_director_autopilot.py --platform wechat_16x9 --prompt \"深夜霓虹都市数据中心算力暗流悬疑科技\" --title \"Midnight Neon\" --out-dir /tmp/starter_out_16x9"
+  ],
+  "files": [
+    {
+      "relative_path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a1_wide_9x16.png",
+      "size_bytes": 2369807,
+      "sha256": "fade8a9df07564332df2b45e304ab6121bd55f2259a636141dbe1ae263a514b3",
+      "category_num": "01",
+      "role": "room_pack_01"
+    },
+    {
+      "relative_path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a2_ots_focus_9x16.png",
+      "size_bytes": 2270563,
+      "sha256": "55b0516df1f8e70c97b06a36bb6cd12ea209bcef0c0a51c636995f12cf4f0968",
+      "category_num": "01",
+      "role": "room_pack_01"
+    },
+    {
+      "relative_path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a3_reverse_door_9x16.png",
+      "size_bytes": 2324440,
+      "sha256": "9294f23890e9fef9c01e3b86596af6f7449affc6c69d1885f58ef43c62594501",
+      "category_num": "01",
+      "role": "room_pack_01"
+    },
+    {
+      "relative_path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a4_detail_corner_9x16.png",
+      "size_bytes": 2282894,
+      "sha256": "3aa75473a34e5b34dde5af5e3b5f0c4925e88eb03d234a2880f27dcb85e0f98e",
+      "category_num": "01",
+      "role": "room_pack_01"
+    },
+    {
+      "relative_path": "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_33_赛博纯白未来实验室走廊_16x9.png",
+      "size_bytes": 1853203,
+      "sha256": "0e41f9c0db26fb3a4c8ba677dc4a6a7f2be1c614a33749e37ef8f5b3cf7ed7a1",
+      "category_num": "01",
+      "role": "still_16x9"
+    },
+    {
+      "relative_path": "02_audio_音频素材/acestep_v1_3.5b_instrumentals/ace_01_solo_cello_suspense_15s.wav",
+      "size_bytes": 2880078,
+      "sha256": "7a1ee9a2f90afa42e4634d1678373ebbbcca62ac3f3e432365bab4151c3177dd",
+      "category_num": "02",
+      "role": "audio_acestep"
+    },
+    {
+      "relative_path": "02_audio_音频素材/acestep_v1_3.5b_instrumentals/ace_04_dark_hybrid_orchestral_pulse_15s.wav",
+      "size_bytes": 2880078,
+      "sha256": "c2c297d48d7655b75897e2b74e4b7619885af43469bdeab8a1762e094156e243",
+      "category_num": "02",
+      "role": "audio_acestep"
+    },
+    {
+      "relative_path": "02_audio_音频素材/acestep_v1_3.5b_instrumentals/ace_10_ambient_modular_synth_science_15s.wav",
+      "size_bytes": 2880078,
+      "sha256": "25d7dc40a4ed46c98934005b6834fdae24b7b784520e0f688c70762a99ab030f",
+      "category_num": "02",
+      "role": "audio_acestep"
+    },
+    {
+      "relative_path": "02_audio_音频素材/sfx_高频音效/sfx_189_轻盈弹窗滑入提示_UIPopupSlideIn.wav",
+      "size_bytes": 69164,
+      "sha256": "3f3a9ac635e9e307021da30ab1e5250e28ebaa730a09ddc20226c62bf98a2b09",
+      "category_num": "02",
+      "role": "sfx_ui"
+    },
+    {
+      "relative_path": "02_audio_音频素材/sfx_高频音效/sfx_278_老式相机机械快门_CameraShutterClick.wav",
+      "size_bytes": 105644,
+      "sha256": "ca33d8649f1d49c184603dc5473426c28a90a6153d3fed412dce84ab0d974877",
+      "category_num": "02",
+      "role": "sfx_ui"
+    },
+    {
+      "relative_path": "02_audio_音频素材/sfx_高频音效/sfx_35_低音下潜震动冲击_SubDropImpact.wav",
+      "size_bytes": 384044,
+      "sha256": "b7a23a82aa50c2bc905bf3a4e3e57be68195385c69b563adb4faeac8b91974d1",
+      "category_num": "02",
+      "role": "sfx_impact"
+    },
+    {
+      "relative_path": "02_audio_音频素材/sfx_高频音效/sfx_85_深邃低音轰鸣冲击_DeepBassBoom.wav",
+      "size_bytes": 422444,
+      "sha256": "037647b03ee19718b038d7f1ae9dbc3cc3d28d1136d573479d73e3875013e999",
+      "category_num": "02",
+      "role": "sfx_impact"
+    },
+    {
+      "relative_path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_23_心跳骤停反抽重击_ReverseSuckImpact_3s.wav",
+      "size_bytes": 576044,
+      "sha256": "b9c4bf8ccd8961fef7fbaa09732b25c55adc31b92dd2e3bee1dce44ff0a2ebf5",
+      "category_num": "02",
+      "role": "sfx_impact"
+    },
+    {
+      "relative_path": "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+      "size_bytes": 1268483,
+      "sha256": "0f0a5efe80e407360bc22e0202cc7f3cf8f1fc0af9b85900dc4d72e8b09b3cc2",
+      "category_num": "03",
+      "role": "transition_light"
+    },
+    {
+      "relative_path": "03_transitions_视频转场/trans_127_霓虹赛博故障RGB爆闪_NeonCyberGlitchRGBBurst_9x16.mp4",
+      "size_bytes": 837793,
+      "sha256": "54b420ee9613c57f2010f5923a683bcb479fae0e13731784ca07333b82e260cf",
+      "category_num": "03",
+      "role": "transition_light"
+    },
+    {
+      "relative_path": "03_transitions_视频转场/trans_24_霓虹激光网格扫描_LaserGridScan_1080p60.mp4",
+      "size_bytes": 749121,
+      "sha256": "2daa178a1dda5df0c13969e4f678ca3166770b73108352f487557c7e7ced45ac",
+      "category_num": "03",
+      "role": "transition_light"
+    },
+    {
+      "relative_path": "03_transitions_视频转场/trans_44_霓虹线框扫描推进擦除_NeonWireframeScan_16x9_60fps.mp4",
+      "size_bytes": 711813,
+      "sha256": "5dde80294c2a5de7f359bc6789ff52342039c7617ec0324bcd613825cde48589",
+      "category_num": "03",
+      "role": "transition_light"
+    },
+    {
+      "relative_path": "03_transitions_视频转场/trans_52_高能分形闪电劈落闪白_LightningBoltFlash_9x16_60fps.mp4",
+      "size_bytes": 1075293,
+      "sha256": "ea70b337c4625f929da28f4f372200aa1dcb4c5076e2035e3a17a407dae31c24",
+      "category_num": "03",
+      "role": "transition_light"
+    },
+    {
+      "relative_path": "03_transitions_视频转场/trans_76_全息数据流横向扫描_HoloDataStreamScan_16x9_60fps.mp4",
+      "size_bytes": 342081,
+      "sha256": "64d71c44cc93cfbb0094848c8a34db906bf27112c698d23050cd79585595e157",
+      "category_num": "03",
+      "role": "transition_light"
+    },
+    {
+      "relative_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_01_都市短剧青橙电影感_TealAndOrange.cube",
+      "size_bytes": 970396,
+      "sha256": "8b6cd3782dfc17d40b93227f56097f5baaf6b5034d74cf52dda163785af906fe",
+      "category_num": "06",
+      "role": "lut"
+    },
+    {
+      "relative_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_03_悬疑冷调高反差_ThrillerColdNoir.cube",
+      "size_bytes": 970387,
+      "sha256": "d883dab628daed0d34ed1412ba8a3e1d2eb4bf37bd1d5d71d8c221ed7c5ab179",
+      "category_num": "06",
+      "role": "lut"
+    },
+    {
+      "relative_path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_111_科幻实验室纯净青蓝调_SciFiLabCleanCyan.cube",
+      "size_bytes": 970390,
+      "sha256": "1e576136a5554f11e200423d8f328fca9a94d8c12db733af75eb966832ad59fd",
+      "category_num": "06",
+      "role": "lut"
+    },
+    {
+      "relative_path": "07_showcase_demo_成片样片/demo_37_autopilot_rehearsal_9x16_midnight_neon.mp4",
+      "size_bytes": 9206573,
+      "sha256": "665b86aa5af5d53626535f229eb7e06963cad1b1685ea6db86317069b1c15cb7",
+      "category_num": "07",
+      "role": "showcase_demo"
+    },
+    {
+      "relative_path": "07_showcase_demo_成片样片/demo_38_autopilot_rehearsal_16x9_midnight_neon.mp4",
+      "size_bytes": 10516595,
+      "sha256": "fbc71c8612798cf5deca51f8a35e4a5735fd224934f38ffe1445bfbebf02842a",
+      "category_num": "07",
+      "role": "showcase_demo"
+    },
+    {
+      "relative_path": "08_broll_videos_动态自然空镜视频/broll_115_双屏对比自然林海赛博都市_16x9_6s.mp4",
+      "size_bytes": 6837315,
+      "sha256": "511b4d4be5251cc01dda5f024506aeb77e4f4fca71513276715a0096830445fa",
+      "category_num": "08",
+      "role": "broll_16x9"
+    },
+    {
+      "relative_path": "08_broll_videos_动态自然空镜视频/broll_214_未来实验室白昼转赛博警戒暗夜延时_16x9_6s.mp4",
+      "size_bytes": 2499737,
+      "sha256": "75cef9dcd1919fca44cad51611ec6b964edd81af99ce4cf772ef2aade5169c0f",
+      "category_num": "08",
+      "role": "broll_16x9"
+    },
+    {
+      "relative_path": "08_broll_videos_动态自然空镜视频/broll_239_现代通透玻璃中庭科技总部缓推空镜_16x9_6s.mp4",
+      "size_bytes": 3579339,
+      "sha256": "6aee74af9f38144fd3da4687cb20c47c2edcc9be7bf43567f8180ce6ea60c916",
+      "category_num": "08",
+      "role": "broll_16x9"
+    },
+    {
+      "relative_path": "08_broll_videos_动态自然空镜视频/minimax_h3_mps_generated/h3_02_jiangnan_canal_rain_9x16.mp4",
+      "size_bytes": 979522,
+      "sha256": "822298eac356c2dd2a03772e616110a69e9e595ff66b39d226f04d6064153939",
+      "category_num": "08",
+      "role": "broll_minimax_h3"
+    },
+    {
+      "relative_path": "08_broll_videos_动态自然空镜视频/minimax_h3_mps_generated/h3_04_penthouse_twilight_clouds_9x16.mp4",
+      "size_bytes": 749601,
+      "sha256": "3b63d7941b7c8013996b414e69b1e363fb19e9849d589d29ad79a39fed2c7a73",
+      "category_num": "08",
+      "role": "broll_minimax_h3"
+    },
+    {
+      "relative_path": "08_broll_videos_动态自然空镜视频/minimax_h3_mps_generated/h3_07_jiangnan_day_to_night_fl2va_16x9.mp4",
+      "size_bytes": 1327128,
+      "sha256": "c753019bc6e34db24d4e0c62239f098d89bf34c4099910da753d65c7f8a8a9e2",
+      "category_num": "08",
+      "role": "broll_minimax_h3"
+    },
+    {
+      "relative_path": "08_broll_videos_动态自然空镜视频/minimax_h3_mps_generated/h3_08_pourover_coffee_steam_3x4.mp4",
+      "size_bytes": 689034,
+      "sha256": "b72a4685b631d18c390b6b9f92f55d16390c848876196078652fd4d5fc3b63b6",
+      "category_num": "08",
+      "role": "broll_minimax_h3"
+    },
+    {
+      "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_25_暖杏奶油治愈系圆角3比4框_WarmCreamHealing_3x4.png",
+      "size_bytes": 9400,
+      "sha256": "277070189f0ccacf71ad31c4b871e4517bc49c03c224954c47944ba019b74d7e",
+      "category_num": "21",
+      "role": "cover_safezone"
+    },
+    {
+      "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_31_悬疑红警胶片边框_SuspenseRedAlert_9x16.png",
+      "size_bytes": 18175,
+      "sha256": "d01654425c8805e8001b214ca9d70baacee020c1ef7e266250b392f230738116",
+      "category_num": "21",
+      "role": "cover_safezone"
+    },
+    {
+      "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/cover_36_科技霓虹青赛博角标边框_TechNeonCyanCyber_16x9.png",
+      "size_bytes": 22958,
+      "sha256": "a18739a5202333828a0877cc9f8f24c66d5c8325c632b46e8125159e83b77dc7",
+      "category_num": "21",
+      "role": "cover_safezone"
+    },
+    {
+      "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_01_抖音9比16全屏UI安全区遮罩_Douyin_9x16.png",
+      "size_bytes": 55980,
+      "sha256": "8dc2196d8f4195ad8d8dc1230a0b583227c8773cd824779ceb8474112eb35991",
+      "category_num": "21",
+      "role": "cover_safezone"
+    },
+    {
+      "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_05_微信视频号16比9横屏安全区_WeChatChannels_16x9.png",
+      "size_bytes": 51588,
+      "sha256": "9f825338fafe461e0ca4d21949e298f4bb8cad508ef0541ddc5bd4aba4c0e7c2",
+      "category_num": "21",
+      "role": "cover_safezone"
+    },
+    {
+      "relative_path": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区/safe_07_小红书3比4封面黄金安全区_Xiaohongshu_3x4.png",
+      "size_bytes": 46509,
+      "sha256": "a1acb76f9c7b4f9f92a181f9e66f26e6c157f7ad299eda24606c88738eefd5b1",
+      "category_num": "21",
+      "role": "cover_safezone"
+    },
+    {
+      "relative_path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_01_霓虹青蓝递增柱状图_RisingBarChart_16x9_5s.webm",
+      "size_bytes": 627353,
+      "sha256": "6eea93ed1ab19499270b52278e0737f1bc6a6c5ea43a824b5bfe98c6fa9436c0",
+      "category_num": "22",
+      "role": "hud_chart_overlay"
+    },
+    {
+      "relative_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_02_法庭庭审悬疑人声槽混音_CourtroomTensionVoiceBed_60s.mp3",
+      "size_bytes": 1441196,
+      "sha256": "8e52bd19deea900ecb3b68197131b0fd9cdf8dcd2a7634b9deb91d68674b3480",
+      "category_num": "28",
+      "role": "audio_bed"
+    },
+    {
+      "relative_path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_07_财经深度科普人声槽混音_FinanceExplainerVoiceBed_60s.wav",
+      "size_bytes": 11520044,
+      "sha256": "25e7c80183234432b2344d87cdb7220998351eff30446c4701dc7d0ee7c59534",
+      "category_num": "28",
+      "role": "audio_bed"
+    },
+    {
+      "relative_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+      "size_bytes": 5760044,
+      "sha256": "0fa7390d14bc8336978dad646401a04f928130d001090c4e103d2f83a6f7361d",
+      "category_num": "36",
+      "role": "audio_ambience"
+    },
+    {
+      "relative_path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav",
+      "size_bytes": 5760044,
+      "sha256": "1a2258aa61401cdc53c49b30783e016a3576a6b9960c75dc2938895f1f00b2ef",
+      "category_num": "36",
+      "role": "audio_ambience"
+    },
+    {
+      "relative_path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_01_动态目标框引线标注_TargetBracketCallout_9x16.webm",
+      "size_bytes": 330343,
+      "sha256": "00e0759e67c10aae7724866f52e0b0ff6f93dcbad3578b9ff0a849f95fd667ee",
+      "category_num": "37",
+      "role": "hud_chart_overlay"
+    },
+    {
+      "relative_path": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层/hud_alpha_02_动态目标框引线标注_TargetBracketCallout_16x9.webm",
+      "size_bytes": 331565,
+      "sha256": "cd66b226637f57069d963d5fd20607b5e209c00bbaf0d29fbccee421a50bdbf2",
+      "category_num": "37",
+      "role": "hud_chart_overlay"
+    },
+    {
+      "relative_path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_01_火漆封蜡脆裂开启_WaxSealCrackOpen.wav",
+      "size_bytes": 201644,
+      "sha256": "2eaf89c557cb2358daf5dbc67b405f39452d4131f96bdc9083dcbfdd2ebf1a54",
+      "category_num": "41",
+      "role": "foley_sfx"
+    },
+    {
+      "relative_path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_06_法庭木槌双击落锤_CourtroomGavelDoubleSlam.wav",
+      "size_bytes": 288044,
+      "sha256": "2ee4db9a26cf7e2178fd4e93014b9ed1f2e38a161e777908375dd91305e9ab39",
+      "category_num": "41",
+      "role": "foley_sfx"
+    },
+    {
+      "relative_path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_07_古董铁钥匙插入转动_AntiqueIronKeyInsertTurn.wav",
+      "size_bytes": 345644,
+      "sha256": "6d9b0fca3454bb8f825cfc7c1305d67aa09890687fc5c28d86256671c68b0685",
+      "category_num": "41",
+      "role": "foley_sfx"
+    },
+    {
+      "relative_path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_69_机械键盘疾速敲击簇_MechanicalKeyboardRapidTyping.wav",
+      "size_bytes": 422444,
+      "sha256": "63f70f79a6133a3447cbc286724508c83b3e0bcf71844a02b3a5e130b911358f",
+      "category_num": "41",
+      "role": "foley_sfx"
+    },
+    {
+      "relative_path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_03_拉丝钢金库机械快门_BrushedSteelVaultShutter_9x16.webm",
+      "size_bytes": 629115,
+      "sha256": "afccaec61362802a093cd4aafdf838de80164cdc97c08f9a5bb984f2544e896e",
+      "category_num": "44",
+      "role": "transition_alpha"
+    },
+    {
+      "relative_path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_04_拉丝钢金库机械快门_BrushedSteelVaultShutter_16x9.webm",
+      "size_bytes": 515265,
+      "sha256": "49214e7211a6f602b4256332a8ae15333306016b98c119c689fdc47fb349eb80",
+      "category_num": "44",
+      "role": "transition_alpha"
+    },
+    {
+      "relative_path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_07_水墨豪放斜扫笔触_SumiInkBrushCurtain_9x16.webm",
+      "size_bytes": 580548,
+      "sha256": "626f951a7bebc6ab7f7765b183fed9140aedbe4fee43ae74665c9d525e8e9d9e",
+      "category_num": "44",
+      "role": "transition_alpha"
+    },
+    {
+      "relative_path": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库/alpha_trans_08_水墨豪放斜扫笔触_SumiInkBrushCurtain_16x9.webm",
+      "size_bytes": 675358,
+      "sha256": "277ab8f68af54887182450c4d292f578b3c2c9a900060973ab0a1eaf92df70f2",
+      "category_num": "44",
+      "role": "transition_alpha"
+    }
+  ]
+}

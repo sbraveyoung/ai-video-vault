@@ -4,19 +4,22 @@
 Reads live repository metadata (pure stdlib, zero third-party dependencies):
   - ai_tag_router.json
   - media_shards_manifest.json
-  - ai_catalog_index.jsonl (optional, for exact primary compositing.mode per category)
+  - ai_catalog_index.jsonl (5,428 assets, exact compositing.mode & slim browser search index)
+  - 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_synonym_and_concept_lexicon.json (238 clusters)
   - examples/showcase_rehearsal_v1/douyin_9x16/{qc_report.json,timeline.edit.json,final_master.mp4.receipt.json}
   - examples/showcase_rehearsal_v1/wechat_16x9/{qc_report.json,timeline.edit.json,final_master.mp4.receipt.json}
   - mcp_server/ai_video_vault_mcp.py (AST-parsed TOOLS & RESOURCES)
   - skills/*/SKILL.md (frontmatter metadata)
 
-Writes lightweight (<120 KB), portable (zero machine-local paths) JSON to:
+Writes lightweight, portable (zero machine-local paths) JSON to:
   site/data/vault-summary.json
+  site/data/asset_catalog_slim.json
 """
 
 from __future__ import annotations
 
 import ast
+import gzip
 import json
 import os
 import re
@@ -803,16 +806,197 @@ def build_summary(root: Path) -> dict[str, Any]:
     }
 
 
+def _clean_zh_title(rec: dict[str, Any]) -> str:
+    sz = str(rec.get("summary_zh") or "").strip()
+    m = re.search(r"「([^」]{2,36})」", sz)
+    if m:
+        return m.group(1).strip()
+    m2 = re.search(r"《([^》]{2,36})》", sz)
+    if m2:
+        return m2.group(1).strip()
+    part = re.split(r"[。；，(（：:]", sz)[0].strip()
+    return part[:28] if part else Path(str(rec["relative_path"])).stem
+
+
+def _clean_en_title(rec: dict[str, Any]) -> str:
+    stem = Path(str(rec["relative_path"])).stem
+    s = re.sub(r"^(?:cat\d+_)?[a-z]+_\d+_", "", stem, flags=re.IGNORECASE)
+    # Split CamelCase tokens cleanly for readable titles and better token search
+    s = re.sub(r"([a-z])([A-Z])", r"\1 \2", s)
+    s_ascii = re.sub(r"[^\x20-\x7E]+", " ", s)
+    s_ascii = re.sub(r"[_\-\s]+", " ", s_ascii).strip()
+    if len(s_ascii) >= 4:
+        return s_ascii[:40]
+    se = str(rec.get("summary_en") or "").strip()
+    return re.split(r"[.;(]", se)[0].strip()[:40] or stem[:40]
+
+
+def _compact_summary_zh(rec: dict[str, Any]) -> str:
+    sz = str(rec.get("summary_zh") or "").strip()
+    if len(sz) <= 34:
+        return sz
+    parts = [p.strip() for p in sz.split("。") if p.strip()]
+    if len(parts) >= 2 and parts[1].startswith("适合"):
+        return parts[1][:34]
+    return sz[:34]
+
+
+def _compact_summary_en(rec: dict[str, Any]) -> str:
+    return str(rec.get("summary_en") or "").strip()[:48]
+
+
+def build_asset_catalog_slim(root: Path) -> dict[str, Any]:
+    """Build compact 5,428-asset browser search index + 238 bilingual lexicon clusters.
+
+    Preserves exact ai_catalog_index.jsonl row order so row index i matches row i
+    of site/data/neural_embeddings_q8.bin 1:1.
+    """
+    catalog_path = root / "ai_catalog_index.jsonl"
+    lexicon_path = (
+        root
+        / "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库"
+        / "ai_synonym_and_concept_lexicon.json"
+    )
+    if not catalog_path.is_file():
+        raise FileNotFoundError(f"Missing catalog index: {catalog_path}")
+    if not lexicon_path.is_file():
+        raise FileNotFoundError(f"Missing synonym lexicon: {lexicon_path}")
+
+    recs: list[dict[str, Any]] = []
+    with catalog_path.open("r", encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            rec = json.loads(line)
+            if rec.get("asset_id") and rec.get("relative_path"):
+                recs.append(rec)
+
+    lex_data = json.loads(lexicon_path.read_text(encoding="utf-8"))
+    lex_clusters: list[list[str]] = []
+    for cluster in lex_data.get("clusters") or []:
+        terms = [str(t).strip() for t in (cluster.get("terms") or []) if str(t).strip()]
+        if terms:
+            lex_clusters.append(terms)
+
+    aspects = sorted({str(r.get("aspect_ratio") or "") for r in recs})
+    asp_idx = {v: i for i, v in enumerate(aspects)}
+    modes = sorted({str(r.get("compositing_mode") or "") for r in recs})
+    mode_idx = {v: i for i, v in enumerate(modes)}
+    ctemps = sorted({str(r.get("color_temp") or "") for r in recs})
+    ct_idx = {v: i for i, v in enumerate(ctemps)}
+    licenses = sorted({str(r.get("license_tier") or "") for r in recs})
+    lic_idx = {v: i for i, v in enumerate(licenses)}
+    cat_dirs: dict[str, str] = {}
+
+    rows: list[list[Any]] = []
+    for r in recs:
+        rel = str(r["relative_path"])
+        if "/" in rel:
+            cdir, sub_rel = rel.split("/", 1)
+        else:
+            cdir, sub_rel = "", rel
+        cnum = cdir[:2]
+        if cnum:
+            cat_dirs[cnum] = cdir
+
+        tzh = _clean_zh_title(r)
+        ten = _clean_en_title(r)
+        sz = _compact_summary_zh(r)
+        se = _compact_summary_en(r)
+
+        tags: list[str] = []
+        for k in ("scene_tags", "mood_tags", "genre_fit", "narrative_role"):
+            v = r.get(k)
+            if isinstance(v, list):
+                tags.extend(str(x).strip() for x in v if str(x).strip())
+            elif v:
+                tags.append(str(v).strip())
+
+        hay = f"{tzh} {ten} {sub_rel} {sz} {se}".lower()
+        seen_tags: set[str] = set()
+        utags: list[str] = []
+        for tag in tags:
+            tl = tag.lower()
+            if tl in seen_tags or tl in hay:
+                continue
+            seen_tags.add(tl)
+            utags.append(tag)
+            if len(utags) >= 5:
+                break
+
+        dur = r.get("duration_sec")
+        luma = r.get("mean_luma")
+        rows.append(
+            [
+                str(r["asset_id"]),
+                int(cnum) if cnum.isdigit() else 0,
+                sub_rel,
+                tzh,
+                ten,
+                sz,
+                se,
+                " ".join(utags),
+                asp_idx[str(r.get("aspect_ratio") or "")],
+                mode_idx[str(r.get("compositing_mode") or "")],
+                round(float(dur), 1) if isinstance(dur, (int, float)) and not isinstance(dur, bool) else None,
+                round(float(luma)) if isinstance(luma, (int, float)) and not isinstance(luma, bool) else None,
+                ct_idx[str(r.get("color_temp") or "")],
+                1 if r.get("contains_people") else 0,
+                1 if r.get("contains_vocals") else 0,
+                lic_idx[str(r.get("license_tier") or "")],
+            ]
+        )
+
+    assert len(rows) == 5428, f"Expected 5428 catalog assets, got {len(rows)}"
+    assert len(lex_clusters) >= 220, f"Expected >=220 lexicon clusters, got {len(lex_clusters)}"
+
+    return {
+        "schema_version": "1.0",
+        "count": len(rows),
+        "fields": [
+            "asset_id",
+            "cat_num",
+            "relative_path",
+            "title_zh",
+            "title_en",
+            "summary_zh",
+            "summary_en",
+            "tags_str",
+            "aspect_ratio",
+            "compositing_mode",
+            "duration_sec",
+            "mean_luma",
+            "color_temp",
+            "contains_people",
+            "contains_vocals",
+            "license_tier",
+        ],
+        "tables": {
+            "cat_dirs": dict(sorted(cat_dirs.items())),
+            "aspect_ratios": aspects,
+            "compositing_modes": modes,
+            "color_temps": ctemps,
+            "license_tiers": licenses,
+        },
+        "lexicon_clusters": lex_clusters,
+        "assets": rows,
+    }
+
+
 def main() -> int:
     root = Path(os.environ.get("AI_VIDEO_VAULT_ROOT") or Path(__file__).resolve().parent.parent).resolve()
-    out_path = root / "site" / "data" / "vault-summary.json"
+    data_dir = root / "site" / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+
+    # 1. Build vault-summary.json
+    out_path = data_dir / "vault-summary.json"
     summary = build_summary(root)
 
     serialized = json.dumps(summary, ensure_ascii=False, indent=2) + "\n"
     assert "/Users/" not in serialized, "Refusing to write machine-local /Users/ path into vault-summary.json"
     assert "/private/tmp/" not in serialized, "Refusing to write machine-local /private/tmp/ path into vault-summary.json"
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(serialized, encoding="utf-8")
     size_kb = out_path.stat().st_size / 1024
     print(
@@ -822,6 +1006,26 @@ def main() -> int:
         f"{summary['metrics']['media_shards']} shards, "
         f"{summary['metrics']['mcp_tools']} MCP tools, "
         f"{summary['metrics']['skills']} skills"
+    )
+
+    # 2. Build asset_catalog_slim.json
+    slim_path = data_dir / "asset_catalog_slim.json"
+    slim_catalog = build_asset_catalog_slim(root)
+    slim_serialized = json.dumps(slim_catalog, ensure_ascii=False, separators=(",", ":"))
+    assert "/Users/" not in slim_serialized, "Refusing to write machine-local /Users/ path into asset_catalog_slim.json"
+    assert "/private/tmp/" not in slim_serialized, "Refusing to write machine-local /private/tmp/ path into asset_catalog_slim.json"
+
+    slim_bytes = slim_serialized.encode("utf-8")
+    slim_gz_bytes = gzip.compress(slim_bytes, compresslevel=9)
+    raw_mb = len(slim_bytes) / (1024 * 1024)
+    gz_kb = len(slim_gz_bytes) / 1024
+    assert raw_mb <= 2.2, f"asset_catalog_slim.json exceeded 2.2 MB raw limit: {raw_mb:.2f} MB"
+    assert gz_kb <= 700.0, f"asset_catalog_slim.json exceeded 700 KB gzip limit: {gz_kb:.1f} KB"
+
+    slim_path.write_bytes(slim_bytes)
+    print(
+        f"[OK] Wrote {slim_path} ({raw_mb:.2f} MB raw / {gz_kb:.1f} KB gzip) — "
+        f"{slim_catalog['count']} assets, {len(slim_catalog['lexicon_clusters'])} lexicon clusters"
     )
     return 0
 

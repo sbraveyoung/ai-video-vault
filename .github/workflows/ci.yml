@@ -115,6 +115,47 @@ jobs:
           print(f"[PASS] Catalog (5428), router (50 cats), manifest (40 media shards), and sidecars ({sidecar_count}) all valid")
           PY
 
+      - name: Validate starter_pack_manifest.json & browser neural vector index
+        run: |
+          python -B - <<'PY'
+          import json, pathlib, re, struct
+
+          root = pathlib.Path(".")
+          hex64 = re.compile(r"^[0-9a-f]{64}$")
+
+          # 1. starter_pack_manifest.json
+          sp = json.loads((root / "starter_pack_manifest.json").read_text(encoding="utf-8"))
+          assert sp.get("version") == "1.2.0", f"Bad starter pack version: {sp.get('version')}"
+          assert sp.get("preset") == "starter", f"Bad starter pack preset: {sp.get('preset')}"
+          url = sp.get("download_url") or ""
+          assert url == "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.2.0/starter_pack_v1.2.0.tar.gz", f"Bad starter pack URL: {url}"
+          sha = sp.get("tarball_sha256") or ""
+          assert hex64.match(sha), f"Invalid starter pack tarball_sha256: {sha}"
+          files = sp.get("files") or []
+          assert len(files) == 52 and sp.get("file_count") == 52, f"Expected 52 files in starter pack, got {len(files)} / {sp.get('file_count')}"
+          for ent in files:
+              assert ent.get("relative_path") and hex64.match(ent.get("sha256") or "") and int(ent.get("size_bytes") or 0) > 0
+
+          # 2. site/data/neural_embeddings_q8.bin
+          q8_path = root / "site" / "data" / "neural_embeddings_q8.bin"
+          assert q8_path.is_file(), f"Missing {q8_path}"
+          raw = q8_path.read_bytes()
+          assert len(raw) >= 16, f"Truncated {q8_path}"
+          magic = raw[:4]
+          count, dim, reserved = struct.unpack("<III", raw[4:16])
+          expected_len = 16 + count * 4 + count * dim
+          assert magic == b"AVVQ", f"Bad magic: {magic!r}"
+          assert count == 5428 and dim == 384 and reserved == 0, f"Bad header: count={count}, dim={dim}, reserved={reserved}"
+          assert len(raw) == expected_len, f"Bad q8 length: {len(raw)} != {expected_len}"
+
+          # 3. docs/assets/demo_preview.gif
+          gif_path = root / "docs" / "assets" / "demo_preview.gif"
+          assert gif_path.is_file() and gif_path.stat().st_size > 100_000, f"Missing/small {gif_path}"
+          assert gif_path.read_bytes()[:6] in (b"GIF87a", b"GIF89a"), f"Invalid GIF header: {gif_path}"
+
+          print(f"[PASS] Starter pack (52 files, v1.2.0), neural_embeddings_q8.bin (AVVQ {count}x{dim}, {len(raw)} B), and demo_preview.gif valid")
+          PY
+
       - name: Verify examples/showcase_rehearsal_v1 artifacts
         run: |
           python -B - <<'PY'

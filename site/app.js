@@ -2,22 +2,43 @@
   "use strict";
 
   const STORAGE_LANG_KEY = "ai_video_vault_lang_v1";
+  const TRANSFORMERS_CDN = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3";
+  const NEURAL_MODEL_ID = "Xenova/paraphrase-multilingual-MiniLM-L12-v2";
+  const TOP_K_RESULTS = 24;
+
   const OVERVIEW_FALLBACKS = [
     "./assets/overview.png",
     "../preview_hub/overview.png",
     "https://raw.githubusercontent.com/sbraveyoung/ai-video-vault/master/preview_hub/overview.png",
   ];
 
+  const DEMO_FALLBACKS = [
+    "./assets/demo_preview.gif",
+    "../docs/assets/demo_preview.gif",
+    "./assets/overview.png",
+    "../preview_hub/overview.png",
+    "https://raw.githubusercontent.com/sbraveyoung/ai-video-vault/master/preview_hub/overview.png",
+  ];
+
+  const SAMPLE_QUERIES = [
+    { zh: "雨夜霓虹", en: "rainy neon city" },
+    { zh: "古风禅意配乐", en: "zen guzheng score" },
+    { zh: "小红书 3:4 咖啡", en: "3:4 sunlit coffee" },
+    { zh: "透明粒子转场", en: "alpha particle transition" },
+    { zh: "科幻 HUD 瞄准镜", en: "sci-fi HUD reticle" },
+  ];
+
   const I18N = {
     en: {
       pageTitle: "AI Video Vault — 50-Category AI-Native Video Asset Library & MCP Engine",
       skipToMain: "Skip to main content",
+      navAiSearch: "AI Search",
       navExplorer: "Explorer",
       navPipeline: "Pipeline",
       navShowcase: "Showcase",
       navMcp: "MCP & Agents",
       navQuickStart: "Quick Start",
-      btnReleases: "v1.1.0 Releases",
+      btnReleases: "Releases",
       btnCopy: "Copy",
       btnCopied: "Copied!",
       btnCopyCmd: "Copy Pull Command",
@@ -26,19 +47,24 @@
       heroRailGuard: "ZERO-HUMAN DEFAULT GUARD",
       heroTitle: "Broadcast-Grade Video Asset Vault for AI Agents & Offline Mastering",
       heroLead:
-        "50 zero-gap categories (5,428 assets + 1:1 .meta.json sidecars) paired with a zero-dependency 10-tool MCP stdio server, dual hybrid + ChromaDB neural search, turnkey FFmpeg R128 Autopilot Director, and 40 SHA-256 media shards.",
-      heroCtaExplore: "Explore 50 Categories & Build Pull Command",
-      heroCtaShowcase: "Audit Flagship Rehearsal",
+        "50 zero-gap categories (5,428 assets + 1:1 .meta.json sidecars) paired with live browser-local AI semantic search, a zero-dependency 10-tool MCP stdio server, turnkey FFmpeg R128 Autopilot Director, and a 30-second Starter Pack.",
+      heroCtaSearch: "Search 5,428 Assets Live (AI)",
+      heroCtaExplore: "50-Category Shard Builder",
       guardZeroChar: "Zero code-drawn characters",
       guardNoPeople: "Default no_people & no_vocals",
       guardOffline: "100% offline reproducible",
       guardLicense: "MIT Code + CC0 Procedural Media",
+      qsTabStarter: "Starter Pack (~120 MB, 30s)",
       qsTabMcp: "AI Agent / MCP",
-      qsTabShards: "Pull Media Shards",
-      qsTabAutopilot: "Autopilot Director",
+      qsTabShards: "Pull Shards",
+      qsTabAutopilot: "Autopilot",
+      qsHintStarter: "Recommended first pull — SHA-256 verified ~120 MB Starter Pack runs 9:16 & 16:9 Autopilot offline.",
       qsHintMcp: "Pure stdlib JSON-RPC 2.0 stdio server — 10 tools & 3 resources.",
       qsHintShards: "Clone ~25 MB Git repo first, then pull SHA-256 verified binary shards on demand.",
       qsHintAutopilot: "Offline 5-artifact delivery bundle (MP4, R128, QC, NLE handoff, cover).",
+      demoTag: "LIVE 15s WORKFLOW DEMO",
+      demoTitle: "Clone (25 MB) → Starter Pack (~120 MB) → Dual AI Search → R128 Master & NLE Handoff",
+      demoAuditBtn: "Inspect Full QC Audit",
       metricCats: "Categories",
       metricAssets: "Primary Assets",
       metricSidecarsSub: "1:1 .meta.json",
@@ -50,6 +76,49 @@
       metricShardsSub: "{gb} GB Releases",
       metricClone: "Git Clone",
       metricGitFilesSub: "{files} Git Files",
+      aiTitle: "AI Semantic Asset Search (5,428 Assets)",
+      aiDesc:
+        "Search all 5,428 vault assets directly in your browser with zero backend. Start instantly with sub-15ms hybrid bilingual lexicon search, or enable local Transformers.js multilingual neural embeddings on demand.",
+      aiModeHybrid: "Instant Hybrid (<15ms)",
+      aiModeNeural: "Browser Neural AI (Transformers.js)",
+      aiSearchPlaceholder:
+        "Search 5,428 assets in English or Chinese (e.g. rainy neon city, 雨夜霓虹, alpha transition, zen guzheng)...",
+      aiSamplesLabel: "Try queries:",
+      aiFilterAspect: "Aspect",
+      aiFilterCategory: "Category",
+      aiFilterMode: "Compositing",
+      filterAll: "All",
+      filterAllCats: "All 50 Categories",
+      filterAllModes: "All Modes",
+      aiExcludeGuard: "Exclude People & Vocals",
+      aiClickHint: "Click any asset card to open its full Sidecar Inspector & pull command.",
+      aiLoadingIndex: "Loading 5,428-asset bilingual search index...",
+      aiEmptyTitle: "No matching assets found",
+      aiEmptyDesc: "Try broader bilingual keywords, switch aspect/category filters back to All, or enable Browser Neural AI.",
+      aiSummaryBrowse: "Showing {shown} featured highlights across {eligible} filtered assets ({total} indexed)",
+      aiSummaryMatches: "Top {shown} of {matched} matches · {ms} ms · {engine}",
+      aiTelemetryHybrid: "{ms} ms · Hybrid · {total} indexed",
+      aiTelemetryNeural: "{ms} ms · Neural MiniLM-L12 · {total} indexed",
+      aiNeuralLoadingVecs: "Loading 5,428 quantized 384-dim vectors (2.01 MB)...",
+      aiNeuralLoadingModel: "Downloading {model} (q8, cached in Browser Cache API)...",
+      aiNeuralReady: "Browser Neural AI ready — Xenova/paraphrase-multilingual-MiniLM-L12-v2 (q8) cached locally.",
+      aiNeuralFallback: "Neural CDN/WebAssembly unavailable offline ({err}) — switched back to Instant Hybrid (<15ms).",
+      aiEngineHybridLabel: "Hybrid",
+      aiEngineNeuralLabel: "Neural MiniLM-L12",
+      aiErrIndex: "Failed to load ./data/asset_catalog_slim.json.",
+      smPullHeading: "PULL THIS ASSET'S CATEGORY SHARD",
+      smViewMeta: "View .meta.json on GitHub",
+      smSpecAspect: "Aspect Ratio",
+      smSpecMode: "Compositing Mode",
+      smSpecDuration: "Duration",
+      smSpecLuma: "Mean Luma",
+      smSpecTemp: "Color Temp",
+      smSpecLicense: "License Tier",
+      smSpecGuard: "Safety Guard",
+      smGuardClean: "0 people · 0 vocals",
+      smGuardFlagged: "Contains people/vocals",
+      smGitIncludedNote: "Category {cat} is already included in the lightweight Git clone (0 MB extra download).",
+      smBinaryNote: "Category {cat} is verified by SHA-256 from GitHub Releases v1.1.0.",
       expTitle: "50-Category Vault Explorer & Custom Shard Pull Builder",
       expDesc:
         "Search all 50 categories by number, bilingual title, or compositing mode. Toggle any subset or workflow preset to assemble an exact SHA-256 verified pull command.",
@@ -119,10 +188,10 @@
         "Verified in CI: zero heavy binary media tracked in Git (only preview_hub/overview.png allowed).",
       ],
       archRelItems: [
+        "30-second Starter Pack (--preset starter, ~120 MB) bundles curated clips, audio, transitions & room_01 to run Autopilot immediately.",
         "40 deterministic per-category .tar.gz archives (cat_01_media.tar.gz .. cat_46_media.tar.gz) totaling 7.29 GB compressed.",
         "Every tarball and every extracted media file is verified against SHA-256 hashes in media_shards_manifest.json.",
         "Safe extraction enforces path-traversal and symlink guards inside scripts/fetch_media_shards.py.",
-        "Supports single-category trials (--category 27), preset bundles, or custom mirrors via --base-url.",
       ],
       licenseHeading: "LICENSE TIER DISTRIBUTION (5,428 ASSETS)",
       licenseTag: "MIT CODE + CC0 PROCEDURAL + DOCUMENTED PROVENANCE",
@@ -134,12 +203,13 @@
     zh: {
       pageTitle: "AI Video Vault — 50 大类 AI 原生视频素材库与 MCP 离线剪辑引擎",
       skipToMain: "跳至主要内容",
+      navAiSearch: "AI 语义搜",
       navExplorer: "50 类检索",
       navPipeline: "生产管线",
       navShowcase: "旗舰演练",
       navMcp: "MCP 与技能",
       navQuickStart: "快速上手",
-      btnReleases: "v1.1.0 分片下载",
+      btnReleases: "分片下载",
       btnCopy: "复制",
       btnCopied: "已复制",
       btnCopyCmd: "复制拉取命令",
@@ -148,19 +218,24 @@
       heroRailGuard: "默认零人物 · 零人声安全门禁",
       heroTitle: "面向 AI Agent 与离线广播母带的 50 大类视频资产库",
       heroLead:
-        "50 个连续零空缺类目（5,428 项主资产 + 1:1 .meta.json 语义侧车），内置零依赖 10 工具 MCP stdio 服务、双路混合与 ChromaDB 神经检索、一键 FFmpeg R128 导演引擎，以及 40 个 SHA-256 校验媒体分片。",
-      heroCtaExplore: "浏览 50 大类 & 生成分片拉取命令",
-      heroCtaShowcase: "查看旗舰演练质检报告",
+        "50 个连续零空缺类目（5,428 项主资产 + 1:1 .meta.json 语义侧车），支持浏览器本地双引擎 AI 语义搜、零依赖 10 工具 MCP stdio 服务、一键 FFmpeg R128 导演引擎，以及 30 秒新手精装包。",
+      heroCtaSearch: "立即体验 5,428 资产 AI 语义搜",
+      heroCtaExplore: "50 大类分片拉取构建器",
       guardZeroChar: "严禁代码绘制人物与卡通角色",
       guardNoPeople: "默认排除含人物与含人声素材",
       guardOffline: "100% 本地离线可复现",
       guardLicense: "MIT 代码 + CC0 程序化素材",
+      qsTabStarter: "新手精装包 (~120 MB, 30秒)",
       qsTabMcp: "AI Agent / MCP",
       qsTabShards: "按需拉取分片",
-      qsTabAutopilot: "一键离线导演",
+      qsTabAutopilot: "一键导演",
+      qsHintStarter: "首选推荐 —— SHA-256 校验 ~120 MB 新手包，30 秒拉完即可全本地跑通 9:16 与 16:9 导演成片。",
       qsHintMcp: "纯 Python 标准库 JSON-RPC 2.0 stdio 服务——暴露 10 工具与 3 资源。",
       qsHintShards: "先克隆约 25 MB 轻量主仓，再按场景拉取 SHA-256 校验媒体分片。",
       qsHintAutopilot: "零外部生成 API，全本地输出 5 产物平台交付套件（母带/R128/QC/NLE/封面）。",
+      demoTag: "15 秒全流程实拍演示",
+      demoTitle: "克隆 (25 MB) → 新手包 (~120 MB) → 双路 AI 检索 → R128 母带质检与多 NLE 移交",
+      demoAuditBtn: "查看完整质检审计",
       metricCats: "资产大类",
       metricAssets: "主资产总数",
       metricSidecarsSub: "1:1 .meta.json 侧车",
@@ -172,6 +247,49 @@
       metricShardsSub: "{gb} GB Releases",
       metricClone: "Git 克隆体积",
       metricGitFilesSub: "{files} Git 跟踪文件",
+      aiTitle: "全库 5,428 资产 AI 语义搜索",
+      aiDesc:
+        "零后端纯浏览器运行：默认开启 <15ms 极速混合语义搜（精准词项 + CJK 双字 + 238 双语概念簇），亦可一键开启 Transformers.js 浏览器本地多语言神经向量模型。",
+      aiModeHybrid: "极速混合语义搜 (<15ms)",
+      aiModeNeural: "浏览器本地神经模型 (Transformers.js)",
+      aiSearchPlaceholder:
+        "输入中文或英文检索全库 5,428 项资产（如：雨夜霓虹、古风禅意配乐、小红书 3:4 咖啡、alpha transition）...",
+      aiSamplesLabel: "热门示例：",
+      aiFilterAspect: "画幅",
+      aiFilterCategory: "大类",
+      aiFilterMode: "合成模式",
+      filterAll: "全部",
+      filterAllCats: "全部 50 大类",
+      filterAllModes: "全部合成模式",
+      aiExcludeGuard: "排除含人物与含人声",
+      aiClickHint: "点击任意资产卡片，打开完整侧车检视器与一键分片拉取命令。",
+      aiLoadingIndex: "正在加载全库 5,428 资产双语检索索引...",
+      aiEmptyTitle: "未找到匹配的资产",
+      aiEmptyDesc: "请尝试更宽泛的中英文关键词、重置画幅/大类筛选，或开启浏览器本地神经模型进行跨语种召回。",
+      aiSummaryBrowse: "精选展示 {shown} 项资产（当前筛选范围内共 {eligible} / {total} 项）",
+      aiSummaryMatches: "展示前 {shown} / {matched} 条匹配 · {ms} ms · {engine}",
+      aiTelemetryHybrid: "{ms} ms · 混合引擎 · {total} 资产已就绪",
+      aiTelemetryNeural: "{ms} ms · 神经模型 MiniLM-L12 · {total} 向量已就绪",
+      aiNeuralLoadingVecs: "正在加载 5,428 × 384 维量化神经向量（2.01 MB）...",
+      aiNeuralLoadingModel: "正在拉取 {model}（q8 量化，自动写入浏览器 Cache API）...",
+      aiNeuralReady: "浏览器本地神经模型已就绪 — Xenova/paraphrase-multilingual-MiniLM-L12-v2 (q8) 已本地缓存。",
+      aiNeuralFallback: "当前网络/离线环境无法加载神经模型 CDN ({err}) — 已自动平滑回退至极速混合语义搜 (<15ms)。",
+      aiEngineHybridLabel: "极速混合",
+      aiEngineNeuralLabel: "神经模型 MiniLM-L12",
+      aiErrIndex: "未能加载 ./data/asset_catalog_slim.json 检索索引。",
+      smPullHeading: "拉取该资产所属大类分片",
+      smViewMeta: "在 GitHub 查看 .meta.json",
+      smSpecAspect: "画幅比例",
+      smSpecMode: "合成模式",
+      smSpecDuration: "时长",
+      smSpecLuma: "实测亮度",
+      smSpecTemp: "色温",
+      smSpecLicense: "授权层级",
+      smSpecGuard: "安全门禁",
+      smGuardClean: "0 人物 · 0 人声",
+      smGuardFlagged: "含人物或人声",
+      smGitIncludedNote: "第 {cat} 类已随轻量 Git 主仓直接检出（0 MB 额外下载）。",
+      smBinaryNote: "第 {cat} 类二进制媒体分片来自 GitHub Releases v1.1.0，全量 SHA-256 校验。",
       expTitle: "50 大类交互式素材浏览器 & 自定义分片拉取构建器",
       expDesc:
         "按编号、中英文名称或合成模式实时检索全部 50 大类；勾选任意类目或场景预设，即刻生成带体积估算与 SHA-256 校验的拉取命令。",
@@ -241,10 +359,10 @@
         "CI 强制门禁：严禁重体积二进制媒体进入 Git（仅放行 preview_hub/overview.png）。",
       ],
       archRelItems: [
+        "30 秒新手精装包（--preset starter，约 120 MB）一站式内置精选空镜/音频/转场与 room_01，拉完即跑导演成片。",
         "40 个按大类切分的确定性 .tar.gz 压缩包（cat_01_media.tar.gz .. cat_46_media.tar.gz），总压缩体积 7.29 GB。",
         "每个分片压缩包与解压后的每份媒体文件均按 media_shards_manifest.json 执行全量 SHA-256 校验。",
         "scripts/fetch_media_shards.py 内置路径穿越与符号链接安全校验，确保安全落盘。",
-        "支持单类目快速试用（--category 27）、场景预设组合，以及 --base-url 自定义离线镜像。",
       ],
       licenseHeading: "资产授权分层分布（5,428 项主资产）",
       licenseTag: "MIT 代码文档 + CC0 程序化素材 + 溯源标注",
@@ -256,6 +374,19 @@
   };
 
   const QUICKSTART_TABS = {
+    starter: {
+      hintKey: "qsHintStarter",
+      code: `# 1. Clone lightweight repo (~25 MB, all 5,428 sidecars & MCP server)
+git clone https://github.com/sbraveyoung/ai-video-vault.git
+cd ai-video-vault
+
+# 2. Pull 30-second Starter Pack (~120 MB, SHA-256 verified)
+python3 scripts/fetch_media_shards.py --preset starter --pull
+
+# 3. Render a broadcast-QC 9:16 master completely offline
+python3 -B 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_director_autopilot.py \\
+  --platform douyin_9x16 --room-pack room_01 --title "Midnight Neon" --out-dir /tmp/starter_out`,
+    },
     mcp: {
       hintKey: "qsHintMcp",
       code: `# 1. Clone lightweight repo (~25 MB, all 5,428 sidecars & MCP server)
@@ -271,10 +402,11 @@ AI_VIDEO_VAULT_ROOT="$(pwd)" python3 -B mcp_server/ai_video_vault_mcp.py`,
     },
     shards: {
       hintKey: "qsHintShards",
-      code: `# Inspect all 50 categories & 40 SHA-256 media shards
+      code: `# Inspect all 50 categories, presets & 40 SHA-256 media shards
 python3 scripts/fetch_media_shards.py --list
 
-# Quick trial: pull single clue-insert category (~77 MB)
+# Quick trial: pull Starter Pack (~120 MB) or single category (~77 MB)
+python3 scripts/fetch_media_shards.py --preset starter --pull
 python3 scripts/fetch_media_shards.py --category 27 --pull
 
 # Pull a targeted multi-category pack & verify SHA-256
@@ -403,7 +535,7 @@ python3 preview_hub/server.py`,
   const state = {
     lang: "en",
     data: null,
-    qsTab: "mcp",
+    qsTab: "starter",
     cfgTab: "json",
     activeDomain: "all",
     searchQuery: "",
@@ -412,6 +544,36 @@ python3 preview_hub/server.py`,
     activePipeStage: 0,
     activeTimeline: "douyin_9x16",
     overviewIdx: 0,
+    demoIdx: 0,
+
+    // Client-side full-vault AI search state
+    aiReady: false,
+    aiAssets: [],
+    aiLexClusters: [],
+    aiTermToClusters: new Map(),
+    aiMode: "hybrid", // "hybrid" | "neural"
+    aiQuery: "",
+    aiAspect: "all",
+    aiCategory: "all",
+    aiCompMode: "all",
+    aiExcludeGuard: true,
+    aiLastResults: [],
+    aiLastMatched: 0,
+    aiLastEligible: 0,
+    aiLastMs: 0,
+    aiLastEngine: "hybrid",
+    aiActiveAsset: null,
+    aiModalTrigger: null,
+    aiSearchTimer: null,
+    aiSearchSeq: 0,
+
+    // Lazy neural runtime state
+    neuralState: "idle", // "idle" | "loading" | "ready" | "error"
+    neuralScales: null,
+    neuralVecs: null,
+    neuralDim: 384,
+    neuralExtractor: null,
+    neuralLoadPromise: null,
   };
 
   function $(id) {
@@ -504,7 +666,7 @@ python3 preview_hub/server.py`,
   }
 
   function renderQuickStart() {
-    const spec = QUICKSTART_TABS[state.qsTab] || QUICKSTART_TABS.mcp;
+    const spec = QUICKSTART_TABS[state.qsTab] || QUICKSTART_TABS.starter;
     $("qs-code").textContent = spec.code;
     $("qs-hint").textContent = t(spec.hintKey);
     document.querySelectorAll("[data-qs-tab]").forEach((btn) => {
@@ -530,6 +692,663 @@ python3 preview_hub/server.py`,
     $("arch-git-size").textContent = `~${m.git_clone_approx_mb} MB · ${fmtNum(m.git_tracked_files)} files`;
     $("arch-rel-size").textContent = `${m.media_shards} .tar.gz shards · ${tbGb} GB`;
   }
+
+  /* ========================================================================
+     Client-Side Dual-Engine AI Semantic Search (5,428 Assets)
+     ======================================================================== */
+
+  function hydrateSlimCatalog(payload) {
+    const tables = payload.tables || {};
+    const catDirs = tables.cat_dirs || {};
+    const aspects = tables.aspect_ratios || [];
+    const modes = tables.compositing_modes || [];
+    const ctemps = tables.color_temps || [];
+    const licenses = tables.license_tiers || [];
+
+    const rows = payload.assets || [];
+    const assets = new Array(rows.length);
+
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      const catNum = String(r[1]).padStart(2, "0");
+      const cdir = catDirs[catNum] || "";
+      const relPath = cdir ? `${cdir}/${r[2]}` : String(r[2] || "");
+      const titleZh = String(r[3] || "");
+      const titleEn = String(r[4] || "");
+      const summaryZh = String(r[5] || "");
+      const summaryEn = String(r[6] || "");
+      const tagsStr = String(r[7] || "");
+      const aspect = typeof r[8] === "number" ? String(aspects[r[8]] || "") : String(r[8] || "");
+      const mode = typeof r[9] === "number" ? String(modes[r[9]] || "") : String(r[9] || "");
+      const duration = r[10] === null || r[10] === undefined ? null : Number(r[10]);
+      const luma = r[11] === null || r[11] === undefined ? null : Number(r[11]);
+      const colorTemp = typeof r[12] === "number" ? String(ctemps[r[12]] || "") : String(r[12] || "");
+      const people = Boolean(r[13]);
+      const vocals = Boolean(r[14]);
+      const license = typeof r[15] === "number" ? String(licenses[r[15]] || "") : String(r[15] || "");
+
+      const titleL = `${titleZh} ${titleEn}`.toLowerCase();
+      const tagsL = tagsStr.toLowerCase();
+      const pathL = `${catNum} ${r[2] || ""}`.toLowerCase();
+      const summaryL = `${summaryZh} ${summaryEn}`.toLowerCase();
+
+      assets[i] = {
+        idx: i,
+        id: String(r[0]),
+        catNum,
+        relPath,
+        titleZh,
+        titleEn,
+        summaryZh,
+        summaryEn,
+        tagsStr,
+        aspect,
+        mode,
+        duration,
+        luma,
+        colorTemp,
+        people,
+        vocals,
+        license,
+        titleL,
+        tagsL,
+        pathL,
+        summaryL,
+        allL: `${titleL} ${tagsL} ${pathL} ${summaryL}`,
+      };
+    }
+
+    const clusters = (payload.lexicon_clusters || []).map((arr) =>
+      arr.map((term) => String(term || "").trim().toLowerCase()).filter(Boolean)
+    );
+    const termMap = new Map();
+    for (let ci = 0; ci < clusters.length; ci++) {
+      for (const term of clusters[ci]) {
+        let list = termMap.get(term);
+        if (!list) {
+          list = [];
+          termMap.set(term, list);
+        }
+        list.push(ci);
+      }
+    }
+
+    state.aiAssets = assets;
+    state.aiLexClusters = clusters;
+    state.aiTermToClusters = termMap;
+    state.aiReady = true;
+  }
+
+  function tokenizeQuery(rawQuery) {
+    const q = String(rawQuery || "").trim().toLowerCase();
+    const asciiTokens = [];
+    const cjkChunks = [];
+    const cjkBigrams = [];
+
+    const asciiMatches = q.match(/[a-z0-9]+(?:[:._/-][a-z0-9]+)*/g) || [];
+    for (const tok of asciiMatches) {
+      if (tok.length >= 2 || /^\d$/.test(tok)) {
+        asciiTokens.push(tok);
+      }
+    }
+
+    const cjkMatches = q.match(/[\u4e00-\u9fff]+/g) || [];
+    for (const chunk of cjkMatches) {
+      cjkChunks.push(chunk);
+      if (chunk.length >= 2) {
+        for (let i = 0; i < chunk.length - 1; i++) {
+          cjkBigrams.push(chunk.slice(i, i + 2));
+        }
+      }
+    }
+
+    const exactTerms = [...new Set([...asciiTokens, ...cjkChunks])];
+    const bigrams = [...new Set(cjkBigrams.filter((b) => !exactTerms.includes(b)))];
+
+    // Expand through 238 bilingual concept clusters
+    const matchedClusterIds = new Set();
+    const lookupCandidates = [...exactTerms, ...bigrams];
+    for (const tok of lookupCandidates) {
+      const cids = state.aiTermToClusters.get(tok);
+      if (cids) {
+        for (const cid of cids) matchedClusterIds.add(cid);
+      }
+    }
+
+    // Group expanded sibling terms by cluster (max 1 hit bonus per cluster)
+    const exactSet = new Set([...exactTerms, ...bigrams]);
+    const clusterExpansions = [];
+    for (const cid of matchedClusterIds) {
+      const terms = (state.aiLexClusters[cid] || []).filter((term) => !exactSet.has(term) && term.length >= 2);
+      if (terms.length > 0) {
+        clusterExpansions.push(terms.slice(0, 14));
+      }
+      if (clusterExpansions.length >= 8) break;
+    }
+
+    // Detect explicit aspect ratio & modality intent hints in query text
+    let queryAspectHint = "";
+    if (q.includes("9:16") || q.includes("9x16") || q.includes("竖屏")) queryAspectHint = "9:16";
+    else if (q.includes("16:9") || q.includes("16x9") || q.includes("横屏")) queryAspectHint = "16:9";
+    else if (q.includes("3:4") || q.includes("3x4") || q.includes("小红书")) queryAspectHint = "3:4";
+    else if (q.includes("1:1") || q.includes("1x1")) queryAspectHint = "1:1";
+
+    const wantsAudio = /(配乐|音乐|bgm|score|music|soundtrack|sfx|音效|拟音|古筝|guzheng|声场|混音|鼓点|riser)/i.test(q);
+    const wantsAlpha = /(alpha|透明|webm|免抠|rgba)/i.test(q);
+    const wantsTransition = /(转场|transition|wipe|划像|遮罩)/i.test(q);
+    const wantsHud = /(hud|瞄准镜|reticle|雷达|radar)/i.test(q);
+
+    return { q, exactTerms, bigrams, clusterExpansions, queryAspectHint, wantsAudio, wantsAlpha, wantsTransition, wantsHud };
+  }
+
+  function passesAiFilters(asset) {
+    if (state.aiExcludeGuard && (asset.people || asset.vocals)) return false;
+    if (state.aiAspect !== "all" && asset.aspect !== state.aiAspect) return false;
+    if (state.aiCategory !== "all" && asset.catNum !== state.aiCategory) return false;
+    if (state.aiCompMode !== "all" && asset.mode !== state.aiCompMode) return false;
+    return true;
+  }
+
+  function runHybridSearch(rawQuery) {
+    const t0 = performance.now();
+    const assets = state.aiAssets;
+    const qTrim = String(rawQuery || "").trim();
+
+    if (!qTrim) {
+      // Curated diverse highlights across filtered assets
+      const eligible = [];
+      const seenCats = new Map();
+      for (let i = 0; i < assets.length; i++) {
+        const a = assets[i];
+        if (!passesAiFilters(a)) continue;
+        eligible.push(a);
+      }
+      const picked = [];
+      const step = Math.max(1, Math.floor(eligible.length / (TOP_K_RESULTS * 2)));
+      for (let i = 0; i < eligible.length && picked.length < TOP_K_RESULTS; i += step) {
+        const a = eligible[i];
+        const cCount = seenCats.get(a.catNum) || 0;
+        if (cCount < 2 || state.aiCategory !== "all") {
+          seenCats.set(a.catNum, cCount + 1);
+          picked.push({ asset: a, scorePct: null });
+        }
+      }
+      if (picked.length < TOP_K_RESULTS) {
+        const pickedSet = new Set(picked.map((p) => p.asset.idx));
+        for (let i = 0; i < eligible.length && picked.length < TOP_K_RESULTS; i++) {
+          if (!pickedSet.has(eligible[i].idx)) {
+            picked.push({ asset: eligible[i], scorePct: null });
+          }
+        }
+      }
+      const ms = performance.now() - t0;
+      return { results: picked, matched: eligible.length, eligible: eligible.length, ms, engine: "hybrid" };
+    }
+
+    const {
+      q,
+      exactTerms,
+      bigrams,
+      clusterExpansions,
+      queryAspectHint,
+      wantsAudio,
+      wantsAlpha,
+      wantsTransition,
+      wantsHud,
+    } = tokenizeQuery(qTrim);
+    const scored = [];
+    let eligibleCount = 0;
+    let maxScore = 0;
+
+    for (let i = 0; i < assets.length; i++) {
+      const a = assets[i];
+      if (!passesAiFilters(a)) continue;
+      eligibleCount += 1;
+
+      const allL = a.allL;
+      let score = 0;
+      let exactHits = 0;
+
+      if (q.length >= 2 && allL.includes(q)) {
+        score += a.titleL.includes(q) ? 18 : 11;
+      }
+
+      for (let ti = 0; ti < exactTerms.length; ti++) {
+        const tok = exactTerms[ti];
+        if (!allL.includes(tok)) continue;
+        exactHits += 1;
+        if (a.titleL.includes(tok)) score += 7.5;
+        if (a.tagsL.includes(tok)) score += 5.5;
+        if (a.pathL.includes(tok)) score += 4.2;
+        if (a.summaryL.includes(tok)) score += 3.0;
+      }
+
+      for (let bi = 0; bi < bigrams.length; bi++) {
+        const bg = bigrams[bi];
+        if (!allL.includes(bg)) continue;
+        if (a.titleL.includes(bg)) score += 4.2;
+        else if (a.tagsL.includes(bg)) score += 3.4;
+        else if (a.pathL.includes(bg)) score += 2.4;
+        else score += 1.8;
+      }
+
+      for (let ci = 0; ci < clusterExpansions.length; ci++) {
+        const siblings = clusterExpansions[ci];
+        for (let si = 0; si < siblings.length; si++) {
+          const sib = siblings[si];
+          if (!allL.includes(sib)) continue;
+          if (a.titleL.includes(sib)) score += 2.8;
+          else if (a.tagsL.includes(sib)) score += 2.2;
+          else if (a.pathL.includes(sib)) score += 1.6;
+          else score += 1.2;
+          break;
+        }
+      }
+
+      if (score <= 0) continue;
+
+      if (queryAspectHint && a.aspect === queryAspectHint) score += 4.5;
+      if (wantsAudio && (a.mode === "audio_bus" || a.mode === "audio_bed_voice_pocket")) score += 6.0;
+      if (wantsAlpha && a.mode === "alpha_over") score += 4.5;
+      if (wantsTransition && (a.catNum === "03" || a.catNum === "44" || a.catNum === "39" || a.catNum === "31")) {
+        score += 4.0;
+      }
+      if (wantsHud && (a.catNum === "37" || a.catNum === "14" || a.catNum === "11")) score += 3.5;
+
+      if (exactTerms.length > 1 && exactHits > 0) {
+        score *= 1 + 0.35 * (exactHits / exactTerms.length);
+      }
+
+      if (score > maxScore) maxScore = score;
+      scored.push({ asset: a, rawScore: score });
+    }
+
+    scored.sort((a, b) => b.rawScore - a.rawScore);
+    const top = scored.slice(0, TOP_K_RESULTS).map((item, idx) => {
+      const ratio = maxScore > 0 ? item.rawScore / maxScore : 0;
+      const ceiling = Math.min(98, Math.round(72 + Math.min(26, maxScore * 1.15)));
+      const scorePct = Math.max(42, Math.min(99, Math.round(38 + ratio * (ceiling - 38) - idx * 0.15)));
+      return { asset: item.asset, scorePct };
+    });
+
+    const ms = performance.now() - t0;
+    return { results: top, matched: scored.length, eligible: eligibleCount, ms, engine: "hybrid" };
+  }
+
+  function setNeuralStatusUI(msg, pct, variant = "loading", show = true) {
+    const bar = $("neural-status-bar");
+    bar.hidden = !show;
+    bar.classList.toggle("is-warn", variant === "warn");
+    bar.classList.toggle("is-ready", variant === "ready");
+    $("neural-status-msg").textContent = msg;
+    const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+    $("neural-status-pct").textContent = `${clamped}%`;
+    $("neural-progress-bar").setAttribute("aria-valuenow", String(clamped));
+    $("neural-progress-fill").style.width = `${clamped}%`;
+  }
+
+  async function loadQuantizedVectors() {
+    if (state.neuralScales && state.neuralVecs) return;
+    const resp = await fetch("./data/neural_embeddings_q8.bin");
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} loading neural_embeddings_q8.bin`);
+    const buf = await resp.arrayBuffer();
+    const view = new DataView(buf);
+    const magic = String.fromCharCode(
+      view.getUint8(0),
+      view.getUint8(1),
+      view.getUint8(2),
+      view.getUint8(3)
+    );
+    if (magic !== "AVVQ") throw new Error(`Invalid vector binary magic: ${magic}`);
+    const count = view.getUint32(4, true);
+    const dim = view.getUint32(8, true);
+    if (count !== state.aiAssets.length) {
+      throw new Error(`Vector row count (${count}) != catalog count (${state.aiAssets.length})`);
+    }
+    const scalesOffset = 16;
+    const vecsOffset = 16 + count * 4;
+    state.neuralDim = dim;
+    state.neuralScales = new Float32Array(buf, scalesOffset, count);
+    state.neuralVecs = new Int8Array(buf, vecsOffset, count * dim);
+  }
+
+  async function ensureNeuralReady() {
+    if (state.neuralState === "ready" && state.neuralExtractor && state.neuralVecs) {
+      return true;
+    }
+    if (state.neuralLoadPromise) return state.neuralLoadPromise;
+
+    state.neuralState = "loading";
+    setNeuralStatusUI(t("aiNeuralLoadingVecs"), 6, "loading", true);
+
+    state.neuralLoadPromise = (async () => {
+      try {
+        await loadQuantizedVectors();
+        setNeuralStatusUI(t("aiNeuralLoadingModel", { model: NEURAL_MODEL_ID }), 14, "loading", true);
+
+        const transformers = await import(TRANSFORMERS_CDN);
+        if (transformers.env) {
+          transformers.env.allowLocalModels = false;
+          transformers.env.useBrowserCache = true;
+        }
+
+        const fileProgress = new Map();
+        const extractor = await transformers.pipeline("feature-extraction", NEURAL_MODEL_ID, {
+          dtype: "q8",
+          progress_callback: (info) => {
+            if (!info) return;
+            if (info.status === "progress" && info.file && typeof info.progress === "number") {
+              fileProgress.set(info.file, info.progress);
+              let sum = 0;
+              for (const v of fileProgress.values()) sum += v;
+              const avg = sum / Math.max(1, fileProgress.size);
+              const pct = 15 + avg * 0.82;
+              setNeuralStatusUI(
+                `${t("aiNeuralLoadingModel", { model: info.file.split("/").pop() || NEURAL_MODEL_ID })}`,
+                pct,
+                "loading",
+                true
+              );
+            } else if (info.status === "ready") {
+              setNeuralStatusUI(t("aiNeuralReady"), 100, "ready", true);
+            }
+          },
+        });
+
+        state.neuralExtractor = extractor;
+        state.neuralState = "ready";
+        setNeuralStatusUI(t("aiNeuralReady"), 100, "ready", true);
+        return true;
+      } catch (err) {
+        state.neuralState = "error";
+        state.neuralLoadPromise = null;
+        state.aiMode = "hybrid";
+        updateAiModeButtons();
+        setNeuralStatusUI(
+          t("aiNeuralFallback", { err: err?.message || "network/WASM error" }),
+          100,
+          "warn",
+          true
+        );
+        return false;
+      }
+    })();
+
+    return state.neuralLoadPromise;
+  }
+
+  async function runNeuralSearch(rawQuery) {
+    const qTrim = String(rawQuery || "").trim();
+    if (!qTrim) {
+      return runHybridSearch("");
+    }
+    const ok = await ensureNeuralReady();
+    if (!ok || !state.neuralExtractor || !state.neuralVecs || !state.neuralScales) {
+      return runHybridSearch(qTrim);
+    }
+
+    const t0 = performance.now();
+    const output = await state.neuralExtractor(qTrim, { pooling: "mean", normalize: true });
+    const qv = output.data;
+    const dim = state.neuralDim;
+    const vecs = state.neuralVecs;
+    const scales = state.neuralScales;
+    const assets = state.aiAssets;
+
+    const scored = [];
+    let eligibleCount = 0;
+
+    for (let i = 0; i < assets.length; i++) {
+      const a = assets[i];
+      if (!passesAiFilters(a)) continue;
+      eligibleCount += 1;
+
+      const base = i * dim;
+      let dot = 0;
+      for (let d = 0; d < dim; d++) {
+        dot += qv[d] * vecs[base + d];
+      }
+      const cos = dot * scales[i];
+      scored.push({ asset: a, cos });
+    }
+
+    scored.sort((a, b) => b.cos - a.cos);
+    const top = scored.slice(0, TOP_K_RESULTS).map((item) => ({
+      asset: item.asset,
+      scorePct: Math.max(1, Math.min(99, Math.round(Math.max(0, item.cos) * 100))),
+    }));
+
+    const ms = performance.now() - t0;
+    return { results: top, matched: scored.length, eligible: eligibleCount, ms, engine: "neural" };
+  }
+
+  function updateAiModeButtons() {
+    document.querySelectorAll("[data-ai-mode]").forEach((btn) => {
+      const active = btn.dataset.aiMode === state.aiMode;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function renderAiSampleChips() {
+    const isZh = state.lang === "zh";
+    $("ai-sample-chips").innerHTML = SAMPLE_QUERIES.map((sq) => {
+      const label = isZh ? sq.zh : sq.en;
+      return `<button type="button" class="sample-chip" data-sample-query="${escapeHtml(label)}">${escapeHtml(label)}</button>`;
+    }).join("");
+  }
+
+  function renderAiCategorySelect() {
+    const sel = $("ai-cat-select");
+    if (!sel) return;
+    const prev = state.aiCategory;
+    const isZh = state.lang === "zh";
+    const opts = [`<option value="all">${escapeHtml(t("filterAllCats"))}</option>`];
+    if (state.data && state.data.categories) {
+      for (const c of state.data.categories) {
+        const title = isZh ? c.title_zh : c.title_en;
+        opts.push(`<option value="${escapeHtml(c.num)}">${escapeHtml(c.num)} · ${escapeHtml(title)}</option>`);
+      }
+    }
+    sel.innerHTML = opts.join("");
+    sel.value = prev;
+  }
+
+  function renderAiResults() {
+    const grid = $("ai-results-grid");
+    const empty = $("ai-results-empty");
+    const summaryEl = $("ai-results-summary");
+    const latEl = $("ai-latency-text");
+
+    if (!state.aiReady) return;
+
+    const isZh = state.lang === "zh";
+    const total = fmtNum(state.aiAssets.length);
+    const msStr = state.aiLastMs.toFixed(1);
+    const engineLabel = state.aiLastEngine === "neural" ? t("aiEngineNeuralLabel") : t("aiEngineHybridLabel");
+
+    latEl.textContent =
+      state.aiLastEngine === "neural"
+        ? t("aiTelemetryNeural", { ms: msStr, total })
+        : t("aiTelemetryHybrid", { ms: msStr, total });
+
+    const qTrim = state.aiQuery.trim();
+    if (!qTrim) {
+      summaryEl.textContent = t("aiSummaryBrowse", {
+        shown: state.aiLastResults.length,
+        eligible: fmtNum(state.aiLastEligible),
+        total,
+      });
+    } else {
+      summaryEl.textContent = t("aiSummaryMatches", {
+        shown: state.aiLastResults.length,
+        matched: fmtNum(state.aiLastMatched),
+        ms: msStr,
+        engine: engineLabel,
+      });
+    }
+
+    if (state.aiLastResults.length === 0) {
+      grid.innerHTML = "";
+      grid.hidden = true;
+      empty.hidden = false;
+      return;
+    }
+
+    grid.hidden = false;
+    empty.hidden = true;
+
+    grid.innerHTML = state.aiLastResults
+      .map(({ asset: a, scorePct }) => {
+        const primaryTitle = isZh ? a.titleZh || a.titleEn : a.titleEn || a.titleZh;
+        const secondaryTitle = isZh ? a.titleEn : a.titleZh;
+        const summary = isZh ? a.summaryZh || a.summaryEn : a.summaryEn || a.summaryZh;
+
+        let scoreBadge = "";
+        if (typeof scorePct === "number") {
+          const cls = scorePct >= 80 ? "ai-score-high" : scorePct >= 58 ? "ai-score-mid" : "ai-score-base";
+          scoreBadge = `<span class="ai-score-badge ${cls} mono">${scorePct}%</span>`;
+        } else if (a.duration !== null) {
+          scoreBadge = `<span class="ai-score-badge ai-score-base mono">${a.duration}s</span>`;
+        }
+
+        const pills = [];
+        if (a.aspect) pills.push(`<span class="ai-pill ai-pill-aspect mono">${escapeHtml(a.aspect)}</span>`);
+        if (a.mode) pills.push(`<span class="ai-pill ai-pill-mode mono">${escapeHtml(a.mode)}</span>`);
+        if (a.duration !== null) pills.push(`<span class="ai-pill mono">${a.duration}s</span>`);
+        if (a.colorTemp) pills.push(`<span class="ai-pill mono">${escapeHtml(a.colorTemp)}</span>`);
+
+        return `<button type="button" class="ai-card" data-asset-idx="${a.idx}">
+          <div class="ai-card-top">
+            <span class="ai-card-id-wrap">
+              <span class="ai-cat-badge mono">${escapeHtml(a.catNum)}</span>
+              <span class="ai-card-id mono">${escapeHtml(a.id)}</span>
+            </span>
+            ${scoreBadge}
+          </div>
+          <div class="ai-card-title" title="${escapeHtml(primaryTitle)}">${escapeHtml(primaryTitle)}</div>
+          ${secondaryTitle && secondaryTitle !== primaryTitle ? `<div class="ai-card-sub" title="${escapeHtml(secondaryTitle)}">${escapeHtml(secondaryTitle)}</div>` : ""}
+          <p class="ai-card-summary">${escapeHtml(summary)}</p>
+          <div class="ai-card-pills">${pills.join("")}</div>
+        </button>`;
+      })
+      .join("");
+  }
+
+  async function executeAiSearch() {
+    if (!state.aiReady) return;
+    const seq = ++state.aiSearchSeq;
+    const q = state.aiQuery;
+    $("ai-search-clear").hidden = q.length === 0;
+
+    let res;
+    if (state.aiMode === "neural" && q.trim().length > 0) {
+      res = await runNeuralSearch(q);
+    } else {
+      res = runHybridSearch(q);
+    }
+    if (seq !== state.aiSearchSeq) return;
+
+    state.aiLastResults = res.results;
+    state.aiLastMatched = res.matched;
+    state.aiLastEligible = res.eligible;
+    state.aiLastMs = res.ms;
+    state.aiLastEngine = res.engine;
+    renderAiResults();
+  }
+
+  function scheduleAiSearch(delayMs = 35) {
+    clearTimeout(state.aiSearchTimer);
+    state.aiSearchTimer = setTimeout(() => {
+      executeAiSearch();
+    }, delayMs);
+  }
+
+  /* ========================================================================
+     Sidecar Inspector Modal
+     ======================================================================== */
+
+  function openSidecarModal(assetIdx, triggerEl = null) {
+    const a = state.aiAssets[assetIdx];
+    if (!a) return;
+    state.aiActiveAsset = a;
+    state.aiModalTrigger = triggerEl;
+    renderSidecarModal();
+    const modal = $("sidecar-modal");
+    modal.hidden = false;
+    $("sm-close").focus();
+  }
+
+  function renderSidecarModal() {
+    const a = state.aiActiveAsset;
+    if (!a) return;
+    const isZh = state.lang === "zh";
+    const repoUrl = (state.data && state.data.repo_url) || "https://github.com/sbraveyoung/ai-video-vault";
+    const catInfo = state.data?.categories?.find((c) => c.num === a.catNum);
+
+    $("sm-cat-badge").textContent = a.catNum;
+    $("sm-asset-id").textContent = a.id;
+    $("sm-title").textContent = isZh ? a.titleZh || a.titleEn : a.titleEn || a.titleZh;
+    const sub = isZh ? a.titleEn : a.titleZh;
+    $("sm-subtitle").textContent = sub && sub !== $("sm-title").textContent ? sub : "";
+    $("sm-subtitle").hidden = !$("sm-subtitle").textContent;
+    $("sm-rel-path").textContent = a.relPath;
+
+    const specs = [
+      [t("smSpecAspect"), a.aspect || "—"],
+      [t("smSpecMode"), a.mode || "—"],
+      [t("smSpecDuration"), a.duration !== null ? `${a.duration} s` : "—"],
+      [t("smSpecLuma"), a.luma !== null ? `${a.luma} / 255` : "—"],
+      [t("smSpecTemp"), a.colorTemp || "—"],
+      [t("smSpecLicense"), a.license || "—"],
+      [t("smSpecGuard"), a.people || a.vocals ? t("smGuardFlagged") : t("smGuardClean")],
+    ];
+    $("sm-spec-grid").innerHTML = specs
+      .map(
+        ([label, val]) => `<div class="sm-spec-cell">
+        <dt class="mono">${escapeHtml(label)}</dt>
+        <dd class="mono">${escapeHtml(val)}</dd>
+      </div>`
+      )
+      .join("");
+
+    $("sm-summary-zh").textContent = a.summaryZh || "—";
+    $("sm-summary-en").textContent = a.summaryEn || "—";
+
+    const tags = a.tagsStr ? a.tagsStr.split(/\s+/).filter(Boolean) : [];
+    $("sm-tags-wrap").innerHTML = tags
+      .map((tag) => `<span class="ai-pill mono">${escapeHtml(tag)}</span>`)
+      .join("");
+    $("sm-tags-wrap").hidden = tags.length === 0;
+
+    const encodedPath = a.relPath
+      .split("/")
+      .map((seg) => encodeURIComponent(seg))
+      .join("/");
+    $("sm-meta-link").href = `${repoUrl}/blob/master/${encodedPath}.meta.json`;
+    $("sm-pull-cmd").textContent = `python3 scripts/fetch_media_shards.py --category ${a.catNum} --pull`;
+
+    const isBinary = catInfo ? Boolean(catInfo.has_binary_media) : true;
+    $("sm-pull-note").textContent = isBinary
+      ? t("smBinaryNote", { cat: a.catNum })
+      : t("smGitIncludedNote", { cat: a.catNum });
+  }
+
+  function closeSidecarModal() {
+    const modal = $("sidecar-modal");
+    if (!modal.hidden) {
+      modal.hidden = true;
+      state.aiActiveAsset = null;
+      if (state.aiModalTrigger && typeof state.aiModalTrigger.focus === "function") {
+        state.aiModalTrigger.focus();
+      }
+      state.aiModalTrigger = null;
+    }
+  }
+
+  /* ========================================================================
+     50-Category Explorer & Custom Shard Builder
+     ======================================================================== */
 
   function renderPresets() {
     if (!state.data) return;
@@ -871,6 +1690,10 @@ python3 preview_hub/server.py`,
   function renderAllDynamic() {
     renderQuickStart();
     renderTelemetry();
+    renderAiSampleChips();
+    renderAiCategorySelect();
+    if (state.aiReady) renderAiResults();
+    if (state.aiActiveAsset) renderSidecarModal();
     renderPresets();
     renderDomainChips();
     renderCategories();
@@ -920,7 +1743,22 @@ python3 preview_hub/server.py`,
     }
   }
 
-  function setupPanoramaFallback() {
+  function setupMediaFallbacks() {
+    // 1. Live 15s Workflow Demo GIF graceful fallback chain
+    const demoImg = $("hero-demo-img");
+    if (demoImg) {
+      demoImg.addEventListener("error", () => {
+        state.demoIdx += 1;
+        if (state.demoIdx < DEMO_FALLBACKS.length) {
+          demoImg.src = DEMO_FALLBACKS[state.demoIdx];
+        } else {
+          const strip = $("live-demo");
+          if (strip) strip.hidden = true;
+        }
+      });
+    }
+
+    // 2. 50-Category Overview Panorama + Lightbox
     const img = $("panorama-img");
     const btn = $("panorama-btn");
     const lb = $("lightbox");
@@ -952,8 +1790,14 @@ python3 preview_hub/server.py`,
 
     $("lightbox-close").addEventListener("click", closeLb);
     $("lightbox-backdrop").addEventListener("click", closeLb);
+    $("sm-close").addEventListener("click", closeSidecarModal);
+    $("sm-backdrop").addEventListener("click", closeSidecarModal);
+
     document.addEventListener("keydown", (ev) => {
-      if (ev.key === "Escape") closeLb();
+      if (ev.key === "Escape") {
+        closeSidecarModal();
+        closeLb();
+      }
     });
   }
 
@@ -1017,11 +1861,116 @@ python3 preview_hub/server.py`,
 
     $("timeline-drawer").addEventListener("toggle", updateTimelineSummaryHint);
 
+    // AI Search Engine Mode toggle
+    document.querySelectorAll("[data-ai-mode]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const nextMode = btn.dataset.aiMode;
+        if (nextMode === "neural") {
+          state.aiMode = "neural";
+          updateAiModeButtons();
+          const ok = await ensureNeuralReady();
+          if (ok) {
+            executeAiSearch();
+          } else {
+            executeAiSearch();
+          }
+        } else {
+          state.aiMode = "hybrid";
+          updateAiModeButtons();
+          if (state.neuralState !== "ready") {
+            $("neural-status-bar").hidden = true;
+          }
+          executeAiSearch();
+        }
+      });
+    });
+
+    // AI Search Input
+    const aiInput = $("ai-search-input");
+    aiInput.addEventListener("input", (ev) => {
+      state.aiQuery = ev.target.value || "";
+      scheduleAiSearch(state.aiMode === "neural" ? 180 : 30);
+    });
+    aiInput.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        clearTimeout(state.aiSearchTimer);
+        executeAiSearch();
+      }
+    });
+
+    $("ai-search-clear").addEventListener("click", () => {
+      state.aiQuery = "";
+      aiInput.value = "";
+      aiInput.focus();
+      executeAiSearch();
+    });
+
+    // AI Filters
+    $("ai-cat-select").addEventListener("change", (ev) => {
+      state.aiCategory = ev.target.value || "all";
+      executeAiSearch();
+    });
+
+    $("ai-mode-select").addEventListener("change", (ev) => {
+      state.aiCompMode = ev.target.value || "all";
+      executeAiSearch();
+    });
+
+    $("ai-exclude-guard").addEventListener("change", (ev) => {
+      state.aiExcludeGuard = Boolean(ev.target.checked);
+      executeAiSearch();
+    });
+
+    $("ai-reset-btn").addEventListener("click", () => {
+      state.aiQuery = "";
+      state.aiAspect = "all";
+      state.aiCategory = "all";
+      state.aiCompMode = "all";
+      state.aiExcludeGuard = true;
+      aiInput.value = "";
+      $("ai-cat-select").value = "all";
+      $("ai-mode-select").value = "all";
+      $("ai-exclude-guard").checked = true;
+      document.querySelectorAll("[data-aspect]").forEach((b) => {
+        const active = b.dataset.aspect === "all";
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      executeAiSearch();
+    });
+
     document.addEventListener("click", (ev) => {
       const copyBtn = ev.target.closest("[data-copy-target]");
       if (copyBtn) {
         const targetEl = $(copyBtn.dataset.copyTarget);
         if (targetEl) copyText(targetEl.textContent || "", copyBtn);
+        return;
+      }
+
+      const sampleBtn = ev.target.closest("[data-sample-query]");
+      if (sampleBtn) {
+        const q = sampleBtn.dataset.sampleQuery || "";
+        state.aiQuery = q;
+        aiInput.value = q;
+        executeAiSearch();
+        return;
+      }
+
+      const aspectBtn = ev.target.closest("[data-aspect]");
+      if (aspectBtn) {
+        state.aiAspect = aspectBtn.dataset.aspect || "all";
+        document.querySelectorAll("[data-aspect]").forEach((b) => {
+          const active = b.dataset.aspect === state.aiAspect;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        executeAiSearch();
+        return;
+      }
+
+      const assetCard = ev.target.closest("[data-asset-idx]");
+      if (assetCard) {
+        openSidecarModal(Number(assetCard.dataset.assetIdx), assetCard);
         return;
       }
 
@@ -1093,21 +2042,38 @@ python3 preview_hub/server.py`,
 
   async function init() {
     state.lang = detectInitialLang();
-    setupPanoramaFallback();
+    setupMediaFallbacks();
     bindEvents();
     setLang(state.lang, false);
 
-    try {
-      const resp = await fetch("./data/vault-summary.json", { cache: "no-cache" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      state.data = await resp.json();
+    const [summaryRes, catalogRes] = await Promise.allSettled([
+      fetch("./data/vault-summary.json", { cache: "no-cache" }).then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      }),
+      fetch("./data/asset_catalog_slim.json", { cache: "no-cache" }).then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      }),
+    ]);
+
+    if (summaryRes.status === "fulfilled") {
+      state.data = summaryRes.value;
       $("status-banner").hidden = true;
       renderAllDynamic();
-    } catch (err) {
+    } else {
       const banner = $("status-banner");
-      banner.textContent = `${t("errLoadData")} (${err.message})`;
+      banner.textContent = `${t("errLoadData")} (${summaryRes.reason?.message || "error"})`;
       banner.hidden = false;
       $("cat-grid").innerHTML = `<div class="loading-skeleton">${escapeHtml(t("errLoadData"))}</div>`;
+    }
+
+    if (catalogRes.status === "fulfilled") {
+      hydrateSlimCatalog(catalogRes.value);
+      renderAiCategorySelect();
+      executeAiSearch();
+    } else {
+      $("ai-results-grid").innerHTML = `<div class="loading-skeleton">${escapeHtml(t("aiErrIndex"))}</div>`;
     }
   }
 

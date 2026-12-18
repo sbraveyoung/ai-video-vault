@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <title>AI Video Vault — 50-Category AI-Native Video Production Asset Library &amp; MCP Engine</title>
-  <meta name="description" content="50 categories, 5,428 assets with 1:1 .meta.json sidecars, 10-tool zero-dependency MCP stdio server, dual semantic + ChromaDB search, offline FFmpeg R128 Autopilot Director, and 40 SHA-256 GitHub Release media shards.">
+  <meta name="description" content="50 categories, 5,428 assets with 1:1 .meta.json sidecars, live browser-local hybrid + Transformers.js multilingual neural search, 10-tool zero-dependency MCP stdio server, offline FFmpeg R128 Autopilot Director, and 40 SHA-256 GitHub Release media shards.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -25,11 +25,12 @@
         </svg>
         <span class="brand-text">
           <span class="brand-name">AI Video Vault</span>
-          <span class="brand-ver mono">v1.1.0</span>
+          <span class="brand-ver mono">v1.2.0</span>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#ai-search" data-i18n="navAiSearch">AI Search</a>
         <a href="#explorer" data-i18n="navExplorer">Explorer</a>
         <a href="#pipeline" data-i18n="navPipeline">Pipeline</a>
         <a href="#showcase" data-i18n="navShowcase">Showcase</a>
@@ -42,7 +43,7 @@
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
         </div>
-        <a class="btn btn-subtle hide-xs" href="https://github.com/sbraveyoung/ai-video-vault/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" data-i18n="btnReleases">v1.1.0 Releases</a>
+        <a class="btn btn-subtle hide-xs" href="https://github.com/sbraveyoung/ai-video-vault/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" data-i18n="btnReleases">Releases</a>
         <a class="btn btn-amber" href="https://github.com/sbraveyoung/ai-video-vault" target="_blank" rel="noopener noreferrer">
           <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
@@ -57,7 +58,7 @@
     <!-- Loading / Error Banner (hidden on normal load) -->
     <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
 
-    <!-- 1. Hero + Quick Start Console + Broadcast Telemetry Bar -->
+    <!-- 1. Hero + Quick Start Console + Broadcast Telemetry Bar + Live 15s Workflow Demo -->
     <section class="hero-section" id="quick-start">
       <div class="container">
         <div class="timecode-rail mono" aria-label="Broadcast mastering specifications">
@@ -75,11 +76,11 @@
           <div class="hero-copy">
             <h1 data-i18n="heroTitle">Broadcast-Grade Video Asset Vault for AI Agents &amp; Offline Mastering</h1>
             <p class="hero-lead" data-i18n="heroLead">
-              50 zero-gap categories (5,428 assets + 1:1 .meta.json sidecars) paired with a zero-dependency 10-tool MCP stdio server, dual hybrid + ChromaDB neural search, turnkey FFmpeg R128 Autopilot Director, and 40 SHA-256 media shards.
+              50 zero-gap categories (5,428 assets + 1:1 .meta.json sidecars) paired with live browser-local AI semantic search, a zero-dependency 10-tool MCP stdio server, turnkey FFmpeg R128 Autopilot Director, and a 30-second Starter Pack.
             </p>
             <div class="hero-cta-row">
-              <a class="btn btn-amber btn-lg" href="#explorer" data-i18n="heroCtaExplore">Explore 50 Categories &amp; Build Pull Command</a>
-              <a class="btn btn-outline btn-lg" href="#showcase" data-i18n="heroCtaShowcase">Audit Flagship Rehearsal</a>
+              <a class="btn btn-amber btn-lg" href="#ai-search" data-i18n="heroCtaSearch">Search 5,428 Assets Live (AI)</a>
+              <a class="btn btn-outline btn-lg" href="#explorer" data-i18n="heroCtaExplore">50-Category Shard Builder</a>
             </div>
             <ul class="guardrail-strip" aria-label="Core engineering guarantees">
               <li data-i18n="guardZeroChar">Zero code-drawn characters</li>
@@ -89,19 +90,20 @@
             </ul>
           </div>
 
-          <!-- 3-Tab Quick Start Console -->
+          <!-- 4-Tab Quick Start Console (Starter Pack #1 recommended) -->
           <div class="console-deck" aria-label="Quick Start Console">
             <div class="console-header">
               <div class="console-tabs" role="tablist" aria-label="Quick Start Modes">
-                <button type="button" class="console-tab is-active" role="tab" id="tab-mcp" aria-selected="true" aria-controls="panel-qs" data-qs-tab="mcp" data-i18n="qsTabMcp">AI Agent / MCP</button>
-                <button type="button" class="console-tab" role="tab" id="tab-shards" aria-selected="false" aria-controls="panel-qs" data-qs-tab="shards" data-i18n="qsTabShards">Pull Media Shards</button>
-                <button type="button" class="console-tab" role="tab" id="tab-autopilot" aria-selected="false" aria-controls="panel-qs" data-qs-tab="autopilot" data-i18n="qsTabAutopilot">Autopilot Director</button>
+                <button type="button" class="console-tab is-active" role="tab" id="tab-starter" aria-selected="true" aria-controls="panel-qs" data-qs-tab="starter" data-i18n="qsTabStarter">Starter Pack (~120 MB, 30s)</button>
+                <button type="button" class="console-tab" role="tab" id="tab-mcp" aria-selected="false" aria-controls="panel-qs" data-qs-tab="mcp" data-i18n="qsTabMcp">AI Agent / MCP</button>
+                <button type="button" class="console-tab" role="tab" id="tab-shards" aria-selected="false" aria-controls="panel-qs" data-qs-tab="shards" data-i18n="qsTabShards">Pull Shards</button>
+                <button type="button" class="console-tab" role="tab" id="tab-autopilot" aria-selected="false" aria-controls="panel-qs" data-qs-tab="autopilot" data-i18n="qsTabAutopilot">Autopilot</button>
               </div>
               <button type="button" class="copy-btn" id="qs-copy-btn" data-copy-target="qs-code">
                 <span class="copy-label" data-i18n="btnCopy">Copy</span>
               </button>
             </div>
-            <div class="console-body" id="panel-qs" role="tabpanel" aria-labelledby="tab-mcp">
+            <div class="console-body" id="panel-qs" role="tabpanel" aria-labelledby="tab-starter">
               <pre class="code-block mono"><code id="qs-code"></code></pre>
             </div>
             <div class="console-foot">
@@ -144,15 +146,162 @@
             <span class="telemetry-sub mono" id="m-git-files">7,323 Git Files</span>
           </div>
         </dl>
+
+        <!-- Live 15s Workflow Demo Monitor -->
+        <div class="hero-demo-strip" id="live-demo">
+          <div class="hero-demo-bar">
+            <div class="hero-demo-label">
+              <span class="tc-dot" aria-hidden="true"></span>
+              <span class="mono hero-demo-tag" data-i18n="demoTag">LIVE 15s WORKFLOW DEMO</span>
+              <span class="hero-demo-title" data-i18n="demoTitle">Clone (25 MB) → Starter Pack (~120 MB) → Dual AI Search → R128 Master &amp; NLE Handoff</span>
+            </div>
+            <a class="btn btn-subtle btn-sm" href="#showcase" data-i18n="demoAuditBtn">Inspect Full QC Audit</a>
+          </div>
+          <div class="hero-demo-media">
+            <img
+              id="hero-demo-img"
+              src="./assets/demo_preview.gif"
+              alt="AI Video Vault 15-second end-to-end workflow demo preview"
+              loading="eager"
+              decoding="async"
+            >
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 2. 50-Category Interactive Vault Explorer & Custom Shard Pull Builder -->
+    <!-- 2. Full-Vault 5,428-Asset Client-Side Dual-Engine AI Semantic Search -->
+    <section class="section section-alt" id="ai-search">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow mono">01 — CLIENT-SIDE DUAL-ENGINE AI SEARCH</p>
+            <h2 data-i18n="aiTitle">AI Semantic Asset Search (5,428 Assets)</h2>
+          </div>
+          <p class="section-desc" data-i18n="aiDesc">
+            Search all 5,428 vault assets directly in your browser with zero backend. Start instantly with sub-15ms hybrid bilingual lexicon search, or enable local Transformers.js multilingual neural embeddings on demand.
+          </p>
+        </div>
+
+        <!-- Dual-Engine Mode Switcher & Neural Progress Rail -->
+        <div class="ai-engine-bar">
+          <div class="engine-toggle" role="group" aria-label="Search Engine Mode">
+            <button type="button" class="engine-btn is-active" id="btn-mode-hybrid" data-ai-mode="hybrid" aria-pressed="true">
+              <span class="engine-dot engine-dot-emerald" aria-hidden="true"></span>
+              <span data-i18n="aiModeHybrid">Instant Hybrid (&lt;15ms)</span>
+            </button>
+            <button type="button" class="engine-btn" id="btn-mode-neural" data-ai-mode="neural" aria-pressed="false">
+              <span class="engine-dot engine-dot-cyan" aria-hidden="true"></span>
+              <span data-i18n="aiModeNeural">Browser Neural AI (Transformers.js)</span>
+            </button>
+          </div>
+
+          <div class="ai-telemetry-pill mono" id="ai-telemetry" aria-live="polite">
+            <span id="ai-latency-text">Loading 5,428-asset index...</span>
+          </div>
+        </div>
+
+        <!-- Neural Model Download / Cache / Fallback Status Rail -->
+        <div class="neural-status-bar" id="neural-status-bar" hidden>
+          <div class="neural-status-top">
+            <span class="neural-status-msg mono" id="neural-status-msg">Initializing Transformers.js...</span>
+            <span class="neural-status-pct mono" id="neural-status-pct">0%</span>
+          </div>
+          <div class="neural-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="neural-progress-bar">
+            <div class="neural-progress-fill" id="neural-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Main AI Search Input + Sample Query Chips -->
+        <div class="ai-search-box">
+          <div class="search-wrap">
+            <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="search"
+              id="ai-search-input"
+              class="search-input ai-search-input"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Semantic search across all 5,428 assets"
+              data-i18n-placeholder="aiSearchPlaceholder"
+              placeholder="Search 5,428 assets in English or Chinese (e.g. rainy neon city, 雨夜霓虹, alpha transition, zen guzheng)..."
+            >
+            <button type="button" class="ai-clear-btn" id="ai-search-clear" hidden aria-label="Clear search query">×</button>
+          </div>
+
+          <div class="sample-chips-row" aria-label="Sample queries">
+            <span class="preset-label" data-i18n="aiSamplesLabel">Try queries:</span>
+            <div class="sample-chips" id="ai-sample-chips"></div>
+          </div>
+        </div>
+
+        <!-- Rich Filter Toolbar -->
+        <div class="ai-filters-bar">
+          <div class="ai-filter-group">
+            <span class="ai-filter-label mono" data-i18n="aiFilterAspect">Aspect</span>
+            <div class="aspect-pills" id="ai-aspect-pills" role="group" aria-label="Aspect ratio filter">
+              <button type="button" class="aspect-pill is-active" data-aspect="all" aria-pressed="true" data-i18n="filterAll">All</button>
+              <button type="button" class="aspect-pill mono" data-aspect="9:16" aria-pressed="false">9:16</button>
+              <button type="button" class="aspect-pill mono" data-aspect="16:9" aria-pressed="false">16:9</button>
+              <button type="button" class="aspect-pill mono" data-aspect="3:4" aria-pressed="false">3:4</button>
+              <button type="button" class="aspect-pill mono" data-aspect="1:1" aria-pressed="false">1:1</button>
+            </div>
+          </div>
+
+          <div class="ai-filter-group">
+            <label class="ai-filter-label mono" for="ai-cat-select" data-i18n="aiFilterCategory">Category</label>
+            <select id="ai-cat-select" class="ai-select">
+              <option value="all">All 50 Categories</option>
+            </select>
+          </div>
+
+          <div class="ai-filter-group">
+            <label class="ai-filter-label mono" for="ai-mode-select" data-i18n="aiFilterMode">Compositing</label>
+            <select id="ai-mode-select" class="ai-select mono">
+              <option value="all" data-i18n="filterAllModes">All Modes</option>
+              <option value="direct_track">direct_track</option>
+              <option value="alpha_over">alpha_over</option>
+              <option value="screen_blend">screen_blend</option>
+              <option value="audio_bus">audio_bus</option>
+              <option value="luma_matte">luma_matte</option>
+              <option value="lut3d_grade">lut3d_grade</option>
+              <option value="3d_scene_import">3d_scene_import</option>
+            </select>
+          </div>
+
+          <label class="ai-guard-check">
+            <input type="checkbox" id="ai-exclude-guard" checked>
+            <span data-i18n="aiExcludeGuard">Exclude People &amp; Vocals</span>
+          </label>
+        </div>
+
+        <!-- Results Header & 24-Card Results Grid -->
+        <div class="ai-results-meta" id="ai-results-meta">
+          <span class="mono" id="ai-results-summary">Preparing 5,428-asset search index...</span>
+          <span class="ai-results-hint" data-i18n="aiClickHint">Click any asset card to open its full Sidecar Inspector &amp; pull command.</span>
+        </div>
+
+        <div class="ai-results-grid" id="ai-results-grid" aria-live="polite">
+          <div class="loading-skeleton" data-i18n="aiLoadingIndex">Loading 5,428-asset bilingual search index...</div>
+        </div>
+
+        <div class="empty-state" id="ai-results-empty" hidden>
+          <p class="empty-title" data-i18n="aiEmptyTitle">No matching assets found</p>
+          <p class="empty-desc" data-i18n="aiEmptyDesc">Try broader bilingual keywords, switch aspect/category filters back to All, or enable Browser Neural AI.</p>
+          <button type="button" class="btn btn-outline" id="ai-reset-btn" data-i18n="expResetBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 50-Category Interactive Vault Explorer & Custom Shard Pull Builder -->
     <section class="section" id="explorer">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow mono">01 — CATALOG &amp; SHARD BUILDER</p>
+            <p class="eyebrow mono">02 — CATALOG &amp; SHARD BUILDER</p>
             <h2 data-i18n="expTitle">50-Category Vault Explorer &amp; Custom Shard Pull Builder</h2>
           </div>
           <p class="section-desc" data-i18n="expDesc">
@@ -189,7 +338,7 @@
         <!-- Domain Filter Chips -->
         <div class="domain-chips" id="domain-chips" role="group" aria-label="Category domain filters"></div>
 
-        <!-- 50-Category Matrix + Docked Shard Pull Bar (scoped so dock never covers header/search) -->
+        <!-- 50-Category Matrix + Docked Shard Pull Bar -->
         <div class="explorer-matrix-wrap">
           <div class="cat-grid" id="cat-grid" aria-live="polite">
             <div class="loading-skeleton" data-i18n="loadingCatalog">Loading live 50-category vault metadata...</div>
@@ -223,12 +372,12 @@
       </div>
     </section>
 
-    <!-- 3. Visual Panorama & 5-Stage Offline Production Pipeline -->
+    <!-- 4. Visual Panorama & 5-Stage Offline Production Pipeline -->
     <section class="section section-alt" id="pipeline">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow mono">02 — VISUAL PANORAMA &amp; OFFLINE PIPELINE</p>
+            <p class="eyebrow mono">03 — VISUAL PANORAMA &amp; OFFLINE PIPELINE</p>
             <h2 data-i18n="pipeTitle">50-Category Panorama &amp; 5-Stage Offline Mastering Pipeline</h2>
           </div>
           <p class="section-desc" data-i18n="pipeDesc">
@@ -288,12 +437,12 @@
       </div>
     </section>
 
-    <!-- 4. Real Flagship Showcase Rehearsal -->
+    <!-- 5. Real Flagship Showcase Rehearsal -->
     <section class="section" id="showcase">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow mono">03 — VERIFIED FLAGSHIP REHEARSAL</p>
+            <p class="eyebrow mono">04 — VERIFIED FLAGSHIP REHEARSAL</p>
             <h2 data-i18n="showTitle">End-to-End Autopilot Rehearsal: Midnight Neon</h2>
           </div>
           <div class="section-links">
@@ -329,12 +478,12 @@
       </div>
     </section>
 
-    <!-- 5. AI Agent Ecosystem (10 MCP Tools · 3 Resources · 6 Modular Skills) -->
+    <!-- 6. AI Agent Ecosystem (10 MCP Tools · 3 Resources · 6 Modular Skills) -->
     <section class="section section-alt" id="mcp">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow mono">04 — MCP STDIO SERVER &amp; AGENT SKILLS</p>
+            <p class="eyebrow mono">05 — MCP STDIO SERVER &amp; AGENT SKILLS</p>
             <h2 data-i18n="mcpTitle">AI Agent Ecosystem: 10 MCP Tools, 3 Resources &amp; 6 Domain Skills</h2>
           </div>
           <p class="section-desc" data-i18n="mcpDesc">
@@ -375,12 +524,12 @@
       </div>
     </section>
 
-    <!-- 6. Lightweight Git + Releases Architecture & License Breakdown -->
+    <!-- 7. Lightweight Git + Releases Architecture & License Breakdown -->
     <section class="section" id="architecture">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow mono">05 — STORAGE ARCHITECTURE &amp; LICENSING</p>
+            <p class="eyebrow mono">06 — STORAGE ARCHITECTURE &amp; LICENSING</p>
             <h2 data-i18n="archTitle">Lightweight Git Repository + On-Demand SHA-256 Media Shards</h2>
           </div>
           <p class="section-desc" data-i18n="archDesc">
@@ -400,7 +549,7 @@
 
           <div class="arch-col">
             <div class="arch-col-head">
-              <span class="arch-pill pill-amber mono">RELEASES v1.1.0</span>
+              <span class="arch-pill pill-amber mono">RELEASES v1.1.0 + v1.2.0</span>
               <span class="arch-size mono" id="arch-rel-size">40 .tar.gz shards · 7.29 GB</span>
             </div>
             <h3 data-i18n="archRelTitle">Deterministic Binary Media Packs (SHA-256)</h3>
@@ -451,6 +600,56 @@
       </div>
       <div class="lightbox-scroll">
         <img id="lightbox-img" src="" alt="Full-resolution 50-category overview panorama">
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessible Sidecar Inspector Modal -->
+  <div class="lightbox" id="sidecar-modal" role="dialog" aria-modal="true" aria-labelledby="sm-title" hidden>
+    <div class="lightbox-backdrop" id="sm-backdrop"></div>
+    <div class="lightbox-content sidecar-modal-content">
+      <div class="lightbox-bar">
+        <div class="sm-bar-left">
+          <span class="sm-cat-badge mono" id="sm-cat-badge">01</span>
+          <span class="mono sm-asset-id" id="sm-asset-id">asset_id</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="sm-close" data-i18n="btnClose">Close (Esc)</button>
+      </div>
+      <div class="sm-body">
+        <div class="sm-head-block">
+          <h3 class="sm-title" id="sm-title"></h3>
+          <p class="sm-subtitle" id="sm-subtitle"></p>
+          <div class="sm-path mono" id="sm-rel-path"></div>
+        </div>
+
+        <dl class="sm-spec-grid" id="sm-spec-grid"></dl>
+
+        <div class="sm-summaries">
+          <div class="sm-summary-row">
+            <span class="sm-lang-tag mono">ZH</span>
+            <p id="sm-summary-zh"></p>
+          </div>
+          <div class="sm-summary-row">
+            <span class="sm-lang-tag mono">EN</span>
+            <p id="sm-summary-en"></p>
+          </div>
+        </div>
+
+        <div class="sm-tags-wrap" id="sm-tags-wrap"></div>
+
+        <div class="sm-pull-panel">
+          <div class="sm-pull-head">
+            <span class="mono" data-i18n="smPullHeading">PULL THIS ASSET'S CATEGORY SHARD</span>
+            <div class="sm-pull-actions">
+              <a class="btn btn-outline btn-sm" id="sm-meta-link" href="#" target="_blank" rel="noopener noreferrer" data-i18n="smViewMeta">View .meta.json on GitHub</a>
+              <button type="button" class="copy-btn copy-btn-amber" id="sm-copy-btn" data-copy-target="sm-pull-cmd">
+                <span class="copy-label" data-i18n="btnCopyCmd">Copy Pull Command</span>
+              </button>
+            </div>
+          </div>
+          <pre class="code-block mono"><code id="sm-pull-cmd"></code></pre>
+          <p class="sm-pull-note" id="sm-pull-note"></p>
+        </div>
       </div>
     </div>
   </div>
