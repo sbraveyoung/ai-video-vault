@@ -384,16 +384,35 @@ def main() -> int:
     if orphan_metas:
         errors.append(f"Orphan .meta.json sidecars ({len(orphan_metas)}): {orphan_metas[:5]}")
 
-    # Root AI files, index, router, semantic index, shard manifest, MCP, skills & infra integrity
-    root_docs = [ROOT / "AGENTS.md", ROOT / "CLAUDE.md", ROOT / "AI_EDITOR_INTEGRATION_SPEC.md", ROOT / "README.md"]
-    for doc in root_docs:
+    # Root AI files, bilingual public docs, index, router, semantic index, shard manifest, MCP, skills & infra integrity
+    root_docs = [
+        ROOT / "AGENTS.md",
+        ROOT / "CLAUDE.md",
+        ROOT / "AI_EDITOR_INTEGRATION_SPEC.md",
+        ROOT / "README.md",
+        ROOT / "README.zh-CN.md",
+    ]
+    bilingual_docs = [
+        ROOT / "docs/en/AGENTS.md",
+        ROOT / "docs/en/CLAUDE.md",
+        ROOT / "docs/en/AI_EDITOR_INTEGRATION_SPEC.md",
+        ROOT / "docs/zh-CN/AGENTS.md",
+        ROOT / "mcp_server/README.md",
+        ROOT / "mcp_server/README.zh-CN.md",
+        ROOT / "examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md",
+    ]
+    public_docs = root_docs + bilingual_docs
+    for doc in public_docs:
+        rel_doc = doc.relative_to(ROOT).as_posix()
         if not doc.is_file():
-            errors.append(f"Missing root doc: {doc.name}")
+            errors.append(f"Missing public doc: {rel_doc}")
         else:
             txt = doc.read_text(encoding="utf-8")
             for ln in txt.splitlines():
                 if ln.strip().startswith("|") and ("http://" in ln or "https://" in ln):
-                    errors.append(f"URL inside Markdown table in {doc.name}: {ln[:80]}")
+                    errors.append(f"URL inside Markdown table in {rel_doc}: {ln[:80]}")
+            if "/Users/sbraveyoung" in txt or "tail8fc667" in txt:
+                errors.append(f"Personal path/private host leak in {rel_doc}")
     if (ROOT / "AGENTS.md").is_file() and (ROOT / "AGENTS.md").stat().st_size > 15 * 1024:
         errors.append(f"AGENTS.md exceeds 15 KB ({(ROOT / 'AGENTS.md').stat().st_size} bytes)")
 
@@ -491,7 +510,7 @@ def main() -> int:
     pys = by_ext(".py") + [p for p in infra_pys if p.is_file()]
     xmls = by_ext(".xml")
     jsxs = by_ext(".jsx", ".js") + [ROOT / "preview_hub/app.js"]
-    texts = by_ext(".md", ".ass", ".srt", ".setting", ".obj", ".mtl") + root_docs + [ROOT / "preview_hub/index.html"] + [p for p in infra_texts if p.is_file()]
+    texts = by_ext(".md", ".ass", ".srt", ".setting", ".obj", ".mtl") + public_docs + [ROOT / "preview_hub/index.html"] + [p for p in infra_texts if p.is_file()]
 
     covered = {
         p for grp in (pngs, svgs, wavs, mp3s, mp4s, webms, glbs, luts, htmls, glsls, shs, jsons, pys, xmls, jsxs, texts)
@@ -532,7 +551,7 @@ def main() -> int:
 
     print("ALL CHECKS PASSED (exit code 0)")
     print(f"  - Directories verified: {len(top_dirs)} contiguous (01_..50_), Primary assets: {len(primary_files)}, 1:1 Sidecars: {len(meta_files)}, Total files: {len(all_files)} (100% coverage)")
-    print(f"  - Root AI & Infra layer: 4 manuals (0 table URLs, AGENTS<=15KB) + ai_catalog_index.jsonl ({len(primary_files)} lines) + ai_tag_router.json + ai_semantic_index.npz (128d) + manifest.json + media_shards_manifest.json + MCP server/tests + {len(skill_docs)} skills + 6 lifecycle scripts + LICENSE/.gitignore/.gitattributes")
+    print(f"  - Root AI & Infra layer: {len(public_docs)} bilingual public docs (0 table URLs, 0 personal leaks, AGENTS<=15KB) + ai_catalog_index.jsonl ({len(primary_files)} lines) + ai_tag_router.json + ai_semantic_index.npz (128d) + manifest.json + media_shards_manifest.json + MCP server/tests + {len(skill_docs)} skills + 6 lifecycle scripts + LICENSE/.gitignore/.gitattributes")
     print(f"  - PNGs: {len(pngs)} (incl. 2 overviews, 270 RGBA overlays/mattes/covers/fg/gates/boxes validated) | SVGs: {len(svgs)}")
     print(f"  - Audio: {len(wavs)} WAVs (48kHz stereo, adaptive RMS/peak) + {len(mp3s)} MP3s")
     print(f"  - Video: {len(mp4s)} H.264 yuv420p MP4s + {len(webms)} VP9 Alpha WebMs")

@@ -1,7 +1,10 @@
-# AGENTS.md — AI 视频素材库操作总手册 / AI Agent Operating Manual
+# AGENTS.md — AI 视频素材库操作总手册
 
-> **Root**: `$AI_VIDEO_VAULT_ROOT`（`/Users/sbraveyoung/Downloads/AI/video`）· **Scale**: **50 Categories** (`01_`–`50_`, 0 gaps) · **5,428 Assets** · **5,428 `.meta.json`** (1:1, 10,856 files, 7.68 GB)
-> **Repo**: https://github.com/sbraveyoung/ai-video-vault · **For**: Antigravity · Claude Code · Codex · Cursor · Windsurf · OpenCode · Herdr · Cline · MCP 客户端 · Python 剪辑引擎
+**简体中文** | [English](./docs/en/AGENTS.md) | [官方网站](https://sbraveyoung.github.io/ai-video-vault/)
+
+> **Root**: `$AI_VIDEO_VAULT_ROOT`（默认当前仓库根）· **Scale**: **50 Categories** (`01_`–`50_`, 0 gaps) · **5,428 Assets** · **5,428 `.meta.json`** (1:1, 10,856 files, 7.68 GB)
+> **Website**: https://sbraveyoung.github.io/ai-video-vault/ · **Repo**: https://github.com/sbraveyoung/ai-video-vault
+> **For**: Antigravity · Claude Code · Codex · Cursor · Windsurf · OpenCode · Herdr · Cline · MCP 客户端 · Python 剪辑引擎
 
 ---
 
@@ -9,7 +12,7 @@
 
 **第一铁律**：**严禁 `glob` 扫盘；严禁 `read_file` 二进制媒体（`.png`/`.jpg`/`.mp4`/`.webm`/`.wav`/`.mp3`/`.glb`）。**
 
-1. **MCP & 全局集成**：`mcp_server/ai_video_vault_mcp.py` 暴露 **10 Tools**（`vault_doctor`/`search_assets`/`vault_neural_search`/`get_asset_sidecar`/`validate_timeline`/`render_timeline`/`compile_voice_timeline`/`export_nle_project`/`run_prepublish_qc`/`run_director_autopilot`）与 **3 Resources**；`scripts/install_global_integration.py` 维护 18 技能软链、4 MCP 配置与 `LaunchAgent`（`127.0.0.1:18920`）。
+1. **MCP & 全局集成**：`mcp_server/ai_video_vault_mcp.py` 暴露 **10 Tools**（`vault_doctor`/`search_assets`/`vault_neural_search`/`get_asset_sidecar`/`validate_timeline`/`render_timeline`/`compile_voice_timeline`/`export_nle_project`/`run_prepublish_qc`/`run_director_autopilot`）与 **3 Resources**；可选 macOS 安装器 `scripts/install_global_integration.py` 支持部署 18 技能软链、4 MCP 配置与本地后台预览 `LaunchAgent`。
 2. **双路检索**：`26_/ai_asset_retriever.py`（`<50ms`，238 词簇 + 128 维 SVD `ai_semantic_index.npz`，支持 `--room-pack`/`--aspect 3:4`/`--exclude-tag`/`--luma-*`/`--color-temp`）；`vault_neural_search` / `scripts/chroma_search.py`（`.chroma/` ChromaDB+MiniLM，默认走 `18920` `/api/neural_search` 热守护 `<100ms`，断线回退 `.venv`）；均默认无人物/无人声。
 3. **导演与口播**：`26_/ai_director_autopilot.py` 为 `douyin_9x16`/`xiaohongshu_3x4`/`wechat_16x9`/`bilibili_16x9` 生成 5 产物套件；`26_/voice_to_timeline_compiler.py` 支持口播与 `36_` `afir` IR。
 4. **质检与 MPS**：`26_/ai_timeline_renderer.py` 写 `.receipt.json`；`50_/ai_visual_frame_inspector.py` 联动 QC；`16_/tools/comfyui_mps_h3_acestep_vault_producer.py` 默认只读 `--dry-run --validate-against-8188`，执行需 `--execute-approved`。
@@ -19,11 +22,10 @@
 
 ## 2. 运行时环境与 FFmpeg 9.0.1
 
-- **双 Venv 隔离** (建议 `-B`): 核心/MPS `/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python`；神经索引 `$ROOT/.venv/bin/python`（ChromaDB/MiniLM，与 ComfyUI `.venv` 隔离）。
-- **工具链**: `/opt/homebrew/bin/ffmpeg` (**9.0.1**) · `ffprobe` · `node`；无 `libass` 自动切 Pillow RGBA 字幕；R128 用 `16_/tools/auto_episode_loudness_master_r128.py`（`-14 LUFS`, `-c:v copy`）。
-- **中文字体**: `STHeiti Medium.ttc` · `Hiragino Sans GB.ttc` · `Songti.ttc` (`/System/Library/Fonts/`)
-- **常驻预览与热检索** (`com.sbraveyoung.ai-video-vault.preview` → `preview_hub/server.py`, Range 206 + 3D + 侧车 + `/api/search` + `/api/neural_search`):
-  http://127.0.0.1:18920/
+- **双 Venv 隔离** (建议 `-B`): 核心/MPS 使用主 Python 3.10+ 环境（`$PYTHON_BIN` 或含 PIL/NumPy/SciPy 的虚拟环境）；神经索引使用独立 `$ROOT/.venv/bin/python`（ChromaDB/MiniLM，与主环境隔离）。
+- **工具链**: `ffmpeg` (**9.0.1**+) · `ffprobe` · `node`（自动探测 `PATH` 与 `/opt/homebrew/bin`）；无 `libass` 自动切 Pillow RGBA 字幕；R128 用 `16_/tools/auto_episode_loudness_master_r128.py`（`-14 LUFS`, `-c:v copy`）。
+- **中文字体**: `STHeiti Medium.ttc` · `Hiragino Sans GB.ttc` · `Songti.ttc` (`/System/Library/Fonts/` 或系统 CJK 字体)
+- **本地交互预览与热检索**：运行 `python3 preview_hub/server.py`（或通过可选 macOS `LaunchAgent` `scripts/install_global_integration.py` 启动）后，本机打开 `http://127.0.0.1:18920`（支持 Range 206 + 3D + 侧车 + `/api/search` + `/api/neural_search`）。
 
 ---
 
@@ -91,8 +93,8 @@
 - **5,428 份精简侧车**：消除重复 `path`/`semantic`，统一含 `license_tier`、`avoid_tags`、`mean_luma`、`color_temp`、`room_pack_id`/`camera_angle_role`/`sibling_angle_paths`（12 套 4 机位）、24 种 `compositing.mode`、`visual_cut_peak_sec`、`sync_peak_sec` 与安全区；`contains_people`(2)/`contains_vocals`(6) 默认全滤。
 
 ```bash
-export ROOT="${AI_VIDEO_VAULT_ROOT:-/Users/sbraveyoung/Downloads/AI/video}"
-export PY=/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python
+export ROOT="${AI_VIDEO_VAULT_ROOT:-$PWD}"
+export PY="${PYTHON_BIN:-python3}"
 export ENG="$ROOT/26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库"
 export C50="$ROOT/50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库"
 

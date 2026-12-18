@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Helper for 50-category README.md and 2400x1350 overview.png poster generation."""
+"""Helper for bilingual 50-category README.md / README.zh-CN.md and 2400x1350 overview.png generation."""
 
 from __future__ import annotations
 
@@ -76,6 +76,59 @@ CAT_DESCRIPTIONS: dict[str, str] = {
     "48": "48 份口播气口与停顿蓝图 MD + 24 份 SSML 韵律节奏 Cue JSON",
     "49": "64 枚动态矢量图解 SVG + 28 份 Lottie 关键帧规范 JSON",
     "50": "32 份主流平台发布 SOP MD + 24 套 `pub_profile_*.json` 交付规格 + 5 个 QC/视觉巡检/转码/封面 CLI",
+}
+
+CAT_DESCRIPTIONS_EN: dict[str, str] = {
+    "01": "92 people-free nature plates + 32 everyday drama sets + 32 modern 4-angle multi-cam sets (8 rooms) + 16 bright daylight sets + 32 native 3:4 Xiaohongshu plates + 80 RGBA transparent UI overlays + 8 V1",
+    "02": "80 60s full-length scores (WAV+MP3) + 160 looping BGM tracks (WAV+MP3) + 36 ACE-Step v1 3.5B instrumental scores (18 tracks WAV+MP3) + 50 beat-sync drum loops + 60 stingers/logos + 70 ambiences + 300 SFX + 4 VO",
+    "03": "80 screen-blend optical light leaks + 60 LumaMatte wipe transitions (60fps H.264, with measured `visual_cut_peak_sec`)",
+    "04": "130 60fps snow/rain/sakura/light-beam/particle/fire VFX MP4s + 40 native `yuva420p` alpha WebMs",
+    "05": "105 complete glTF 2.0 `.glb` + `.obj`/`.mtl` + HD `_preview.png` props (built-in 360° interactive preview)",
+    "06": "130 `33×33×33` `.cube` cinematic & LOG-conversion 3D LUTs (all verified via `ffmpeg lut3d`) + 10 production playbooks",
+    "07": "36 9:16 & 16:9 assembled showcase demos + 2 Autopilot flagship rehearsal masters (`demo_37`/`demo_38`, 48kHz R128 mastered)",
+    "08": "244 nature/timelapse/urban/everyday/native-3:4 stereo B-Roll clips + 8 Apple Silicon MPS MiniMax H3 B-Roll clips (zero people, zero vocals)",
+    "09": "64 6s seamlessly looping abstract/ink-wash/cyberpunk/nebula motion background MP4s",
+    "10": "46 film-grain/paper/metallic surface textures + 24 split-screen/ink-reveal Luma matte PNGs",
+    "11": "36 countdown/lower-third/spectrum/HUD broadcast motion graphic MP4s + 16 native alpha WebMs",
+    "12": "49 `.ass` + 17 `.srt` + 50 `.json` Douyin/period/cyber/finance/documentary & native 3:4 Xiaohongshu subtitle presets",
+    "13": "48 1080×1080 360° floating prop seamless turntable MP4s + 16 native alpha WebMs",
+    "14": "300 lossless vector ornament/HUD/chart/map/badge SVGs + 1 contact-sheet overview PNG",
+    "15": "96 bilingual AI prompt & storyboard playbooks (MD) + 13 structured JSON asset banks (incl. 100-episode blueprints)",
+    "16": "46 Mac MPS ComfyUI JSONs + 17 Python CLIs (incl. MPS H3/ACE-Step preflight producer) + 54 Fusion macros + 46 XMLs + 36 AE JSX + 2 guides",
+    "17": "160 zero-CDN offline HTML5/WebGL/Canvas motion studios (live tuning & WebM/PNG/WAV/SRT export)",
+    "18": "16 pixel-aligned same-camera day/night, weather & seasonal matched scene pairs (32 PNGs, for I2V/FL2V)",
+    "19": "36 PBR tabletop flat-lay & virtual studio plates (PNG) + 16 6s looping virtual studio MP4s",
+    "20": "6 color/sharpness calibration charts + 2 1kHz sync countdown leader MP4s + 24 cinema aspect-ratio matte RGBA PNGs",
+    "21": "86 Douyin/WeChat Channels/Xiaohongshu (incl. native 3:4)/Bilibili platform UI safe-zone masks & high-CTR cover templates (RGBA PNG)",
+    "22": "56 bar/line/ring/route/countdown explainer & finance infographic MP4s + 28 native alpha WebMs",
+    "23": "52 foreground bamboo/sakura/bokeh framing RGBA PNGs + 12 MP4s + 16 alpha WebM optical lens layers",
+    "24": "28 step/rating/CTA kinetic callout card MP4s with synced UI SFX + 12 alpha WebMs",
+    "25": "100 GLSL ES 3.00 fragment shaders + 68 macOS-ready FFmpeg filter shell scripts + 2 indexes",
+    "26": "6 Python engine CLIs (`ai_director_autopilot`, retriever, renderer, voice compiler, multi-NLE exporter) + 1 Schema + 1 synonym bank + 124 recipes + 54 rendered proofs",
+    "27": "32 short-drama key evidence/clue/prop macro insert PNGs (9:16 & 16:9, zero people)",
+    "28": "16 genre-matched sound kit manifests (JSON) + 32 `-20 LUFS` pre-carved voice-pocket music beds (WAV+MP3)",
+    "29": "24 dual/triple/quad multi-screen & PiP frame MP4s + 12 alpha WebMs (with exact `slot_bboxes_px`)",
+    "30": "19 chapter bumper cards + 5 dual-window endcards (MP4) + 8 alpha WebMs (with `text_safe_bbox_px`)",
+    "31": "40 BPM beat-sync cut-point grid JSONs + 40 audio-visual beat-synced transition kit MP4s",
+    "32": "24 camera movement & handheld shake curve JSONs + 16 motion reference MP4s + 8 alpha WebMs",
+    "33": "25 tension riser WAVs + 35 percussion loop stem WAVs (48kHz stereo)",
+    "34": "20 65mm/35mm/16mm film grain & halation MP4s + 16 film gate weave RGBA PNGs + 8 grading shell scripts",
+    "35": "28 golden 3-second hook opener MP4s + 16 native alpha countdown WebMs",
+    "36": "32 multi-space indoor/outdoor roomtone soundscapes + 16 convolution reverb impulse response (IR) WAVs (for `afir`)",
+    "37": "24 sci-fi/tactical HUD reticle & timeline overlay MP4s + 20 alpha WebMs",
+    "38": "24 Republican-era/period/classical Eastern real-scene plates + 16 period 4-angle multi-cam PNGs (4 rooms) + 16 period drama B-Roll MP4s",
+    "39": "32 animated geometric split-screen & wipe matte MP4s + 16 static Luma matte PNGs",
+    "40": "12 full-arrangement 4-stem separated score packs (48 stem WAVs + 12 mix manifest JSONs)",
+    "41": "80 high-frequency short-drama prop/door/teaware/footstep/action Foley WAVs (with `sync_peak_sec`)",
+    "42": "24 native alpha broadcast lower-third WebMs + 20 screen-blend title plate MP4s",
+    "43": "112 standardized short-drama & mid-form explainer storyboard scripts (MD) + 28 structured shot-cue JSONs",
+    "44": "40 native `yuva420p` true-alpha optical & matte transition WebMs (direct alpha overlay, zero keying)",
+    "45": "50 sonic logos & channel mnemonic stinger WAVs (48kHz stereo)",
+    "46": "28 people-free info bubble & pull-quote card RGBA PNGs + 20 animated alpha WebMs",
+    "47": "1 end-to-end AI editor regression suite CLI + 8 retrieval SLA/video/audio/continuity benchmark JSONs",
+    "48": "48 voiceover pacing & breath-pause blueprint MDs + 24 SSML prosody cue JSONs",
+    "49": "64 animated vector explainer diagram SVGs + 28 Lottie keyframe spec JSONs",
+    "50": "32 multi-platform publish SOP MDs + 24 `pub_profile_*.json` delivery specs + 5 QC/visual-inspector/transcode/cover CLIs",
 }
 
 
@@ -233,32 +286,122 @@ def build_overview_poster(manifest: dict[str, Any]) -> None:
 
 def update_readme(manifest: dict[str, Any]) -> None:
     s = manifest["summary"]
-    rows: list[str] = []
+    rows_en: list[str] = []
+    rows_zh: list[str] = []
     for cat in manifest["categories"]:
         code = cat["code"]
         dname = cat["dir"]
         cnt = cat["primary_asset_count"]
-        desc = CAT_DESCRIPTIONS.get(code, cat["name"])
-        rows.append(f"| `{dname}/` | **{cnt}** | {desc} |")
-    table = "\n".join(rows)
+        desc_en = CAT_DESCRIPTIONS_EN.get(code, cat["name"])
+        desc_zh = CAT_DESCRIPTIONS.get(code, cat["name"])
+        rows_en.append(f"| `{dname}/` | **{cnt}** | {desc_en} |")
+        rows_zh.append(f"| `{dname}/` | **{cnt}** | {desc_zh} |")
+    table_en = "\n".join(rows_en)
+    table_zh = "\n".join(rows_zh)
 
-    md = f"""# AI Video Vault — 50 大类全品类 AI 原生视频创作资产库
+    md_en = f"""# AI Video Vault — 50-Category AI-Native Video Production Asset Library
+
+**English** | [简体中文](./README.zh-CN.md) | [Official Website](https://sbraveyoung.github.io/ai-video-vault/)
+
+> Strict zero-code-drawn characters (`video-character-guard`), default no-people / no-vocals safety gate, 100% deterministic verification: **{s['total_categories']} contiguous categories (`01_`–`50_`, 0 gaps) · {s['total_primary_assets']:,} primary assets + {s['total_meta_sidecars']:,} 1:1 `.meta.json` sidecars ({s['total_files_with_sidecars']:,} files total · {s['total_size_human']})**.
+> Built for **AI Editing Agents (Antigravity / Claude Code / Codex / Cursor) · Jianying (CapCut) · Premiere Pro · Final Cut Pro · DaVinci Resolve · After Effects · Blender · ComfyUI (Apple Silicon MPS) · OBS · Seedance · Veo · MiniMax H3 · LTX-2.5**.
+
+- Official Website (GitHub Pages):
+  https://sbraveyoung.github.io/ai-video-vault/
+- GitHub Repository:
+  https://github.com/sbraveyoung/ai-video-vault
+- GitHub Releases (`v1.1.0`, 40 SHA-256 verified binary media shards):
+  https://github.com/sbraveyoung/ai-video-vault/releases/tag/v1.1.0
+
+![50-Category AI Video Vault Overview](./preview_hub/overview.png)
+
+## Quick Start (30 Seconds)
+
+This Git repository uses a **lightweight code + sidecar + semantic index architecture** (`< 45 MB` clone includes all engines, recipes, documentation, and all `{s['total_meta_sidecars']:,}` `.meta.json` sidecars). Heavy binary media (video/audio/PNG/3D/LUT) is distributed as **40 deterministic SHA-256 verified shards** on GitHub Releases `v1.1.0` and pulled on demand:
+
+```bash
+# 1) Clone the lightweight core repository (~40 MB, incl. all 5,428 sidecars, indexes, MCP server & editing engine)
+git clone https://github.com/sbraveyoung/ai-video-vault.git
+cd ai-video-vault
+
+# 2) Pull & SHA-256 verify binary media shards on demand from GitHub Releases v1.1.0
+python3 scripts/fetch_media_shards.py --list
+python3 scripts/fetch_media_shards.py --category 27 --pull          # Quick single-category trial
+python3 scripts/fetch_media_shards.py --category 01,02,03,08 --pull # Pull selected production categories
+python3 scripts/fetch_media_shards.py --category all --pull         # Full 40-shard media vault (~7.7 GB)
+
+# 3) Run environment diagnostics & hybrid semantic search
+python3 scripts/vault_doctor.py
+python3 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --query "neon rain night" --aspect 9:16 --top-k 5
+```
+
+## 3 Integration Pathways
+
+1. **MCP Protocol & Modular Skills (Recommended for AI Agents)**:
+   - Zero-dependency JSON-RPC 2.0 stdio server: `mcp_server/ai_video_vault_mcp.py` (see [`mcp_server/README.md`](./mcp_server/README.md) and `mcp_server/mcp_config_example.json`), exposing **10 Tools** (`vault_doctor`, `search_assets`, `vault_neural_search`, `get_asset_sidecar`, `validate_timeline`, `render_timeline`, `compile_voice_timeline`, `export_nle_project`, `run_prepublish_qc`, `run_director_autopilot`) and **3 Resources** (`vault://manual/agents`, `vault://manual/spec`, `vault://index/router`).
+   - 6 modular production style skills (`skills/*/SKILL.md`) plus an optional macOS installer (`scripts/install_global_integration.py`) for global skill symlinks, MCP client configs, and an optional background preview LaunchAgent.
+2. **CLI Engine, Dual Semantic Search & Director Autopilot (Python Pipelines)**:
+   - **Dual Retrieval**: `26_/ai_asset_retriever.py` (exact terms + 238 bilingual concept clusters + 128-d offline SVD `ai_semantic_index.npz`, `<50ms`) paired with an isolated repo-local `.venv` ChromaDB + multilingual MiniLM cross-lingual neural index (`scripts/chroma_search.py`, `<100ms` via warm local `/api/neural_search` worker with automatic `.venv` fallback).
+   - **Turnkey Director Autopilot**: `26_/ai_director_autopilot.py` generates a complete 5-artifact offline bundle for `douyin_9x16`, `xiaohongshu_3x4`, `wechat_16x9`, and `bilibili_16x9` (timeline + subtitles, EBU R128 master + `.receipt.json` provenance receipt, `50_` visual anti-occlusion QC report, multi-NLE handoff projects, and platform cover + manifest).
+3. **Multi-NLE Handoff (Professional Editors & Teams)**:
+   - `26_/ai_nle_project_exporter.py` and `16_/tools/auto_jianying_draft_builder.py --from-edit-json` losslessly export **Jianying Pro / CapCut drafts** (`draft_content.json`), **FCPXML 1.10**, and **OpenTimelineIO (`.otio`)** projects hydrated directly from `.meta.json` sidecars.
+
+## Local Preview Hub (Optional Local Server)
+
+Start the zero-dependency local interactive preview, 3D `.glb` viewer, `.meta.json` sidecar inspector, and search server on your machine:
+
+```bash
+python3 preview_hub/server.py
+```
+
+Once the server is running locally, open `http://127.0.0.1:18920` in your browser (local-only after starting `preview_hub/server.py`; supports HTTP 206 Range media streaming, 3D orbit controls, `/api/search`, and warm `/api/neural_search`).
+
+## Flagship Offline Production Rehearsal
+
+- Full Rehearsal Report & exact reproduction commands: [`examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md`](./examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md)
+- Four-Act Storyboard Brief: [`examples/showcase_rehearsal_v1/script_brief.md`](./examples/showcase_rehearsal_v1/script_brief.md)
+- Archived Dual-Platform Masters (`07_showcase_demo_成片样片/`): `demo_37_autopilot_rehearsal_9x16_midnight_neon.mp4` (Douyin 9:16, `-14.0 LUFS`, 26 PASS / 0 FAIL) and `demo_38_autopilot_rehearsal_16x9_midnight_neon.mp4` (WeChat Channels / Bilibili 16:9, `-16.3 LUFS`, 26 PASS / 0 FAIL), with all lightweight timelines, subtitles, QC reports, `.receipt.json` provenance receipts, and Jianying/FCPXML/OTIO handoff projects committed directly in Git.
+
+## Bilingual Documentation Index
+
+- **README**: English ([`README.md`](./README.md)) · 简体中文 ([`README.zh-CN.md`](./README.zh-CN.md))
+- **AI Agent Operating Manual**: English ([`docs/en/AGENTS.md`](./docs/en/AGENTS.md)) · 简体中文 ([`AGENTS.md`](./AGENTS.md) / [`docs/zh-CN/AGENTS.md`](./docs/zh-CN/AGENTS.md))
+- **Claude Code Quick Bridge**: English ([`docs/en/CLAUDE.md`](./docs/en/CLAUDE.md)) · 简体中文 ([`CLAUDE.md`](./CLAUDE.md))
+- **Integration & Compositing Spec**: English ([`docs/en/AI_EDITOR_INTEGRATION_SPEC.md`](./docs/en/AI_EDITOR_INTEGRATION_SPEC.md)) · 简体中文 ([`AI_EDITOR_INTEGRATION_SPEC.md`](./AI_EDITOR_INTEGRATION_SPEC.md))
+- **MCP Server Setup Guide**: English ([`mcp_server/README.md`](./mcp_server/README.md)) · 简体中文 ([`mcp_server/README.zh-CN.md`](./mcp_server/README.zh-CN.md))
+- **License & Core Indexes**: [`LICENSE`](./LICENSE) · `media_shards_manifest.json` · `ai_catalog_index.jsonl` ({s['total_primary_assets']:,} lines) · `ai_tag_router.json` · `ai_semantic_index.npz` (128-d SVD) · `.chroma/` (neural vector index)
+
+## Complete 50-Category Asset Index (`01_`–`50_`)
+
+| Category Directory | Primary Assets | Core Contents & Highlights |
+| :--- | ---: | :--- |
+{table_en}
+
+## Offline Studios, Shaders & End-to-End Regression Suite
+
+- **Offline HTML5 Studios & Shaders**: `17_` ships 160 zero-CDN offline HTML5/WebGL studios with live browser tuning and WebM/PNG/WAV/SRT export; `25_` ships 100 GLSL ES 3.00 fragment shaders and 68 executable FFmpeg filter scripts; all `.meta.json` sidecars are normalized with `license_tier` and `avoid_tags`.
+- **14-Check Deterministic Regression & QC**: Run `47_/run_ai_editor_regression.py --quick`, `50_/ai_prepublish_qc_gate.py --deep --visual-inspect`, `scripts/verify_assets.py`, and `mcp_server/test_mcp_stdio.py` to validate full pipeline integrity.
+"""
+
+    md_zh = f"""# AI Video Vault — 50 大类全品类 AI 原生视频创作资产库
+
+[English](./README.md) | **简体中文** | [官方网站](https://sbraveyoung.github.io/ai-video-vault/)
 
 > 严格零代码画人、默认无人物/无人声安全门禁、100% 确定性校验通过：**{s['total_categories']} 个连续类目（`01_`–`50_` 零空缺）· {s['total_primary_assets']:,} 项主资产 + {s['total_meta_sidecars']:,} 份 1:1 `.meta.json` 侧车（总计 {s['total_files_with_sidecars']:,} 文件 · {s['total_size_human']}）**。
-> 全面适配 **AI 自动剪辑 Agent（Antigravity / Claude Code / Codex / Cursor）/ 剪映（CapCut）/ Premiere Pro / Final Cut Pro / DaVinci Resolve / After Effects / Blender / ComfyUI (Mac MPS) / OBS / Seedance / Veo / MiniMax H3 / LTX-2.5**。
+> 全面适配 **AI 自动剪辑 Agent（Antigravity / Claude Code / Codex / Cursor）/ 剪映（CapCut）/ Premiere Pro / Final Cut Pro / DaVinci Resolve / After Effects / Blender / ComfyUI (Apple Silicon MPS) / OBS / Seedance / Veo / MiniMax H3 / LTX-2.5**。
 
+- 官方网站（GitHub Pages）：
+  https://sbraveyoung.github.io/ai-video-vault/
 - GitHub 开源仓库：
   https://github.com/sbraveyoung/ai-video-vault
 - GitHub Releases (`v1.1.0`) 40 个二进制媒体分片：
   https://github.com/sbraveyoung/ai-video-vault/releases/tag/v1.1.0
-- 本地交互媒体、AI 语义检索栏与侧车浏览器（`preview_hub/server.py`，支持 HTTP 206 Range、3D 拖拽、`.meta.json` 弹窗、`/api/search` 极速混合检索与 `/api/neural_search` ChromaDB 热守护）：
-  http://127.0.0.1:18920/
 
 ![50 大类资产总览](./preview_hub/overview.png)
 
-## Quick Start for Humans & AI Agents / 30 秒极速上手
+## 30 秒极速上手
 
-本 Git 仓库为**轻量化代码 + 侧车 + 语义索引架构**（`< 45 MB` 即可克隆全部代码、引擎、配方、文档与 `{s['total_meta_sidecars']:,}` 份 `.meta.json` 语义侧车）；重体积二进制媒体（视频/音频/PNG/3D/LUT）拆分为 **40 个确定性 SHA-256 校验分片**托管于 GitHub Releases `v1.1.0`，按需拉取：
+本 Git 仓库采用**轻量化代码 + 侧车 + 语义索引架构**（`< 45 MB` 即可克隆全部代码、引擎、配方、文档与 `{s['total_meta_sidecars']:,}` 份 `.meta.json` 语义侧车）；重体积二进制媒体（视频/音频/PNG/3D/LUT）拆分为 **40 个确定性 SHA-256 校验分片**托管于 GitHub Releases `v1.1.0`，按需拉取：
 
 ```bash
 # 1) 克隆轻量主仓（约 40 MB，含全部 5,428 份 .meta.json、索引、MCP Server 与剪辑引擎）
@@ -276,41 +419,54 @@ python3 scripts/vault_doctor.py
 python3 26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库/ai_asset_retriever.py --query "雨夜霓虹" --aspect 9:16 --top-k 5
 ```
 
-## 3 Integration Pathways / 三大接入路径
+## 三大接入路径
 
-1. **MCP Protocol & Modular Skills（AI Agent 首选）**：
-   - 零第三方依赖 JSON-RPC 2.0 stdio 服务：`mcp_server/ai_video_vault_mcp.py`（配置示例 `mcp_server/mcp_config_example.json`），暴露 **10 Tools**（`vault_doctor`、`search_assets`、`vault_neural_search`、`get_asset_sidecar`、`validate_timeline`、`render_timeline`、`compile_voice_timeline`、`export_nle_project`、`run_prepublish_qc`、`run_director_autopilot`）与 **3 Resources**（`vault://manual/agents`、`vault://manual/spec`、`vault://index/router`）。
-   - 6 套模块化风格技能包与一键全局部署：`skills/*/SKILL.md` + `scripts/install_global_integration.py`（18 条全局技能软链、4 份 MCP 客户端配置与 `127.0.0.1:18920` 常驻 `LaunchAgent`）。
-2. **CLI Engine, Dual Semantic Search & Director Autopilot（Python 流水线）**：
-   - **双路语义检索**：`26_/ai_asset_retriever.py`（精确词项 + 238 词簇 + 128 维 SVD `ai_semantic_index.npz`，`<50ms`）与本仓独立 `.venv` 维护的 `.chroma/` ChromaDB + 多语言 MiniLM 跨语言神经索引（`scripts/chroma_search.py` 经 `18920` `/api/neural_search` 热守护 `<100ms` 响应）。
+1. **MCP Protocol 与模块化 Skills（AI Agent 首选）**：
+   - 零第三方依赖 JSON-RPC 2.0 stdio 服务：`mcp_server/ai_video_vault_mcp.py`（详见 [`mcp_server/README.zh-CN.md`](./mcp_server/README.zh-CN.md) 与 `mcp_server/mcp_config_example.json`），暴露 **10 Tools**（`vault_doctor`、`search_assets`、`vault_neural_search`、`get_asset_sidecar`、`validate_timeline`、`render_timeline`、`compile_voice_timeline`、`export_nle_project`、`run_prepublish_qc`、`run_director_autopilot`）与 **3 Resources**（`vault://manual/agents`、`vault://manual/spec`、`vault://index/router`）。
+   - 6 套模块化风格技能包（`skills/*/SKILL.md`）与可选 macOS 全局安装脚本（`scripts/install_global_integration.py`，可一键部署技能软链、MCP 客户端配置及可选后台预览 `LaunchAgent`）。
+2. **CLI 引擎、双路语义检索与一键导演 Autopilot（Python 流水线）**：
+   - **双路语义检索**：`26_/ai_asset_retriever.py`（精确词项 + 238 词簇 + 128 维 SVD `ai_semantic_index.npz`，`<50ms`）与本仓独立 `.venv` 维护的 `.chroma/` ChromaDB + 多语言 MiniLM 跨语言神经索引（`scripts/chroma_search.py` 经本地热守护 `/api/neural_search` `<100ms` 响应，不可达时自动回退 `.venv`）。
    - **一键导演成片**：`26_/ai_director_autopilot.py` 面向 `douyin_9x16` / `xiaohongshu_3x4` / `wechat_16x9` / `bilibili_16x9` 全本地生成 5 产物套件（时间轴与字幕、R128 成片与 `.receipt.json` 溯源凭证、50_ 深度视觉防遮挡 QC 报告、多 NLE 工程、平台封面与清单）。
-3. **Multi-NLE Handoff & Local Preview Hub（专业剪辑师与团队）**：
-   - `26_/ai_nle_project_exporter.py` 与 `16_/tools/auto_jianying_draft_builder.py --from-edit-json` 无损导出剪映草稿（`draft_content.json`）、FCPXML 1.10 与 OpenTimelineIO `.otio` 工程；`preview_hub/server.py` 提供本地 206 Range 音视频预览、3D `.glb` 交互旋转与 `.meta.json` 侧车透视。
+3. **多 NLE 无损工程移交（专业剪辑师与团队）**：
+   - `26_/ai_nle_project_exporter.py` 与 `16_/tools/auto_jianying_draft_builder.py --from-edit-json` 直接从 `.meta.json` 侧车水合元数据，无损导出 **剪映草稿（`draft_content.json`）**、**FCPXML 1.10** 与 **OpenTimelineIO `.otio`** 工程。
 
-## Flagship Showcase Rehearsal / 旗舰全自动离线出片演练
+## 本地交互预览中心（Local Preview Hub）
+
+在本地启动零第三方依赖的交互式媒体预览、3D `.glb` 旋转查看、`.meta.json` 侧车透视与双路检索服务：
+
+```bash
+python3 preview_hub/server.py
+```
+
+本地服务启动后，在浏览器打开 `http://127.0.0.1:18920`（仅限启动本机服务后本地访问；支持 HTTP 206 Range 音视频拖拽播放、3D 交互预览、`/api/search` 混合检索与 `/api/neural_search` ChromaDB 热守护）。
+
+## 旗舰全自动离线出片演练
 
 - 完整演练报告与一键复现命令：[`examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md`](./examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md)
 - 四幕分镜脚本：[`examples/showcase_rehearsal_v1/script_brief.md`](./examples/showcase_rehearsal_v1/script_brief.md)
 - 演练双平台成片样片（`07_showcase_demo_成片样片/`）：`demo_37_autopilot_rehearsal_9x16_midnight_neon.mp4`（抖音 9:16，`-14.0 LUFS`，26 PASS / 0 FAIL）与 `demo_38_autopilot_rehearsal_16x9_midnight_neon.mp4`（微信视频号/B站 16:9，`-16.3 LUFS`，26 PASS / 0 FAIL），对应轻量时间轴、字幕、QC 报告、溯源凭证（`.receipt.json`）及剪映/FCPXML/OTIO 工程全部随 Git 仓直接检出。
 
-## AI Agent 与工程入口文档
+## 中英双语文档索引
 
-- 总控手册：[`AGENTS.md`](./AGENTS.md)
-- Claude Code 桥接：[`CLAUDE.md`](./CLAUDE.md)
-- 引擎接入与合成规范：[`AI_EDITOR_INTEGRATION_SPEC.md`](./AI_EDITOR_INTEGRATION_SPEC.md)
-- 开源许可协议：[`LICENSE`](./LICENSE) · 媒体分片清单：`media_shards_manifest.json`
-- 全库检索与双语义索引：`ai_catalog_index.jsonl`（{s['total_primary_assets']:,} 行）、`ai_tag_router.json`、128 维离线 SVD 矩阵 `ai_semantic_index.npz` 与 `.chroma/` 神经向量索引
+- **项目总览 README**：简体中文（[`README.zh-CN.md`](./README.zh-CN.md)）· English（[`README.md`](./README.md)）
+- **AI Agent 总控手册**：简体中文（[`AGENTS.md`](./AGENTS.md) / [`docs/zh-CN/AGENTS.md`](./docs/zh-CN/AGENTS.md)）· English（[`docs/en/AGENTS.md`](./docs/en/AGENTS.md)）
+- **Claude Code 极速桥接**：简体中文（[`CLAUDE.md`](./CLAUDE.md)）· English（[`docs/en/CLAUDE.md`](./docs/en/CLAUDE.md)）
+- **引擎接入与合成技术规范**：简体中文（[`AI_EDITOR_INTEGRATION_SPEC.md`](./AI_EDITOR_INTEGRATION_SPEC.md)）· English（[`docs/en/AI_EDITOR_INTEGRATION_SPEC.md`](./docs/en/AI_EDITOR_INTEGRATION_SPEC.md)）
+- **MCP Server 配置指南**：简体中文（[`mcp_server/README.zh-CN.md`](./mcp_server/README.zh-CN.md)）· English（[`mcp_server/README.md`](./mcp_server/README.md)）
+- **协议与核心索引**：[`LICENSE`](./LICENSE) · `media_shards_manifest.json` · `ai_catalog_index.jsonl`（{s['total_primary_assets']:,} 行）· `ai_tag_router.json` · 128 维离线 SVD 矩阵 `ai_semantic_index.npz` · `.chroma/` 神经向量索引
 
 ## 50 大分类资产全景总表（`01_`–`50_`）
 
 | 分类目录 | 主资产数 | 核心内容与亮点 |
 | :--- | ---: | :--- |
-{table}
+{table_zh}
 
 ## 离线工作室、着色器与全链路回归
 
 - **离线工作室与着色器**：`17_` 160 套零 CDN 离线 HTML5/WebGL 工作室在浏览器实时调参导出 WebM/PNG/WAV/SRT；`25_` 100 个 GLSL ES 3.00 着色器与 68 个 macOS FFmpeg 脚本开箱即跑；全库 `.meta.json` 侧车已精简归一并标注 `license_tier` 与 `avoid_tags`。
 - **14 项确定性回归与质检**：运行 `47_/run_ai_editor_regression.py --quick`、`50_/ai_prepublish_qc_gate.py --deep --visual-inspect`、`scripts/verify_assets.py` 与 `mcp_server/test_mcp_stdio.py` 验证全链路端到端健康度。
 """
-    (ROOT / "README.md").write_text(md, encoding="utf-8")
-    print(f"[OK] Updated README.md ({len(md)} chars, {len(rows)} categories)")
+
+    (ROOT / "README.md").write_text(md_en, encoding="utf-8")
+    (ROOT / "README.zh-CN.md").write_text(md_zh, encoding="utf-8")
+    print(f"[OK] Updated README.md ({len(md_en)} chars) & README.zh-CN.md ({len(md_zh)} chars, {len(rows_en)} categories)")

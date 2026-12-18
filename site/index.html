@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>AI Video Vault — 50-Category AI-Native Video Production Asset Library &amp; MCP Engine</title>
+  <meta name="description" content="50 categories, 5,428 assets with 1:1 .meta.json sidecars, 10-tool zero-dependency MCP stdio server, dual semantic + ChromaDB search, offline FFmpeg R128 Autopilot Director, and 40 SHA-256 GitHub Release media shards.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToMain">Skip to main content</a>
+
+  <!-- Studio Header -->
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="AI Video Vault Home">
+        <svg class="brand-mark" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true">
+          <rect width="64" height="64" rx="12" fill="#121620"/>
+          <path d="M13 21V14H20M44 14H51V21M51 43V50H44M20 50H13V43" stroke="#E6A83A" stroke-width="3.2" stroke-linecap="square" fill="none"/>
+          <rect x="20" y="21" width="24" height="16" rx="2" stroke="#38BDF8" stroke-width="2.4" fill="none"/>
+          <polygon points="29,25 38,29 29,33" fill="#E6A83A"/>
+          <circle cx="42" cy="44" r="2.4" fill="#34D399"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">AI Video Vault</span>
+          <span class="brand-ver mono">v1.1.0</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#explorer" data-i18n="navExplorer">Explorer</a>
+        <a href="#pipeline" data-i18n="navPipeline">Pipeline</a>
+        <a href="#showcase" data-i18n="navShowcase">Showcase</a>
+        <a href="#mcp" data-i18n="navMcp">MCP &amp; Agents</a>
+        <a href="#quick-start" data-i18n="navQuickStart">Quick Start</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <a class="btn btn-subtle hide-xs" href="https://github.com/sbraveyoung/ai-video-vault/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer" data-i18n="btnReleases">v1.1.0 Releases</a>
+        <a class="btn btn-amber" href="https://github.com/sbraveyoung/ai-video-vault" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Loading / Error Banner (hidden on normal load) -->
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- 1. Hero + Quick Start Console + Broadcast Telemetry Bar -->
+    <section class="hero-section" id="quick-start">
+      <div class="container">
+        <div class="timecode-rail mono" aria-label="Broadcast mastering specifications">
+          <span class="tc-dot" aria-hidden="true"></span>
+          <span>TC 00:50:54:28</span>
+          <span class="tc-sep">·</span>
+          <span>BT.709 TV yuv420p</span>
+          <span class="tc-sep">·</span>
+          <span>EBU R128 -14 LUFS</span>
+          <span class="tc-sep">·</span>
+          <span class="tc-guard" data-i18n="heroRailGuard">ZERO-HUMAN DEFAULT GUARD</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 data-i18n="heroTitle">Broadcast-Grade Video Asset Vault for AI Agents &amp; Offline Mastering</h1>
+            <p class="hero-lead" data-i18n="heroLead">
+              50 zero-gap categories (5,428 assets + 1:1 .meta.json sidecars) paired with a zero-dependency 10-tool MCP stdio server, dual hybrid + ChromaDB neural search, turnkey FFmpeg R128 Autopilot Director, and 40 SHA-256 media shards.
+            </p>
+            <div class="hero-cta-row">
+              <a class="btn btn-amber btn-lg" href="#explorer" data-i18n="heroCtaExplore">Explore 50 Categories &amp; Build Pull Command</a>
+              <a class="btn btn-outline btn-lg" href="#showcase" data-i18n="heroCtaShowcase">Audit Flagship Rehearsal</a>
+            </div>
+            <ul class="guardrail-strip" aria-label="Core engineering guarantees">
+              <li data-i18n="guardZeroChar">Zero code-drawn characters</li>
+              <li data-i18n="guardNoPeople">Default no_people &amp; no_vocals</li>
+              <li data-i18n="guardOffline">100% offline reproducible</li>
+              <li data-i18n="guardLicense">MIT Code + CC0 Procedural Media</li>
+            </ul>
+          </div>
+
+          <!-- 3-Tab Quick Start Console -->
+          <div class="console-deck" aria-label="Quick Start Console">
+            <div class="console-header">
+              <div class="console-tabs" role="tablist" aria-label="Quick Start Modes">
+                <button type="button" class="console-tab is-active" role="tab" id="tab-mcp" aria-selected="true" aria-controls="panel-qs" data-qs-tab="mcp" data-i18n="qsTabMcp">AI Agent / MCP</button>
+                <button type="button" class="console-tab" role="tab" id="tab-shards" aria-selected="false" aria-controls="panel-qs" data-qs-tab="shards" data-i18n="qsTabShards">Pull Media Shards</button>
+                <button type="button" class="console-tab" role="tab" id="tab-autopilot" aria-selected="false" aria-controls="panel-qs" data-qs-tab="autopilot" data-i18n="qsTabAutopilot">Autopilot Director</button>
+              </div>
+              <button type="button" class="copy-btn" id="qs-copy-btn" data-copy-target="qs-code">
+                <span class="copy-label" data-i18n="btnCopy">Copy</span>
+              </button>
+            </div>
+            <div class="console-body" id="panel-qs" role="tabpanel" aria-labelledby="tab-mcp">
+              <pre class="code-block mono"><code id="qs-code"></code></pre>
+            </div>
+            <div class="console-foot">
+              <span class="console-hint" id="qs-hint"></span>
+              <span class="console-tag mono">STDLIB · PORTABLE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-Cell Telemetry Bar -->
+        <dl class="telemetry-bar" aria-label="Vault Live Metrics">
+          <div class="telemetry-cell">
+            <dt data-i18n="metricCats">Categories</dt>
+            <dd class="mono" id="m-categories">50</dd>
+            <span class="telemetry-sub mono">01_ – 50_</span>
+          </div>
+          <div class="telemetry-cell">
+            <dt data-i18n="metricAssets">Primary Assets</dt>
+            <dd class="mono" id="m-assets">5,428</dd>
+            <span class="telemetry-sub mono" data-i18n="metricSidecarsSub">1:1 .meta.json</span>
+          </div>
+          <div class="telemetry-cell">
+            <dt data-i18n="metricTotalFiles">Total Vault Files</dt>
+            <dd class="mono" id="m-total-files">10,856</dd>
+            <span class="telemetry-sub mono" data-i18n="metricFilesSub">Assets + Sidecars</span>
+          </div>
+          <div class="telemetry-cell">
+            <dt data-i18n="metricMcp">MCP Tools</dt>
+            <dd class="mono" id="m-mcp">10</dd>
+            <span class="telemetry-sub mono" data-i18n="metricMcpSub">+ 3 Resources · 6 Skills</span>
+          </div>
+          <div class="telemetry-cell">
+            <dt data-i18n="metricShards">SHA-256 Shards</dt>
+            <dd class="mono" id="m-shards">40</dd>
+            <span class="telemetry-sub mono" id="m-shards-gb">7.29 GB Releases</span>
+          </div>
+          <div class="telemetry-cell">
+            <dt data-i18n="metricClone">Git Clone</dt>
+            <dd class="mono" id="m-clone">~25 MB</dd>
+            <span class="telemetry-sub mono" id="m-git-files">7,323 Git Files</span>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. 50-Category Interactive Vault Explorer & Custom Shard Pull Builder -->
+    <section class="section" id="explorer">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow mono">01 — CATALOG &amp; SHARD BUILDER</p>
+            <h2 data-i18n="expTitle">50-Category Vault Explorer &amp; Custom Shard Pull Builder</h2>
+          </div>
+          <p class="section-desc" data-i18n="expDesc">
+            Search all 50 categories by number, bilingual title, or compositing mode. Toggle any subset or workflow preset to assemble an exact SHA-256 verified pull command.
+          </p>
+        </div>
+
+        <!-- Search & Presets Control Bar -->
+        <div class="explorer-controls">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="search"
+              id="cat-search"
+              class="search-input"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Filter categories"
+              data-i18n-placeholder="expSearchPlaceholder"
+              placeholder="Filter by #01–50, title, compositing mode (e.g. alpha_over, audio_bus, 3:4, LUT)..."
+            >
+            <span class="search-count mono" id="cat-count-label">50 / 50</span>
+          </div>
+
+          <div class="preset-bar" aria-label="Quick Shard Presets">
+            <span class="preset-label" data-i18n="expPresetsLabel">Quick Presets:</span>
+            <div class="preset-buttons" id="preset-buttons"></div>
+          </div>
+        </div>
+
+        <!-- Domain Filter Chips -->
+        <div class="domain-chips" id="domain-chips" role="group" aria-label="Category domain filters"></div>
+
+        <!-- 50-Category Matrix + Docked Shard Pull Bar (scoped so dock never covers header/search) -->
+        <div class="explorer-matrix-wrap">
+          <div class="cat-grid" id="cat-grid" aria-live="polite">
+            <div class="loading-skeleton" data-i18n="loadingCatalog">Loading live 50-category vault metadata...</div>
+          </div>
+
+          <!-- Empty Search State -->
+          <div class="empty-state" id="cat-empty" hidden>
+            <p class="empty-title" data-i18n="expEmptyTitle">No matching categories found</p>
+            <p class="empty-desc" data-i18n="expEmptyDesc">Try clearing the search query or switching back to All 50 categories.</p>
+            <button type="button" class="btn btn-outline" id="btn-reset-filters" data-i18n="expResetBtn">Reset Filters</button>
+          </div>
+
+          <!-- Sticky Custom Shard Pull Dock -->
+          <aside class="shard-dock" id="shard-dock" aria-label="Custom Shard Pull Command Builder">
+            <div class="dock-top">
+              <div class="dock-meta">
+                <span class="dock-badge mono" id="dock-count">0 selected</span>
+                <span class="dock-size mono" id="dock-size">0 MB</span>
+                <span class="dock-note" id="dock-note"></span>
+              </div>
+              <div class="dock-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="dock-clear" data-i18n="btnClear">Clear</button>
+                <button type="button" class="copy-btn copy-btn-amber" id="dock-copy" data-copy-target="dock-cmd">
+                  <span class="copy-label" data-i18n="btnCopyCmd">Copy Pull Command</span>
+                </button>
+              </div>
+            </div>
+            <pre class="dock-cmd mono"><code id="dock-cmd">python3 scripts/fetch_media_shards.py --list</code></pre>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Visual Panorama & 5-Stage Offline Production Pipeline -->
+    <section class="section section-alt" id="pipeline">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow mono">02 — VISUAL PANORAMA &amp; OFFLINE PIPELINE</p>
+            <h2 data-i18n="pipeTitle">50-Category Panorama &amp; 5-Stage Offline Mastering Pipeline</h2>
+          </div>
+          <p class="section-desc" data-i18n="pipeDesc">
+            From sub-50ms semantic search to broadcast-compliant MP4 mastering, visual anti-occlusion QC, and multi-NLE handoff — zero external video APIs required.
+          </p>
+        </div>
+
+        <!-- Panorama Viewer -->
+        <figure class="panorama-frame">
+          <button type="button" class="panorama-trigger" id="panorama-btn" aria-label="Open full-resolution 50-category overview panorama">
+            <img
+              id="panorama-img"
+              src="./assets/overview.png"
+              alt="AI Video Vault 50-category visual asset overview panorama"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="panorama-zoom-pill mono" data-i18n="panoramaZoom">Inspect Full Panorama</span>
+          </button>
+          <figcaption class="panorama-caption">
+            <span data-i18n="panoramaCaption">50-category visual asset contact panorama (preview_hub/overview.png) — rendered directly from live vault categories 01_ through 50_.</span>
+            <span class="mono">5,428 ASSETS · 0 GAPS</span>
+          </figcaption>
+        </figure>
+
+        <!-- Interactive 5-Stage Horizontal Pipeline -->
+        <div class="pipeline-strip" id="pipeline-steps" role="tablist" aria-label="5-Stage Production Pipeline"></div>
+
+        <div class="pipeline-inspector" id="pipeline-inspector" role="tabpanel">
+          <div class="pipe-detail-left">
+            <div class="pipe-detail-head">
+              <span class="pipe-stage-num mono" id="pipe-num">STAGE 01</span>
+              <h3 id="pipe-stage-title"></h3>
+            </div>
+            <p class="pipe-stage-summary" id="pipe-stage-summary"></p>
+            <dl class="pipe-io-grid">
+              <div>
+                <dt data-i18n="pipeScripts">Scripts / Tools</dt>
+                <dd class="mono" id="pipe-stage-scripts"></dd>
+              </div>
+              <div>
+                <dt data-i18n="pipeIo">Input → Output</dt>
+                <dd class="mono" id="pipe-stage-io"></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="pipe-detail-right">
+            <div class="pipe-cli-bar">
+              <span class="mono" data-i18n="pipeCliLabel">CLI Invocation</span>
+              <button type="button" class="copy-btn" id="pipe-copy-btn" data-copy-target="pipe-stage-cli">
+                <span class="copy-label" data-i18n="btnCopy">Copy</span>
+              </button>
+            </div>
+            <pre class="code-block mono"><code id="pipe-stage-cli"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Real Flagship Showcase Rehearsal -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow mono">03 — VERIFIED FLAGSHIP REHEARSAL</p>
+            <h2 data-i18n="showTitle">End-to-End Autopilot Rehearsal: Midnight Neon</h2>
+          </div>
+          <div class="section-links">
+            <a class="btn btn-outline btn-sm" id="link-rehearsal-report" href="https://github.com/sbraveyoung/ai-video-vault/blob/master/examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md" target="_blank" rel="noopener noreferrer" data-i18n="showBtnReport">REHEARSAL_REPORT.md</a>
+            <a class="btn btn-outline btn-sm" id="link-demo-shard" href="https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_07_media.tar.gz" target="_blank" rel="noopener noreferrer" data-i18n="showBtnShard">cat_07_media.tar.gz</a>
+          </div>
+        </div>
+
+        <div class="rehearsal-grid" id="rehearsal-grid"></div>
+
+        <!-- Expandable Real timeline.edit.json Viewer -->
+        <details class="timeline-drawer" id="timeline-drawer">
+          <summary class="timeline-summary">
+            <span class="timeline-summary-title">
+              <span class="mono tc-amber">JSON</span>
+              <span data-i18n="showTimelineToggle">Inspect Real Compiled timeline.edit.json (Douyin 9:16 &amp; WeChat 16:9)</span>
+            </span>
+            <span class="mono timeline-summary-hint" data-i18n="showExpandHint">Expand</span>
+          </summary>
+          <div class="timeline-body">
+            <div class="timeline-toolbar">
+              <div class="timeline-tabs" role="tablist" aria-label="Showcase timeline selector">
+                <button type="button" class="console-tab is-active" role="tab" aria-selected="true" data-tl="douyin_9x16">douyin_9x16 (demo_37)</button>
+                <button type="button" class="console-tab" role="tab" aria-selected="false" data-tl="wechat_16x9">wechat_16x9 (demo_38)</button>
+              </div>
+              <button type="button" class="copy-btn" id="tl-copy-btn" data-copy-target="tl-code">
+                <span class="copy-label" data-i18n="btnCopy">Copy</span>
+              </button>
+            </div>
+            <pre class="code-block code-block-tall mono"><code id="tl-code"></code></pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 5. AI Agent Ecosystem (10 MCP Tools · 3 Resources · 6 Modular Skills) -->
+    <section class="section section-alt" id="mcp">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow mono">04 — MCP STDIO SERVER &amp; AGENT SKILLS</p>
+            <h2 data-i18n="mcpTitle">AI Agent Ecosystem: 10 MCP Tools, 3 Resources &amp; 6 Domain Skills</h2>
+          </div>
+          <p class="section-desc" data-i18n="mcpDesc">
+            Zero-dependency Python JSON-RPC 2.0 stdio server works out of the box with Claude Code, Cursor, Codex, Antigravity, Windsurf, and OpenCode.
+          </p>
+        </div>
+
+        <!-- 10 MCP Tools Matrix -->
+        <h3 class="subhead" data-i18n="mcpToolsHeading">10 MCP Tools (mcp_server/ai_video_vault_mcp.py)</h3>
+        <div class="mcp-tool-grid" id="mcp-tool-grid"></div>
+
+        <!-- 3 MCP Resources Bar -->
+        <div class="resources-strip" id="mcp-resources"></div>
+
+        <!-- 6 Modular Skills + Portable Config Snippet -->
+        <div class="agent-split">
+          <div>
+            <h3 class="subhead" data-i18n="mcpSkillsHeading">6 Modular Production Skills (skills/*/SKILL.md)</h3>
+            <div class="skills-list" id="skills-list"></div>
+          </div>
+
+          <div class="config-panel">
+            <div class="console-header">
+              <div class="console-tabs" role="tablist" aria-label="MCP Config Snippets">
+                <button type="button" class="console-tab is-active" role="tab" aria-selected="true" data-cfg-tab="json" data-i18n="cfgTabJson">MCP Client JSON</button>
+                <button type="button" class="console-tab" role="tab" aria-selected="false" data-cfg-tab="install" data-i18n="cfgTabInstall">Global Installer CLI</button>
+              </div>
+              <button type="button" class="copy-btn" id="cfg-copy-btn" data-copy-target="cfg-code">
+                <span class="copy-label" data-i18n="btnCopy">Copy</span>
+              </button>
+            </div>
+            <pre class="code-block mono"><code id="cfg-code"></code></pre>
+            <p class="config-note" data-i18n="cfgPortableNote">
+              Replace /path/to/ai-video-vault with your local clone path. Set AI_VIDEO_VAULT_ROOT for zero-config discovery across all scripts and MCP calls.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Lightweight Git + Releases Architecture & License Breakdown -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow mono">05 — STORAGE ARCHITECTURE &amp; LICENSING</p>
+            <h2 data-i18n="archTitle">Lightweight Git Repository + On-Demand SHA-256 Media Shards</h2>
+          </div>
+          <p class="section-desc" data-i18n="archDesc">
+            Clone the complete intelligence layer in seconds without downloading 7+ GB of binary media upfront. Pull only the categories your production needs.
+          </p>
+        </div>
+
+        <div class="arch-compare">
+          <div class="arch-col">
+            <div class="arch-col-head">
+              <span class="arch-pill pill-cyan mono">GIT CLONE</span>
+              <span class="arch-size mono" id="arch-git-size">~25 MB · 7,323 files</span>
+            </div>
+            <h3 data-i18n="archGitTitle">Code, Sidecars, Indexes &amp; WebGL Studios</h3>
+            <ul class="arch-list" id="arch-git-list"></ul>
+          </div>
+
+          <div class="arch-col">
+            <div class="arch-col-head">
+              <span class="arch-pill pill-amber mono">RELEASES v1.1.0</span>
+              <span class="arch-size mono" id="arch-rel-size">40 .tar.gz shards · 7.29 GB</span>
+            </div>
+            <h3 data-i18n="archRelTitle">Deterministic Binary Media Packs (SHA-256)</h3>
+            <ul class="arch-list" id="arch-rel-list"></ul>
+          </div>
+        </div>
+
+        <!-- License Tier Breakdown Bar -->
+        <div class="license-strip">
+          <div class="license-strip-head">
+            <span class="mono" data-i18n="licenseHeading">LICENSE TIER DISTRIBUTION (5,428 ASSETS)</span>
+            <span class="mono" data-i18n="licenseTag">MIT CODE + CC0 PROCEDURAL + DOCUMENTED PROVENANCE</span>
+          </div>
+          <div class="license-metrics" id="license-metrics"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-title">AI Video Vault</div>
+        <p class="footer-copy" data-i18n="footerCopy">
+          Open-source 50-category AI-native video asset vault, MCP protocol server, and deterministic FFmpeg mastering toolkit. Code &amp; docs licensed under MIT; procedural assets under CC0-1.0.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/sbraveyoung/ai-video-vault/blob/master/README.md" target="_blank" rel="noopener noreferrer">README (EN)</a>
+        <a href="https://github.com/sbraveyoung/ai-video-vault/blob/master/README.zh-CN.md" target="_blank" rel="noopener noreferrer">README (中文)</a>
+        <a href="https://github.com/sbraveyoung/ai-video-vault/blob/master/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>
+        <a href="https://github.com/sbraveyoung/ai-video-vault/blob/master/AI_EDITOR_INTEGRATION_SPEC.md" target="_blank" rel="noopener noreferrer">INTEGRATION_SPEC</a>
+        <a href="https://github.com/sbraveyoung/ai-video-vault/blob/master/CLAUDE.md" target="_blank" rel="noopener noreferrer">CLAUDE.md</a>
+        <a href="https://github.com/sbraveyoung/ai-video-vault/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
+        <a href="https://github.com/sbraveyoung/ai-video-vault/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer">Releases v1.1.0</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Panorama Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="50-Category Overview Panorama" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <div class="lightbox-bar">
+        <span class="mono">preview_hub/overview.png — 50 CATEGORIES</span>
+        <button type="button" class="btn btn-outline btn-sm" id="lightbox-close" data-i18n="btnClose">Close (Esc)</button>
+      </div>
+      <div class="lightbox-scroll">
+        <img id="lightbox-img" src="" alt="Full-resolution 50-category overview panorama">
+      </div>
+    </div>
+  </div>
+
+  <!-- Live region for copy notifications -->
+  <div class="sr-only" id="a11y-announce" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

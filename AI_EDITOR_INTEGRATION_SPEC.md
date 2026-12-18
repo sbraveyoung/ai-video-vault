@@ -1,11 +1,12 @@
-# AI Video Editing Agent Integration Specification
 # AI 视频自动剪辑智能体接入与调度技术规范（50 大类 · 6 大架构升级版）
 
-> **Repository Root**: `$AI_VIDEO_VAULT_ROOT`（默认脚本相对仓库根，本机 `/Users/sbraveyoung/Downloads/AI/video`）
-> **GitHub Repo**: https://github.com/sbraveyoung/ai-video-vault
+**简体中文** | [English](./docs/en/AI_EDITOR_INTEGRATION_SPEC.md) | [官方网站](https://sbraveyoung.github.io/ai-video-vault/)
+
+> **Repository Root**: `$AI_VIDEO_VAULT_ROOT`（默认按脚本位置自动定位仓库根 `/path/to/ai-video-vault`）
+> **Official Website**: https://sbraveyoung.github.io/ai-video-vault/ · **GitHub Repo**: https://github.com/sbraveyoung/ai-video-vault
 > **Library Scale**: **50 Contiguous Categories** (`01_`–`50_`, 0 gaps) · **5,428 Primary Assets** (`01_`=292, `02_`=760, `07_`=38, `08_`=252, `12_`=117, `16_`=201, `21_`=86, `26_`=186, `38_`=56, `50_`=61) · **5,428 slimmed `.meta.json` Sidecars** (100% 1:1 parity, 10,856 files, 7.68 GB, 0 duplicate `asset_id`)
 > **Flagship Rehearsal**: [`examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md`](./examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md) (`douyin_9x16` + `wechat_16x9` full 5-artifact bundles + `07_/demo_37` & `demo_38`)
-> **Engine, Protocol & QA**: `mcp_server/` (**10 Tools** incl. `vault_neural_search` & `run_director_autopilot` + 3 Resources) · `skills/` (6 Modular Style Skills, 18 Global Symlinks) · `scripts/install_global_integration.py` (4 MCP Configs + Permanent `LaunchAgent` @ `127.0.0.1:18920` with `/api/search` & warm `/api/neural_search`) · `26_` (Hybrid Retriever + Voice Compiler + Renderer + Multi-NLE Exporter + `ai_director_autopilot.py` + 124 Recipes + 54 Proofs) · `.venv` + `.chroma/` (ChromaDB + Multilingual MiniLM isolated from ComfyUI `.venv`) · `16_` (`comfyui_mps_h3_acestep_vault_producer.py`) · `47_` (**14-Check** Regression Suite) · `50_` (Visual Frame Inspector + Multi-Platform QC Gate)
+> **Engine, Protocol & QA**: `mcp_server/` (**10 Tools** incl. `vault_neural_search` & `run_director_autopilot` + 3 Resources) · `skills/` (6 Modular Style Skills, 18 Global Symlinks) · `scripts/install_global_integration.py` (4 MCP Configs + Optional macOS `LaunchAgent` for local `preview_hub/server.py` `/api/search` & warm `/api/neural_search`) · `26_` (Hybrid Retriever + Voice Compiler + Renderer + Multi-NLE Exporter + `ai_director_autopilot.py` + 124 Recipes + 54 Proofs) · `.venv` + `.chroma/` (ChromaDB + Multilingual MiniLM isolated from core `.venv`) · `16_` (`comfyui_mps_h3_acestep_vault_producer.py`) · `47_` (**14-Check** Regression Suite) · `50_` (Visual Frame Inspector + Multi-Platform QC Gate)
 
 ---
 
@@ -13,7 +14,7 @@
 
 1. **Slimmed Sidecar & Provenance Layer (`<filename>.meta.json` + `LICENSE`)**：全库 `01_`–`50_` 共 **5,428** 项主资产 100% 配齐精简同目录侧车（由 `scripts/slim_and_normalize_sidecars.py` 去重归一化），统一附 `license_tier`（`CC0-1.0-Procedural` 3,836 / `MIT-Code-And-Docs` 1,309 / `AI-Generated-NanoBanana3` 276 / `Legacy-V1-Sample` 7）与结构化 `avoid_tags`；12 套同场景四机位套图（`room_01..08` + `eraroom_01..04`，共 48 张）顶层附 `room_pack_id`、`camera_angle_role`（`a1_wide_establishing` / `a2_ots_focus` / `a3_reverse_doorway` / `a4_detail_corner`）与 `sibling_angle_paths`，由 `16_.../tools/ai_meta_validator.py --strict` 零警告把关。
 2. **Hybrid Semantic, Neural Vector, Multi-Angle & Optical Retrieval Layer**：`scripts/build_ai_catalog_index.py` 生成 5,428 行 `ai_catalog_index.jsonl` 与 `ai_tag_router.json`；`scripts/build_semantic_search_index.py` 生成 128 维 `float16` Truncated-SVD 离线矩阵 `ai_semantic_index.npz`（3.45 MB）；`26_.../ai_asset_retriever.py` 融合精确词项 + 238 组双语概念簇 + SVD（`<50ms`），支持 `--room-pack`、`--aspect 3:4`、`--exclude-tag`、`--luma-*`、`--color-temp`。另由本仓独立 `.venv`（与 ComfyUI `.venv` 隔离）维护 `.chroma/` ChromaDB + 多语言 MiniLM 跨语言神经向量索引（`scripts/build_chroma_index.py` / `scripts/chroma_search.py`，支持 `--top-k`、`--category`、`--aspect`、`--asset-type`、默认 `--no-people`/`--no-vocals`）；`preview_hub/server.py`（`127.0.0.1:18920`）暴露 `/api/search` 与懒加载持久化 `.venv` `--stdio-worker` 的 `/api/neural_search` 热守护（热查询 `<100ms`，CLI/MCP 自动命中并在不可达时回退本地 `.venv`）。
-3. **MCP Protocol, Global Integration & Modular Style Skills Layer**：零第三方依赖的 JSON-RPC 2.0 stdio 服务 `mcp_server/ai_video_vault_mcp.py` 暴露 **10 Tools**（`vault_doctor`、`search_assets`、`vault_neural_search`、`get_asset_sidecar`、`validate_timeline`、`render_timeline`、`compile_voice_timeline`、`export_nle_project`、`run_prepublish_qc`、`run_director_autopilot`）与 **3 Resources**（`vault://manual/agents`、`vault://manual/spec`、`vault://index/router`）；`scripts/install_global_integration.py`（`--apply` / `--verify` / `--json`）幂等部署 18 条全局技能软链（6 套 `skills/*/SKILL.md` → `~/.agents/skills`、`~/.gemini/skills`、`~/.claude/skills`）、4 份全局 MCP 客户端配置与常驻 macOS `LaunchAgent` `com.sbraveyoung.ai-video-vault.preview`（`127.0.0.1:18920`）。
+3. **MCP Protocol, Global Integration & Modular Style Skills Layer**：零第三方依赖的 JSON-RPC 2.0 stdio 服务 `mcp_server/ai_video_vault_mcp.py` 暴露 **10 Tools**（`vault_doctor`、`search_assets`、`vault_neural_search`、`get_asset_sidecar`、`validate_timeline`、`render_timeline`、`compile_voice_timeline`、`export_nle_project`、`run_prepublish_qc`、`run_director_autopilot`）与 **3 Resources**（`vault://manual/agents`、`vault://manual/spec`、`vault://index/router`）；可选 macOS 安装器 `scripts/install_global_integration.py`（`--apply` / `--verify` / `--json`）支持幂等部署 18 条全局技能软链（6 套 `skills/*/SKILL.md` → `~/.agents/skills`、`~/.gemini/skills`、`~/.claude/skills`）、4 份全局 MCP 客户端配置与可选本地预览后台 `LaunchAgent`（`127.0.0.1:18920`）。
 4. **Turnkey Director Autopilot, Voice Compiler & Declarative Renderer**：`26_.../ai_director_autopilot.py`（及 MCP 工具 `run_director_autopilot`）面向 `douyin_9x16`、`xiaohongshu_3x4`、`wechat_16x9`、`bilibili_16x9` 全本地编排并输出 5 产物交付套件（`timeline.edit.json` + `subtitles.ass`、R128 母带 `final_master.mp4` + `.receipt.json`、`qc_report.json` + `visual_contact_sheet.png`、`nle_handoff/` 剪映/FCPXML/OTIO、`platform_cover.png` 与 `bundle_manifest.json`），严格零外部生图/生视频 API 调用；`26_.../voice_to_timeline_compiler.py` 支持 Tier A/B/C 口播编译与 `36_` `afir` 卷积混响 IR；`26_.../ai_timeline_renderer.py` 自动写 `<out>.receipt.json`。
 5. **Lossless Multi-NLE Exporter & Apple Silicon MPS Producer**：`26_.../ai_nle_project_exporter.py`（及 `16_.../tools/auto_jianying_draft_builder.py --from-edit-json`）零 `ffprobe` 开销水合侧车，无损导出 **剪映 Pro/CapCut 草稿**、**FCPXML 1.10** 与 **OpenTimelineIO `.otio`**；`16_.../tools/comfyui_mps_h3_acestep_vault_producer.py` 针对 Apple Silicon MPS 本机 ComfyUI 编排 8 镜 MiniMax H3（`snap17` 17k+5 / 32 倍数画幅 / 相对开销 < 3.0x）+ 12 首 ACE-Step v1 3.5B 纯器乐无 vocals 音轨，严格默认只读 `--dry-run --validate-against-8188`（校验节点、模型与统一内存预算），实际提交 `/prompt` 仅在显式授权 `--execute-approved` 时放行且强制 `concurrency=1`。
 6. **Visual Anti-Occlusion QC, Preflight & Open-Source Shards**：`50_.../ai_visual_frame_inspector.py`（已集成至 `ai_prepublish_qc_gate.py --visual-inspect`）抽帧生成 3×3 联系表检测过曝（`Y > 250`）、黑帧、平台 UI 危险区/道具中心遮挡与切镜亮度跳变；`scripts/vault_doctor.py` 负责跨平台自检；`scripts/export_opensource_release.py` + `media_shards_manifest.json` + `scripts/fetch_media_shards.py` + `.gitignore`/`.gitattributes` 实现轻仓代码与 40 个 GitHub Releases `v1.1.0` 二进制媒体分片解耦（`python3 scripts/fetch_media_shards.py --category 27 --pull` 即可按 SHA-256 拉取）。
@@ -23,8 +24,8 @@
 ## 2. Hybrid Retrieval, Voice Compiler & Multi-NLE CLI
 
 ```bash
-export ROOT="${AI_VIDEO_VAULT_ROOT:-/Users/sbraveyoung/Downloads/AI/video}"
-export PY=/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python
+export ROOT="${AI_VIDEO_VAULT_ROOT:-$PWD}"
+export PY="${PYTHON_BIN:-python3}"
 export ENG="$ROOT/26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库"
 
 # 混合语义检索 + 同场景四机位套图 + 原生 3:4 + 亮度/色温过滤（默认严格过滤人物与人声）
@@ -94,8 +95,8 @@ $PY -B "$ENG/ai_nle_project_exporter.py" "$ENG/recipes/recipe_01.edit.json" \
 ## 5. End-to-End Verification & Rebuild Pipeline
 
 ```bash
-export ROOT="${AI_VIDEO_VAULT_ROOT:-/Users/sbraveyoung/Downloads/AI/video}"
-export PY=/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python
+export ROOT="${AI_VIDEO_VAULT_ROOT:-$PWD}"
+export PY="${PYTHON_BIN:-python3}"
 
 # 便携自检（含 chroma_neural_index）+ 全局集成验证 + 侧车严格校验 + 全量资产验收 + 14 项回归套件 + MCP 10 工具验证
 $PY -B "$ROOT/scripts/vault_doctor.py"
@@ -107,5 +108,4 @@ $PY -B "$ROOT/mcp_server/test_mcp_stdio.py"
 "$ROOT/.venv/bin/python" -B "$ROOT/scripts/chroma_search.py" "雨夜霓虹" --aspect 9:16 --top-k 5 --json
 ```
 
-常驻交互媒体与侧车浏览器预览地址（`com.sbraveyoung.ai-video-vault.preview` LaunchAgent）：
-http://127.0.0.1:18920/
+本地交互媒体与侧车浏览器：运行 `python3 preview_hub/server.py`（或通过可选 macOS `LaunchAgent` `scripts/install_global_integration.py` 启动）后，在本机浏览器打开 `http://127.0.0.1:18920`（仅限本机启动服务后访问）。

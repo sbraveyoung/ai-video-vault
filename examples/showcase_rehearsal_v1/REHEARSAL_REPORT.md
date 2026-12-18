@@ -1,8 +1,11 @@
 # Flagship End-to-End Production Rehearsal Report (v1)
 # 旗舰级全自动离线出片演练报告：《深夜霓虹·算力暗流》
 
+[English README](../../README.md) | [简体中文 README](../../README.zh-CN.md) | [Official Website](https://sbraveyoung.github.io/ai-video-vault/)
+
 > **Rehearsal ID**: `showcase_rehearsal_v1` · **Engine**: `26_/ai_director_autopilot.py` v1.0.0 · **Date**: 2026-12-18 (UTC)
 > **Zero External APIs · Zero Human Faces (`contains_people=false`) · Zero Vocals (`contains_vocals=false`) · 100% Reproducible Offline**
+> **Official Website**: https://sbraveyoung.github.io/ai-video-vault/ · **Repository**: https://github.com/sbraveyoung/ai-video-vault
 
 ---
 
@@ -33,7 +36,7 @@
 ### Flagship 1 — 抖音 9:16 竖屏母带 (`douyin_9x16`)
 
 ```bash
-PY=/Users/sbraveyoung/ComfyUI-Installs/ComfyUI/ComfyUI/.venv/bin/python
+PY="${PYTHON_BIN:-python3}"
 ENG="26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库"
 C50="50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库"
 

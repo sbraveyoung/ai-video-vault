@@ -1,0 +1,2032 @@
+{
+  "schema_version": "1.0",
+  "generated_from_manifest_utc": "2026-12-18T13:32:18Z",
+  "repo_url": "https://github.com/sbraveyoung/ai-video-vault",
+  "release_tag": "v1.1.0",
+  "release_url": "https://github.com/sbraveyoung/ai-video-vault/releases/tag/v1.1.0",
+  "release_base_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0",
+  "metrics": {
+    "categories": 50,
+    "primary_assets": 5428,
+    "sidecars": 5428,
+    "total_vault_files": 10856,
+    "media_shards": 40,
+    "git_only_categories": 10,
+    "binary_media_files": 3755,
+    "binary_media_bytes": 8198972938,
+    "tarball_total_bytes": 7829000543,
+    "git_tracked_files": 7323,
+    "git_tracked_bytes": 42902840,
+    "git_clone_approx_mb": 25,
+    "mcp_tools": 10,
+    "mcp_resources": 3,
+    "skills": 6,
+    "has_alpha": 1117,
+    "loopable": 1965,
+    "contains_people": 2,
+    "contains_vocals": 6,
+    "license_tiers": {
+      "AI-Generated-NanoBanana3": 276,
+      "CC0-1.0-Procedural": 3836,
+      "Legacy-V1-Sample": 7,
+      "MIT-Code-And-Docs": 1309
+    }
+  },
+  "domains": [
+    {
+      "id": "all",
+      "label_en": "All 50",
+      "label_zh": "全部 50 类"
+    },
+    {
+      "id": "images_sets",
+      "label_en": "Images & Sets",
+      "label_zh": "实景与底板"
+    },
+    {
+      "id": "broll_loops",
+      "label_en": "B-Roll & Loops",
+      "label_zh": "空镜与背景"
+    },
+    {
+      "id": "audio_stems",
+      "label_en": "Audio & Stems",
+      "label_zh": "配乐与音效"
+    },
+    {
+      "id": "transitions_vfx",
+      "label_en": "Transitions & VFX",
+      "label_zh": "转场与光效"
+    },
+    {
+      "id": "overlays_ui",
+      "label_en": "Overlays & UI",
+      "label_zh": "包装与字幕"
+    },
+    {
+      "id": "3d_shaders",
+      "label_en": "3D & Shaders",
+      "label_zh": "3D 与着色器"
+    },
+    {
+      "id": "workflows_scripts",
+      "label_en": "Workflows & Scripts",
+      "label_zh": "引擎与剧本"
+    }
+  ],
+  "presets": [
+    {
+      "id": "short_drama_9x16",
+      "label_en": "Short Drama 9:16 Pack",
+      "label_zh": "竖屏悬疑短剧包",
+      "categories": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "23",
+        "27",
+        "28",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "40",
+        "41",
+        "44"
+      ]
+    },
+    {
+      "id": "xiaohongshu_3x4",
+      "label_en": "Xiaohongshu 3:4 Pack",
+      "label_zh": "小红书 3:4 精选包",
+      "categories": [
+        "01",
+        "02",
+        "03",
+        "06",
+        "08",
+        "10",
+        "21",
+        "23",
+        "24",
+        "34",
+        "42",
+        "46"
+      ]
+    },
+    {
+      "id": "explainer_16x9",
+      "label_en": "16:9 Explainer Pack",
+      "label_zh": "16:9 科普数据视频包",
+      "categories": [
+        "02",
+        "08",
+        "09",
+        "14",
+        "22",
+        "24",
+        "28",
+        "29",
+        "30",
+        "31",
+        "39",
+        "42",
+        "45",
+        "46"
+      ]
+    },
+    {
+      "id": "all_40_shards",
+      "label_en": "Full 40 Shards",
+      "label_zh": "全量 40 媒体分片",
+      "categories": "all"
+    }
+  ],
+  "categories": [
+    {
+      "num": "01",
+      "dir": "01_images_图片素材",
+      "domain": "images_sets",
+      "title_en": "Images & Multi-Angle Sets",
+      "title_zh": "图片素材与四机位实景",
+      "desc_en": "92 scenery, 32 drama sets, 8×4-angle continuity room packs, 16 bright daylight sets, 32 native 3:4 Xiaohongshu sets, 80 RGBA UI overlays.",
+      "desc_zh": "92 无人物空镜 + 32 日常实景 + 8套四机位正反打套图 + 16 白昼实景 + 32 小红书原生3:4实景 + 80 RGBA 透明 UI。",
+      "asset_count": 292,
+      "compositing_modes": [
+        "direct_track",
+        "alpha_over"
+      ],
+      "primary_mode": "direct_track",
+      "has_binary_media": true,
+      "binary_media_count": 292,
+      "binary_media_bytes": 570622014,
+      "tarball_bytes": 569642406,
+      "shard_filename": "cat_01_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_01_media.tar.gz",
+      "tarball_sha256_prefix": "4a33b3c91d75",
+      "license_tiers": {
+        "AI-Generated-NanoBanana3": 112,
+        "CC0-1.0-Procedural": 179,
+        "Legacy-V1-Sample": 1
+      }
+    },
+    {
+      "num": "02",
+      "dir": "02_audio_音频素材",
+      "domain": "audio_stems",
+      "title_en": "Audio, BGM & SFX Library",
+      "title_zh": "全品类音频与配乐音效",
+      "desc_en": "80 60s scores, 160 seamless BGM loops, 36 ACE-Step v1 3.5B instrumentals, 50 drum kits, 60 stingers, 70 ambiences, 300 SFX.",
+      "desc_zh": "80 长配乐 + 160 循环 BGM + 36 ACE-Step 纯器乐 + 50 卡点鼓组 + 60 标识 + 70 环境底噪 + 300 高频 SFX。",
+      "asset_count": 760,
+      "compositing_modes": [
+        "audio_bus"
+      ],
+      "primary_mode": "audio_bus",
+      "has_binary_media": true,
+      "binary_media_count": 760,
+      "binary_media_bytes": 1397733728,
+      "tarball_bytes": 1304848199,
+      "shard_filename": "cat_02_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_02_media.tar.gz",
+      "tarball_sha256_prefix": "d077477bc8ab",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 756,
+        "Legacy-V1-Sample": 4
+      }
+    },
+    {
+      "num": "03",
+      "dir": "03_transitions_视频转场",
+      "domain": "transitions_vfx",
+      "title_en": "60fps Optical & Matte Transitions",
+      "title_zh": "60fps 视频光效与遮罩转场",
+      "desc_en": "80 screen-blend optical bursts and 60 luma-matte wipe transitions at 60fps H.264 with measured visual_cut_peak_sec.",
+      "desc_zh": "80 滤色光效转场 + 60 LumaMatte 亮度遮罩转场（60fps H.264，含实测 visual_cut_peak_sec 切点峰值）。",
+      "asset_count": 140,
+      "compositing_modes": [
+        "screen_blend",
+        "luma_matte"
+      ],
+      "primary_mode": "screen_blend",
+      "has_binary_media": true,
+      "binary_media_count": 140,
+      "binary_media_bytes": 125228276,
+      "tarball_bytes": 124767399,
+      "shard_filename": "cat_03_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_03_media.tar.gz",
+      "tarball_sha256_prefix": "a13cba40df97",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 140
+      }
+    },
+    {
+      "num": "04",
+      "dir": "04_animations_动画特效",
+      "domain": "transitions_vfx",
+      "title_en": "Particle & Weather VFX Animations",
+      "title_zh": "粒子与气象动画特效",
+      "desc_en": "130 60fps snow, rain, blossom, light beam, spark, and flame MP4s plus 40 native yuva420p transparent WebM overlays.",
+      "desc_zh": "130 支 60fps 雪/雨/樱花/光束/粒子/火焰特效 MP4 + 40 支免抠 yuva420p 真透明 WebM。",
+      "asset_count": 170,
+      "compositing_modes": [
+        "screen_blend",
+        "alpha_over"
+      ],
+      "primary_mode": "screen_blend",
+      "has_binary_media": true,
+      "binary_media_count": 170,
+      "binary_media_bytes": 833795715,
+      "tarball_bytes": 833494464,
+      "shard_filename": "cat_04_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_04_media.tar.gz",
+      "tarball_sha256_prefix": "1d10db7ea514",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 170
+      }
+    },
+    {
+      "num": "05",
+      "dir": "05_3d_models_3D模型",
+      "domain": "3d_shaders",
+      "title_en": "3D Props & glTF Models",
+      "title_zh": "3D 模型与 glTF 道具库",
+      "desc_en": "105 complete 3D asset packs with glTF 2.0 .glb, .obj/.mtl geometry, and studio preview PNGs.",
+      "desc_zh": "105 套完整 glTF 2.0 `.glb` + `.obj`/`.mtl` 几何模型与高清预览图，支持本地 360° 交互旋转。",
+      "asset_count": 420,
+      "compositing_modes": [
+        "3d_scene_import",
+        "direct_track"
+      ],
+      "primary_mode": "3d_scene_import",
+      "has_binary_media": true,
+      "binary_media_count": 420,
+      "binary_media_bytes": 58405010,
+      "tarball_bytes": 14333620,
+      "shard_filename": "cat_05_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_05_media.tar.gz",
+      "tarball_sha256_prefix": "13f376399730",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 420
+      }
+    },
+    {
+      "num": "06",
+      "dir": "06_luts_and_templates_调色预设与分镜脚本",
+      "domain": "transitions_vfx",
+      "title_en": "3D LUTs & Storyboard Guides",
+      "title_zh": "电影感 3D LUT 与分镜手册",
+      "desc_en": "130 FFmpeg-verified 33×33×33 .cube cinematic & LOG-to-Rec.709 3D LUTs plus 10 practical grading playbooks.",
+      "desc_zh": "130 款 33×33×33 `.cube` 电影感与 LOG 还原 3D LUT（全量验证 ffmpeg lut3d）+ 10 份调色分镜实战手册。",
+      "asset_count": 140,
+      "compositing_modes": [
+        "lut3d_grade",
+        "reference_only"
+      ],
+      "primary_mode": "lut3d_grade",
+      "has_binary_media": true,
+      "binary_media_count": 130,
+      "binary_media_bytes": 126151142,
+      "tarball_bytes": 45057124,
+      "shard_filename": "cat_06_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_06_media.tar.gz",
+      "tarball_sha256_prefix": "bc1e3ce70eb7",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 130,
+        "MIT-Code-And-Docs": 10
+      }
+    },
+    {
+      "num": "07",
+      "dir": "07_showcase_demo_成片样片",
+      "domain": "broll_loops",
+      "title_en": "Mastered Showcase Demos",
+      "title_zh": "成片样片与旗舰演练母带",
+      "desc_en": "36 reference assembly demos plus 2 turnkey Autopilot flagship masters (demo_37 9:16 & demo_38 16:9, R128 mastered).",
+      "desc_zh": "36 支 9:16 & 16:9 组装示范样片 + 2 支一键导演旗舰演练母带（demo_37/38，48kHz R128 混音）。",
+      "asset_count": 38,
+      "compositing_modes": [
+        "reference_or_tool"
+      ],
+      "primary_mode": "reference_or_tool",
+      "has_binary_media": true,
+      "binary_media_count": 38,
+      "binary_media_bytes": 856401536,
+      "tarball_bytes": 856198425,
+      "shard_filename": "cat_07_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_07_media.tar.gz",
+      "tarball_sha256_prefix": "f331b030cd7c",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 36,
+        "Legacy-V1-Sample": 2
+      }
+    },
+    {
+      "num": "08",
+      "dir": "08_broll_videos_动态自然空镜视频",
+      "domain": "broll_loops",
+      "title_en": "Dynamic B-Roll & MPS H3 Clips",
+      "title_zh": "动态自然空镜与 MPS 实产视频",
+      "desc_en": "244 nature, urban, timelapse, and native 3:4 B-Roll clips plus 8 Apple Silicon MPS MiniMax H3 zero-human B-Roll renders.",
+      "desc_zh": "244 支自然/延时/都市/3:4 立体声 B-Roll + 8 支 Apple Silicon MPS MiniMax H3 实产空镜（零人物零人声）。",
+      "asset_count": 252,
+      "compositing_modes": [
+        "direct_track"
+      ],
+      "primary_mode": "direct_track",
+      "has_binary_media": true,
+      "binary_media_count": 252,
+      "binary_media_bytes": 1061668823,
+      "tarball_bytes": 1060933750,
+      "shard_filename": "cat_08_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_08_media.tar.gz",
+      "tarball_sha256_prefix": "71c9e8f9ae52",
+      "license_tiers": {
+        "AI-Generated-NanoBanana3": 64,
+        "CC0-1.0-Procedural": 188
+      }
+    },
+    {
+      "num": "09",
+      "dir": "09_motion_backgrounds_动态循环背景视频",
+      "domain": "broll_loops",
+      "title_en": "Seamless 6s Motion Backgrounds",
+      "title_zh": "6s 无缝循环动态背景",
+      "desc_en": "64 seamlessly looping 6-second abstract, cyber, ink-wash, and nebula motion backdrops for explainers and title cards.",
+      "desc_zh": "64 支 6s 无缝周期循环的抽象、水墨、赛博与星云动态背景视频，适配科普与商业底板。",
+      "asset_count": 64,
+      "compositing_modes": [
+        "direct_track"
+      ],
+      "primary_mode": "direct_track",
+      "has_binary_media": true,
+      "binary_media_count": 64,
+      "binary_media_bytes": 309184896,
+      "tarball_bytes": 309156887,
+      "shard_filename": "cat_09_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_09_media.tar.gz",
+      "tarball_sha256_prefix": "ebcce18eacc1",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 64
+      }
+    },
+    {
+      "num": "10",
+      "dir": "10_textures_and_mattes_质感底纹与遮罩",
+      "domain": "transitions_vfx",
+      "title_en": "Tactile Textures & Luma Mattes",
+      "title_zh": "质感底纹与静态亮度遮罩",
+      "desc_en": "46 film grain, paper, and brushed-metal surface textures plus 24 ink-reveal and split-screen luma matte PNGs.",
+      "desc_zh": "46 张胶片/纸纹/金属质感底纹 + 24 张分屏与水墨揭幕亮度遮罩 PNG。",
+      "asset_count": 70,
+      "compositing_modes": [
+        "luma_matte",
+        "overlay_blend"
+      ],
+      "primary_mode": "luma_matte",
+      "has_binary_media": true,
+      "binary_media_count": 70,
+      "binary_media_bytes": 105543720,
+      "tarball_bytes": 104721228,
+      "shard_filename": "cat_10_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_10_media.tar.gz",
+      "tarball_sha256_prefix": "4b4092fa7959",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 70
+      }
+    },
+    {
+      "num": "11",
+      "dir": "11_motion_graphics_动态包装与片头组件",
+      "domain": "overlays_ui",
+      "title_en": "Broadcast Motion Graphics",
+      "title_zh": "动态包装与栏目片头组件",
+      "desc_en": "36 broadcast countdowns, lower thirds, audio visualizers, and HUD openers in MP4 plus 16 transparent WebM elements.",
+      "desc_zh": "36 支倒计时/字幕条/频谱/HUD 栏目包装 MP4 + 16 支免抠原生透明 WebM。",
+      "asset_count": 52,
+      "compositing_modes": [
+        "screen_blend",
+        "alpha_over"
+      ],
+      "primary_mode": "screen_blend",
+      "has_binary_media": true,
+      "binary_media_count": 52,
+      "binary_media_bytes": 29668117,
+      "tarball_bytes": 28900577,
+      "shard_filename": "cat_11_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_11_media.tar.gz",
+      "tarball_sha256_prefix": "af154dbc45f5",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 52
+      }
+    },
+    {
+      "num": "12",
+      "dir": "12_subtitle_styles_and_presets_字幕样式与剪辑预设",
+      "domain": "overlays_ui",
+      "title_en": "Subtitle Styles & Burn-in Presets",
+      "title_zh": "字幕样式与剪辑预设库",
+      "desc_en": "49 .ass styles, 17 .srt templates, and 50 JSON subtitle presets covering Douyin 9:16, Xiaohongshu 3:4, and 16:9 explainers.",
+      "desc_zh": "49 `.ass` + 17 `.srt` + 50 `.json` 抖音/古风/赛博/财经与小红书 3:4 字幕样式与烧录预设。",
+      "asset_count": 117,
+      "compositing_modes": [
+        "subtitle_burn_in",
+        "subtitle_preset_spec"
+      ],
+      "primary_mode": "subtitle_burn_in",
+      "has_binary_media": false,
+      "binary_media_count": 0,
+      "binary_media_bytes": 0,
+      "tarball_bytes": 0,
+      "shard_filename": null,
+      "download_url": null,
+      "tarball_sha256_prefix": null,
+      "license_tiers": {
+        "MIT-Code-And-Docs": 117
+      }
+    },
+    {
+      "num": "13",
+      "dir": "13_3d_turntables_3D模型动态旋转视频",
+      "domain": "3d_shaders",
+      "title_en": "360° 3D Prop Turntables",
+      "title_zh": "3D 模型 360° 动态旋转视频",
+      "desc_en": "48 seamless 1080×1080 360° floating prop turntables in MP4 plus 16 transparent WebM alpha cutouts.",
+      "desc_zh": "48 支 1080×1080 360° 悬浮道具无缝旋转 MP4 + 16 支原生透明 WebM。",
+      "asset_count": 64,
+      "compositing_modes": [
+        "screen_blend",
+        "alpha_over"
+      ],
+      "primary_mode": "screen_blend",
+      "has_binary_media": true,
+      "binary_media_count": 64,
+      "binary_media_bytes": 74067867,
+      "tarball_bytes": 73902015,
+      "shard_filename": "cat_13_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_13_media.tar.gz",
+      "tarball_sha256_prefix": "2aa75d99e3fa",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 64
+      }
+    },
+    {
+      "num": "14",
+      "dir": "14_vector_svg_and_icons_矢量装饰与图标组件",
+      "domain": "overlays_ui",
+      "title_en": "Lossless Vector SVGs & Icons",
+      "title_zh": "无损矢量装饰与图标组件",
+      "desc_en": "300 resolution-independent geometric HUDs, Eastern frames, charts, maps, and badge SVGs (zero character drawings).",
+      "desc_zh": "300 枚国风纹样、HUD、图表、地图与徽章无损矢量 SVG（零人物绘制）+ 1 张总览图。",
+      "asset_count": 301,
+      "compositing_modes": [
+        "alpha_over",
+        "reference_only"
+      ],
+      "primary_mode": "alpha_over",
+      "has_binary_media": true,
+      "binary_media_count": 1,
+      "binary_media_bytes": 736107,
+      "tarball_bytes": 729234,
+      "shard_filename": "cat_14_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_14_media.tar.gz",
+      "tarball_sha256_prefix": "85827d354fba",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 301
+      }
+    },
+    {
+      "num": "15",
+      "dir": "15_ai_prompt_and_storyboard_vault_通用提示词与分镜宝典",
+      "domain": "workflows_scripts",
+      "title_en": "AI Prompt & Storyboard Vault",
+      "title_zh": "通用提示词与分镜宝典",
+      "desc_en": "96 bilingual production prompt guides (MD) and 13 structured JSON prompt & 100-episode blueprint libraries.",
+      "desc_zh": "96 份双语提示词与分镜制作宝典 MD + 13 套结构化 JSON 资产库（含 100 集蓝图）。",
+      "asset_count": 109,
+      "compositing_modes": [
+        "reference_only",
+        "manifest_recipe_json"
+      ],
+      "primary_mode": "reference_only",
+      "has_binary_media": false,
+      "binary_media_count": 0,
+      "binary_media_bytes": 0,
+      "tarball_bytes": 0,
+      "shard_filename": null,
+      "download_url": null,
+      "tarball_sha256_prefix": null,
+      "license_tiers": {
+        "MIT-Code-And-Docs": 109
+      }
+    },
+    {
+      "num": "16",
+      "dir": "16_comfyui_and_automation_workflows_本地工作流与剪辑自动化",
+      "domain": "workflows_scripts",
+      "title_en": "ComfyUI MPS & Automation Tools",
+      "title_zh": "本地工作流与剪辑自动化",
+      "desc_en": "46 Mac MPS ComfyUI workflows, 17 Python CLIs (R128 mastering, H3/ACE-Step dry-run, Jianying builder), 54 Fusion macros, 46 XML, 36 AE JSX.",
+      "desc_zh": "46 Mac MPS ComfyUI 工作流 + 17 Python CLI（R128/MPS 预审/剪映构建）+ 54 Fusion + 46 XML + 36 AE JSX。",
+      "asset_count": 201,
+      "compositing_modes": [
+        "pipeline_tool",
+        "reference_only"
+      ],
+      "primary_mode": "pipeline_tool",
+      "has_binary_media": false,
+      "binary_media_count": 0,
+      "binary_media_bytes": 0,
+      "tarball_bytes": 0,
+      "shard_filename": null,
+      "download_url": null,
+      "tarball_sha256_prefix": null,
+      "license_tiers": {
+        "MIT-Code-And-Docs": 201
+      }
+    },
+    {
+      "num": "17",
+      "dir": "17_html5_webgl_motion_templates_交互式动态视觉模板",
+      "domain": "3d_shaders",
+      "title_en": "Offline HTML5/WebGL Studios",
+      "title_zh": "零 CDN 交互式动态视觉模板",
+      "desc_en": "160 zero-CDN offline HTML5/WebGL/Canvas motion studios with real-time parameter controls and WebM/PNG/WAV/SRT export.",
+      "desc_zh": "160 套零外部 CDN 离线 HTML5/WebGL 动态工作室，浏览器实时调参导出 WebM/PNG/WAV/SRT。",
+      "asset_count": 160,
+      "compositing_modes": [
+        "browser_render_export"
+      ],
+      "primary_mode": "browser_render_export",
+      "has_binary_media": false,
+      "binary_media_count": 0,
+      "binary_media_bytes": 0,
+      "tarball_bytes": 0,
+      "shard_filename": null,
+      "download_url": null,
+      "tarball_sha256_prefix": null,
+      "license_tiers": {
+        "MIT-Code-And-Docs": 160
+      }
+    },
+    {
+      "num": "18",
+      "dir": "18_matched_scene_pairs_同机位昼夜气象对照场景",
+      "domain": "images_sets",
+      "title_en": "Pixel-Matched Day/Night Pairs",
+      "title_zh": "同机位昼夜气象对照场景",
+      "desc_en": "16 pixel-aligned (32 PNG) day/night, rain/sun, and seasonal matched pairs engineered for seamless I2V & FL2V morphs.",
+      "desc_zh": "16 组（32 张）像素级对齐的同机位昼夜/晴雨/四季对照实景 PNG，专为 I2V/FL2V 延时演进设计。",
+      "asset_count": 32,
+      "compositing_modes": [
+        "direct_track"
+      ],
+      "primary_mode": "direct_track",
+      "has_binary_media": true,
+      "binary_media_count": 32,
+      "binary_media_bytes": 94372485,
+      "tarball_bytes": 94206636,
+      "shard_filename": "cat_18_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_18_media.tar.gz",
+      "tarball_sha256_prefix": "81560adc73ec",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 32
+      }
+    },
+    {
+      "num": "19",
+      "dir": "19_compositing_plates_and_virtual_sets_抠像虚拟演播厅与俯拍台面",
+      "domain": "images_sets",
+      "title_en": "Compositing Plates & Virtual Sets",
+      "title_zh": "抠像虚拟演播厅与俯拍台面",
+      "desc_en": "36 PBR tabletop flat-lay and studio backplate PNGs plus 16 seamlessly looping 6s virtual broadcast sets.",
+      "desc_zh": "36 张 PBR 俯拍台面/虚拟影棚底板 PNG + 16 支 6s 循环虚拟演播厅 MP4。",
+      "asset_count": 52,
+      "compositing_modes": [
+        "direct_track"
+      ],
+      "primary_mode": "direct_track",
+      "has_binary_media": true,
+      "binary_media_count": 52,
+      "binary_media_bytes": 113378395,
+      "tarball_bytes": 113348759,
+      "shard_filename": "cat_19_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_19_media.tar.gz",
+      "tarball_sha256_prefix": "a78a18f1e84a",
+      "license_tiers": {
+        "AI-Generated-NanoBanana3": 12,
+        "CC0-1.0-Procedural": 40
+      }
+    },
+    {
+      "num": "20",
+      "dir": "20_color_charts_and_aspect_mattes_色彩基准卡与电影遮幅库",
+      "domain": "images_sets",
+      "title_en": "Color Charts & Cinema Aspect Mattes",
+      "title_zh": "色彩基准卡与电影遮幅库",
+      "desc_en": "6 color/sharpness calibration charts, 2 1kHz sync-clap leaders, and 24 RGBA cinema letterbox aspect mattes.",
+      "desc_zh": "6 色彩锐度校准卡 + 2 支 1kHz 同步打板片头 MP4 + 24 张电影画幅透明遮幅 RGBA PNG。",
+      "asset_count": 32,
+      "compositing_modes": [
+        "alpha_over",
+        "direct_track"
+      ],
+      "primary_mode": "alpha_over",
+      "has_binary_media": true,
+      "binary_media_count": 32,
+      "binary_media_bytes": 2358168,
+      "tarball_bytes": 2062643,
+      "shard_filename": "cat_20_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_20_media.tar.gz",
+      "tarball_sha256_prefix": "6806160f0441",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 32
+      }
+    },
+    {
+      "num": "21",
+      "dir": "21_cover_and_thumbnail_templates_高点击率封面模板与安全区",
+      "domain": "overlays_ui",
+      "title_en": "CTR Covers & Platform Safe Zones",
+      "title_zh": "高点击率封面模板与安全区",
+      "desc_en": "86 platform UI danger-zone masks and high-CTR cover frame RGBA PNGs for Douyin, WeChat, Xiaohongshu 3:4, and Bilibili.",
+      "desc_zh": "86 张抖音/视频号/小红书(含原生3:4)/B站 UI 避让安全区蒙版与高点击率空白封面套版 RGBA PNG。",
+      "asset_count": 86,
+      "compositing_modes": [
+        "alpha_over"
+      ],
+      "primary_mode": "alpha_over",
+      "has_binary_media": true,
+      "binary_media_count": 86,
+      "binary_media_bytes": 1598058,
+      "tarball_bytes": 729436,
+      "shard_filename": "cat_21_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_21_media.tar.gz",
+      "tarball_sha256_prefix": "14cfd9e036a9",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 86
+      }
+    },
+    {
+      "num": "22",
+      "dir": "22_infographic_and_data_videos_数据图表与科普动效视频",
+      "domain": "overlays_ui",
+      "title_en": "Infographic & Data Motion Videos",
+      "title_zh": "数据图表与科普动效视频",
+      "desc_en": "56 animated bar, line, donut, route, and timer data motion MP4s plus 28 transparent WebM overlays.",
+      "desc_zh": "56 支柱状/折线/环形/路线/倒计时数据动效 MP4 + 28 支免抠透明 WebM。",
+      "asset_count": 84,
+      "compositing_modes": [
+        "screen_blend",
+        "alpha_over"
+      ],
+      "primary_mode": "screen_blend",
+      "has_binary_media": true,
+      "binary_media_count": 84,
+      "binary_media_bytes": 49791337,
+      "tarball_bytes": 48756651,
+      "shard_filename": "cat_22_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_22_media.tar.gz",
+      "tarball_sha256_prefix": "360ae3c9f02d",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 84
+      }
+    },
+    {
+      "num": "23",
+      "dir": "23_foreground_bokeh_and_lens_overlays_前景虚化遮挡与镜头光学层",
+      "domain": "transitions_vfx",
+      "title_en": "Foreground Bokeh & Lens Overlays",
+      "title_zh": "前景虚化遮挡与镜头光学层",
+      "desc_en": "52 foreground bokeh/foliage RGBA PNGs, 12 optical flare MP4s, and 16 transparent WebM depth-of-field layers.",
+      "desc_zh": "52 张前景虚化竹叶/樱花/散景 RGBA PNG + 12 MP4 + 16 透明 WebM 动态镜头层。",
+      "asset_count": 80,
+      "compositing_modes": [
+        "alpha_over",
+        "screen_blend"
+      ],
+      "primary_mode": "alpha_over",
+      "has_binary_media": true,
+      "binary_media_count": 80,
+      "binary_media_bytes": 47804092,
+      "tarball_bytes": 47241277,
+      "shard_filename": "cat_23_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_23_media.tar.gz",
+      "tarball_sha256_prefix": "fbcd8ea9103f",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 80
+      }
+    },
+    {
+      "num": "24",
+      "dir": "24_callout_and_kinetic_cards_动态信息卡与标注贴片",
+      "domain": "overlays_ui",
+      "title_en": "Callouts & Kinetic Info Cards",
+      "title_zh": "动态信息卡与标注贴片",
+      "desc_en": "28 SFX-synced step, rating, and CTA kinetic callout MP4s plus 12 transparent WebM cards.",
+      "desc_zh": "28 支含同步 UI 音效的步骤/评分/三连标注贴片 MP4 + 12 支透明 WebM。",
+      "asset_count": 40,
+      "compositing_modes": [
+        "screen_blend",
+        "alpha_over"
+      ],
+      "primary_mode": "screen_blend",
+      "has_binary_media": true,
+      "binary_media_count": 40,
+      "binary_media_bytes": 15726282,
+      "tarball_bytes": 15137830,
+      "shard_filename": "cat_24_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_24_media.tar.gz",
+      "tarball_sha256_prefix": "8055956ed0d6",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 40
+      }
+    },
+    {
+      "num": "25",
+      "dir": "25_glsl_shaders_and_ffmpeg_filters_着色器与FFmpeg特效预设库",
+      "domain": "3d_shaders",
+      "title_en": "GLSL Shaders & FFmpeg Filters",
+      "title_zh": "着色器与 FFmpeg 特效预设库",
+      "desc_en": "100 GLSL ES 3.00 fragment shaders plus 68 executable macOS FFmpeg post-FX filter chain scripts.",
+      "desc_zh": "100 支 GLSL ES 3.00 片段着色器 + 68 个可直接运行的 macOS FFmpeg 特效滤镜脚本 + 2 份索引。",
+      "asset_count": 170,
+      "compositing_modes": [
+        "shader_post_fx",
+        "cli_filter_chain"
+      ],
+      "primary_mode": "shader_post_fx",
+      "has_binary_media": false,
+      "binary_media_count": 0,
+      "binary_media_bytes": 0,
+      "tarball_bytes": 0,
+      "shard_filename": null,
+      "download_url": null,
+      "tarball_sha256_prefix": null,
+      "license_tiers": {
+        "MIT-Code-And-Docs": 170
+      }
+    },
+    {
+      "num": "26",
+      "dir": "26_ai_auto_edit_engine_AI自动剪辑引擎与镜头配方库",
+      "domain": "workflows_scripts",
+      "title_en": "AI Auto-Edit Engine & Recipes",
+      "title_zh": "AI 自动剪辑引擎与镜头配方库",
+      "desc_en": "6 core Python engines (retriever, autopilot, renderer, voice compiler, NLE exporter), JSON schema, 124 recipes, and 54 rendered demos.",
+      "desc_zh": "6 大核心剪辑引擎 Py（含一键导演/检索/渲染/口播编译/多NLE导出）+ Schema + 124 配方 + 54 样片。",
+      "asset_count": 186,
+      "compositing_modes": [
+        "pipeline_tool",
+        "direct_track"
+      ],
+      "primary_mode": "pipeline_tool",
+      "has_binary_media": true,
+      "binary_media_count": 54,
+      "binary_media_bytes": 789327695,
+      "tarball_bytes": 789014851,
+      "shard_filename": "cat_26_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_26_media.tar.gz",
+      "tarball_sha256_prefix": "e3fd053b453b",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 54,
+        "MIT-Code-And-Docs": 132
+      }
+    },
+    {
+      "num": "27",
+      "dir": "27_story_clue_inserts_短剧关键线索道具特写",
+      "domain": "images_sets",
+      "title_en": "Short-Drama Story Clue Inserts",
+      "title_zh": "短剧关键线索道具特写",
+      "desc_en": "32 zero-human macro evidence, heirloom, and dramatic story clue insert PNGs in 9:16 and 16:9.",
+      "desc_zh": "32 张零人物短剧关键证物、信物与剧情线索特写插片 PNG（覆盖 9:16 与 16:9）。",
+      "asset_count": 32,
+      "compositing_modes": [
+        "direct_track"
+      ],
+      "primary_mode": "direct_track",
+      "has_binary_media": true,
+      "binary_media_count": 32,
+      "binary_media_bytes": 81128931,
+      "tarball_bytes": 81111825,
+      "shard_filename": "cat_27_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_27_media.tar.gz",
+      "tarball_sha256_prefix": "6e83546d1eb4",
+      "license_tiers": {
+        "AI-Generated-NanoBanana3": 32
+      }
+    },
+    {
+      "num": "28",
+      "dir": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包",
+      "domain": "audio_stems",
+      "title_en": "Voice-Pocket Genre Sound Kits",
+      "title_zh": "分题材人声槽配乐混音包",
+      "desc_en": "16 genre kit manifests plus 32 pre-carved -20 LUFS voice-pocket mixes (1–3.5 kHz dip) in WAV & MP3.",
+      "desc_zh": "16 套分题材配乐清单 JSON + 32 条 -20 LUFS 预挖人声槽混音（WAV+MP3），口播零打架。",
+      "asset_count": 48,
+      "compositing_modes": [
+        "audio_bed_voice_pocket",
+        "manifest_recipe_json"
+      ],
+      "primary_mode": "audio_bed_voice_pocket",
+      "has_binary_media": true,
+      "binary_media_count": 32,
+      "binary_media_bytes": 207379840,
+      "tarball_bytes": 189395077,
+      "shard_filename": "cat_28_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_28_media.tar.gz",
+      "tarball_sha256_prefix": "1984dc1f05f6",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 32,
+        "MIT-Code-And-Docs": 16
+      }
+    },
+    {
+      "num": "29",
+      "dir": "29_multiscreen_and_pip_rigs_多屏分镜与画中画动态模板",
+      "domain": "overlays_ui",
+      "title_en": "Multi-Screen & PiP Frame Rigs",
+      "title_zh": "多屏分镜与画中画动态模板",
+      "desc_en": "24 split-screen, tri-panel, quad-grid, and PiP frame MP4s plus 12 transparent WebMs with exact slot_bboxes_px.",
+      "desc_zh": "24 支双拼/三栏/四宫格多屏与 PiP 边框 MP4 + 12 支透明 WebM，侧车精确标注 slot_bboxes_px。",
+      "asset_count": 36,
+      "compositing_modes": [
+        "screen_blend",
+        "alpha_over"
+      ],
+      "primary_mode": "screen_blend",
+      "has_binary_media": true,
+      "binary_media_count": 36,
+      "binary_media_bytes": 17271779,
+      "tarball_bytes": 16641793,
+      "shard_filename": "cat_29_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_29_media.tar.gz",
+      "tarball_sha256_prefix": "2f8d1909edff",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 36
+      }
+    },
+    {
+      "num": "30",
+      "dir": "30_endcards_and_chapter_bumpers_片头片尾与章节过场卡",
+      "domain": "overlays_ui",
+      "title_en": "Chapter Bumpers & Endcards",
+      "title_zh": "片头片尾与章节过场卡",
+      "desc_en": "19 chapter bumper cards, 5 dual-window endcards, and 8 transparent WebMs with text_safe_bbox_px metadata.",
+      "desc_zh": "19 支章节过场卡 + 5 支双窗片尾 MP4 + 8 支透明 WebM，均含 text_safe_bbox_px 文本安全框。",
+      "asset_count": 32,
+      "compositing_modes": [
+        "direct_track",
+        "alpha_over"
+      ],
+      "primary_mode": "direct_track",
+      "has_binary_media": true,
+      "binary_media_count": 32,
+      "binary_media_bytes": 20948916,
+      "tarball_bytes": 19428666,
+      "shard_filename": "cat_30_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_30_media.tar.gz",
+      "tarball_sha256_prefix": "677bb06fdba8",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 32
+      }
+    },
+    {
+      "num": "31",
+      "dir": "31_ai_beat_sync_and_pacing_kits_AI卡点节奏模板与转场音画套件",
+      "domain": "transitions_vfx",
+      "title_en": "Beat-Sync Grids & Pacing Kits",
+      "title_zh": "AI 卡点节奏模板与音画套件",
+      "desc_en": "40 BPM beat-grid JSON cut sheets paired with 40 audio-visual beat-synced transition MP4 packs.",
+      "desc_zh": "40 份 BPM 节拍网格切点表 JSON + 40 支音画一体卡点转场套件 MP4。",
+      "asset_count": 80,
+      "compositing_modes": [
+        "screen_blend",
+        "beat_grid_recipe_json"
+      ],
+      "primary_mode": "screen_blend",
+      "has_binary_media": true,
+      "binary_media_count": 40,
+      "binary_media_bytes": 41153314,
+      "tarball_bytes": 41058740,
+      "shard_filename": "cat_31_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_31_media.tar.gz",
+      "tarball_sha256_prefix": "99c27eeda8f4",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 40,
+        "MIT-Code-And-Docs": 40
+      }
+    },
+    {
+      "num": "32",
+      "dir": "32_ai_camera_movement_and_shake_presets_运镜曲线与手持抖动预设",
+      "domain": "transitions_vfx",
+      "title_en": "Camera Curves & Shake Presets",
+      "title_zh": "运镜曲线与手持抖动预设",
+      "desc_en": "24 parametric camera curve & handheld shake JSON presets, 16 motion reference MP4s, and 8 transparent WebMs.",
+      "desc_zh": "24 份运镜与手持抖动曲线 JSON + 16 支动态参考 MP4 + 8 支透明 WebM。",
+      "asset_count": 48,
+      "compositing_modes": [
+        "camera_curve_json",
+        "screen_blend"
+      ],
+      "primary_mode": "camera_curve_json",
+      "has_binary_media": true,
+      "binary_media_count": 24,
+      "binary_media_bytes": 18870892,
+      "tarball_bytes": 18751883,
+      "shard_filename": "cat_32_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_32_media.tar.gz",
+      "tarball_sha256_prefix": "e1e08803f01e",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 24,
+        "MIT-Code-And-Docs": 24
+      }
+    },
+    {
+      "num": "33",
+      "dir": "33_ai_tension_risers_and_percussion_stems_情绪爬升与分轨打击乐套件",
+      "domain": "audio_stems",
+      "title_en": "Tension Risers & Percussion Stems",
+      "title_zh": "情绪爬升与分轨打击乐套件",
+      "desc_en": "25 dramatic tension risers and 35 tempo-tagged percussion loop stems in 48kHz stereo WAV.",
+      "desc_zh": "25 条紧张情绪爬升 Riser + 35 条分轨打击乐循环 WAV（48kHz 立体声）。",
+      "asset_count": 60,
+      "compositing_modes": [
+        "audio_bus"
+      ],
+      "primary_mode": "audio_bus",
+      "has_binary_media": true,
+      "binary_media_count": 60,
+      "binary_media_bytes": 89862372,
+      "tarball_bytes": 72615976,
+      "shard_filename": "cat_33_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_33_media.tar.gz",
+      "tarball_sha256_prefix": "37fb1d2f2030",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 60
+      }
+    },
+    {
+      "num": "34",
+      "dir": "34_ai_film_grain_halations_and_gate_weaves_胶片颗粒光晕与片门画框库",
+      "domain": "transitions_vfx",
+      "title_en": "Film Grain, Halation & Gate Weaves",
+      "title_zh": "胶片颗粒光晕与片门画框库",
+      "desc_en": "20 65mm/35mm/16mm film grain & halation MP4s, 16 RGBA film gate frames, and 8 FFmpeg film-look scripts.",
+      "desc_zh": "20 支 65mm/35mm/16mm 胶片颗粒光晕 MP4 + 16 张片门画框 RGBA + 8 个调色 SH 脚本。",
+      "asset_count": 44,
+      "compositing_modes": [
+        "alpha_over",
+        "overlay_blend"
+      ],
+      "primary_mode": "alpha_over",
+      "has_binary_media": true,
+      "binary_media_count": 36,
+      "binary_media_bytes": 126692409,
+      "tarball_bytes": 126569561,
+      "shard_filename": "cat_34_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_34_media.tar.gz",
+      "tarball_sha256_prefix": "0c0fa4f45dd5",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 36,
+        "MIT-Code-And-Docs": 8
+      }
+    },
+    {
+      "num": "35",
+      "dir": "35_ai_hook_openers_and_countdown_packs_黄金三秒片头钩子与倒计时包",
+      "domain": "overlays_ui",
+      "title_en": "Golden 3s Hook Openers & Timers",
+      "title_zh": "黄金三秒片头钩子与倒计时包",
+      "desc_en": "28 high-retention 3-second hook openers (MP4) plus 16 native transparent countdown overlays (WebM).",
+      "desc_zh": "28 支黄金三秒片头钩子 MP4 + 16 支原生透明倒计时 WebM，杜绝开头黑屏流失。",
+      "asset_count": 44,
+      "compositing_modes": [
+        "direct_track",
+        "alpha_over"
+      ],
+      "primary_mode": "direct_track",
+      "has_binary_media": true,
+      "binary_media_count": 44,
+      "binary_media_bytes": 63953916,
+      "tarball_bytes": 63757578,
+      "shard_filename": "cat_35_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_35_media.tar.gz",
+      "tarball_sha256_prefix": "daa268d4bd5f",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 44
+      }
+    },
+    {
+      "num": "36",
+      "dir": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场",
+      "domain": "audio_stems",
+      "title_en": "Spatial Roomtones & Reverb IRs",
+      "title_zh": "场景空间底噪与卷积混响声场",
+      "desc_en": "32 layered indoor/outdoor roomtones plus 16 acoustic convolution impulse responses (WAV) ready for FFmpeg afir.",
+      "desc_zh": "32 条多维室内外空间底噪 Roomtone + 16 条卷积混响脉冲响应 IR WAV（直连 FFmpeg afir）。",
+      "asset_count": 48,
+      "compositing_modes": [
+        "audio_bus",
+        "convolution_ir_wav"
+      ],
+      "primary_mode": "audio_bus",
+      "has_binary_media": true,
+      "binary_media_count": 48,
+      "binary_media_bytes": 189861312,
+      "tarball_bytes": 168857934,
+      "shard_filename": "cat_36_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_36_media.tar.gz",
+      "tarball_sha256_prefix": "3c2a3e4c61d2",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 48
+      }
+    },
+    {
+      "num": "37",
+      "dir": "37_ai_hud_reticles_and_timeline_overlays_科技HUD瞄准镜与时间轴叠层",
+      "domain": "overlays_ui",
+      "title_en": "Sci-Fi HUD Reticles & Timelines",
+      "title_zh": "科技 HUD 瞄准镜与时间轴叠层",
+      "desc_en": "24 sci-fi and detective HUD reticle/timeline MP4 overlays plus 20 alpha-channel WebM HUDs.",
+      "desc_zh": "24 支科幻/警侦 HUD 瞄准镜与时间轴叠层 MP4 + 20 支真透明 WebM。",
+      "asset_count": 44,
+      "compositing_modes": [
+        "screen_blend",
+        "alpha_over"
+      ],
+      "primary_mode": "screen_blend",
+      "has_binary_media": true,
+      "binary_media_count": 44,
+      "binary_media_bytes": 92252537,
+      "tarball_bytes": 92061161,
+      "shard_filename": "cat_37_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_37_media.tar.gz",
+      "tarball_sha256_prefix": "450f70b01775",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 44
+      }
+    },
+    {
+      "num": "38",
+      "dir": "38_era_period_drama_sets_年代剧与民国古风实景空镜",
+      "domain": "images_sets",
+      "title_en": "Period & Classical Eastern Sets",
+      "title_zh": "年代剧与民国古风实景空镜",
+      "desc_en": "24 Republican-era & classical sets, 4×4-angle period room packs (16 PNGs), and 16 dynamic period B-Roll MP4s.",
+      "desc_zh": "24 张民国/年代/古风实景 + 4套古风四机位套图(16 PNG) + 16 支动态年代剧 B-Roll MP4。",
+      "asset_count": 56,
+      "compositing_modes": [
+        "direct_track"
+      ],
+      "primary_mode": "direct_track",
+      "has_binary_media": true,
+      "binary_media_count": 56,
+      "binary_media_bytes": 172776271,
+      "tarball_bytes": 172662592,
+      "shard_filename": "cat_38_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_38_media.tar.gz",
+      "tarball_sha256_prefix": "067e37378fdf",
+      "license_tiers": {
+        "AI-Generated-NanoBanana3": 56
+      }
+    },
+    {
+      "num": "39",
+      "dir": "39_ai_animated_split_mattes_and_wipe_masks_动态分屏遮罩与几何蒙版库",
+      "domain": "transitions_vfx",
+      "title_en": "Animated Split Mattes & Wipes",
+      "title_zh": "动态分屏遮罩与几何蒙版库",
+      "desc_en": "32 animated geometric split-screen and wipe luma-matte MP4s plus 16 static matte PNGs.",
+      "desc_zh": "32 支动态几何分屏与划像遮罩 MP4 + 16 张静态 Luma 遮罩 PNG。",
+      "asset_count": 48,
+      "compositing_modes": [
+        "luma_matte"
+      ],
+      "primary_mode": "luma_matte",
+      "has_binary_media": true,
+      "binary_media_count": 48,
+      "binary_media_bytes": 15164127,
+      "tarball_bytes": 14821507,
+      "shard_filename": "cat_39_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_39_media.tar.gz",
+      "tarball_sha256_prefix": "3c3d50f2fbc9",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 48
+      }
+    },
+    {
+      "num": "40",
+      "dir": "40_ai_multitrack_score_stems_全编制四轨分轨配乐库",
+      "domain": "audio_stems",
+      "title_en": "4-Track Multitrack Score Stems",
+      "title_zh": "全编制四轨分轨配乐库",
+      "desc_en": "12 full scores split into 48 discrete stems (drums/bass/harmony/melody WAV) + 12 JSON mix manifests.",
+      "desc_zh": "12 套全编制四轨分离配乐（48 条分轨 WAV + 12 份混音清单 JSON），支持动态抽轨压低。",
+      "asset_count": 60,
+      "compositing_modes": [
+        "audio_bus",
+        "manifest_recipe_json"
+      ],
+      "primary_mode": "audio_bus",
+      "has_binary_media": true,
+      "binary_media_count": 48,
+      "binary_media_bytes": 281328944,
+      "tarball_bytes": 208719571,
+      "shard_filename": "cat_40_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_40_media.tar.gz",
+      "tarball_sha256_prefix": "7a6f2398953d",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 48,
+        "MIT-Code-And-Docs": 12
+      }
+    },
+    {
+      "num": "41",
+      "dir": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库",
+      "domain": "audio_stems",
+      "title_en": "Drama Prop Foley & Action Impacts",
+      "title_zh": "短剧道具拟音与动作音效库",
+      "desc_en": "80 precision prop, door, teaware, footstep, and action foley WAVs tagged with exact sync_peak_sec.",
+      "desc_zh": "80 条短剧高频道具/门窗/器皿/动作拟音 WAV，逐条实测 sync_peak_sec 毫秒级对齐。",
+      "asset_count": 80,
+      "compositing_modes": [
+        "audio_bus"
+      ],
+      "primary_mode": "audio_bus",
+      "has_binary_media": true,
+      "binary_media_count": 80,
+      "binary_media_bytes": 29897920,
+      "tarball_bytes": 24481728,
+      "shard_filename": "cat_41_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_41_media.tar.gz",
+      "tarball_sha256_prefix": "1e064d0b7bc9",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 80
+      }
+    },
+    {
+      "num": "42",
+      "dir": "42_ai_broadcast_lower_thirds_and_title_plates_栏目字幕条与标题底板动效库",
+      "domain": "overlays_ui",
+      "title_en": "Broadcast Lower Thirds & Titles",
+      "title_zh": "栏目字幕条与标题底板动效",
+      "desc_en": "24 native alpha WebM lower thirds plus 20 screen-blend title plate MP4s for documentaries and newsrooms.",
+      "desc_zh": "24 支原生透明栏目字幕条 WebM + 20 支滤色标题底板 MP4。",
+      "asset_count": 44,
+      "compositing_modes": [
+        "alpha_over",
+        "screen_blend"
+      ],
+      "primary_mode": "alpha_over",
+      "has_binary_media": true,
+      "binary_media_count": 44,
+      "binary_media_bytes": 6156221,
+      "tarball_bytes": 5807231,
+      "shard_filename": "cat_42_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_42_media.tar.gz",
+      "tarball_sha256_prefix": "545a9915d3d9",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 44
+      }
+    },
+    {
+      "num": "43",
+      "dir": "43_ai_short_drama_and_explainer_scripts_AI短剧与中视频标准分镜剧本库",
+      "domain": "workflows_scripts",
+      "title_en": "Standard Shot Scripts & Cue JSONs",
+      "title_zh": "AI 短剧与中视频标准分镜剧本库",
+      "desc_en": "112 production-ready short-drama & explainer shooting scripts (MD) plus 28 structured shot cue JSONs.",
+      "desc_zh": "112 份短剧与中视频标准分镜拍摄剧本 MD + 28 份结构化镜头 Cue JSON。",
+      "asset_count": 140,
+      "compositing_modes": [
+        "reference_only",
+        "manifest_recipe_json"
+      ],
+      "primary_mode": "reference_only",
+      "has_binary_media": false,
+      "binary_media_count": 0,
+      "binary_media_bytes": 0,
+      "tarball_bytes": 0,
+      "shard_filename": null,
+      "download_url": null,
+      "tarball_sha256_prefix": null,
+      "license_tiers": {
+        "MIT-Code-And-Docs": 140
+      }
+    },
+    {
+      "num": "44",
+      "dir": "44_ai_optical_transitions_alpha_webm_真透明Alpha转场与遮罩动效库",
+      "domain": "transitions_vfx",
+      "title_en": "True-Alpha Optical WebM Transitions",
+      "title_zh": "真透明 Alpha 转场与遮罩动效",
+      "desc_en": "40 native yuva420p VP9 optical & matte transitions for zero-keying direct alpha_over compositing.",
+      "desc_zh": "40 支原生 yuva420p 真透明光学与遮罩转场 WebM，免抠直接叠加。",
+      "asset_count": 40,
+      "compositing_modes": [
+        "alpha_over"
+      ],
+      "primary_mode": "alpha_over",
+      "has_binary_media": true,
+      "binary_media_count": 40,
+      "binary_media_bytes": 33611695,
+      "tarball_bytes": 33508998,
+      "shard_filename": "cat_44_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_44_media.tar.gz",
+      "tarball_sha256_prefix": "518ea1b3ff08",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 40
+      }
+    },
+    {
+      "num": "45",
+      "dir": "45_ai_sound_logos_and_brand_mnemonics_片尾声音标识与频道听觉锤库",
+      "domain": "audio_stems",
+      "title_en": "Sound Logos & Brand Mnemonics",
+      "title_zh": "片尾声音标识与频道听觉锤",
+      "desc_en": "50 crisp 48kHz stereo channel sonic logos and endcard audio mnemonics.",
+      "desc_zh": "50 条 48kHz 立体声频道听觉锤与片尾声音标识 WAV。",
+      "asset_count": 50,
+      "compositing_modes": [
+        "audio_bus"
+      ],
+      "primary_mode": "audio_bus",
+      "has_binary_media": true,
+      "binary_media_count": 50,
+      "binary_media_bytes": 36040600,
+      "tarball_bytes": 30885954,
+      "shard_filename": "cat_45_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_45_media.tar.gz",
+      "tarball_sha256_prefix": "e66c3a327d42",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 50
+      }
+    },
+    {
+      "num": "46",
+      "dir": "46_ai_caption_boxes_and_speech_callouts_非人物信息气泡与图文信息框库",
+      "domain": "overlays_ui",
+      "title_en": "Non-Human Callout Bubbles & Boxes",
+      "title_zh": "非人物信息气泡与图文信息框",
+      "desc_en": "28 quote & info box RGBA PNGs plus 20 animated transparent WebM callout boxes.",
+      "desc_zh": "28 张非人物信息气泡/金句图文框 RGBA PNG + 20 支动态展开透明 WebM。",
+      "asset_count": 48,
+      "compositing_modes": [
+        "alpha_over"
+      ],
+      "primary_mode": "alpha_over",
+      "has_binary_media": true,
+      "binary_media_count": 48,
+      "binary_media_bytes": 11057479,
+      "tarball_bytes": 10679357,
+      "shard_filename": "cat_46_media.tar.gz",
+      "download_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_46_media.tar.gz",
+      "tarball_sha256_prefix": "8139e586a80a",
+      "license_tiers": {
+        "CC0-1.0-Procedural": 48
+      }
+    },
+    {
+      "num": "47",
+      "dir": "47_ai_end_to_end_pipeline_benchmarks_AI全自动剪辑基准测试与回归套件",
+      "domain": "workflows_scripts",
+      "title_en": "End-to-End Regression Benchmarks",
+      "title_zh": "AI 全自动剪辑基准测试与回归套件",
+      "desc_en": "14-check deterministic regression runner CLI plus 8 retrieval SLA, audio, visual, and continuity benchmark JSONs.",
+      "desc_zh": "1 个端到端 14 项回归测试 CLI + 8 项检索 SLA/画质/音频/连续性基准 JSON。",
+      "asset_count": 9,
+      "compositing_modes": [
+        "manifest_recipe_json",
+        "pipeline_tool"
+      ],
+      "primary_mode": "manifest_recipe_json",
+      "has_binary_media": false,
+      "binary_media_count": 0,
+      "binary_media_bytes": 0,
+      "tarball_bytes": 0,
+      "shard_filename": null,
+      "download_url": null,
+      "tarball_sha256_prefix": null,
+      "license_tiers": {
+        "MIT-Code-And-Docs": 9
+      }
+    },
+    {
+      "num": "48",
+      "dir": "48_ai_voiceover_pacing_and_narration_templates_AI配音口播气口与台词节奏模板库",
+      "domain": "workflows_scripts",
+      "title_en": "Voiceover Pacing & SSML Templates",
+      "title_zh": "配音口播气口与台词节奏模板",
+      "desc_en": "48 narration breath/pause blueprints (MD) plus 24 SSML prosody rhythm cue JSONs.",
+      "desc_zh": "48 份口播气口与停顿蓝图 MD + 24 份 SSML 韵律节奏 Cue JSON。",
+      "asset_count": 72,
+      "compositing_modes": [
+        "reference_only",
+        "manifest_recipe_json"
+      ],
+      "primary_mode": "reference_only",
+      "has_binary_media": false,
+      "binary_media_count": 0,
+      "binary_media_bytes": 0,
+      "tarball_bytes": 0,
+      "shard_filename": null,
+      "download_url": null,
+      "tarball_sha256_prefix": null,
+      "license_tiers": {
+        "MIT-Code-And-Docs": 72
+      }
+    },
+    {
+      "num": "49",
+      "dir": "49_ai_svg_animated_diagrams_and_lottie_specs_动态矢量图解与Lottie关键帧规范库",
+      "domain": "overlays_ui",
+      "title_en": "Animated SVG Diagrams & Lottie Specs",
+      "title_zh": "动态矢量图解与 Lottie 关键帧规范",
+      "desc_en": "64 animated technical/concept SVG diagrams plus 28 Lottie keyframe JSON specifications.",
+      "desc_zh": "64 枚动态矢量图解 SVG + 28 份 Lottie 关键帧规范 JSON。",
+      "asset_count": 92,
+      "compositing_modes": [
+        "alpha_over",
+        "manifest_recipe_json"
+      ],
+      "primary_mode": "alpha_over",
+      "has_binary_media": false,
+      "binary_media_count": 0,
+      "binary_media_bytes": 0,
+      "tarball_bytes": 0,
+      "shard_filename": null,
+      "download_url": null,
+      "tarball_sha256_prefix": null,
+      "license_tiers": {
+        "CC0-1.0-Procedural": 64,
+        "MIT-Code-And-Docs": 28
+      }
+    },
+    {
+      "num": "50",
+      "dir": "50_ai_multi_platform_publish_and_compliance_packs_多平台发布规范与AI成片质检矩阵库",
+      "domain": "workflows_scripts",
+      "title_en": "Multi-Platform QC & Publish Matrix",
+      "title_zh": "多平台发布规范与 AI 成片质检矩阵",
+      "desc_en": "32 platform SOP guides, 24 delivery pub_profile_*.json specs, and 5 QC/visual-inspection/transcode CLIs.",
+      "desc_zh": "32 份主流平台发布 SOP + 24 套平台交付规格 JSON + 5 个 QC/视觉防遮挡巡检/转码/封面 CLI。",
+      "asset_count": 61,
+      "compositing_modes": [
+        "reference_only",
+        "manifest_recipe_json"
+      ],
+      "primary_mode": "reference_only",
+      "has_binary_media": false,
+      "binary_media_count": 0,
+      "binary_media_bytes": 0,
+      "tarball_bytes": 0,
+      "shard_filename": null,
+      "download_url": null,
+      "tarball_sha256_prefix": null,
+      "license_tiers": {
+        "MIT-Code-And-Docs": 61
+      }
+    }
+  ],
+  "showcase": {
+    "title_zh": "深夜霓虹·算力暗流",
+    "title_en": "Midnight Neon: Compute Undercurrent",
+    "report_url": "https://github.com/sbraveyoung/ai-video-vault/blob/master/examples/showcase_rehearsal_v1/REHEARSAL_REPORT.md",
+    "script_url": "https://github.com/sbraveyoung/ai-video-vault/blob/master/examples/showcase_rehearsal_v1/script_brief.md",
+    "demo_shard_url": "https://github.com/sbraveyoung/ai-video-vault/releases/download/v1.1.0/cat_07_media.tar.gz",
+    "masters": [
+      {
+        "platform_id": "douyin_9x16",
+        "demo_file": "07_showcase_demo_成片样片/demo_37_autopilot_rehearsal_9x16_midnight_neon.mp4",
+        "profile_id": "pub_profile_01_douyin_9x16_1080p30",
+        "verdict": "PASS",
+        "pass_count": 26,
+        "fail_count": 0,
+        "warn_count": 4,
+        "width": 1080,
+        "height": 1920,
+        "fps": 30.0,
+        "duration_sec": 12.0,
+        "video_kbps": 5979,
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "file_size_mb": 8.78,
+        "integrated_lufs": -14.0,
+        "true_peak_dbtp": -2.7,
+        "lra_lu": 2.1,
+        "head_black": 0,
+        "head_silence": 0,
+        "max_clip_pct": 0.43,
+        "occlusion_issues": 0,
+        "max_delta_luma": 21.33,
+        "faststart_ok": true,
+        "moov_offset": 32,
+        "mdat_offset": 14348,
+        "frames_sampled": 4,
+        "assets_audited": 14,
+        "timeline_sha256_prefix": "f7bffd70b3ab6233",
+        "output_sha256_prefix": "665b86aa5af5d536"
+      },
+      {
+        "platform_id": "wechat_16x9",
+        "demo_file": "07_showcase_demo_成片样片/demo_38_autopilot_rehearsal_16x9_midnight_neon.mp4",
+        "profile_id": "pub_profile_04_wechat_channels_16x9",
+        "verdict": "PASS",
+        "pass_count": 26,
+        "fail_count": 0,
+        "warn_count": 4,
+        "width": 1920,
+        "height": 1080,
+        "fps": 30.0,
+        "duration_sec": 12.0,
+        "video_kbps": 6827,
+        "pix_fmt": "yuv420p",
+        "profile": "High",
+        "file_size_mb": 10.03,
+        "integrated_lufs": -16.3,
+        "true_peak_dbtp": -3.9,
+        "lra_lu": 3.3,
+        "head_black": 0,
+        "head_silence": 0,
+        "max_clip_pct": 0.43,
+        "occlusion_issues": 0,
+        "max_delta_luma": 98.35,
+        "faststart_ok": true,
+        "moov_offset": 32,
+        "mdat_offset": 14500,
+        "frames_sampled": 4,
+        "assets_audited": 15,
+        "timeline_sha256_prefix": "3101e0552ca5ac2b",
+        "output_sha256_prefix": "fbc71c8612798cf5"
+      }
+    ],
+    "timelines": {
+      "douyin_9x16": {
+        "schema_version": "1.0",
+        "recipe_id": "autopilot_douyin_9x16_room_01",
+        "title_zh": "深夜霓虹·算力暗流",
+        "title_en": "AI Director Autopilot (douyin_9x16, suspense)",
+        "genre": "suspense_9x16",
+        "description_zh": "由 ai_director_autopilot.py 全本地自动编排（平台 douyin_9x16，题材 suspense，零外部生成模型调用）。",
+        "description_en": "Turnkey offline autopilot bundle (douyin_9x16, suspense, zero generative API calls).",
+        "canvas": {
+          "width": 1080,
+          "height": 1920,
+          "fps": 30,
+          "aspect_ratio": "9:16"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.22,
+          "fade_out": 0.3
+        },
+        "shots": [
+          {
+            "id": "s01",
+            "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a1_wide_9x16.png",
+            "duration": 3.0,
+            "ken_burns": "zoom_in",
+            "zoom_amount": 0.09,
+            "notes": "room_01_ceo_penthouse_office:a1_wide_establishing",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_127_霓虹赛博故障RGB爆闪_NeonCyberGlitchRGBBurst_9x16.mp4",
+              "micro_xfade": 0.0,
+              "opacity": 0.72,
+              "use_audio": false
+            }
+          },
+          {
+            "id": "s02",
+            "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a2_ots_focus_9x16.png",
+            "duration": 3.0,
+            "ken_burns": "pan_right",
+            "zoom_amount": 0.09,
+            "notes": "room_01_ceo_penthouse_office:a2_ots_focus",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_121_柯达绯红胶片烧灼闪白_KodakCrimsonFilmBurn_9x16.mp4",
+              "micro_xfade": 0.0,
+              "opacity": 0.72,
+              "use_audio": false
+            }
+          },
+          {
+            "id": "s03",
+            "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a3_reverse_door_9x16.png",
+            "duration": 3.0,
+            "ken_burns": "zoom_out",
+            "zoom_amount": 0.09,
+            "notes": "room_01_ceo_penthouse_office:a3_reverse_doorway",
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_52_高能分形闪电劈落闪白_LightningBoltFlash_9x16_60fps.mp4",
+              "micro_xfade": 0.0,
+              "opacity": 0.72,
+              "use_audio": false
+            }
+          },
+          {
+            "id": "s04",
+            "path": "01_images_图片素材/multi_angle_room_packs_同场景四机位正反打套图/room_01_ceo_penthouse_office_a4_detail_corner_9x16.png",
+            "duration": 3.0,
+            "ken_burns": "pan_left",
+            "zoom_amount": 0.09,
+            "notes": "room_01_ceo_penthouse_office:a4_detail_corner"
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_02_法庭庭审悬疑人声槽混音_CourtroomTensionVoiceBed_60s.mp3",
+            "gain_db": 0.0,
+            "loop": true,
+            "fade_in": 0.3,
+            "fade_out": 0.55
+          },
+          "master": {
+            "target_lufs": -14.0,
+            "true_peak_db": -1.8,
+            "lra": 10.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_07_rainy_night_bedroom_30s.wav",
+            "gain_db": -26.0,
+            "loop": true,
+            "fade_in": 0.25,
+            "fade_out": 0.45
+          },
+          "sfx": [
+            {
+              "path": "02_audio_音频素材/stingers_and_logos_片头片尾音效标识/sting_23_心跳骤停反抽重击_ReverseSuckImpact_3s.wav",
+              "at": "cut:1",
+              "align_peak": true,
+              "gain_db": -18.0
+            },
+            {
+              "path": "02_audio_音频素材/sfx_高频音效/sfx_35_低音下潜震动冲击_SubDropImpact.wav",
+              "at": "cut:2",
+              "align_peak": true,
+              "gain_db": -18.0
+            },
+            {
+              "path": "02_audio_音频素材/sfx_高频音效/sfx_85_深邃低音轰鸣冲击_DeepBassBoom.wav",
+              "at": "cut:3",
+              "align_peak": true,
+              "gain_db": -18.0
+            }
+          ]
+        },
+        "subtitles": {
+          "path": "examples/showcase_rehearsal_v1/douyin_9x16/subtitles.ass",
+          "lines": [
+            {
+              "start": 0.3,
+              "end": 2.75,
+              "style": "Main",
+              "text": "凌晨两点，\n算力警报悄然拉响"
+            },
+            {
+              "start": 3.3,
+              "end": 5.75,
+              "style": "Sub",
+              "text": "摩天落地窗外，\n霓虹暗流涌动"
+            },
+            {
+              "start": 6.3,
+              "end": 8.75,
+              "style": "Sub",
+              "text": "四机位无缝切换，\n锁定核心异常"
+            },
+            {
+              "start": 9.3,
+              "end": 11.75,
+              "style": "Main",
+              "text": "深夜霓虹·算力暗流，\n真相浮现"
+            }
+          ]
+        },
+        "autopilot_metadata": {
+          "platform": "douyin_9x16",
+          "genre": "suspense",
+          "room_pack": "room_01",
+          "subtitle_source_preset": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_01_抖音高能爆款黄白粗体描边_9x16.ass",
+          "zero_generative_api_calls": true,
+          "zero_code_drawn_characters": true
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_03_悬疑冷调高反差_ThrillerColdNoir.cube",
+          "intensity": 0.45,
+          "stage": "pre_overlays"
+        }
+      },
+      "wechat_16x9": {
+        "schema_version": "1.0",
+        "recipe_id": "autopilot_wechat_16x9_tech_explainer",
+        "title_zh": "深夜霓虹·算力暗流",
+        "title_en": "AI Director Autopilot (wechat_16x9, tech_explainer)",
+        "genre": "tech_explainer_16x9",
+        "description_zh": "由 ai_director_autopilot.py 全本地自动编排（平台 wechat_16x9，题材 tech_explainer，零外部生成模型调用）。",
+        "description_en": "Turnkey offline autopilot bundle (wechat_16x9, tech_explainer, zero generative API calls).",
+        "canvas": {
+          "width": 1920,
+          "height": 1080,
+          "fps": 30,
+          "aspect_ratio": "16:9"
+        },
+        "video_master": {
+          "crf": 18,
+          "preset": "medium",
+          "fade_in": 0.22,
+          "fade_out": 0.3
+        },
+        "shots": [
+          {
+            "id": "s01",
+            "path": "08_broll_videos_动态自然空镜视频/broll_239_现代通透玻璃中庭科技总部缓推空镜_16x9_6s.mp4",
+            "duration": 3.0,
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_24_霓虹激光网格扫描_LaserGridScan_1080p60.mp4",
+              "micro_xfade": 0.0,
+              "opacity": 0.72,
+              "use_audio": false
+            }
+          },
+          {
+            "id": "s02",
+            "path": "01_images_图片素材/nature_scenery_自然风光与通用空镜/nat_33_赛博纯白未来实验室走廊_16x9.png",
+            "duration": 3.0,
+            "ken_burns": "pan_right",
+            "zoom_amount": 0.09,
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_44_霓虹线框扫描推进擦除_NeonWireframeScan_16x9_60fps.mp4",
+              "micro_xfade": 0.0,
+              "opacity": 0.72,
+              "use_audio": false
+            }
+          },
+          {
+            "id": "s03",
+            "path": "08_broll_videos_动态自然空镜视频/broll_214_未来实验室白昼转赛博警戒暗夜延时_16x9_6s.mp4",
+            "duration": 3.0,
+            "transition_out": {
+              "type": "auto",
+              "path": "03_transitions_视频转场/trans_76_全息数据流横向扫描_HoloDataStreamScan_16x9_60fps.mp4",
+              "micro_xfade": 0.0,
+              "opacity": 0.72,
+              "use_audio": false
+            }
+          },
+          {
+            "id": "s04",
+            "path": "08_broll_videos_动态自然空镜视频/broll_115_双屏对比自然林海赛博都市_16x9_6s.mp4",
+            "duration": 3.0
+          }
+        ],
+        "audio": {
+          "bgm": {
+            "path": "28_genre_sound_kits_and_mixes_分题材成套配乐混音包/mix_07_财经深度科普人声槽混音_FinanceExplainerVoiceBed_60s.wav",
+            "gain_db": 0.0,
+            "loop": true,
+            "fade_in": 0.3,
+            "fade_out": 0.55
+          },
+          "master": {
+            "target_lufs": -16.0,
+            "true_peak_db": -1.8,
+            "lra": 10.0
+          },
+          "ambience": {
+            "path": "36_ai_layered_soundscapes_and_roomtones_场景空间底噪与多维环境声场/scape_12_chemistry_research_lab_30s.wav",
+            "gain_db": -26.0,
+            "loop": true,
+            "fade_in": 0.25,
+            "fade_out": 0.45
+          },
+          "sfx": [
+            {
+              "path": "41_ai_drama_prop_foley_and_impacts_短剧道具拟音与动作音效库/foley_69_机械键盘疾速敲击簇_MechanicalKeyboardRapidTyping.wav",
+              "at": "cut:1",
+              "align_peak": true,
+              "gain_db": -18.0
+            },
+            {
+              "path": "02_audio_音频素材/sfx_高频音效/sfx_189_轻盈弹窗滑入提示_UIPopupSlideIn.wav",
+              "at": "cut:2",
+              "align_peak": true,
+              "gain_db": -18.0
+            },
+            {
+              "path": "02_audio_音频素材/sfx_高频音效/sfx_278_老式相机机械快门_CameraShutterClick.wav",
+              "at": "cut:3",
+              "align_peak": true,
+              "gain_db": -18.0
+            }
+          ]
+        },
+        "subtitles": {
+          "path": "examples/showcase_rehearsal_v1/wechat_16x9/subtitles.ass",
+          "lines": [
+            {
+              "start": 0.3,
+              "end": 2.75,
+              "style": "Main",
+              "text": "凌晨两点，算力警报悄然拉响"
+            },
+            {
+              "start": 3.3,
+              "end": 5.75,
+              "style": "Sub",
+              "text": "摩天落地窗外，霓虹暗流涌动"
+            },
+            {
+              "start": 6.3,
+              "end": 8.75,
+              "style": "Sub",
+              "text": "四机位无缝切换，锁定核心异常"
+            },
+            {
+              "start": 9.3,
+              "end": 11.75,
+              "style": "Main",
+              "text": "深夜霓虹·算力暗流，真相浮现"
+            }
+          ]
+        },
+        "autopilot_metadata": {
+          "platform": "wechat_16x9",
+          "genre": "tech_explainer",
+          "room_pack": null,
+          "subtitle_source_preset": "12_subtitle_styles_and_presets_字幕样式与剪辑预设/preset_04_视频号极简知识黑底白字卡片_16x9.ass",
+          "zero_generative_api_calls": true,
+          "zero_code_drawn_characters": true
+        },
+        "global_lut": {
+          "path": "06_luts_and_templates_调色预设与分镜脚本/luts_电影感调色CUBE/lut_111_科幻实验室纯净青蓝调_SciFiLabCleanCyan.cube",
+          "intensity": 0.35,
+          "stage": "pre_overlays"
+        },
+        "overlays": [
+          {
+            "path": "22_infographic_and_data_videos_数据图表与科普动效视频/info_01_霓虹青蓝递增柱状图_RisingBarChart_16x9_5s.webm",
+            "mode": "alpha_over",
+            "start": 3.35,
+            "end": 7.55,
+            "x": 972,
+            "y": 200,
+            "width": 704,
+            "height": 344,
+            "scale_mode": "contain",
+            "opacity": 0.9,
+            "loop": false
+          }
+        ]
+      }
+    }
+  },
+  "mcp": {
+    "server_script": "mcp_server/ai_video_vault_mcp.py",
+    "protocol_version": "2024-11-05",
+    "tools": [
+      {
+        "name": "vault_doctor",
+        "desc_en": "Run runtime and repository health diagnostics (Python, FFmpeg/ffprobe, filters, 50-category index integrity). Delegates to scripts/vault_doctor.py --json when present, else runs built-in diagnostics.",
+        "desc_zh": "运行环境与全库 50 大类健康自检（Python、FFmpeg/ffprobe、滤镜链与索引一致性）。",
+        "required": [],
+        "params": [
+          "strict"
+        ],
+        "param_count": 1,
+        "highlight": false
+      },
+      {
+        "name": "search_assets",
+        "desc_en": "Fast (<50ms) multi-dimensional retrieval over ai_catalog_index.jsonl via 26_/ai_asset_retriever.py. Defaults to no_people=true and no_vocals=true.",
+        "desc_zh": "<50ms 多维混合检索（精确标签 + 238 词簇 + 128 维 SVD），默认排除人物与人声。",
+        "required": [],
+        "params": [
+          "query",
+          "category",
+          "role",
+          "aspect",
+          "mood",
+          "scene"
+        ],
+        "param_count": 23,
+        "highlight": false
+      },
+      {
+        "name": "vault_neural_search",
+        "desc_en": "Cross-lingual neural vector search (ChromaDB + multilingual MiniLM) over all 5,428 assets. Automatically uses the warm preview_hub daemon (127.0.0.1:18920 /api/neural_search, <100ms warm) with automatic .venv/scripts/chroma_search.py fallback. Defaults to excluding people and vocals (include_people=false, include_vocals=false).",
+        "desc_zh": "ChromaDB + 多语言 MiniLM 跨语言神经向量检索，默认走 18920 热守护 <100ms 响应。",
+        "required": [
+          "query"
+        ],
+        "params": [
+          "query",
+          "limit",
+          "category",
+          "aspect",
+          "asset_type",
+          "include_people"
+        ],
+        "param_count": 7,
+        "highlight": true
+      },
+      {
+        "name": "get_asset_sidecar",
+        "desc_en": "Fetch full sibling <asset>.meta.json sidecar by asset_id or relative_path. Strictly confined inside REPO_ROOT.",
+        "desc_zh": "按 asset_id 或相对路径获取完整 .meta.json 侧车契约（严格限制在仓库根目录内）。",
+        "required": [],
+        "params": [
+          "asset_id",
+          "relative_path"
+        ],
+        "param_count": 2,
+        "highlight": false
+      },
+      {
+        "name": "validate_timeline",
+        "desc_en": "Validate a .edit.json timeline file or inline timeline dict: checks all on-disk asset paths, audits sidecar contains_people/contains_vocals flags, and runs render_timeline(..., dry_run=True).",
+        "desc_zh": "预检 .edit.json 时间轴：校验文件存在、零人物/零人声门禁并演练 FFmpeg 滤镜图。",
+        "required": [],
+        "params": [
+          "timeline_path",
+          "timeline",
+          "allow_people",
+          "allow_vocals"
+        ],
+        "param_count": 4,
+        "highlight": false
+      },
+      {
+        "name": "render_timeline",
+        "desc_en": "Render a .edit.json timeline file or inline timeline dict to a broadcast-grade BT.709 TV yuv420p H.264 + 48kHz stereo AAC MP4 via 26_/ai_timeline_renderer.py.",
+        "desc_zh": "将时间轴渲染为广播级 BT.709 TV yuv420p H.264 + 48kHz AAC 母带并签发 .receipt.json。",
+        "required": [],
+        "params": [
+          "timeline_path",
+          "timeline",
+          "out_path",
+          "emit_receipt",
+          "inspect_frames"
+        ],
+        "param_count": 5,
+        "highlight": false
+      },
+      {
+        "name": "compile_voice_timeline",
+        "desc_en": "Compile voiceover audio + script into an executable 26_ .edit.json and synced .ass subtitle file via 26_/voice_to_timeline_compiler.py (when installed).",
+        "desc_zh": "基于配音与文案自动编译可执行 .edit.json、同步 .ass 字幕及 36_ 卷积混响声场。",
+        "required": [],
+        "params": [
+          "voice_path",
+          "script_text",
+          "script_path",
+          "out_edit_json",
+          "out_ass",
+          "aspect"
+        ],
+        "param_count": 12,
+        "highlight": false
+      },
+      {
+        "name": "export_nle_project",
+        "desc_en": "Export a .edit.json timeline to Jianying/CapCut draft, FCPXML 1.10, and/or OpenTimelineIO (.otio) via 26_/ai_nle_project_exporter.py (when installed).",
+        "desc_zh": "无损导出剪映草稿（draft_content.json）、FCPXML 1.10 与 OpenTimelineIO (.otio)。",
+        "required": [
+          "timeline_path"
+        ],
+        "params": [
+          "timeline_path",
+          "fmt",
+          "out_dir"
+        ],
+        "param_count": 3,
+        "highlight": false
+      },
+      {
+        "name": "run_prepublish_qc",
+        "desc_en": "Audit a rendered MP4/MOV against a 50_/pub_profile_*.json delivery profile using 50_/ai_prepublish_qc_gate.py.",
+        "desc_zh": "对照 50_/pub_profile_*.json 执行 30 项发布前深度质检与 3×3 视觉防遮挡巡检。",
+        "required": [
+          "video_path"
+        ],
+        "params": [
+          "video_path",
+          "profile_path",
+          "deep",
+          "visual_inspect",
+          "timeline_path",
+          "contact_sheet_out"
+        ],
+        "param_count": 6,
+        "highlight": true
+      },
+      {
+        "name": "run_director_autopilot",
+        "desc_en": "Run the turnkey offline AI Director Autopilot (26_/ai_director_autopilot.py) using strictly verified vault assets (zero generative API calls, zero code-drawn characters) to produce a 5-artifact platform bundle (timeline.edit.json + subtitles.ass, R128-mastered final_master.mp4 + receipt, qc_report.json + visual_contact_sheet.png, nle_handoff/, platform_cover.png) plus bundle_manifest.json.",
+        "desc_zh": "全本地离线一键导演：零外部 API、零代码画人，直接输出 5 产物平台交付套件。",
+        "required": [],
+        "params": [
+          "prompt",
+          "script_path",
+          "recipe_path",
+          "voice_path",
+          "platform",
+          "room_pack"
+        ],
+        "param_count": 11,
+        "highlight": true
+      }
+    ],
+    "resources": [
+      {
+        "uri": "vault://index/router",
+        "name": "ai_tag_router.json",
+        "file": "ai_tag_router.json",
+        "mime_type": "application/json",
+        "desc_en": "50-category tag router, category aliases, and folder asset counts."
+      },
+      {
+        "uri": "vault://manual/agents",
+        "name": "AGENTS.md",
+        "file": "AGENTS.md",
+        "mime_type": "text/markdown",
+        "desc_en": "AI Video Vault 50-category operating manual and verified CLI workflows."
+      },
+      {
+        "uri": "vault://manual/spec",
+        "name": "AI_EDITOR_INTEGRATION_SPEC.md",
+        "file": "AI_EDITOR_INTEGRATION_SPEC.md",
+        "mime_type": "text/markdown",
+        "desc_en": "AI video editing integration specification and 24 compositing modes."
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "ai-video-vault-core",
+      "title_en": "Vault Core Protocol",
+      "title_zh": "素材库核心总控规范",
+      "desc_en": "Core operating protocol for the 50-category AI Video Vault (01_-50_, 5,428 assets, 1:1 .meta.json sidecars) over 10 MCP stdio tools (including warm ChromaDB neural search & director autopilot). Use as the entry skill for any AI video retrieval, compositing, timeline rendering, or QC workflow.",
+      "desc_zh": "50 大类总控入口技能：严禁扫盘与读二进制，强制双路语义检索、零人物零人声门禁与 24 种合成模式路由。",
+      "categories": "01–50",
+      "path": "skills/ai-video-vault-core/SKILL.md"
+    },
+    {
+      "id": "short-drama-9x16-suspense",
+      "title_en": "9:16 Short-Drama & Suspense",
+      "title_zh": "竖屏悬疑短剧高能流",
+      "desc_en": "Produce 9:16 vertical short-drama, urban noir, detective, and high-retention suspense edits (Douyin, WeChat Channels, Kuaishou, TikTok) using MCP tools and categories 03_, 06_, 08_, 12_, 23_, 27_, 28_, 33_, 34_, 35_, 36_, 37_, 40_, 41_, 43_, 44_, 48_, 50_.",
+      "desc_zh": "面向抖音/视频号/快手/TikTok 9:16 悬疑与都市暗黑短剧：黄金 3 秒钩子、四机位正反打与 27_ 关键证物特写。",
+      "categories": "03, 06, 08, 12, 23, 27, 28, 33–37, 40, 41, 43, 44, 48, 50",
+      "path": "skills/short-drama-9x16-suspense/SKILL.md"
+    },
+    {
+      "id": "period-historical-drama",
+      "title_en": "Period & Historical Drama",
+      "title_zh": "民国年代与古风叙事流",
+      "desc_en": "Produce historical, Republican-era (民国), classical Eastern (古风/宫廷/禅意), and period anthology videos in 9:16 or 16:9 using MCP tools and categories 04_, 06_, 14_, 18_, 21_, 23_, 27_, 34_, 36_, 38_, 40_, 41_, 44_, 48_, 50_.",
+      "desc_zh": "民国、古风、宫廷与禅意叙事：冷暖色温一致、18_ 同机位昼夜演进、38_ 古风四机位与 34_ 胶片质感。",
+      "categories": "04, 06, 14, 18, 21, 23, 27, 34, 36, 38, 40, 41, 44, 48, 50",
+      "path": "skills/period-historical-drama/SKILL.md"
+    },
+    {
+      "id": "explainer-infographic-16x9",
+      "title_en": "16:9 Explainer & Data",
+      "title_zh": "横屏深度科普与数据可视化",
+      "desc_en": "Produce 16:9 widescreen knowledge explainers, finance/tech breakdowns, and data-driven documentaries (Bilibili, YouTube, WeChat Channels 16:9) using MCP tools and categories 09_, 14_, 17_, 22_, 24_, 28_, 29_, 30_, 31_, 39_, 42_, 43_, 45_, 46_, 48_, 49_, 50_.",
+      "desc_zh": "面向 B站/YouTube/视频号 16:9 财经与科技科普：章节过场、28_ 人声槽混音与 22_/49_ 动态数据图解。",
+      "categories": "09, 14, 17, 22, 24, 28–31, 39, 42, 43, 45, 46, 48–50",
+      "path": "skills/explainer-infographic-16x9/SKILL.md"
+    },
+    {
+      "id": "commercial-product-showcase",
+      "title_en": "Commercial Product Showcase",
+      "title_zh": "商业高奢广告与产品展示",
+      "desc_en": "Produce high-CTR commercial product showcases, luxury brand TVCs, studio flat-lays, and 3D prop promos (9:16, 16:9, 3:4 Xiaohongshu, 1:1 E-Commerce) using MCP tools and categories 05_, 09_, 13_, 19_, 21_, 23_, 24_, 30_, 31_, 32_, 35_, 40_, 45_, 50_.",
+      "desc_zh": "高点击率商品展示、影棚俯拍与 3D 道具旋转宣传片，原生覆盖 9:16、16:9、小红书 3:4 与电商 1:1。",
+      "categories": "05, 09, 13, 19, 21, 23, 24, 30–32, 35, 40, 45, 50",
+      "path": "skills/commercial-product-showcase/SKILL.md"
+    },
+    {
+      "id": "multiplatform-qc-and-nle-handoff",
+      "title_en": "Broadcast QC & NLE Handoff",
+      "title_zh": "多平台母带质检与 NLE 移交",
+      "desc_en": "Final broadcast mastering, 24-profile multi-platform QC gate (50_), provenance receipt auditing, visual contact-sheet anti-occlusion checks, regression testing (47_), and lossless Jianying/FCPXML/OTIO NLE handoff (26_, 16_) via MCP tools.",
+      "desc_zh": "24 套平台交付规格质检、3×3 视觉防遮挡巡检、溯源凭证审计、14 项回归测试与剪映/FCPXML/OTIO 导出。",
+      "categories": "16, 26, 47, 50",
+      "path": "skills/multiplatform-qc-and-nle-handoff/SKILL.md"
+    }
+  ]
+}
